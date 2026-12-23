@@ -1,7 +1,7 @@
 import JSHeap
 
-/// Temporal.Now's plain date, time, and date-time: the current date and
-/// time of day in a time zone.
+/// Temporal.Now's plain date, time, and date-time, and its zoned
+/// date-time: the current date and time of day in a time zone.
 ///
 /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-now-object>
 extension JSRuntime {
@@ -17,6 +17,15 @@ extension JSRuntime {
     defineMethod(now, "plainTimeISO", 0, context) { runtime, call throws(JSThrow) in
       let dateTime = try runtime.systemDateTime(runtime.argument(call, 0))
       return .object(runtime.makePlainTime(dateTime.time))
+    }
+    defineMethod(now, "zonedDateTimeISO", 0, context) { runtime, call throws(JSThrow) in
+      let timeZoneLike = runtime.argument(call, 0)
+      let timeZone =
+        timeZoneLike.isUndefined
+        ? runtime.systemTimeZone : try runtime.toTemporalTimeZone(timeZoneLike)
+      let zoned = ZonedDateTime(
+        epochNanoseconds: Self.systemEpochNanoseconds(), timeZone: timeZone)
+      return .object(try runtime.makeZonedDateTime(zoned))
     }
   }
 

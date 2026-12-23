@@ -4,8 +4,14 @@ import JSHeap
 /// its time zone or calendar.
 extension JSRuntime {
   mutating func installZonedDateTimeMethods(_ context: RealmContext, on prototype: JSObject) {
+    defineMethod(prototype, "add", 1, context, Self.zonedDateTimeAdd)
     defineMethod(prototype, "equals", 1, context, Self.zonedDateTimeEquals)
+    defineMethod(
+      prototype, "getTimeZoneTransition", 1, context, Self.zonedDateTimeGetTimeZoneTransition)
+    defineMethod(prototype, "round", 1, context, Self.zonedDateTimeRound)
+    defineMethod(prototype, "since", 1, context, Self.zonedDateTimeSince)
     defineMethod(prototype, "startOfDay", 0, context, Self.zonedDateTimeStartOfDay)
+    defineMethod(prototype, "subtract", 1, context, Self.zonedDateTimeSubtract)
     defineMethod(prototype, "toInstant", 0, context) { runtime, call throws(JSThrow) in
       let zoned = try runtime.thisZonedDateTime(call, "toInstant")
       return .object(try runtime.makeInstant(zoned.epochNanoseconds))
@@ -25,7 +31,10 @@ extension JSRuntime {
       return .object(runtime.makePlainTime(zoned.dateTime.time))
     }
     defineMethod(prototype, "toString", 0, context, Self.zonedDateTimeToString)
+    defineMethod(prototype, "until", 1, context, Self.zonedDateTimeUntil)
+    defineMethod(prototype, "with", 1, context, Self.zonedDateTimeWith)
     defineMethod(prototype, "withCalendar", 1, context, Self.zonedDateTimeWithCalendar)
+    defineMethod(prototype, "withPlainTime", 0, context, Self.zonedDateTimeWithPlainTime)
     defineMethod(prototype, "withTimeZone", 1, context, Self.zonedDateTimeWithTimeZone)
   }
 

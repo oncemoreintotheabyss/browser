@@ -1,3 +1,27 @@
+animation-timing-function should accept "steps(10)"
+animation-timing-function should accept "steps(calc(1.1e1))"
+animation-timing-function should accept "steps(calc(10))"
+animation-timing-function should accept "steps(calc(10.1))"
+animation-timing-function should accept "steps(calc(1e1))"
+animation-timing-function should not accept "steps(1.1e1)"
+animation-timing-function should not accept "steps(10.1)"
+animation-timing-function should not accept "steps(1e1)"
+column-span should accept "10"
+column-span should accept "calc(1.1e1)"
+column-span should accept "calc(10)"
+column-span should accept "calc(10.1)"
+column-span should accept "calc(1e1)"
+column-span should not accept "1.1e1"
+column-span should not accept "10.1"
+column-span should not accept "1e1"
+counter-increment should accept "foo 10"
+counter-increment should accept "foo calc(1.1e1)"
+counter-increment should accept "foo calc(10)"
+counter-increment should accept "foo calc(10.1)"
+counter-increment should accept "foo calc(1e1)"
+counter-increment should not accept "foo 1.1e1"
+counter-increment should not accept "foo 10.1"
+counter-increment should not accept "foo 1e1"
 counter-reset should accept "foo 10"
 counter-reset should accept "foo calc(1.1e1)"
 counter-reset should accept "foo calc(10)"
@@ -30,14 +54,6 @@ grid-row should accept "calc(1e1)"
 grid-row should not accept "1.1e1"
 grid-row should not accept "10.1"
 grid-row should not accept "1e1"
-grid-template-rows should accept "repeat(10, 10px)" (2)
-grid-template-rows should accept "repeat(calc(1.1e1), 10px)" (2)
-grid-template-rows should accept "repeat(calc(10), 10px)" (2)
-grid-template-rows should accept "repeat(calc(10.1), 10px)" (2)
-grid-template-rows should accept "repeat(calc(1e1), 10px)" (2)
-grid-template-rows should not accept "repeat(1.1e1, 10px)" (2)
-grid-template-rows should not accept "repeat(10.1, 10px)" (2)
-grid-template-rows should not accept "repeat(1e1, 10px)" (2)
 hyphenate-limit-chars should accept "10"
 hyphenate-limit-chars should accept "calc(1.1e1)"
 hyphenate-limit-chars should accept "calc(10)"
@@ -70,14 +86,6 @@ max-lines should accept "calc(1e1)"
 max-lines should not accept "1.1e1"
 max-lines should not accept "10.1"
 max-lines should not accept "1e1"
-order should accept "10" (2)
-order should accept "calc(1.1e1)" (2)
-order should accept "calc(10)" (2)
-order should accept "calc(10.1)" (2)
-order should accept "calc(1e1)" (2)
-order should not accept "1.1e1" (2)
-order should not accept "10.1" (2)
-order should not accept "1e1" (2)
 orphans should accept "10"
 orphans should accept "calc(1.1e1)"
 orphans should accept "calc(10)"
@@ -110,11 +118,3 @@ widows should accept "calc(1e1)"
 widows should not accept "1.1e1"
 widows should not accept "10.1"
 widows should not accept "1e1"
-z-index should accept "10" (2)
-z-index should accept "calc(1.1e1)" (2)
-z-index should accept "calc(10)" (2)
-z-index should accept "calc(10.1)" (2)
-z-index should accept "calc(1e1)" (2)
-z-index should not accept "1.1e1" (2)
-z-index should not accept "10.1" (2)
-z-index should not accept "1e1" (2)

@@ -1,18 +1,18 @@
 (harness)
-add "div > descendant" to #div_subject: div#.color
-add "div > div.descendant" to #div_subject: div#.color
-add "div > div[attrname]" to #div_subject: div#.color
-add "div#div_descendant" to #div_subject: div#.color
+add .child to #div_child: div#.color
+add .child to #div_grandchild: div#.color
+add .descendant to #div_child: div#.color
+add .descendant to #div_grandchild: div#.color
 add descendant to #div_subject: div#.color
-add div#div_descendant to #div_subject: div#.color
-add div.child to #div_subject: div#.color
-add div[attrname] to #div_subject: div#.color
 change #div_descendant to #div_grandchild: div#.color
-remove "div > descendant" from #div_subject: div#.color
-remove "div > div.descendant" from #div_subject: div#.color
-remove "div > div[attrname]" from #div_subject: div#.color
-remove "div#div_descendant" from #div_subject: div#.color
+change #div_grandchild to #div_descendant: div#.color
+clear #div_grandchild[attrname]: div#.color
+initial_color: div#.color
+initial_color: div#.color (2)
+initial_color: div#.color (3)
+remove .child from #div_child: div#.color
+remove .child from #div_grandchild: div#.color
+remove .descendant from #div_child: div#.color
+remove .descendant from #div_grandchild: div#.color
 remove descendant from #div_subject: div#.color
-remove div#div_descendant from #div_subject: div#.color
-remove div.child from #div_subject: div#.color
-remove div[attrname] from #div_subject: div#.color
+set descendant to #div_grandchild[attrname]: div#.color

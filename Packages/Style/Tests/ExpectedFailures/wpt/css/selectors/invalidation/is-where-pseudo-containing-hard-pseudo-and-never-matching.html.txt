@@ -1,7 +1,6 @@
  color after blur is grey
  color after blur is grey (2)
  color after blur is grey (3)
- color after blur is grey (4)
  color after focus is darkred
  color after focus is orangered
  color after focus is pink
@@ -9,4 +8,5 @@
  initial color is grey
  initial color is grey (2)
  initial color is grey (3)
+ initial color is grey (4)
 (harness)

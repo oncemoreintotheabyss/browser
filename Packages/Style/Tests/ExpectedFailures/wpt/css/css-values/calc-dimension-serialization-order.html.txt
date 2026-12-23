@@ -1,8 +1,0 @@
-all dimensions reverse-sorted serialize back in canonical order
-cqb sorts after ch
-cqh sorts after cqb
-cqi sorts after cqh
-cqmax sorts after cqi
-cqmin sorts after cqmax
-cqw sorts after cqmin
-dvb sorts after cqw

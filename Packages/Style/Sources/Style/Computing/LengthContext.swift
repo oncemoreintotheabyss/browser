@@ -42,19 +42,23 @@ struct LengthContext: Sendable {
     case .rootLineHeight: return rootLineHeight
     case .rootXHeight: return rootFontSize * rootMetrics.xHeight
     case .xHeight: return fontSize * metrics.xHeight
-    case .viewportWidth, .dynamicViewportWidth, .largeViewportWidth, .smallViewportWidth:
+    case .viewportWidth, .dynamicViewportWidth, .largeViewportWidth, .smallViewportWidth,
+      .containerWidth:
       return viewportWidth / 100
-    case .viewportHeight, .dynamicViewportHeight, .largeViewportHeight, .smallViewportHeight:
+    case .viewportHeight, .dynamicViewportHeight, .largeViewportHeight, .smallViewportHeight,
+      .containerHeight:
       return viewportHeight / 100
-    case .viewportInline, .dynamicViewportInline, .largeViewportInline, .smallViewportInline:
+    case .viewportInline, .dynamicViewportInline, .largeViewportInline, .smallViewportInline,
+      .containerInline:
       return viewportInline / 100
-    case .viewportBlock, .dynamicViewportBlock, .largeViewportBlock, .smallViewportBlock:
+    case .viewportBlock, .dynamicViewportBlock, .largeViewportBlock, .smallViewportBlock,
+      .containerBlock:
       return viewportBlock / 100
     case .viewportMinimum, .dynamicViewportMinimum, .largeViewportMinimum,
-      .smallViewportMinimum:
+      .smallViewportMinimum, .containerMinimum:
       return min(viewportWidth, viewportHeight) / 100
     case .viewportMaximum, .dynamicViewportMaximum, .largeViewportMaximum,
-      .smallViewportMaximum:
+      .smallViewportMaximum, .containerMaximum:
       return max(viewportWidth, viewportHeight) / 100
     default: return 1
     }

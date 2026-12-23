@@ -12,9 +12,9 @@ import ScriptEngineInterface
 /// https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element
 @MainActor
 final class ChildWindows {
-  private let contextGroup: JSContextGroupRef
-  private let agent: JSValue
-  private let console: ConsoleSink
+  let contextGroup: JSContextGroupRef
+  let agent: JSValue
+  let console: ConsoleSink
   private var windows: [NodeID: JavaScriptCoreRealm] = [:]
 
   /// The windows detached so far. Scripts may still hold their global objects and call their
@@ -152,7 +152,13 @@ final class ChildWindows {
     document creator: NodeID,
     parent: DOMBindings
   ) -> JavaScriptCoreRealm {
-    let host = parent.host
+    let childHost = Self.aboutBlankHost(of: parent.host, creator: creator)
+    return makeRealm(of: element, host: childHost, parent: parent)
+  }
+
+  /// A host, with the services of `host`, for a new about:blank document that takes the
+  /// origin of `creator`, a document of `host`, and its base URL as its about base URL.
+  static func aboutBlankHost(of host: DocumentHost, creator: NodeID) -> DocumentHost {
     var tree = DocumentTree()
     let document = tree.parseDocument("")
     tree.dom.setURL("about:blank", of: document)
@@ -161,7 +167,7 @@ final class ChildWindows {
     let childHost = Self.childHost(of: host, tree: tree, document: document)
     // Its policy container is a clone of its creator's.
     childHost.referrerPolicy = host.referrerPolicy
-    return makeRealm(of: element, host: childHost, parent: parent)
+    return childHost
   }
 
   /// A window for `element`, made with its `WindowProxy`, which `parent` makes for the
@@ -181,7 +187,7 @@ final class ChildWindows {
   }
 
   /// A host for a child window's document, with the services of its parent's host.
-  private static func childHost(
+  static func childHost(
     of host: DocumentHost,
     tree: DocumentTree,
     document: NodeID?

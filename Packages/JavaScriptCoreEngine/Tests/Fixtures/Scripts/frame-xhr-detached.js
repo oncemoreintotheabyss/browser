@@ -1,0 +1,11 @@
+const frame = document.createElement("iframe");
+document.body.appendChild(frame);
+const seen = [];
+const xhr = new frame.contentWindow.XMLHttpRequest();
+const types = ["readystatechange", "loadstart", "load", "error", "abort", "timeout", "loadend"];
+for (const type of types) xhr.addEventListener(type, () => seen.push(type));
+xhr.open("GET", "https://example.org/slow");
+xhr.timeout = 1000;
+xhr.send();
+frame.remove();
+window.report = () => console.log(seen.join(","));

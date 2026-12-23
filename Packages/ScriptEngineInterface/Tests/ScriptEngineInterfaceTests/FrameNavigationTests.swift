@@ -12,6 +12,14 @@ import Testing
     #expect(finished == 1)
   }
 
+  @Test func aNavigationSaysWhetherItsDocumentGetsAnOpaqueOrigin() {
+    let plain = FrameNavigation(makeWindow: { nil }, finish: {})
+    let sandboxed = FrameNavigation(makeWindow: { nil }, finish: {}, sandboxesOrigin: true)
+
+    #expect(!plain.sandboxesOrigin)
+    #expect(sandboxed.sandboxesOrigin)
+  }
+
   @Test func aSourceIsAURLOrSrcdocMarkup() {
     #expect(FrameSource.url("https://example.org/") != FrameSource.srcdoc("https://example.org/"))
   }

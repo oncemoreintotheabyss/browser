@@ -9,12 +9,21 @@ public final class FrameNavigation {
   private let windowMaker: @MainActor () -> FrameWindow?
   private let finisher: @MainActor () -> Void
 
+  /// Whether the iframe's sandboxing flags set the sandboxed origin browsing context flag (a
+  /// `sandbox` attribute without `allow-same-origin`): the document then gets a new opaque
+  /// origin, whatever its URL.
+  ///
+  /// https://html.spec.whatwg.org/multipage/browsers.html#sandboxed-origin-browsing-context-flag
+  public let sandboxesOrigin: Bool
+
   public init(
     makeWindow: @escaping @MainActor () -> FrameWindow?,
-    finish: @escaping @MainActor () -> Void
+    finish: @escaping @MainActor () -> Void,
+    sandboxesOrigin: Bool = false
   ) {
     windowMaker = makeWindow
     finisher = finish
+    self.sandboxesOrigin = sandboxesOrigin
   }
 
   /// The new window the document goes in, which replaces the iframe's current one, or nil

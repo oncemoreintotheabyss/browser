@@ -1,36 +1,64 @@
 import JSHeap
 
+/// What Duration's relativeTo option holds: a plain date, or an exact
+/// time in a time zone.
+enum RelativeTo {
+  case plain(ISODate)
+  case zoned(ZonedDateTime)
+}
+
 /// The relativeTo option of Duration's compare, round, and total.
 extension JSRuntime {
-  /// GetTemporalRelativeToOption for a plain date: nil when the option is
-  /// absent, and the date of a PlainDate, a PlainDateTime, a property
-  /// bag, or an ISO 8601 string otherwise. A relativeTo with a time zone,
-  /// which needs ZonedDateTime (#854), throws an Error saying so.
+  /// GetTemporalRelativeToOption: nil when the option is absent; the
+  /// date of a PlainDate, a PlainDateTime, or a property bag or ISO 8601
+  /// string without a time zone; and a ZonedDateTime, or the exact time
+  /// a property bag or string with a time zone gives.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-gettemporalrelativetooption>
-  mutating func relativeToOption(_ options: JSObject?) throws(JSThrow) -> ISODate? {
+  mutating func relativeToOption(_ options: JSObject?) throws(JSThrow) -> RelativeTo? {
     guard let options else { return nil }
     let value = try get(options, heap.propertyKey("relativeTo"), receiver: .object(options))
     if value.isUndefined { return nil }
-    if let date = plainDate(of: value) ?? plainDateTime(of: value)?.date { return date }
-    if zonedDateTime(of: value) != nil { throw makeError(.error, Self.zonedRelativeTo) }
-    let date: ISODate
+    if let zoned = zonedDateTime(of: value) { return .zoned(zoned) }
+    if let date = plainDate(of: value) ?? plainDateTime(of: value)?.date { return .plain(date) }
+    let parsed: ParsedRelativeTo
     if let object = value.object {
       _ = try calendarWithISODefault(object)
       let fields = try calendarFields(
         object, includesTime: true, zoneNames: ["offset", "timeZone"], isPartial: false)
-      date = try isoDateTime(from: fields, isConstrained: true).date
-      if fields.timeZone != nil { throw makeError(.error, Self.zonedRelativeTo) }
+      let dateTime = try isoDateTime(from: fields, isConstrained: true)
+      parsed = ParsedRelativeTo(
+        date: dateTime.date, time: dateTime.time, timeZone: fields.timeZone,
+        resolution: OffsetResolution(behaviour: Self.offsetBehaviour(fields.offset)))
     } else {
-      date = try relativeToDate(string: value)
+      parsed = try relativeTo(string: value)
     }
-    guard date.isWithinLimits else { throw makeError(.rangeError, "relativeTo is out of range") }
-    return date
+    guard let timeZone = parsed.timeZone else {
+      guard parsed.date.isWithinLimits else {
+        throw makeError(.rangeError, "relativeTo is out of range")
+      }
+      return .plain(parsed.date)
+    }
+    let nanoseconds = try interpretISODateTimeOffset(
+      parsed.date, parsed.time, in: timeZone, parsed.resolution)
+    guard EpochNanoseconds.isValid(nanoseconds) else {
+      throw makeError(.rangeError, "relativeTo is out of range")
+    }
+    return .zoned(ZonedDateTime(epochNanoseconds: nanoseconds, timeZone: timeZone))
   }
 
-  /// The date of a relativeTo string: an ISO 8601 date or date-time,
-  /// perhaps zoned.
-  private mutating func relativeToDate(string value: JSValue) throws(JSThrow) -> ISODate {
+  /// What a relativeTo property bag or string gives before it becomes a
+  /// date or an exact time.
+  private struct ParsedRelativeTo {
+    var date: ISODate
+    /// The time of day, or nil for the start of the day.
+    var time: TimeRecord?
+    var timeZone: TemporalTimeZone?
+    var resolution: OffsetResolution
+  }
+
+  /// A relativeTo string: an ISO 8601 date or date-time, perhaps zoned.
+  private mutating func relativeTo(string value: JSValue) throws(JSThrow) -> ParsedRelativeTo {
     guard let string = value.string else {
       throw makeError(.typeError, "relativeTo must be an object or a string")
     }
@@ -38,17 +66,20 @@ extension JSRuntime {
     let goals: [ISODateTimeParse.Goal] = [.zonedDateTime, .dateTime]
     guard let parsed = goals.lazy.compactMap({ ISODateTimeParse.parse(text, as: $0) }).first
     else { throw makeError(.rangeError, "\(text) is not an ISO 8601 date-time string") }
+    var result = ParsedRelativeTo(
+      date: parsed.date, time: parsed.time ?? TimeRecord(), timeZone: nil,
+      resolution: OffsetResolution(behaviour: .wall))
     if let annotation = parsed.timeZone {
-      _ = try toTemporalTimeZone(stringValue(annotation.utf16))
+      result.timeZone = try toTemporalTimeZone(stringValue(annotation.utf16))
+      result.time = parsed.time
+      result.resolution.behaviour =
+        parsed.hasUTCDesignator ? .exact : Self.offsetBehaviour(parsed.offset?.text)
+      result.resolution.matchesMinutes =
+        !(parsed.offset.map(Self.hasSubMinutePrecision) ?? false)
     }
     _ = try canonicalizeCalendar(parsed.calendar ?? "iso8601")
-    if parsed.timeZone != nil { throw makeError(.error, Self.zonedRelativeTo) }
-    return parsed.date
+    return result
   }
-
-  /// The message of the Error a relativeTo with a time zone throws until
-  /// ZonedDateTime exists.
-  private static let zonedRelativeTo = "A relativeTo with a time zone is not supported yet"
 
   /// The date-time `duration` reaches from midnight at the start of
   /// `relativeTo`: its days and time as 24-hour days carried into the

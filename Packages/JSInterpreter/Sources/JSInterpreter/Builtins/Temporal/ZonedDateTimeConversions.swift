@@ -105,7 +105,7 @@ extension JSRuntime {
   }
 
   /// The offset behaviour of an offset string, or of none.
-  private static func offsetBehaviour(_ offset: String?) -> OffsetBehaviour {
+  static func offsetBehaviour(_ offset: String?) -> OffsetBehaviour {
     guard let offset, var scanner = ISOStringScanner(offset),
       let parsed = scanner.utcOffset(subMinutePrecision: true)
     else { return .wall }
@@ -113,7 +113,7 @@ extension JSRuntime {
   }
 
   /// Whether a UTC offset was written with seconds.
-  private static func hasSubMinutePrecision(_ offset: UTCOffset) -> Bool {
+  static func hasSubMinutePrecision(_ offset: UTCOffset) -> Bool {
     offset.text.utf8.filter(ISOStringScanner.isDigit).count > 4
   }
 }

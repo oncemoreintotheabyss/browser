@@ -11,8 +11,10 @@ extension JSRuntime {
     .object(try runtime.makeDuration(try runtime.toTemporalDuration(runtime.argument(call, 0))))
   }
 
-  /// Temporal.Duration.compare ( one, two [ , options ] ): years, months,
-  /// and weeks need a plain relativeTo date, and a day is 24 hours.
+  /// Temporal.Duration.compare ( one, two [ , options ] ): with a zoned
+  /// relativeTo and a date unit, the exact times each reaches; otherwise
+  /// years, months, and weeks need a plain relativeTo date, and a day is
+  /// 24 hours.
   ///
   /// Temporal section 7.2.3: <https://tc39.es/proposal-temporal/#sec-temporal.duration.compare>
   static func durationCompare(_ runtime: inout JSRuntime, _ call: HostCall)
@@ -23,10 +25,17 @@ extension JSRuntime {
     let options = try runtime.temporalOptions(runtime.argument(call, 2))
     let relativeTo = try runtime.relativeToOption(options)
     if one == two { return .number(0) }
+    if case .zoned(let zoned) = relativeTo,
+      one.defaultLargestUnit.isDateUnit || two.defaultLargestUnit.isDateUnit
+    {
+      let first = try runtime.addZoned(zoned, one.internalDuration, isConstrained: true)
+      let second = try runtime.addZoned(zoned, two.internalDuration, isConstrained: true)
+      return .number(first < second ? -1 : first > second ? 1 : 0)
+    }
     var firstDays = Int128(one.days)
     var secondDays = Int128(two.days)
     if one.defaultLargestUnit < .day || two.defaultLargestUnit < .day {
-      guard let relativeTo else {
+      guard case .plain(let relativeTo) = relativeTo else {
         throw runtime.makeError(
           .rangeError, "Comparing years, months, or weeks needs a relativeTo option")
       }

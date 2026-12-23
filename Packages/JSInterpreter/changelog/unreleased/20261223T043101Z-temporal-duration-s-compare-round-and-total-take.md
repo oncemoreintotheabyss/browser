@@ -1,0 +1,1 @@
+- Temporal.Duration's compare, round, and total take a ZonedDateTime, or a property bag or string with a time zone, as relativeTo.

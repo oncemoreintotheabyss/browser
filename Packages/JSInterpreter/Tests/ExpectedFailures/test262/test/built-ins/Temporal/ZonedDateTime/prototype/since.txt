@@ -1,2 +1,0 @@
-roundingmode-half-boundary.js sloppy
-roundingmode-half-boundary.js strict

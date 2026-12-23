@@ -35,33 +35,34 @@ extension JSRuntime {
     let settings = try differenceSettings(
       options, isSince: isSince, units: .year ... .nanosecond, fallbackSmallest: .nanosecond,
       defaultLargest: .hour)
-    let result: DurationRecord
-    if !settings.largestUnit.isDateUnit {
-      let increment = settings.increment * settings.smallestUnit.nanoseconds
-      let time = settings.mode.round(
-        other.epochNanoseconds - zoned.epochNanoseconds, toIncrement: increment)
-      result = DurationRecord().withTime(time, balancedFrom: settings.largestUnit)
-    } else {
+    if settings.largestUnit.isDateUnit {
       guard zoned.timeZone == other.timeZone else {
         throw makeError(.rangeError, "Both ZonedDateTimes must have the same time zone")
       }
       if zoned.epochNanoseconds == other.epochNanoseconds {
         return try makeDuration(DurationRecord())
       }
-      let duration = try differenceZonedWithRounding(
-        zoned, to: other.epochNanoseconds, settings: settings)
-      result = duration.date.record.withTime(duration.time, balancedFrom: .hour)
     }
+    let duration = try differenceZonedWithRounding(
+      zoned, to: other.epochNanoseconds, settings: settings)
+    let result = duration.date.record.withTime(
+      duration.time, balancedFrom: max(settings.largestUnit, .hour))
     return try makeDuration(isSince ? result.negated : result)
   }
 
-  /// DifferenceZonedDateTimeWithRounding with a date unit as the largest:
-  /// the difference in the time zone, rounded relative to the start.
+  /// DifferenceZonedDateTimeWithRounding: the exact time rounded, with a
+  /// time unit as the largest; otherwise the difference in the time zone,
+  /// rounded relative to the start.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-differencezoneddatetimewithrounding>
   mutating func differenceZonedWithRounding(
     _ zoned: ZonedDateTime, to destination: Int128, settings: DifferenceSettings
   ) throws(JSThrow) -> InternalDuration {
+    if !settings.largestUnit.isDateUnit {
+      let increment = settings.increment * settings.smallestUnit.nanoseconds
+      let time = settings.mode.round(destination - zoned.epochNanoseconds, toIncrement: increment)
+      return InternalDuration(time: time)
+    }
     let duration = try differenceZoned(zoned, to: destination, largestUnit: settings.largestUnit)
     if settings.smallestUnit == .nanosecond, settings.increment == 1 { return duration }
     let start = zoned.dateTime
@@ -72,6 +73,29 @@ extension JSRuntime {
       throw makeError(.rangeError, "The rounded duration is out of range")
     }
     return rounded
+  }
+
+  /// DifferenceZonedDateTimeWithTotal: the difference as a fractional
+  /// number of `unit`, by exact time for a time unit.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-differencezoneddatetimewithtotal>
+  mutating func differenceZonedTotal(
+    _ zoned: ZonedDateTime, to destination: Int128, unit: TemporalUnit
+  ) throws(JSThrow) -> Double {
+    guard unit.isDateUnit else {
+      return Self.quotient(destination - zoned.epochNanoseconds, unit.nanoseconds)
+    }
+    let duration = try differenceZoned(zoned, to: destination, largestUnit: unit)
+    let start = zoned.dateTime
+    let settings = DifferenceSettings(
+      largestUnit: unit, smallestUnit: unit, increment: 1, mode: .trunc)
+    let rounding = RelativeRounding(
+      origin: start.date, originTime: start.time.nanosecondsSinceMidnight,
+      destination: destination, settings: settings, timeZone: zoned.timeZone)
+    guard let total = rounding.total(duration) else {
+      throw makeError(.rangeError, "The duration is out of range")
+    }
+    return total
   }
 
   /// DifferenceZonedDateTime: the calendar's difference between the

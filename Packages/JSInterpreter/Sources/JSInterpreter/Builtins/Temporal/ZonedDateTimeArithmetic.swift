@@ -37,8 +37,7 @@ extension JSRuntime {
     let isConstrained = try overflowOption(temporalOptions(argument(call, 1)))
     var result = zoned
     result.epochNanoseconds = try addZoned(
-      zoned, InternalDuration(date: duration.calendarDuration, time: duration.timeNanoseconds),
-      isConstrained: isConstrained)
+      zoned, duration.internalDuration, isConstrained: isConstrained)
     return try makeZonedDateTime(result)
   }
 
@@ -67,5 +66,15 @@ extension JSRuntime {
       throw makeError(.rangeError, "The resulting instant is out of range")
     }
     return result
+  }
+}
+
+extension DurationRecord {
+  /// ToInternalDurationRecord: the date fields as they are, days
+  /// included, and the time fields as one time duration.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-tointernaldurationrecord>
+  var internalDuration: InternalDuration {
+    InternalDuration(date: calendarDuration, time: timeNanoseconds)
   }
 }

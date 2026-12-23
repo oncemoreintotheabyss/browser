@@ -38,6 +38,10 @@ struct JSSyntaxTreeDumper {
       header += "\(node.kind) [\(node.range.start)..<\(node.range.end)]"
     }
     output += header + "\n"
+    let decorators = tree.decorators(of: nodeID)
+    if !decorators.isEmpty {
+      children.insert(.list(label: "decorators", list: decorators), at: 0)
+    }
     for child in children {
       write(child, depth: depth + 1)
     }

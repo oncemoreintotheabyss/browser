@@ -18,6 +18,16 @@ public struct JSSyntaxTree: Sendable, Hashable {
   /// The `program` node.
   public internal(set) var root = JSNodeID(index: 0)
 
+  /// The decorators of each decorated `classDeclaration`, `classExpression`, `methodDefinition`, and
+  /// `propertyDefinition`: the expression after each `@`, in source order. They are kept beside the
+  /// nodes rather than in them, so that nodes stay small; few classes are decorated.
+  public private(set) var decoratorsByNode: [JSNodeID: JSNodeList] = [:]
+
+  /// The decorators of a class or class element; empty if it has none.
+  public func decorators(of nodeID: JSNodeID) -> JSNodeList {
+    decoratorsByNode[nodeID] ?? .empty
+  }
+
   /// The node with the given identifier.
   public subscript(nodeID: JSNodeID) -> JSNode {
     nodes[Int(nodeID.index)]
@@ -53,6 +63,11 @@ public struct JSSyntaxTree: Sendable, Hashable {
     let start = listItems.count
     listItems.append(contentsOf: items)
     return JSNodeList(start: UInt32(start), count: UInt32(items.count))
+  }
+
+  mutating func setDecorators(_ decorators: JSNodeList, of nodeID: JSNodeID) {
+    guard !decorators.isEmpty else { return }
+    decoratorsByNode[nodeID] = decorators
   }
 
   mutating func appendName(_ name: String) -> JSNameID {

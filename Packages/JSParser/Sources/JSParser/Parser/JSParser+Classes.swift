@@ -2,14 +2,15 @@ import JSLexer
 
 /// Class declarations and expressions, and their elements.
 extension JSParser {
-  /// A class. `token` is `class`. All of a class is strict mode code.
+  /// A class. `token` is `class`, or the `@` of its decorators. All of a class is strict mode code.
   ///
   /// - Parameter allowsMissingName: true after `export default`, where a declaration needs no name.
   mutating func parseClass(
     isDeclaration: Bool, allowsMissingName: Bool = false
   ) throws(JSSyntaxError) -> JSNodeID {
     let start = startOffset
-    try advance()
+    let decorators = try parseDecorators()
+    try expectKeyword(.class)
     let outerContext = context
     context.insert(.strict)
     var name: JSNodeID?
@@ -26,7 +27,10 @@ extension JSParser {
     let body = try parseClassBody(isDerived: superclass != nil)
     context = outerContext
     let parts = JSClass(name: name, superclass: superclass, body: body)
-    return makeNode(isDeclaration ? .classDeclaration(parts) : .classExpression(parts), from: start)
+    let node = makeNode(
+      isDeclaration ? .classDeclaration(parts) : .classExpression(parts), from: start)
+    tree.setDecorators(decorators, of: node)
+    return node
   }
 
   private mutating func parseClassBody(isDerived: Bool) throws(JSSyntaxError) -> JSNodeList {
@@ -42,13 +46,16 @@ extension JSParser {
     return finishList(from: mark)
   }
 
-  /// ClassElement: a method, an accessor, a field, or a static block.
+  /// ClassElement: a method, an accessor, a field, or a static block. All but a static block and
+  /// the constructor may have decorators.
   private mutating func parseClassElement() throws(JSSyntaxError) -> JSNodeID {
     let start = startOffset
+    let decorators = try parseDecorators()
     var flags: JSClassElementFlags = []
     if isKeyword(.static), isStaticModifier {
       try advance()
       if isPunctuator(.leftBrace) {
+        guard decorators.isEmpty else { throw syntaxError("A static block cannot be decorated") }
         return try parseStaticBlock(from: start)
       }
       flags.insert(.isStatic)
@@ -56,10 +63,17 @@ extension JSParser {
     let modifiers = try parseMethodModifiers()
     let key = try parsePropertyKey(allowsPrivateNames: true)
     if key.isComputed { flags.insert(.computed) }
+    let element: JSNodeID
     if !modifiers.isPlain || isPunctuator(.leftParenthesis) {
-      return try parseClassMethod(key: key, modifiers: modifiers, flags: flags, from: start)
+      element = try parseClassMethod(key: key, modifiers: modifiers, flags: flags, from: start)
+      if case .methodDefinition(_, _, .constructor, _) = kind(of: element), !decorators.isEmpty {
+        throw syntaxError("A constructor cannot be decorated", at: start)
+      }
+    } else {
+      element = try parseClassField(key: key, flags: flags, from: start)
     }
-    return try parseClassField(key: key, flags: flags, from: start)
+    tree.setDecorators(decorators, of: element)
+    return element
   }
 
   /// Whether `token`, which is `static`, is the modifier and not an element named `static`.

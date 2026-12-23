@@ -170,7 +170,7 @@ extension JSParser {
     }
   }
 
-  private mutating func parseMemberName(
+  mutating func parseMemberName(
     of object: JSNodeID, from start: Int, isOptional: Bool
   ) throws(JSSyntaxError) -> JSNodeID {
     let property: JSNodeID

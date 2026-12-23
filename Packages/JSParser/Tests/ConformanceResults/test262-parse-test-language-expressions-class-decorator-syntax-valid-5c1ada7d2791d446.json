@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 11,
+  "expectedFailures" : 0,
   "name" : "test262 parse",
   "package" : "JSParser",
-  "passing" : 0,
+  "passing" : 11,
   "path" : "test/language/expressions/class/decorator/syntax/valid",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

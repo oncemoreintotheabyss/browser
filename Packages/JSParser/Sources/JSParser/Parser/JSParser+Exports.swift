@@ -30,7 +30,8 @@ extension JSParser {
 
   /// The declaration after `export`: `var`, `let`, `const`, a function, or a class.
   private mutating func parseExportedDeclaration() throws(JSSyntaxError) -> JSNodeID {
-    switch keyword {
+    if isPunctuator(.atSign) { return try parseClass(isDeclaration: true) }
+    return switch keyword {
     case .var: try parseVariableStatement(kind: .var)
     case .let: try parseVariableStatement(kind: .let)
     case .const: try parseVariableStatement(kind: .const)
@@ -153,7 +154,8 @@ extension JSParser {
     try addExportedName(wellKnownNames.defaultExport, at: start)
     let declaration: JSNodeID
     switch keyword {
-    case .class:
+    case .class,
+      nil where isPunctuator(.atSign):
       declaration = try parseClass(isDeclaration: true, allowsMissingName: true)
     case .function:
       declaration = try parseFunctionDeclaration(allowsMissingName: true)

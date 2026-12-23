@@ -1,0 +1,1 @@
+- Parsed decorators before classes and class elements.

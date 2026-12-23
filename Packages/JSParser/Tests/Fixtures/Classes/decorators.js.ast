@@ -1,0 +1,46 @@
+program [0..<94] sourceType=script isStrict=false
+  body:
+    classDeclaration [0..<79]
+      decorators:
+        identifier [1..<2] name=a
+        memberExpression [4..<7] isComputed=false isOptional=false
+          object: identifier [4..<5] name=b
+          property: identifier [6..<7] name=c
+        parenthesizedExpression [9..<12]
+          expression: identifier [10..<11] name=d
+        callExpression [14..<20] isOptional=false
+          callee: memberExpression [14..<17] isComputed=false isOptional=false
+            object: identifier [14..<15] name=e
+            property: identifier [16..<17] name=f
+          arguments:
+            identifier [18..<19] name=g
+      name: identifier [27..<28] name=A
+      body:
+        methodDefinition [33..<42] kind=method flags=[]
+          decorators:
+            identifier [34..<35] name=h
+          key: identifier [36..<37] name=m
+          value: functionExpression [37..<42] flags=[simpleParameters, strict]
+            parameters: []
+            body: blockStatement [40..<42]
+              body: []
+        propertyDefinition [45..<58] flags=[static]
+          decorators:
+            identifier [46..<47] name=i
+          key: privateName [55..<57] name=n
+        methodDefinition [61..<77] kind=getter flags=[]
+          decorators:
+            memberExpression [62..<66] isComputed=false isOptional=false
+              object: identifier [62..<63] name=A
+              property: privateName [64..<66] name=n
+          key: identifier [71..<72] name=o
+          value: functionExpression [72..<77] flags=[simpleParameters, strict]
+            parameters: []
+            body: blockStatement [75..<77]
+              body: []
+    expressionStatement [80..<93] isDirective=false
+      expression: parenthesizedExpression [80..<93]
+        expression: classExpression [81..<92]
+          decorators:
+            identifier [82..<83] name=j
+          body: []

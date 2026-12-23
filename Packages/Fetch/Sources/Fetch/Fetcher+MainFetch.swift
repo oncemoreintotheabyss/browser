@@ -50,7 +50,8 @@ extension Fetcher {
   private func fetchForMode(_ request: inout Request) async -> Response {
     let url = request.currentURL
     let isSameOriginBasic =
-      SameOrigin.check(request.origin, url) && request.responseTainting == .basic
+      (SameOrigin.check(request.origin, url) || request.namesOwnBlob)
+      && request.responseTainting == .basic
     let basicModes: Set<RequestMode> = [.navigate, .webSocket, .webTransport]
     if isSameOriginBasic || url.scheme == "data" || basicModes.contains(request.mode) {
       request.responseTainting = .basic

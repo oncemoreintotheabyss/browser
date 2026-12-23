@@ -43,6 +43,17 @@ import WebURL
     #expect(clamped.headerList.get("Content-Range") == "bytes 0-10/11")
   }
 
+  @Test func anOpaqueOriginReadsTheBlobItsOwnStoreNamed() async throws {
+    var request = Request(url: WebURL("blob:null/7d5f6b0e-5d43-4c1b-9c49-0e8d1d2f0a11")!)
+    request.origin = .origin(.opaque)
+    request.mode = .cors
+    request.blobURLEntry = Self.entry
+    let response = await Fetcher(network: FixtureNetwork()).fetch(request)
+
+    #expect(response.status == 200)
+    #expect(try await response.body?.allBytes() == Self.entry.bytes)
+  }
+
   @Test func aRangeItCannotSatisfyIsANetworkError() async {
     #expect(await Self.fetch(range: "bytes=11-", entry: Self.entry).isNetworkError)
     #expect(await Self.fetch(range: "bytes=1-2,4-5", entry: Self.entry).isNetworkError)

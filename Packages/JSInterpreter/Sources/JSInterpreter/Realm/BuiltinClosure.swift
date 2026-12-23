@@ -36,6 +36,8 @@ enum BuiltinClosure: Hashable {
   case promiseValueThunk
   case proxyCall
   case proxyRevoke
+  case shadowRealmImportFulfilled
+  case shadowRealmWrappedCall
 
   var body: HostFunction {
     switch self {
@@ -69,6 +71,8 @@ enum BuiltinClosure: Hashable {
     case .promiseValueThunk: JSRuntime.promiseValueThunk
     case .proxyCall: JSRuntime.proxyCall
     case .proxyRevoke: JSRuntime.proxyRevoke
+    case .shadowRealmImportFulfilled: JSRuntime.shadowRealmImportFulfilled
+    case .shadowRealmWrappedCall: JSRuntime.shadowRealmWrappedCall
     }
   }
 }

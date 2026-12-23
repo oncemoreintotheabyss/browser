@@ -69,6 +69,7 @@ enum Intrinsic: Hashable {
   case regExpStringIteratorPrototype
   case setIteratorPrototype
   case setPrototype
+  case shadowRealmPrototype
   case sharedArrayBufferConstructor
   case sharedArrayBufferPrototype
   case suppressedErrorPrototype
@@ -173,6 +174,7 @@ extension JSRuntime {
     installDisposableStackBuiltins(&context)
     installAsyncDisposableStackBuiltins(&context)
     installTemporalBuiltins(&context)
+    installShadowRealmBuiltins(&context)
   }
 
   /// Adds a host function to the table and returns its number.

@@ -46,6 +46,7 @@ What exists:
 - `Date` with [[DateValue]], `now`, `parse`, `UTC`, every getter and setter in local time and UTC, Annex B's `getYear` and `setYear`, the string forms (`toString`, `toDateString`, `toTimeString`, `toISOString`, `toUTCString` and Annex B's `toGMTString`, and the `toLocale` forms, which have no locale until Intl), `toJSON`, and @@toPrimitive.
 - `Temporal` in `Builtins/Temporal/`: `Duration`, `Instant`, `Now`, `PlainDate`, `PlainDateTime`, `PlainMonthDay`, `PlainTime`, `PlainYearMonth`, and `ZonedDateTime`, in the ISO 8601 calendar only, with UTC and offset time zones computed here and named ones from Foundation's `TimeZone`.
   `getTimeZoneTransition` of a named zone other than UTC throws a "not supported yet" Error (#2347).
+- `ShadowRealm` with `evaluate` and `importValue`: each instance is a realm of its own from `addRealm()`, and wrapped functions (`Builtins/WrappedFunction.swift`) are host functions whose data is their target.
 - `BigInt` on JSNumerics' `BigInteger`: the constructor, `asIntN`, `asUintN`, the prototype's `toLocaleString`, `toString`, and `valueOf`, BigInt objects with [[BigIntData]], every operator with the mixed-type TypeError, ToBigInt, and BigInts in comparisons, equality, `Number()`, and `JSON.stringify`.
 - `Math`, every function and constant, `sumPrecise` included (an exact two's complement sum in units of 2^-1074, rounded once).
 - `JSON.parse` (with a reviver, given each primitive's source text), `JSON.stringify`, `JSON.rawJSON`, and `JSON.isRawJSON`.

@@ -32,11 +32,12 @@ What exists:
   Its bytes are JSHeap's `ArrayBufferData`.
   The immutable ArrayBuffer proposal's `immutable`, `sliceToImmutable`, and `transferToImmutable`, with the TypeError every writer (typed array methods in write mode, `set`, `setFromBase64`, `setFromHex`, DataView setters, `transfer`, detaching) throws on an immutable buffer.
 - `SharedArrayBuffer`, growable, with @@species, `grow`, `slice`, and the `byteLength`, `growable`, and `maxByteLength` accessors.
-  With one agent its block is an ordinary `ArrayBufferData` marked `isShared`; typed arrays and DataView take it like any buffer.
+  Its block is JSHeap's `SharedDataBlock`, which another agent's runtime on another thread can hold too; typed arrays and DataView take it like any buffer.
 - `Atomics` with `add`, `and`, `compareExchange`, `exchange`, `isLockFree`, `load`, `notify`, `or`, `pause`, `store`, `sub`, `wait`, `waitAsync`, and `xor` on integer typed arrays, over shared or unshared buffers.
-  With one agent, `wait` sleeps out its timeout (see the decisions on blocking), and `notify` finds only `waitAsync`'s waiters, whose promises it fulfills at once rather than in a job.
+  The waiter lists are in the block: `wait` suspends the thread until any agent's `notify` or the timeout, for ever with no timeout (see the decisions on blocking).
+  `notify` fulfills this agent's `waitAsync` promises at once rather than in a job; another agent's are fulfilled when that agent next runs its timeout jobs (`runDueTimeoutJobs`), which its host does while `isWaitingAsync`.
   A `waitAsync` timeout is a timeout job, which settles the promise with "timed-out" when the host runs it.
-  With one agent a plain read and write of the block is atomic.
+  A plain read or write of a shared block, and each read-modify-write, is one critical section of the block.
 - `%TypedArray%` with `from`, `of`, and @@species, every method and accessor of %TypedArray%.prototype, and the twelve constructors from `Int8Array` to `BigUint64Array` (`Float16Array` included), over fixed-length, length-tracking, and out-of-bounds views.
   Elements are JSHeap's TypedArray exotic objects.
   Mixing a BigInt and a Number typed array (constructing one from the other, `set`, a species of the other kind) is a TypeError.
@@ -94,7 +95,9 @@ Consumed: `Packages/Infra/` (the scalar value string check and convert, for `isW
 
 test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and `test/staging`, pinned to JSParser's commit, are fetched by `script/bootstrap` into `Suites/test262` with the `harness` folder.
 `test/intl402` and `test/staging` are read from their front matter and every run is reported as skipped (see Decisions); the other three run.
-`Tests/JSInterpreterTests/Test262Tests.swift` runs every test file in every mode its front matter asks for (`sloppy`, `strict` with `"use strict";` in front, or `module`), each in a fresh runtime, with `assert.js`, `sta.js`, and the test's includes run first as scripts of their own (none for a `raw` test), and `$262` with `global`, `gc`, `evalScript`, `createRealm`, `detachArrayBuffer`, and of `agent` only what one agent can do (`monotonicNow`, `sleep`, an empty `getReport`), with a global `setTimeout` on the runtime's timeout jobs, which a run goes on running for up to two seconds after its script ends.
+`Tests/JSInterpreterTests/Test262Tests.swift` runs every test file in every mode its front matter asks for (`sloppy`, `strict` with `"use strict";` in front, or `module`), each in a fresh runtime, with `assert.js`, `sta.js`, and the test's includes run first as scripts of their own (none for a `raw` test), and `$262` with `global`, `gc`, `evalScript`, `createRealm`, `detachArrayBuffer`, and `agent` (`start`, `broadcast`, `getReport`, `sleep`, `monotonicNow`), with a global `setTimeout` on the runtime's timeout jobs, which a run goes on running for up to two seconds after its script ends.
+  `$262.agent.start` runs its script in a runtime of its own on a thread of its own (`Test262AgentThread`), whose `$262.agent` has `receiveBroadcast`, `report`, `leaving`, `sleep`, and `monotonicNow`; `broadcast` hands each agent a SharedArrayBuffer over the same block.
+  Every wait between agents gives up after twenty seconds, so a test whose agents never answer fails rather than hanging.
 
 - A test with `negative: phase: parse` passes if parsing throws a SyntaxError.
   One with `phase: runtime` passes if it throws an error whose constructor's `name` is the expected type.

@@ -38,8 +38,9 @@ extension JSRuntime {
     let expected = try runtime.atomicOperandBits(runtime.argument(call, 2), typedArray)
     let replacement = try runtime.atomicOperandBits(runtime.argument(call, 3), typedArray)
     try runtime.revalidateAtomicAccess(typedArray, byteIndex)
-    let old = runtime.atomicLoadBits(typedArray, byteIndex)
-    if old == expected { runtime.atomicStoreBits(typedArray, byteIndex, replacement) }
+    let old = runtime.atomicUpdateBits(typedArray, byteIndex) {
+      $0 == expected ? replacement : $0
+    }
     return runtime.heap.typedArrayValue(ofBits: old, runtime.elementType(of: typedArray))
   }
 

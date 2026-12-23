@@ -15,23 +15,35 @@ extension JSRuntime {
     let (typedArray, byteIndex) = try runtime.validateWait(call, "Atomics.waitAsync")
     let expected = try runtime.atomicOperandBits(runtime.argument(call, 2), typedArray)
     let milliseconds = try runtime.waitTimeout(runtime.argument(call, 3))
-    if runtime.atomicLoadBits(typedArray, byteIndex) != expected {
-      return try runtime.waitResult(isAsync: false, .string(runtime.heap.makeString("not-equal")))
+    guard let view = runtime.heap.typedArrayView(of: typedArray),
+      let block = runtime.heap.arrayBufferData(of: view.buffer)?.sharedBlock
+    else { return .undefined }
+    let waiter = SharedWaiter(byteIndex: byteIndex)
+    let immediate = block.withCriticalSection { section -> String? in
+      if view.elementType.loadBits(from: section.bytes, at: byteIndex) != expected {
+        return "not-equal"
+      }
+      if milliseconds == 0 { return "timed-out" }
+      section.waiters.append(waiter)
+      return nil
     }
-    if milliseconds == 0 {
-      return try runtime.waitResult(isAsync: false, .string(runtime.heap.makeString("timed-out")))
-    }
-    guard let buffer = runtime.heap.typedArrayView(of: typedArray)?.buffer else {
-      return .undefined
+    if let immediate {
+      return try runtime.waitResult(isAsync: false, .string(runtime.heap.makeString(immediate)))
     }
     let promise = runtime.makePromise(prototype: runtime.currentRealm[.promisePrototype])
     runtime.atomicsWaiters.append(
       AtomicsWaiter(
-        buffer: runtime.heap.makePersistentRoot(.object(buffer)),
-        byteIndex: byteIndex,
+        shared: waiter,
+        block: block,
         promise: runtime.heap.makePersistentRoot(.object(promise)),
         deadline: runtime.timeoutDeadline(afterMilliseconds: milliseconds)))
     return try runtime.waitResult(isAsync: true, .object(promise))
+  }
+
+  /// Whether an `Atomics.waitAsync` promise of this agent is still waiting
+  /// for a notify, which another agent may send, or for its timeout.
+  public var isWaitingAsync: Bool {
+    !atomicsWaiters.isEmpty
   }
 
   /// DoWait's result object in async mode: `async` and `value`.
@@ -47,35 +59,66 @@ extension JSRuntime {
   }
 
   /// RemoveWaiters and NotifyWaiter: takes up to `limit` waiters on the
-  /// location from its list, oldest first, and fulfills each one's promise
-  /// with "ok" at once (the runtime has no generic jobs to do it in).
-  /// Returns how many it took.
+  /// location from the block's list, oldest first and of any agent, marks
+  /// them notified, and wakes the agents suspended in `Atomics.wait`. This
+  /// agent's own `Atomics.waitAsync` promises are fulfilled with "ok" at
+  /// once; another agent's when it next runs its timeout jobs. Returns how
+  /// many it took.
   ///
   /// ECMA-262 section 25.4.3.12: <https://tc39.es/ecma262/#sec-removewaiters>
-  mutating func notifyWaiters(on buffer: JSObject, at byteIndex: Int, limit: Double) -> Int {
-    var woken: [AtomicsWaiter] = []
+  mutating func notifyWaiters(in block: SharedDataBlock, at byteIndex: Int, limit: Double)
+    -> Int
+  {
+    let woken = block.withCriticalSection { section in
+      var woken: [SharedWaiter] = []
+      var waiting: [SharedWaiter] = []
+      for waiter in section.waiters {
+        if waiter.byteIndex == byteIndex, Double(woken.count) < limit {
+          waiter.isNotified = true
+          woken.append(waiter)
+        } else {
+          waiting.append(waiter)
+        }
+      }
+      section.waiters = waiting
+      section.wakeWaiters()
+      return woken
+    }
+    let mine = atomicsWaiters.filter { waiter in woken.contains { $0 === waiter.shared } }
+    atomicsWaiters.removeAll { waiter in woken.contains { $0 === waiter.shared } }
+    settle(mine, "ok")
+    return woken.count
+  }
+
+  /// The jobs NotifyWaiter queued in this agent from other agents, and the
+  /// timeout jobs of `Atomics.waitAsync` due by `now`: a waiter another
+  /// agent notified is fulfilled with "ok"; one still in its list when its
+  /// timeout is due leaves it and is fulfilled with "timed-out".
+  ///
+  /// ECMA-262 section 25.4.3.14: <https://tc39.es/ecma262/#sec-dowait>
+  mutating func timeOutWaiters(dueBy now: ContinuousClock.Instant) {
+    var notified: [AtomicsWaiter] = []
+    var timedOut: [AtomicsWaiter] = []
     var waiting: [AtomicsWaiter] = []
     for waiter in atomicsWaiters {
-      let isHere = waiter.byteIndex == byteIndex && heap.value(of: waiter.buffer).object == buffer
-      if isHere, Double(woken.count) < limit {
-        woken.append(waiter)
+      let isDue = waiter.deadline.map { $0 <= now } ?? false
+      let isNotified = waiter.block.withCriticalSection { section in
+        if !waiter.shared.isNotified, isDue {
+          section.waiters.removeAll { $0 === waiter.shared }
+        }
+        return waiter.shared.isNotified
+      }
+      if isNotified {
+        notified.append(waiter)
+      } else if isDue {
+        timedOut.append(waiter)
       } else {
         waiting.append(waiter)
       }
     }
     atomicsWaiters = waiting
-    settle(woken, "ok")
-    return woken.count
-  }
-
-  /// The timeout jobs of `Atomics.waitAsync` due by `now`: each waiter
-  /// still in its list leaves it, its promise fulfilled with "timed-out".
-  ///
-  /// ECMA-262 section 25.4.3.14: <https://tc39.es/ecma262/#sec-dowait>
-  mutating func timeOutWaiters(dueBy now: ContinuousClock.Instant) {
-    let due = atomicsWaiters.filter { $0.deadline.map { $0 <= now } ?? false }
-    atomicsWaiters.removeAll { $0.deadline.map { $0 <= now } ?? false }
-    settle(due, "timed-out")
+    settle(notified, "ok")
+    settle(timedOut, "timed-out")
   }
 
   /// Fulfills the waiters' promises with `result` and lets go of them.
@@ -84,7 +127,6 @@ extension JSRuntime {
       if let promise = heap.value(of: waiter.promise).object {
         fulfillPromise(promise, .string(heap.makeString(result)))
       }
-      heap.releasePersistentRoot(waiter.buffer)
       heap.releasePersistentRoot(waiter.promise)
     }
   }

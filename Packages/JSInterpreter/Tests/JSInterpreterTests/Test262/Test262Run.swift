@@ -13,6 +13,8 @@ struct Test262Run {
   /// The test file's path: a Module's key, which the `_FIXTURE.js` files
   /// it imports are found beside.
   var path = ""
+  /// The agents the test starts with `$262.agent.start`.
+  let agents = Test262AgentGroup()
 
   /// A run that does not finish within this many loop iterations and calls
   /// is a failure, not a hang.
@@ -29,7 +31,7 @@ struct Test262Run {
     runtime.stepLimit = Self.stepLimit
     let log = OutputLog()
     runtime.output = { log.lines.append($0) }
-    Test262Host.install(in: &runtime)
+    Test262Host.install(in: &runtime, group: agents)
     for file in metadata.harness {
       guard let code = Test262Harness.code(for: file) else { return "\(file) does not compile" }
       do { _ = try runtime.run(code) } catch {
@@ -72,7 +74,10 @@ struct Test262Run {
   func finish(_ runtime: inout JSRuntime, log: OutputLog) -> String? {
     do {
       try runtime.runPendingJobs()
-      try Test262Agent.runTimeoutJobs(&runtime)
+      // A test with agents may wait on their reports for longer.
+      let limit =
+        agents.hasStarted ? .seconds(Test262AgentGroup.patience) : Test262Agent.timeoutJobLimit
+      try Test262Agent.runTimeoutJobs(&runtime, for: limit)
     } catch {
       return "a promise job threw \(Self.describe(error.value, in: &runtime))"
     }
@@ -121,11 +126,13 @@ enum Test262Harness {
 
 /// The host-defined `$262` object (INTERPRETING.md), as far as the engine
 /// can support it: `global`, `gc`, `evalScript`, `createRealm`,
-/// `detachArrayBuffer`, and part of `agent` (`Test262Agent`).
+/// `detachArrayBuffer`, and `agent` (`Test262Agent`).
 enum Test262Host {
   /// Defines `$262` on the realm's global object and returns it.
   @discardableResult
-  static func install(in runtime: inout JSRuntime, realm: Int = 0) -> JSObject {
+  static func install(
+    in runtime: inout JSRuntime, realm: Int = 0, group: Test262AgentGroup = Test262AgentGroup()
+  ) -> JSObject {
     let host = runtime.makePlainObject(realm: realm)
     let global = runtime.globalObject(realm: realm)
     runtime.defineProperty("$262", .object(host), on: global)
@@ -140,14 +147,14 @@ enum Test262Host {
     }
     runtime.defineFunction("createRealm", length: 0, on: host, realm: realm) {
       runtime, _ throws(JSThrow) in
-      .object(install(in: &runtime, realm: runtime.addRealm()))
+      .object(install(in: &runtime, realm: runtime.addRealm(), group: group))
     }
     runtime.defineFunction("detachArrayBuffer", length: 1, on: host, realm: realm) {
       runtime, call throws(JSThrow) in
       try runtime.detachArrayBuffer(runtime.argument(call, 0))
       return .null
     }
-    Test262Agent.install(on: host, in: &runtime, realm: realm)
+    Test262Agent.install(on: host, in: &runtime, realm: realm, group: group)
     return host
   }
 

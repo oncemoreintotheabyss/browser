@@ -2,8 +2,8 @@ import JSHeap
 import JSNumerics
 
 /// The abstract operations of the Atomics object (ECMA-262 section
-/// 25.4.3). There is one agent, so a plain read or write of the buffer is
-/// already atomic.
+/// 25.4.3). A plain read or write of a shared buffer's bytes is one
+/// critical section of its block; a read-modify-write takes one too.
 extension JSRuntime {
   /// ValidateIntegerTypedArray ( typedArray, waitable ): the typed array,
   /// or a TypeError unless it is in bounds and its elements are integers
@@ -110,6 +110,30 @@ extension JSRuntime {
     }
   }
 
+  /// Replaces the bits of the element at `byteIndex` with `update(old)` and
+  /// returns the old bits, in one critical section of a shared buffer's
+  /// block, so no other agent's access comes between the read and the
+  /// write.
+  mutating func atomicUpdateBits(
+    _ typedArray: JSObject, _ byteIndex: Int, _ update: (UInt64) -> UInt64
+  ) -> UInt64 {
+    guard let view = heap.typedArrayView(of: typedArray) else { return 0 }
+    let type = view.elementType
+    func readModifyWrite(_ bytes: inout [UInt8]) -> UInt64 {
+      let old = type.loadBits(from: bytes, at: byteIndex)
+      type.storeBits(update(old), into: &bytes, at: byteIndex)
+      return old
+    }
+    if let block = heap.arrayBufferData(of: view.buffer)?.sharedBlock {
+      return block.withCriticalSection { section in readModifyWrite(&section.bytes) }
+    }
+    let old = heap.withArrayBufferData(of: view.buffer) { data -> UInt64 in
+      guard data.bytes != nil else { return 0 }
+      return readModifyWrite(&data.bytes!)
+    }
+    return old ?? 0
+  }
+
   /// AtomicReadModifyWrite ( typedArray, index, value, op ): writes
   /// `combine(old, operand)` and returns the old value.
   ///
@@ -123,8 +147,7 @@ extension JSRuntime {
         runtime.argument(call, 0), runtime.argument(call, 1), method, forWriting: true)
       let operand = try runtime.atomicOperandBits(runtime.argument(call, 2), typedArray)
       try runtime.revalidateAtomicAccess(typedArray, byteIndex)
-      let old = runtime.atomicLoadBits(typedArray, byteIndex)
-      runtime.atomicStoreBits(typedArray, byteIndex, combine(old, operand))
+      let old = runtime.atomicUpdateBits(typedArray, byteIndex) { combine($0, operand) }
       return runtime.heap.typedArrayValue(ofBits: old, runtime.elementType(of: typedArray))
     }
   }

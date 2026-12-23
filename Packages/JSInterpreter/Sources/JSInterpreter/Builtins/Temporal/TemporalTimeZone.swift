@@ -48,6 +48,15 @@ enum TemporalTimeZone: Equatable {
     }
   }
 
+  /// GetISODateTimeFor: the date and time of day in the zone at an exact
+  /// time.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-getisodatetimefor>
+  func dateTime(at epochNanoseconds: Int128) -> ISODateTime {
+    let epoch = ISODateTime(date: ISODate(year: 1970, month: 1, day: 1))
+    return epoch.adding(nanoseconds: epochNanoseconds + offsetNanoseconds(at: epochNanoseconds))
+  }
+
   /// FormatUTCOffsetNanoseconds to the minute, as "+01:00": the offset
   /// rounded half away from zero to whole minutes
   /// (FormatDateTimeUTCOffsetRounded).

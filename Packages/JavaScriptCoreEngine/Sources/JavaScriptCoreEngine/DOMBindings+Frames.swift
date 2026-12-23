@@ -79,8 +79,20 @@ extension DOMBindings {
         guard let self, childWindows.isCurrent(number, of: element) else { return }
         childWindows.endNavigation(of: element)
         fireFrameLoad(at: element)
-      })
+      },
+      sandboxesOrigin: sandboxesOrigin(element))
     frames.loadFrame(source, navigation: navigation)
+  }
+
+  /// Whether the iframe's `sandbox` attribute sets the sandboxed origin browsing context
+  /// flag: it is there, and its tokens do not include `allow-same-origin`, compared ASCII
+  /// case-insensitively.
+  ///
+  /// https://html.spec.whatwg.org/multipage/browsers.html#parse-a-sandboxing-directive
+  private func sandboxesOrigin(_ element: NodeID) -> Bool {
+    guard let sandbox = host.tree.dom.attribute("sandbox", of: element) else { return false }
+    let tokens = sandbox.split { " \t\n\r\u{0C}".contains($0) }
+    return !tokens.contains { $0.lowercased() == "allow-same-origin" }
   }
 
   /// The iframe's `srcdoc`, or its `src` resolved against its document's base URL: about:blank

@@ -93,6 +93,15 @@ import Testing
     #expect(page.messages.last == "child https://example.org/dir/child.html true true null true 1")
   }
 
+  @Test func aSandboxWithoutAllowSameOriginSandboxesTheNavigationsOrigin() throws {
+    let frames = ManualFrames()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), frames: frames, url: "https://example.org/dir/page.html")
+    try page.run("frame-sandbox.js")
+
+    #expect(frames.navigations.map(\.sandboxesOrigin) == [false, true, false, true])
+  }
+
   @Test func aNavigationUnloadsTheDocumentItReplacesInnermostFirst() throws {
     let frames = ManualFrames()
     let page = DocumentPage(

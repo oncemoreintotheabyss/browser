@@ -1,2 +1,56 @@
-calc(1px * progress(abs(10%), (10% - 10%), 100% / 10)) is 1px as <length>
-calc(1px * progress(no-clamp abs(10%), (10% - 10%), 100% / 10)) is 1px as <length>
+'calc(0.5 * progress(-100px, 0px, 100px))' as a computed value should serialize as '0'.
+'calc(0.5 * progress(-100px, 0px, 100px))' as a specified value should serialize as 'calc(0)'.
+'calc(0.5 * progress(100px, 0px, 100px))' as a computed value should serialize as '0.5'.
+'calc(0.5 * progress(100px, 0px, 100px))' as a specified value should serialize as 'calc(0.5)'.
+'calc(0.5 * progress(200px, 0px, 100px))' as a computed value should serialize as '0.5'.
+'calc(0.5 * progress(200px, 0px, 100px))' as a specified value should serialize as 'calc(0.5)'.
+'calc(0.5 * progress(no-clamp -100px, 0px, 100px))' as a specified value should serialize as 'calc(-0.5)'.
+'calc(0.5 * progress(no-clamp 100px, 0px, 100px))' as a computed value should serialize as '0.5'.
+'calc(0.5 * progress(no-clamp 100px, 0px, 100px))' as a specified value should serialize as 'calc(0.5)'.
+'calc(0.5 * progress(no-clamp 200px, 0px, 100px))' as a specified value should serialize as 'calc(1)'.
+'calc(1px * progress(abs(10%), (10% - 10%), 100% / 10))' as a computed value should serialize as '1px'.
+'calc(1px * progress(no-clamp abs(10%), (10% - 10%), 100% / 10))' as a computed value should serialize as '1px'.
+'calc(50px * progress(100px, 0px, 100px))' as a specified value should serialize as 'calc(50px)'.
+'calc(50px * progress(no-clamp 100px, 0px, 100px))' as a specified value should serialize as 'calc(50px)'.
+'progress(0rad, 1rad, 1rad)' as a specified value should serialize as 'calc(0)'.
+'progress(1%, (10% - 10%), 100%)' as a computed value should serialize as '0.01'.
+'progress(1%, (10% - 10%), 100%)' as a specified value should serialize as 'calc(0.01)'.
+'progress(100px, (10px - 10px), 100px)' as a specified value should serialize as 'calc(1)'.
+'progress(100px, 0px, 100px)' as a specified value should serialize as 'calc(1)'.
+'progress(10em, 0px, 10em)' as a specified value should serialize as 'progress(10em, 0px, 10em)'.
+'progress(10em, 0px, 10rem)' as a specified value should serialize as 'progress(10em, 0px, 10rem)'.
+'progress(1rad, 1rad, 1rad)' as a specified value should serialize as 'calc(0)'.
+'progress(2rad, 1rad, 1rad)' as a specified value should serialize as 'calc(0)'.
+'progress(no-clamp 0rad, 1rad, 1rad)' as a specified value should serialize as 'calc(-infinity)'.
+'progress(no-clamp 1%, (10% - 10%), 100%)' as a computed value should serialize as '0.01'.
+'progress(no-clamp 1%, (10% - 10%), 100%)' as a specified value should serialize as 'calc(0.01)'.
+'progress(no-clamp 100px, (10px - 10px), 100px)' as a specified value should serialize as 'calc(1)'.
+'progress(no-clamp 100px, 0px, 100px)' as a specified value should serialize as 'calc(1)'.
+'progress(no-clamp 10em, 0px, 10em)' as a specified value should serialize as 'progress(no-clamp 10em, 0px, 10em)'.
+'progress(no-clamp 10em, 0px, 10rem)' as a specified value should serialize as 'progress(no-clamp 10em, 0px, 10rem)'.
+'progress(no-clamp 1rad, 1rad, 1rad)' as a specified value should serialize as 'calc(0)'.
+'progress(no-clamp 2rad, 1rad, 1rad)' as a specified value should serialize as 'calc(infinity)'.
+'scale(calc(0.5 * progress(-100px, 0px, 100px)))' as a computed value should serialize as 'matrix(0, 0, 0, 0, 0, 0)'.
+'scale(calc(0.5 * progress(-100px, 0px, 100px)))' as a specified value should serialize as 'scale(calc(0))'.
+'scale(calc(0.5 * progress(100px, 0px, 100px)))' as a computed value should serialize as 'matrix(0.5, 0, 0, 0.5, 0, 0)'.
+'scale(calc(0.5 * progress(100px, 0px, 100px)))' as a specified value should serialize as 'scale(calc(0.5))'.
+'scale(calc(0.5 * progress(200px, 0px, 100px)))' as a computed value should serialize as 'matrix(0.5, 0, 0, 0.5, 0, 0)'.
+'scale(calc(0.5 * progress(200px, 0px, 100px)))' as a specified value should serialize as 'scale(calc(0.5))'.
+'scale(calc(0.5 * progress(no-clamp 100px, 0px, 100px)))' as a computed value should serialize as 'matrix(0.5, 0, 0, 0.5, 0, 0)'.
+'scale(calc(0.5 * progress(no-clamp 100px, 0px, 100px)))' as a specified value should serialize as 'scale(calc(0.5))'.
+'scale(progress(1%, (10% - 10%), 100%))' as a computed value should serialize as 'matrix(0.01, 0, 0, 0.01, 0, 0)'.
+'scale(progress(1%, (10% - 10%), 100%))' as a specified value should serialize as 'scale(calc(0.01))'.
+'scale(progress(100px, (10px - 10px), 100px))' as a computed value should serialize as 'matrix(1, 0, 0, 1, 0, 0)'.
+'scale(progress(100px, (10px - 10px), 100px))' as a specified value should serialize as 'scale(calc(1))'.
+'scale(progress(100px, 0px, 100px))' as a computed value should serialize as 'matrix(1, 0, 0, 1, 0, 0)'.
+'scale(progress(100px, 0px, 100px))' as a specified value should serialize as 'scale(calc(1))'.
+'scale(progress(10em, 0px, 10em))' as a computed value should serialize as 'matrix(1, 0, 0, 1, 0, 0)'.
+'scale(progress(10em, 0px, 10rem))' as a computed value should serialize as 'matrix(1, 0, 0, 1, 0, 0)'.
+'scale(progress(no-clamp 1%, (10% - 10%), 100%))' as a computed value should serialize as 'matrix(0.01, 0, 0, 0.01, 0, 0)'.
+'scale(progress(no-clamp 1%, (10% - 10%), 100%))' as a specified value should serialize as 'scale(calc(0.01))'.
+'scale(progress(no-clamp 100px, (10px - 10px), 100px))' as a computed value should serialize as 'matrix(1, 0, 0, 1, 0, 0)'.
+'scale(progress(no-clamp 100px, (10px - 10px), 100px))' as a specified value should serialize as 'scale(calc(1))'.
+'scale(progress(no-clamp 100px, 0px, 100px))' as a computed value should serialize as 'matrix(1, 0, 0, 1, 0, 0)'.
+'scale(progress(no-clamp 100px, 0px, 100px))' as a specified value should serialize as 'scale(calc(1))'.
+'scale(progress(no-clamp 10em, 0px, 10em))' as a computed value should serialize as 'matrix(1, 0, 0, 1, 0, 0)'.
+'scale(progress(no-clamp 10em, 0px, 10rem))' as a computed value should serialize as 'matrix(1, 0, 0, 1, 0, 0)'.

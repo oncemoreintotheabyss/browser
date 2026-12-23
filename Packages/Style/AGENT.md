@@ -97,6 +97,7 @@ The other files of the folder are reftests, use the CSSOM, or need `@import`; `r
 Each case is checked on the file's own page with its declaration as `#target`'s `style` attribute: a length as `margin-left` (percentages resolved against the nearest ancestor width in pixels, as layout would), a number or other dimension as `margin-left: calc((value) / 1unit * 1px)`, an integer as `z-index`; equal to six significant digits, as a browser serializes.
 `testComputedValueGreaterOrLowerThan` passes when the value resolves to at least a million, or at most minus a million.
 The `-serialize` files' `test_computed_serialization` and `test_used_serialization` calls are read too (`SerializationCallReader`), written out or through a wrapper by its parameter names, when the expected value is a plain number, percentage, or dimension and the property is one the page can carry; their specified checks need `element.style` and are not ported.
+A `-serialize` file that passes some subtests run whole is in `ComputedStylePageTests` instead, which checks its specified values through `element.style` too; a file is in one list, never both.
 Invalid cases use the property itself when `Style` has it, or one with the same grammar.
 The failures are percentages inside the trigonometric and exponential functions (see Decisions), a script that changes the container's font size between cases, and `-0` read as 0⁻ (see Decisions).
 `script/bootstrap` also fetches `css/css-values`, `css/css-color`, and `css/support`.

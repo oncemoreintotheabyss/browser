@@ -2,18 +2,18 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 2,
+  "expectedFailures" : 56,
   "name" : "wpt css-values",
   "package" : "Style",
-  "passing" : 0,
+  "passing" : 12,
   "path" : "css/css-values/progress-serialize.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 66
+
   },
-  "skipped" : 66,
+  "skipped" : 0,
   "spec" : "css-values-4",
   "suite" : "wpt",
-  "total" : 2,
+  "total" : 68,
   "upstreamTotal" : 68
 }

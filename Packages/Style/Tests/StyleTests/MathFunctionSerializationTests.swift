@@ -1,0 +1,73 @@
+import CSSParser
+import Style
+import Testing
+
+/// `MathFunctionSerialization`: a math function as a specified value, simplified (CSS Values 4,
+/// section 10.10.1) and serialized (section 10.13). The cases come from web-platform-tests'
+/// `css/css-values` serialize files.
+struct MathFunctionSerializationTests {
+  @Test(arguments: [
+    ("calc(1 * NaN)", "calc(NaN)"),
+    ("calc(1 * infinity / infinity)", "calc(NaN)"),
+    ("calc(1 * -infinity * -infinity)", "calc(infinity)"),
+    ("calc(1 * 1/infinity)", "calc(0)"),
+    ("calc(1 * min(inFInity*4, 0))", "calc(0)"),
+    ("calc(1 * clamp(-inFinity, infinity, 10))", "calc(10)"),
+    ("calc(infinity * 1px)", "calc(infinity * 1px)"),
+    ("calc(-infinity * 1deg)", "calc(-infinity * 1deg)"),
+    ("calc(NaN * 1%)", "calc(NaN * 1%)"),
+  ])
+  func infinitiesAndNaNAreKeywords(_ value: String, _ expected: String) {
+    #expect(serialization(value) == expected)
+  }
+
+  @Test(arguments: [
+    ("clamp(1px, 2px, 3px)", "calc(2px)"),
+    ("calc(clamp(1px, 2px, clamp(2px, 3px, 4px)))", "calc(2px)"),
+    ("clamp(10px, 35px /*foo*/, 30px)", "calc(30px)"),
+    ("calc(1in)", "calc(96px)"),
+    ("calc(2 * 1px + 3px)", "calc(5px)"),
+    ("min(1turn, 10deg)", "calc(10deg)"),
+    ("calc(10% + 20%)", "calc(30%)"),
+    ("calc(110px / 10px * 1px)", "calc(11px)"),
+    ("calc(1s + 500ms)", "calc(1.5s)"),
+  ])
+  func valuesThatCanBeComputedAreComputed(_ value: String, _ expected: String) {
+    #expect(serialization(value) == expected)
+  }
+
+  @Test(arguments: [
+    ("calc(1vh + 2px + 3%)", "calc(3% + 2px + 1vh)"),
+    ("calc(5px + 6em + 1vh)", "calc(6em + 5px + 1vh)"),
+    ("calc(-8px + 9em + 1vh)", "calc(9em - 8px + 1vh)"),
+    ("calc(1px + 2em + 3px)", "calc(2em + 4px)"),
+    ("calc(2 * (1em + 1px))", "calc(2em + 2px)"),
+    ("calc(3 * 2em)", "calc(6em)"),
+  ])
+  func sumsCombineTheirUnitsAndSortThem(_ value: String, _ expected: String) {
+    #expect(serialization(value) == expected)
+  }
+
+  @Test(arguments: [
+    ("min(1em, 10px)", "min(1em, 10px)"),
+    ("calc(min(1em, 10px))", "min(1em, 10px)"),
+    ("max(1em, 1px, 2px)", "max(1em, 2px)"),
+    ("clamp(1em, 2px, 3px)", "clamp(1em, 2px, 3px)"),
+    ("clamp(none, 1em, 3px)", "clamp(none, 1em, 3px)"),
+    ("calc(min(1em, 10px) / 2)", "calc(0.5 * min(1em, 10px))"),
+    ("calc(10px - min(1em, 10px))", "calc(10px - min(1em, 10px))"),
+  ])
+  func functionsThatCannotBeComputedStay(_ value: String, _ expected: String) {
+    #expect(serialization(value) == expected)
+  }
+
+  @Test func aValueThatIsNotAMathFunctionHasNoSerialization() {
+    #expect(serialization("10px") == nil)
+    #expect(serialization("calc(1px + )") == nil)
+  }
+
+  private func serialization(_ text: String) -> String? {
+    var parser = CSSSyntaxParser(text)
+    return parser.parseComponentValue().flatMap { MathFunctionSerialization.specifiedValue(of: $0) }
+  }
+}

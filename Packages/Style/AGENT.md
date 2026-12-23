@@ -39,6 +39,7 @@ Exposed:
 - `InteractionState` (hovered, active, and focused elements, `isFocusVisible`, and the target) and its `elementStates(in:)`, the `states` to style with.
   `RuleSet.usesState(_:)`: whether any rule depends on a state, so an embedder can skip restyling when none does.
 - `ComputedValueSerialization`: computed values as CSS text, per property, and the properties that differ from their initial values.
+- `MathFunctionSerialization.specifiedValue(of:)`: a math function as a specified value, its calculation tree simplified (absolute lengths in pixels, what one unit can compute computed, a sum's terms of one unit added and sorted) and serialized as CSS Values 4, sections 10.10.1 and 10.13, say; nil when it is not a valid math function.
 - `ColorSerialization.serialization(of:)`: a `<color>` component value as CSS Color 4, section 15, serializes its declared value, in its own space before gamut mapping; nil when it is not a color or is known only when computed (`currentcolor`, `light-dark()`).
 - `FontMetrics`: the font metrics font-relative units use, as multiples of the font size, and `FontMetrics.fallback`.
 
@@ -87,7 +88,7 @@ They add up with the other `css/selectors` rows (`WPTRow.selectorsInvalidation`)
 
 **Pages of the other directories that check the cascade and computed values run the same way.** `ComputedStylePageTests` runs the `css-cascade`, `css-color`, `css-contain`, and `css-values` files it lists through `WPTTestharness`, each reported to its directory's row.
 A file is listed when its page runs and its passes test something `Style` does; a file whose subtests would pass only because a feature is missing (a custom property or an unsupported function reading as empty, an `@scope` rule that never applies, an invalid value rejected only because its function is unknown, as in `progress-invalid.html`) waits for the feature.
-Their `element.style` and `CSS.supports()` are answered by `PageStyleDeclarations`, over `DeclarationParser`: Style has no serializer of specified values, so a declaration keeps the text it was written with, and a check of a specified value passes only where that text is already canonical.
+Their `element.style` and `CSS.supports()` are answered by `PageStyleDeclarations`, over `DeclarationParser`: a value that is one math function is written by `MathFunctionSerialization`; Style has no serializer of the other specified values (#2084), so any other declaration keeps the text it was written with, and a check of its specified value passes only where that text is already canonical.
 
 **web-platform-tests' cascade layer files that keep their cases as data are run too.** `CascadeLayerTests` reads the `testCases` array of `css/css-cascade/layer-basic.html`, `layer-important.html`, and `layer-vs-inline-style.html` (`ScriptObjectList`, a reader of arrays of string-valued objects), adds each case's stylesheet (and `style` attribute) to the page, and checks the color the file checks; same ratchet.
 The other files of the folder are reftests, use the CSSOM, or need `@import`; `revert-layer-001`, `002`, `003`, `005`, and `006.html` are ported by hand into `Tests/Fixtures/Documents/wpt-revert-layer.html` (citing the commit), and the specification's examples into `cascade.html`.

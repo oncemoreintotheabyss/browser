@@ -99,8 +99,9 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
 
   /// The declarations `declaration` gives, its value as `value`, each remembered with the
   /// shorthand it came from.
-  private func parse(_ declaration: CSSDeclaration, value: String) -> [StyleDeclaration] {
+  private func parse(_ declaration: CSSDeclaration, value authored: String) -> [StyleDeclaration] {
     let longhands = DeclarationParser.parse(declaration)
+    let value = Self.mathFunctionText(of: declaration) ?? authored
     let result = longhands.map {
       StyleDeclaration(
         property: $0.property.name, value: value, isImportant: declaration.isImportant)
@@ -139,6 +140,15 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
 
   private static func sameName(_ parsed: String, _ property: String) -> Bool {
     property.hasPrefix("--") ? parsed == property : parsed.lowercased() == property.lowercased()
+  }
+
+  /// The specified value of a declaration whose value is one math function, as CSS Values 4
+  /// serializes it; nil for any other value, which keeps its text as written.
+  private static func mathFunctionText(of declaration: CSSDeclaration) -> String? {
+    guard !declaration.name.hasPrefix("--") else { return nil }
+    let components = declaration.value.filter { !$0.isWhitespace }
+    guard components.count == 1 else { return nil }
+    return MathFunctionSerialization.specifiedValue(of: components[0])
   }
 
   /// A declaration's value as written: its source after the colon, trimmed, without

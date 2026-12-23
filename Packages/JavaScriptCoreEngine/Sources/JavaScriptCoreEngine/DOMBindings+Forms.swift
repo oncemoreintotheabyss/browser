@@ -7,13 +7,13 @@ import ScriptEngineInterface
 /// https://url.spec.whatwg.org/#concept-urlencoded
 extension DOMBindings {
   func installFormFunctions() {
-    define("hasFormEncoding") { _ in .boolean(self.host.forms != nil) }
-    define("parseURLEncoded") { arguments in
+    define("hasFormEncoding") { [unowned self] _ in .boolean(self.host.forms != nil) }
+    define("parseURLEncoded") { [unowned self] arguments in
       let bytes = ByteString.bytes(of: arguments.string(0))
       let pairs = self.host.forms?.parseURLEncoded(bytes) ?? []
       return .strings(pairs.flatMap { [$0.name, $0.value] })
     }
-    define("serializeURLEncoded") { arguments in
+    define("serializeURLEncoded") { [unowned self] arguments in
       let flat = arguments.strings(0)
       let pairs = stride(from: 0, to: flat.count - 1, by: 2).map {
         NameValuePair(name: flat[$0], value: flat[$0 + 1])
@@ -23,7 +23,7 @@ extension DOMBindings {
     // `encodeMultipart(entries)`: five strings per entry, its name, then "string" and the
     // value, or "file" and the file's name, then its type and its bytes. Answers the
     // boundary and the body's bytes.
-    define("encodeMultipart") { arguments in
+    define("encodeMultipart") { [unowned self] arguments in
       let flat = arguments.strings(0)
       let entries = stride(from: 0, to: flat.count - 4, by: 5).map {
         Self.formDataEntry(Array(flat[$0..<$0 + 5]))

@@ -13,7 +13,7 @@ extension DOMBindings {
     // `answer` gets the fetch's ID, then the type, status, status text, headers, and URL
     // list, or nothing more for a network error. Returns the ID, for `cancelFetch`; the
     // page may answer before then.
-    define("fetchStreaming") { arguments in
+    define("fetchStreaming") { [unowned self] arguments in
       guard let fetcher = self.host.fetcher, arguments.values.count > 3 else { return .nothing }
       let answer = arguments.values[3]
       let fetches = self.streamedFetches
@@ -27,7 +27,7 @@ extension DOMBindings {
       return .number(id)
     }
     // `readBody(id, answer)`: `answer` gets "bytes" and the bytes, "end", or "failure".
-    define("readBody") { arguments in
+    define("readBody") { [unowned self] arguments in
       guard arguments.values.count > 1 else { return .nothing }
       let answer = arguments.values[1]
       self.streamedFetches.read(Int(arguments.values[0].toInt32())) { [weak self] piece in
@@ -36,7 +36,7 @@ extension DOMBindings {
       return .nothing
     }
     // `cancelFetch(id)`: aborts the fetch, or cancels its body once it has answered.
-    define("cancelFetch") { arguments in
+    define("cancelFetch") { [unowned self] arguments in
       guard let id = arguments.values.first else { return .nothing }
       self.streamedFetches.cancel(Int(id.toInt32()))
       return .nothing

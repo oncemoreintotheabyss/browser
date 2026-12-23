@@ -9,9 +9,9 @@ import ScriptEngineInterface
 /// https://cookiestore.spec.whatwg.org/#CookieStore
 extension DOMBindings {
   func installCookieStoreFunctions() {
-    define("hasCookieStore") { _ in .boolean(self.host.cookieStore != nil) }
+    define("hasCookieStore") { [unowned self] _ in .boolean(self.host.cookieStore != nil) }
     // `cookieStoreQuery(name, url, isGetAll, answer)`.
-    define("cookieStoreQuery") { arguments in
+    define("cookieStoreQuery") { [unowned self] arguments in
       guard let cookies = self.host.cookieStore, arguments.values.count > 3 else {
         return .nothing
       }
@@ -27,7 +27,7 @@ extension DOMBindings {
     }
     // `cookieStoreSet([name, value, path, sameSite], domain, expires, maxAge, partitioned,
     // answer)`.
-    define("cookieStoreSet") { arguments in
+    define("cookieStoreSet") { [unowned self] arguments in
       guard let cookies = self.host.cookieStore, arguments.values.count > 5 else {
         return .nothing
       }
@@ -42,7 +42,7 @@ extension DOMBindings {
       return .nothing
     }
     // `cookieStoreDelete(name, domain, path, partitioned, answer)`.
-    define("cookieStoreDelete") { arguments in
+    define("cookieStoreDelete") { [unowned self] arguments in
       guard let cookies = self.host.cookieStore, arguments.values.count > 4 else {
         return .nothing
       }

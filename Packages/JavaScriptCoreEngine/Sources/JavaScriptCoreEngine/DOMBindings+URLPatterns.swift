@@ -10,10 +10,10 @@ import ScriptEngineInterface
 /// https://urlpattern.spec.whatwg.org/#urlpattern-class
 extension DOMBindings {
   func installURLPatternFunctions() {
-    define("hasURLPatterns") { _ in .boolean(self.host.urlPatterns != nil) }
+    define("hasURLPatterns") { [unowned self] _ in .boolean(self.host.urlPatterns != nil) }
     // `compileURLPattern(input, baseURL, ignoreCase)`: the pattern, held by the script, or
     // the message of the `TypeError` to throw.
-    define("compileURLPattern") { arguments in
+    define("compileURLPattern") { [unowned self] arguments in
       guard let patterns = self.host.urlPatterns else { return .nothing }
       do throws(URLPatternFailure) {
         let pattern = try patterns.compile(

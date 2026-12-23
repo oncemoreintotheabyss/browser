@@ -6,60 +6,66 @@ import Infra
 /// https://dom.spec.whatwg.org/#interface-node
 extension DOMBindings {
   func installTreeFunctions() {
-    define("document") { _ in .node(self.host.document) }
-    define("interfaceName") { arguments in
+    define("document") { [unowned self] _ in .node(self.host.document) }
+    define("interfaceName") { [unowned self] arguments in
       .string(arguments.node(0).map { self.interfaceName(of: $0) })
     }
-    define("nodeType") { arguments in
+    define("nodeType") { [unowned self] arguments in
       .number(arguments.node(0).map { Self.nodeType(of: self.host.tree.dom.kind(of: $0)) } ?? 0)
     }
-    define("nodeName") { arguments in .string(arguments.node(0).map(self.host.tree.dom.nodeName)) }
-    define("isQuirksMode") { arguments in
+    define("nodeName") { [unowned self] arguments in
+      .string(arguments.node(0).map(self.host.tree.dom.nodeName))
+    }
+    define("isQuirksMode") { [unowned self] arguments in
       .boolean(arguments.node(0).flatMap(self.host.tree.dom.mode) == .quirks)
     }
-    define("nodeDocument") { arguments in
+    define("nodeDocument") { [unowned self] arguments in
       .node(arguments.node(0).map { self.host.tree.dom.nodeDocument(of: $0) })
     }
-    define("parent") { arguments in .node(arguments.node(0).flatMap(self.host.tree.dom.parent)) }
-    define("firstChild") { arguments in
+    define("parent") { [unowned self] arguments in
+      .node(arguments.node(0).flatMap(self.host.tree.dom.parent))
+    }
+    define("firstChild") { [unowned self] arguments in
       .node(arguments.node(0).flatMap(self.host.tree.dom.firstChild))
     }
-    define("lastChild") { arguments in
+    define("lastChild") { [unowned self] arguments in
       .node(arguments.node(0).flatMap(self.host.tree.dom.lastChild))
     }
-    define("previousSibling") { arguments in
+    define("previousSibling") { [unowned self] arguments in
       .node(arguments.node(0).flatMap(self.host.tree.dom.previousSibling))
     }
-    define("nextSibling") { arguments in
+    define("nextSibling") { [unowned self] arguments in
       .node(arguments.node(0).flatMap(self.host.tree.dom.nextSibling))
     }
-    define("children") { arguments in
+    define("children") { [unowned self] arguments in
       .nodes(arguments.node(0).map(self.host.tree.dom.children) ?? [])
     }
-    define("contains") { arguments in
+    define("contains") { [unowned self] arguments in
       guard let node = arguments.node(0), let other = arguments.node(1) else {
         return .boolean(false)
       }
       return .boolean(self.host.tree.dom.contains(other, within: node))
     }
-    define("isConnected") { arguments in
+    define("isConnected") { [unowned self] arguments in
       .boolean(arguments.node(0).map(self.host.tree.dom.isConnected) ?? false)
     }
     installTextFunctions()
   }
 
   private func installTextFunctions() {
-    define("textContent") { arguments in
+    define("textContent") { [unowned self] arguments in
       .string(arguments.node(0).flatMap(self.host.tree.dom.textContent))
     }
-    define("setTextContent") { arguments in
+    define("setTextContent") { [unowned self] arguments in
       guard let node = arguments.node(0) else { return .nothing }
       self.host.tree.dom.setTextContent(arguments.optionalString(1) ?? "", of: node)
       self.updateFrames()
       return .nothing
     }
-    define("data") { arguments in .string(arguments.node(0).flatMap(self.host.tree.dom.data)) }
-    define("setData") { arguments in
+    define("data") { [unowned self] arguments in
+      .string(arguments.node(0).flatMap(self.host.tree.dom.data))
+    }
+    define("setData") { [unowned self] arguments in
       guard let node = arguments.node(0) else { return .nothing }
       self.host.tree.dom.setData(arguments.string(1), of: node)
       return .nothing

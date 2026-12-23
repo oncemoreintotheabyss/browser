@@ -16,14 +16,22 @@ public final class FrameNavigation {
   /// https://html.spec.whatwg.org/multipage/browsers.html#sandboxed-origin-browsing-context-flag
   public let sandboxesOrigin: Bool
 
+  /// The iframe's document, as the client of the navigation's request and the document a
+  /// srcdoc document inherits its policy container from; nil when it has none.
+  ///
+  /// https://html.spec.whatwg.org/multipage/browsers.html#determining-navigation-params-policy-container
+  public let client: ResourceClient?
+
   public init(
     makeWindow: @escaping @MainActor () -> FrameWindow?,
     finish: @escaping @MainActor () -> Void,
-    sandboxesOrigin: Bool = false
+    sandboxesOrigin: Bool = false,
+    client: ResourceClient? = nil
   ) {
     windowMaker = makeWindow
     finisher = finish
     self.sandboxesOrigin = sandboxesOrigin
+    self.client = client
   }
 
   /// The new window the document goes in, which replaces the iframe's current one, or nil

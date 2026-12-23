@@ -19,6 +19,13 @@ public final class DocumentHost {
   /// The realm's `Document`: the node `document` names. Nil until the page has one.
   public var document: NodeID?
 
+  /// The referrer policy of `document`'s policy container, a Referrer Policy token, or the
+  /// empty string for none: what the page set from the document's response and its
+  /// `<meta name="referrer">`, or inherited for a srcdoc document.
+  ///
+  /// https://html.spec.whatwg.org/multipage/browsers.html#policy-container-referrer-policy
+  public var referrerPolicy = ""
+
   /// Parses the selectors that `querySelector()`, `matches()`, and `closest()` are given.
   public let selectors: any SelectorParsing
 

@@ -20,6 +20,14 @@ import Testing
     #expect(sandboxed.sandboxesOrigin)
   }
 
+  @Test func aNavigationNamesTheIframesDocumentAsItsClient() {
+    let client = ResourceClient(url: "https://example.org/", referrerPolicy: "no-referrer")
+    let navigation = FrameNavigation(makeWindow: { nil }, finish: {}, client: client)
+
+    #expect(FrameNavigation(makeWindow: { nil }, finish: {}).client == nil)
+    #expect(navigation.client == client)
+  }
+
   @Test func aSourceIsAURLOrSrcdocMarkup() {
     #expect(FrameSource.url("https://example.org/") != FrameSource.srcdoc("https://example.org/"))
   }

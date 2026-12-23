@@ -4,6 +4,7 @@
 struct TextGroup: Hashable, Sendable {
   var color = AbsoluteColor.black
   var direction = Direction.leftToRight
+  var hyphenateLimitLines = HyphenationLineLimit.noLimit
   var letterSpacing = 0.0
   var lineBreak = LineBreak.auto
   var lineHeight = LineHeight.normal
@@ -27,6 +28,8 @@ struct TextGroup: Hashable, Sendable {
   init(from container: KeyedDecodingContainer<StyleProperty>) throws {
     color = try container.value(of: .color, default: color)
     direction = try container.value(of: .direction, default: direction)
+    hyphenateLimitLines = try container.value(
+      of: .hyphenateLimitLines, default: hyphenateLimitLines)
     letterSpacing = try container.value(of: .letterSpacing, default: letterSpacing)
     lineBreak = try container.value(of: .lineBreak, default: lineBreak)
     lineHeight = try container.value(of: .lineHeight, default: lineHeight)
@@ -50,6 +53,8 @@ struct TextGroup: Hashable, Sendable {
     let initial = Self()
     try container.encode(color, as: .color, unless: initial.color)
     try container.encode(direction, as: .direction, unless: initial.direction)
+    try container.encode(
+      hyphenateLimitLines, as: .hyphenateLimitLines, unless: initial.hyphenateLimitLines)
     try container.encode(letterSpacing, as: .letterSpacing, unless: initial.letterSpacing)
     try container.encode(lineBreak, as: .lineBreak, unless: initial.lineBreak)
     try container.encode(lineHeight, as: .lineHeight, unless: initial.lineHeight)
@@ -91,6 +96,13 @@ extension ComputedStyle {
   public var direction: Direction {
     get { text.value.direction }
     set { text.value.direction = newValue }
+  }
+
+  /// `hyphenate-limit-lines`. Initial value: `no-limit`. Nothing
+  /// hyphenates yet.
+  public var hyphenateLimitLines: HyphenationLineLimit {
+    get { text.value.hyphenateLimitLines }
+    set { text.value.hyphenateLimitLines = newValue }
   }
 
   /// `letter-spacing` in CSS pixels: `normal` is 0, and a percentage is

@@ -39,6 +39,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case clear
   case color
   case columnGap = "column-gap"
+  case columnSpan = "column-span"
   case contain
   case direction
   case display
@@ -63,6 +64,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case gridTemplateColumns = "grid-template-columns"
   case gridTemplateRows = "grid-template-rows"
   case height
+  case hyphenateLimitLines = "hyphenate-limit-lines"
   case justifyContent = "justify-content"
   case justifyItems = "justify-items"
   case justifySelf = "justify-self"
@@ -77,6 +79,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case marginRight = "margin-right"
   case marginTop = "margin-top"
   case maxHeight = "max-height"
+  case maxLines = "max-lines"
   case maxWidth = "max-width"
   case minHeight = "min-height"
   case minWidth = "min-width"
@@ -131,6 +134,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .fontStretch,
       .fontStyle,
       .fontWeight,
+      .hyphenateLimitLines,
       .letterSpacing,
       .lineBreak,
       .lineHeight,
@@ -164,6 +168,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .boxSizing,
       .clear,
       .columnGap,
+      .columnSpan,
       .contain,
       .display,
       .flexBasis, .flexDirection, .flexGrow, .flexShrink, .flexWrap,
@@ -175,7 +180,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .justifyContent, .justifyItems, .justifySelf,
       .left,
       .marginBottom, .marginLeft, .marginRight, .marginTop,
-      .maxHeight, .maxWidth, .minHeight, .minWidth,
+      .maxHeight, .maxLines, .maxWidth, .minHeight, .minWidth,
       .opacity,
       .order,
       .overflowX, .overflowY,

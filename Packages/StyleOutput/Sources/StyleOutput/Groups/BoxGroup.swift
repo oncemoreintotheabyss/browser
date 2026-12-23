@@ -4,9 +4,11 @@ struct BoxGroup: Hashable, Sendable {
   var boxShadow: [Shadow] = []
   var boxSizing = BoxSizing.contentBox
   var clear = Clear.none
+  var columnSpan = ColumnSpan.none
   var contain = Containment.none
   var display = Display.inline
   var float = FloatSide.none
+  var maxLines = MaximumLines.none
   var opacity = 1.0
   var overflowX = Overflow.visible
   var overflowY = Overflow.visible
@@ -22,9 +24,11 @@ struct BoxGroup: Hashable, Sendable {
     boxShadow = try container.value(of: .boxShadow, default: boxShadow)
     boxSizing = try container.value(of: .boxSizing, default: boxSizing)
     clear = try container.value(of: .clear, default: clear)
+    columnSpan = try container.value(of: .columnSpan, default: columnSpan)
     contain = try container.value(of: .contain, default: contain)
     display = try container.value(of: .display, default: display)
     float = try container.value(of: .float, default: float)
+    maxLines = try container.value(of: .maxLines, default: maxLines)
     opacity = try container.value(of: .opacity, default: opacity)
     overflowX = try container.value(of: .overflowX, default: overflowX)
     overflowY = try container.value(of: .overflowY, default: overflowY)
@@ -40,9 +44,11 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(boxShadow, as: .boxShadow, unless: initial.boxShadow)
     try container.encode(boxSizing, as: .boxSizing, unless: initial.boxSizing)
     try container.encode(clear, as: .clear, unless: initial.clear)
+    try container.encode(columnSpan, as: .columnSpan, unless: initial.columnSpan)
     try container.encode(contain, as: .contain, unless: initial.contain)
     try container.encode(display, as: .display, unless: initial.display)
     try container.encode(float, as: .float, unless: initial.float)
+    try container.encode(maxLines, as: .maxLines, unless: initial.maxLines)
     try container.encode(opacity, as: .opacity, unless: initial.opacity)
     try container.encode(overflowX, as: .overflowX, unless: initial.overflowX)
     try container.encode(overflowY, as: .overflowY, unless: initial.overflowY)
@@ -74,6 +80,12 @@ extension ComputedStyle {
     set { box.value.clear = newValue }
   }
 
+  /// `column-span`. Initial value: `none`. Nothing lays out columns yet.
+  public var columnSpan: ColumnSpan {
+    get { box.value.columnSpan }
+    set { box.value.columnSpan = newValue }
+  }
+
   /// `contain`. Initial value: `none`.
   public var contain: Containment {
     get { box.value.contain }
@@ -90,6 +102,12 @@ extension ComputedStyle {
   public var float: FloatSide {
     get { box.value.float }
     set { box.value.float = newValue }
+  }
+
+  /// `max-lines`. Initial value: `none`. Nothing fragments yet.
+  public var maxLines: MaximumLines {
+    get { box.value.maxLines }
+    set { box.value.maxLines = newValue }
   }
 
   /// `opacity`, from 0 to 1. Initial value: 1.

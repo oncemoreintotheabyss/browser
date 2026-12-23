@@ -1,2 +1,0 @@
-plaintimelike-invalid.js sloppy
-plaintimelike-invalid.js strict

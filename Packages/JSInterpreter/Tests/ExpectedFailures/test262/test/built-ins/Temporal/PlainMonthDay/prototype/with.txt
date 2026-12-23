@@ -1,2 +1,0 @@
-monthdaylike-invalid.js sloppy
-monthdaylike-invalid.js strict

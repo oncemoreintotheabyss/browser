@@ -1,2 +1,0 @@
-plaindatelike-invalid.js sloppy
-plaindatelike-invalid.js strict

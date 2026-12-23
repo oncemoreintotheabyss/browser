@@ -1,7 +1,5 @@
 blank-duration.js sloppy
 blank-duration.js strict
-calendar-temporal-object.js sloppy
-calendar-temporal-object.js strict
 no-dst-day-length.js sloppy
 no-dst-day-length.js strict
 order-of-operations.js sloppy
@@ -10,8 +8,6 @@ relativeto-date-limits.js sloppy
 relativeto-date-limits.js strict
 relativeto-leap-second.js sloppy
 relativeto-leap-second.js strict
-relativeto-propertybag-calendar-wrong-type.js sloppy
-relativeto-propertybag-calendar-wrong-type.js strict
 relativeto-propertybag-optional-properties.js sloppy
 relativeto-propertybag-optional-properties.js strict
 relativeto-propertybag-timezone-large-time-component-out-of-range.js sloppy
@@ -32,8 +28,6 @@ relativeto-sub-minute-offset.js sloppy
 relativeto-sub-minute-offset.js strict
 relativeto-total-of-each-unit.js sloppy
 relativeto-total-of-each-unit.js strict
-relativeto-wrong-type.js sloppy
-relativeto-wrong-type.js strict
 relativeto-zoneddatetime-at-limits.js sloppy
 relativeto-zoneddatetime-at-limits.js strict
 relativeto-zoneddatetime-large-time-component-out-of-range.js sloppy
@@ -46,9 +40,5 @@ throws-if-date-time-invalid-with-zoneddatetime-relative.js sloppy
 throws-if-date-time-invalid-with-zoneddatetime-relative.js strict
 throws-if-target-nanoseconds-outside-valid-limits.js sloppy
 throws-if-target-nanoseconds-outside-valid-limits.js strict
-unit-plurals-accepted-string.js sloppy
-unit-plurals-accepted-string.js strict
-unit-plurals-accepted.js sloppy
-unit-plurals-accepted.js strict
 zero-duration.js sloppy
 zero-duration.js strict

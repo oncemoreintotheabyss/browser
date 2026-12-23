@@ -1,7 +1,5 @@
 blank-duration.js sloppy
 blank-duration.js strict
-calendar-temporal-object.js sloppy
-calendar-temporal-object.js strict
 case-where-relativeto-affects-rounding-mode-half-even.js sloppy
 case-where-relativeto-affects-rounding-mode-half-even.js strict
 exact-multiple-of-larger-unit-zoned.js sloppy
@@ -18,8 +16,6 @@ relativeto-largestunit-smallestunit-combinations.js sloppy
 relativeto-largestunit-smallestunit-combinations.js strict
 relativeto-leap-second.js sloppy
 relativeto-leap-second.js strict
-relativeto-propertybag-calendar-wrong-type.js sloppy
-relativeto-propertybag-calendar-wrong-type.js strict
 relativeto-propertybag-optional-properties.js sloppy
 relativeto-propertybag-optional-properties.js strict
 relativeto-propertybag-timezone-large-time-component-out-of-range.js sloppy
@@ -38,8 +34,6 @@ relativeto-string.js sloppy
 relativeto-string.js strict
 relativeto-sub-minute-offset.js sloppy
 relativeto-sub-minute-offset.js strict
-relativeto-wrong-type.js sloppy
-relativeto-wrong-type.js strict
 relativeto-zoneddatetime-at-limits.js sloppy
 relativeto-zoneddatetime-at-limits.js strict
 relativeto-zoneddatetime-large-time-component-out-of-range.js sloppy

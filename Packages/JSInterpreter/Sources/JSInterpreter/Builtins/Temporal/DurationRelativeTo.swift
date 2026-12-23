@@ -13,6 +13,7 @@ extension JSRuntime {
     let value = try get(options, heap.propertyKey("relativeTo"), receiver: .object(options))
     if value.isUndefined { return nil }
     if let date = plainDate(of: value) ?? plainDateTime(of: value)?.date { return date }
+    if zonedDateTime(of: value) != nil { throw makeError(.error, Self.zonedRelativeTo) }
     let date: ISODate
     if let object = value.object {
       _ = try calendarWithISODefault(object)

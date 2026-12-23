@@ -18,13 +18,14 @@ extension TemporalTimeZone {
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-getpossibleepochnanoseconds>
   func possibleEpochNanoseconds(_ dateTime: ISODateTime) -> [Int128]? {
-    guard abs(dateTime.date.epochDays) <= 100_000_000 else { return nil }
     let local = dateTime.epochNanoseconds
     let candidates: [Int128]
     switch self {
     case .offset(let minutes):
       candidates = [local - Int128(minutes) * TemporalUnit.minute.nanoseconds]
     case .named:
+      // CheckISODaysRange.
+      guard abs(dateTime.date.epochDays) <= 100_000_000 else { return nil }
       // A zone's offset changes far less than daily, so the offsets a
       // day either side are every offset the wall-clock time can have.
       let day = TemporalUnit.day.nanoseconds

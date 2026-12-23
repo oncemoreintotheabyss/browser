@@ -70,15 +70,14 @@ extension JSRuntime {
     guard let timeZone = fields.timeZone else {
       throw makeError(.typeError, "timeZone is required")
     }
-    let behaviour = Self.offsetBehaviour(fields.offset)
+    var resolution = OffsetResolution(behaviour: Self.offsetBehaviour(fields.offset))
     let resolved = try temporalOptions(options)
-    let disambiguation = try disambiguationOption(resolved)
-    let offset = try offsetOption(resolved, fallback: .reject)
+    resolution.disambiguation = try disambiguationOption(resolved)
+    resolution.offsetOption = try offsetOption(resolved, fallback: .reject)
     let isConstrained = try overflowOption(resolved)
     let dateTime = try isoDateTime(from: fields, isConstrained: isConstrained)
     let nanoseconds = try interpretISODateTimeOffset(
-      dateTime.date, dateTime.time, behaviour, timeZone, disambiguation, offset,
-      matchesMinutes: false)
+      dateTime.date, dateTime.time, in: timeZone, resolution)
     return ZonedDateTime(epochNanoseconds: nanoseconds, timeZone: timeZone)
   }
 
@@ -93,16 +92,15 @@ extension JSRuntime {
       throw makeError(.rangeError, "\(annotation) is not an available time zone")
     }
     _ = try canonicalizeCalendar(parsed.calendar ?? "iso8601")
-    let behaviour: OffsetBehaviour =
-      parsed.hasUTCDesignator ? .exact : Self.offsetBehaviour(parsed.offset?.text)
-    let matchesMinutes = !(parsed.offset.map(Self.hasSubMinutePrecision) ?? false)
+    var resolution = OffsetResolution(
+      behaviour: parsed.hasUTCDesignator ? .exact : Self.offsetBehaviour(parsed.offset?.text))
+    resolution.matchesMinutes = !(parsed.offset.map(Self.hasSubMinutePrecision) ?? false)
     let resolved = try temporalOptions(options)
-    let disambiguation = try disambiguationOption(resolved)
-    let offset = try offsetOption(resolved, fallback: .reject)
+    resolution.disambiguation = try disambiguationOption(resolved)
+    resolution.offsetOption = try offsetOption(resolved, fallback: .reject)
     _ = try overflowOption(resolved)
     let nanoseconds = try interpretISODateTimeOffset(
-      parsed.date, parsed.time, behaviour, timeZone, disambiguation, offset,
-      matchesMinutes: matchesMinutes)
+      parsed.date, parsed.time, in: timeZone, resolution)
     return ZonedDateTime(epochNanoseconds: nanoseconds, timeZone: timeZone)
   }
 

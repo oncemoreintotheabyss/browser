@@ -1,2 +1,0 @@
-yearmonthlike-invalid.js sloppy
-yearmonthlike-invalid.js strict

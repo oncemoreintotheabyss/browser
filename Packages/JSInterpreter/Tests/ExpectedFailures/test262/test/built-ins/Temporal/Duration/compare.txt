@@ -1,7 +1,5 @@
 blank-duration.js sloppy
 blank-duration.js strict
-calendar-temporal-object.js sloppy
-calendar-temporal-object.js strict
 exhaustive.js sloppy
 exhaustive.js strict
 order-of-operations.js sloppy

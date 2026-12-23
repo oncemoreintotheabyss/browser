@@ -10,8 +10,6 @@ argument-propertybag-calendar-leap-second.js sloppy
 argument-propertybag-calendar-leap-second.js strict
 argument-propertybag-calendar-string.js sloppy
 argument-propertybag-calendar-string.js strict
-argument-propertybag-calendar-wrong-type.js sloppy
-argument-propertybag-calendar-wrong-type.js strict
 argument-propertybag-calendar-year-zero.js sloppy
 argument-propertybag-calendar-year-zero.js strict
 argument-propertybag-invalid-offset-string.js sloppy
@@ -124,8 +122,6 @@ options-read-before-algorithmic-validation.js sloppy
 options-read-before-algorithmic-validation.js strict
 options-undefined.js sloppy
 options-undefined.js strict
-options-wrong-type.js sloppy
-options-wrong-type.js strict
 order-of-operations.js sloppy
 order-of-operations.js strict
 prop-desc.js sloppy

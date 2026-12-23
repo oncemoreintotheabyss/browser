@@ -63,7 +63,10 @@ extension JSRuntime {
     if let parsed = goals.lazy.compactMap({ ISODateTimeParse.parse(text, as: $0) }).first {
       return parsed.calendar ?? "iso8601"
     }
-    if let parsed = ISODateTimeParse.yearMonth(text) ?? ISODateTimeParse.monthDay(text) {
+    let parsed =
+      ISODateTimeParse.annotatedTime(text) ?? ISODateTimeParse.yearMonth(text)
+      ?? ISODateTimeParse.monthDay(text)
+    if let parsed {
       return parsed.calendar ?? "iso8601"
     }
     guard var scanner = ISOStringScanner(text), scanner.annotationValue() != nil,

@@ -20,6 +20,17 @@ enum OffsetOption: String {
   case use
 }
 
+/// How InterpretISODateTimeOffset turns a wall-clock time and an offset
+/// into an exact time.
+struct OffsetResolution {
+  var behaviour: OffsetBehaviour
+  var disambiguation = Disambiguation.compatible
+  var offsetOption = OffsetOption.reject
+  /// Whether an offset given to the minute matches the zone's rounded
+  /// to the minute.
+  var matchesMinutes = false
+}
+
 extension JSRuntime {
   /// GetTemporalDisambiguationOption.
   ///
@@ -43,15 +54,12 @@ extension JSRuntime {
 
   /// InterpretISODateTimeOffset: the exact time of a wall-clock date and
   /// time (nil for the start of the day) in a time zone, with the offset
-  /// given used, ignored, preferred, or required, as `offsetOption` says.
-  /// With `matchesMinutes`, an offset given to the minute matches the
-  /// zone's rounded to the minute.
+  /// given used, ignored, preferred, or required, as `resolution` says.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-interpretisodatetimeoffset>
   mutating func interpretISODateTimeOffset(
-    _ date: ISODate, _ time: TimeRecord?, _ behaviour: OffsetBehaviour,
-    _ timeZone: TemporalTimeZone, _ disambiguation: Disambiguation,
-    _ offsetOption: OffsetOption, matchesMinutes: Bool
+    _ date: ISODate, _ time: TimeRecord?, in timeZone: TemporalTimeZone,
+    _ resolution: OffsetResolution
   ) throws(JSThrow) -> Int128 {
     guard let time else {
       guard let start = timeZone.startOfDay(date) else { throw outOfRange() }
@@ -59,23 +67,37 @@ extension JSRuntime {
     }
     let dateTime = ISODateTime(date: date, time: time)
     var offset: Int128 = 0
-    switch behaviour {
+    switch resolution.behaviour {
     case .wall:
-      return try epochNanoseconds(timeZone, dateTime, disambiguation)
+      return try epochNanoseconds(timeZone, dateTime, resolution.disambiguation)
     case .exact:
       break
     case .option(let given):
-      if offsetOption == .ignore { return try epochNanoseconds(timeZone, dateTime, disambiguation) }
+      if resolution.offsetOption == .ignore {
+        return try epochNanoseconds(timeZone, dateTime, resolution.disambiguation)
+      }
       offset = given
     }
-    if behaviour == .exact || offsetOption == .use {
+    if resolution.behaviour == .exact || resolution.offsetOption == .use {
       let exact = dateTime.adding(nanoseconds: -offset)
       guard abs(exact.date.epochDays) <= 100_000_000,
         EpochNanoseconds.isValid(exact.epochNanoseconds)
       else { throw outOfRange() }
       return exact.epochNanoseconds
     }
-    guard abs(date.epochDays) <= 100_000_000,
+    return try epochNanoseconds(dateTime, in: timeZone, preferring: offset, resolution)
+  }
+
+  /// InterpretISODateTimeOffset's last steps, for the offset options
+  /// "prefer" and "reject": the exact time at which the zone has the
+  /// offset given, or with "prefer" the one disambiguation chooses.
+  /// With `matchesMinutes`, an offset given to the minute matches the
+  /// zone's rounded to the minute.
+  private mutating func epochNanoseconds(
+    _ dateTime: ISODateTime, in timeZone: TemporalTimeZone, preferring offset: Int128,
+    _ resolution: OffsetResolution
+  ) throws(JSThrow) -> Int128 {
+    guard abs(dateTime.date.epochDays) <= 100_000_000,
       let possible = timeZone.possibleEpochNanoseconds(dateTime)
     else { throw outOfRange() }
     let local = dateTime.epochNanoseconds
@@ -84,14 +106,13 @@ extension JSRuntime {
       if candidateOffset == offset { return candidate }
       let rounded = RoundingMode.halfExpand.round(
         candidateOffset, toIncrement: TemporalUnit.minute.nanoseconds)
-      if matchesMinutes, rounded == offset { return candidate }
+      if resolution.matchesMinutes, rounded == offset { return candidate }
     }
-    if offsetOption == .reject {
+    if resolution.offsetOption == .reject {
       throw makeError(.rangeError, "The offset does not agree with the time zone")
     }
-    guard let result = timeZone.disambiguate(possible, dateTime, disambiguation) else {
-      throw makeError(.rangeError, "The date-time is ambiguous or out of range")
-    }
+    guard let result = timeZone.disambiguate(possible, dateTime, resolution.disambiguation)
+    else { throw makeError(.rangeError, "The date-time is ambiguous or out of range") }
     return result
   }
 

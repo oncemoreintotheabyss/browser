@@ -1,6 +1,0 @@
-argument-zoneddatetime-balance-negative-time-units.js sloppy
-argument-zoneddatetime-balance-negative-time-units.js strict
-argument-zoneddatetime-negative-epochnanoseconds.js sloppy
-argument-zoneddatetime-negative-epochnanoseconds.js strict
-basic.js sloppy
-basic.js strict

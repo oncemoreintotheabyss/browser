@@ -1,4 +1,0 @@
-calendar-temporal-object.js sloppy
-calendar-temporal-object.js strict
-calendar-time-string.js sloppy
-calendar-time-string.js strict

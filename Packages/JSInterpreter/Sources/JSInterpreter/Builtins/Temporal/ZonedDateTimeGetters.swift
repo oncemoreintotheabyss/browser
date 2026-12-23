@@ -15,16 +15,25 @@ extension JSRuntime {
       }
     }
     let others: [(String, (inout JSRuntime, ZonedDateTime) throws(JSThrow) -> JSValue)] = [
-      ("epochMilliseconds", { _, zoned in
-        .number(Double(Self.floorDivide(zoned.epochNanoseconds, 1_000_000)))
-      }),
-      ("epochNanoseconds", { runtime, zoned in
-        .bigInt(runtime.heap.makeBigInt(EpochNanoseconds.bigInteger(zoned.epochNanoseconds)))
-      }),
+      (
+        "epochMilliseconds",
+        { _, zoned in
+          .number(Double(Self.floorDivide(zoned.epochNanoseconds, 1_000_000)))
+        }
+      ),
+      (
+        "epochNanoseconds",
+        { runtime, zoned in
+          .bigInt(runtime.heap.makeBigInt(EpochNanoseconds.bigInteger(zoned.epochNanoseconds)))
+        }
+      ),
       ("hoursInDay", { runtime, zoned throws(JSThrow) in try runtime.hoursInDay(zoned) }),
-      ("offset", { runtime, zoned in
-        runtime.stringValue(TemporalTimeZone.formatOffset(zoned.offsetNanoseconds).utf16)
-      }),
+      (
+        "offset",
+        { runtime, zoned in
+          runtime.stringValue(TemporalTimeZone.formatOffset(zoned.offsetNanoseconds).utf16)
+        }
+      ),
       ("offsetNanoseconds", { _, zoned in .number(Double(zoned.offsetNanoseconds)) }),
       ("timeZoneId", { runtime, zoned in runtime.stringValue(zoned.timeZone.identifier.utf16) }),
     ]

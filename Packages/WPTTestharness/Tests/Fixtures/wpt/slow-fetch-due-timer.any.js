@@ -15,9 +15,21 @@ promise_test(async () => {
   const timed = new Promise(resolve => setTimeout(() => {
     order.push("timer");
     resolve();
+  }, 5));
+  await fetch("slow");
+  order.push("fetch");
+  await timed;
+  assert_array_equals(order, ["timer", "fetch"]);
+}, "A timer a few milliseconds off fires while a fetch waits for the network");
+
+promise_test(async () => {
+  const order = [];
+  const timed = new Promise(resolve => setTimeout(() => {
+    order.push("timer");
+    resolve();
   }, 100));
   await fetch("slow");
   order.push("fetch");
   await timed;
   assert_array_equals(order, ["fetch", "timer"]);
-}, "The clock does not move while a fetch waits for the network");
+}, "A timer further off does not fire while a fetch waits for the network");

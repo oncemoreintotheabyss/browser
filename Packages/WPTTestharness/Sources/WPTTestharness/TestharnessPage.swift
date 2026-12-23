@@ -97,7 +97,7 @@ public struct TestharnessPage: Sendable {
   /// Runs the page to the harness's completion, or until nothing is left to run, with its
   /// `fetch()` going to `fetcher`, and its `cookieStore`, when given, to `cookieStore`. An
   /// answer runs as soon as it comes: the virtual clock does not move while a fetch or a
-  /// cookie call is waiting for one.
+  /// cookie call is waiting for one, except to fire a timer due within a few milliseconds.
   @MainActor
   public func run(
     engine: any PageScriptEngine,
@@ -142,8 +142,9 @@ public struct TestharnessPage: Sendable {
   }
 
   /// Runs the page's next task: a cookie call's answer, then a fetch's answer that has come,
-  /// then a timer already due, then, waiting for it, a fetch's answer, and only when no fetch
-  /// is waiting, the next timer, moving the clock. False when nothing is left to run.
+  /// then a timer already due, then, waiting for it, a fetch's answer, or the next timer when
+  /// it is due within a few milliseconds and the answer is slow, and only when no fetch is
+  /// waiting, the next timer, moving the clock. False when nothing is left to run.
   @MainActor
   private func runNextTask(
     timers: VirtualTimers,
@@ -158,7 +159,9 @@ public struct TestharnessPage: Sendable {
       // Lets an answer that has come reach the page's fetches before the next task.
       if fetches.isBusy { await Task.yield() }
     } else if fetches.isBusy {
-      await fetches.deliverNext()
+      let deadline = timers.deadlineWhileWaiting()
+      let answered = await fetches.deliverNext(until: deadline)
+      if !answered, deadline != nil { _ = timers.fireNext(limit: Self.timeLimit) }
     } else {
       return timers.fireNext(limit: Self.timeLimit)
     }

@@ -16,6 +16,9 @@ final class VirtualTimers: TimerScheduling {
   private var timers: [Timer] = []
   private var nextID: Int32 = 1
   private var sequence = 0
+  /// The timer, by its sequence, that was next when the page last waited for the network, and
+  /// when the page first did while that timer was next.
+  private var race: (sequence: Int, start: ContinuousClock.Instant)?
 
   /// Milliseconds since the page started.
   private(set) var now = 0
@@ -68,6 +71,30 @@ final class VirtualTimers: TimerScheduling {
     }
     timer.fire()
     return true
+  }
+
+  /// The longest a timer may still have to go, in virtual milliseconds, to fire while the
+  /// page waits for the network. A browser fires a timer of a few milliseconds long before any
+  /// answer comes; a longer one races the network on margins that a run of many pages at once,
+  /// which delays answers by up to seconds, cannot keep.
+  static let longestRaceWithNetwork = 10
+
+  /// The real time the page waits for the network, from when it first waits while such a
+  /// timer is next, before the timer fires: room for the timer's own delay and a slow wake.
+  static let raceWithNetwork = Duration.milliseconds(100)
+
+  /// The real time at which the next timer fires if the page is still waiting for the network
+  /// then, `raceWithNetwork` after the page first waited while it was next. Nil when no timer
+  /// is due within `longestRaceWithNetwork`.
+  func deadlineWhileWaiting(
+    now instant: ContinuousClock.Instant = .now
+  ) -> ContinuousClock.Instant? {
+    guard let index = nextIndex(), timers[index].due - now <= Self.longestRaceWithNetwork else {
+      return nil
+    }
+    let sequence = timers[index].sequence
+    if race?.sequence != sequence { race = (sequence: sequence, start: instant) }
+    return (race?.start ?? instant) + Self.raceWithNetwork
   }
 
   private func nextIndex() -> Int? {

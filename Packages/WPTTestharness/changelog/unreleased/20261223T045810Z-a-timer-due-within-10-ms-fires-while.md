@@ -1,0 +1,1 @@
+- A timer due within 10 ms fires while a fetch waits for the network.

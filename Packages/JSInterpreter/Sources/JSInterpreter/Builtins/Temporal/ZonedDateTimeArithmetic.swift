@@ -27,7 +27,9 @@ extension JSRuntime {
   /// AddDurationToZonedDateTime.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-adddurationtozoneddatetime>
-  private mutating func addDuration(toZoned zoned: ZonedDateTime, _ call: HostCall, isSubtraction: Bool)
+  private mutating func addDuration(
+    toZoned zoned: ZonedDateTime, _ call: HostCall, isSubtraction: Bool
+  )
     throws(JSThrow) -> JSObject
   {
     let input = try toTemporalDuration(argument(call, 0))

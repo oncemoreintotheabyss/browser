@@ -18,9 +18,11 @@ cd "$(dirname "$0")/.."
 # scripts that WPTSubtests runs to count a file's subtests: without them, a
 # clean checkout counts differently from the shared cache. interfaces holds
 # the IDL css/css-cascade/idlharness.html loads: without it that file counts
-# fewer subtests, whatever other packages fetched. The same commit as the
-# other packages, so the shared cache holds one copy.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/selectors css/css-cascade css/css-values css/css-color css/css-contain css/support common interfaces resources
+# fewer subtests, whatever other packages fetched. html/resources holds the
+# HTML5_ELEMENTS list css-cascade's all-prop-revert-noop.html and
+# all-prop-revert-layer-noop.html make a subtest of each element from. The
+# same commit as the other packages, so the shared cache holds one copy.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/selectors css/css-cascade css/css-values css/css-color css/css-contain css/support common html/resources interfaces resources
 
 # css-parsing-tests: its color_*.json files test the <color> grammar, which
 # is Style's. The same commit as CSSParser, so the shared cache holds one copy.

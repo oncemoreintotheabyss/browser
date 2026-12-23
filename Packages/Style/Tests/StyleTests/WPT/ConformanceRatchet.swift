@@ -24,6 +24,7 @@ enum ConformanceRatchet {
     "css/css-values",
     "css/selectors",
     "css/support",
+    "html/resources",
     "interfaces",
     "resources",
   ]

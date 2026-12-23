@@ -1,0 +1,2 @@
+sec-fetch-storage-access - Cross-site
+sec-fetch-user with user activation

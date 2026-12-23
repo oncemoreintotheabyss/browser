@@ -1,0 +1,1 @@
+- Added animation-delay, animation-duration, transition-delay, and transition-duration to ComputedStyle and StyleProperty, as lists of seconds.

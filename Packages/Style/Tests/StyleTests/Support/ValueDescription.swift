@@ -55,6 +55,7 @@ enum ValueDescription {
             .compactMap(\.self).joined(separator: " ")
         }.joined(separator: ", ")
     case .textDecorationLine(let line): textDecorationLine(line)
+    case .times(let times): "times " + times.map { number($0) + "s" }.joined(separator: ", ")
     case .tokens(let tokens): "tokens(\(tokens.count))"
     case .transform(let functions):
       functions.isEmpty

@@ -22,6 +22,8 @@ enum PropertyCopier {
 
   /// One entry per property, in alphabetical order.
   private static let table: [StyleProperty: Copy] = [
+    .animationDelay: copier(\.animationDelay),
+    .animationDuration: copier(\.animationDuration),
     .backgroundClip: copier(\.backgroundClip),
     .backgroundColor: copier(\.backgroundColor),
     .backgroundImage: copier(\.backgroundImage),
@@ -93,6 +95,8 @@ enum PropertyCopier {
     .textWrapMode: copier(\.textWrapMode),
     .top: copier(\.top),
     .transform: copier(\.transform),
+    .transitionDelay: copier(\.transitionDelay),
+    .transitionDuration: copier(\.transitionDuration),
     .verticalAlign: copier(\.verticalAlign),
     .visibility: copier(\.visibility),
     .whiteSpaceCollapse: copier(\.whiteSpaceCollapse),

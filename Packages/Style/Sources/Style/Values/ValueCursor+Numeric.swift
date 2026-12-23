@@ -92,6 +92,30 @@ extension ValueCursor {
     return degrees
   }
 
+  /// `<time>` in seconds, or a math function of that type (CSS Values 4,
+  /// section 7.2). A negative time written as a dimension is rejected
+  /// unless `range` allows it; a math function is always taken, to be
+  /// clamped when computed.
+  mutating func consumeTime(range: NumericRange = .all) -> Double? {
+    guard let value = next else { return nil }
+    let seconds: Double?
+    switch value {
+    case .token(let token):
+      guard case .dimension(let number, let unit) = token.kind,
+        let (type, factor) = DimensionUnit.canonical(unit), type == .time,
+        range.allowsNegative || number.value >= 0
+      else { return nil }
+      seconds = number.value * factor
+    case .function(let function):
+      seconds = Calculation.time(function)
+    case .block:
+      seconds = nil
+    }
+    guard let seconds else { return nil }
+    position += 1
+    return seconds
+  }
+
   /// `<percentage>`, as the number before the `%`.
   mutating func consumePercentage() -> Double? {
     if case .percentage(let number) = next?.tokenKind {

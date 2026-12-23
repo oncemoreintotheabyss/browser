@@ -1,0 +1,13 @@
+transition-delay: 1s;
+transition-delay: -250ms, 2S;
+transition-delay: calc(1s + 500ms);
+transition-duration: 0s, 1.5s;
+transition-duration: -1s;
+transition-duration: calc(-1s);
+animation-delay: -2s;
+animation-duration: 3s, 100ms;
+animation-duration: min(1s, 2s);
+transition-delay: 1;
+transition-delay: 1s 2s;
+transition-delay: 1s,;
+animation-duration: 10deg;

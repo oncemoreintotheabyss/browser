@@ -41,11 +41,14 @@ public enum SpecifiedValue: Sendable, Hashable {
   case shadows([SpecifiedShadow])
   /// `text-decoration-line` other than `none`.
   case textDecorationLine(TextDecorationLine)
-  /// `transform`: its functions in order; empty for `none`.
-  case transform([SpecifiedTransformFunction])
+  /// A list of times in seconds: `transition-delay` and the other timing
+  /// properties.
+  case times([Double])
   /// The value of a custom property: its component values as written,
   /// without white space at either end (CSS Variables 1, section 2).
   case tokens([CSSComponentValue])
+  /// `transform`: its functions in order; empty for `none`.
+  case transform([SpecifiedTransformFunction])
 
   /// `font-size`: CSS Fonts 4, section 2.5.
   public enum FontSize: Sendable, Hashable {

@@ -2,6 +2,8 @@
 /// parallel, so without a limit several hundred pages send their requests to the one wptserve
 /// together. It then answers some after `WPTServer`'s network timeout, and which pages fail
 /// depends on the load rather than on the engine. A few pages at a time keep every answer prompt.
+/// A page's time limit counts its wait for a slot, so the suites that run pages allow ten
+/// minutes: every page file starts at once, and the last ones wait for all the others.
 actor WPTPageSlots {
   static let shared = WPTPageSlots(count: 16)
 

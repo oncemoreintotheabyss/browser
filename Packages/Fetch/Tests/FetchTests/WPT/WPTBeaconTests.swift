@@ -6,7 +6,7 @@ import WPTPageFetching
 /// reported as "wpt beacon" (#2123), the frame subtests through the bindings' iframe windows.
 /// `beacon-navigate.https.window.js` is not run: it navigates the page.
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(10)))
 struct WPTBeaconTests {
   static let files = [
     "beacon/beacon-basic.https.window.js",

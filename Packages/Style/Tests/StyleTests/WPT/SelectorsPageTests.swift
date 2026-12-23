@@ -59,7 +59,7 @@ struct SelectorsPageTests {
   /// counter finds beyond those the page registered.
   static func cases(_ results: TestharnessResults, counted: WPTSubtestCount) -> [CaseResult] {
     let run = results.caseResults.filter(\.outcome.isRun)
-    let notRegistered = counted.names.dropFirst(results.subtests.count).map { name in
+    let notRegistered = unregisteredNames(counted.names, registered: results.subtests).map { name in
       // testharness.js names a test that has no name after the page's title, which the
       // counter's stand-in document does not have.
       CaseResult(id: name.isEmpty ? "(unnamed)" : name, outcome: .error("not registered"))
@@ -67,5 +67,22 @@ struct SelectorsPageTests {
     return (run + notRegistered).map {
       CaseResult(id: $0.id.replacing("\n", with: "\\n"), outcome: $0.outcome)
     }
+  }
+
+  /// The counted names the page did not register, as many as it registered fewer subtests
+  /// than were counted: a page that skips some tests names the ones it skipped.
+  static func unregisteredNames(
+    _ counted: [String], registered: [TestharnessResults.Subtest]
+  ) -> [String] {
+    var remaining = Dictionary(registered.map { ($0.name, 1) }, uniquingKeysWith: +)
+    var missing: [String] = []
+    for name in counted {
+      if let count = remaining[name], count > 0 {
+        remaining[name] = count - 1
+      } else {
+        missing.append(name)
+      }
+    }
+    return Array(missing.prefix(max(0, counted.count - registered.count)))
   }
 }

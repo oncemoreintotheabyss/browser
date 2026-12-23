@@ -20,6 +20,7 @@ enum KeywordSerialization {
     case .fontStretch: ComputedValueSerialization.number(style.fontStretch) + "%"
     case .fontStyle: fontStyle(style.fontStyle)
     case .fontWeight: ComputedValueSerialization.number(style.fontWeight)
+    case .hyphenateLimitChars: hyphenateLimitChars(style.hyphenateLimitChars)
     case .hyphenateLimitLines: hyphenateLimitLines(style.hyphenateLimitLines)
     case .letterSpacing: ComputedValueSerialization.pixels(style.letterSpacing)
     case .lineBreak: style.lineBreak.rawValue
@@ -177,6 +178,15 @@ enum KeywordSerialization {
     case .all: "all"
     case .integer(let integer): String(integer)
     }
+  }
+
+  /// The shortest form that fills in to the same three limits: the third
+  /// left out when it is the second, then the second when it is `auto`.
+  private static func hyphenateLimitChars(_ limits: HyphenationCharacterLimits) -> String {
+    var values = [limits.word, limits.before, limits.after]
+    if values[2] == values[1] { values.removeLast() }
+    if values.count == 2, values[1] == nil { values.removeLast() }
+    return values.map { $0.map(String.init) ?? "auto" }.joined(separator: " ")
   }
 
   private static func hyphenateLimitLines(_ value: HyphenationLineLimit) -> String {

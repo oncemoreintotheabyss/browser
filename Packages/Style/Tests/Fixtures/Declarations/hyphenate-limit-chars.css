@@ -1,0 +1,9 @@
+hyphenate-limit-chars: auto;
+hyphenate-limit-chars: 10;
+hyphenate-limit-chars: 6 2;
+hyphenate-limit-chars: auto 3 auto;
+hyphenate-limit-chars: 5 AUTO 2;
+hyphenate-limit-chars: calc(10.1);
+hyphenate-limit-chars: 10.1;
+hyphenate-limit-chars: 1 2 3 4;
+hyphenate-limit-chars: none;

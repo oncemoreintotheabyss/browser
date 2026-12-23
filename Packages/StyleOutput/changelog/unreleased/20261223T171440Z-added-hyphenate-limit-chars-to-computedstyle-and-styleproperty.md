@@ -1,0 +1,1 @@
+- Added hyphenate-limit-chars to ComputedStyle and StyleProperty, as HyphenationCharacterLimits.

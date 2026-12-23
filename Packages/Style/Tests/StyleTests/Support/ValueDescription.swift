@@ -34,6 +34,7 @@ enum ValueDescription {
     case .fontSize(let size): fontSize(size)
     case .fontStyle(let style): fontStyle(style)
     case .fontWeight(let weight): fontWeight(weight)
+    case .hyphenationCharacterLimits(let limits): characterLimits(limits)
     case .gridLine(let line): "grid-line \(line)"
     case .gridTracks(let tracks): tracks.isEmpty ? "tracks none" : "tracks \(tracks.map(track))"
     case .integer(let integer): "integer \(integer)"
@@ -138,6 +139,11 @@ enum ValueDescription {
       line.underline ? "underline" : nil, line.overline ? "overline" : nil,
       line.lineThrough ? "line-through" : nil, line.blink ? "blink" : nil,
     ].compactMap(\.self).joined(separator: " ")
+  }
+
+  static func characterLimits(_ limits: HyphenationCharacterLimits) -> String {
+    let values = [limits.word, limits.before, limits.after]
+    return "limits " + values.map { $0.map(String.init) ?? "auto" }.joined(separator: " ")
   }
 
   static func counterChanges(_ changes: [CounterChange]) -> String {

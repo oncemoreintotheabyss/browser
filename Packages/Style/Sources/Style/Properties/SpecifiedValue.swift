@@ -26,6 +26,8 @@ public enum SpecifiedValue: Sendable, Hashable {
   case fontSize(FontSize)
   case fontStyle(FontStyle)
   case fontWeight(FontWeight)
+  /// `hyphenate-limit-chars`, its values left out filled in.
+  case hyphenationCharacterLimits(HyphenationCharacterLimits)
   /// A grid placement: `auto`, a line, or a span.
   case gridLine(GridLine)
   /// A track list, `repeat()` expanded; empty for `none`.

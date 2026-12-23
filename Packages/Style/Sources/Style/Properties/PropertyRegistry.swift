@@ -127,6 +127,7 @@ enum PropertyRegistry {
     "grid-template-columns": GridProperties.gridTemplateColumns,
     "grid-template-rows": GridProperties.gridTemplateRows,
     "height": SizeProperties.height,
+    "hyphenate-limit-chars": HyphenateLimitCharsProperty.definition,
     "hyphenate-limit-lines": HyphenateLimitLinesProperty.definition,
     "inline-size": SizeProperties.inlineSize,
     "justify-content": FlexProperties.justifyContent,

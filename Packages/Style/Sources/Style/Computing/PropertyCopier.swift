@@ -67,6 +67,7 @@ enum PropertyCopier {
     .fontStyle: copier(\.fontStyle),
     .fontWeight: copier(\.fontWeight),
     .height: copier(\.height),
+    .hyphenateLimitChars: copier(\.hyphenateLimitChars),
     .hyphenateLimitLines: copier(\.hyphenateLimitLines),
     .left: copier(\.left),
     .lineHeight: copier(\.lineHeight),

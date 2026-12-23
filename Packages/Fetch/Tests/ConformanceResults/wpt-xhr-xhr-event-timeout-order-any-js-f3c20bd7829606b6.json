@@ -2,7 +2,7 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 1,
+  "expectedFailures" : 0,
   "name" : "wpt xhr",
   "package" : "Fetch",
   "passing" : 1,

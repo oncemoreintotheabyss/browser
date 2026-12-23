@@ -217,6 +217,18 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(isOpaque(origins["from-sandboxed-frame"] ?? nil))
   }
 
+  @Test func anIframesDocumentIsFetchedAsAnIframeNavigation() async throws {
+    let fetcher = FixtureFileFetcher(root: Self.package.appending(path: "Tests/Fixtures/wpt"))
+    _ = try await page("frame-origins.any.js").run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      headerRules: PermissiveHeaderRules(), urls: FoundationURLs(), encodings: PageEncodings(),
+      fetcher: fetcher)
+
+    let request = try #require(fetcher.requests.first { $0.url.hasSuffix("/fetching-frame.html") })
+    #expect(request.destination == "iframe")
+    #expect(request.mode == "navigate")
+  }
+
   private func isOpaque(_ origin: DocumentOrigin?) -> Bool {
     guard case .opaque = origin else { return false }
     return true

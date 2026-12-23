@@ -1,0 +1,5 @@
+testing calc(calc(300px - (0% + 100px) * -1))
+testing calc(calc(300px - (0% + 100px) * 1))
+testing calc(calc(300px - -1 * (0% + 100px)))
+testing calc(calc(300px - 1 * (0% + 100px)))
+testing calc(calc(300px - 1 * (0% - 100px)))

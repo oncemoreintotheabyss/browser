@@ -1,0 +1,8 @@
+Clean up iframe
+Does not block EventSource
+Does not block Worker
+Does not block fetch
+Does not block importScripts
+Does not block window.open(`resources/empty.html?\u{A}<`,'_self')
+Does not block xhr
+Setup controlled frame

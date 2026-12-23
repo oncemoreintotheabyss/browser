@@ -1,0 +1,3 @@
+sec-fetch-dest - attributes: download
+sec-fetch-mode - attributes: download
+sec-fetch-user - no attributes with user activation

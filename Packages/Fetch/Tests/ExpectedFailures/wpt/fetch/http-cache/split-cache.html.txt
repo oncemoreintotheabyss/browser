@@ -1,0 +1,2 @@
+HTTP cache is shared between same-site frames with same-site top-level frames
+HTTP cache is shared between same-site top-level frames

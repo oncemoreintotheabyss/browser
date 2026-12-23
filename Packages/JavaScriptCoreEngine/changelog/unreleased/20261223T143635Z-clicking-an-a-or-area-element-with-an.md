@@ -1,0 +1,1 @@
+- Clicking an a or area element with an href navigates its window, when it is an iframe's or an auxiliary window's.

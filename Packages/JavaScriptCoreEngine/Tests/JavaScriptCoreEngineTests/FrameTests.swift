@@ -137,6 +137,19 @@ import Testing
     #expect(loaded)
   }
 
+  @Test func clickingALinkInAFrameNavigatesTheFrameAndOnTheTopLevelPageNothing() throws {
+    let frames = ManualFrames()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), frames: frames, url: "https://example.org/dir/page.html")
+    try page.run("frame-hyperlink.js")
+
+    #expect(
+      frames.sources == [
+        .url("https://example.org/dir/linked.html"), .url("https://example.com/area.html"),
+      ])
+    #expect(page.messages == ["https://example.org/dir/page.html"])
+  }
+
   @Test func aSandboxWithoutAllowSameOriginSandboxesTheNavigationsOrigin() throws {
     let frames = ManualFrames()
     let page = DocumentPage(

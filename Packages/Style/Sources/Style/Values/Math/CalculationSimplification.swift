@@ -136,10 +136,13 @@ enum CalculationSimplification {
     return [node]
   }
 
+  /// A negation: of a numeric value, that value negated; of a negation,
+  /// what it negates; of a sum, a sum of each term negated.
   private static func negate(_ child: CalculationNode) -> CalculationNode {
     if case .negate(let inner) = child { return inner }
+    if case .sum(let terms) = child { return .sum(terms.map(negate)) }
     guard let value = value(of: child) else { return .negate(child) }
-    return numeric(-value, like: child)
+    return numeric(0 - value, like: child)
   }
 
   private static func invert(_ child: CalculationNode) -> CalculationNode {

@@ -55,6 +55,16 @@ public enum LengthUnit: String, Sendable, Hashable, CaseIterable {
   case smallViewportMinimum = "svmin"
   case smallViewportWidth = "svw"
 
+  // Container query lengths, CSS Conditional 5, section 9.1. No element
+  // is a query container here (there is no `container-type`), so each
+  // falls back to the small viewport size in its axis.
+  case containerBlock = "cqb"
+  case containerHeight = "cqh"
+  case containerInline = "cqi"
+  case containerMaximum = "cqmax"
+  case containerMinimum = "cqmin"
+  case containerWidth = "cqw"
+
   /// The unit a dimension token's unit names, matched without regard to
   /// ASCII case.
   public init?(unit: String) {

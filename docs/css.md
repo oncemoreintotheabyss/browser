@@ -36,7 +36,9 @@ The css-parsing-tests failures follow a 2021 draft that has since changed. The c
 - Colors are mapped into sRGB, because the display list is sRGB only; nothing is shown in a wider gamut.
 - `::first-line`, `::first-letter`, and anything that depends on user interaction (`:hover`, `:focus`), since nothing feeds the selector state yet.
 - `contain`: size, layout, paint, and style containment apply, but a `reversed` list still counts items inside a style-contained element when it finds its first number ([#1282](https://github.com/oncemoreintotheabyss/browser/issues/1282)).
-- Backgrounds beyond a color, the flow-relative corner radii (`border-start-start-radius` and the rest), transforms, and other properties `StyleOutput` does not carry yet.
+- Backgrounds beyond a color, the flow-relative corner radii (`border-start-start-radius` and the rest), and other properties `StyleOutput` does not carry yet.
+- `transform` and `scale` are computed, and the transition and animation times parsed, but nothing applies them: no transformed boxes, transitions, or animations. 3D transform functions are not parsed ([#2426](https://github.com/oncemoreintotheabyss/browser/issues/2426)).
+- Container queries: no element is a query container, so the container query units (`cqw` and the rest) always resolve against the viewport.
 
 ## Decisions worth knowing
 

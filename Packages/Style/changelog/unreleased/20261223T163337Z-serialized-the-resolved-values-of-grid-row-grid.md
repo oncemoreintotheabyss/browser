@@ -1,0 +1,1 @@
+- Serialized the resolved values of grid-row, grid-column, and grid-area from their longhands, for getComputedStyle().

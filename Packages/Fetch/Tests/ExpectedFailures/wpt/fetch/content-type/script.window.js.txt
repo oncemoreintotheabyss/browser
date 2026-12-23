@@ -1,0 +1,4 @@
+separate text/javascript; charset=windows-1252 text/javascript
+separate text/javascript;charset=windows-1252  text/javascript
+separate text/javascript;charset=windows-1252 error text/javascript
+separate text/javascript;charset=windows-1252;" \" x/x

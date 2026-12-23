@@ -2,18 +2,18 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 8,
   "name" : "wpt subresource-integrity",
   "package" : "Fetch",
   "passing" : 0,
   "path" : "subresource-integrity/signatures/tentative/accept-signature.window.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 7
+
   },
-  "skipped" : 7,
+  "skipped" : 0,
   "spec" : "sri-2",
   "suite" : "wpt",
-  "total" : 0,
-  "upstreamTotal" : 7
+  "total" : 8,
+  "upstreamTotal" : 8
 }

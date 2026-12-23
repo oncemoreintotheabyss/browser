@@ -1,0 +1,1 @@
+- Fetch runs its test files that need the script elements a script inserts.

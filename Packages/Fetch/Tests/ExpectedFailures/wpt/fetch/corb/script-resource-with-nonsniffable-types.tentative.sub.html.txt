@@ -1,0 +1,13 @@
+(harness)
+CORB blocks 'application/pdf'
+CORB blocks 'application/x-gzip'
+CORB blocks 'application/x-protobuf'
+CORB blocks 'application/zip'
+CORB blocks 'multipart/byteranges'
+CORB blocks 'multipart/signed'
+CORB blocks 'text/csv'
+CORB blocks 'text/event-stream'
+CORB does not block 'application/blah'
+CORB does not block 'application/javascript'
+CORB does not block 'text/html'
+script-resource-with-nonsniffable-types

@@ -59,6 +59,16 @@
     stopTimer(current);
   }
 
+  // A request whose window was detached, its document unloaded and no longer fully active:
+  // HTML's "abort a document" terminates its fetch, and the tasks that would report the
+  // error never run, so it ends without events.
+  // https://html.spec.whatwg.org/multipage/document-lifecycle.html#abort-a-document
+  function abortedByDocument(current) {
+    terminate(current);
+    current.sendFlag = false;
+    current.response = null;
+  }
+
   // https://xhr.spec.whatwg.org/#request-error-steps
   function requestError(xhr, current, event, exceptionName) {
     current.readyState = 4;
@@ -86,6 +96,10 @@
     const left = Math.max(0, current.timeout - (Date.now() - current.sentAt));
     current.timer = native.startTimer(left, false, () => {
       if (current.fetch !== fetch) return;
+      if (bindings.detached) {
+        abortedByDocument(current);
+        return;
+      }
       current.timedOut = true;
       requestError(xhr, current, "timeout", "TimeoutError");
     });
@@ -274,6 +288,10 @@
     const answer = (...answered) => {
       if (current.fetch !== fetch) return;
       stopTimer(current);
+      if (bindings.detached) {
+        abortedByDocument(current);
+        return;
+      }
       if (answered.length === 0) {
         requestError(xhr, current, "error", "NetworkError");
         return;

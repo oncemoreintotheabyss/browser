@@ -1,0 +1,1 @@
+- A detached window's XMLHttpRequest fires no events when its answer or timeout comes.

@@ -1,0 +1,24 @@
+font-feature-settings: normal
+  font-feature-settings: features normal
+font-feature-settings: "liga"
+  font-feature-settings: features liga=1
+font-feature-settings: "liga" off, "ss01" on
+  font-feature-settings: features liga=0 ss01=1
+font-feature-settings: "vert" 2
+  font-feature-settings: features vert=2
+font-feature-settings: "fooo" calc(10.1)
+  font-feature-settings: features fooo=10
+font-feature-settings: "fooo" calc(-3)
+  font-feature-settings: features fooo=0
+font-feature-settings: "fooo" 10.1
+  invalid
+font-feature-settings: "fooo" -1
+  invalid
+font-feature-settings: "foo"
+  invalid
+font-feature-settings: "fooo" 1 2
+  invalid
+font-feature-settings: liga
+  invalid
+font-feature-settings: normal, "liga"
+  invalid

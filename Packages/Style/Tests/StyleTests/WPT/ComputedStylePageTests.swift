@@ -52,6 +52,7 @@ struct ComputedStylePageTests {
     "css/css-values/calc-catch-divide-by-0.html",
     "css/css-values/calc-dimension-serialization-order.html",
     "css/css-values/calc-in-color-001.html",
+    "css/css-values/calc-in-font-feature-settings.html",
     "css/css-values/calc-infinity-nan-serialize-angle.html",
     "css/css-values/calc-infinity-nan-serialize-length.html",
     "css/css-values/calc-infinity-nan-serialize-number.html",

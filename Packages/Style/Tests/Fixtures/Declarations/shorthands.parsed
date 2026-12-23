@@ -255,6 +255,7 @@ all: initial
   flex-wrap: initial
   float: initial
   font-family: initial
+  font-feature-settings: initial
   font-size: initial
   font-stretch: initial
   font-style: initial

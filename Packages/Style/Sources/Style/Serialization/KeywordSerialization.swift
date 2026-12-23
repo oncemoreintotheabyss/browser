@@ -16,6 +16,7 @@ enum KeywordSerialization {
     case .display: style.display.keyword ?? "\(style.display)"
     case .float: style.float.rawValue
     case .fontFamily: style.fontFamily.map(family).joined(separator: ", ")
+    case .fontFeatureSettings: featureSettings(style.fontFeatureSettings)
     case .fontSize: ComputedValueSerialization.pixels(style.fontSize)
     case .fontStretch: ComputedValueSerialization.number(style.fontStretch) + "%"
     case .fontStyle: fontStyle(style.fontStyle)
@@ -109,6 +110,18 @@ enum KeywordSerialization {
     case .generic(let generic): generic.rawValue
     case .named(let name): "\"\(name)\""
     }
+  }
+
+  /// `normal`, or each tag quoted with its value, the value left out when
+  /// it is 1: `"liga" 0, "ss01"`. Tags hold no quotes or backslashes to
+  /// escape but the ones written, which are escaped.
+  private static func featureSettings(_ settings: [FontFeatureSetting]) -> String {
+    guard !settings.isEmpty else { return "normal" }
+    return settings.map { setting in
+      let escaped = setting.tag.replacing("\\", with: "\\\\").replacing("\"", with: "\\\"")
+      let tag = "\"" + escaped + "\""
+      return setting.value == 1 ? tag : tag + " " + String(setting.value)
+    }.joined(separator: ", ")
   }
 
   private static func fontStyle(_ style: FontStyle) -> String {

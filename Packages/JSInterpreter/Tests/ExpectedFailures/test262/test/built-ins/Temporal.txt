@@ -1,2 +1,0 @@
-getOwnPropertyNames.js sloppy
-getOwnPropertyNames.js strict

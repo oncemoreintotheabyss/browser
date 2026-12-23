@@ -18,8 +18,6 @@ not-a-constructor.js sloppy
 not-a-constructor.js strict
 options-read-before-algorithmic-validation.js sloppy
 options-read-before-algorithmic-validation.js strict
-options-wrong-type.js sloppy
-options-wrong-type.js strict
 order-of-operations.js sloppy
 order-of-operations.js strict
 prop-desc.js sloppy
@@ -84,8 +82,6 @@ subclassing-ignored.js sloppy
 subclassing-ignored.js strict
 throws-on-invalid-increments.js sloppy
 throws-on-invalid-increments.js strict
-throws-without-parameter.js sloppy
-throws-without-parameter.js strict
 throws-without-smallestunit.js sloppy
 throws-without-smallestunit.js strict
 valid-increments.js sloppy

@@ -25,10 +25,9 @@ extension JSRuntime {
   }
 
   /// ToTemporalDateTime ( item [ , options ] ): a PlainDateTime's date and
-  /// time, a PlainDate's at midnight, a property bag's resolved by the
-  /// calendar and regulated by the overflow option, or an ISO 8601
-  /// date-time string's. ZonedDateTime objects are read as property bags
-  /// until they exist.
+  /// time, a ZonedDateTime's wall-clock date and time, a PlainDate's at
+  /// midnight, a property bag's resolved by the calendar and regulated by
+  /// the overflow option, or an ISO 8601 date-time string's.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-totemporaldatetime>
   mutating func toTemporalDateTime(_ item: JSValue, options: JSValue) throws(JSThrow)
@@ -46,8 +45,10 @@ extension JSRuntime {
   private mutating func unlimitedDateTime(_ item: JSValue, options: JSValue) throws(JSThrow)
     -> ISODateTime
   {
-    if let dateTime = plainDateTime(of: item) ?? plainDate(of: item).map({ ISODateTime(date: $0) })
-    {
+    let temporalDateTime =
+      plainDateTime(of: item) ?? zonedDateTime(of: item)?.dateTime
+      ?? plainDate(of: item).map { ISODateTime(date: $0) }
+    if let dateTime = temporalDateTime {
       _ = try overflowOption(temporalOptions(options))
       return dateTime
     }

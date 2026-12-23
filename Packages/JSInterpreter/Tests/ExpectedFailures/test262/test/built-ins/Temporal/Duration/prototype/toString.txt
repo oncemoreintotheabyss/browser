@@ -1,2 +1,0 @@
-smallestunit-plurals-accepted.js sloppy
-smallestunit-plurals-accepted.js strict

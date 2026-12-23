@@ -2,11 +2,12 @@ import JSHeap
 
 /// Reading a time zone from a script's value.
 extension JSRuntime {
-  /// ToTemporalTimeZoneIdentifier ( temporalTimeZoneLike ), for strings:
-  /// there are no ZonedDateTime objects yet to take a time zone from.
+  /// ToTemporalTimeZoneIdentifier ( temporalTimeZoneLike ): a
+  /// ZonedDateTime's time zone, or the one a string names.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-totemporaltimezoneidentifier>
   mutating func toTemporalTimeZone(_ value: JSValue) throws(JSThrow) -> TemporalTimeZone {
+    if let zoned = zonedDateTime(of: value) { return zoned.timeZone }
     guard let string = value.string else {
       throw makeError(.typeError, "\(display(value)) is not a time zone string")
     }

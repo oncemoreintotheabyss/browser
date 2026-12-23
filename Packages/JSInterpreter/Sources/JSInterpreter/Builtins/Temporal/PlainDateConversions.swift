@@ -24,14 +24,16 @@ extension JSRuntime {
     return .number(one < two ? -1 : one > two ? 1 : 0)
   }
 
-  /// ToTemporalDate ( item [ , options ] ): a PlainDate's date, a property
-  /// bag's resolved by the calendar and regulated by the overflow option,
-  /// or an ISO 8601 date string's. ZonedDateTime objects are read as
-  /// property bags until they exist.
+  /// ToTemporalDate ( item [ , options ] ): the date of a PlainDate,
+  /// PlainDateTime, or ZonedDateTime, a property bag's resolved by the
+  /// calendar and regulated by the overflow option, or an ISO 8601 date
+  /// string's.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-totemporaldate>
   mutating func toTemporalDate(_ item: JSValue, options: JSValue) throws(JSThrow) -> ISODate {
-    if let date = plainDate(of: item) ?? plainDateTime(of: item)?.date {
+    let temporalDate =
+      plainDate(of: item) ?? plainDateTime(of: item)?.date ?? zonedDateTime(of: item)?.dateTime.date
+    if let date = temporalDate {
       _ = try overflowOption(temporalOptions(options))
       return date
     }

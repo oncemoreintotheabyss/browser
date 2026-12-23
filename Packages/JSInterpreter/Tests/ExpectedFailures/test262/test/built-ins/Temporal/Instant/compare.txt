@@ -1,2 +1,0 @@
-argument-zoneddatetime.js sloppy
-argument-zoneddatetime.js strict

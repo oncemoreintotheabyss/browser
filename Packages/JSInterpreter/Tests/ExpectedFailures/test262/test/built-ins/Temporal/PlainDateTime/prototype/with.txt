@@ -1,2 +1,0 @@
-calendar-temporal-object-throws.js sloppy
-calendar-temporal-object-throws.js strict

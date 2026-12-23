@@ -159,6 +159,10 @@ enum InternalSlotKind: UInt8 {
   /// A Temporal.PlainYearMonth: its year and month, then its ISO
   /// reference day, as Numbers; its calendar is always "iso8601".
   case temporalPlainYearMonth
+  /// A Temporal.ZonedDateTime: its epoch nanoseconds, a BigInt, in
+  /// `values[0]`, and its time zone's identifier, a String, in
+  /// `values[1]`; its calendar is always "iso8601".
+  case temporalZonedDateTime
   /// [[WeakMapData]]: the entries are `ephemerons`.
   case weakMap
   /// [[WeakRefTarget]]: the one key of `ephemerons`.

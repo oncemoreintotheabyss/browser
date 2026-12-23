@@ -27,6 +27,7 @@ extension JSRuntime {
     defineMethod(prototype, "toPlainDate", 0, context, Self.plainDateTimeToPlainDate)
     defineMethod(prototype, "toPlainTime", 0, context, Self.plainDateTimeToPlainTime)
     defineMethod(prototype, "toString", 0, context, Self.plainDateTimeToString)
+    defineMethod(prototype, "toZonedDateTime", 1, context, Self.plainDateTimeToZonedDateTime)
     defineMethod(prototype, "until", 1, context, Self.plainDateTimeUntil)
     defineMethod(prototype, "with", 1, context, Self.plainDateTimeWith)
     defineMethod(prototype, "withCalendar", 1, context, Self.plainDateTimeWithCalendar)

@@ -48,22 +48,28 @@ struct CalendarFields {
 extension JSRuntime {
   /// PrepareCalendarFields for the date fields `dateNames` (by default
   /// day, month, monthCode, and year), and with `includesTime` the
-  /// time's, all read in alphabetical order; with `isPartial`, a
-  /// TypeError when there is none.
+  /// time's, and `zoneNames` (offset, timeZone), all read in alphabetical
+  /// order; with `isPartial`, a TypeError when there is none, and with
+  /// `requiresTimeZone`, one when there is no time zone.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-preparecalendarfields>
   mutating func calendarFields(
     _ item: JSObject, dateNames: [String] = ["day", "month", "monthCode", "year"],
-    includesTime: Bool = false, includesZone: Bool = false, isPartial: Bool
+    includesTime: Bool = false, zoneNames: [String] = [], requiresTimeZone: Bool = false,
+    isPartial: Bool
   ) throws(JSThrow) -> CalendarFields {
     var fields = CalendarFields()
-    var names = dateNames
+    var names = dateNames + zoneNames
     if includesTime { names += TimeRecord.fieldNames }
-    if includesZone { names += ["offset", "timeZone"] }
     var isEmpty = true
     for name in names.sorted() {
       let value = try get(item, heap.propertyKey(name), receiver: .object(item))
-      guard !value.isUndefined else { continue }
+      guard !value.isUndefined else {
+        if requiresTimeZone, name == "timeZone" {
+          throw makeError(.typeError, "timeZone is required")
+        }
+        continue
+      }
       isEmpty = false
       switch name {
       case "day": fields.day = try toPositiveIntegerWithTruncation(value)

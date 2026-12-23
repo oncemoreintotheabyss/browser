@@ -1,0 +1,1 @@
+- An iframe's document is fetched with destination iframe.

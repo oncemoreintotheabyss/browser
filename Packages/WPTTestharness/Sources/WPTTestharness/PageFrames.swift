@@ -45,10 +45,11 @@ final class PageFrames: FrameLoading {
     }
   }
 
-  /// Fetches the document as a navigation does. A network error loads an empty document, as a
-  /// browser's error page would.
+  /// Fetches the document as an iframe's navigation does: destination "iframe". A network
+  /// error loads an empty document, as a browser's error page would.
   private func fetch(_ url: String, through fetches: PageFetches, navigation: FrameNavigation) {
-    let request = ResourceRequest(url: url, mode: "navigate", credentials: "include")
+    let request = ResourceRequest(
+      url: url, mode: "navigate", credentials: "include", destination: "iframe")
     fetches.fetch(request) { [weak self] response in
       let html = response.map { String(decoding: $0.body, as: UTF8.self) } ?? ""
       let location = response?.url ?? url

@@ -68,8 +68,6 @@ Each counts every file its check covers, so its upstream total equals the tests 
 
 What is on the lists today:
 
-- Tokenize: the decorator tests.
-  `@` is not a token in ECMA-262.
 - Reject: tests whose error only a parser or the regular expression compiler can find: strict mode (legacy octal), reserved words used as identifiers, keywords written with escapes, regular expression pattern and flag errors, and statements that are lexically fine but do not parse.
 
 Tests have no parser to choose goal symbols, so `Tests/JSLexerTests/Support/ContextTrackingTokenizer.swift` guesses them from the previous tokens.

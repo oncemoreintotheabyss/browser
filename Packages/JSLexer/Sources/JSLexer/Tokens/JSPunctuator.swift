@@ -1,7 +1,9 @@
-/// Every `Punctuator`, `DivPunctuator`, and `RightBracePunctuator`. The raw value is the source text.
+/// Every `Punctuator`, `DivPunctuator`, and `RightBracePunctuator`, and the decorators proposal's `@`.
+/// The raw value is the source text.
 public enum JSPunctuator: String, Sendable, CaseIterable {
   case arrow = "=>"
   case assign = "="
+  case atSign = "@"
   case bitwiseAnd = "&"
   case bitwiseAndAssign = "&="
   case bitwiseNot = "~"

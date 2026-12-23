@@ -1,2 +1,4 @@
 1:0 identifierName a
-1:2 unexpectedCharacter
+1:2 punctuator @
+1:3 identifierName b
+2:0 newline endOfFile

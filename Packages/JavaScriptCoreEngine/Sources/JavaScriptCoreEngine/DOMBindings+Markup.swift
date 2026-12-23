@@ -15,7 +15,7 @@ extension DOMBindings {
     define("setInnerHTML") { [unowned self] arguments in
       guard let element = arguments.node(0) else { return .nothing }
       self.host.tree.parseFragment(arguments.string(1), into: element)
-      self.updateFrames()
+      self.treeDidChange()
       return .nothing
     }
     define("parseHTMLDocument") { [unowned self] arguments in

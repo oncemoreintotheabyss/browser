@@ -75,6 +75,7 @@ enum Intrinsic: Hashable {
   case temporalDurationPrototype
   case temporalInstantPrototype
   case temporalPlainDatePrototype
+  case temporalPlainDateTimePrototype
   case temporalPlainTimePrototype
   case typedArrayConstructor
   case typedArrayConstructorFor(TypedArrayElementType)

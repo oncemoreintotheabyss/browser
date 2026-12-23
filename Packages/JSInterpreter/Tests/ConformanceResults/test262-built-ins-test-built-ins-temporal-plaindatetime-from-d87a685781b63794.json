@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 134,
+  "expectedFailures" : 12,
   "name" : "test262 built-ins",
   "package" : "JSInterpreter",
-  "passing" : 6,
+  "passing" : 128,
   "path" : "test/built-ins/Temporal/PlainDateTime/from",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

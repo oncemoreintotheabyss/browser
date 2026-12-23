@@ -1,0 +1,1 @@
+- Timers already due fire while a fetch waits for the network; only moving the clock waits for it.

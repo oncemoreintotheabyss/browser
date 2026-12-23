@@ -136,15 +136,33 @@ public struct TestharnessPage: Sendable {
     host.tree = run.parse(html, scripts: scripts)
     run.fireLoadEvents(waitingFor: frames)
     while !run.isFinished {
-      if let cookies, cookies.isBusy {
-        await cookies.deliverNext()
-      } else if fetches.isBusy {
-        await fetches.deliverNext()
-      } else if !timers.fireNext(limit: Self.timeLimit) {
-        break
-      }
+      guard await runNextTask(timers: timers, fetches: fetches, cookies: cookies) else { break }
     }
     return run.results
+  }
+
+  /// Runs the page's next task: a cookie call's answer, then a fetch's answer that has come,
+  /// then a timer already due, then, waiting for it, a fetch's answer, and only when no fetch
+  /// is waiting, the next timer, moving the clock. False when nothing is left to run.
+  @MainActor
+  private func runNextTask(
+    timers: VirtualTimers,
+    fetches: PageFetches,
+    cookies: PageCookies?
+  ) async -> Bool {
+    if let cookies, cookies.isBusy {
+      await cookies.deliverNext()
+    } else if fetches.hasAnswer {
+      await fetches.deliverNext()
+    } else if timers.fireDue() {
+      // Lets an answer that has come reach the page's fetches before the next task.
+      if fetches.isBusy { await Task.yield() }
+    } else if fetches.isBusy {
+      await fetches.deliverNext()
+    } else {
+      return timers.fireNext(limit: Self.timeLimit)
+    }
+    return true
   }
 
   /// "The end" of parsing, for the events a test page waits on: `DOMContentLoaded` at the

@@ -192,6 +192,16 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(results.caseResults.map(\.outcome) == [.pass, .pass], "\(results.caseResults)")
   }
 
+  @Test func aDueTimerFiresWhileAFetchWaitsButTheClockDoesNotMove() async throws {
+    let results = try await page("slow-fetch-due-timer.any.js").run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      headerRules: PermissiveHeaderRules(), urls: FoundationURLs(), encodings: PageEncodings(),
+      fetcher: SlowFetcher())
+
+    #expect(results.harnessStatus == .completed)
+    #expect(results.caseResults.map(\.outcome) == [.pass, .pass], "\(results.caseResults)")
+  }
+
   @Test func thePagesCookieStoreGoesToTheCookiesItsCallerGives() async throws {
     let page = TestharnessPage(
       path: "cookies.https.any.js", root: Self.package.appending(path: "Tests/Fixtures/wpt"),

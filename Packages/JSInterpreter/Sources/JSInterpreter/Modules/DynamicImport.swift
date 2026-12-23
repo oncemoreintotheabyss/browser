@@ -89,7 +89,7 @@ extension JSRuntime {
   /// one already loaded does not run it in the middle of its own body.
   ///
   /// ECMA-262 section 16.2.1.10: <https://tc39.es/ecma262/#sec-ContinueDynamicImport>
-  private mutating func continueDynamicImport(
+  mutating func continueDynamicImport(
     _ promise: JSObject,
     _ request: ModuleRequest,
     referrer: String,

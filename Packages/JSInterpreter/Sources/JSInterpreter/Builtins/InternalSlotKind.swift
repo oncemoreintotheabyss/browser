@@ -132,6 +132,8 @@ enum InternalSlotKind: UInt8 {
   case set
   /// A Set Iterator: as a Map Iterator, over a Set.
   case setIterator
+  /// [[ShadowRealm]]: the number of its realm, in `values[0]`.
+  case shadowRealm
   /// [[StringData]] in `values[0]`.
   case stringData
   /// A String Iterator: the string in `values[0]` (`undefined` once done)

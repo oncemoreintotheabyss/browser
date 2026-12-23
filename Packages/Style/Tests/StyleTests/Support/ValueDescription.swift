@@ -29,6 +29,7 @@ enum ValueDescription {
     case .content(let content): self.content(content)
     case .counterChanges(let changes): counterChanges(changes)
     case .display(let display): display.keyword ?? "\(display)"
+    case .easingFunctions(let functions): "easing \(functions)"
     case .fontFamily(let families): families.map(family).joined(separator: ", ")
     case .fontSize(let size): fontSize(size)
     case .fontStyle(let style): fontStyle(style)

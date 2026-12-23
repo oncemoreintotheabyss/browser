@@ -1,0 +1,18 @@
+transition-timing-function: ease;
+transition-timing-function: linear, EASE-IN-OUT;
+transition-timing-function: step-start, step-end;
+transition-timing-function: steps(4);
+transition-timing-function: steps(2, jump-none);
+transition-timing-function: steps(calc(10.1));
+transition-timing-function: steps(calc(0), jump-none);
+transition-timing-function: cubic-bezier(0.1, 0.7, 1, 0.1);
+transition-timing-function: cubic-bezier(calc(2), -5, 0, 5);
+animation-timing-function: steps(3, start), ease-out;
+animation-timing-function: steps(10.1);
+animation-timing-function: steps(0);
+animation-timing-function: steps(1, jump-none);
+animation-timing-function: steps(2, middle);
+animation-timing-function: cubic-bezier(1.5, 0, 0, 0);
+animation-timing-function: cubic-bezier(0, 0, 0);
+animation-timing-function: ease,;
+animation-timing-function: none;

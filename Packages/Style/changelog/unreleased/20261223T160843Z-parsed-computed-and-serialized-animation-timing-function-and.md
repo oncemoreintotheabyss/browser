@@ -1,0 +1,1 @@
+- Parsed, computed, and serialized animation-timing-function and transition-timing-function: the keywords, cubic-bezier(), and steps().

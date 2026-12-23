@@ -24,6 +24,7 @@ enum PropertyCopier {
   private static let table: [StyleProperty: Copy] = [
     .animationDelay: copier(\.animationDelay),
     .animationDuration: copier(\.animationDuration),
+    .animationTimingFunction: copier(\.animationTimingFunction),
     .backgroundClip: copier(\.backgroundClip),
     .backgroundColor: copier(\.backgroundColor),
     .backgroundImage: copier(\.backgroundImage),
@@ -104,6 +105,7 @@ enum PropertyCopier {
     .transform: copier(\.transform),
     .transitionDelay: copier(\.transitionDelay),
     .transitionDuration: copier(\.transitionDuration),
+    .transitionTimingFunction: copier(\.transitionTimingFunction),
     .verticalAlign: copier(\.verticalAlign),
     .visibility: copier(\.visibility),
     .whiteSpaceCollapse: copier(\.whiteSpaceCollapse),

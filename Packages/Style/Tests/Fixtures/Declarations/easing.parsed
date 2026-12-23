@@ -1,0 +1,36 @@
+transition-timing-function: ease
+  transition-timing-function: easing [StyleOutput.EasingFunction.ease]
+transition-timing-function: linear, EASE-IN-OUT
+  transition-timing-function: easing [StyleOutput.EasingFunction.linear, StyleOutput.EasingFunction.easeInOut]
+transition-timing-function: step-start, step-end
+  transition-timing-function: easing [StyleOutput.EasingFunction.steps(1, StyleOutput.StepPosition.start), StyleOutput.EasingFunction.steps(1, StyleOutput.StepPosition.end)]
+transition-timing-function: steps(4)
+  transition-timing-function: easing [StyleOutput.EasingFunction.steps(4, StyleOutput.StepPosition.end)]
+transition-timing-function: steps(2, jump-none)
+  transition-timing-function: easing [StyleOutput.EasingFunction.steps(2, StyleOutput.StepPosition.jumpNone)]
+transition-timing-function: steps(calc(10.1))
+  transition-timing-function: easing [StyleOutput.EasingFunction.steps(10, StyleOutput.StepPosition.end)]
+transition-timing-function: steps(calc(0), jump-none)
+  transition-timing-function: easing [StyleOutput.EasingFunction.steps(2, StyleOutput.StepPosition.jumpNone)]
+transition-timing-function: cubic-bezier(0.1, 0.7, 1, 0.1)
+  transition-timing-function: easing [StyleOutput.EasingFunction.cubicBezier([0.1, 0.7, 1.0, 0.1])]
+transition-timing-function: cubic-bezier(calc(2), -5, 0, 5)
+  transition-timing-function: easing [StyleOutput.EasingFunction.cubicBezier([1.0, -5.0, 0.0, 5.0])]
+animation-timing-function: steps(3, start), ease-out
+  animation-timing-function: easing [StyleOutput.EasingFunction.steps(3, StyleOutput.StepPosition.start), StyleOutput.EasingFunction.easeOut]
+animation-timing-function: steps(10.1)
+  invalid
+animation-timing-function: steps(0)
+  invalid
+animation-timing-function: steps(1, jump-none)
+  invalid
+animation-timing-function: steps(2, middle)
+  invalid
+animation-timing-function: cubic-bezier(1.5, 0, 0, 0)
+  invalid
+animation-timing-function: cubic-bezier(0, 0, 0)
+  invalid
+animation-timing-function: ease,
+  invalid
+animation-timing-function: none
+  invalid

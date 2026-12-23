@@ -205,6 +205,8 @@ import Testing
     #expect(style.animationDuration == [1, 3])
     #expect(style.transitionDelay == [-1, 0.5])
     #expect(style.transitionDuration == [2])
+    #expect(style.animationTimingFunction == [.easeIn, .steps(4, .jumpNone)])
+    #expect(style.transitionTimingFunction == [.cubicBezier([0.1, 0.7, 1, 0.1])])
   }
 
   @Test func decodesTextDecorationProperties() throws {

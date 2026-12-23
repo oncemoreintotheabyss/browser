@@ -19,6 +19,9 @@ public enum SpecifiedValue: Sendable, Hashable {
   /// named, in order; empty for `none`. A value left out is nil.
   case counterChanges([CounterChange])
   case display(Display)
+  /// `animation-timing-function` or `transition-timing-function`: one per
+  /// animation or transition.
+  case easingFunctions([EasingFunction])
   case fontFamily([FontFamily])
   case fontSize(FontSize)
   case fontStyle(FontStyle)

@@ -37,6 +37,10 @@ extension StyleComputer {
       style.update(\.transitionDelay, to: times)
     case (.transitionDuration, .times(let times)):
       style.update(\.transitionDuration, to: times.map { max($0, 0) })
+    case (.animationTimingFunction, .easingFunctions(let functions)):
+      style.update(\.animationTimingFunction, to: functions)
+    case (.transitionTimingFunction, .easingFunctions(let functions)):
+      style.update(\.transitionTimingFunction, to: functions)
     case (.verticalAlign, .length(let length)):
       // CSS 2, section 10.8.1: a percentage refers to the element's own
       // line height; `StyleOutput` wants it as a length.

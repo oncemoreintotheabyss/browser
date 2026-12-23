@@ -22,6 +22,28 @@ extension DOMBindings {
       navigatesFrame(arguments.string(0))
       return .boolean(true)
     }
+    // `navigateNamedFrame(name, url)`: navigates the window of the document's first iframe,
+    // in tree order, whose `name` is `name`, to `url`; false when no iframe with a window has
+    // that name.
+    define("navigateNamedFrame") { [unowned self] arguments in
+      .boolean(navigateFrame(named: arguments.string(0), to: arguments.string(1)))
+    }
+  }
+
+  /// Navigates the window of the first iframe of the document named `name` to `url`, and
+  /// returns whether there was one: the child navigable a hyperlink's `target` chooses.
+  ///
+  /// https://html.spec.whatwg.org/multipage/document-sequences.html#the-rules-for-choosing-a-navigable
+  private func navigateFrame(named name: String, to url: String) -> Bool {
+    guard !name.isEmpty, let document = host.document else { return false }
+    let dom = host.tree.dom
+    let frames = dom.elements(withLocalName: "iframe", namespace: .htmlNamespace, in: document)
+    let named = frames.first {
+      dom.attribute("name", of: $0) == name && childWindows.window(of: $0) != nil
+    }
+    guard let named else { return false }
+    navigateFrame(of: named, to: url)
+    return true
   }
 
   /// Navigates `element`'s window to `url`, as setting its `location` asks, when the iframe

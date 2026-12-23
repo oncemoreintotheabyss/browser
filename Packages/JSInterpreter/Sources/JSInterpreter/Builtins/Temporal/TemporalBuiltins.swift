@@ -12,6 +12,7 @@ extension JSRuntime {
     installDurationBuiltins(&context, on: temporal)
     installInstantBuiltins(&context, on: temporal)
     installNowBuiltins(&context, on: temporal)
+    installPlainTimeBuiltins(&context, on: temporal)
     installDateToTemporalInstant(&context)
   }
 
@@ -25,5 +26,17 @@ extension JSRuntime {
       throw makeError(.rangeError, "\(display(value)) is not an integer")
     }
     return number + 0
+  }
+
+  /// ToIntegerWithTruncation: ToNumber, then a RangeError for NaN or an
+  /// infinity, and the integer part otherwise; never negative zero.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-tointegerwithtruncation>
+  mutating func toIntegerWithTruncation(_ value: JSValue) throws(JSThrow) -> Double {
+    let number = try toNumber(value)
+    guard number.isFinite else {
+      throw makeError(.rangeError, "\(display(value)) is not a finite number")
+    }
+    return number.rounded(.towardZero) + 0
   }
 }

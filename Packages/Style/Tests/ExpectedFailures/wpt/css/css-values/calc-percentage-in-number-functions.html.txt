@@ -1,0 +1,12 @@
+calc(100% / round(100% / 100px)) is 100px as <length>
+calc(100% / round(up, 100% / 90px)) is 80px as <length>
+calc(100% / round(down, 100% / 90px)) is 100px as <length>
+calc(100% / round(to-zero, 100% / 90px)) is 100px as <length>
+calc(100% / pow(100% / 200px, 2)) is 100px as <length>
+calc(100% / sqrt(100% / 25px)) is 100px as <length>
+calc(100% / log(100% / 100px, 2)) is 200px as <length>
+calc(100% * exp(100% / 400px - 1)) is 400px as <length>
+calc(100% / round(max(1, 100% / 100px))) is 100px as <length>
+calc(1px * round(100% / 100px)) is 4px as <length>
+calc(100% / round(100% / 100px) + 10px) is 110px as <length>
+calc(100% / round(100% / 30%)) is 133.333px as <length>

@@ -27,6 +27,7 @@ struct MathFunctionTests {
     "acos-asin-atan-atan2-computed.html", "acos-asin-atan-atan2-invalid.html",
     "calc-complex-unresolved-serialize.html",
     "calc-infinity-nan-computed.html", "calc-invalid-parsing.html",
+    "calc-percentage-in-number-functions.html",
     "clamp-integer-computed.html", "clamp-integer-invalid.html", "clamp-length-computed.html",
     "clamp-length-invalid.html", "exp-log-compute.html", "exp-log-invalid.html",
     "hypot-pow-sqrt-computed.html", "hypot-pow-sqrt-invalid.html",

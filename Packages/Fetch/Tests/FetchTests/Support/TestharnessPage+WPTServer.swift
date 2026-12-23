@@ -19,7 +19,7 @@ extension TestharnessPage {
         engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
         computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
         forms: PageForms(), mimeTypes: PageMIMETypes(), encodings: PageEncodings(),
-        base64: PageBase64(), fetcher: fetcher)
+        base64: PageBase64(), referrerPolicy: fetcher.headerReferrerPolicy, fetcher: fetcher)
       await slots.give()
       return results
     } catch {

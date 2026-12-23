@@ -67,6 +67,24 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(clients["from-srcdoc-frame"]??.url == "about:srcdoc")
   }
 
+  @Test func aSrcdocDocumentInheritsThePagesHeaderPolicy() async throws {
+    let root = Self.package.appending(path: "Tests/Fixtures/wpt")
+    let fetcher = FixtureFileFetcher(root: root)
+    let page = TestharnessPage(
+      path: "srcdoc-referrer-policy.any.js", root: root,
+      resources: Self.package.appending(path: "Suites/wpt/resources"))
+    let results = try await page.run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      headerRules: PermissiveHeaderRules(), urls: FoundationURLs(), encodings: PageEncodings(),
+      referrerPolicy: "same-origin",
+      fetcher: fetcher)
+
+    #expect(results.caseResults.map(\.outcome) == [.pass], "\(results.caseResults)")
+    let request = fetcher.requests.first { $0.url.hasSuffix("/from-page-srcdoc-frame") }
+    #expect(request?.client?.referrerPolicy == "same-origin")
+    #expect(request?.client?.url == "about:srcdoc")
+  }
+
   @Test func aFramesDocumentHasTheReferrerItsNavigationWentOutWith() async throws {
     let root = Self.package.appending(path: "Tests/Fixtures/wpt")
     let page = TestharnessPage(

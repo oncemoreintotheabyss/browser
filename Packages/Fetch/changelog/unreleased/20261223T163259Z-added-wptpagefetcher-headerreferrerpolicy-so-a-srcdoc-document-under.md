@@ -1,0 +1,1 @@
+- Added WPTPageFetcher.headerReferrerPolicy, so a srcdoc document under a test page inherits the page's header policy, which passes every srcdoc-inherit.http-rp subtest that ran.

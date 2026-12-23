@@ -19,6 +19,11 @@ public final class WPTPageFetcher: ResourceFetching {
   /// The page as its requests' client, with the policies of its `.headers` file.
   private let client: RequestClient
 
+  /// The referrer policy the page's `.headers` file gives its policy container, a Referrer
+  /// Policy token or the empty string: what its srcdoc documents inherit, for
+  /// `TestharnessPage.run(referrerPolicy:)`.
+  public let headerReferrerPolicy: String
+
   /// wptserve's usual ports and this run's, in pairs.
   private let ports: [(usual: Int, run: Int)]
 
@@ -54,6 +59,7 @@ public final class WPTPageFetcher: ResourceFetching {
     self.pageURL = Self.moved(url, toRun: true, ports: ports)
     let path = url.path.serialized
     let headers = WPTPageHeaders(path: path, wptFolder: wptFolder)
+    headerReferrerPolicy = ReferrerPolicy(header: headers.headerList).rawValue
     client = headers.client(
       pageURL: self.pageURL,
       metaReferrerPolicy: WPTPageMetaReferrer.policy(path: path, wptFolder: wptFolder))

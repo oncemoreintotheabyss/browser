@@ -48,6 +48,7 @@ Test support, the `WPTPageFetching` library, for other packages' test targets on
 
 - `WPTServer`: the run's wptserve as `script/wpt-server` describes it (`current`, `isAvailable`, `browserHost`, `alternateHosts`, `ports`), `url(_:subdomain:host:path:)`, and `network(wptFolder:)`, a `NetworkFrameworkHTTP` that reaches it by its host names and trusts the certificate authority in the caller's `Suites/wpt`.
 - `WPTPageFetcher`: `init(pageURL:server:wptFolder:javaScriptSyntax:)`, the `ResourceFetching` a `WPTTestharness` page sends its fetches through, by way of a `Fetcher` (see Conformance).
+  Its `headerReferrerPolicy` is the policy the page's `.headers` file gives it, for `TestharnessPage.run(referrerPolicy:)`.
   Each request goes out from the origin its `ResourceRequest` carries, an iframe's document's own (#2283), or the page's when it carries none; the client stays the page's.
 - `WPTServerError`, what they throw.
 - `PageHeaderRules`: Fetch's header rules as `FetchHeaderRules`, for a page's `Headers`, `Request`, `Response`, and `fetch()` (#1969).
@@ -63,7 +64,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
 - `fetch/data-urls/resources/data-urls.json` and `base64.json`, used as they are, through what `fetch(input)` does (the `Request` constructor's URL parsing and refusal of credentials, then fetch in "cors" mode).
 - The generated `referrer-policy` files whose scenarios run in the top-level document (`gen/top.http-rp`, `gen/top.meta`, `gen/req.attr`, `gen/req.rel-noref`, and the `4K`, `4K-1`, and `4K+1` variants' `top.*`), one ratchet per file (`WPTReferrerPolicyGeneratedTests`): each file's `TestCase([...])` scenarios read with HTMLParser's tokenizer and JSParser, its policy from its `.headers` or `<meta name=referrer>`, and each scenario run at the request level (`ReferrerPolicyScenarioRun`) through `FixtureNetwork`, its `Referer` checked as upstream's `checkResult` does.
 - The generated `referrer-policy` files whose scenarios send a `fetch()`, an `XMLHttpRequest`, a `script` element's request, a nested iframe's navigation, or a link's navigation of a nested iframe (#2449) from an iframe or a srcdoc document (`gen/iframe.*`, `gen/srcdoc*`), run whole through `WPTTestharness` (`WPTReferrerPolicyFrameTests`, #1040): each frame's document is the client of its requests, with its own referrer policy (#2411), and its `document.referrer` is the referrer its navigation went out with (#2414).
-  A srcdoc document under a page whose policy comes from its `.headers` file inherits none yet (#2413); the `img-tag`, SVG and MathML link, and worker files do not run.
+  A srcdoc document under a page inherits the page's policy, from its `.headers` file or its `<meta name="referrer">` (#2413); the `img-tag`, SVG and MathML link, and worker files do not run.
 - `fetch/content-length/parsing.window.js`, over `resources/content-lengths.json`: each response is written as `content-length.py` writes it and read by `HTTP1ResponseParser`.
 - Ported from `fetch/h1-parsing/`, the subtests that only call `fetch()`, each response read by `HTTP1ResponseParser` as the server writes it: `h1-parsing.tentative.html` (its failures are in Decisions), `lone-cr.window.js`, `status-code.window.js`, `resources-with-0x00-in-header.window.js`.
   The frame, script, and image subtests need a page.

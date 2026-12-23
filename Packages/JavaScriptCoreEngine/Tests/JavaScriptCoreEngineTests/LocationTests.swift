@@ -19,6 +19,17 @@ import Testing
     )
   }
 
+  @Test func navigatingToAURLThatDoesNotParseThrowsASyntaxError() throws {
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), url: "https://example.org/a/b.html")
+    try page.run("location-invalid.js")
+
+    #expect(
+      page.messages == [
+        "SyntaxError SyntaxError SyntaxError SyntaxError https://example.org/a/b.html"
+      ])
+  }
+
   @Test func withoutAURLParserThereIsNoLocation() throws {
     let page = DocumentPage("bindings.html")
     try page.run("no-location.js")

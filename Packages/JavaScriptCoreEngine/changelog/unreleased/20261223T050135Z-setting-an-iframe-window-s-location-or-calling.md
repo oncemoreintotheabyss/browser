@@ -1,0 +1,1 @@
+- Setting an iframe window's location, or calling its assign() or replace(), navigates the frame; a URL that does not parse throws SyntaxError.

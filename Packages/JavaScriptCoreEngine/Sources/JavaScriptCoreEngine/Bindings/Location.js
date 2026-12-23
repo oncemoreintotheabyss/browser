@@ -1,6 +1,8 @@
 // Location and the window's location, reading the document's URL through the page's URL
-// parser. Navigating is not here: the setters, assign(), replace(), and reload() throw.
-// Defined only when the page gives a URL parser.
+// parser. The href setter, assign(), and replace() parse their URL against the document's
+// base URL, throwing a SyntaxError on failure, and navigate an iframe's window through its
+// iframe; a top-level window cannot navigate, so they throw NotSupportedError there, as do
+// reload() and the other setters. Defined only when the page gives a URL parser.
 // https://html.spec.whatwg.org/multipage/nav-history-apis.html#the-location-interface
 (function (native, bindings) {
   "use strict";
@@ -24,15 +26,29 @@
     throw bindings.makeDOMException("NotSupportedError", "This document cannot navigate");
   }
 
+  // The steps the href setter, assign(), and replace() share: parse the URL, then navigate
+  // to it. A detached window's document is not fully active, so it does nothing.
+  // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-location-href
+  function navigate(location, value) {
+    attributes(location);
+    const input = bindings.usvString(value);
+    const parsed = native.parseURL(input, native.documentBaseURL());
+    if (parsed.length === 0) {
+      throw bindings.makeDOMException("SyntaxError", `"${input}" is not a valid URL`);
+    }
+    if (bindings.detached) return;
+    if (!native.navigateFrame(parsed[0])) cannotNavigate();
+  }
+
   class Location {
     constructor(token = undefined) {
       if (token !== making) throw new TypeError("Illegal constructor");
       locations.add(this);
     }
 
-    assign(url) { attributes(this); cannotNavigate(url); }
+    assign(url) { navigate(this, url); }
 
-    replace(url) { attributes(this); cannotNavigate(url); }
+    replace(url) { navigate(this, url); }
 
     reload() { attributes(this); cannotNavigate(); }
 
@@ -44,7 +60,8 @@
       enumerable: true,
       configurable: true
     };
-    if (name !== "origin") descriptor.set = function (value) { attributes(this); cannotNavigate(value); };
+    if (name === "href") descriptor.set = function (value) { navigate(this, value); };
+    else if (name !== "origin") descriptor.set = function (value) { attributes(this); cannotNavigate(value); };
     Object.defineProperty(Location.prototype, name, descriptor);
   }
   Object.defineProperty(Location.prototype, Symbol.toStringTag, { value: "Location", configurable: true });

@@ -19,7 +19,7 @@ Timers run on a virtual clock (`VirtualTimers`), and the page's `Date.now()`, `n
 
 An iframe's `src` or `srcdoc` loads into its window (`PageFrames`, issue 2220): a `src` is fetched through the run's fetcher when it has one, or read from the checkout as the server would serve it (with its substitutions; nothing for a `.py` handler or another site); the document is parsed with its scripts run by `PageScripts` in the window's realm, its own `testharnessreport.js` left out so only the page reports, `DOMContentLoaded` and `load` fire in it, and then the iframe's `load` fires, all as one task of the page's run.
 A `srcdoc` document's relative URLs resolve against the page's URL, not its parent's.
-With the page's URL parser, the page's document and each iframe's have the origin of their URL before their first script runs (#2283), a new opaque one for a `data:` URL, and a `srcdoc` document the page's; without one, each keeps the new opaque origin it was made with.
+With the page's URL parser, the page's document and each iframe's have the origin of their URL before their first script runs (#2283), a new opaque one for a `data:` URL or a navigation whose iframe's `sandbox` lacks `allow-same-origin` (#2317), and a `srcdoc` document the page's; without one, each keeps the new opaque origin it was made with.
 
 Not here yet: serving pages (wptserve, issue 1003), so pages that need the server's other substitutions, headers, or other windows do not run; XHTML pages, which need an XML parser; `test_driver`; and the harness's output into the page.
 

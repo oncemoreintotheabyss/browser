@@ -1,0 +1,1 @@
+- A sandboxed iframe's document gets a new opaque origin.

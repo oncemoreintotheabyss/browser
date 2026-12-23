@@ -1,0 +1,1 @@
+- opacity, scale, and scale() take a math function whose percentages make a number, such as progress(1%, 0%, 100%).

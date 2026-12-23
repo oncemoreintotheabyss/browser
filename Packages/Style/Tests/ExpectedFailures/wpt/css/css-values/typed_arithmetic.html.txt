@@ -5,7 +5,6 @@ calc(0.25px * round(100% / 25px)) should be used-value-equivalent to 1px
 calc(10% * 10% / 1px * 10deg / 1deg / 10px) should be used-value-equivalent to 1
 calc(10% / 10%) should be used-value-equivalent to 1
 calc(10% / 1px) should be used-value-equivalent to 1
-calc(10% / 20%) should be used-value-equivalent to 0.5
 calc(1px * pow(50% / 1px, 1)) should be used-value-equivalent to 50px
 calc(20cqw / 1rem) should be used-value-equivalent to 2
 calc(4px / round(100% / 25px)) should be used-value-equivalent to 1px

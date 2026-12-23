@@ -1,7 +1,5 @@
 calc(50% - 0px * clamp(0, progress(0cqw, 0px, 0px), 1)) should be used-value-equivalent to 50px
 calc(progress(1, 0, 1) * 1deg) should be used-value-equivalent to 1deg
 calc(progress(50%, 0px, 100px) * 10px) should be used-value-equivalent to 5px
-calc(progress(abs(5%), hypot(3%, 4%), 10%)) should be used-value-equivalent to 0
-calc(progress(no-clamp abs(5%), hypot(3%, 4%), 10%)) should be used-value-equivalent to 0
 calc(progress(sign(1001em - 10lh * progress(100px, 2rex, 10ex)) * 20em, 2rem, 12em) * 4) should be used-value-equivalent to 4
 rotate3d(progress(21em, 1rem, 11em), progress(21em, 1rem, 11em), progress(21em, 1rem, 11em), calc(progress(11em, 1rem, 11em) * 2deg)) should be used-value-equivalent to rotate3d(2, 2, 2, 2deg)

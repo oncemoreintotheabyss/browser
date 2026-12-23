@@ -88,6 +88,10 @@ opacity: calc(sin(90deg) / 2)
   opacity: number 0.5
 opacity: calc(.25 + 25%)
   invalid
+opacity: progress(1%, (10% - 10%), 100%)
+  opacity: number 0.01
+opacity: calc(10% / 20%)
+  opacity: number 0.5
 z-index: round(2.5)
   z-index: integer 3
 z-index: calc(infinity)

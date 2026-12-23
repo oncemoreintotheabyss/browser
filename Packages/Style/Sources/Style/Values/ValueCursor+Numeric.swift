@@ -129,6 +129,31 @@ extension ValueCursor {
     return percent
   }
 
+  /// `<number> | <percentage>`, a percentage as the number it is a
+  /// hundredth of. A math function's percentages stand for those numbers
+  /// too, so `progress(1%, 0%, 100%)` and `calc(10% / 20%)` are numbers.
+  mutating func consumeNumberOrPercentage() -> Double? {
+    switch next?.tokenKind {
+    case .number(let number):
+      position += 1
+      return number.value
+    case .percentage(let number):
+      position += 1
+      return number.value / 100
+    default:
+      break
+    }
+    guard case .function(let function) = next else { return nil }
+    let value: Double
+    switch Calculation.component(function) {
+    case .number(let number): value = number
+    case .percentage(let percent): value = percent / 100
+    default: return nil
+    }
+    position += 1
+    return value
+  }
+
   /// Evaluates `value` when it is a math function of type `<number>`,
   /// consuming it on success.
   private mutating func consumeCalculatedNumber(peek value: CSSComponentValue) -> Double? {

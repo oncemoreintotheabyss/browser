@@ -4,6 +4,7 @@ transform: rotate(0);
 transform: rotate(0.25turn) scale(2);
 transform: ROTATE(calc(45deg + 45deg));
 transform: scale(2, 50%);
+transform: scale(progress(1%, (10% - 10%), 100%));
 transform: scaleX(2) scaleY(3);
 transform: skew(10deg) skewX(0) skewY(20deg);
 transform: translate(10px) translateX(1em) translateY(50%);

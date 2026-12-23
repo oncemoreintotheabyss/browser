@@ -7,14 +7,14 @@ import WPTTestharness
 /// which serves the `urltestdata` files it fetches. Reported here, in the "wpt url" row: its
 /// subtests that hand each input to a window's API, which parses it with the page's parser and
 /// throws: "XHR: <input> should throw" (`XMLHttpRequest.open()`, #2040), "sendBeacon(): …"
-/// (`navigator.sendBeacon()`), and "window.open(): …" (#2121). WebURL ports the
-/// constructor-base and `href` subtests and counts the `Location` ones, which need frames, so
-/// this counts only its own.
+/// (`navigator.sendBeacon()`), "window.open(): …" (#2121), and "Location's href: …" (a frame
+/// window's `location`, #2360). WebURL ports the constructor-base and `href` subtests, so this
+/// counts only its own.
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
 struct WPTURLFailureTests {
   static let upstreamFile = "url/failure.html"
-  static let prefixes = ["XHR: ", "sendBeacon(): ", "window.open(): "]
+  static let prefixes = ["Location's href: ", "XHR: ", "sendBeacon(): ", "window.open(): "]
 
   static func isReportedHere(_ name: String) -> Bool {
     prefixes.contains { name.hasPrefix($0) }

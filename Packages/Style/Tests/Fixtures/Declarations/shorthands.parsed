@@ -212,6 +212,7 @@ all: initial
   align-self: initial
   animation-delay: initial
   animation-duration: initial
+  animation-timing-function: initial
   background-clip: initial
   background-color: initial
   background-image: initial
@@ -314,6 +315,7 @@ all: initial
   transform: initial
   transition-delay: initial
   transition-duration: initial
+  transition-timing-function: initial
   vertical-align: initial
   visibility: initial
   white-space-collapse: initial

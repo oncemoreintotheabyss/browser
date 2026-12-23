@@ -40,6 +40,10 @@ public enum ComputedValueSerialization {
     case .animationDuration: times(style.animationDuration)
     case .transitionDelay: times(style.transitionDelay)
     case .transitionDuration: times(style.transitionDuration)
+    case .animationTimingFunction:
+      EasingFunctionSerialization.value(of: style.animationTimingFunction)
+    case .transitionTimingFunction:
+      EasingFunctionSerialization.value(of: style.transitionTimingFunction)
     default:
       FlexSerialization.value(of: property, in: style)
         ?? GridSerialization.value(of: property, in: style)

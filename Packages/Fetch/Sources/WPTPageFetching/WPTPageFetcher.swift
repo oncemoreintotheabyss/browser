@@ -145,9 +145,29 @@ public final class WPTPageFetcher: ResourceFetching {
     }
     request.origin = .origin(origin(resource.origin))
     request.destination = Destination(rawValue: resource.destination) ?? .none
-    request.client = client
+    request.client = requestClient(for: resource.client, origin: request.origin)
     request.isUnsafeRequest = true
     return request
+  }
+
+  /// The request's client: the page, with the policies of its `.headers` file and its
+  /// `<meta name="referrer">`, for a request from the page's own document or one that names
+  /// no document; for one from an iframe's document, that document, with its URL, origin,
+  /// and referrer policy, and the page's other policies.
+  private func requestClient(for document: ResourceClient?, origin: RequestOrigin)
+    -> RequestClient
+  {
+    guard let document, let url = WebURL(document.url).map({ moved($0, toRun: true) }),
+      url != pageURL
+    else { return client }
+    var frame = client
+    frame.creationURL = url
+    if case .origin(let documentOrigin) = origin { frame.origin = documentOrigin }
+    frame.srcdocAncestorURL = document.srcdocAncestorURL.flatMap { WebURL($0) }.map {
+      moved($0, toRun: true)
+    }
+    frame.referrerPolicy = ReferrerPolicy(rawValue: document.referrerPolicy) ?? .none
+    return frame
   }
 
   /// The origin a request goes out from: that of the document that made it, an iframe's

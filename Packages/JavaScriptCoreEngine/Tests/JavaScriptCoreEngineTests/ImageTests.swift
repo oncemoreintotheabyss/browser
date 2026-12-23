@@ -34,6 +34,16 @@ import Testing
     #expect(page.messages.dropFirst() == ["load true", "picture error"])
   }
 
+  @Test func theImageFactoryMakesAnImageThatFetches() throws {
+    let fetcher = ManualFetcher()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), fetcher: fetcher, url: "https://example.org/dir/page.html")
+    try page.run("new-image.js")
+
+    #expect(fetcher.requests.map(\.url) == ["https://example.org/dir/made.png"])
+    #expect(page.messages == ["true img 10 4294967295 true", "TypeError"])
+  }
+
   @Test func anImageButtonFetchesItsSourceAsAnImage() throws {
     let fetcher = ManualFetcher()
     let page = DocumentPage(

@@ -156,4 +156,19 @@
     set referrerPolicy(value) { this.setAttribute("referrerpolicy", String(value)); }
   }
   bindings.expose("HTMLImageElement", HTMLImageElement);
+
+  // The legacy factory function `new Image(width, height)`: an `img` element of the window's
+  // document, with the `width` and `height` given.
+  // https://html.spec.whatwg.org/multipage/embedded-content.html#dom-image
+  function Image(width, height) {
+    if (new.target === undefined) throw new TypeError("Image must be called with new");
+    const image = globalThis.document.createElement("img");
+    if (width !== undefined) image.setAttribute("width", String(width >>> 0));
+    if (height !== undefined) image.setAttribute("height", String(height >>> 0));
+    return image;
+  }
+  Object.defineProperty(Image, "prototype", { value: HTMLImageElement.prototype });
+  Object.defineProperty(globalThis, "Image", {
+    value: Image, writable: true, enumerable: false, configurable: true
+  });
 })

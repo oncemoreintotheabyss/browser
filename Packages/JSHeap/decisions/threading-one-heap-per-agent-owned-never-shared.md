@@ -8,7 +8,7 @@ It can be `Sendable` and still never be shared: noncopyable means it can only be
 
 Workers each get their own `JSHeap`.
 Messages between agents are structured clones: serialized out of one heap and deserialized into the other.
-`SharedArrayBuffer` will need memory outside every heap with atomic access; that is a separate design when it is needed.
+A `SharedArrayBuffer`'s bytes are the one thing agents share: a `SharedDataBlock` outside every heap, behind a lock (see its own decision).
 
 Rejected: a heap isolated to an actor.
 Every access from the interpreter would be an `await` or an `assumeIsolated`, and the interpreter is one long synchronous loop.

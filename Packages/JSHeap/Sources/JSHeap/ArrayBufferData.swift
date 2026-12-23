@@ -8,22 +8,65 @@
 ///
 /// ECMA-262 section 25.1: <https://tc39.es/ecma262/#sec-arraybuffer-objects>
 public struct ArrayBufferData: Sendable {
-  /// The bytes, or nil once the buffer is detached.
-  public var bytes: [UInt8]?
+  /// An ArrayBuffer's bytes, or nil once it is detached. Nil for a
+  /// SharedArrayBuffer, whose bytes are in `sharedBlock`.
+  private var unsharedBytes: [UInt8]?
+  /// A SharedArrayBuffer's block, which other heaps may share; nil for an
+  /// ArrayBuffer.
+  public let sharedBlock: SharedDataBlock?
   /// The most a resizable buffer may grow to; nil for a fixed-length one.
   public var maxByteLength: Int?
-  /// Whether this is a SharedArrayBuffer's block.
-  public var isShared: Bool
   /// [[ArrayBufferIsImmutable]], from the immutable ArrayBuffer proposal:
   /// a typed array's elements over it are read-only.
   public var isImmutable = false
 
-  /// A block of `byteLength` zero bytes.
+  /// A block of `byteLength` zero bytes, in a new Shared Data Block when
+  /// `isShared`.
   public init(byteLength: Int, maxByteLength: Int? = nil, isShared: Bool = false) {
-    self.bytes = [UInt8](repeating: 0, count: byteLength)
+    if isShared {
+      self.unsharedBytes = nil
+      self.sharedBlock = SharedDataBlock(byteLength: byteLength)
+    } else {
+      self.unsharedBytes = [UInt8](repeating: 0, count: byteLength)
+      self.sharedBlock = nil
+    }
     self.maxByteLength = maxByteLength
-    self.isShared = isShared
   }
+
+  /// A SharedArrayBuffer's data over a block another heap made: what an
+  /// agent receiving a SharedArrayBuffer from another agent holds.
+  public init(sharedBlock: SharedDataBlock, maxByteLength: Int? = nil) {
+    self.unsharedBytes = nil
+    self.sharedBlock = sharedBlock
+    self.maxByteLength = maxByteLength
+  }
+
+  /// The bytes, or nil once the buffer is detached. A SharedArrayBuffer's
+  /// are read and changed in its block's critical section, one access at a
+  /// time.
+  public var bytes: [UInt8]? {
+    get {
+      guard let sharedBlock else { return unsharedBytes }
+      return sharedBlock.withCriticalSection { $0.bytes }
+    }
+    _modify {
+      guard let sharedBlock else {
+        yield &unsharedBytes
+        return
+      }
+      sharedBlock.enterCriticalSection()
+      var bytes: [UInt8]? = sharedBlock.storage
+      sharedBlock.storage = []
+      defer {
+        sharedBlock.storage = bytes ?? []
+        sharedBlock.leaveCriticalSection()
+      }
+      yield &bytes
+    }
+  }
+
+  /// Whether this is a SharedArrayBuffer's block.
+  public var isShared: Bool { sharedBlock != nil }
 
   /// IsDetachedBuffer ( arrayBuffer ).
   public var isDetached: Bool { bytes == nil }

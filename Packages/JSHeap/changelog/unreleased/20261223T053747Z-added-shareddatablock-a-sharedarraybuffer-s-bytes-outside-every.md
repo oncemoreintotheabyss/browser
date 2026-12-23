@@ -1,0 +1,1 @@
+- Added SharedDataBlock: a SharedArrayBuffer's bytes outside every heap, under a lock, with its Atomics waiter list, so heaps on other threads can share one.

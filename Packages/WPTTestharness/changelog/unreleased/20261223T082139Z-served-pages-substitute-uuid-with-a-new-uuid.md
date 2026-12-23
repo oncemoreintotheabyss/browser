@@ -1,0 +1,1 @@
+- Served pages substitute {{uuid()}} with a new UUID each time.

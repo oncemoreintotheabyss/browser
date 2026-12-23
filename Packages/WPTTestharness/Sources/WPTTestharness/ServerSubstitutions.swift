@@ -45,8 +45,10 @@ struct ServerSubstitutions {
     return result + rest
   }
 
-  /// The value of `name[key][key]`, or nil for one this does not know.
+  /// The value of `name[key][key]`, or of `uuid()`, a new version 4 UUID each time; nil for
+  /// one this does not know.
   static func value(of expression: String) -> String? {
+    if expression == "uuid()" { return UUID().uuidString.lowercased() }
     let parts = expression.split(separator: "[", omittingEmptySubsequences: false)
     guard let name = parts.first, parts.dropFirst().allSatisfy({ $0.hasSuffix("]") }) else {
       return nil

@@ -56,7 +56,9 @@ extension JSRuntime {
   ///
   /// Temporal section 8.5.3: <https://tc39.es/proposal-temporal/#sec-temporal-totemporalinstant>
   mutating func toTemporalInstant(_ item: JSValue) throws(JSThrow) -> Int128 {
-    if let nanoseconds = instantNanoseconds(of: item) { return nanoseconds }
+    if let nanoseconds = instantNanoseconds(of: item) ?? zonedDateTime(of: item)?.epochNanoseconds {
+      return nanoseconds
+    }
     let primitive = item.isObject ? try toPrimitive(item, preferring: .string) : item
     guard let string = primitive.string else {
       throw makeError(.typeError, "\(display(primitive)) is not an Instant or a string")

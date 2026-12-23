@@ -17,7 +17,7 @@ extension JSRuntime {
     if let object = value.object {
       _ = try calendarWithISODefault(object)
       let fields = try calendarFields(
-        object, includesTime: true, includesZone: true, isPartial: false)
+        object, includesTime: true, zoneNames: ["offset", "timeZone"], isPartial: false)
       date = try isoDateTime(from: fields, isConstrained: true).date
       if fields.timeZone != nil { throw makeError(.error, Self.zonedRelativeTo) }
     } else {

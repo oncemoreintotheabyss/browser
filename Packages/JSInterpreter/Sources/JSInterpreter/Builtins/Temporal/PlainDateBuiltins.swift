@@ -24,6 +24,7 @@ extension JSRuntime {
     defineMethod(prototype, "toPlainMonthDay", 0, context, Self.plainDateToPlainMonthDay)
     defineMethod(prototype, "toPlainYearMonth", 0, context, Self.plainDateToPlainYearMonth)
     defineMethod(prototype, "toString", 0, context, Self.plainDateToString)
+    defineMethod(prototype, "toZonedDateTime", 1, context, Self.plainDateToZonedDateTime)
     defineMethod(prototype, "until", 1, context, Self.plainDateUntil)
     defineMethod(prototype, "valueOf", 0, context) { runtime, _ throws(JSThrow) in
       throw runtime.makeError(

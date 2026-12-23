@@ -35,6 +35,7 @@ extension JSRuntime {
   func hasCalendar(_ value: JSValue) -> Bool {
     let kinds: [InternalSlotKind] = [
       .temporalPlainDate, .temporalPlainDateTime, .temporalPlainMonthDay, .temporalPlainYearMonth,
+      .temporalZonedDateTime,
     ]
     return kinds.contains { hasSlots(value, $0) }
   }

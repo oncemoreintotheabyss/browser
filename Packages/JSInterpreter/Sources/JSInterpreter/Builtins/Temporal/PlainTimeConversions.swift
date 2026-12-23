@@ -25,14 +25,15 @@ extension JSRuntime {
     return .number(Double(difference.signum()))
   }
 
-  /// ToTemporalTime ( item [ , options ] ): a PlainTime's time, a property
-  /// bag's regulated by the overflow option, or an ISO 8601 time string's.
-  /// PlainDateTime and ZonedDateTime objects are read as property bags
-  /// until they exist.
+  /// ToTemporalTime ( item [ , options ] ): the time of a PlainTime,
+  /// PlainDateTime, or ZonedDateTime, a property bag's regulated by the
+  /// overflow option, or an ISO 8601 time string's.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-totemporaltime>
   mutating func toTemporalTime(_ item: JSValue, options: JSValue) throws(JSThrow) -> TimeRecord {
-    if let time = plainTime(of: item) ?? plainDateTime(of: item)?.time {
+    let temporalTime =
+      plainTime(of: item) ?? plainDateTime(of: item)?.time ?? zonedDateTime(of: item)?.dateTime.time
+    if let time = temporalTime {
       _ = try overflowOption(temporalOptions(options))
       return time
     }

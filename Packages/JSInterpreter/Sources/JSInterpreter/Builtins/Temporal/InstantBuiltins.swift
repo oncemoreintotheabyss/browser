@@ -36,6 +36,7 @@ extension JSRuntime {
     defineMethod(prototype, "toJSON", 0, context, Self.instantToJSON)
     defineMethod(prototype, "toLocaleString", 0, context, Self.instantToLocaleString)
     defineMethod(prototype, "toString", 0, context, Self.instantToString)
+    defineMethod(prototype, "toZonedDateTimeISO", 1, context, Self.instantToZonedDateTimeISO)
     defineMethod(prototype, "until", 1, context, Self.instantUntil)
     defineMethod(prototype, "valueOf", 0, context) { runtime, _ throws(JSThrow) in
       throw runtime.makeError(

@@ -112,6 +112,7 @@ html
       "pre\n  formatted"
     "\n"
     ul
+      counter-reset: list-item 0;
       display: block;
       margin-bottom: 16px;
       margin-top: 16px;
@@ -126,6 +127,7 @@ html
           "• "
         "one"
         ol
+          counter-reset: list-item 0;
           display: block;
           list-style-type: decimal;
           padding-left: 40px;

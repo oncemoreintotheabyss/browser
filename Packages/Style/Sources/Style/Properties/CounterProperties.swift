@@ -1,29 +1,20 @@
 import CSSParser
 import Infra
+import StyleOutput
 
 /// `counter-reset`, `counter-increment`, and `counter-set`: CSS Lists 3,
-/// sections 4.1 and 4.2. They are read by Style itself, not `StyleOutput`.
+/// sections 4.1 and 4.2.
 enum CounterProperties {
-  /// The three properties' computed values: each "the keyword none or a
-  /// list", none being empty.
-  struct Computed: Hashable {
-    var reset: [CounterChange] = []
-    var increment: [CounterChange] = []
-    var set: [CounterChange] = []
-
-    var isEmpty: Bool { reset.isEmpty && increment.isEmpty && set.isEmpty }
+  static let counterReset = PropertyDefinition.longhand(.counterReset) { cursor in
+    changes(&cursor, allowsReversed: true).map { .counterChanges($0) }
   }
 
-  static let counterReset = PropertyDefinition(longhands: [.counterReset]) { cursor in
-    changes(&cursor, allowsReversed: true).map { [.specified(.counterChanges($0))] }
+  static let counterIncrement = PropertyDefinition.longhand(.counterIncrement) { cursor in
+    changes(&cursor, allowsReversed: false).map { .counterChanges($0) }
   }
 
-  static let counterIncrement = PropertyDefinition(longhands: [.counterIncrement]) { cursor in
-    changes(&cursor, allowsReversed: false).map { [.specified(.counterChanges($0))] }
-  }
-
-  static let counterSet = PropertyDefinition(longhands: [.counterSet]) { cursor in
-    changes(&cursor, allowsReversed: false).map { [.specified(.counterChanges($0))] }
+  static let counterSet = PropertyDefinition.longhand(.counterSet) { cursor in
+    changes(&cursor, allowsReversed: false).map { .counterChanges($0) }
   }
 
   /// `[ <counter-name> <integer>? | <reversed-counter-name> <integer>? ]+ |

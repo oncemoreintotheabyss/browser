@@ -13,11 +13,6 @@ struct ComputedElement: Hashable {
   /// The computed `content`, read for `::before` and `::after`.
   var content: GeneratedContent
 
-  /// The computed `counter-reset`, `counter-increment`, and `counter-set`
-  /// (CSS Lists 3, section 4): what the element does to counters. Not
-  /// inherited.
-  var counters = CounterProperties.Computed()
-
   /// The computed `color-scheme` (CSS Color Adjust 1, section 2.1).
   /// Inherited.
   var colorScheme = ColorSchemeValue.normal
@@ -39,7 +34,6 @@ struct ComputedElement: Hashable {
     hasher.combine(style)
     hasher.combine(customProperties.count)
     hasher.combine(content)
-    hasher.combine(counters)
     hasher.combine(colorScheme)
     hasher.combine(usedColorScheme)
   }

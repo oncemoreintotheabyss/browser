@@ -1,0 +1,1 @@
+- Computed counter-increment, counter-reset, and counter-set into StyleOutput, so getComputedStyle() reads them.

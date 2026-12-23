@@ -17,52 +17,63 @@ html
     margin-top: 8px;
     "\n"
     div#outer-reset
+      counter-reset: a 9;
       display: block;
     "\n"
     div.contained
       contain: style;
       display: block;
       span
+        counter-increment: a 5;
         span::after
           "5"
     "\n\n"
     div#own
       contain: style;
+      counter-increment: b 1;
       display: block;
       div#own::before
         "1 "
       div#own::after
+        counter-increment: b 2;
         "1.2 "
     "\n\n"
     div#set
       contain: style;
+      counter-set: c 1;
       display: block;
       div#set::before
         "1 "
       div#set::after
+        counter-set: c 2;
         "1.2 "
     "\n\n"
     div#root-increment
       contain: style;
+      counter-increment: d 123;
       display: block;
       "\n  "
       span
+        counter-increment: d 1;
         span::before
           "1"
       "\n  "
       span
+        counter-increment: d 1;
         span::before
           "2"
       "\n"
     "\n\n"
     div.item
       contain: style;
+      counter-increment: e 1;
       display: block;
       div.item::before
         "[1] "
       "A1\n  "
       div.item
         contain: style;
+        counter-increment: e 1;
         display: block;
         div.item::before
           "[1] "
@@ -70,6 +81,7 @@ html
       "\n  "
       div.item
         contain: style;
+        counter-increment: e 1;
         display: block;
         div.item::before
           "[2] "
@@ -78,6 +90,7 @@ html
     "\n"
     div.item
       contain: style;
+      counter-increment: e 1;
       display: block;
       div.item::before
         "[2] "
@@ -85,6 +98,7 @@ html
     "\n"
     div.item
       contain: style;
+      counter-increment: e 1;
       display: block;
       div.item::before
         "[3] "
@@ -94,6 +108,7 @@ html
       display: block;
       "\n  "
       div.increment
+        counter-increment: f 1;
         display: block;
         div.increment::before
           "1"
@@ -103,20 +118,24 @@ html
         display: block;
         "\n    "
         div.increment
+          counter-increment: f 1;
           display: block;
           div.increment::before
             "11"
         "\n    "
         div.reset
+          counter-reset: f 0;
           display: block;
         "\n    "
         div.increment
+          counter-increment: f 1;
           display: block;
           div.increment::before
             "11"
         "\n  "
       "\n  "
       div.increment
+        counter-increment: f 1;
         display: block;
         div.increment::before
           "2"
@@ -126,37 +145,44 @@ html
         display: block;
         "\n    "
         div.increment
+          counter-increment: f 1;
           display: block;
           div.increment::before
             "21"
         "\n    "
         div.increment
+          counter-increment: f 1;
           display: block;
           div.increment::before
             "22"
         "\n  "
       "\n  "
       div.increment
+        counter-increment: f 1;
         display: block;
         div.increment::before
           "3"
       "\n"
     "\n\n"
     div#visible
+      counter-reset: g 0;
       display: block;
       "\n  "
       span
         span
+          counter-reset: g 5;
       "\n  "
       div.contained
         contain: style;
         display: block;
         span.test
+          counter-increment: g 1;
           span.test::before
             "0.1"
       "\n"
     "\n\n"
     ol#ordinal
+      counter-reset: list-item 0;
       display: block;
       list-style-type: decimal;
       margin-bottom: 16px;
@@ -243,6 +269,7 @@ html
       "\n"
     "\n\n"
     ol#ordinal-item
+      counter-reset: list-item 0;
       display: block;
       list-style-type: decimal;
       margin-bottom: 16px;
@@ -301,6 +328,7 @@ html
       "\n"
     "\n\n"
     ol#ordinal-pseudo
+      counter-reset: list-item 9;
       display: block;
       list-style-type: decimal;
       margin-bottom: 16px;
@@ -375,31 +403,37 @@ html
       "\n"
     "\n\n"
     div#contents
+      counter-reset: h 0;
       display: block;
       "\n  "
       div.box
         contain: style;
         display: contents;
         span
+          counter-increment: h 1;
           span::before
             "1"
       "\n"
     "\n\n"
     div.keywords
+      counter-reset: k 0;
       display: block;
       div#strict
         contain: strict;
         display: block;
         span
+          counter-increment: k 1;
           span::before
             "0.1"
     "\n"
     div.keywords
+      counter-reset: k 0;
       display: block;
       div#content-keyword
         contain: content;
         display: block;
         span
+          counter-increment: k 1;
           span::before
             "0.1"
     "\n\n\n"

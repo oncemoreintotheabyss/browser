@@ -17,14 +17,17 @@ html
     margin-top: 8px;
     "\n"
     div#inheritance
+      counter-reset: example 0;
       display: block;
       "\n  "
       div.item
+        counter-increment: example 1;
         display: block;
         div.item::before
           "1"
         "foo "
         div.inner
+          counter-increment: example 1;
           display: block;
           div.inner::before
             "2"
@@ -37,9 +40,12 @@ html
       "\n"
     "\n\n"
     div#headings
+      counter-reset: h1 0 h2 0 h3 0;
       display: block;
       "\n  "
       h1
+        counter-increment: h1 1;
+        counter-reset: h2 0 h3 0;
         display: block;
         font-size: 32px;
         font-weight: 700;
@@ -52,6 +58,8 @@ html
         "First"
       "\n  "
       h2
+        counter-increment: h2 1;
+        counter-reset: h3 0;
         display: block;
         font-size: 24px;
         font-weight: 700;
@@ -64,6 +72,8 @@ html
         "First"
       "\n  "
       h2.hidden
+        counter-increment: h2 1;
+        counter-reset: h3 0;
         display: none;
         font-size: 24px;
         font-weight: 700;
@@ -75,6 +85,8 @@ html
           "A.1 "
       "\n  "
       h2
+        counter-increment: h2 1;
+        counter-reset: h3 0;
         display: block;
         font-size: 24px;
         font-weight: 700;
@@ -87,6 +99,7 @@ html
         "Second"
       "\n  "
       h3
+        counter-increment: h3 1;
         display: block;
         font-size: 18.72px;
         font-weight: 700;
@@ -99,6 +112,8 @@ html
         "First"
       "\n  "
       h1
+        counter-increment: h1 1;
+        counter-reset: h2 0 h3 0;
         display: block;
         font-size: 32px;
         font-weight: 700;
@@ -111,6 +126,8 @@ html
         "Second"
       "\n  "
       h2
+        counter-increment: h2 1;
+        counter-reset: h3 0;
         display: block;
         font-size: 24px;
         font-weight: 700;
@@ -124,6 +141,7 @@ html
       "\n"
     "\n\n"
     ol#nested
+      counter-reset: list-item 0;
       display: block;
       list-style-type: decimal;
       margin-bottom: 16px;
@@ -154,6 +172,7 @@ html
           "(2) "
         "two\n    "
         ol
+          counter-reset: list-item 0;
           display: block;
           list-style-type: decimal;
           padding-left: 40px;
@@ -199,6 +218,7 @@ html
       "\n"
     "\n\n"
     ol#attributes
+      counter-reset: list-item 2;
       display: block;
       list-style-type: decimal;
       margin-bottom: 16px;
@@ -218,6 +238,7 @@ html
         "start"
       "\n  "
       li
+        counter-set: list-item 10;
         display: list-item;
         list-style-type: decimal;
         text-align: left;
@@ -243,6 +264,7 @@ html
       "\n"
     "\n\n"
     ol#reversed
+      counter-reset: reversed(list-item);
       display: block;
       list-style-type: decimal;
       margin-bottom: 16px;
@@ -287,6 +309,7 @@ html
       "\n"
     "\n\n"
     ol#reversed-start
+      counter-reset: reversed(list-item) 11;
       display: block;
       list-style-type: lower-roman;
       margin-bottom: 16px;
@@ -319,6 +342,7 @@ html
       "\n"
     "\n\n"
     ol#styles
+      counter-reset: list-item 0;
       display: block;
       list-style-type: decimal;
       margin-bottom: 16px;
@@ -386,6 +410,7 @@ html
         "content none"
       "\n  "
       li.set
+        counter-set: list-item 7;
         display: list-item;
         list-style-type: decimal;
         text-align: left;
@@ -398,6 +423,7 @@ html
         "set"
       "\n  "
       li.twice
+        counter-increment: list-item 2;
         display: list-item;
         list-style-type: decimal;
         text-align: left;
@@ -411,6 +437,7 @@ html
       "\n"
     "\n\n"
     ul#bullets
+      counter-reset: list-item 0;
       display: block;
       margin-bottom: 16px;
       margin-top: 16px;
@@ -426,6 +453,7 @@ html
           "• "
         "disc\n    "
         ul
+          counter-reset: list-item 0;
           display: block;
           list-style-type: circle;
           padding-left: 40px;
@@ -443,6 +471,7 @@ html
               "◦ "
             "circle\n        "
             ul
+              counter-reset: list-item 0;
               display: block;
               list-style-type: square;
               padding-left: 40px;

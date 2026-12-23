@@ -1,0 +1,1 @@
+- Ran the Fetch Metadata pages that open windows: window-location, navigation, and window-open.

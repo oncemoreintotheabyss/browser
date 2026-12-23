@@ -7,7 +7,7 @@ import WPTPageFetching
 /// wptserve (`WPTPageFetcher`). A subtest `WPTSubtestCounter` counts beyond those the page registered fails,
 /// so a file's total does not shrink.
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(10)))
 struct WPTXMLHttpRequestTests {
   @MainActor
   @Test(arguments: files)

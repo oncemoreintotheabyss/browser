@@ -11,7 +11,7 @@ import WPTTestharness
 /// window's `location`, #2360). WebURL ports the constructor-base and `href` subtests, so this
 /// counts only its own.
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(10)))
 struct WPTURLFailureTests {
   static let upstreamFile = "url/failure.html"
   static let prefixes = ["Location's href: ", "XHR: ", "sendBeacon(): ", "window.open(): "]

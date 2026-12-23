@@ -1,0 +1,48 @@
+import Foundation
+import Testing
+import WPTPageFetching
+
+/// The generated `referrer-policy` pages whose scenarios send a `fetch()`, an
+/// `XMLHttpRequest`, or a `script` element's request from an iframe or a srcdoc document, run
+/// whole through `WPTTestharness` against wptserve, as the `fetch/` pages
+/// `WPTFetchClassesTests` runs are: `common/security-features/`' scripts make the frame, its
+/// policy delivered by its `<meta name="referrer">` or its response's `Referrer-Policy`, or a
+/// srcdoc document's inherited from the page, and send each request from it. The other kinds
+/// need `document.referrer` (`iframe-tag`, #2414), pixels read back from an image
+/// (`img-tag`), navigations by a link (`a-tag`), or workers.
+@Suite(
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(10)))
+struct WPTReferrerPolicyFrameTests {
+  static let folders = [
+    "referrer-policy/gen/iframe.http-rp",
+    "referrer-policy/gen/iframe.meta",
+    "referrer-policy/gen/srcdoc-inherit.http-rp",
+    "referrer-policy/gen/srcdoc-inherit.meta",
+    "referrer-policy/gen/srcdoc.meta",
+  ]
+
+  /// The kinds of request run, by their file's name.
+  static let names: Set = [
+    "fetch.http.html",
+    "script-tag.http.html",
+    "xhr.http.html",
+  ]
+
+  static let files: [String] = folders.flatMap { folder in
+    let root = Fixtures.suites.appending(path: "wpt/\(folder)")
+    let policies =
+      (try? FileManager.default.contentsOfDirectory(atPath: root.path(percentEncoded: false)))
+      ?? []
+    return policies.flatMap { policy in names.map { "\(folder)/\(policy)/\($0)" } }
+  }.sorted()
+
+  @Test func everyFolderHasItsFiles() {
+    #expect(Self.files.count == 168, "Suites/wpt is missing referrer-policy: run script/bootstrap")
+  }
+
+  @MainActor
+  @Test(arguments: files)
+  func file(path: String) async throws {
+    try await WPTPageRun(path: path).check()
+  }
+}

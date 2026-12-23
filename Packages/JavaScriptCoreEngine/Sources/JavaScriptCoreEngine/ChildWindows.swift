@@ -198,6 +198,6 @@ final class ChildWindows {
       urls: host.urls, urlPatterns: host.urlPatterns, fetcher: host.fetcher, forms: host.forms,
       mimeTypes: host.mimeTypes, encodings: host.encodings, base64: host.base64,
       cookieStore: host.cookieStore, styleDeclarations: host.styleDeclarations,
-      frames: host.frames, scripts: host.scripts)
+      frames: host.frames, scripts: host.scripts, images: host.images)
   }
 }

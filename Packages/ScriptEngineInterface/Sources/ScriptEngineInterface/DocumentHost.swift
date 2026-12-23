@@ -5,7 +5,7 @@ import DocumentParser
 /// bindings need from outside the DOM to do it: selectors, computed style, timers, the
 /// page's Fetch, the parsers and encodings of URLs, URL patterns, forms, and MIME types,
 /// the text encodings, base64, the page's cookies, its style declarations, the documents
-/// of its iframes, and the scripts its scripts insert.
+/// of its iframes, the scripts its scripts insert, and its image decoder.
 ///
 /// The page's ``DocumentTree`` is a value with one owner. While scripts can run, that owner
 /// is the host, so that a binding called from a script reaches the same tree the page has.
@@ -85,6 +85,10 @@ public final class DocumentHost {
   /// events.
   public let scripts: (any ScriptElementLoading)?
 
+  /// Decodes the images `img` elements fetch. Without it, an image loads for any answer
+  /// but a network error, and has no natural size.
+  public let images: (any ImageDecoding)?
+
   public init(
     tree: DocumentTree = DocumentTree(),
     document: NodeID? = nil,
@@ -102,7 +106,8 @@ public final class DocumentHost {
     cookieStore: (any CookieStoreAccess)? = nil,
     styleDeclarations: (any StyleDeclarationParsing)? = nil,
     frames: (any FrameLoading)? = nil,
-    scripts: (any ScriptElementLoading)? = nil
+    scripts: (any ScriptElementLoading)? = nil,
+    images: (any ImageDecoding)? = nil
   ) {
     self.tree = tree
     self.document = document
@@ -121,6 +126,7 @@ public final class DocumentHost {
     self.styleDeclarations = styleDeclarations
     self.frames = frames
     self.scripts = scripts
+    self.images = images
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

@@ -9,18 +9,34 @@ import ScriptEngineInterface
 extension DOMBindings {
   func installImageFunctions() {
     // `fetchImage(fields, answer)`: `fields` is the URL, mode, credentials mode, and referrer
-    // policy. `answer` gets whether the image loaded: true for any answer but a network
-    // error. False, and no request, when the page has no Fetch.
+    // policy. `answer` gets whether the image loaded, and its natural width and height.
+    // False, and no request, when the page has no Fetch.
     define("fetchImage") { [unowned self] arguments in
       guard let fetcher = self.host.fetcher, arguments.values.count > 1 else {
         return .boolean(false)
       }
       let answer = arguments.values[1]
       fetcher.fetch(self.imageRequest(arguments.strings(0))) { [weak self] response in
-        self?.callFromHost(answer, withArguments: [response != nil])
+        guard let self else { return }
+        let size = self.naturalSize(of: response)
+        self.callFromHost(
+          answer, withArguments: [size != nil, size?.width ?? 0, size?.height ?? 0])
       }
       return .boolean(true)
     }
+  }
+
+  /// The natural size of the image `response` carries, decoded by the page's
+  /// ``ImageDecoding``; nil for a network error or an image that does not decode. Without a
+  /// decoder, any response loads, with no size.
+  ///
+  /// https://html.spec.whatwg.org/multipage/images.html#update-the-image-data
+  private func naturalSize(of response: ResourceResponse?) -> ImageNaturalSize? {
+    guard let response else { return nil }
+    guard let images = host.images else { return ImageNaturalSize(width: 0, height: 0) }
+    let contentTypes = response.headers.filter { $0.name.lowercased() == "content-type" }
+    let contentType = contentTypes.isEmpty ? nil : contentTypes.map(\.value).joined(separator: ", ")
+    return images.naturalSize(of: response.body, contentType: contentType)
   }
 
   /// The request for an image: no-cors or cors as its `crossorigin` says, from the origin of

@@ -19,9 +19,10 @@ let package = Package(
     .package(path: "../DocumentParser"),
     .package(path: "../Infra"),
     .package(path: "../ScriptEngineInterface"),
-    // Tests only: the page's form encodings, MIME type parser, text encodings, URL parser, and
-    // URL patterns, behind the host's seams.
+    // Tests only: the page's form encodings, image decoder, MIME type parser, text encodings,
+    // URL parser, and URL patterns, behind the host's seams.
     .package(path: "../FormEncoding"),
+    .package(path: "../Images"),
     .package(path: "../MIMESniffing"),
     .package(path: "../TextEncoding"),
     .package(path: "../URLPattern"),
@@ -41,7 +42,7 @@ let package = Package(
     .testTarget(
       name: "JavaScriptCoreEngineTests",
       dependencies: [
-        "DOM", "DocumentParser", "FormEncoding", "Infra", "JavaScriptCoreEngine",
+        "DOM", "DocumentParser", "FormEncoding", "Images", "Infra", "JavaScriptCoreEngine",
         "MIMESniffing", "ScriptEngineInterface", "TextEncoding", "URLPattern", "WebURL",
       ],
       swiftSettings: [

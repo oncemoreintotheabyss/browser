@@ -1,0 +1,1 @@
+- An img element decodes its image through the host's ImageDecoding before it fires load, fires error when it does not decode, and has naturalWidth, naturalHeight, width, height, and complete.

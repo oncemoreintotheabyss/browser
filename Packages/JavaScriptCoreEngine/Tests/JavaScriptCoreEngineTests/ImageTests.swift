@@ -1,3 +1,4 @@
+import Foundation
 import ScriptEngineInterface
 import Testing
 
@@ -32,6 +33,33 @@ import Testing
     fetcher.answer(1, with: nil)
 
     #expect(page.messages.dropFirst() == ["load true", "picture error"])
+  }
+
+  @Test func aDecodedImageLoadsWithItsNaturalSizeAndOneThatIsNotAnImageErrors() throws {
+    let fetcher = ManualFetcher()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), fetcher: fetcher, url: "https://example.org/page.html",
+      images: PageImages())
+    try page.run("image-decoding.js")
+
+    fetcher.answer(0, with: try Self.response("rgba-4x2.png", contentType: "image/png"))
+    fetcher.answer(1, with: try Self.response("rgba-4x2.png", contentType: nil))
+    fetcher.answer(2, with: try Self.response("not-an-image.txt", contentType: "image/png"))
+
+    #expect(
+      page.messages == [
+        "false 0 true", "load 4x2 4x2 true", "sized 10x20", "error 0 true",
+      ])
+  }
+
+  private static func response(_ fixture: String, contentType: String?) throws
+    -> ResourceResponse
+  {
+    let folder = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+    let body = try Data(contentsOf: folder.appending(path: "Fixtures/Images/\(fixture)"))
+    let headers = contentType.map { [HeaderEntry(name: "Content-Type", value: $0)] } ?? []
+    return ResourceResponse(
+      status: 200, headers: headers, body: Array(body), urlList: ["https://example.org/\(fixture)"])
   }
 
   @Test func theImageFactoryMakesAnImageThatFetches() throws {

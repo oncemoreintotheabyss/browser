@@ -19,6 +19,14 @@ struct DateDuration: Equatable {
 }
 
 extension DurationRecord {
+  /// ToInternalDurationRecord's date part: the years, months, weeks, and
+  /// days as they are.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-tointernaldurationrecord>
+  var calendarDuration: DateDuration {
+    DateDuration(years: Int(years), months: Int(months), weeks: Int(weeks), days: Int(days))
+  }
+
   /// ToDateDurationRecordWithoutTime: the date fields, with the days and
   /// time fields as whole 24-hour days, the rest dropped. Valid
   /// durations only.

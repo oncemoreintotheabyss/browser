@@ -34,6 +34,27 @@ struct RelativeRounding {
       from: min(settings.smallestUnit, .day))
   }
 
+  /// TotalRelativeDuration without a time zone: the duration as a
+  /// fractional number of the smallest unit, or nil where the
+  /// specification throws a RangeError.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-totalrelativeduration>
+  func total(_ duration: InternalDuration) -> Double? {
+    let unit = settings.smallestUnit
+    guard unit <= .week else {
+      let time = duration.time + Int128(duration.date.days) * TemporalUnit.day.nanoseconds
+      return JSRuntime.quotient(time, unit.nanoseconds)
+    }
+    let sign = Self.sign(of: duration)
+    guard let window = windowAroundDestination(duration.date, sign: sign) else { return nil }
+    // NudgeToCalendarUnit's total, r1 + (destination - start) / (end -
+    // start) × sign, as one exact fraction.
+    let length = window.endNanoseconds - window.startNanoseconds
+    let progress = destination - window.startNanoseconds
+    let numerator = Int128(window.unitsAtStart(unit)) * length + progress * Int128(sign)
+    return JSRuntime.quotient(numerator * length.signum(), max(abs(length), 1))
+  }
+
   /// UTC epoch nanoseconds of a date at the origin's time of day.
   private func epochNanoseconds(_ date: ISODate) -> Int128 {
     Int128(date.epochDays) * TemporalUnit.day.nanoseconds + originTime
@@ -50,9 +71,9 @@ struct RelativeRounding {
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-nudgetocalendarunit>
   private func nudgeToCalendarUnit(_ duration: InternalDuration, sign: Int) -> DurationNudge? {
-    guard let window = nudgeWindow(duration.date, sign: sign),
-      let start = end(window.start), let end = end(window.end)
-    else { return nil }
+    guard let window = windowAroundDestination(duration.date, sign: sign) else { return nil }
+    let start = window.startNanoseconds
+    let end = window.endNanoseconds
     let progress = (destination - start).magnitude
     let length = (end - start).magnitude
     let increment = Int(settings.increment)
@@ -67,17 +88,29 @@ struct RelativeRounding {
     let result = expands ? window.end : window.start
     return DurationNudge(
       duration: InternalDuration(date: result), epochNanoseconds: expands ? end : start,
-      didExpand: expands)
+      didExpand: expands || window.isShifted)
+  }
+
+  /// The nudge window NudgeToCalendarUnit settles on: the first, or when
+  /// the destination lies past its end, the one an increment further.
+  private func windowAroundDestination(_ duration: DateDuration, sign: Int) -> NudgeWindow? {
+    guard let window = nudgeWindow(duration, sign: sign, isShifted: false) else { return nil }
+    let start = window.startNanoseconds
+    let end = window.endNanoseconds
+    if (min(start, end)...max(start, end)).contains(destination) { return window }
+    return nudgeWindow(duration, sign: sign, isShifted: true)
   }
 
   /// ComputeNudgeWindow without a time zone: the durations at the whole
   /// numbers of the smallest unit on either side of `duration`, start
-  /// truncated to the increment.
+  /// truncated to the increment, and shifted one increment on when
+  /// `isShifted`, with the epoch nanoseconds they reach.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-computenudgewindow>
-  private func nudgeWindow(_ duration: DateDuration, sign: Int) -> NudgeWindow? {
+  private func nudgeWindow(_ duration: DateDuration, sign: Int, isShifted: Bool) -> NudgeWindow? {
     let increment = Int(settings.increment)
-    func truncated(_ value: Int) -> Int { value / increment * increment }
+    let shift = isShifted ? increment * sign : 0
+    func truncated(_ value: Int) -> Int { value / increment * increment + shift }
     var start = duration
     var end = duration
     switch settings.smallestUnit {
@@ -99,7 +132,12 @@ struct RelativeRounding {
       start.days = truncated(duration.days)
       end.days = start.days + increment * sign
     }
-    return NudgeWindow(start: start, end: end)
+    guard let startNanoseconds = self.end(start), let endNanoseconds = self.end(end) else {
+      return nil
+    }
+    return NudgeWindow(
+      start: start, end: end, startNanoseconds: startNanoseconds, endNanoseconds: endNanoseconds,
+      isShifted: isShifted)
   }
 
   /// NudgeToDayOrTime: the days and time as one time duration rounded to
@@ -171,6 +209,11 @@ struct DurationNudge {
 struct NudgeWindow {
   var start: DateDuration
   var end: DateDuration
+  var startNanoseconds: Int128
+  var endNanoseconds: Int128
+  /// Whether the window was moved one increment on to reach the
+  /// destination.
+  var isShifted: Bool
 
   /// The number of `unit` at the start.
   func unitsAtStart(_ unit: TemporalUnit) -> Int {

@@ -35,18 +35,53 @@ extension JSRuntime {
     let settings = try differenceSettings(
       options, isSince: isSince, units: .year ... .nanosecond, fallbackSmallest: .nanosecond,
       defaultLargest: .day)
-    if dateTime == other { return try makeDuration(DurationRecord()) }
-    var duration = dateTime.until(other, largestUnit: settings.largestUnit)
-    if settings.smallestUnit != .nanosecond || settings.increment != 1 {
-      let rounding = RelativeRounding(
-        origin: dateTime.date, originTime: dateTime.time.nanosecondsSinceMidnight,
-        destination: other.epochNanoseconds, settings: settings)
-      guard let rounded = rounding.round(duration) else {
-        throw makeError(.rangeError, "The rounded duration is out of range")
-      }
-      duration = rounded
-    }
+    let duration = try differenceWithRounding(from: dateTime, to: other, settings: settings)
     let result = duration.date.record.withTime(duration.time, balancedFrom: settings.largestUnit)
     return try makeDuration(isSince ? result.negated : result)
+  }
+
+  /// DifferencePlainDateTimeWithRounding: the calendar's difference
+  /// between two date-times, rounded relative to the first.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-differenceplaindatetimewithrounding>
+  mutating func differenceWithRounding(
+    from origin: ISODateTime, to destination: ISODateTime, settings: DifferenceSettings
+  ) throws(JSThrow) -> InternalDuration {
+    if origin == destination { return InternalDuration() }
+    guard origin.isWithinLimits, destination.isWithinLimits else {
+      throw makeError(.rangeError, "The date-time is out of range")
+    }
+    let duration = origin.until(destination, largestUnit: settings.largestUnit)
+    if settings.smallestUnit == .nanosecond, settings.increment == 1 { return duration }
+    let rounding = RelativeRounding(
+      origin: origin.date, originTime: origin.time.nanosecondsSinceMidnight,
+      destination: destination.epochNanoseconds, settings: settings)
+    guard let rounded = rounding.round(duration) else {
+      throw makeError(.rangeError, "The rounded duration is out of range")
+    }
+    return rounded
+  }
+
+  /// DifferencePlainDateTimeWithTotal: the calendar's difference between
+  /// two date-times as a fractional number of `unit`.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-differenceplaindatetimewithtotal>
+  mutating func differenceTotal(
+    from origin: ISODateTime, to destination: ISODateTime, unit: TemporalUnit
+  ) throws(JSThrow) -> Double {
+    if origin == destination { return 0 }
+    guard origin.isWithinLimits, destination.isWithinLimits else {
+      throw makeError(.rangeError, "The date-time is out of range")
+    }
+    let duration = origin.until(destination, largestUnit: unit)
+    let settings = DifferenceSettings(
+      largestUnit: unit, smallestUnit: unit, increment: 1, mode: .trunc)
+    let rounding = RelativeRounding(
+      origin: origin.date, originTime: origin.time.nanosecondsSinceMidnight,
+      destination: destination.epochNanoseconds, settings: settings)
+    guard let total = rounding.total(duration) else {
+      throw makeError(.rangeError, "The duration is out of range")
+    }
+    return total
   }
 }

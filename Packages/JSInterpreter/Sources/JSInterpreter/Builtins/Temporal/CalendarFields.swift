@@ -10,6 +10,9 @@ struct CalendarFields {
   var day: Double?
   /// The time fields, largest first, as `TimeRecord.fieldNames`.
   var time = [Double?](repeating: nil, count: 6)
+  /// A UTC offset string, as written.
+  var offset: String?
+  var timeZone: TemporalTimeZone?
 
   /// ISODateToFields: a date's fields, and the time's when there is one.
   init(_ date: ISODate, time: TimeRecord? = nil) {
@@ -48,12 +51,13 @@ extension JSRuntime {
   /// alphabetical order; with `isPartial`, a TypeError when there is none.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-preparecalendarfields>
-  mutating func calendarFields(_ item: JSObject, includesTime: Bool = false, isPartial: Bool)
-    throws(JSThrow) -> CalendarFields
-  {
+  mutating func calendarFields(
+    _ item: JSObject, includesTime: Bool = false, includesZone: Bool = false, isPartial: Bool
+  ) throws(JSThrow) -> CalendarFields {
     var fields = CalendarFields()
     var names = ["day", "month", "monthCode", "year"]
     if includesTime { names += TimeRecord.fieldNames }
+    if includesZone { names += ["offset", "timeZone"] }
     var isEmpty = true
     for name in names.sorted() {
       let value = try get(item, heap.propertyKey(name), receiver: .object(item))
@@ -64,6 +68,8 @@ extension JSRuntime {
       case "month": fields.month = try toPositiveIntegerWithTruncation(value)
       case "monthCode": fields.monthCode = try toMonthCode(value)
       case "year": fields.year = try toIntegerWithTruncation(value)
+      case "offset": fields.offset = try toOffsetString(value)
+      case "timeZone": fields.timeZone = try toTemporalTimeZone(value)
       default:
         let index = TimeRecord.fieldNames.firstIndex(of: name) ?? 0
         fields.time[index] = try toIntegerWithTruncation(value)
@@ -130,6 +136,21 @@ extension JSRuntime {
       isLeap || bytes[1...2] != [0x30, 0x30]
     else { throw makeError(.rangeError, "\(code) is not a month code") }
     return code
+  }
+
+  /// ToOffsetString: a string that is a UTC offset, to sub-minute
+  /// precision.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-tooffsetstring>
+  private mutating func toOffsetString(_ value: JSValue) throws(JSThrow) -> String {
+    guard let string = try toPrimitive(value, preferring: .string).string else {
+      throw makeError(.typeError, "offset must be a string")
+    }
+    let text = heap.repairedSwiftString(of: string)
+    guard var scanner = ISOStringScanner(text), scanner.utcOffset(subMinutePrecision: true) != nil,
+      scanner.isAtEnd
+    else { throw makeError(.rangeError, "\(text) is not a UTC offset") }
+    return text
   }
 
   /// ToPositiveIntegerWithTruncation.

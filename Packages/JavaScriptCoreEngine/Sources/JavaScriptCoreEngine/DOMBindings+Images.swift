@@ -16,7 +16,8 @@ extension DOMBindings {
         return .boolean(false)
       }
       let answer = arguments.values[1]
-      fetcher.fetch(self.imageRequest(arguments.strings(0))) { [weak self] response in
+      let request = self.potentialCORSRequest(arguments.strings(0), destination: "image")
+      fetcher.fetch(request) { [weak self] response in
         guard let self else { return }
         let size = self.naturalSize(of: response)
         self.callFromHost(
@@ -37,18 +38,6 @@ extension DOMBindings {
     let contentTypes = response.headers.filter { $0.name.lowercased() == "content-type" }
     let contentType = contentTypes.isEmpty ? nil : contentTypes.map(\.value).joined(separator: ", ")
     return images.naturalSize(of: response.body, contentType: contentType)
-  }
-
-  /// The request for an image: no-cors or cors as its `crossorigin` says, from the origin of
-  /// the realm's document.
-  ///
-  /// https://html.spec.whatwg.org/multipage/urls-and-fetching.html#create-a-potential-cors-request
-  private func imageRequest(_ fields: [String]) -> ResourceRequest {
-    let field = { (index: Int) in index < fields.count ? fields[index] : "" }
-    return ResourceRequest(
-      url: field(0), mode: field(1), credentials: field(2), referrerPolicy: field(3),
-      origin: host.document.map { host.tree.dom.origin(of: $0) }, destination: "image",
-      client: host.resourceClient)
   }
 
   /// Tells the image bindings that an attribute of `element` was set, changed, or removed,

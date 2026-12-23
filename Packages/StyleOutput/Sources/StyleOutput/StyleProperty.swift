@@ -101,6 +101,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case textUnderlineOffset = "text-underline-offset"
   case textWrapMode = "text-wrap-mode"
   case top
+  case transform
   case verticalAlign = "vertical-align"
   case visibility
   case whiteSpaceCollapse = "white-space-collapse"
@@ -178,6 +179,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .textDecorationThickness,
       .textUnderlineOffset,
       .top,
+      .transform,
       .verticalAlign,
       .width,
       .zIndex:

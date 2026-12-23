@@ -1,0 +1,1 @@
+- Parsed, computed, and serialized the transform property's 2D functions, and ran the angle and number math function serialization pages that test through it.

@@ -198,6 +198,7 @@ enum PropertyRegistry {
     "text-wrap": TextProperties.textWrap,
     "text-wrap-mode": TextProperties.textWrapMode,
     "top": .longhand(.top, SpacingProperties.insetValue),
+    "transform": TransformProperties.transform,
     "vertical-align": BoxProperties.verticalAlign,
     "visibility": BoxProperties.visibility,
     "white-space": WhiteSpaceShorthand.definition,

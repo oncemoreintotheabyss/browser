@@ -31,7 +31,7 @@ struct MathFunctionTests {
     "clamp-length-invalid.html", "exp-log-compute.html", "exp-log-invalid.html",
     "hypot-pow-sqrt-computed.html", "hypot-pow-sqrt-invalid.html",
     "max-unitless-zero-invalid.html",
-    "minmax-angle-computed.html", "minmax-angle-invalid.html", "minmax-angle-serialize.html",
+    "minmax-angle-computed.html", "minmax-angle-invalid.html",
     "minmax-integer-computed.html",
     "minmax-length-computed.html", "minmax-length-invalid.html", "minmax-length-serialize.html",
     "minmax-length-percent-computed.html", "minmax-length-percent-invalid.html",
@@ -42,7 +42,7 @@ struct MathFunctionTests {
     "minmax-time-computed.html", "minmax-time-invalid.html", "minmax-time-serialize.html",
     "progress-serialize.html",
     "round-mod-rem-computed.html", "round-mod-rem-invalid.html",
-    "signs-abs-computed.html", "signs-abs-invalid.html", "signs-abs-serialize.html",
+    "signs-abs-computed.html", "signs-abs-invalid.html",
     "sin-cos-tan-computed.html", "sin-cos-tan-invalid.html",
   ]
 

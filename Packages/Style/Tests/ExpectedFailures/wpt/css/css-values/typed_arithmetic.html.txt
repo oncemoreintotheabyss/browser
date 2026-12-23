@@ -15,4 +15,3 @@ clamp(-1, 1 / sign(atan2(-0cap / 1px, 0em / 1px)), 1) should be used-value-equiv
 clamp(110px / 10px * 1px, 1em + 200%, 200% * 1% / 1em) should be used-value-equivalent to 20px
 max(1em + 2%, 110px / 10px * 1px) should be used-value-equivalent to 12px
 sign( 0cqi / 1px) should be used-value-equivalent to 0
-subtraction of angle unit: deg minus turn

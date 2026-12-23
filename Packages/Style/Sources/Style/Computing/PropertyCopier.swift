@@ -92,6 +92,7 @@ enum PropertyCopier {
     .textUnderlineOffset: copier(\.textUnderlineOffset),
     .textWrapMode: copier(\.textWrapMode),
     .top: copier(\.top),
+    .transform: copier(\.transform),
     .verticalAlign: copier(\.verticalAlign),
     .visibility: copier(\.visibility),
     .whiteSpaceCollapse: copier(\.whiteSpaceCollapse),

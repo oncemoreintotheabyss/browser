@@ -302,6 +302,7 @@ all: initial
   text-underline-offset: initial
   text-wrap-mode: initial
   top: initial
+  transform: initial
   vertical-align: initial
   visibility: initial
   white-space-collapse: initial

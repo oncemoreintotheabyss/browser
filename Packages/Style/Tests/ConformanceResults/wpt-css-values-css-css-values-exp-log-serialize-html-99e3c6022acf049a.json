@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 9,
+  "expectedFailures" : 0,
   "name" : "wpt css-values",
   "package" : "Style",
-  "passing" : 10,
+  "passing" : 19,
   "path" : "css/css-values/exp-log-serialize.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

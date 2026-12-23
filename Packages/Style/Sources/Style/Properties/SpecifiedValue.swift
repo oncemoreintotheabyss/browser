@@ -41,6 +41,8 @@ public enum SpecifiedValue: Sendable, Hashable {
   case shadows([SpecifiedShadow])
   /// `text-decoration-line` other than `none`.
   case textDecorationLine(TextDecorationLine)
+  /// `transform`: its functions in order; empty for `none`.
+  case transform([SpecifiedTransformFunction])
   /// The value of a custom property: its component values as written,
   /// without white space at either end (CSS Variables 1, section 2).
   case tokens([CSSComponentValue])

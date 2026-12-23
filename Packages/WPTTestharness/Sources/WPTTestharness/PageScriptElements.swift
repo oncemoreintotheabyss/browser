@@ -38,7 +38,8 @@ final class PageScriptElements: ScriptElementLoading {
     case .external:
       guard let url = preparation.sourceURL else { return runAsTask { preparation.fireError() } }
       if let fetches {
-        let request = ScriptRequest(element, url: url, in: dom).resourceRequest
+        let request = ScriptRequest(element, url: url, in: dom, client: host.resourceClient)
+          .resourceRequest
         fetches.fetch(request) { response in
           Self.finish(preparation, with: response, host: host)
         }

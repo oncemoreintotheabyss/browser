@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<title>A framed document whose meta elements give it a referrer policy</title>
+<meta name="referrer" content="origin">
+<meta name="referrer" content="not-a-policy">
+<script>
+fetch("/support/from-meta-frame");
+</script>
+<meta name="Referrer" content="NEVER">
+<body>
+<script>
+fetch("/support/from-later-meta-frame");
+const script = document.createElement("script");
+script.src = "/support/plain.js";
+document.head.appendChild(script);
+const inner = document.createElement("iframe");
+inner.srcdoc =
+  "<script>fetch('/support/from-srcdoc-frame'); parent.parent.postMessage('done', '*')<\/script>";
+document.body.appendChild(inner);
+</script>

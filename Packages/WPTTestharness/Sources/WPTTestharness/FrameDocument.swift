@@ -17,6 +17,10 @@ struct FrameDocument {
   /// The URL its scripts' `src` resolve against when they are read from the checkout.
   let baseURL: String
 
+  /// The referrer policy its response's `Referrer-Policy` header gave it, or for a srcdoc
+  /// document, its parent's, which its `<meta name="referrer">` elements replace.
+  var referrerPolicy = ""
+
   /// Loads the document into the window `navigation` makes, then finishes the navigation.
   /// A navigation abandoned since only finishes. The window's own script errors are its
   /// window's: the harness of the page does not see them. Nor does it see the window's own
@@ -31,7 +35,8 @@ struct FrameDocument {
         document: window.host),
       aboutBaseURL: url == "about:srcdoc" ? baseURL : nil,
       origin: navigation.sandboxesOrigin
-        ? .opaque(OpaqueOriginID()) : URLOrigin.origin(of: originURL, urls: window.host.urls))
+        ? .opaque(OpaqueOriginID()) : URLOrigin.origin(of: originURL, urls: window.host.urls),
+      host: window.host, referrerPolicy: referrerPolicy)
     var tree = DocumentTree()
     let document = tree.parseDocument(html, isScriptingEnabled: true, scripts: &runner)
     tree.dom.setURL(url, of: document)

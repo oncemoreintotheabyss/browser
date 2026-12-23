@@ -1,0 +1,16 @@
+sec-fetch-mode - attributes: type=module
+sec-fetch-site - Cross-Site -> Cross-Site, attributes: type=module
+sec-fetch-site - Cross-Site -> Same Origin, attributes: type=module
+sec-fetch-site - Cross-Site -> Same-Site, attributes: type=module
+sec-fetch-site - Cross-site, attributes: type=module
+sec-fetch-site - Same origin, attributes: type=module
+sec-fetch-site - Same site, attributes: type=module
+sec-fetch-site - Same-Origin -> Cross-Site -> Same-Origin redirect, attributes: type=module
+sec-fetch-site - Same-Origin -> Cross-Site, attributes: type=module
+sec-fetch-site - Same-Origin -> Same Origin, attributes: type=module
+sec-fetch-site - Same-Origin -> Same-Site -> Same-Origin redirect, attributes: type=module
+sec-fetch-site - Same-Origin -> Same-Site, attributes: type=module
+sec-fetch-site - Same-Site -> Cross-Site, attributes: type=module
+sec-fetch-site - Same-Site -> Same Origin, attributes: type=module
+sec-fetch-site - Same-Site -> Same-Site, attributes: type=module
+sec-fetch-storage-access - Cross-site, no attributes

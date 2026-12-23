@@ -42,6 +42,9 @@ An iframe with a `src` or `srcdoc` (#2219), when it is connected or either is se
 Scripts see a frame's window through its iframe's `WindowProxy` (#2330), which forwards to whichever window is current, so `contentWindow`, `window[n]`, a message's `source`, and the frame's own `window` and `self` stay the same object across its navigations; `globalThis` is still the global (see Decisions).
 The navigation's `sandboxesOrigin` is set when the iframe has a `sandbox` attribute without `allow-same-origin` (#2317); no other sandboxing flag is enforced, and the initial about:blank document keeps its creator's origin.
 An iframe the parser inserts (#2221) gets its window before the next script runs, since the parser does not tell the bindings it inserted one: each script first looks for iframes in the document.
+A `script` element's wrapper is an `HTMLScriptElement` (#2363), with its reflected attributes (`src`, `type`, `charset`, `integrity`, `crossOrigin`, `referrerPolicy`, `async`, `defer`, `noModule`) and `text`; `async` reflects only the attribute, without the "force async" flag.
+When a `script` element that has not already started becomes connected through a script's mutation, the bindings hand it to the host's `ScriptElementLoading` with its `src` resolved, and the page runs its script in the realm and fires its `load` or `error` through the preparation.
+The bindings keep "already started": the scripts in the document when a script first meets a `script` element, and before each script runs, are the parser's; `innerHTML`'s and `DOMParser`'s are marked as they are parsed, and every clone of a `script` element is taken as started.
 Before a removed iframe's window is detached, its document and its own iframes' documents unload (#2255), innermost first: a `pagehide` `PageTransitionEvent` and then `unload` fire at each window, targeting the window rather than its document; a navigation unloads the document it replaces the same way, as it asks for its new window (#2258).
 The window's `length` counts them, and `window[0]` and up name them in the tree order of their iframes (#2244): an accessor per index on the global object, added and removed as the count changes.
 Every realm of an engine shares one agent object (`bindings.sharedWeakMap(name)`), where `Blob`, `File`, `FormData`, `URLSearchParams`, `Event`, `AbortSignal`, and `AbortController` keep their objects' state, so one realm's objects pass another realm's brand checks (#2218, #2282): a frame's `fetch()` can follow its parent's signal, and one realm can dispatch another's event; an `ArrayBuffer` of any realm is recognized by its `byteLength` getter (`bindings.isArrayBuffer`).
@@ -78,7 +81,7 @@ Event handler IDL attributes (#2248): GlobalEventHandlers on `HTMLElement`, `Doc
 `[SecureContext]` is the page's to keep, by giving no `CookieStoreAccess` to a non-secure context; `onchange` is kept, but no change event is fired yet.
 
 Not here yet: the element interfaces (#1385), live collections (#1384), the DOM members the first bindings leave out (#1388), freeing unreachable nodes (#1386), the events the engine fires (`load`, input, focus: #421), event handler content attributes (`onclick="..."`), `requestAnimationFrame()`, and the app's event loop behind `TimerScheduling` (#422).
-Not here ever: choosing which scripts run, fetching them, or anything that knows about `script` elements; that is the page glue's.
+Not here ever: choosing which scripts run, or fetching them; that is the page glue's, which the bindings only tell when a `script` element a script inserted becomes connected.
 
 ## Contract
 

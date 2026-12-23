@@ -44,7 +44,11 @@ extension DOMBindings {
     }
     define("cloneNode") { [unowned self] arguments in
       guard let node = arguments.node(0) else { return .nothing }
-      return .node(self.host.tree.dom.clone(node, subtree: arguments.boolean(1)))
+      let copy = self.host.tree.dom.clone(node, subtree: arguments.boolean(1))
+      // A clone keeps its original's "already started"; a script's clone is one of a script
+      // that started far more often than not, so every one is taken as started.
+      self.markScriptsStarted(in: copy)
+      return .node(copy)
     }
     installCreationFunctions()
   }
@@ -75,8 +79,9 @@ extension DOMBindings {
   }
 
   /// What follows every mutation that can connect or remove an element: the iframes' windows
-  /// are brought up to date.
+  /// are brought up to date, and the script elements it connected go to the page.
   func treeDidChange() {
     updateFrames()
+    updateScripts()
   }
 }

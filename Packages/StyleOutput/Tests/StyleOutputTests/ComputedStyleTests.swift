@@ -27,6 +27,8 @@ import Testing
     #expect(style.orphans == 2)
     #expect(style.widows == 2)
     #expect(style.animationDuration == [0])
+    #expect(style.animationTimingFunction == [.ease])
+    #expect(style.transitionTimingFunction == [.ease])
     #expect(style == .initial)
   }
 

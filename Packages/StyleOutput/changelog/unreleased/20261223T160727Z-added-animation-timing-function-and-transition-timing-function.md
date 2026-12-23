@@ -1,0 +1,1 @@
+- Added animation-timing-function and transition-timing-function to ComputedStyle and StyleProperty, as lists of EasingFunction.

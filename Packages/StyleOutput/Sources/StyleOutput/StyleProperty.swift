@@ -105,6 +105,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case scale
   case tabSize = "tab-size"
   case textAlign = "text-align"
+  case textCombineUpright = "text-combine-upright"
   case textDecorationColor = "text-decoration-color"
   case textDecorationLine = "text-decoration-line"
   case textDecorationStyle = "text-decoration-style"
@@ -153,6 +154,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .overflowWrap,
       .tabSize,
       .textAlign,
+      .textCombineUpright,
       .textShadow,
       .textWrapMode,
       .visibility,

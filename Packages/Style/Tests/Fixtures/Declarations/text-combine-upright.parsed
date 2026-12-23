@@ -1,0 +1,22 @@
+text-combine-upright: none
+  text-combine-upright: none
+text-combine-upright: ALL
+  text-combine-upright: all
+text-combine-upright: digits
+  text-combine-upright: integer 2
+text-combine-upright: digits 4
+  text-combine-upright: integer 4
+text-combine-upright: digits calc(10.1)
+  text-combine-upright: integer 4
+text-combine-upright: digits calc(1)
+  text-combine-upright: integer 2
+text-combine-upright: digits 1
+  invalid
+text-combine-upright: digits 5
+  invalid
+text-combine-upright: digits 2.5
+  invalid
+text-combine-upright: 2
+  invalid
+text-combine-upright: all digits
+  invalid

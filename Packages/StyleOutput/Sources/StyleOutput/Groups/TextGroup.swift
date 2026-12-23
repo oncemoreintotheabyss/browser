@@ -15,6 +15,7 @@ struct TextGroup: Hashable, Sendable {
   var overflowWrap = OverflowWrap.normal
   var tabSize = TabSize.number(8)
   var textAlign = TextAlign.start
+  var textCombineUpright = TextCombineUpright.none
   var textShadow: [Shadow] = []
   var textWrapMode = TextWrapMode.wrap
   var visibility = Visibility.visible
@@ -42,6 +43,8 @@ struct TextGroup: Hashable, Sendable {
     overflowWrap = try container.value(of: .overflowWrap, default: overflowWrap)
     tabSize = try container.value(of: .tabSize, default: tabSize)
     textAlign = try container.value(of: .textAlign, default: textAlign)
+    textCombineUpright = try container.value(
+      of: .textCombineUpright, default: textCombineUpright)
     textShadow = try container.value(of: .textShadow, default: textShadow)
     textWrapMode = try container.value(of: .textWrapMode, default: textWrapMode)
     visibility = try container.value(of: .visibility, default: visibility)
@@ -73,6 +76,8 @@ struct TextGroup: Hashable, Sendable {
     try container.encode(overflowWrap, as: .overflowWrap, unless: initial.overflowWrap)
     try container.encode(tabSize, as: .tabSize, unless: initial.tabSize)
     try container.encode(textAlign, as: .textAlign, unless: initial.textAlign)
+    try container.encode(
+      textCombineUpright, as: .textCombineUpright, unless: initial.textCombineUpright)
     try container.encode(textShadow, as: .textShadow, unless: initial.textShadow)
     try container.encode(textWrapMode, as: .textWrapMode, unless: initial.textWrapMode)
     try container.encode(visibility, as: .visibility, unless: initial.visibility)
@@ -172,6 +177,13 @@ extension ComputedStyle {
   public var textAlign: TextAlign {
     get { text.value.textAlign }
     set { text.value.textAlign = newValue }
+  }
+
+  /// `text-combine-upright`. Initial value: `none`. Nothing lays out
+  /// vertical text yet.
+  public var textCombineUpright: TextCombineUpright {
+    get { text.value.textCombineUpright }
+    set { text.value.textCombineUpright = newValue }
   }
 
   /// `text-shadow`, the first shadow on top. Initial value: `none`, an

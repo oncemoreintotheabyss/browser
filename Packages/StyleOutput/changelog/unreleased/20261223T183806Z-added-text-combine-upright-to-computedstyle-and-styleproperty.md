@@ -1,0 +1,1 @@
+- Added text-combine-upright to ComputedStyle and StyleProperty, as TextCombineUpright.

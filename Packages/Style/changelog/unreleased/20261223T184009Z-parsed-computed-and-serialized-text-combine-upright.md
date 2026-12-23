@@ -1,0 +1,1 @@
+- Parsed, computed, and serialized text-combine-upright.

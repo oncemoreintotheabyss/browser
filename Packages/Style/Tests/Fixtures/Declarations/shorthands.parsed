@@ -306,6 +306,7 @@ all: initial
   scale: initial
   tab-size: initial
   text-align: initial
+  text-combine-upright: initial
   text-decoration-color: initial
   text-decoration-line: initial
   text-decoration-style: initial

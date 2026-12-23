@@ -1,0 +1,1 @@
+- Added AbsoluteColor.isLegacy, "legacy": false in JSON, for a color that serializes as color(srgb …) rather than rgb().

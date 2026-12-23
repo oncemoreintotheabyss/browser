@@ -117,7 +117,9 @@ public enum ComputedValueSerialization {
 
   /// CSSOM, "serialize a <color>": `rgb(r, g, b)` for an opaque sRGB
   /// color and `rgba(r, g, b, a)` otherwise, with each channel rounded to
-  /// an integer from 0 to 255.
+  /// an integer from 0 to 255. A color not written in a legacy syntax is
+  /// `color(srgb r g b)`, with ` / a` when it is not opaque (CSS Color 4,
+  /// section 15.5).
   static func color(_ color: StyleColor) -> String {
     switch color {
     case .currentColor: "currentcolor"
@@ -126,12 +128,22 @@ public enum ComputedValueSerialization {
   }
 
   static func color(_ color: AbsoluteColor) -> String {
+    guard color.isLegacy else { return colorFunction(color) }
     let channels = [color.red, color.green, color.blue].map {
       String(Int((min(max($0, 0), 1) * 255).rounded()))
     }
     let rgb = channels.joined(separator: ", ")
     guard color.alpha < 1 else { return "rgb(\(rgb))" }
     return "rgba(\(rgb), \(number(alpha(color.alpha))))"
+  }
+
+  /// `color(srgb r g b)`, or `color(srgb r g b / a)`.
+  ///
+  /// https://drafts.csswg.org/css-color-4/#serializing-color-function-values
+  private static func colorFunction(_ color: AbsoluteColor) -> String {
+    let channels = [color.red, color.green, color.blue].map(number).joined(separator: " ")
+    guard color.alpha < 1 else { return "color(srgb \(channels))" }
+    return "color(srgb \(channels) / \(number(color.alpha)))"
   }
 
   /// The alpha as an 8-bit integer, like the channels, then serialized with

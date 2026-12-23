@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- Which colors serialize as rgb() and which as color(srgb ...): CSS Color 4, section 15, and CSS Color 5, sections 3 and 4. Each element's expected color is in its title. -->
+<style>
+#named { color: red; }
+#hex { color: #00ff0080; }
+#rgb { color: rgb(0 0 255); }
+#hsl { color: hsl(120 100% 25%); }
+#hwb { color: hwb(0 0% 0%); }
+#color-function { color: color(srgb 1 0.5 0); }
+#color-function-alpha { color: color(srgb 1 0.5 0 / 0.25); }
+#relative-rgb { color: rgb(from red r g b); }
+#relative-hsl { color: hsl(from red h s l); }
+#mix-srgb { color: color-mix(in srgb, red, blue); }
+#mix-hsl { color: color-mix(in hsl, red, blue); }
+#current { color: color(srgb 0 0 1); background-color: currentcolor; }
+#inherited { color: color(srgb 0 0 1); }
+</style>
+</head>
+<body>
+<p id="named" title="rgb(255, 0, 0)">named</p>
+<p id="hex" title="rgba(0, 255, 0, 0.5)">hex</p>
+<p id="rgb" title="rgb(0, 0, 255)">rgb()</p>
+<p id="hsl" title="rgb(0, 128, 0)">hsl()</p>
+<p id="hwb" title="rgb(255, 0, 0)">hwb()</p>
+<p id="color-function" title="color(srgb 1 0.5 0)">color()</p>
+<p id="color-function-alpha" title="color(srgb 1 0.5 0 / 0.25)">color() with alpha</p>
+<p id="relative-rgb" title="color(srgb 1 0 0)">relative rgb()</p>
+<p id="relative-hsl" title="color(srgb 1 0 0)">relative hsl()</p>
+<p id="mix-srgb" title="color(srgb 0.5 0 0.5)">color-mix() in srgb</p>
+<p id="mix-hsl" title="color(srgb 1 0 1)">color-mix() in hsl</p>
+<p id="current" title="color color(srgb 0 0 1); background-color stays currentcolor">currentcolor</p>
+<div id="inherited"><span title="color(srgb 0 0 1), inherited">inherited</span></div>
+</body>
+</html>

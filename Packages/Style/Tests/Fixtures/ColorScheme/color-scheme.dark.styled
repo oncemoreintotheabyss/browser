@@ -70,7 +70,7 @@ html
       "f"
     "\n"
     p#mixed
-      color: rgb(128, 0, 0);
+      color: color(srgb 0.5 0 0);
       display: block;
       margin-bottom: 16px;
       margin-top: 16px;

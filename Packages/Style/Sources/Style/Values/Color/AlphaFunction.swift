@@ -23,6 +23,8 @@ enum AlphaFunction {
     case .percentage(let percent): alpha = ColorFunction.clampUnit(percent / 100)
     case .angle: return nil
     }
-    return ColorValue(space: origin.space, components: origin.components, alpha: alpha)
+    return ColorValue(
+      space: origin.space, components: origin.components, alpha: alpha,
+      isLegacy: origin.isLegacy)
   }
 }

@@ -109,6 +109,7 @@ A computed style is an object keyed by CSS property name, and it reads like a de
 - `line-height` is `"normal"`, `{ "number": 1.5 }`, or `{ "pixels": 24 }`; a bare number is refused because it could mean either.
   `tab-size` is `{ "number": 8 }` or `{ "pixels": 40 }`, for the same reason.
 - A color is `{ "red": 1, "green": 0, "blue": 0, "alpha": 1 }` with components from 0 to 1, or `"currentcolor"` where the property allows it.
+  `"legacy": false` marks a color that serializes as `color(srgb …)` rather than `rgb()` (`AbsoluteColor.isLegacy`); painting ignores it.
 - `font-family` is a list: a generic family is its keyword (`"serif"`), a named family is `{ "name": "Helvetica Neue" }`.
 - `font-style` is `"normal"`, `"italic"`, or `{ "oblique": 14 }`.
 - `box-shadow` and `text-shadow` are lists of `Shadow`, the first on top, empty for `none`: `[{ "offsetX": 2, "offsetY": 3, "blur": 4, "spread": 1, "color": …, "isInset": true }]`, where `blur`, `spread`, `color` (`currentcolor`), and `isInset` may be left out.

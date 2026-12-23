@@ -64,7 +64,7 @@ html
       "f"
     "\n"
     p#mixed
-      color: rgb(255, 128, 128);
+      color: color(srgb 1 0.5 0.5);
       display: block;
       margin-bottom: 16px;
       margin-top: 16px;

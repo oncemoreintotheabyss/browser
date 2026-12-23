@@ -26,11 +26,48 @@ public struct AbsoluteColor: Sendable, Hashable, Codable {
   /// The opacity, from 0 (transparent) to 1 (opaque).
   public var alpha: Double
 
+  /// Whether the color was written in a legacy sRGB syntax (a named color, a
+  /// hex color, or `rgb()`, `hsl()`, or `hwb()` not relative to another
+  /// color), which serializes as `rgb()`. Any other color whose components
+  /// are sRGB, such as `color(srgb …)`, a `color-mix()` in an sRGB space, or
+  /// a relative `rgb()`, serializes as `color(srgb …)`. Painting ignores it.
+  ///
+  /// [CSS Color 4, section 15](https://drafts.csswg.org/css-color-4/#serializing-color-values)
+  ///
+  /// In JSON: `"legacy": false`, absent when true.
+  public var isLegacy: Bool
+
   /// Creates a color from its components.
-  public init(red: Double, green: Double, blue: Double, alpha: Double) {
+  public init(red: Double, green: Double, blue: Double, alpha: Double, isLegacy: Bool = true) {
     self.red = red
     self.green = green
     self.blue = blue
     self.alpha = alpha
+    self.isLegacy = isLegacy
+  }
+
+  private enum CodingKeys: String, CodingKey {
+    case red, green, blue, alpha
+    case isLegacy = "legacy"
+  }
+
+  public init(from decoder: any Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    red = try container.decode(Double.self, forKey: .red)
+    green = try container.decode(Double.self, forKey: .green)
+    blue = try container.decode(Double.self, forKey: .blue)
+    alpha = try container.decode(Double.self, forKey: .alpha)
+    isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy) ?? true
+  }
+
+  public func encode(to encoder: any Encoder) throws {
+    var container = encoder.container(keyedBy: CodingKeys.self)
+    try container.encode(red, forKey: .red)
+    try container.encode(green, forKey: .green)
+    try container.encode(blue, forKey: .blue)
+    try container.encode(alpha, forKey: .alpha)
+    if !isLegacy {
+      try container.encode(false, forKey: .isLegacy)
+    }
   }
 }

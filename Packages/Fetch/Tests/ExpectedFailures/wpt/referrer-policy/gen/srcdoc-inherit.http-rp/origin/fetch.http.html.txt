@@ -1,2 +1,0 @@
-Referrer Policy: Expects origin for fetch to same-http origin and keep-origin redirection from http context.
-Referrer Policy: Expects origin for fetch to same-http origin and no-redirect redirection from http context.

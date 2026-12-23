@@ -4,4 +4,5 @@
 `DocumentReferrerPolicy` parses a frame response's `Referrer-Policy` header and applies HTML's `<meta name="referrer">` steps, with the legacy keywords, against the Referrer Policy standard's list of tokens.
 Fetch parses the header too, but this package cannot depend on Fetch, whose tests depend on it; the token list is the only thing the two share.
 Rejected: a parsing protocol the caller passes in, as for URLs and MIME types; one set of eight tokens does not earn another seam in `run(...)`.
-The page's own policy is not read here: a test page's header policy is known only to the caller's fetcher, which keeps using it for the page's requests, so a srcdoc document under a page whose policy comes from its `.headers` file inherits none (#2413).
+The page's own header policy is not read here: the caller, whose fetcher knows the page's headers, passes it to `run(referrerPolicy:)`, so its srcdoc documents inherit it (#2413).
+Rejected: reading the `.headers` file beside the page here; that is the server's part, which the caller's fetcher already plays.

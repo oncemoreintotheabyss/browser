@@ -2,10 +2,10 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 2,
+  "expectedFailures" : 0,
   "name" : "wpt referrer-policy",
   "package" : "Fetch",
-  "passing" : 10,
+  "passing" : 12,
   "path" : "referrer-policy/gen/srcdoc-inherit.http-rp/origin/fetch.http.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

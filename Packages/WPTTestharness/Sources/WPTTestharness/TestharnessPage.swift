@@ -99,6 +99,9 @@ public struct TestharnessPage: Sendable {
   /// `fetch()` going to `fetcher`, and its `cookieStore`, when given, to `cookieStore`. An
   /// answer runs as soon as it comes: the virtual clock does not move while a fetch or a
   /// cookie call is waiting for one, except to fire a timer due within a few milliseconds.
+  /// `referrerPolicy` is the policy the page's response's `Referrer-Policy` header gives its
+  /// policy container, which its srcdoc documents inherit (#2413); the fetcher applies it to
+  /// the page's own requests.
   @MainActor
   public func run(
     engine: any PageScriptEngine,
@@ -113,6 +116,7 @@ public struct TestharnessPage: Sendable {
     base64: (any Base64Encoding)? = nil,
     cookieStore: (any CookieStoreAccess)? = nil,
     styleDeclarations: (any StyleDeclarationParsing)? = nil,
+    referrerPolicy: String = "",
     fetcher: any ResourceFetching
   ) async throws -> TestharnessResults {
     let html = try html()
@@ -135,7 +139,7 @@ public struct TestharnessPage: Sendable {
     cookies?.onWaited = { offset.waitedForNetwork($0) }
     // The host keeps the tree from here on: answers come between awaits, where no one else
     // could lend it.
-    host.tree = run.parse(html, scripts: scripts)
+    host.tree = run.parse(html, scripts: scripts, referrerPolicy: referrerPolicy)
     run.fireLoadEvents(waitingFor: frames)
     while !run.isFinished {
       guard await runNextTask(timers: timers, fetches: fetches, cookies: cookies) else { break }

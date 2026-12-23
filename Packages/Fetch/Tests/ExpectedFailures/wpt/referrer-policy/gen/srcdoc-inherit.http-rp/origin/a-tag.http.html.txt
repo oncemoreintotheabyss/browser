@@ -1,1 +1,0 @@
-Referrer Policy: Expects origin for a-tag to same-http origin and no-redirect redirection from http context.

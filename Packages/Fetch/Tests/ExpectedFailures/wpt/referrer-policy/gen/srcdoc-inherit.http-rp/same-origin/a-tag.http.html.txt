@@ -1,2 +1,0 @@
-Referrer Policy: Expects omitted for a-tag to cross-http origin and no-redirect redirection from http context.
-Referrer Policy: Expects omitted for a-tag to cross-https origin and no-redirect redirection from http context.

@@ -144,6 +144,9 @@ enum InternalSlotKind: UInt8 {
   case temporalDuration
   /// A Temporal.Instant: its epoch nanoseconds, a BigInt, in `values[0]`.
   case temporalInstant
+  /// A Temporal.PlainTime: its hour, minute, second, millisecond,
+  /// microsecond, and nanosecond, as Numbers (`TimeRecord.values`).
+  case temporalPlainTime
   /// [[WeakMapData]]: the entries are `ephemerons`.
   case weakMap
   /// [[WeakRefTarget]]: the one key of `ephemerons`.

@@ -1,0 +1,3 @@
+sec-fetch-site - src - HTTPS downgrade-upgrade, no attributes
+sec-fetch-storage-access - src - Cross-site, no attributes
+sec-fetch-storage-access - srcset - Cross-site, no attributes

@@ -1,0 +1,1 @@
+- Ran the generated Fetch Metadata element-img and element-picture pages.

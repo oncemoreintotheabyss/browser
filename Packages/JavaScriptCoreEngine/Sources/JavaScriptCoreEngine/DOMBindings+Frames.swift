@@ -99,7 +99,7 @@ extension DOMBindings {
         childWindows.endNavigation(of: element)
         fireFrameLoad(at: element)
       },
-      sandboxesOrigin: sandboxesOrigin(element))
+      sandboxesOrigin: sandboxesOrigin(element), client: host.resourceClient)
     frames.loadFrame(source, navigation: navigation)
   }
 

@@ -1,4 +1,5 @@
 import DOM
+import ScriptEngineInterface
 import Testing
 
 @MainActor
@@ -73,6 +74,31 @@ import Testing
     try page.run("frame-beacon.js")
 
     #expect(fetcher.requests.map(\.origin) == [origin])
+  }
+
+  @Test func aChildWindowsRequestsNameItsDocumentWithItsCreatorsReferrerPolicy() throws {
+    let fetcher = ManualFetcher()
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
+      url: "https://example.org/dir/page.html")
+    page.host.referrerPolicy = "origin"
+    try page.run("frame-beacon.js")
+
+    let blank = ResourceClient(url: "about:blank", referrerPolicy: "origin")
+    #expect(fetcher.requests.map(\.client) == [blank])
+  }
+
+  @Test func aNavigationNamesTheIframesDocumentAsItsClient() throws {
+    let frames = ManualFrames()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), frames: frames, url: "https://example.org/dir/page.html")
+    page.host.referrerPolicy = "no-referrer"
+    try page.run("frame-src.js")
+
+    #expect(
+      frames.navigations.map(\.client) == [
+        ResourceClient(url: "https://example.org/dir/page.html", referrerPolicy: "no-referrer")
+      ])
   }
 
   @Test func anIframesSrcIsLoadedByThePageIntoANewWindowThatFiresItsLoad() throws {

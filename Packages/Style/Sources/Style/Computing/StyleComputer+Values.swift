@@ -32,7 +32,7 @@ extension StyleComputer {
       computeSize(value, for: property, in: &style)
     case .counterIncrement, .counterReset, .counterSet:
       computeCounters(value, for: property, in: &style)
-    case .columnSpan, .hyphenateLimitLines, .maxLines:
+    case .columnSpan, .hyphenateLimitChars, .hyphenateLimitLines, .maxLines:
       computeLineCount(value, for: property, in: &style)
     case .letterSpacing, .tabSize, .wordSpacing:
       computeTextSpacing(value, for: property, in: &style)

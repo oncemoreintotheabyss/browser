@@ -1,0 +1,18 @@
+hyphenate-limit-chars: auto
+  hyphenate-limit-chars: limits auto auto auto
+hyphenate-limit-chars: 10
+  hyphenate-limit-chars: limits 10 auto auto
+hyphenate-limit-chars: 6 2
+  hyphenate-limit-chars: limits 6 2 2
+hyphenate-limit-chars: auto 3 auto
+  hyphenate-limit-chars: limits auto 3 auto
+hyphenate-limit-chars: 5 AUTO 2
+  hyphenate-limit-chars: limits 5 auto 2
+hyphenate-limit-chars: calc(10.1)
+  hyphenate-limit-chars: limits 10 auto auto
+hyphenate-limit-chars: 10.1
+  invalid
+hyphenate-limit-chars: 1 2 3 4
+  invalid
+hyphenate-limit-chars: none
+  invalid

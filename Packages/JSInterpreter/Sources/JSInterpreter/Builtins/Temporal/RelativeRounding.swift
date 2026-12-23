@@ -1,0 +1,184 @@
+/// An Internal Duration Record: a date duration and a time duration in
+/// nanoseconds.
+///
+/// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-internal-duration-records>
+struct InternalDuration: Equatable {
+  var date = DateDuration()
+  var time: Int128 = 0
+}
+
+/// RoundRelativeDuration without a time zone: rounding a duration measured
+/// from a date and time of day to a destination, by the calendar.
+///
+/// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-roundrelativeduration>
+struct RelativeRounding {
+  /// The date the duration is measured from.
+  var origin: ISODate
+  /// The time of day it is measured from, in nanoseconds since midnight.
+  var originTime: Int128 = 0
+  /// The epoch nanoseconds of the date and time the duration reaches.
+  var destination: Int128
+  var settings: DifferenceSettings
+
+  /// The rounded duration, or nil where the specification throws a
+  /// RangeError: a date outside the limits.
+  func round(_ duration: InternalDuration) -> InternalDuration? {
+    let sign = Self.sign(of: duration)
+    let isCalendarUnit = settings.smallestUnit <= .week
+    let nudge =
+      isCalendarUnit ? nudgeToCalendarUnit(duration, sign: sign) : nudgeToDayOrTime(duration)
+    guard let nudge else { return nil }
+    guard nudge.didExpand, settings.smallestUnit != .week else { return nudge.duration }
+    return bubble(
+      nudge.duration, sign: sign, nudged: nudge.epochNanoseconds,
+      from: min(settings.smallestUnit, .day))
+  }
+
+  /// UTC epoch nanoseconds of a date at the origin's time of day.
+  private func epochNanoseconds(_ date: ISODate) -> Int128 {
+    Int128(date.epochDays) * TemporalUnit.day.nanoseconds + originTime
+  }
+
+  /// The date `duration` reaches from the origin, constrained.
+  private func end(_ duration: DateDuration) -> Int128? {
+    origin.adding(duration, isConstrained: true).map(epochNanoseconds)
+  }
+
+  /// NudgeToCalendarUnit: the duration rounded to a whole number of the
+  /// smallest unit, a year, month, or week, between the two whole numbers
+  /// the destination falls between.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-nudgetocalendarunit>
+  private func nudgeToCalendarUnit(_ duration: InternalDuration, sign: Int) -> DurationNudge? {
+    guard let window = nudgeWindow(duration.date, sign: sign),
+      let start = end(window.start), let end = end(window.end)
+    else { return nil }
+    let progress = (destination - start).magnitude
+    let length = (end - start).magnitude
+    let increment = Int(settings.increment)
+    let lower = abs(window.unitsAtStart(settings.smallestUnit))
+    var expands = progress == length
+    if !expands, progress != 0 {
+      let twice = progress * 2
+      let comparison: Int128 = twice == length ? 0 : twice > length ? 1 : -1
+      expands = settings.mode.unsigned(isNegative: sign < 0)
+        .roundsUp(lower: Int128(lower / increment), comparison: comparison)
+    }
+    let result = expands ? window.end : window.start
+    return DurationNudge(
+      duration: InternalDuration(date: result), epochNanoseconds: expands ? end : start,
+      didExpand: expands)
+  }
+
+  /// ComputeNudgeWindow without a time zone: the durations at the whole
+  /// numbers of the smallest unit on either side of `duration`, start
+  /// truncated to the increment.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-computenudgewindow>
+  private func nudgeWindow(_ duration: DateDuration, sign: Int) -> NudgeWindow? {
+    let increment = Int(settings.increment)
+    func truncated(_ value: Int) -> Int { value / increment * increment }
+    var start = duration
+    var end = duration
+    switch settings.smallestUnit {
+    case .year:
+      start = DateDuration(years: truncated(duration.years))
+      end = DateDuration(years: start.years + increment * sign)
+    case .month:
+      start = DateDuration(years: duration.years, months: truncated(duration.months))
+      end = DateDuration(years: duration.years, months: start.months + increment * sign)
+    case .week:
+      let yearsMonths = DateDuration(years: duration.years, months: duration.months)
+      guard let weeksStart = origin.adding(yearsMonths, isConstrained: true) else { return nil }
+      let weeksEnd = ISODate(epochDays: weeksStart.epochDays + duration.days)
+      let weeks = truncated(duration.weeks + weeksStart.until(weeksEnd, largestUnit: .week).weeks)
+      start = DateDuration(years: duration.years, months: duration.months, weeks: weeks)
+      end = DateDuration(
+        years: duration.years, months: duration.months, weeks: weeks + increment * sign)
+    default:
+      start.days = truncated(duration.days)
+      end.days = start.days + increment * sign
+    }
+    return NudgeWindow(start: start, end: end)
+  }
+
+  /// NudgeToDayOrTime: the days and time as one time duration rounded to
+  /// the increment of the smallest unit, a day or shorter.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-nudgetodayortime>
+  private func nudgeToDayOrTime(_ duration: InternalDuration) -> DurationNudge? {
+    let day = TemporalUnit.day.nanoseconds
+    let time = duration.time + Int128(duration.date.days) * day
+    let increment = settings.increment * settings.smallestUnit.nanoseconds
+    let rounded = settings.mode.round(time, toIncrement: increment)
+    let dayDelta = rounded / day - time / day
+    var result = InternalDuration(date: duration.date, time: rounded)
+    result.date.days = 0
+    if settings.largestUnit.isDateUnit {
+      result.date.days = Int(rounded / day)
+      result.time = rounded % day
+    }
+    return DurationNudge(
+      duration: result, epochNanoseconds: destination + rounded - time,
+      didExpand: dayDelta.signum() == time.signum())
+  }
+
+  /// BubbleRelativeDuration: after rounding up into a larger unit, each
+  /// larger unit up to the largest that the nudged time reaches, carried.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-bubblerelativeduration>
+  private func bubble(
+    _ duration: InternalDuration, sign: Int, nudged: Int128, from startUnit: TemporalUnit
+  ) -> InternalDuration? {
+    var result = duration
+    let largest = settings.largestUnit
+    guard startUnit > largest else { return result }
+    for unit in TemporalUnit.allCases.reversed() where unit < startUnit && unit >= largest {
+      if unit == .week, largest != .week { continue }
+      var candidate = DateDuration(years: result.date.years)
+      switch unit {
+      case .year: candidate.years += sign
+      case .month: candidate.months = result.date.months + sign
+      default:
+        candidate.months = result.date.months
+        candidate.weeks = result.date.weeks + sign
+      }
+      guard let end = end(candidate) else { return nil }
+      if (nudged - end).signum() == Int128(-sign) { break }
+      result = InternalDuration(date: candidate)
+    }
+    return result
+  }
+
+  /// InternalDurationSign, as 1 for zero.
+  private static func sign(of duration: InternalDuration) -> Int {
+    let date = duration.date
+    for value in [date.years, date.months, date.weeks, date.days] where value != 0 {
+      return value < 0 ? -1 : 1
+    }
+    return duration.time < 0 ? -1 : 1
+  }
+}
+
+/// A Duration Nudge Result Record.
+struct DurationNudge {
+  var duration: InternalDuration
+  var epochNanoseconds: Int128
+  var didExpand: Bool
+}
+
+/// The durations ComputeNudgeWindow gives on either side.
+struct NudgeWindow {
+  var start: DateDuration
+  var end: DateDuration
+
+  /// The number of `unit` at the start.
+  func unitsAtStart(_ unit: TemporalUnit) -> Int {
+    switch unit {
+    case .year: start.years
+    case .month: start.months
+    case .week: start.weeks
+    default: start.days
+    }
+  }
+}

@@ -75,6 +75,7 @@ struct WPTFetchClassesTests {
     "fetch/api/cors/cors-preflight-status.any.js",
     "fetch/api/cors/cors-preflight-unterminated-body.any.js",
     "fetch/api/cors/cors-preflight.any.js",
+    "fetch/api/cors/sandboxed-iframe.html",
     "fetch/api/cors/cors-redirect-credentials.any.js",
     "fetch/api/cors/cors-redirect-preflight.any.js",
     "fetch/api/cors/cors-redirect.any.js",
@@ -175,6 +176,8 @@ struct WPTFetchClassesTests {
     "fetch/content-type/formdata.any.js",
     "fetch/content-type/multipart-malformed.any.js",
     "fetch/cross-origin-resource-policy/fetch-in-iframe.html",
+    "fetch/cross-origin-resource-policy/iframe-loads.html",
+    "fetch/data-urls/navigate.window.js",
     "fetch/range/blob.any.js",
     "fetch/range/data.any.js",
   ]

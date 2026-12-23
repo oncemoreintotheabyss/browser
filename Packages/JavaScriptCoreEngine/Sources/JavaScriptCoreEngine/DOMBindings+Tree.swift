@@ -59,7 +59,7 @@ extension DOMBindings {
     define("setTextContent") { [unowned self] arguments in
       guard let node = arguments.node(0) else { return .nothing }
       self.host.tree.dom.setTextContent(arguments.optionalString(1) ?? "", of: node)
-      self.updateFrames()
+      self.treeDidChange()
       return .nothing
     }
     define("data") { [unowned self] arguments in
@@ -92,6 +92,9 @@ extension DOMBindings {
       case "iframe":
         childWindows.mayHaveFrames = true
         return "HTMLIFrameElement"
+      case "script":
+        noteScriptElement()
+        return "HTMLScriptElement"
       default:
         return "HTMLElement"
       }

@@ -31,6 +31,18 @@ final class DOMBindings {
   /// new `src`; nil for a top-level window, which cannot navigate.
   var navigatesFrame: (@MainActor (String) -> Void)?
 
+  /// Runs a script in this realm, reporting an uncaught exception at the window: how the
+  /// page runs a `script` element's script (`ScriptElementPreparation.run(_:)`).
+  var runsScript: (@MainActor (ScriptSource) -> Void)?
+
+  /// The `script` elements that have already started: every one the parser, `innerHTML`, or
+  /// `DOMParser` made, and every one a script inserted, once it was handed to the page.
+  var startedScripts: Set<NodeID> = []
+
+  /// Whether a script has met a `script` element. Until one has, a mutation does not look
+  /// for scripts to prepare.
+  var mayHaveInsertedScripts = false
+
   private var nodes: [NodeID] = []
   private var handles: [NodeID: Int] = [:]
 
@@ -62,6 +74,7 @@ final class DOMBindings {
     "CharacterData",
     "Element",
     "HTMLIFrameElement",
+    "HTMLScriptElement",
     "Document",
     "NodeIterator",
     "DOMParser",
@@ -147,6 +160,7 @@ final class DOMBindings {
   /// Called before each page script runs: gives the iframes the parser inserted their
   /// windows, and brings the window's named elements up to date.
   func willRunScript() {
+    markParserInsertedScriptsStarted()
     updateParserInsertedFrames()
     shared.invokeMethod("refreshNamedElements", withArguments: [])
   }

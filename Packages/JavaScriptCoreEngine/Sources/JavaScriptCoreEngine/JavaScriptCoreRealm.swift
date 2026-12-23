@@ -31,6 +31,11 @@ final class JavaScriptCoreRealm: ScriptRealm {
     let childWindows = ChildWindows(contextGroup: contextGroup, agent: agent, console: console)
     bindings = document.map { DOMBindings(host: $0, context: context, childWindows: childWindows) }
     bindings?.navigatesFrame = navigatesFrame
+    let runsScript: @MainActor (ScriptSource) -> Void = { [weak self] script in
+      // The exception is reported at the window as the script ends; no one else wants it.
+      try? self?.runClassicScript(script)
+    }
+    bindings?.runsScript = runsScript
     WindowGlobal.install(in: context, window: windowProxy ?? context.globalObject)
     ConsoleObject.install(in: context, sink: console)
     if let bindings {

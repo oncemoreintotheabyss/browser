@@ -4,8 +4,8 @@ import DocumentParser
 /// The document a window realm's scripts read and change, and what an engine's DOM
 /// bindings need from outside the DOM to do it: selectors, computed style, timers, the
 /// page's Fetch, the parsers and encodings of URLs, URL patterns, forms, and MIME types,
-/// the text encodings, base64, the page's cookies, its style declarations, and the
-/// documents of its iframes.
+/// the text encodings, base64, the page's cookies, its style declarations, the documents
+/// of its iframes, and the scripts its scripts insert.
 ///
 /// The page's ``DocumentTree`` is a value with one owner. While scripts can run, that owner
 /// is the host, so that a binding called from a script reaches the same tree the page has.
@@ -68,6 +68,10 @@ public final class DocumentHost {
   /// window keeps its initial about:blank document.
   public let frames: (any FrameLoading)?
 
+  /// Runs the `script` elements a script inserts. Without it, they never run and fire no
+  /// events.
+  public let scripts: (any ScriptElementLoading)?
+
   public init(
     tree: DocumentTree = DocumentTree(),
     document: NodeID? = nil,
@@ -84,7 +88,8 @@ public final class DocumentHost {
     base64: (any Base64Encoding)? = nil,
     cookieStore: (any CookieStoreAccess)? = nil,
     styleDeclarations: (any StyleDeclarationParsing)? = nil,
-    frames: (any FrameLoading)? = nil
+    frames: (any FrameLoading)? = nil,
+    scripts: (any ScriptElementLoading)? = nil
   ) {
     self.tree = tree
     self.document = document
@@ -102,6 +107,7 @@ public final class DocumentHost {
     self.cookieStore = cookieStore
     self.styleDeclarations = styleDeclarations
     self.frames = frames
+    self.scripts = scripts
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

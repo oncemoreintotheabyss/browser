@@ -1,0 +1,1 @@
+- Added HTMLScriptElement, and handed the script elements a script inserts to the host's ScriptElementLoading, which runs them and fires their load or error.

@@ -15,11 +15,16 @@ extension DOMBindings {
     define("setInnerHTML") { [unowned self] arguments in
       guard let element = arguments.node(0) else { return .nothing }
       self.host.tree.parseFragment(arguments.string(1), into: element)
-      self.updateFrames()
+      // The fragment parser's scripts never run.
+      self.markScriptsStarted(in: element)
+      self.treeDidChange()
       return .nothing
     }
     define("parseHTMLDocument") { [unowned self] arguments in
-      .node(self.host.tree.parseDocument(arguments.string(0)))
+      let document = self.host.tree.parseDocument(arguments.string(0))
+      // `DOMParser`'s scripts are marked unexecutable.
+      self.markScriptsStarted(in: document)
+      return .node(document)
     }
   }
 }

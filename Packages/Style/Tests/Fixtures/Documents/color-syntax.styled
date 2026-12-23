@@ -6,7 +6,7 @@ html
     "\n"
     style
       display: none;
-      "\n#named { color: red; }\n#hex { color: #00ff0080; }\n#rgb { color: rgb(0 0 255); }\n#hsl { color: hsl(120 100% 25%); }\n#hwb { color: hwb(0 0% 0%); }\n#color-function { color: color(srgb 1 0.5 0); }\n#color-function-alpha { color: color(srgb 1 0.5 0 / 0.25); }\n#relative-rgb { color: rgb(from red r g b); }\n#relative-hsl { color: hsl(from red h s l); }\n#mix-srgb { color: color-mix(in srgb, red, blue); }\n#mix-hsl { color: color-mix(in hsl, red, blue); }\n#current { color: color(srgb 0 0 1); background-color: currentcolor; }\n#inherited { color: color(srgb 0 0 1); }\n"
+      "\n#named { color: red; }\n#hex { color: #00ff0080; }\n#rgb { color: rgb(0 0 255); }\n#hsl { color: hsl(120 100% 25%); }\n#hwb { color: hwb(0 0% 0%); }\n#color-function { color: color(srgb 1 0.5 0); }\n#color-function-alpha { color: color(srgb 1 0.5 0 / 0.25); }\n#relative-rgb { color: rgb(from red r g b); }\n#relative-hsl { color: hsl(from red h s l); }\n#mix-srgb { color: color-mix(in srgb, red, blue); }\n#mix-hsl { color: color-mix(in hsl, red, blue); }\n#mix-one { color: color-mix(in srgb, red); }\n#current { color: color(srgb 0 0 1); background-color: currentcolor; }\n#inherited { color: color(srgb 0 0 1); }\n"
     "\n"
   "\n"
   body
@@ -92,6 +92,13 @@ html
       margin-bottom: 16px;
       margin-top: 16px;
       "color-mix() in hsl"
+    "\n"
+    p#mix-one
+      color: color(srgb 1 0 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "color-mix() of one color"
     "\n"
     p#current
       background-color: currentcolor;

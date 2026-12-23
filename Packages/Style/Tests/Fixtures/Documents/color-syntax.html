@@ -14,6 +14,7 @@
 #relative-hsl { color: hsl(from red h s l); }
 #mix-srgb { color: color-mix(in srgb, red, blue); }
 #mix-hsl { color: color-mix(in hsl, red, blue); }
+#mix-one { color: color-mix(in srgb, red); }
 #current { color: color(srgb 0 0 1); background-color: currentcolor; }
 #inherited { color: color(srgb 0 0 1); }
 </style>
@@ -30,6 +31,7 @@
 <p id="relative-hsl" title="color(srgb 1 0 0)">relative hsl()</p>
 <p id="mix-srgb" title="color(srgb 0.5 0 0.5)">color-mix() in srgb</p>
 <p id="mix-hsl" title="color(srgb 1 0 1)">color-mix() in hsl</p>
+<p id="mix-one" title="color(srgb 1 0 0)">color-mix() of one color</p>
 <p id="current" title="color color(srgb 0 0 1); background-color stays currentcolor">currentcolor</p>
 <div id="inherited"><span title="color(srgb 0 0 1), inherited">inherited</span></div>
 </body>

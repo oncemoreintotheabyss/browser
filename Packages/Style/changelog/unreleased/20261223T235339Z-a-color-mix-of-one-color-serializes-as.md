@@ -1,0 +1,1 @@
+- A color-mix() of one color serializes as color(srgb …) too; css-color's color-mix-missing-components, color-mix-variadic-computed-integration, and color-mix-variadic-invalidation pages run.

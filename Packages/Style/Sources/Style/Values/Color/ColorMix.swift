@@ -92,6 +92,8 @@ enum ColorMix {
     }
     var color = ColorInterpolation.converted(stack[0].color, to: method.space)
     color.alpha = color.alpha.map { $0 * (1 - leftover / 100) }
+    // A mix is never in a legacy syntax, even of one legacy color.
+    color.isLegacy = false
     return color
   }
 

@@ -283,6 +283,7 @@ all: initial
   min-width: initial
   opacity: initial
   order: initial
+  orphans: initial
   overflow-wrap: initial
   overflow-x: initial
   overflow-y: initial
@@ -310,6 +311,7 @@ all: initial
   vertical-align: initial
   visibility: initial
   white-space-collapse: initial
+  widows: initial
   width: initial
   word-break: initial
   word-spacing: initial

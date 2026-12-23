@@ -1,0 +1,1 @@
+- Added orphans and widows to ComputedStyle and StyleProperty, as integers.

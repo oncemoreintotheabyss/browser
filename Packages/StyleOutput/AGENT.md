@@ -27,6 +27,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
   `flexGrow` and `flexShrink` are numbers and `order` an integer.
   `animationDelay`, `animationDuration`, `transitionDelay`, and `transitionDuration` are lists of seconds, one per animation or transition; nothing runs them yet.
   `letterSpacing` and `wordSpacing` are plain CSS pixels.
+  `orphans` and `widows` are integers; nothing fragments yet.
 - `StyledTree`: the tree.
   Built with `setRoot`, `appendElement`, `appendText`; read with `root`, `count`, `kind(of:)`, `style(of:)`, `text(of:)`, `elementName(of:)`, `origin(of:)`, `parent(of:)`, `firstChild(of:)`, `nextSibling(of:)`, `children(of:)`.
 - `ReplacedContent`: what a replaced element shows: `image`, `naturalWidth`, `naturalHeight`, `pixelWidth`, `pixelHeight`, `hasNaturalAspectRatio`, `naturalAspectRatio`.

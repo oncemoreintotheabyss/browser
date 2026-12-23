@@ -22,6 +22,7 @@ enum KeywordSerialization {
     case .listStylePosition: style.listStylePosition.rawValue
     case .listStyleType: listStyleType(style.listStyleType)
     case .opacity: ComputedValueSerialization.number(style.opacity)
+    case .orphans: String(style.orphans)
     case .overflowWrap: style.overflowWrap.rawValue
     case .overflowX: style.overflowX.rawValue
     case .overflowY: style.overflowY.rawValue
@@ -37,6 +38,7 @@ enum KeywordSerialization {
     case .verticalAlign: verticalAlign(style.verticalAlign)
     case .visibility: style.visibility.rawValue
     case .whiteSpaceCollapse: style.whiteSpaceCollapse.rawValue
+    case .widows: String(style.widows)
     case .wordBreak: style.wordBreak.rawValue
     case .wordSpacing: ComputedValueSerialization.pixels(style.wordSpacing)
     case .writingMode: style.writingMode.rawValue

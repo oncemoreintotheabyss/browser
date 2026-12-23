@@ -191,6 +191,13 @@ import Testing
     #expect(json == "5")
   }
 
+  @Test func decodesFragmentationProperties() throws {
+    let style = try style()
+
+    #expect(style.orphans == 3)
+    #expect(style.widows == 4)
+  }
+
   @Test func decodesTimingProperties() throws {
     let style = try style()
 

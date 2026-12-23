@@ -98,6 +98,7 @@ Each case is checked on the file's own page with its declaration as `#target`'s 
 `testComputedValueGreaterOrLowerThan` passes when the value resolves to at least a million, or at most minus a million.
 The `-serialize` files' `test_computed_serialization` and `test_used_serialization` calls are read too (`SerializationCallReader`), written out or through a wrapper by its parameter names, when the expected value is a plain number, percentage, or dimension and the property is one the page can carry; their specified checks need `element.style` and are not ported.
 A `-serialize` file that passes some subtests run whole is in `ComputedStylePageTests` instead, which checks its specified values through `element.style` too; a file is in one list, never both.
+A page's check of a property Style does not have proves nothing: `element.style` keeps it as a plain JavaScript property and `getComputedStyle()` reads it as undefined, so a check that compares the property with itself passes (`transform` and `orphans` in `minmax-angle-serialize`, `progress-serialize`, and `calc-complex-unresolved-serialize`, which stay in `MathFunctionTests`).
 Invalid cases use the property itself when `Style` has it, or one with the same grammar.
 The failures are percentages inside the trigonometric and exponential functions (see Decisions), a script that changes the container's font size between cases, and `-0` read as 0⁻ (see Decisions).
 `script/bootstrap` also fetches `css/css-values`, `css/css-color`, and `css/support`.

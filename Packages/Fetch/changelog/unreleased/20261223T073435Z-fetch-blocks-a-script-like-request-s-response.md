@@ -1,0 +1,1 @@
+- Fetch blocks a script-like request's response whose type is audio, image, video, or text/csv.

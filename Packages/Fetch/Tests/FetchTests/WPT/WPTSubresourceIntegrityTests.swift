@@ -9,16 +9,20 @@ import WPTPageFetching
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(5)))
 struct WPTSubresourceIntegrityTests {
   static let files = [
+    "subresource-integrity/signatures/tentative/accept-signature.window.js",
     "subresource-integrity/signatures/tentative/client-initiated.cross-origin.window.js",
     "subresource-integrity/signatures/tentative/client-initiated.same-origin.window.js",
     "subresource-integrity/signatures/tentative/header-component.window.js",
     "subresource-integrity/signatures/tentative/path.window.js",
     "subresource-integrity/signatures/tentative/query.window.js",
     "subresource-integrity/signatures/tentative/scheme.window.js",
+    "subresource-integrity/signatures/tentative/script.window.js",
     "subresource-integrity/signatures/tentative/server-initiated.window.js",
     "subresource-integrity/signatures/tentative/status.window.js",
     "subresource-integrity/signatures/tentative/unknown-parameter.window.js",
+    "subresource-integrity/subresource-integrity-after-load-without-integrity.html",
     "subresource-integrity/unencoded-digest/tentative/fetch.any.js",
+    "subresource-integrity/unencoded-digest/tentative/script.window.js",
   ]
 
   @MainActor

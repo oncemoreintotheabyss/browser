@@ -47,6 +47,7 @@ struct ComputedStylePageTests {
     "css/css-contain/parsing/contain-computed-children.html",
     "css/css-values/absolute-length-units-001.html",
     "css/css-values/calc-background-position-002.html",
+    "css/css-values/calc-catch-divide-by-0.html",
     "css/css-values/calc-dimension-serialization-order.html",
     "css/css-values/calc-in-color-001.html",
     "css/css-values/calc-infinity-nan-serialize-length.html",
@@ -95,6 +96,7 @@ struct ComputedStylePageTests {
     "css/css-values/update-subpixel-rem-unit.html",
     "css/css-values/using-font-relative-units-in-font-properties.html",
     "css/css-values/viewport-units-css2-001.html",
+    "css/css-values/viewport-units-media-queries.html",
     "css/css-values/viewport-units-modify.html",
     "css/css-values/viewport-units-parsing.html",
   ]

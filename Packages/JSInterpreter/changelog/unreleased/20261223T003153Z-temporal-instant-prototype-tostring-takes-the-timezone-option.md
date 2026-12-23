@@ -1,0 +1,1 @@
+- Temporal.Instant.prototype.toString takes the timeZone option: UTC offsets and named zones.

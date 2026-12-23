@@ -2,8 +2,7 @@ import JSHeap
 
 /// Temporal.Instant.prototype's string conversions, in UTC.
 extension JSRuntime {
-  /// Temporal.Instant.prototype.toString ( [ options ] ); a timeZone
-  /// option is not supported yet.
+  /// Temporal.Instant.prototype.toString ( [ options ] ).
   ///
   /// Temporal section 8.3.11: <https://tc39.es/proposal-temporal/#sec-temporal.instant.prototype.tostring>
   static func instantToString(_ runtime: inout JSRuntime, _ call: HostCall)
@@ -14,23 +13,24 @@ extension JSRuntime {
     let digits = try runtime.fractionalSecondDigits(options)
     let mode = try runtime.roundingMode(options, fallback: .trunc)
     let smallestUnit = try runtime.unitOption(options, "smallestUnit")
+    var timeZoneOption = JSValue.undefined
     if let options {
-      let timeZone = try runtime.get(
+      timeZoneOption = try runtime.get(
         options, runtime.heap.propertyKey("timeZone"), receiver: .object(options))
-      if !timeZone.isUndefined {
-        throw runtime.makeError(.error, "The timeZone option is not supported yet")
-      }
     }
     let showsSeconds = smallestUnit != .unit(.minute)
     let precision =
       showsSeconds
       ? try runtime.secondsPrecision(smallestUnit, digits: digits)
       : (digits: nil, increment: TemporalUnit.minute.nanoseconds)
+    let timeZone =
+      timeZoneOption.isUndefined ? nil : try runtime.toTemporalTimeZone(timeZoneOption)
     let rounded = mode.roundAsIfPositive(nanoseconds, toIncrement: precision.increment)
     guard EpochNanoseconds.isValid(rounded) else {
       throw runtime.makeError(.rangeError, "The rounded instant is out of range")
     }
-    let text = Self.isoString(rounded, digits: precision.digits, showsSeconds: showsSeconds)
+    let text = Self.isoString(
+      rounded, digits: precision.digits, showsSeconds: showsSeconds, timeZone: timeZone)
     return runtime.stringValue(text.utf16)
   }
 
@@ -55,14 +55,19 @@ extension JSRuntime {
     return runtime.stringValue(Self.isoString(nanoseconds, digits: nil).utf16)
   }
 
-  /// TemporalInstantToString in UTC: the date and time, then "Z".
+  /// TemporalInstantToString: the date and time in `timeZone`, then its
+  /// offset, or in UTC, then "Z".
   ///
   /// Temporal section 8.5.9: <https://tc39.es/proposal-temporal/#sec-temporal-temporalinstanttostring>
-  static func isoString(_ nanoseconds: Int128, digits: Int?, showsSeconds: Bool = true)
-    -> String
-  {
-    let milliseconds = Double(floorDivide(nanoseconds, 1_000_000))
-    let subMillisecond = nanoseconds - Int128(milliseconds) * 1_000_000
+  static func isoString(
+    _ nanoseconds: Int128, digits: Int?, showsSeconds: Bool = true,
+    timeZone: TemporalTimeZone? = nil
+  ) -> String {
+    let offset = timeZone?.offsetNanoseconds(at: nanoseconds) ?? 0
+    let suffix = timeZone == nil ? "Z" : TemporalTimeZone.formatOffset(offset)
+    let local = nanoseconds + offset
+    let milliseconds = Double(floorDivide(local, 1_000_000))
+    let subMillisecond = local - Int128(milliseconds) * 1_000_000
     let date = [
       padISOYear(TimeValue.yearFromTime(milliseconds)),
       pad(TimeValue.monthFromTime(milliseconds) + 1),
@@ -78,7 +83,7 @@ extension JSRuntime {
         ":" + pad(TimeValue.secondFromTime(milliseconds))
         + DurationRecord.fractionalSeconds(fraction, digits: digits)
     }
-    return date + "T" + time + "Z"
+    return date + "T" + time + suffix
   }
 
   /// PadISOYear: four digits, or a sign and six digits outside 0...9999.

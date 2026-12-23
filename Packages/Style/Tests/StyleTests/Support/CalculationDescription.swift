@@ -24,7 +24,8 @@ enum CalculationDescription {
     case .unary(let function, let node): call(function.rawValue, [node])
     case .binary(let function, let first, let second): call(function.rawValue, [first, second])
     case .progress(let value, let start, let end, let isClamped):
-      "progress(" + (isClamped ? "" : "no-clamp ") + [value, start, end].map(text).joined(separator: ", ") + ")"
+      "progress(" + (isClamped ? "" : "no-clamp ")
+        + [value, start, end].map(text).joined(separator: ", ") + ")"
     }
   }
 

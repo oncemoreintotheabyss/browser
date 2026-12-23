@@ -28,8 +28,14 @@ extension DOMBindings {
   ) throws(Failure) -> Result {
     let agent = shared.forProperty("agent")
     let outer = agent?.forProperty("entryWindow")
-    agent?.setValue(context.globalObject, forProperty: "entryWindow")
+    agent?.setValue(window, forProperty: "entryWindow")
     defer { agent?.setValue(outer, forProperty: "entryWindow") }
     return try body()
+  }
+
+  /// The object that stands for this realm's window in every realm: the `WindowProxy` of
+  /// its iframe, or its global object when it is a top-level window's.
+  var window: JSValue {
+    shared.forProperty("window") ?? context.globalObject
   }
 }

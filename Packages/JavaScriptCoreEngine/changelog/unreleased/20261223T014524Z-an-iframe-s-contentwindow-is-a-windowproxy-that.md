@@ -1,0 +1,1 @@
+- An iframe's contentWindow is a WindowProxy that stays the same object across the frame's navigations.

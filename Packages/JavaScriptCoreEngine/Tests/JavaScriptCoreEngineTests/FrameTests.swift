@@ -90,7 +90,7 @@ import Testing
     try page.run("frame-src-loaded.js")
 
     #expect(loaded)
-    #expect(page.messages.last == "child https://example.org/dir/child.html true true null true 1")
+    #expect(page.messages.last == "child https://example.org/dir/child.html true true true true 1")
   }
 
   @Test func aSandboxWithoutAllowSameOriginSandboxesTheNavigationsOrigin() throws {

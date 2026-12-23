@@ -131,21 +131,21 @@
     addEventListener(type, callback, options) {
       if (callback === null || callback === undefined) return;
       const { capture, once, passive } = flatten(options);
-      const list = listenersOf(this ?? globalThis);
+      const list = listenersOf(bindings.windowOf(this ?? globalThis));
       const exists = list.some((listener) =>
         listener.type === String(type) && listener.callback === callback && listener.capture === capture);
       if (!exists) list.push({ type: String(type), callback, capture, once, passive, removed: false });
     }
     removeEventListener(type, callback, options) {
       const { capture } = flatten(options);
-      const target = this ?? globalThis;
+      const target = bindings.windowOf(this ?? globalThis);
       const listener = listenersOf(target).find((candidate) =>
         candidate.type === String(type) && candidate.callback === callback && candidate.capture === capture);
       if (listener !== undefined) removeListener(target, listener);
     }
     dispatchEvent(event) {
       if (!bindings.isEvent(event)) throw new TypeError("dispatchEvent needs an Event");
-      return dispatch(this ?? globalThis, event);
+      return dispatch(bindings.windowOf(this ?? globalThis), event);
     }
   }
 

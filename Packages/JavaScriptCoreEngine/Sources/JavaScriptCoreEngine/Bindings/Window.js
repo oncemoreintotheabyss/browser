@@ -30,7 +30,7 @@
   Object.defineProperty(globalThis, "parent", {
     get() {
       if (bindings.detached) return null;
-      return bindings.parentWindow ?? globalThis;
+      return bindings.parentWindow ?? bindings.window;
     },
     enumerable: true,
     configurable: true
@@ -38,7 +38,7 @@
   Object.defineProperty(globalThis, "top", {
     get() {
       if (bindings.detached) return null;
-      return bindings.parentWindow === undefined ? globalThis : bindings.parentWindow.top;
+      return bindings.parentWindow === undefined ? bindings.window : bindings.parentWindow.top;
     },
     enumerable: true,
     configurable: true

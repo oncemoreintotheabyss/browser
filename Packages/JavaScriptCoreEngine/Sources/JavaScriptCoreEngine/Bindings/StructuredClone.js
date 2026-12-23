@@ -106,7 +106,7 @@
     if (value instanceof DOMExceptionClass) {
       return remember(memory, value, bindings.makeDOMException(value.name, value.message));
     }
-    if (value === globalThis) throw dataCloneError("The Window object");
+    if (bindings.isWindow(value)) throw dataCloneError("The Window object");
     const name = interfaceOf(value);
     if (name === null) return null;
     if (name === "File" || name === "Blob") {

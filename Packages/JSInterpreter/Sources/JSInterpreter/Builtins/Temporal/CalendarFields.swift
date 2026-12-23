@@ -41,6 +41,7 @@ struct CalendarFields {
     merged.year = partial.year ?? year
     merged.day = partial.day ?? day
     merged.time = zip(partial.time, time).map { $0 ?? $1 }
+    merged.offset = partial.offset ?? offset
     return merged
   }
 }

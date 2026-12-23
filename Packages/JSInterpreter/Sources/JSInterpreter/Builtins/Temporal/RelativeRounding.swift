@@ -7,8 +7,9 @@ struct InternalDuration: Equatable {
   var time: Int128 = 0
 }
 
-/// RoundRelativeDuration without a time zone: rounding a duration measured
-/// from a date and time of day to a destination, by the calendar.
+/// RoundRelativeDuration: rounding a duration measured from a date and
+/// time of day to a destination, by the calendar, and in a time zone when
+/// there is one.
 ///
 /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-roundrelativeduration>
 struct RelativeRounding {
@@ -19,14 +20,27 @@ struct RelativeRounding {
   /// The epoch nanoseconds of the date and time the duration reaches.
   var destination: Int128
   var settings: DifferenceSettings
+  /// The time zone the dates are in, or nil for UTC with 24-hour days.
+  var timeZone: TemporalTimeZone?
+
+  /// Whether `unit` varies in length: a calendar unit, or a day in a
+  /// time zone.
+  func isIrregular(_ unit: TemporalUnit) -> Bool {
+    unit <= .week || (timeZone != nil && unit == .day)
+  }
 
   /// The rounded duration, or nil where the specification throws a
   /// RangeError: a date outside the limits.
   func round(_ duration: InternalDuration) -> InternalDuration? {
     let sign = Self.sign(of: duration)
-    let isCalendarUnit = settings.smallestUnit <= .week
-    let nudge =
-      isCalendarUnit ? nudgeToCalendarUnit(duration, sign: sign) : nudgeToDayOrTime(duration)
+    let nudge: DurationNudge? =
+      if isIrregular(settings.smallestUnit) {
+        nudgeToCalendarUnit(duration, sign: sign)
+      } else if timeZone != nil {
+        nudgeToZonedTime(duration, sign: sign)
+      } else {
+        nudgeToDayOrTime(duration)
+      }
     guard let nudge else { return nil }
     guard nudge.didExpand, settings.smallestUnit != .week else { return nudge.duration }
     return bubble(
@@ -41,7 +55,7 @@ struct RelativeRounding {
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-totalrelativeduration>
   func total(_ duration: InternalDuration) -> Double? {
     let unit = settings.smallestUnit
-    guard unit <= .week else {
+    guard isIrregular(unit) else {
       let time = duration.time + Int128(duration.date.days) * TemporalUnit.day.nanoseconds
       return JSRuntime.quotient(time, unit.nanoseconds)
     }
@@ -55,14 +69,17 @@ struct RelativeRounding {
     return JSRuntime.quotient(numerator * length.signum(), max(abs(length), 1))
   }
 
-  /// UTC epoch nanoseconds of a date at the origin's time of day.
-  private func epochNanoseconds(_ date: ISODate) -> Int128 {
-    Int128(date.epochDays) * TemporalUnit.day.nanoseconds + originTime
+  /// The epoch nanoseconds of a date at the origin's time of day, in the
+  /// time zone or UTC; nil where the time zone throws a RangeError.
+  func epochNanoseconds(_ date: ISODate) -> Int128? {
+    let dateTime = ISODateTime(date: date, time: TimeRecord(wrapping: originTime))
+    guard let timeZone else { return dateTime.epochNanoseconds }
+    return timeZone.epochNanoseconds(dateTime, .compatible)
   }
 
   /// The date `duration` reaches from the origin, constrained.
   private func end(_ duration: DateDuration) -> Int128? {
-    origin.adding(duration, isConstrained: true).map(epochNanoseconds)
+    origin.adding(duration, isConstrained: true).flatMap(epochNanoseconds)
   }
 
   /// NudgeToCalendarUnit: the duration rounded to a whole number of the

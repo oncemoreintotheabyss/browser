@@ -2,7 +2,7 @@ import Testing
 import WPTPageFetching
 
 /// web-platform-tests' top-level `cors/` pages that use `XMLHttpRequest` or `fetch()` and need no
-/// frames or script elements, run whole through `WPTTestharness` as `WPTXMLHttpRequestTests`
+/// popups or canvas, run whole through `WPTTestharness` as `WPTXMLHttpRequestTests`
 /// runs `xhr/`: in JavaScriptCore, where the bindings' `XMLHttpRequest` and `fetch()` send their
 /// requests through this package's `Fetcher` to wptserve (`WPTPageFetcher`). `preflight-cache.htm` is not run: its
 /// preflight cache entry expires on the wall clock while the page waits on its virtual one, so
@@ -30,6 +30,7 @@ struct WPTCORSPageTests {
     "cors/remote-origin.htm",
     "cors/request-headers.htm",
     "cors/response-headers.htm",
+    "cors/script-304.html",
     "cors/simple-requests-ch.tentative.htm",
     "cors/simple-requests.htm",
     "cors/status-async.htm",

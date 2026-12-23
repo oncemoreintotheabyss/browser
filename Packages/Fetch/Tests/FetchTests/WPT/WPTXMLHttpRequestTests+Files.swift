@@ -1,5 +1,6 @@
 extension WPTXMLHttpRequestTests {
-  /// The `xhr/` files that need no workers, popups, sandboxed frames, or XHTML parsing.
+  /// The `xhr/` files that need no workers, popups, sandboxed frames, or XHTML parsing, and
+  /// not the `-subframe.html` pages, which are other files' frames.
   /// `access-control-basic-allow-preflight-cache-timeout.any.js` is not run: its preflight cache
   /// entry expires on the wall clock while the page waits on its virtual clock, so it passes or
   /// fails by load (#1703).
@@ -26,6 +27,7 @@ extension WPTXMLHttpRequestTests {
     "xhr/access-control-and-redirects-async-same-origin.any.js",
     "xhr/access-control-and-redirects-async.any.js",
     "xhr/access-control-and-redirects.any.js",
+    "xhr/access-control-basic-allow-access-control-origin-header-data-url.htm",
     "xhr/access-control-basic-allow-access-control-origin-header.any.js",
     "xhr/access-control-basic-allow-async.any.js",
     "xhr/access-control-basic-allow-non-cors-safelisted-method-async.any.js",

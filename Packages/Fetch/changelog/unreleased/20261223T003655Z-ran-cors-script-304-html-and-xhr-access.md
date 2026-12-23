@@ -1,0 +1,1 @@
+- Ran cors/script-304.html and xhr/access-control-basic-allow-access-control-origin-header-data-url.htm, which need frames.

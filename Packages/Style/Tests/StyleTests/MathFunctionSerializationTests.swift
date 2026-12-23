@@ -43,6 +43,9 @@ struct MathFunctionSerializationTests {
     ("calc(1px + 2em + 3px)", "calc(2em + 4px)"),
     ("calc(2 * (1em + 1px))", "calc(2em + 2px)"),
     ("calc(3 * 2em)", "calc(6em)"),
+    ("calc(calc(300px - 1 * (0% + 100px)))", "calc(0% + 200px)"),
+    ("calc(calc(300px - -1 * (0% + 100px)))", "calc(0% + 400px)"),
+    ("calc(10px - (1em - 2px))", "calc(-1em + 12px)"),
   ])
   func sumsCombineTheirUnitsAndSortThem(_ value: String, _ expected: String) {
     #expect(serialization(value) == expected)

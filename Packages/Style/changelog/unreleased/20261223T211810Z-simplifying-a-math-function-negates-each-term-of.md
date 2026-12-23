@@ -1,0 +1,1 @@
+- Simplifying a math function negates each term of a negated sum, so calc(300px - 1 * (0% + 100px)) is calc(0% + 200px).

@@ -1,0 +1,13 @@
+column-span: all;
+column-span: none;
+column-span: 2;
+column-span: calc(0.4);
+column-span: 0;
+max-lines: none;
+max-lines: 3;
+max-lines: 0;
+max-lines: 1.5;
+hyphenate-limit-lines: no-limit;
+hyphenate-limit-lines: 0;
+hyphenate-limit-lines: calc(2.6);
+hyphenate-limit-lines: none;

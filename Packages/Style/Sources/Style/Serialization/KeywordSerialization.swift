@@ -7,6 +7,7 @@ enum KeywordSerialization {
     switch property {
     case .boxSizing: style.boxSizing.rawValue
     case .clear: style.clear.rawValue
+    case .columnSpan: columnSpan(style.columnSpan)
     case .contain: contain(style.contain)
     case .direction: style.direction.rawValue
     case .display: style.display.keyword ?? "\(style.display)"
@@ -16,11 +17,13 @@ enum KeywordSerialization {
     case .fontStretch: ComputedValueSerialization.number(style.fontStretch) + "%"
     case .fontStyle: fontStyle(style.fontStyle)
     case .fontWeight: ComputedValueSerialization.number(style.fontWeight)
+    case .hyphenateLimitLines: hyphenateLimitLines(style.hyphenateLimitLines)
     case .letterSpacing: ComputedValueSerialization.pixels(style.letterSpacing)
     case .lineBreak: style.lineBreak.rawValue
     case .lineHeight: lineHeight(style.lineHeight)
     case .listStylePosition: style.listStylePosition.rawValue
     case .listStyleType: listStyleType(style.listStyleType)
+    case .maxLines: maxLines(style.maxLines)
     case .opacity: ComputedValueSerialization.number(style.opacity)
     case .orphans: String(style.orphans)
     case .overflowWrap: style.overflowWrap.rawValue
@@ -151,6 +154,28 @@ enum KeywordSerialization {
   private static func zIndex(_ value: ZIndex) -> String {
     switch value {
     case .auto: "auto"
+    case .integer(let integer): String(integer)
+    }
+  }
+
+  private static func columnSpan(_ value: ColumnSpan) -> String {
+    switch value {
+    case .none: "none"
+    case .all: "all"
+    case .integer(let integer): String(integer)
+    }
+  }
+
+  private static func hyphenateLimitLines(_ value: HyphenationLineLimit) -> String {
+    switch value {
+    case .noLimit: "no-limit"
+    case .integer(let integer): String(integer)
+    }
+  }
+
+  private static func maxLines(_ value: MaximumLines) -> String {
+    switch value {
+    case .none: "none"
     case .integer(let integer): String(integer)
     }
   }

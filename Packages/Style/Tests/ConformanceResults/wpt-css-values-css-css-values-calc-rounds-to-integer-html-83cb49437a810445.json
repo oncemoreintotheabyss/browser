@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 104,
+  "expectedFailures" : 80,
   "name" : "wpt css-values",
   "package" : "Style",
-  "passing" : 40,
+  "passing" : 64,
   "path" : "css/css-values/calc-rounds-to-integer.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

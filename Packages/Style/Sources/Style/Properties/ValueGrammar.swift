@@ -43,6 +43,16 @@ enum ValueGrammar {
     cursor.consumeColor().map(SpecifiedValue.color)
   }
 
+  /// `<integer [minimum,∞]>`: a written integer below `minimum` is
+  /// invalid, and a math function's is clamped to it (CSS Values 4,
+  /// section 10.12).
+  static func integer(_ cursor: inout ValueCursor, atLeast minimum: Int) -> SpecifiedValue? {
+    let isLiteral = if case .number = cursor.next?.tokenKind { true } else { false }
+    guard let integer = cursor.consumeInteger() else { return nil }
+    if integer >= minimum { return .integer(integer) }
+    return isLiteral ? nil : .integer(minimum)
+  }
+
   /// One of `keywords`.
   static func keyword(_ cursor: inout ValueCursor, _ keywords: Set<String>) -> SpecifiedValue? {
     guard let keyword = cursor.nextKeyword, keywords.contains(keyword) else { return nil }

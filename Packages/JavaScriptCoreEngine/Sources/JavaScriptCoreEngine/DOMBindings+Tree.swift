@@ -92,6 +92,8 @@ extension DOMBindings {
       case "iframe":
         childWindows.mayHaveFrames = true
         return "HTMLIFrameElement"
+      case "img":
+        return "HTMLImageElement"
       case "script":
         noteScriptElement()
         return "HTMLScriptElement"

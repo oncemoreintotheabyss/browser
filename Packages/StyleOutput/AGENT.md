@@ -28,6 +28,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
   `animationDelay`, `animationDuration`, `transitionDelay`, and `transitionDuration` are lists of seconds, one per animation or transition; `animationTimingFunction` and `transitionTimingFunction` are lists of `EasingFunction` (with `StepPosition`), keywords kept as keywords; nothing runs them yet.
   `letterSpacing` and `wordSpacing` are plain CSS pixels.
   `orphans` and `widows` are integers; nothing fragments yet.
+  `fontFeatureSettings` is a list of `FontFeatureSetting` (a tag and its integer), empty for `normal`; Typesetting does not apply it yet.
   `counterIncrement`, `counterReset`, and `counterSet` are lists of `CounterChange` (a name, its integer, and whether it is `reversed()`), empty for `none`; Style resolves counters into generated text itself, so nothing downstream reads them.
 - `StyledTree`: the tree.
   Built with `setRoot`, `appendElement`, `appendText`; read with `root`, `count`, `kind(of:)`, `style(of:)`, `text(of:)`, `elementName(of:)`, `origin(of:)`, `parent(of:)`, `firstChild(of:)`, `nextSibling(of:)`, `children(of:)`.

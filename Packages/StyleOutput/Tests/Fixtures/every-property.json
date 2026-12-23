@@ -54,6 +54,7 @@
       "flex-wrap": "wrap",
       "float": "left",
       "font-family": [{ "name": "Helvetica Neue" }, "sans-serif"],
+      "font-feature-settings": [{ "tag": "liga", "value": 0 }, { "tag": "ss01", "value": 1 }],
       "font-size": 20,
       "font-stretch": 75,
       "font-style": { "oblique": 14 },

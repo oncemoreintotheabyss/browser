@@ -39,7 +39,7 @@ final class PageFrames: FrameLoading {
       if let fetches {
         fetch(url, through: fetches, navigation: navigation)
       } else {
-        let document = FrameDocument(html: servedFile(at: url), url: url, baseURL: url)
+        let document = FrameDocument(html: page.servedFile(at: url) ?? "", url: url, baseURL: url)
         runAsTask { self.load(document, into: navigation) }
       }
     }
@@ -67,18 +67,5 @@ final class PageFrames: FrameLoading {
 
   private func runAsTask(_ task: @escaping @MainActor () -> Void) {
     _ = timers.startTimer(timeout: 0, isRepeating: false, fire: task)
-  }
-
-  /// The markup the server would serve for `url`: the file at its path in the checkout, with
-  /// the server's substitutions when its name asks for them, or nothing for a file that is not
-  /// there, another site's URL, or a handler the server runs.
-  private func servedFile(at url: String) -> String {
-    guard let parsed = URL(string: url), parsed.host()?.hasSuffix("web-platform.test") == true
-    else { return "" }
-    let path = parsed.path(percentEncoded: false)
-    guard !path.hasSuffix(".py"),
-      let text = try? String(contentsOf: page.root.appending(path: path), encoding: .utf8)
-    else { return "" }
-    return ServerSubstitutions.applies(toPath: path) ? ServerSubstitutions.apply(to: text) : text
   }
 }

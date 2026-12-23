@@ -1,0 +1,1 @@
+- Responses are checked against their signature-based SRI signatures, and integrity metadata's Ed25519 keys are asked for in Accept-Signature.

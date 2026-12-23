@@ -1,7 +1,0 @@
-`fetch()`: Invalid signature, matching integrity check, cors: blocked.
-`fetch()`: Invalid signature, mismatched integrity check, cors: blocked.
-`fetch()`: Invalid signature, one valid integrity check, cors: loads.
-`fetch()`: No signature, valid integrity check, w/ cors: blocked.
-`fetch()`: Valid signature, matching integrity check, cors: loads.
-`fetch()`: Valid signature, mismatched integrity check, cors: blocked.
-`fetch()`: Valid signature, one valid integrity check, cors: loads.

@@ -57,6 +57,7 @@ extension Fetcher {
       httpRequest.headerList.append(name: "Accept-Language", value: acceptLanguage)
     }
     Self.appendCacheHeaders(&httpRequest)
+    Self.appendAcceptSignature(to: &httpRequest)
     if httpRequest.headerList.contains("Range") {
       httpRequest.headerList.append(name: "Accept-Encoding", value: "identity")
     }

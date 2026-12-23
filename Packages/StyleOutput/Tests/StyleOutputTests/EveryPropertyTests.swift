@@ -191,6 +191,15 @@ import Testing
     #expect(json == "5")
   }
 
+  @Test func decodesTimingProperties() throws {
+    let style = try style()
+
+    #expect(style.animationDelay == [0.25])
+    #expect(style.animationDuration == [1, 3])
+    #expect(style.transitionDelay == [-1, 0.5])
+    #expect(style.transitionDuration == [2])
+  }
+
   @Test func decodesTextDecorationProperties() throws {
     let style = try style()
 

@@ -8,6 +8,8 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case alignContent = "align-content"
   case alignItems = "align-items"
   case alignSelf = "align-self"
+  case animationDelay = "animation-delay"
+  case animationDuration = "animation-duration"
   case backgroundClip = "background-clip"
   case backgroundColor = "background-color"
   case backgroundImage = "background-image"
@@ -102,6 +104,8 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case textWrapMode = "text-wrap-mode"
   case top
   case transform
+  case transitionDelay = "transition-delay"
+  case transitionDuration = "transition-duration"
   case verticalAlign = "vertical-align"
   case visibility
   case whiteSpaceCollapse = "white-space-collapse"
@@ -142,6 +146,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .writingMode:
       true
     case .alignContent, .alignItems, .alignSelf,
+      .animationDelay, .animationDuration,
       .backgroundClip, .backgroundColor, .backgroundImage, .backgroundOrigin,
       .backgroundPosition, .backgroundRepeat, .backgroundSize,
       .borderBottomColor, .borderBottomStyle, .borderBottomWidth,
@@ -180,6 +185,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .textUnderlineOffset,
       .top,
       .transform,
+      .transitionDelay, .transitionDuration,
       .verticalAlign,
       .width,
       .zIndex:

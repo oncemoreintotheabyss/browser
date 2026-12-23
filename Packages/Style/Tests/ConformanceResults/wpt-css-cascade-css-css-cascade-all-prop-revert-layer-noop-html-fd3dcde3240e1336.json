@@ -9,11 +9,11 @@
   "path" : "css/css-cascade/all-prop-revert-layer-noop.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported: most need rendering or the CSSOM" : 3
+    "not ported: most need rendering or the CSSOM" : 114
   },
-  "skipped" : 3,
+  "skipped" : 114,
   "spec" : "css-cascade-4",
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 3
+  "upstreamTotal" : 114
 }

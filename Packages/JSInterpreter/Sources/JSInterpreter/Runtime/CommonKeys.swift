@@ -4,6 +4,7 @@ import JSHeap
 /// persistent root, since atoms die with their last reference.
 struct CommonKeys {
   let callee: PropertyKey
+  let caller: PropertyKey
   let constructor: PropertyKey
   let done: PropertyKey
   let length: PropertyKey
@@ -24,6 +25,7 @@ struct CommonKeys {
       return key
     }
     callee = key("callee")
+    caller = key("caller")
     constructor = key("constructor")
     done = key("done")
     length = key("length")

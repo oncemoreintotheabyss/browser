@@ -46,6 +46,12 @@ extension JSRuntime {
     let realm = realms[Int(code.realm)]
     let object = heap.makeFunction(slots, prototype: functionPrototype(of: code, in: realm))
     defineFunctionProperties(object, length: code.block.length, name: code.name)
+    if code.kind == .normal, !code.isStrict, !code.isAsync {
+      // The implementation extension ECMA-262 section 17.1 allows: a sloppy
+      // function's own `caller`, null so it never exposes a strict caller.
+      _ = try? heap.defineOwnProperty(
+        object, keys.caller, .data(.null, writable: false, enumerable: false, configurable: false))
+    }
     if code.kind == .generator {
       // A generator function's `prototype` is its generators' prototype,
       // with no `constructor` (27.3.4.3 and 27.4.4.3).

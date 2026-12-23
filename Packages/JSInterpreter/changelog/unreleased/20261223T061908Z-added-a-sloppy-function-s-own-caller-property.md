@@ -1,0 +1,1 @@
+- Added a sloppy function's own caller property, null, the extension ECMA-262 allows.

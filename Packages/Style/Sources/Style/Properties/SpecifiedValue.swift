@@ -34,6 +34,8 @@ public enum SpecifiedValue: Sendable, Hashable {
   case lengthPair(SpecifiedLength, SpecifiedLength)
   case listStyleType(ListStyleType)
   case number(Double)
+  /// `scale`: as computed, since it depends on nothing but itself.
+  case scale(Scale)
   /// `box-shadow` or `text-shadow`: the shadows, the first on top; empty
   /// for `none`.
   case shadows([SpecifiedShadow])

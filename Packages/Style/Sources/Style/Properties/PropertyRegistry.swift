@@ -185,6 +185,7 @@ enum PropertyRegistry {
     "position": BoxProperties.position,
     "right": .longhand(.right, SpacingProperties.insetValue),
     "row-gap": FlexProperties.rowGap,
+    "scale": TransformProperties.scale,
     "tab-size": TextProperties.tabSize,
     "text-align": TextProperties.textAlign,
     "text-decoration": TextDecorationProperties.textDecoration,

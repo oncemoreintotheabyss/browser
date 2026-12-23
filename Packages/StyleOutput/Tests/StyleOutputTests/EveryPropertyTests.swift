@@ -67,6 +67,7 @@ import Testing
     #expect(style.overflowX == .hidden)
     #expect(style.overflowY == .scroll)
     #expect(style.position == .relative)
+    #expect(style.scale == .factors(scaleX: 2, scaleY: 0.5, scaleZ: 1))
     #expect(style.verticalAlign == .textTop)
     #expect(style.zIndex == .integer(3))
   }

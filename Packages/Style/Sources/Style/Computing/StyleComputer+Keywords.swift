@@ -20,6 +20,8 @@ extension StyleComputer {
     case (.opacity, .number(let number)):
       // CSS Color 4, section 3.3: clamped to [0, 1] when computed.
       style.update(\.opacity, to: min(max(number, 0), 1))
+    case (.scale, .scale(let scale)):
+      style.update(\.scale, to: scale)
     case (.verticalAlign, .length(let length)):
       // CSS 2, section 10.8.1: a percentage refers to the element's own
       // line height; `StyleOutput` wants it as a length.

@@ -89,6 +89,7 @@ struct ComputedStylePageTests {
     "css/css-values/round-function.html",
     "css/css-values/round-mod-rem-serialize.html",
     "css/css-values/signed-zero.html",
+    "css/css-values/sin-cos-tan-serialize.html",
     "css/css-values/tree-counting/calc-sibling-function-parsing.html",
     "css/css-values/tree-counting/calc-sibling-function.html",
     "css/css-values/tree-counting/sibling-function-invalidation.html",

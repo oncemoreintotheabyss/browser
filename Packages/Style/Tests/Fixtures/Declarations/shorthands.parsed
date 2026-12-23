@@ -291,6 +291,7 @@ all: initial
   position: initial
   right: initial
   row-gap: initial
+  scale: initial
   tab-size: initial
   text-align: initial
   text-decoration-color: initial

@@ -1,0 +1,16 @@
+scale: none
+  scale: scale none
+scale: 2
+  scale: scale 2 2 1
+scale: 2 50%
+  scale: scale 2 0.5 1
+scale: 1 2 3
+  scale: scale 1 2 3
+scale: calc(1 + 1) cos(0)
+  scale: scale 2 1 1
+scale: 1 2 3 4
+  invalid
+scale: 2px
+  invalid
+scale: none 2
+  invalid

@@ -42,6 +42,9 @@ enum ValueDescription {
       self.length(horizontal) + " " + self.length(vertical)
     case .listStyleType(let type): listStyleType(type)
     case .number(let number): "number \(self.number(number))"
+    case .scale(.none): "scale none"
+    case .scale(.factors(let scaleX, let scaleY, let scaleZ)):
+      "scale " + [scaleX, scaleY, scaleZ].map(number).joined(separator: " ")
     case .shadows(let shadows):
       shadows.isEmpty
         ? "none"

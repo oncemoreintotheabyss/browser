@@ -90,6 +90,7 @@
       "position": "relative",
       "right": { "pixels": 9, "percent": 0 },
       "row-gap": { "percent": 5 },
+      "scale": [2, 0.5, 1],
       "tab-size": { "number": 4 },
       "text-align": "justify",
       "text-decoration-color": { "red": 0, "green": 0, "blue": 1, "alpha": 1 },

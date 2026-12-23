@@ -130,6 +130,7 @@ enum PropertyRegistry {
     "height": SizeProperties.height,
     "hyphenate-limit-chars": HyphenateLimitCharsProperty.definition,
     "hyphenate-limit-lines": HyphenateLimitLinesProperty.definition,
+    "initial-letter": InitialLetterProperty.definition,
     "inline-size": SizeProperties.inlineSize,
     "justify-content": FlexProperties.justifyContent,
     "justify-items": GridProperties.justifyItems,

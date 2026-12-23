@@ -71,6 +71,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case height
   case hyphenateLimitChars = "hyphenate-limit-chars"
   case hyphenateLimitLines = "hyphenate-limit-lines"
+  case initialLetter = "initial-letter"
   case justifyContent = "justify-content"
   case justifyItems = "justify-items"
   case justifySelf = "justify-self"
@@ -189,6 +190,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .gridColumnEnd, .gridColumnStart, .gridRowEnd, .gridRowStart,
       .gridTemplateColumns, .gridTemplateRows,
       .height,
+      .initialLetter,
       .justifyContent, .justifyItems, .justifySelf,
       .left,
       .marginBottom, .marginLeft, .marginRight, .marginTop,

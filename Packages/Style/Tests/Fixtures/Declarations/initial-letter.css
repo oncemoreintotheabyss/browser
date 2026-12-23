@@ -1,0 +1,18 @@
+initial-letter: normal;
+initial-letter: 3;
+initial-letter: 3.5;
+initial-letter: 3 2;
+initial-letter: 3.5 DROP;
+initial-letter: drop 3;
+initial-letter: 2.5 raise;
+initial-letter: raise 2.5;
+initial-letter: 1.1 calc(10.1);
+initial-letter: calc(0.5) calc(0);
+initial-letter: 0.5;
+initial-letter: 1.1 10.1;
+initial-letter: 1.1 1e1;
+initial-letter: 3 0;
+initial-letter: 3 2 drop;
+initial-letter: drop;
+initial-letter: normal 2;
+initial-letter: 2 3 4;

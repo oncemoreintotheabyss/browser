@@ -70,6 +70,7 @@ enum PropertyCopier {
     .height: copier(\.height),
     .hyphenateLimitChars: copier(\.hyphenateLimitChars),
     .hyphenateLimitLines: copier(\.hyphenateLimitLines),
+    .initialLetter: copier(\.initialLetter),
     .left: copier(\.left),
     .lineHeight: copier(\.lineHeight),
     .listStylePosition: copier(\.listStylePosition),

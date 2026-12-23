@@ -7,7 +7,6 @@ enum KeywordSerialization {
     switch property {
     case .boxSizing: style.boxSizing.rawValue
     case .clear: style.clear.rawValue
-    case .columnSpan: columnSpan(style.columnSpan)
     case .contain: contain(style.contain)
     case .counterIncrement: counters(style.counterIncrement)
     case .counterReset: counters(style.counterReset)
@@ -21,16 +20,12 @@ enum KeywordSerialization {
     case .fontStretch: ComputedValueSerialization.number(style.fontStretch) + "%"
     case .fontStyle: fontStyle(style.fontStyle)
     case .fontWeight: ComputedValueSerialization.number(style.fontWeight)
-    case .hyphenateLimitChars: hyphenateLimitChars(style.hyphenateLimitChars)
-    case .hyphenateLimitLines: hyphenateLimitLines(style.hyphenateLimitLines)
     case .letterSpacing: ComputedValueSerialization.pixels(style.letterSpacing)
     case .lineBreak: style.lineBreak.rawValue
     case .lineHeight: lineHeight(style.lineHeight)
     case .listStylePosition: style.listStylePosition.rawValue
     case .listStyleType: listStyleType(style.listStyleType)
-    case .maxLines: maxLines(style.maxLines)
     case .opacity: ComputedValueSerialization.number(style.opacity)
-    case .orphans: String(style.orphans)
     case .overflowWrap: style.overflowWrap.rawValue
     case .overflowX: style.overflowX.rawValue
     case .overflowY: style.overflowY.rawValue
@@ -38,7 +33,6 @@ enum KeywordSerialization {
     case .scale: scale(style.scale)
     case .tabSize: tabSize(style.tabSize)
     case .textAlign: style.textAlign.rawValue
-    case .textCombineUpright: textCombineUpright(style.textCombineUpright)
     case .textDecorationLine: decorationLine(style.textDecorationLine)
     case .textDecorationStyle: style.textDecorationStyle.rawValue
     case .textDecorationThickness: decorationThickness(style.textDecorationThickness)
@@ -47,11 +41,25 @@ enum KeywordSerialization {
     case .verticalAlign: verticalAlign(style.verticalAlign)
     case .visibility: style.visibility.rawValue
     case .whiteSpaceCollapse: style.whiteSpaceCollapse.rawValue
-    case .widows: String(style.widows)
     case .wordBreak: style.wordBreak.rawValue
     case .wordSpacing: ComputedValueSerialization.pixels(style.wordSpacing)
     case .writingMode: style.writingMode.rawValue
     case .zIndex: zIndex(style.zIndex)
+    default: lineCount(of: property, in: style)
+    }
+  }
+
+  /// The properties that count lines or characters, and `initial-letter`.
+  private static func lineCount(of property: StyleProperty, in style: ComputedStyle) -> String {
+    switch property {
+    case .columnSpan: columnSpan(style.columnSpan)
+    case .hyphenateLimitChars: hyphenateLimitChars(style.hyphenateLimitChars)
+    case .hyphenateLimitLines: hyphenateLimitLines(style.hyphenateLimitLines)
+    case .initialLetter: initialLetter(style.initialLetter)
+    case .maxLines: maxLines(style.maxLines)
+    case .orphans: String(style.orphans)
+    case .textCombineUpright: textCombineUpright(style.textCombineUpright)
+    case .widows: String(style.widows)
     default: ""
     }
   }
@@ -215,6 +223,13 @@ enum KeywordSerialization {
     switch value {
     case .noLimit: "no-limit"
     case .integer(let integer): String(integer)
+    }
+  }
+
+  private static func initialLetter(_ value: InitialLetter) -> String {
+    switch value {
+    case .normal: "normal"
+    case .letter(let size, let sink): "\(ComputedValueSerialization.number(size)) \(sink)"
     }
   }
 

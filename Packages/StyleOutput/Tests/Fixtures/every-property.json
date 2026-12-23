@@ -71,6 +71,7 @@
       "height": { "percent": 50 },
       "hyphenate-limit-chars": [6, "auto", 2],
       "hyphenate-limit-lines": 2,
+      "initial-letter": { "size": 3.5, "sink": 2 },
       "justify-content": "space-evenly",
       "justify-items": "center",
       "justify-self": "end",

@@ -8,6 +8,7 @@ struct BoxGroup: Hashable, Sendable {
   var contain = Containment.none
   var display = Display.inline
   var float = FloatSide.none
+  var initialLetter = InitialLetter.normal
   var maxLines = MaximumLines.none
   var opacity = 1.0
   var overflowX = Overflow.visible
@@ -28,6 +29,7 @@ struct BoxGroup: Hashable, Sendable {
     contain = try container.value(of: .contain, default: contain)
     display = try container.value(of: .display, default: display)
     float = try container.value(of: .float, default: float)
+    initialLetter = try container.value(of: .initialLetter, default: initialLetter)
     maxLines = try container.value(of: .maxLines, default: maxLines)
     opacity = try container.value(of: .opacity, default: opacity)
     overflowX = try container.value(of: .overflowX, default: overflowX)
@@ -48,6 +50,7 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(contain, as: .contain, unless: initial.contain)
     try container.encode(display, as: .display, unless: initial.display)
     try container.encode(float, as: .float, unless: initial.float)
+    try container.encode(initialLetter, as: .initialLetter, unless: initial.initialLetter)
     try container.encode(maxLines, as: .maxLines, unless: initial.maxLines)
     try container.encode(opacity, as: .opacity, unless: initial.opacity)
     try container.encode(overflowX, as: .overflowX, unless: initial.overflowX)
@@ -102,6 +105,13 @@ extension ComputedStyle {
   public var float: FloatSide {
     get { box.value.float }
     set { box.value.float = newValue }
+  }
+
+  /// `initial-letter`. Initial value: `normal`. Nothing lays out initial
+  /// letters yet.
+  public var initialLetter: InitialLetter {
+    get { box.value.initialLetter }
+    set { box.value.initialLetter = newValue }
   }
 
   /// `max-lines`. Initial value: `none`. Nothing fragments yet.

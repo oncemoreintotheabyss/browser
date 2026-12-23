@@ -25,14 +25,15 @@ final class FixtureFileFetcher: ResourceFetching {
   }
 
   /// A file that is not there is a 404 with an empty body. A file's headers are the lines of
-  /// the `.headers` file beside it, as wptserve reads them.
+  /// the `.headers` file beside it, as wptserve reads them. The request goes out with its
+  /// client's URL, whole, as its referrer.
   func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
     requests.append(request)
     let text = body(for: request.url)
     let body = Array((text ?? "").utf8)
     return ResourceResponse(
       status: text == nil ? 404 : 200, headers: headers(for: request.url), body: body,
-      urlList: [request.url])
+      urlList: [request.url], requestReferrer: request.client?.url)
   }
 
   private func headers(for url: String) -> [HeaderEntry] {

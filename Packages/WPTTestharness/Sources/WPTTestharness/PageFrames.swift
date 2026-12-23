@@ -50,7 +50,8 @@ final class PageFrames: FrameLoading {
 
   /// Fetches the document as an iframe's navigation does: destination "iframe", from the
   /// iframe's document. A network error loads an empty document, as a browser's error page
-  /// would. The document's referrer policy is its response's `Referrer-Policy`.
+  /// would. The document's referrer policy is its response's `Referrer-Policy`, and its
+  /// referrer the one its request went out with.
   private func fetch(_ url: String, through fetches: PageFetches, navigation: FrameNavigation) {
     let request = ResourceRequest(
       url: url, mode: "navigate", credentials: "include", destination: "iframe",
@@ -61,7 +62,8 @@ final class PageFrames: FrameLoading {
       let policies = (response?.headers ?? []).filter { $0.name.lowercased() == "referrer-policy" }
       let document = FrameDocument(
         html: html, url: location, baseURL: location,
-        referrerPolicy: DocumentReferrerPolicy.fromHeader(policies.map(\.value)))
+        referrerPolicy: DocumentReferrerPolicy.fromHeader(policies.map(\.value)),
+        referrer: response?.requestReferrer ?? "")
       self?.load(document, into: navigation)
     }
   }

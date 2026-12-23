@@ -1,0 +1,1 @@
+- Gave a frame's document the referrer its navigation's request went out with.

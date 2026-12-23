@@ -1,0 +1,1 @@
+- An iframe navigation says whether its sandbox attribute gives the document an opaque origin.

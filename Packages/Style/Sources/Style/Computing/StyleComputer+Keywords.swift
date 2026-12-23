@@ -29,6 +29,10 @@ extension StyleComputer {
     case (.animationDuration, .times(let times)):
       // A duration may not be negative: a math function is clamped.
       style.update(\.animationDuration, to: times.map { max($0, 0) })
+    case (.orphans, .integer(let integer)):
+      style.update(\.orphans, to: integer)
+    case (.widows, .integer(let integer)):
+      style.update(\.widows, to: integer)
     case (.transitionDelay, .times(let times)):
       style.update(\.transitionDelay, to: times)
     case (.transitionDuration, .times(let times)):

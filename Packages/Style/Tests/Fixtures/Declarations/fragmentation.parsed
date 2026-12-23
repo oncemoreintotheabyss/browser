@@ -1,0 +1,16 @@
+orphans: 3
+  orphans: integer 3
+widows: 1
+  widows: integer 1
+orphans: calc(10.4)
+  orphans: integer 10
+widows: calc(-5)
+  widows: integer 1
+orphans: 0
+  invalid
+widows: -1
+  invalid
+orphans: 2.5
+  invalid
+widows: auto
+  invalid

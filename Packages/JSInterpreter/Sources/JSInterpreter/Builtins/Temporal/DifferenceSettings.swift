@@ -17,22 +17,39 @@ extension JSRuntime {
   )
     throws(JSThrow) -> DifferenceSettings
   {
+    try differenceSettings(
+      options, isSince: isSince, units: .hour ... .nanosecond, fallbackSmallest: .nanosecond,
+      defaultLargest: defaultLargest)
+  }
+
+  /// GetDifferenceSettings: the largest and smallest units, both among
+  /// `units`, the increment, and the rounding mode, negated for since.
+  ///
+  /// Temporal section 13.42: <https://tc39.es/proposal-temporal/#sec-temporal-getdifferencesettings>
+  mutating func differenceSettings(
+    _ options: JSObject?, isSince: Bool, units: ClosedRange<TemporalUnit>,
+    fallbackSmallest: TemporalUnit, defaultLargest: TemporalUnit
+  ) throws(JSThrow) -> DifferenceSettings {
     let largestChoice = try unitOption(options, "largestUnit")
     let increment = try roundingIncrement(options)
     let mode = try roundingMode(options, fallback: .trunc)
     let smallestChoice = try unitOption(options, "smallestUnit")
-    if let unit = largestChoice?.unit, unit.isDateUnit {
-      throw makeError(.rangeError, "largestUnit must be a time unit")
+    if let unit = largestChoice?.unit, !units.contains(unit) {
+      throw makeError(.rangeError, "largestUnit cannot be \(unit.name) here")
     }
-    guard smallestChoice != .auto, smallestChoice?.unit?.isDateUnit != true else {
-      throw makeError(.rangeError, "smallestUnit must be a time unit")
+    guard smallestChoice != .auto, smallestChoice?.unit.map(units.contains) != false else {
+      throw makeError(.rangeError, "smallestUnit cannot be that here")
     }
-    let smallest = smallestChoice?.unit ?? .nanosecond
+    let smallest = smallestChoice?.unit ?? fallbackSmallest
     let largest = largestChoice?.unit ?? min(defaultLargest, smallest)
     if largest > smallest {
       throw makeError(.rangeError, "largestUnit must not be smaller than smallestUnit")
     }
-    try validateIncrement(increment, smallest: smallest, largest: largest)
+    // MaximumTemporalDurationRoundingIncrement sets no maximum for a date
+    // unit.
+    if !smallest.isDateUnit {
+      try validateIncrement(increment, smallest: smallest, largest: largest)
+    }
     return DifferenceSettings(
       largestUnit: largest, smallestUnit: smallest, increment: increment,
       mode: isSince ? mode.negated : mode)

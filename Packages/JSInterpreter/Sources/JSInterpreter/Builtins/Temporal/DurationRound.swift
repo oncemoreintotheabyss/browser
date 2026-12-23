@@ -1,7 +1,7 @@
 import JSHeap
 
-/// Temporal.Duration.prototype.round: relative to a plain date, or with
-/// days of 24 hours.
+/// Temporal.Duration.prototype.round: relative to a plain date or a
+/// ZonedDateTime, or with days of 24 hours.
 extension JSRuntime {
   /// Temporal.Duration.prototype.round ( roundTo ).
   ///
@@ -29,14 +29,23 @@ extension JSRuntime {
       throw runtime.makeError(.rangeError, "largestUnit must not be smaller than smallestUnit")
     }
     try runtime.validateIncrement(increment, smallest: smallest, largest: largest)
-    if let relativeTo {
+    let settings = DifferenceSettings(
+      largestUnit: largest, smallestUnit: smallest, increment: increment, mode: mode)
+    switch relativeTo {
+    case .zoned(let zoned):
+      let target = try runtime.addZoned(zoned, record.internalDuration, isConstrained: true)
+      let rounded = try runtime.differenceZonedWithRounding(
+        zoned, to: target, settings: settings)
+      let result = rounded.date.record.withTime(rounded.time, balancedFrom: max(largest, .hour))
+      return .object(try runtime.makeDuration(result))
+    case .plain(let relativeTo):
       let target = try runtime.target(of: record, relativeTo: relativeTo)
-      let settings = DifferenceSettings(
-        largestUnit: largest, smallestUnit: smallest, increment: increment, mode: mode)
       let rounded = try runtime.differenceWithRounding(
         from: ISODateTime(date: relativeTo), to: target, settings: settings)
       let result = rounded.date.record.withTime(rounded.time, balancedFrom: largest)
       return .object(try runtime.makeDuration(result))
+    case nil:
+      break
     }
     if existing < .day || largest < .day {
       throw runtime.makeError(.rangeError, "Rounding years, months, or weeks needs a relativeTo")

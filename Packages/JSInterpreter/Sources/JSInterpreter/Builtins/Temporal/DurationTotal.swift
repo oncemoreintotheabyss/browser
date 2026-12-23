@@ -1,7 +1,7 @@
 import JSHeap
 
-/// Temporal.Duration.prototype.total: relative to a plain date, or with
-/// days of 24 hours.
+/// Temporal.Duration.prototype.total: relative to a plain date or a
+/// ZonedDateTime, or with days of 24 hours.
 extension JSRuntime {
   /// Temporal.Duration.prototype.total ( totalOf ).
   ///
@@ -15,11 +15,17 @@ extension JSRuntime {
     guard let unit = try runtime.unitOption(options, "unit")?.unit else {
       throw runtime.makeError(.rangeError, "total needs a unit")
     }
-    if let relativeTo {
+    switch relativeTo {
+    case .zoned(let zoned):
+      let target = try runtime.addZoned(zoned, record.internalDuration, isConstrained: true)
+      return .number(try runtime.differenceZonedTotal(zoned, to: target, unit: unit))
+    case .plain(let relativeTo):
       let target = try runtime.target(of: record, relativeTo: relativeTo)
       let total = try runtime.differenceTotal(
         from: ISODateTime(date: relativeTo), to: target, unit: unit)
       return .number(total)
+    case nil:
+      break
     }
     if record.defaultLargestUnit < .day || unit < .day {
       throw runtime.makeError(.rangeError, "Totaling years, months, or weeks needs a relativeTo")

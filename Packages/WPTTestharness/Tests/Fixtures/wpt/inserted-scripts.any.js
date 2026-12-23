@@ -38,3 +38,7 @@ promise_test(async () => {
 promise_test(async () => {
   assert_equals(await insertScript({ src: "" }), "error");
 }, "an empty src fires error");
+
+promise_test(async () => {
+  assert_equals(await insertScript({ src: "support/inserted.js", type: "module" }), "error");
+}, "an external module script fires error until modules run");

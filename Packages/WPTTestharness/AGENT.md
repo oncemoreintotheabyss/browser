@@ -23,7 +23,7 @@ A `srcdoc` document's relative URLs resolve against the page's URL, not its pare
 
 A `script` element a script inserts (`PageScriptElements`, #2369) is prepared by `PageScripts`' `InsertedScript`: an inline one runs at once; an external one is fetched through the run's fetcher with destination "script" and its `crossorigin`, `integrity`, and `referrerpolicy` (`ScriptRequest`), or read from the checkout as an iframe's `src` is, then runs and fires `load` as a task; a network error, a status that is not ok, or an empty or unparsable `src` fires `error`.
 Without the page's URL parser, no `src` parses, so every external one fires `error`.
-Inserted external scripts run in the order their answers come, not in insertion order, and module scripts do not run.
+Inserted external scripts run in the order their answers come, not in insertion order, and module scripts do not run (#473): an external one fires `error`, so a page waiting on it goes on (#2396).
 With the page's URL parser, the page's document and each iframe's have the origin of their URL before their first script runs (#2283), a new opaque one for a `data:` URL or a navigation whose iframe's `sandbox` lacks `allow-same-origin` (#2317), and a `srcdoc` document the page's; without one, each keeps the new opaque origin it was made with.
 
 Not here yet: serving pages (wptserve, issue 1003), so pages that need the server's other substitutions, headers, or other windows do not run; XHTML pages, which need an XML parser; `test_driver`; and the harness's output into the page.

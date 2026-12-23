@@ -25,7 +25,11 @@ final class PageScriptElements: ScriptElementLoading {
     let element = preparation.element
     switch InsertedScript(element, in: dom) {
     case nil:
-      break
+      // Module scripts do not run yet (#473): an external one fires `error`, so a page
+      // waiting on it goes on.
+      if ScriptType(of: element, in: dom) == .module, dom.hasAttribute("src", of: element) {
+        runAsTask { preparation.fireError() }
+      }
     case .inline(let text):
       let documentURL = dom.url(of: dom.nodeDocument(of: element))
       preparation.run(ScriptSource(text: text, url: documentURL))

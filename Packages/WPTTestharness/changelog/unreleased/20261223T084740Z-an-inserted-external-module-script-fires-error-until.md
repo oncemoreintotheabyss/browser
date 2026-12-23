@@ -1,0 +1,1 @@
+- An inserted external module script fires error until module scripts run.

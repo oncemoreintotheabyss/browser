@@ -1,0 +1,1 @@
+- Added initial-letter to ComputedStyle and StyleProperty, as InitialLetter.

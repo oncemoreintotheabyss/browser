@@ -18,6 +18,9 @@ enum PreparedScript: Equatable {
   /// External with `async`: it runs as soon as it can, after the parser has gone on.
   case asynchronous(source: String)
 
+  /// External with an empty `src`: it runs nothing, and fires `error` at the element.
+  case emptySource
+
   /// Prepares an HTML `script` element; nil when it does not run. `source` is the `src`
   /// attribute's value as written, for the caller to resolve.
   init?(_ script: NodeID, in dom: DOMTree) {
@@ -36,7 +39,10 @@ enum PreparedScript: Equatable {
       return
     }
     // Step 31.1: an empty src fires `error` and runs nothing.
-    guard !source.isEmpty else { return nil }
+    guard !source.isEmpty else {
+      self = .emptySource
+      return
+    }
     self = Self.external(source, script, in: dom)
   }
 

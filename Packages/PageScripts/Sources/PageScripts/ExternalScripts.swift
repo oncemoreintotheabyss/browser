@@ -20,7 +20,7 @@ public enum ExternalScripts {
   private static func source(of script: PreparedScript?) -> String? {
     switch script {
     case .asynchronous(let source), .blocking(let source), .deferred(let source): source
-    case .inline, nil: nil
+    case .emptySource, .inline, nil: nil
     }
   }
 }

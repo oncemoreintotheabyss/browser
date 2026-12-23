@@ -64,6 +64,13 @@ struct CalculationType: Hashable, Sendable {
     return .dimension(nonZero[0])
   }
 
+  /// Whether the type is a number once its percentages are resolved: no
+  /// exponent left, whatever the percent hint. `100% / 100px` in a width
+  /// is one, though its hint keeps it from matching `<number>` itself.
+  var isNumberOnceResolved: Bool {
+    exponents.allSatisfy { $0 == 0 }
+  }
+
   /// "Apply the percent hint" `hint` to a type without one.
   private mutating func applyPercentHint(_ hint: BaseType) {
     percentHint = hint

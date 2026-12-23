@@ -2,18 +2,18 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 4,
   "name" : "wpt css-values",
   "package" : "Style",
-  "passing" : 0,
+  "passing" : 17,
   "path" : "css/css-values/calc-percentage-in-number-functions.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported: most need rendering or the CSSOM" : 21
+
   },
-  "skipped" : 21,
+  "skipped" : 0,
   "spec" : "css-values-4",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 21,
   "upstreamTotal" : 21
 }

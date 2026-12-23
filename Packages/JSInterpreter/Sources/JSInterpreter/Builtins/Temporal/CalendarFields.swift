@@ -1,0 +1,135 @@
+import JSHeap
+
+/// A Calendar Fields Record for a date, each field nil when unset.
+///
+/// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-calendar-fields-records>
+struct CalendarFields {
+  var year: Double?
+  var month: Double?
+  var monthCode: String?
+  var day: Double?
+
+  /// ISODateToFields: a date's fields.
+  init(_ date: ISODate) {
+    year = Double(date.year)
+    month = Double(date.month)
+    monthCode = date.monthCode
+    day = Double(date.day)
+  }
+
+  init() {}
+
+  /// CalendarMergeFields in the ISO 8601 calendar: the fields `partial`
+  /// sets replace these, a month or month code replacing both.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-calendarmergefields>
+  func merging(_ partial: CalendarFields) -> CalendarFields {
+    var merged = self
+    if partial.month != nil || partial.monthCode != nil {
+      merged.month = partial.month
+      merged.monthCode = partial.monthCode
+    }
+    merged.year = partial.year ?? year
+    merged.day = partial.day ?? day
+    return merged
+  }
+}
+
+extension JSRuntime {
+  /// PrepareCalendarFields for a date's fields: day, month, monthCode,
+  /// and year, read in that order; with `isPartial`, a TypeError when
+  /// there is none.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-preparecalendarfields>
+  mutating func calendarDateFields(_ item: JSObject, isPartial: Bool) throws(JSThrow)
+    -> CalendarFields
+  {
+    var fields = CalendarFields()
+    let value = JSValue.object(item)
+    let day = try get(item, heap.propertyKey("day"), receiver: value)
+    if !day.isUndefined { fields.day = try toPositiveIntegerWithTruncation(day) }
+    let month = try get(item, heap.propertyKey("month"), receiver: value)
+    if !month.isUndefined { fields.month = try toPositiveIntegerWithTruncation(month) }
+    let monthCode = try get(item, heap.propertyKey("monthCode"), receiver: value)
+    if !monthCode.isUndefined { fields.monthCode = try toMonthCode(monthCode) }
+    let year = try get(item, heap.propertyKey("year"), receiver: value)
+    if !year.isUndefined { fields.year = try toIntegerWithTruncation(year) }
+    let isEmpty = [day, month, monthCode, year].allSatisfy(\.isUndefined)
+    if isPartial, isEmpty {
+      throw makeError(.typeError, "A date-like object must have at least one date field")
+    }
+    return fields
+  }
+
+  /// CalendarDateFromFields in the ISO 8601 calendar: the fields resolved
+  /// and regulated into a date within the limits.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-calendardatefromfields>
+  mutating func isoDate(from fields: CalendarFields, isConstrained: Bool) throws(JSThrow)
+    -> ISODate
+  {
+    guard let year = fields.year else { throw makeError(.typeError, "year is required") }
+    guard let day = fields.day else { throw makeError(.typeError, "day is required") }
+    let month = try resolvedMonth(fields)
+    guard
+      let date = ISODate.regulated(
+        year: Self.clampedInteger(year), month: Self.clampedInteger(month),
+        day: Self.clampedInteger(day), isConstrained: isConstrained),
+      date.isWithinLimits
+    else { throw makeError(.rangeError, "The date is out of range") }
+    return date
+  }
+
+  /// CalendarResolveFields' month for the ISO 8601 calendar: the month,
+  /// or the one the month code names, which must agree.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-calendarresolvefields>
+  private mutating func resolvedMonth(_ fields: CalendarFields) throws(JSThrow) -> Double {
+    guard let monthCode = fields.monthCode else {
+      guard let month = fields.month else {
+        throw makeError(.typeError, "month or monthCode is required")
+      }
+      return month
+    }
+    let digits = monthCode.utf8.dropFirst()
+    guard monthCode.utf8.count == 3, let number = Int(String(decoding: digits, as: UTF8.self)),
+      (1...12).contains(number)
+    else { throw makeError(.rangeError, "\(monthCode) is not a month code of the calendar") }
+    if let month = fields.month, month != Double(number) {
+      throw makeError(.rangeError, "month and monthCode do not agree")
+    }
+    return Double(number)
+  }
+
+  /// ToMonthCode: a string of the form "M01" or "M01L", not "M00".
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-tomonthcode>
+  private mutating func toMonthCode(_ value: JSValue) throws(JSThrow) -> String {
+    guard let string = try toPrimitive(value, preferring: .string).string else {
+      throw makeError(.typeError, "monthCode must be a string")
+    }
+    let code = heap.repairedSwiftString(of: string)
+    let bytes = Array(code.utf8)
+    let isLeap = bytes.count == 4 && bytes[3] == UInt8(ascii: "L")
+    guard bytes.count == 3 || isLeap, bytes[0] == UInt8(ascii: "M"),
+      ISOStringScanner.isDigit(bytes[1]), ISOStringScanner.isDigit(bytes[2]),
+      isLeap || bytes[1...2] != [0x30, 0x30]
+    else { throw makeError(.rangeError, "\(code) is not a month code") }
+    return code
+  }
+
+  /// ToPositiveIntegerWithTruncation.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-topositiveintegerwithtruncation>
+  mutating func toPositiveIntegerWithTruncation(_ value: JSValue) throws(JSThrow) -> Double {
+    let integer = try toIntegerWithTruncation(value)
+    guard integer > 0 else { throw makeError(.rangeError, "\(display(value)) is not positive") }
+    return integer
+  }
+
+  /// An integral Number as an Int, clamped far beyond every field's range
+  /// so that the conversion cannot trap.
+  static func clampedInteger(_ value: Double) -> Int {
+    Int(min(max(value, -1e15), 1e15))
+  }
+}

@@ -71,7 +71,7 @@ extension ISOStringScanner {
   }
 
   /// AnnotationValue: letters and digits, in parts joined by "-".
-  private mutating func annotationValue() -> String? {
+  mutating func annotationValue() -> String? {
     let start = position
     repeat {
       let partStart = position

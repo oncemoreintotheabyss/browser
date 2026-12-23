@@ -47,7 +47,7 @@ extension JSRuntime {
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-ispartialtemporalobject>
   mutating func isPartialTemporalObject(_ value: JSValue) throws(JSThrow) -> Bool {
     guard let object = value.object else { return false }
-    if hasSlots(value, .temporalPlainTime) { return false }
+    if hasSlots(value, .temporalPlainDate) || hasSlots(value, .temporalPlainTime) { return false }
     let calendar = try get(object, heap.propertyKey("calendar"), receiver: value)
     guard calendar.isUndefined else { return false }
     let timeZone = try get(object, heap.propertyKey("timeZone"), receiver: value)

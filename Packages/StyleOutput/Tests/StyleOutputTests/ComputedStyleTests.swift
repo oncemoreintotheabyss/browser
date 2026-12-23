@@ -24,6 +24,8 @@ import Testing
     #expect(style.scale == .none)
     #expect(style.transform.isEmpty)
     #expect(style.transitionDelay == [0])
+    #expect(style.orphans == 2)
+    #expect(style.widows == 2)
     #expect(style.animationDuration == [0])
     #expect(style == .initial)
   }

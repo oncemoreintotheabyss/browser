@@ -82,6 +82,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case minWidth = "min-width"
   case opacity
   case order
+  case orphans
   case overflowWrap = "overflow-wrap"
   case overflowX = "overflow-x"
   case overflowY = "overflow-y"
@@ -109,6 +110,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case verticalAlign = "vertical-align"
   case visibility
   case whiteSpaceCollapse = "white-space-collapse"
+  case widows
   case width
   case wordBreak = "word-break"
   case wordSpacing = "word-spacing"
@@ -134,6 +136,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .lineHeight,
       .listStylePosition,
       .listStyleType,
+      .orphans,
       .overflowWrap,
       .tabSize,
       .textAlign,
@@ -141,6 +144,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .textWrapMode,
       .visibility,
       .whiteSpaceCollapse,
+      .widows,
       .wordBreak,
       .wordSpacing,
       .writingMode:

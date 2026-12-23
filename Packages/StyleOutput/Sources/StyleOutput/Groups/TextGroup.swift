@@ -1,6 +1,6 @@
 /// The inherited properties that are not about the font: the text color, how
-/// text is spaced, wrapped, and aligned, and which way it runs. All of them
-/// inherit.
+/// text is spaced, wrapped, and aligned, which way it runs, and how its
+/// lines may be split across fragments. All of them inherit.
 struct TextGroup: Hashable, Sendable {
   var color = AbsoluteColor.black
   var direction = Direction.leftToRight
@@ -9,6 +9,7 @@ struct TextGroup: Hashable, Sendable {
   var lineHeight = LineHeight.normal
   var listStylePosition = ListStylePosition.outside
   var listStyleType = ListStyleType.disc
+  var orphans = 2
   var overflowWrap = OverflowWrap.normal
   var tabSize = TabSize.number(8)
   var textAlign = TextAlign.start
@@ -16,6 +17,7 @@ struct TextGroup: Hashable, Sendable {
   var textWrapMode = TextWrapMode.wrap
   var visibility = Visibility.visible
   var whiteSpaceCollapse = WhiteSpaceCollapse.collapse
+  var widows = 2
   var wordBreak = WordBreak.normal
   var wordSpacing = 0.0
   var writingMode = WritingMode.horizontalTopToBottom
@@ -30,6 +32,7 @@ struct TextGroup: Hashable, Sendable {
     lineHeight = try container.value(of: .lineHeight, default: lineHeight)
     listStylePosition = try container.value(of: .listStylePosition, default: listStylePosition)
     listStyleType = try container.value(of: .listStyleType, default: listStyleType)
+    orphans = try container.value(of: .orphans, default: orphans)
     overflowWrap = try container.value(of: .overflowWrap, default: overflowWrap)
     tabSize = try container.value(of: .tabSize, default: tabSize)
     textAlign = try container.value(of: .textAlign, default: textAlign)
@@ -37,6 +40,7 @@ struct TextGroup: Hashable, Sendable {
     textWrapMode = try container.value(of: .textWrapMode, default: textWrapMode)
     visibility = try container.value(of: .visibility, default: visibility)
     whiteSpaceCollapse = try container.value(of: .whiteSpaceCollapse, default: whiteSpaceCollapse)
+    widows = try container.value(of: .widows, default: widows)
     wordBreak = try container.value(of: .wordBreak, default: wordBreak)
     wordSpacing = try container.value(of: .wordSpacing, default: wordSpacing)
     writingMode = try container.value(of: .writingMode, default: writingMode)
@@ -55,6 +59,7 @@ struct TextGroup: Hashable, Sendable {
       unless: initial.listStylePosition
     )
     try container.encode(listStyleType, as: .listStyleType, unless: initial.listStyleType)
+    try container.encode(orphans, as: .orphans, unless: initial.orphans)
     try container.encode(overflowWrap, as: .overflowWrap, unless: initial.overflowWrap)
     try container.encode(tabSize, as: .tabSize, unless: initial.tabSize)
     try container.encode(textAlign, as: .textAlign, unless: initial.textAlign)
@@ -66,6 +71,7 @@ struct TextGroup: Hashable, Sendable {
       as: .whiteSpaceCollapse,
       unless: initial.whiteSpaceCollapse
     )
+    try container.encode(widows, as: .widows, unless: initial.widows)
     try container.encode(wordBreak, as: .wordBreak, unless: initial.wordBreak)
     try container.encode(wordSpacing, as: .wordSpacing, unless: initial.wordSpacing)
     try container.encode(writingMode, as: .writingMode, unless: initial.writingMode)
@@ -119,6 +125,13 @@ extension ComputedStyle {
     set { text.value.listStyleType = newValue }
   }
 
+  /// `orphans`, the fewest lines of a block left before a fragmentation
+  /// break, at least 1. Initial value: 2. Nothing fragments yet.
+  public var orphans: Int {
+    get { text.value.orphans }
+    set { text.value.orphans = newValue }
+  }
+
   /// `overflow-wrap`. Initial value: `normal`.
   public var overflowWrap: OverflowWrap {
     get { text.value.overflowWrap }
@@ -161,6 +174,13 @@ extension ComputedStyle {
   public var whiteSpaceCollapse: WhiteSpaceCollapse {
     get { text.value.whiteSpaceCollapse }
     set { text.value.whiteSpaceCollapse = newValue }
+  }
+
+  /// `widows`, the fewest lines of a block left after a fragmentation
+  /// break, at least 1. Initial value: 2. Nothing fragments yet.
+  public var widows: Int {
+    get { text.value.widows }
+    set { text.value.widows = newValue }
   }
 
   /// `word-break`. Initial value: `normal`.

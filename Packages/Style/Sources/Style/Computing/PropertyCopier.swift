@@ -62,6 +62,7 @@ enum PropertyCopier {
     .display: copier(\.display),
     .float: copier(\.float),
     .fontFamily: copier(\.fontFamily),
+    .fontFeatureSettings: copier(\.fontFeatureSettings),
     .fontSize: copier(\.fontSize),
     .fontStretch: copier(\.fontStretch),
     .fontStyle: copier(\.fontStyle),

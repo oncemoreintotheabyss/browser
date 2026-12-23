@@ -54,6 +54,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case flexWrap = "flex-wrap"
   case float
   case fontFamily = "font-family"
+  case fontFeatureSettings = "font-feature-settings"
   case fontSize = "font-size"
   case fontStretch = "font-stretch"
   case fontStyle = "font-style"
@@ -136,6 +137,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
     case .color,
       .direction,
       .fontFamily,
+      .fontFeatureSettings,
       .fontSize,
       .fontStretch,
       .fontStyle,

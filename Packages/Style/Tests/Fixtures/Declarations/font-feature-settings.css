@@ -1,0 +1,12 @@
+font-feature-settings: normal;
+font-feature-settings: "liga";
+font-feature-settings: "liga" off, "ss01" on;
+font-feature-settings: "vert" 2;
+font-feature-settings: "fooo" calc(10.1);
+font-feature-settings: "fooo" calc(-3);
+font-feature-settings: "fooo" 10.1;
+font-feature-settings: "fooo" -1;
+font-feature-settings: "foo";
+font-feature-settings: "fooo" 1 2;
+font-feature-settings: liga;
+font-feature-settings: normal, "liga";

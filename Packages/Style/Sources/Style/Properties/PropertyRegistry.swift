@@ -105,6 +105,7 @@ enum PropertyRegistry {
     "float": BoxProperties.float,
     "font": FontShorthand.definition,
     "font-family": FontProperties.fontFamily,
+    "font-feature-settings": FontFeatureSettingsProperty.definition,
     "font-size": FontProperties.fontSize,
     "font-stretch": FontProperties.fontWidth,
     "font-style": FontProperties.fontStyle,

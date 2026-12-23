@@ -23,6 +23,8 @@ public enum SpecifiedValue: Sendable, Hashable {
   /// animation or transition.
   case easingFunctions([EasingFunction])
   case fontFamily([FontFamily])
+  /// `font-feature-settings`: empty for `normal`.
+  case fontFeatureSettings([FontFeatureSetting])
   case fontSize(FontSize)
   case fontStyle(FontStyle)
   case fontWeight(FontWeight)

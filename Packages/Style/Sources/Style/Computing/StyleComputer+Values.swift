@@ -12,7 +12,8 @@ extension StyleComputer {
     case .backgroundClip, .backgroundImage, .backgroundOrigin, .backgroundPosition,
       .backgroundRepeat, .backgroundSize:
       computeBackground(value, for: property, in: &style)
-    case .fontFamily, .fontSize, .fontStretch, .fontStyle, .fontWeight, .lineHeight:
+    case .fontFamily, .fontFeatureSettings, .fontSize, .fontStretch, .fontStyle, .fontWeight,
+      .lineHeight:
       computeFont(value, for: property, in: &style)
     case .backgroundColor, .borderBottomColor, .borderLeftColor, .borderRightColor,
       .borderTopColor, .color, .textDecorationColor:
@@ -56,6 +57,8 @@ extension StyleComputer {
       style.update(\.fontFamily, to: families.isEmpty ? ComputedStyle.initial.fontFamily : families)
     case (.fontSize, .fontSize(let size)):
       style.update(\.fontSize, to: fontSize(size))
+    case (.fontFeatureSettings, .fontFeatureSettings(let settings)):
+      style.update(\.fontFeatureSettings, to: settings)
     case (.fontStretch, .number(let percent)):
       style.update(\.fontStretch, to: percent)
     case (.fontStyle, .fontStyle(let fontStyle)):

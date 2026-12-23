@@ -1,6 +1,7 @@
 /// The font properties. All of them inherit.
 struct FontGroup: Hashable, Sendable {
   var family = [FontFamily.generic(.serif)]
+  var featureSettings: [FontFeatureSetting] = []
   var size = 16.0
   var stretch = 100.0
   var style = FontStyle.normal
@@ -10,6 +11,7 @@ struct FontGroup: Hashable, Sendable {
 
   init(from container: KeyedDecodingContainer<StyleProperty>) throws {
     family = try container.value(of: .fontFamily, default: family)
+    featureSettings = try container.value(of: .fontFeatureSettings, default: featureSettings)
     size = try container.value(of: .fontSize, default: size)
     stretch = try container.value(of: .fontStretch, default: stretch)
     style = try container.value(of: .fontStyle, default: style)
@@ -19,6 +21,8 @@ struct FontGroup: Hashable, Sendable {
   func encode(to container: inout KeyedEncodingContainer<StyleProperty>) throws {
     let initial = Self()
     try container.encode(family, as: .fontFamily, unless: initial.family)
+    try container.encode(
+      featureSettings, as: .fontFeatureSettings, unless: initial.featureSettings)
     try container.encode(size, as: .fontSize, unless: initial.size)
     try container.encode(stretch, as: .fontStretch, unless: initial.stretch)
     try container.encode(style, as: .fontStyle, unless: initial.style)
@@ -32,6 +36,13 @@ extension ComputedStyle {
   public var fontFamily: [FontFamily] {
     get { font.value.family }
     set { font.value.family = newValue }
+  }
+
+  /// `font-feature-settings`, in the order written, empty for `normal`.
+  /// Initial value: `normal`. Typesetting does not apply them yet.
+  public var fontFeatureSettings: [FontFeatureSetting] {
+    get { font.value.featureSettings }
+    set { font.value.featureSettings = newValue }
   }
 
   /// `font-size` in CSS pixels. Initial value: `medium`, which is 16.

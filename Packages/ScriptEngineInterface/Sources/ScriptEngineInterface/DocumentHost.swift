@@ -26,6 +26,12 @@ public final class DocumentHost {
   /// https://html.spec.whatwg.org/multipage/browsers.html#policy-container-referrer-policy
   public var referrerPolicy = ""
 
+  /// `document`'s referrer: the URL of the document its navigation came from, as its request
+  /// went out, or the empty string for none.
+  ///
+  /// https://html.spec.whatwg.org/multipage/dom.html#the-document's-referrer
+  public var referrer = ""
+
   /// Parses the selectors that `querySelector()`, `matches()`, and `closest()` are given.
   public let selectors: any SelectorParsing
 

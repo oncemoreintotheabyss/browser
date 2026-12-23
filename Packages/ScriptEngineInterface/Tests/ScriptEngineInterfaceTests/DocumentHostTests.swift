@@ -139,6 +139,22 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(with.styleDeclarations?.supports(condition: "(color: red)") == false)
   }
 
+  @Test func aHostsDocumentHasNoReferrerUntilThePageGivesIt() {
+    let host = makeHost()
+    #expect(host.referrer == "")
+    host.referrer = "https://example.org/from.html"
+    #expect(host.referrer == "https://example.org/from.html")
+  }
+
+  @Test func aResponseCarriesTheReferrerItsRequestWentOutWith() {
+    let plain = ResourceResponse(status: 200, urlList: ["https://example.org/"])
+    let navigated = ResourceResponse(
+      status: 200, urlList: ["https://example.org/"], requestReferrer: "https://example.org/a")
+
+    #expect(plain.requestReferrer == nil)
+    #expect(navigated.requestReferrer == "https://example.org/a")
+  }
+
   @Test func aHostWithoutADocumentIsNoRequestsClient() {
     #expect(makeHost().resourceClient == nil)
   }

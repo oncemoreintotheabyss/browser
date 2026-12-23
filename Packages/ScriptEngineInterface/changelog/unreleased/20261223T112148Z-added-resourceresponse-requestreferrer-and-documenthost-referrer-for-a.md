@@ -1,0 +1,1 @@
+- Added ResourceResponse.requestReferrer and DocumentHost.referrer, for a navigation's document.referrer.

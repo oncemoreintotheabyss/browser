@@ -100,6 +100,18 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(request.origin == .tuple("http://web-platform.test:8000"))
   }
 
+  @Test func anInsertedScriptIsDecodedByItsContentTypeHeadersCombined() async throws {
+    let fetcher = FixtureFileFetcher(root: Self.package.appending(path: "Tests/Fixtures/wpt"))
+    let mimeTypes = RecordingMIMETypes()
+    _ = try await page("inserted-scripts.any.js").run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      urls: FoundationURLs(), mimeTypes: mimeTypes, encodings: PageEncodings(), fetcher: fetcher)
+
+    #expect(
+      mimeTypes.contentTypes.contains("text/javascript;charset=windows-1252, text/javascript"),
+      "\(mimeTypes.contentTypes)")
+  }
+
   @Test func thePagesClockMovesWithItsTimers() throws {
     let results = try run("virtual-clock.html")
 

@@ -56,8 +56,11 @@ final class PageScriptElements: ScriptElementLoading {
   ) {
     guard let response, response.type == "opaque" || (200...299).contains(response.status)
     else { return preparation.fireError() }
-    let contentType = response.headers.last { $0.name.lowercased() == "content-type" }?.value
-    let mimeType = contentType.flatMap { host.mimeTypes?.extract(fromContentType: $0) }
+    // "Extract a MIME type" reads the header list's values combined, carrying a charset
+    // from one value to the next.
+    let contentTypes = response.headers.filter { $0.name.lowercased() == "content-type" }
+    let combined = contentTypes.map(\.value).joined(separator: ", ")
+    let mimeType = contentTypes.isEmpty ? nil : host.mimeTypes?.extract(fromContentType: combined)
     let charset = mimeType?.parameters["charset"] ?? "utf-8"
     let text =
       host.encodings?.decode(response.body, fallbackLabel: charset)

@@ -109,12 +109,18 @@ extension Fetcher {
   }
 
   /// Step 20's checks that this package has: "should response to request be blocked due to
-  /// nosniff". Mixed content, CSP, and "due to its MIME type" (ORB's sibling) are seams.
+  /// its MIME type" and "due to nosniff". Mixed content and CSP are seams.
   ///
+  /// https://fetch.spec.whatwg.org/#should-response-to-request-be-blocked-due-to-mime-type?
   /// https://fetch.spec.whatwg.org/#should-response-to-request-be-blocked-due-to-nosniff?
   static func blockedReason(_ response: Response, for request: Request) -> String? {
-    guard response.isNoSniff else { return nil }
     let mimeType = response.mimeType
+    if request.destination.isScriptLike, let essence = mimeType?.essence,
+      essence == "text/csv" || ["audio/", "image/", "video/"].contains(where: essence.hasPrefix)
+    {
+      return "a script of type \(essence)"
+    }
+    guard response.isNoSniff else { return nil }
     if request.destination.isScriptLike, mimeType.map(\.isJavaScript) != true {
       return "nosniff: a script that is not a JavaScript MIME type"
     }

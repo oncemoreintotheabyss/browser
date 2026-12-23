@@ -58,6 +58,19 @@ import WebURL
     #expect(await !Self.fetch(request).isNetworkError)
   }
 
+  @Test func aScriptOfAnImageAudioVideoOrCSVTypeIsBlocked() async throws {
+    for name in ["image-gif", "text-csv"] {
+      var request = Request.navigation(to: Self.web(name))
+      request.destination = .script
+      #expect(await Self.fetch(request).networkError?.kind == .blocked)
+      request.destination = .image
+      #expect(await !Self.fetch(request).isNetworkError)
+    }
+    var request = Request.navigation(to: Self.web("top.txt"))
+    request.destination = .worker
+    #expect(await !Self.fetch(request).isNetworkError, "text/plain is not blocked by its type")
+  }
+
   @Test func sendsAcceptRefererAndUserAgent() async throws {
     let network = FixtureNetwork()
     var request = Request.navigation(to: Self.web("moved"), referrer: .url(Self.web("from?q#f")))

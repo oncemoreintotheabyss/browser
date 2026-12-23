@@ -80,6 +80,7 @@ struct ComputedStylePageTests {
     "css/css-values/clamp-color-computed.html",
     "css/css-values/clamp-color-invalid.html",
     "css/css-values/clamp-length-serialize.html",
+    "css/css-values/clamp-none-whitespace.html",
     "css/css-values/exp-log-serialize.html",
     "css/css-values/font-relative-length.html",
     "css/css-values/getComputedStyle-border-radius-001.html",

@@ -79,7 +79,7 @@ private struct NoComputedStyle: ComputedStyleReading {
 
     #expect(results.harnessStatus == .completed)
     #expect(
-      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 5),
+      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 6),
       "\(results.caseResults)")
   }
 
@@ -91,7 +91,7 @@ private struct NoComputedStyle: ComputedStyleReading {
 
     #expect(results.harnessStatus == .completed)
     #expect(
-      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 5),
+      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 6),
       "\(results.caseResults)")
     let request = try #require(fetcher.requests.first { $0.url.hasSuffix("/inserted.js") })
     #expect(request.destination == "script")

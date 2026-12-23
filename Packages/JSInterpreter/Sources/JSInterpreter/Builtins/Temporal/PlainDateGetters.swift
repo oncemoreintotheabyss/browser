@@ -27,9 +27,11 @@ extension JSRuntime {
     }
   }
 
-  /// The accessors CalendarISOToDate's fields back.
-  private mutating func installCalendarGetters(
-    _ context: RealmContext, on prototype: JSObject, _ read: @escaping DateReader
+  /// The accessors CalendarISOToDate's fields back, or of them only
+  /// those named in `names`.
+  mutating func installCalendarGetters(
+    _ context: RealmContext, on prototype: JSObject, only names: Set<String>? = nil,
+    _ read: @escaping DateReader
   ) {
     let numbers: [(String, (ISODate) -> Int)] = [
       ("day", \.day), ("dayOfWeek", \.dayOfWeek), ("dayOfYear", \.dayOfYear),
@@ -37,7 +39,7 @@ extension JSRuntime {
       ("month", \.month), ("monthsInYear", { _ in 12 }), ("weekOfYear", { $0.isoWeek.week }),
       ("year", \.year), ("yearOfWeek", { $0.isoWeek.year }),
     ]
-    for (name, field) in numbers {
+    for (name, field) in numbers where names?.contains(name) != false {
       defineGetter(prototype, key: heap.propertyKey(name), name: name, context) {
         runtime, call throws(JSThrow) in
         .number(Double(field(try read(&runtime, call, name))))
@@ -49,7 +51,7 @@ extension JSRuntime {
       ("inLeapYear", { _, date in .boolean(ISODate.isLeapYear(date.year)) }),
       ("monthCode", { runtime, date in runtime.stringValue(date.monthCode.utf16) }),
     ]
-    for (name, value) in others {
+    for (name, value) in others where names?.contains(name) != false {
       defineGetter(prototype, key: heap.propertyKey(name), name: name, context) {
         runtime, call throws(JSThrow) in
         value(&runtime, try read(&runtime, call, name))

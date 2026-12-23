@@ -14,7 +14,9 @@ extension JSRuntime {
     installNowBuiltins(&context, on: temporal)
     installPlainDateBuiltins(&context, on: temporal)
     installPlainDateTimeBuiltins(&context, on: temporal)
+    installPlainMonthDayBuiltins(&context, on: temporal)
     installPlainTimeBuiltins(&context, on: temporal)
+    installPlainYearMonthBuiltins(&context, on: temporal)
     installDateToTemporalInstant(&context)
   }
 

@@ -150,9 +150,15 @@ enum InternalSlotKind: UInt8 {
   /// A Temporal.PlainDateTime: its ISO year, month, and day, then its
   /// hour to nanosecond, as Numbers; its calendar is always "iso8601".
   case temporalPlainDateTime
+  /// A Temporal.PlainMonthDay: its ISO reference year, then its month and
+  /// day, as Numbers; its calendar is always "iso8601".
+  case temporalPlainMonthDay
   /// A Temporal.PlainTime: its hour, minute, second, millisecond,
   /// microsecond, and nanosecond, as Numbers (`TimeRecord.values`).
   case temporalPlainTime
+  /// A Temporal.PlainYearMonth: its year and month, then its ISO
+  /// reference day, as Numbers; its calendar is always "iso8601".
+  case temporalPlainYearMonth
   /// [[WeakMapData]]: the entries are `ephemerons`.
   case weakMap
   /// [[WeakRefTarget]]: the one key of `ephemerons`.

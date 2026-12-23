@@ -33,7 +33,10 @@ extension JSRuntime {
 
   /// Whether `value` is a Temporal object with a [[Calendar]] slot.
   func hasCalendar(_ value: JSValue) -> Bool {
-    hasSlots(value, .temporalPlainDate) || hasSlots(value, .temporalPlainDateTime)
+    let kinds: [InternalSlotKind] = [
+      .temporalPlainDate, .temporalPlainDateTime, .temporalPlainMonthDay, .temporalPlainYearMonth,
+    ]
+    return kinds.contains { hasSlots(value, $0) }
   }
 
   /// CanonicalizeCalendar: the available calendar `identifier` names in
@@ -57,6 +60,9 @@ extension JSRuntime {
   static func parseCalendarString(_ text: String) -> String? {
     let goals: [ISODateTimeParse.Goal] = [.zonedDateTime, .dateTime, .instant]
     if let parsed = goals.lazy.compactMap({ ISODateTimeParse.parse(text, as: $0) }).first {
+      return parsed.calendar ?? "iso8601"
+    }
+    if let parsed = ISODateTimeParse.yearMonth(text) ?? ISODateTimeParse.monthDay(text) {
       return parsed.calendar ?? "iso8601"
     }
     guard var scanner = ISOStringScanner(text), scanner.annotationValue() != nil,

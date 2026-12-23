@@ -1,5 +1,3 @@
-calendar-iso-string.js sloppy
-calendar-iso-string.js strict
 calendar-temporal-object.js sloppy
 calendar-temporal-object.js strict
 calendar-time-string.js sloppy

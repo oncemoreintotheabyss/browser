@@ -71,6 +71,28 @@ extension JSRuntime {
     return .object(try runtime.makePlainDate(date))
   }
 
+  /// Temporal.PlainDate.prototype.toPlainYearMonth ( ).
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal.plaindate.prototype.toplainyearmonth>
+  static func plainDateToPlainYearMonth(_ runtime: inout JSRuntime, _ call: HostCall)
+    throws(JSThrow) -> JSValue
+  {
+    let date = try runtime.thisPlainDate(call, "toPlainYearMonth")
+    let result = try runtime.isoYearMonth(from: CalendarFields(date), isConstrained: true)
+    return .object(try runtime.makePlainYearMonth(result))
+  }
+
+  /// Temporal.PlainDate.prototype.toPlainMonthDay ( ).
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal.plaindate.prototype.toplainmonthday>
+  static func plainDateToPlainMonthDay(_ runtime: inout JSRuntime, _ call: HostCall)
+    throws(JSThrow) -> JSValue
+  {
+    let date = try runtime.thisPlainDate(call, "toPlainMonthDay")
+    let result = try runtime.isoMonthDay(from: CalendarFields(date), isConstrained: true)
+    return .object(try runtime.makePlainMonthDay(result))
+  }
+
   /// Temporal.PlainDate.prototype.equals ( other ).
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal.plaindate.prototype.equals>

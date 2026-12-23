@@ -25,7 +25,7 @@ import WPTSubtests
     .union(WPTCORSPageTests.files).union(WPTFetchClassesTests.files)
     .union(WPTFileAPITests.files).union(WPTStreamsTests.files).union(WPTURLPageTests.files)
     .union(WPTEventSourceTests.files).union(WPTSubresourceIntegrityTests.files)
-    .union(WPTBeaconTests.files)
+    .union(WPTBeaconTests.files).union(WPTReferrerPolicyFrameTests.files)
 
   /// The upstream test files whose cases a ratchet here checks, other than the pages run whole
   /// (`WPTFetchClassesTests`, `WPTXMLHttpRequestTests`, `WPTCORSPageTests`): ported by hand, or

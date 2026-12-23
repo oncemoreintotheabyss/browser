@@ -5,15 +5,15 @@
   "expectedFailures" : 0,
   "name" : "wpt referrer-policy",
   "package" : "Fetch",
-  "passing" : 0,
+  "passing" : 12,
   "path" : "referrer-policy/gen/iframe.meta/default/xhr.http.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 12
+
   },
-  "skipped" : 12,
+  "skipped" : 0,
   "spec" : "referrer-policy",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 12,
   "upstreamTotal" : 12
 }

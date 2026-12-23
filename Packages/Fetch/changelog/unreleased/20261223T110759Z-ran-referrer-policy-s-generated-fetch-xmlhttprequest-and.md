@@ -1,0 +1,1 @@
+- Ran referrer-policy's generated fetch, XMLHttpRequest, and script pages that send from an iframe or a srcdoc document.

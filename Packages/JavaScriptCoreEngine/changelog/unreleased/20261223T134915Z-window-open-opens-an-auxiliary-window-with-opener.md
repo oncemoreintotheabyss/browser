@@ -1,0 +1,1 @@
+- window.open() opens an auxiliary window, with opener, close(), and closed, that its location navigates.

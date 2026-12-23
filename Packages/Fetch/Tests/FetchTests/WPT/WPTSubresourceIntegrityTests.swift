@@ -4,7 +4,8 @@ import WPTPageFetching
 /// The `subresource-integrity/` files that check responses through `fetch()` and the script
 /// elements a script inserts, run whole through `WPTTestharness` against wptserve as
 /// `WPTFetchClassesTests` runs `fetch/api/`, and reported as "wpt subresource-integrity"
-/// (#2116, #2369). The files that need WebCrypto or CSP are not run.
+/// (#2116, #2369). The files that need WebCrypto or CSP are not run. `subresource-integrity.html`
+/// runs too (#2487): its style cases fail until a page loads `link` stylesheets.
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(30)))
 struct WPTSubresourceIntegrityTests {
@@ -21,6 +22,7 @@ struct WPTSubresourceIntegrityTests {
     "subresource-integrity/signatures/tentative/status.window.js",
     "subresource-integrity/signatures/tentative/unknown-parameter.window.js",
     "subresource-integrity/subresource-integrity-after-load-without-integrity.html",
+    "subresource-integrity/subresource-integrity.html",
     "subresource-integrity/unencoded-digest/tentative/fetch.any.js",
     "subresource-integrity/unencoded-digest/tentative/script.window.js",
   ]

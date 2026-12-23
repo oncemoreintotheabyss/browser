@@ -1,0 +1,35 @@
+(harness)
+Script: Cross-origin, not CORS request, with unknown algorithm only.
+Script: Same-origin with malformed integrity (no -).
+Script: Same-origin with malformed integrity (no hash after -).
+Script: Same-origin with non-Base64 hash.
+Style: <crossorigin='anonymous'> with CORS-ineligible resource
+Style: <crossorigin='anonymous'> with correct hash, ACAO: *
+Style: <crossorigin='anonymous'> with incorrect hash, ACAO: *
+Style: <crossorigin='use-credentials'> with correct hash, CORS-eligible
+Style: <crossorigin='use-credentials'> with incorrect hash CORS-eligible
+Style: Cross-origin, empty integrity
+Style: Cross-origin, not CORS request, with correct hash
+Style: Cross-origin, not CORS request, with hash mismatch
+Style: Same-origin with correct hash, options.
+Style: Same-origin with correct sha256 and sha512 hash, rel='alternate stylesheet' enabled
+Style: Same-origin with correct sha256 hash
+Style: Same-origin with correct sha256 hash, rel='license stylesheet'
+Style: Same-origin with correct sha256 hash, rel='stylesheet license'
+Style: Same-origin with correct sha384 hash
+Style: Same-origin with correct sha512 hash
+Style: Same-origin with empty integrity
+Style: Same-origin with incorrect hash.
+Style: Same-origin with incorrect sha256 and sha512 hash, rel='alternate stylesheet' enabled
+Style: Same-origin with malformed integrity (- at start)
+Style: Same-origin with malformed integrity (- only)
+Style: Same-origin with malformed integrity (-? only)
+Style: Same-origin with malformed integrity (? before -)
+Style: Same-origin with malformed integrity (no -)
+Style: Same-origin with malformed integrity (no hash after -)
+Style: Same-origin with multiple sha256 hashes, including correct.
+Style: Same-origin with multiple sha256 hashes, including unknown algorithm.
+Style: Same-origin with non-Base64 integrity
+Style: Same-origin with sha256 match, sha512 mismatch
+Style: Same-origin with sha256 mismatch, sha512 match
+Style: Same-origin with unknown algorithm only.

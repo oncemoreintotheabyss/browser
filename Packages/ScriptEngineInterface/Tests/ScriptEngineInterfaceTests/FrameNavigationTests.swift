@@ -20,6 +20,14 @@ import Testing
     #expect(sandboxed.sandboxesOrigin)
   }
 
+  @Test func aNavigationIsAnIframesUnlessItSaysItIsADocumentsOwn() {
+    let frame = FrameNavigation(makeWindow: { nil }, finish: {})
+    let popup = FrameNavigation(makeWindow: { nil }, finish: {}, destination: "document")
+
+    #expect(frame.destination == "iframe")
+    #expect(popup.destination == "document")
+  }
+
   @Test func aNavigationNamesTheIframesDocumentAsItsClient() {
     let client = ResourceClient(url: "https://example.org/", referrerPolicy: "no-referrer")
     let navigation = FrameNavigation(makeWindow: { nil }, finish: {}, client: client)

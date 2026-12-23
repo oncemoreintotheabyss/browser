@@ -10,6 +10,7 @@ extension JSRuntime {
     defineBuiltinProperty(temporal, heap.propertyKey("Now"), .object(now))
     defineMethod(now, "instant", 0, context, Self.nowInstant)
     defineMethod(now, "timeZoneId", 0, context, Self.nowTimeZoneId)
+    installNowPlainBuiltins(context, on: now)
     defineToStringTag(now, "Temporal.Now")
   }
 

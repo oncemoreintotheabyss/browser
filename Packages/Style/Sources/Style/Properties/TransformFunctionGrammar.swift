@@ -82,8 +82,7 @@ enum TransformFunctionGrammar {
   /// `<number> | <percentage>`, a percentage as the number it is a
   /// hundredth of.
   private static func factor(_ cursor: inout ValueCursor) -> Double? {
-    if let percent = cursor.consumePercentage() { return percent / 100 }
-    return cursor.consumeNumber()
+    cursor.consumeNumberOrPercentage()
   }
 
   /// `<angle> | <zero>`, in degrees: the transform functions take a bare

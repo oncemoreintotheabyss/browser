@@ -18,8 +18,7 @@ enum BoxProperties {
   /// CSS Color 4, section 3.3: `<opacity-value> = <number> | <percentage>`,
   /// kept as a number; it is clamped to [0, 1] when computed.
   static let opacity = PropertyDefinition.longhand(.opacity) { cursor in
-    if let percent = cursor.consumePercentage() { return .number(percent / 100) }
-    return cursor.consumeNumber().map(SpecifiedValue.number)
+    cursor.consumeNumberOrPercentage().map(SpecifiedValue.number)
   }
 
   /// CSS Overflow 3, section 3.1. `overlay` is a legacy alias of `auto`.

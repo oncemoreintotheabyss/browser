@@ -43,6 +43,8 @@ opacity: calc(100% / 4);
 opacity: min(0.5, 0.25);
 opacity: calc(sin(90deg) / 2);
 opacity: calc(.25 + 25%);
+opacity: progress(1%, (10% - 10%), 100%);
+opacity: calc(10% / 20%);
 z-index: round(2.5);
 z-index: calc(infinity);
 font-weight: max(100, 500);

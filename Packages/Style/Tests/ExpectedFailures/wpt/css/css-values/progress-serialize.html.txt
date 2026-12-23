@@ -1,10 +1,2 @@
 'calc(1px * progress(abs(10%), (10% - 10%), 100% / 10))' as a computed value should serialize as '1px'.
 'calc(1px * progress(no-clamp abs(10%), (10% - 10%), 100% / 10))' as a computed value should serialize as '1px'.
-'progress(1%, (10% - 10%), 100%)' as a computed value should serialize as '0.01'.
-'progress(1%, (10% - 10%), 100%)' as a specified value should serialize as 'calc(0.01)'.
-'progress(no-clamp 1%, (10% - 10%), 100%)' as a computed value should serialize as '0.01'.
-'progress(no-clamp 1%, (10% - 10%), 100%)' as a specified value should serialize as 'calc(0.01)'.
-'scale(progress(1%, (10% - 10%), 100%))' as a computed value should serialize as 'matrix(0.01, 0, 0, 0.01, 0, 0)'.
-'scale(progress(1%, (10% - 10%), 100%))' as a specified value should serialize as 'scale(calc(0.01))'.
-'scale(progress(no-clamp 1%, (10% - 10%), 100%))' as a computed value should serialize as 'matrix(0.01, 0, 0, 0.01, 0, 0)'.
-'scale(progress(no-clamp 1%, (10% - 10%), 100%))' as a specified value should serialize as 'scale(calc(0.01))'.

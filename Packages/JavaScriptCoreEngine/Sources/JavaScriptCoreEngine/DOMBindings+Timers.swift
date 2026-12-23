@@ -7,8 +7,8 @@ import JavaScriptCore
 /// https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers
 extension DOMBindings {
   func installTimerFunctions() {
-    define("hasTimers") { _ in .boolean(self.host.timers != nil) }
-    define("startTimer") { arguments in
+    define("hasTimers") { [unowned self] _ in .boolean(self.host.timers != nil) }
+    define("startTimer") { [unowned self] arguments in
       guard let timers = self.host.timers, arguments.values.count > 2 else { return .number(0) }
       let run = arguments.values[2]
       let id = timers.startTimer(
@@ -18,7 +18,7 @@ extension DOMBindings {
       )
       return .number(Int(id))
     }
-    define("clearTimer") { arguments in
+    define("clearTimer") { [unowned self] arguments in
       guard let id = arguments.values.first?.toInt32() else { return .nothing }
       self.host.timers?.clearTimer(id)
       return .nothing

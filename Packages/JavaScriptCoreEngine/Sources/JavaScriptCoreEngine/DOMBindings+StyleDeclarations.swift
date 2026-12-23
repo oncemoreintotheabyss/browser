@@ -9,37 +9,39 @@ import ScriptEngineInterface
 /// https://drafts.csswg.org/cssom/#the-elementcssinlinestyle-mixin
 extension DOMBindings {
   func installStyleDeclarationFunctions() {
-    define("hasStyleDeclarations") { _ in .boolean(self.host.styleDeclarations != nil) }
+    define("hasStyleDeclarations") { [unowned self] _ in
+      .boolean(self.host.styleDeclarations != nil)
+    }
     // `isStyleProperty(name)`: whether the page supports the property.
-    define("isStyleProperty") { arguments in
+    define("isStyleProperty") { [unowned self] arguments in
       .boolean(self.host.styleDeclarations?.longhands(of: arguments.string(0)).isEmpty == false)
     }
-    define("styleNames") { arguments in
+    define("styleNames") { [unowned self] arguments in
       .strings(arguments.node(0).map { self.styleDeclarations(of: $0).map(\.property) } ?? [])
     }
-    define("styleValue") { arguments in
+    define("styleValue") { [unowned self] arguments in
       guard let element = arguments.node(0), let parser = self.host.styleDeclarations else {
         return .string("")
       }
       return .string(parser.value(of: arguments.string(1), in: self.styleDeclarations(of: element)))
     }
-    define("stylePriority") { arguments in
+    define("stylePriority") { [unowned self] arguments in
       guard let element = arguments.node(0) else { return .string("") }
       return .string(self.stylePriority(of: arguments.string(1), on: element))
     }
-    define("styleText") { arguments in
+    define("styleText") { [unowned self] arguments in
       guard let element = arguments.node(0), let parser = self.host.styleDeclarations else {
         return .string("")
       }
       return .string(parser.serialize(self.styleDeclarations(of: element)))
     }
     // `CSS.supports(property, value)` and `CSS.supports(conditionText)`.
-    define("supportsProperty") { arguments in
+    define("supportsProperty") { [unowned self] arguments in
       .boolean(
         self.host.styleDeclarations?.supports(
           property: arguments.string(0), value: arguments.string(1)) ?? false)
     }
-    define("supportsCondition") { arguments in
+    define("supportsCondition") { [unowned self] arguments in
       .boolean(self.host.styleDeclarations?.supports(condition: arguments.string(0)) ?? false)
     }
     installStyleDeclarationMutations()
@@ -47,7 +49,7 @@ extension DOMBindings {
 
   private func installStyleDeclarationMutations() {
     // `setStyleText(element, text)`: the `cssText` setter.
-    define("setStyleText") { arguments throws(DOMError) in
+    define("setStyleText") { [unowned self] arguments throws(DOMError) in
       guard let element = arguments.node(0), let parser = self.host.styleDeclarations else {
         return .nothing
       }
@@ -55,7 +57,7 @@ extension DOMBindings {
       return .nothing
     }
     // `setStyleProperty(element, property, value, important)`.
-    define("setStyleProperty") { arguments throws(DOMError) in
+    define("setStyleProperty") { [unowned self] arguments throws(DOMError) in
       guard let element = arguments.node(0) else { return .nothing }
       try self.setStyleProperty(
         arguments.string(1), to: arguments.string(2), important: arguments.boolean(3),
@@ -63,7 +65,7 @@ extension DOMBindings {
       return .nothing
     }
     // `removeStyleProperty(element, property)`: the value it had.
-    define("removeStyleProperty") { arguments throws(DOMError) in
+    define("removeStyleProperty") { [unowned self] arguments throws(DOMError) in
       guard let element = arguments.node(0) else { return .string("") }
       return .string(try self.removeStyleProperty(arguments.string(1), from: element))
     }

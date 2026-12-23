@@ -17,6 +17,11 @@ final class ChildWindows {
   private let console: ConsoleSink
   private var windows: [NodeID: JavaScriptCoreRealm] = [:]
 
+  /// The windows detached so far. Scripts may still hold their global objects and call their
+  /// functions, which need the window's bindings, so each lives as long as the document's
+  /// own window (#2304).
+  private var detached: [JavaScriptCoreRealm] = []
+
   /// Each iframe's navigation in progress, by a number no other navigation of the realm has.
   private var navigations: [NodeID: Int] = [:]
   private var lastNavigation = 0
@@ -71,6 +76,7 @@ final class ChildWindows {
     for realm in removed.values {
       realm.unload()
       realm.detach()
+      detached.append(realm)
     }
     let added = connected.filter { windows[$0] == nil }
     for element in added {
@@ -89,6 +95,7 @@ final class ChildWindows {
   /// Detaches every window, as when the document's own window is detached.
   func detachAll() {
     for realm in windows.values { realm.detach() }
+    detached += windows.values
     windows = [:]
     order = []
     navigations = [:]
@@ -118,8 +125,11 @@ final class ChildWindows {
   ///
   /// https://html.spec.whatwg.org/multipage/browsing-the-web.html#unload-a-document-and-its-descendants
   func replaceWindow(of element: NodeID, host: DocumentHost, parent: JSValue) -> FrameWindow {
-    windows[element]?.unload()
-    windows[element]?.detach()
+    if let replaced = windows[element] {
+      replaced.unload()
+      replaced.detach()
+      detached.append(replaced)
+    }
     let childHost = Self.childHost(of: host, tree: DocumentTree(), document: nil)
     let realm = makeRealm(host: childHost, parent: parent)
     windows[element] = realm

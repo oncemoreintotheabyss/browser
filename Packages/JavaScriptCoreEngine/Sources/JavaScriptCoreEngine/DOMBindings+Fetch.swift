@@ -10,9 +10,9 @@ import ScriptEngineInterface
 /// https://fetch.spec.whatwg.org/#fetch-method
 extension DOMBindings {
   func installFetchFunctions() {
-    define("hasFetcher") { _ in .boolean(self.host.fetcher != nil) }
+    define("hasFetcher") { [unowned self] _ in .boolean(self.host.fetcher != nil) }
     // `blocksAsMixedContent(url)`: whether the page blocks a request to `url` before it goes out.
-    define("blocksAsMixedContent") { arguments in
+    define("blocksAsMixedContent") { [unowned self] arguments in
       .boolean(self.host.fetcher?.blocksAsMixedContent(arguments.string(0)) ?? false)
     }
     // `fetch(fields, headers, body, answer)`: `fields` is the method, URL, mode, credentials,
@@ -20,7 +20,7 @@ extension DOMBindings {
     // use-CORS-preflight and use-URL-credentials flags, then for a `blob:` URL that names a
     // blob, its type and bytes. `answer` gets the type,
     // status, status text, headers, body, and URL list, or nothing for a network error.
-    define("fetch") { arguments in
+    define("fetch") { [unowned self] arguments in
       guard let fetcher = self.host.fetcher, arguments.values.count > 3 else { return .nothing }
       let answer = arguments.values[3]
       fetcher.fetch(self.request(arguments)) { [weak self] response in
@@ -31,7 +31,7 @@ extension DOMBindings {
     installStreamedFetchFunctions()
     // `fetchSynchronously(fields, headers, body)`: the answer's fields as `fetch()`'s
     // `answer` gets them, returned before the call returns; empty for a network error.
-    define("fetchSynchronously") { arguments in
+    define("fetchSynchronously") { [unowned self] arguments in
       guard let fetcher = self.host.fetcher,
         let response = fetcher.fetchSynchronously(self.request(arguments))
       else { return .object(NSArray()) }

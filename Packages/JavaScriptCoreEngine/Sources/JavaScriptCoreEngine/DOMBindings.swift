@@ -167,16 +167,22 @@ final class DOMBindings {
 
   /// Adds a native function: `body` gets the arguments, and a `DOMError` it throws reaches
   /// the script as a `DOMException`.
+  ///
+  /// The realm's JavaScript heap keeps `body`, and the bindings keep the heap's context, so
+  /// a `body` that uses the bindings captures them `[unowned self]`: a strong capture is a
+  /// cycle no garbage collector sees, and the realm would never be freed (#2304).
   func define(
     _ name: String,
     _ body: @escaping @MainActor (NativeArguments) throws(DOMError) -> NativeResult
   ) {
     // JavaScriptCore calls back on the thread that runs the script, which is the main
     // actor's: realms are main actor objects.
-    let function: @convention(block) () -> JSValue? = { [unowned self] in
+    // Weak: a script may still hold a function of a realm that was freed, which then
+    // returns `undefined`.
+    let function: @convention(block) () -> JSValue? = { [weak self] in
       var returned: JSValue?
       MainActor.assumeIsolated {
-        returned = call(body)
+        returned = self?.call(body)
       }
       return returned
     }

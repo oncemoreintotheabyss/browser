@@ -1,0 +1,1 @@
+- A dropped realm is freed with its bindings and host: native functions no longer keep their bindings alive.

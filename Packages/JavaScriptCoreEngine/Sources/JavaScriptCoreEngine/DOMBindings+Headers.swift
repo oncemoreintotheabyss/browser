@@ -7,39 +7,39 @@ import ScriptEngineInterface
 /// https://fetch.spec.whatwg.org/#headers-class
 extension DOMBindings {
   func installHeaderFunctions() {
-    define("hasHeaderRules") { _ in .boolean(self.host.headerRules != nil) }
-    define("isHeaderName") { arguments in
+    define("hasHeaderRules") { [unowned self] _ in .boolean(self.host.headerRules != nil) }
+    define("isHeaderName") { [unowned self] arguments in
       .boolean(self.host.headerRules?.isName(arguments.string(0)) ?? false)
     }
-    define("isHeaderValue") { arguments in
+    define("isHeaderValue") { [unowned self] arguments in
       .boolean(self.host.headerRules?.isValue(arguments.string(0)) ?? false)
     }
-    define("normalizeHeaderValue") { arguments in
+    define("normalizeHeaderValue") { [unowned self] arguments in
       .string(self.host.headerRules?.normalize(arguments.string(0)))
     }
-    define("isForbiddenRequestHeader") { arguments in
+    define("isForbiddenRequestHeader") { [unowned self] arguments in
       .boolean(self.host.headerRules?.isForbiddenRequestHeader(Self.header(arguments)) ?? false)
     }
-    define("isForbiddenResponseHeaderName") { arguments in
+    define("isForbiddenResponseHeaderName") { [unowned self] arguments in
       .boolean(self.host.headerRules?.isForbiddenResponseHeaderName(arguments.string(0)) ?? false)
     }
-    define("isNoCORSSafelistedRequestHeader") { arguments in
+    define("isNoCORSSafelistedRequestHeader") { [unowned self] arguments in
       let header = Self.header(arguments)
       return .boolean(self.host.headerRules?.isNoCORSSafelistedRequestHeader(header) ?? false)
     }
-    define("isNoCORSSafelistedRequestHeaderName") { arguments in
+    define("isNoCORSSafelistedRequestHeaderName") { [unowned self] arguments in
       let name = arguments.string(0)
       return .boolean(self.host.headerRules?.isNoCORSSafelistedRequestHeaderName(name) ?? false)
     }
-    define("isPrivilegedNoCORSRequestHeaderName") { arguments in
+    define("isPrivilegedNoCORSRequestHeaderName") { [unowned self] arguments in
       let name = arguments.string(0)
       return .boolean(self.host.headerRules?.isPrivilegedNoCORSRequestHeaderName(name) ?? false)
     }
-    define("headerListGet") { arguments in
+    define("headerListGet") { [unowned self] arguments in
       let list = Self.headerList(arguments.strings(0))
       return .string(self.host.headerRules?.combinedValue(of: arguments.string(1), in: list))
     }
-    define("headerListSortAndCombine") { arguments in
+    define("headerListSortAndCombine") { [unowned self] arguments in
       let list = Self.headerList(arguments.strings(0))
       let combined = self.host.headerRules?.sortedAndCombined(list) ?? []
       return .strings(combined.flatMap { [$0.name, $0.value] })

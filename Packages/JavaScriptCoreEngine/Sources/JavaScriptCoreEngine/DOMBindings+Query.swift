@@ -6,29 +6,29 @@ import DOM
 /// https://dom.spec.whatwg.org/#scope-match-a-selectors-string
 extension DOMBindings {
   func installQueryFunctions() {
-    define("getElementById") { arguments in
+    define("getElementById") { [unowned self] arguments in
       .node(
         arguments.node(0).flatMap {
           self.host.tree.dom.element(withID: arguments.string(1), in: $0)
         })
     }
-    define("getElementsByTagName") { arguments in
+    define("getElementsByTagName") { [unowned self] arguments in
       .nodes(
         arguments.node(0).map {
           self.host.tree.dom.elements(withTagName: arguments.string(1), in: $0)
         } ?? [])
     }
-    define("getElementsByClassName") { arguments in
+    define("getElementsByClassName") { [unowned self] arguments in
       .nodes(
         arguments.node(0).map {
           self.host.tree.dom.elements(withClassNames: arguments.string(1), in: $0)
         } ?? [])
     }
-    define("querySelectorAll") { arguments throws(DOMError) in
+    define("querySelectorAll") { [unowned self] arguments throws(DOMError) in
       guard let root = arguments.node(0) else { return .nodes([]) }
       return .nodes(try self.scopeMatch(arguments.string(1), in: root, firstOnly: false))
     }
-    define("querySelector") { arguments throws(DOMError) in
+    define("querySelector") { [unowned self] arguments throws(DOMError) in
       guard let root = arguments.node(0) else { return .node(nil) }
       return .node(try self.scopeMatch(arguments.string(1), in: root, firstOnly: true).first)
     }
@@ -36,17 +36,17 @@ extension DOMBindings {
   }
 
   private func installMatchingFunctions() {
-    define("matches") { arguments throws(DOMError) in
+    define("matches") { [unowned self] arguments throws(DOMError) in
       guard let element = arguments.node(0) else { return .boolean(false) }
       let selector = try self.host.selectors.parseSelectorList(arguments.string(1))
       return .boolean(self.host.tree.dom.matches(element, selector: selector))
     }
-    define("closest") { arguments throws(DOMError) in
+    define("closest") { [unowned self] arguments throws(DOMError) in
       guard let element = arguments.node(0) else { return .node(nil) }
       let selector = try self.host.selectors.parseSelectorList(arguments.string(1))
       return .node(self.host.tree.dom.closest(element, matching: selector))
     }
-    define("namedElementIDs") { _ in .strings(self.namedElementIDs()) }
+    define("namedElementIDs") { [unowned self] _ in .strings(self.namedElementIDs()) }
   }
 
   /// The descendants of `root` that match `selectors`, in tree order, with `root` as the

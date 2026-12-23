@@ -8,16 +8,16 @@ import ScriptEngineInterface
 /// https://url.spec.whatwg.org/#concept-url-parser
 extension DOMBindings {
   func installURLFunctions() {
-    define("hasURLParsing") { _ in .boolean(self.host.urls != nil) }
-    define("documentURL") { _ in
+    define("hasURLParsing") { [unowned self] _ in .boolean(self.host.urls != nil) }
+    define("documentURL") { [unowned self] _ in
       .string(self.host.document.map { self.host.tree.dom.url(of: $0) } ?? "about:blank")
     }
-    define("documentBaseURL") { _ in
+    define("documentBaseURL") { [unowned self] _ in
       guard let document = self.host.document else { return .string("about:blank") }
       return .string(Self.baseURL(of: document, in: self.host.tree.dom))
     }
     // The URL as `[href, origin, "credentials" or ""]`, or nothing when parsing fails.
-    define("parseURL") { arguments in
+    define("parseURL") { [unowned self] arguments in
       let base = arguments.optionalString(1)
       guard let parsed = self.host.urls?.parse(arguments.string(0), base: base) else {
         return .strings([])
@@ -27,13 +27,13 @@ extension DOMBindings {
       ])
     }
     // `parseURLRecord(input, base)`: the URL's attributes, or nothing when parsing fails.
-    define("parseURLRecord") { arguments in
+    define("parseURLRecord") { [unowned self] arguments in
       let parsed = self.host.urls?.parse(arguments.string(0), base: arguments.optionalString(1))
       return .strings(parsed.map { Self.attributes(of: $0) } ?? [])
     }
     // `setURLAttribute(href, attribute, value)`: the attributes of the URL `href` serializes
     // with one attribute set, or nothing when `href` does not parse.
-    define("setURLAttribute") { arguments in
+    define("setURLAttribute") { [unowned self] arguments in
       guard let attribute = URLAttribute(rawValue: arguments.string(1)) else {
         return .strings([])
       }

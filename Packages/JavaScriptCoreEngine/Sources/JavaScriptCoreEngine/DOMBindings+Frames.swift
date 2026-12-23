@@ -7,11 +7,11 @@ import ScriptEngineInterface
 /// https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element
 extension DOMBindings {
   func installFrameFunctions() {
-    define("contentWindow") { arguments in
+    define("contentWindow") { [unowned self] arguments in
       .object(arguments.node(0).flatMap { self.childWindows.window(of: $0) })
     }
-    define("frameCount") { _ in .number(self.childWindows.count) }
-    define("frameAt") { arguments in
+    define("frameCount") { [unowned self] _ in .number(self.childWindows.count) }
+    define("frameAt") { [unowned self] arguments in
       let index = arguments.values.first.map { Int($0.toInt32()) } ?? -1
       return .object(self.childWindows.window(at: index))
     }

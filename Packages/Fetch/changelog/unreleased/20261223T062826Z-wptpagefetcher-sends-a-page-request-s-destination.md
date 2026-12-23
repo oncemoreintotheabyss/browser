@@ -1,0 +1,1 @@
+- WPTPageFetcher sends a page request's destination.

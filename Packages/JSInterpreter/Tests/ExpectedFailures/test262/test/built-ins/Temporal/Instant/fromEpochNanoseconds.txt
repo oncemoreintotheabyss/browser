@@ -1,2 +1,0 @@
-limits.js sloppy
-limits.js strict

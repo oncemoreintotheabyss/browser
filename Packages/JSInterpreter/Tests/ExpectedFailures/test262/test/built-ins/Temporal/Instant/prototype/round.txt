@@ -1,6 +1,0 @@
-allow-increments-that-divide-evenly-into-solar-days.js sloppy
-allow-increments-that-divide-evenly-into-solar-days.js strict
-round-to-days.js sloppy
-round-to-days.js strict
-rounding-increments.js sloppy
-rounding-increments.js strict

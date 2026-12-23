@@ -23,6 +23,8 @@ extension CalculationParser {
       return parseLogarithm(arguments)
     case "pow":
       return parsePower(arguments)
+    case "progress":
+      return parseProgress(arguments)
     case "sibling-count", "sibling-index":
       return TreeCounting.value(of: name, arguments: arguments).map {
         Typed(node: .number($0), type: .number)
@@ -121,6 +123,25 @@ extension CalculationParser {
       type.category == .number
     else { return nil }
     return Typed(node: .binary(.pow, nodes[0], nodes[1]), type: type)
+  }
+
+  /// `progress( no-clamp? A, B, C )` of CSS Values 5: any consistent type;
+  /// a number made consistent with it.
+  private func parseProgress(_ arguments: [[CSSComponentValue]]) -> Typed? {
+    guard arguments.count == 3 else { return nil }
+    var first = arguments[0].filter { !$0.isWhitespace }
+    var isClamped = true
+    if case .identifier(let name) = first.first?.tokenKind, name.lowercased() == "no-clamp" {
+      isClamped = false
+      first.removeFirst()
+    }
+    guard let (nodes, type) = consistent([first, arguments[1], arguments[2]]),
+      type.category != nil,
+      let result = CalculationType.number.madeConsistent(with: type)
+    else { return nil }
+    let node = CalculationNode.progress(
+      value: nodes[0], start: nodes[1], end: nodes[2], isClamped: isClamped)
+    return Typed(node: node, type: result)
   }
 
   /// The functions of one argument, with the argument types and result

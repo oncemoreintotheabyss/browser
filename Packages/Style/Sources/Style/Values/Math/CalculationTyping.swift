@@ -33,6 +33,10 @@ enum CalculationTyping {
       return consistent([first, second]).map { _ in CalculationType(.angle) }
     case .binary(_, let first, let second):
       return consistent([first, second])
+    case .progress(let value, let start, let end, _):
+      return consistent([value, start, end]).flatMap {
+        CalculationType.number.madeConsistent(with: $0)
+      }
     }
   }
 

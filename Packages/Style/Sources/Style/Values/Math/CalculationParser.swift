@@ -21,7 +21,8 @@ struct CalculationParser {
   /// The math functions, by lowercase name.
   static let functionNames: Set<String> = [
     "abs", "acos", "asin", "atan", "atan2", "calc", "clamp", "cos", "exp", "hypot", "log",
-    "max", "min", "mod", "pow", "rem", "round", "sibling-count", "sibling-index", "sign", "sin",
+    "max", "min", "mod", "pow", "progress", "rem", "round", "sibling-count", "sibling-index",
+    "sign", "sin",
     "sqrt", "tan",
   ]
 

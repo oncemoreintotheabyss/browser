@@ -12,7 +12,7 @@ A test-time tool: a package with a ratchet depends on it from its test target, a
 
 A `.any.js` or `.window.js` file runs in a window, in the page the server would wrap it in (`ScriptTestPage`, after wptserve's `any.html` and `window.html` templates: its `META: title` and `META: script` lines, and `self.GLOBAL`); its worker and shadow-realm variants do not.
 
-wptserve's `sub` pipe applies, as the server would, to a page or script whose file name has `.sub.` in it and to a script asked for with `pipe=sub` (`ServerSubstitutions`, issue 1482): `{{host}}`, `{{domains[…]}}`, `{{hosts[…][…]}}`, and `{{ports[…][…]}}`, with the server's usual hosts and ports; other templates stay as they are.
+wptserve's `sub` pipe applies, as the server would, to a page or script whose file name has `.sub.` in it and to a script asked for with `pipe=sub` (`ServerSubstitutions`, issue 1482): `{{host}}`, `{{domains[…]}}`, `{{hosts[…][…]}}`, and `{{ports[…][…]}}`, with the server's usual hosts and ports, and `{{uuid()}}`, a new UUID each time (#2389); other templates stay as they are.
 Its path rewrites apply too: `/resources/WebIDLParser.js`, which every `idlharness` file loads, is read from `/resources/webidl2/lib/webidl2.js` (`PageScriptFiles.rewrites`, issue 1958).
 
 Timers run on a virtual clock (`VirtualTimers`), and the page's `Date.now()`, `new Date()`, and `performance.now()` move with it (`PageClock`); the real time the run waits for the network does not count (`PageClockOffset`).

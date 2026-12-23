@@ -145,7 +145,7 @@ private struct NoComputedStyle: ComputedStyleReading {
 
     #expect(results.harnessStatus == .completed)
     #expect(results.caseResults.allSatisfy { $0.outcome == .pass }, "\(results.caseResults)")
-    #expect(results.subtests.count == 4)
+    #expect(results.subtests.count == 5)
   }
 
   @Test func theWebIDLParserIsTheScriptTheServerRewritesItsPathTo() throws {

@@ -18,3 +18,10 @@ test(() => {
 test(() => {
   assert_equals("{{domains[élève]}}", "xn--lve-6lad.web-platform.test");
 }, "the test file is substituted");
+
+test(() => {
+  const first = "{{uuid()}}";
+  const second = "{{uuid()}}";
+  assert_regexp_match(first, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  assert_not_equals(first, second);
+}, "each uuid() is a new version 4 UUID");

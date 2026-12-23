@@ -11,25 +11,28 @@ final class JavaScriptCoreRealm: ScriptRealm {
   /// The DOM bindings over the page's document, if the realm has one.
   private let bindings: DOMBindings?
 
-  /// A realm whose window is an iframe's when `parent` is the global object of the window
-  /// that holds the iframe, and a top-level window's otherwise. `agent` is the object every
-  /// realm of the engine shares, where the bindings keep what makes an object a platform
-  /// object of its interface, so that one realm's objects pass another's brand checks.
+  /// A realm whose window is an iframe's when `parent` is the window that holds the iframe,
+  /// and a top-level window's otherwise. An iframe's window is made with its iframe's
+  /// `windowProxy`, which then forwards to it. `agent` is the object every realm of the
+  /// engine shares, where the bindings keep what makes an object a platform object of its
+  /// interface, so that one realm's objects pass another's brand checks.
   init(
     contextGroup: JSContextGroupRef,
     agent: JSValue,
     console: @escaping ConsoleSink,
     document: DocumentHost?,
-    parent: JSValue? = nil
+    parent: JSValue? = nil,
+    windowProxy: JSValue? = nil
   ) {
     let context = WindowGlobal.makeContext(sharing: contextGroup)
     self.context = context
     let childWindows = ChildWindows(contextGroup: contextGroup, agent: agent, console: console)
     bindings = document.map { DOMBindings(host: $0, context: context, childWindows: childWindows) }
-    WindowGlobal.install(in: context)
+    WindowGlobal.install(in: context, window: windowProxy ?? context.globalObject)
     ConsoleObject.install(in: context, sink: console)
     if let bindings {
       bindings.shared.setValue(agent, forProperty: "agent")
+      if let windowProxy { bindings.shared.setValue(windowProxy, forProperty: "windowProxy") }
       bindings.install()
       if let parent { bindings.shared.setValue(parent, forProperty: "parentWindow") }
     } else {

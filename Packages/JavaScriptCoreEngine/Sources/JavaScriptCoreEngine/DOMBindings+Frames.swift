@@ -23,7 +23,7 @@ extension DOMBindings {
   ///
   /// https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element:html-element-post-connection-steps
   func updateFrames() {
-    let added = childWindows.update(host: host, parent: context.globalObject)
+    let added = childWindows.update(parent: self)
     if childWindows.indexedCount != childWindows.count {
       childWindows.indexedCount = childWindows.count
       shared.invokeMethod("refreshFrameIndices", withArguments: [childWindows.count])
@@ -72,8 +72,7 @@ extension DOMBindings {
     let navigation = FrameNavigation(
       makeWindow: { [weak self] in
         guard let self, childWindows.isCurrent(number, of: element) else { return nil }
-        return childWindows.replaceWindow(
-          of: element, host: host, parent: context.globalObject)
+        return childWindows.replaceWindow(of: element, parent: self)
       },
       finish: { [weak self] in
         guard let self, childWindows.isCurrent(number, of: element) else { return }

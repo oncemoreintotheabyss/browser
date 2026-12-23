@@ -17,7 +17,7 @@
   }
   origins.set(globalThis, ownOrigin);
 
-  const originOf = (window) => origins.get(window)?.() ?? "null";
+  const originOf = (window) => origins.get(bindings.windowOf(window))?.() ?? "null";
 
   // The overloads: (message, targetOrigin, transfer) when a third argument is given or the
   // second is not an object, and (message, options) otherwise.
@@ -38,7 +38,7 @@
   function postMessage(message, second = undefined, third = undefined) {
     if (arguments.length === 0) throw new TypeError("postMessage needs a message");
     const { targetOrigin: requested, transfer } = targetAndTransfer(arguments.length, second, third);
-    const source = bindings.agent?.entryWindow ?? globalThis;
+    const source = bindings.agent?.entryWindow ?? bindings.window;
     const sourceOrigin = originOf(source);
     let targetOrigin = requested;
     if (targetOrigin === "/") {

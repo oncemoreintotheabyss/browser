@@ -1,7 +1,8 @@
 # A navigated iframe gets a new window, even from its initial about:blank
 
 HTML keeps the initial about:blank document's `Window` when a navigation replaces it with a same-origin document.
-Here every navigation makes a new realm, and the old one is detached, so `contentWindow` is a different object after the iframe's `load`.
+Here every navigation makes a new realm, and the old one is detached, so a script that kept the old window's global (its own `globalThis`, or a function of it) keeps a detached window.
 A reused realm would need the host to swap its tree under bindings that keep wrappers by node, whose node IDs a new tree reuses.
-Rejected for now: reusing the realm; a `WindowProxy` that stays the same object across navigations would be the place to fix the difference.
+Rejected for now: reusing the realm.
+Scripts reach a frame's window through its `WindowProxy` (#2330; see "An iframe's WindowProxy is a JavaScript Proxy"), so `contentWindow` stays the same object across the navigation all the same.
 A navigation to about:blank after the first insertion loads nothing and fires no `load`.

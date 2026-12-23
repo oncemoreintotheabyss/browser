@@ -1,15 +1,16 @@
 import JavaScriptCore
 
-/// The global object's names for itself, as `Window` has them.
+/// The global object's names for itself, as `Window` has them: `window`, the global itself
+/// or, for an iframe's window, its iframe's `WindowProxy`.
 ///
 /// https://html.spec.whatwg.org/multipage/nav-history-apis.html#the-window-object
 enum WindowGlobal {
-  static func install(in context: JSContext) {
+  static func install(in context: JSContext, window: JSValue) {
     let global: JSValue = context.globalObject
     // `window` is [LegacyUnforgeable] and read-only; `self` and `frames` are [Replaceable].
-    define("window", as: global, on: global, isWritable: false)
-    define("self", as: global, on: global, isWritable: true)
-    define("frames", as: global, on: global, isWritable: true)
+    define("window", as: window, on: global, isWritable: false)
+    define("self", as: window, on: global, isWritable: true)
+    define("frames", as: window, on: global, isWritable: true)
   }
 
   /// The global object's class, named `Window`. A global made with a class has the class's

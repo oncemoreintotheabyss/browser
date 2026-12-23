@@ -36,9 +36,12 @@ final class ChildWindows {
     self.console = console
   }
 
-  /// The global object of `element`'s window, if it has one.
+  /// Each iframe's `WindowProxy`, which stays the same object across its navigations.
+  private var proxies: [NodeID: JSValue] = [:]
+
+  /// The `WindowProxy` of `element`'s window, if it has one.
   func window(of element: NodeID) -> JSValue? {
-    windows[element]?.context.globalObject
+    windows[element] == nil ? nil : proxies[element]
   }
 
   /// How many of the document's iframes have a window.
@@ -50,7 +53,7 @@ final class ChildWindows {
   /// How many indexed properties the window has, which the bindings bring up to `count`.
   var indexedCount = 0
 
-  /// The global object of the window of the iframe at `index` in tree order, if there is one.
+  /// The `WindowProxy` of the window of the iframe at `index` in tree order, if there is one.
   ///
   /// https://html.spec.whatwg.org/multipage/nav-history-apis.html#accessing-other-browsing-contexts
   func window(at index: Int) -> JSValue? {
@@ -58,10 +61,11 @@ final class ChildWindows {
     return window(of: order[index])
   }
 
-  /// Gives each iframe connected to `host`'s document a window, and unloads and detaches the
-  /// windows of those no longer connected. Returns the iframes that got a window, in tree
+  /// Gives each iframe connected to `parent`'s document a window, and unloads and detaches
+  /// the windows of those no longer connected. Returns the iframes that got a window, in tree
   /// order.
-  func update(host: DocumentHost, parent: JSValue) -> [NodeID] {
+  func update(parent: DOMBindings) -> [NodeID] {
+    let host = parent.host
     guard mayHaveFrames, let document = host.document else { return [] }
     let connected = host.tree.dom.elements(
       withLocalName: "iframe", namespace: .htmlNamespace, in: document)
@@ -70,6 +74,7 @@ final class ChildWindows {
     let removed = windows.filter { !stillConnected.contains($0.key) }
     for element in removed.keys {
       windows[element] = nil
+      proxies[element] = nil
       navigations[element] = nil
     }
     // The unload listeners run before the window is detached, and may change the document.
@@ -80,7 +85,8 @@ final class ChildWindows {
     }
     let added = connected.filter { windows[$0] == nil }
     for element in added {
-      windows[element] = makeAboutBlankWindow(host: host, document: document, parent: parent)
+      windows[element] = makeAboutBlankWindow(
+        of: element, document: document, parent: parent)
     }
     return added
   }
@@ -97,6 +103,7 @@ final class ChildWindows {
     for realm in windows.values { realm.detach() }
     detached += windows.values
     windows = [:]
+    proxies = [:]
     order = []
     navigations = [:]
   }
@@ -119,19 +126,19 @@ final class ChildWindows {
     navigations[element] = nil
   }
 
-  /// Replaces `element`'s window with a new one whose host has `host`'s services and no
+  /// Replaces `element`'s window with a new one whose host has `parent`'s services and no
   /// document yet, for a navigation to put its document in, and unloads and detaches the one
-  /// it had (#2258).
+  /// it had (#2258). The iframe's `WindowProxy` forwards to the new window.
   ///
   /// https://html.spec.whatwg.org/multipage/browsing-the-web.html#unload-a-document-and-its-descendants
-  func replaceWindow(of element: NodeID, host: DocumentHost, parent: JSValue) -> FrameWindow {
+  func replaceWindow(of element: NodeID, parent: DOMBindings) -> FrameWindow {
     if let replaced = windows[element] {
       replaced.unload()
       replaced.detach()
       detached.append(replaced)
     }
-    let childHost = Self.childHost(of: host, tree: DocumentTree(), document: nil)
-    let realm = makeRealm(host: childHost, parent: parent)
+    let childHost = Self.childHost(of: parent.host, tree: DocumentTree(), document: nil)
+    let realm = makeRealm(of: element, host: childHost, parent: parent)
     windows[element] = realm
     return FrameWindow(realm: realm, host: childHost)
   }
@@ -141,23 +148,34 @@ final class ChildWindows {
   ///
   /// https://html.spec.whatwg.org/multipage/document-sequences.html#creating-a-new-browsing-context
   private func makeAboutBlankWindow(
-    host: DocumentHost,
+    of element: NodeID,
     document creator: NodeID,
-    parent: JSValue
+    parent: DOMBindings
   ) -> JavaScriptCoreRealm {
+    let host = parent.host
     var tree = DocumentTree()
     let document = tree.parseDocument("")
     tree.dom.setURL("about:blank", of: document)
     tree.dom.setOrigin(host.tree.dom.origin(of: creator), of: document)
     tree.dom.setAboutBaseURL(DOMBindings.baseURL(of: creator, in: host.tree.dom), of: document)
     return makeRealm(
-      host: Self.childHost(of: host, tree: tree, document: document), parent: parent)
+      of: element, host: Self.childHost(of: host, tree: tree, document: document),
+      parent: parent)
   }
 
-  private func makeRealm(host: DocumentHost, parent: JSValue) -> JavaScriptCoreRealm {
-    JavaScriptCoreRealm(
+  /// A window for `element`, made with its `WindowProxy`, which `parent` makes for the
+  /// iframe's first window.
+  private func makeRealm(
+    of element: NodeID,
+    host: DocumentHost,
+    parent: DOMBindings
+  ) -> JavaScriptCoreRealm {
+    let proxy =
+      proxies[element] ?? parent.shared.invokeMethod("makeWindowProxy", withArguments: [])
+    proxies[element] = proxy
+    return JavaScriptCoreRealm(
       contextGroup: contextGroup, agent: agent, console: console, document: host,
-      parent: parent)
+      parent: parent.window, windowProxy: proxy)
   }
 
   /// A host for a child window's document, with the services of its parent's host.

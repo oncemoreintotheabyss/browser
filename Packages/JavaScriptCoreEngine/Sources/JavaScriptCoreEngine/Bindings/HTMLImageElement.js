@@ -1,7 +1,7 @@
 // HTMLImageElement: its reflected attributes, and "update the image data", which fetches the
 // image its `src`, its `srcset`, or its `picture`'s `source` names through the page's Fetch
-// (DOMBindings+Images.swift) and fires `load` or `error` at it. Nothing decodes the image: an
-// answer that is not a network error loads, and the element has no size.
+// (DOMBindings+Images.swift), decoded by the page's image decoder, and fires `load` or `error`
+// at it. Without a decoder, an answer that is not a network error loads, with no size.
 // https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element
 (function (native, bindings) {
   "use strict";
@@ -71,8 +71,22 @@
   // Each image's latest update: an update that a later one has overtaken does nothing more.
   const updates = new WeakMap();
 
+  // Each image's current request, once its update has an answer: whether it is completely
+  // available, and its natural width and height. An image with none is unavailable.
+  // https://html.spec.whatwg.org/multipage/images.html#image-request
+  const currentRequests = new WeakMap();
+
+  // The value of a dimension attribute as the rules for parsing non-negative integers give
+  // it, or null when it is missing or not one.
+  // https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#rules-for-parsing-non-negative-integers
+  function dimensionAttribute(image, name) {
+    const match = /^[\t\n\f\r ]*\+?([0-9]+)/.exec(image.getAttribute(name) ?? "");
+    return match === null ? null : Number(match[1]);
+  }
+
   // "Update the image data", after a stable state, approximated by a microtask: the request
-  // its CORS settings and referrer policy describe, then `load` or `error`.
+  // its CORS settings and referrer policy describe, then `load` or `error`. An image is in
+  // `updates` until its update ends.
   // https://html.spec.whatwg.org/multipage/images.html#update-the-image-data
   function updateImageData(image) {
     const update = {};
@@ -80,7 +94,10 @@
     queueMicrotask(() => {
       if (updates.get(image) !== update) return;
       const written = selectedSource(image);
-      if (written === null) return;
+      if (written === null) {
+        updates.delete(image);
+        return;
+      }
       const url = native.parseURL(written, native.documentBaseURL())[0];
       const setting = corsSetting(image.getAttribute("crossorigin"));
       const fields = [
@@ -89,11 +106,18 @@
         setting === "anonymous" ? "same-origin" : "include",
         image.referrerPolicy ?? ""
       ];
-      const started = url !== undefined && native.fetchImage(fields, (loaded) => {
-        if (updates.get(image) === update) fire(image, loaded ? "load" : "error");
+      const started = url !== undefined && native.fetchImage(fields, (loaded, width, height) => {
+        if (updates.get(image) !== update) return;
+        updates.delete(image);
+        currentRequests.set(image, loaded ? { width, height } : { width: 0, height: 0 });
+        fire(image, loaded ? "load" : "error");
       });
-      if (url === undefined) fire(image, "error");
-      else if (!started) updates.delete(image);
+      if (started) return;
+      updates.delete(image);
+      if (url === undefined) {
+        currentRequests.set(image, { width: 0, height: 0 });
+        fire(image, "error");
+      }
     });
   }
 
@@ -154,6 +178,25 @@
       return policies.includes(value) ? value : "";
     }
     set referrerPolicy(value) { this.setAttribute("referrerpolicy", String(value)); }
+
+    // The natural size of the current request's image, 0 while it has none.
+    // https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-naturalwidth
+    get naturalWidth() { return currentRequests.get(this)?.width ?? 0; }
+    get naturalHeight() { return currentRequests.get(this)?.height ?? 0; }
+
+    // With no layout, the rendered size is the dimension attribute, or else the natural size.
+    // https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-width
+    get width() { return dimensionAttribute(this, "width") ?? this.naturalWidth; }
+    set width(value) { this.setAttribute("width", String(value >>> 0)); }
+    get height() { return dimensionAttribute(this, "height") ?? this.naturalHeight; }
+    set height(value) { this.setAttribute("height", String(value >>> 0)); }
+
+    // True when it has no source, or its update has ended, loaded or broken.
+    // https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-complete
+    get complete() {
+      if (selectedSource(this) === null) return true;
+      return !updates.has(this) && currentRequests.has(this);
+    }
   }
   bindings.expose("HTMLImageElement", HTMLImageElement);
 

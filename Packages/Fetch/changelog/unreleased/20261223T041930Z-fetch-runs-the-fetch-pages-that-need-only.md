@@ -1,0 +1,1 @@
+- Fetch runs the fetch/ pages that need only iframes: api/cors/sandboxed-iframe.html, cross-origin-resource-policy/iframe-loads.html, and data-urls/navigate.window.js.

@@ -127,6 +127,17 @@ public struct Request: Sendable {
     set { urlList[urlList.count - 1] = newValue }
   }
 
+  /// Whether the current URL is a `blob:` URL with a blob URL entry, whose origin is the
+  /// entry's environment's rather than the one its path names. Each document resolves blob
+  /// URLs only against its own store, so that environment is the request's client and the
+  /// URL is same origin with the request, even when the origin is opaque.
+  ///
+  /// https://url.spec.whatwg.org/#concept-url-origin
+  var namesOwnBlob: Bool {
+    guard case .origin = origin else { return false }
+    return urlList.count == 1 && currentURL.scheme == "blob" && blobURLEntry != nil
+  }
+
   /// HTTP-network fetch's "forceNewConnection", set when a 421 is fetched again: the network
   /// must not send it on a connection it already has. Internal, a hint to
   /// `NetworkFrameworkHTTP` rather than part of the contract.

@@ -1,0 +1,1 @@
+- A blob: URL with a blob URL entry is same origin with its request, so an opaque-origin document can fetch the blobs it made.

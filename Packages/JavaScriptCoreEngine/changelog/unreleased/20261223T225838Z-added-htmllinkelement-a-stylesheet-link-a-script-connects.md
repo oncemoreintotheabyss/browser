@@ -1,0 +1,1 @@
+- Added HTMLLinkElement: a stylesheet link a script connects fetches its sheet as a style and fires load or error.

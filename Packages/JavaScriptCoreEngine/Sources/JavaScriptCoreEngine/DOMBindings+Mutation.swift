@@ -79,9 +79,11 @@ extension DOMBindings {
   }
 
   /// What follows every mutation that can connect or remove an element: the iframes' windows
-  /// are brought up to date, and the script elements it connected go to the page.
+  /// are brought up to date, the script elements it connected go to the page, and the links it
+  /// connected fetch their stylesheets.
   func treeDidChange() {
     updateFrames()
     updateScripts()
+    updateStyleSheetLinks()
   }
 }

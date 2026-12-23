@@ -1,0 +1,1 @@
+- subresource-integrity.html's style cases that expect a stylesheet to fail now pass, as an inserted link loads its sheet.

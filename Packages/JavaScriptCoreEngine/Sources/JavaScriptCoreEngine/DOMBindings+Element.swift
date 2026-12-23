@@ -39,6 +39,7 @@ extension DOMBindings {
       self.frameAttributeChanged(arguments.string(1), of: element, isRemoval: false)
       self.imageAttributeChanged(arguments.string(1), of: element)
       self.mediaAttributeChanged(arguments.string(1), of: element)
+      self.linkAttributeChanged(arguments.string(1), of: element)
       return .nothing
     }
     define("removeAttribute") { [unowned self] arguments in
@@ -46,6 +47,7 @@ extension DOMBindings {
       if self.host.tree.dom.removeAttribute(arguments.string(1), from: element) != nil {
         self.frameAttributeChanged(arguments.string(1), of: element, isRemoval: true)
         self.imageAttributeChanged(arguments.string(1), of: element)
+        self.linkAttributeChanged(arguments.string(1), of: element)
       }
       return .nothing
     }

@@ -1,0 +1,1 @@
+- Added ImageDecoding, a DocumentHost's images, which decodes what img elements fetch.

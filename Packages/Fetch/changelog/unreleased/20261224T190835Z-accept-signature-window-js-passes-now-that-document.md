@@ -1,0 +1,1 @@
+- accept-signature.window.js passes now that document.currentScript exists.

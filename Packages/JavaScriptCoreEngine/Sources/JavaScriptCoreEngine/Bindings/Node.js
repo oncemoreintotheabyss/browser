@@ -42,8 +42,20 @@
     NOTATION_NODE: 12
   };
 
+  // https://dom.spec.whatwg.org/#dom-node-document_position_disconnected
+  const documentPositions = {
+    DOCUMENT_POSITION_DISCONNECTED: 0x01,
+    DOCUMENT_POSITION_PRECEDING: 0x02,
+    DOCUMENT_POSITION_FOLLOWING: 0x04,
+    DOCUMENT_POSITION_CONTAINS: 0x08,
+    DOCUMENT_POSITION_CONTAINED_BY: 0x10,
+    DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC: 0x20
+  };
+
   const node = (object) => bindings.handle(object);
   const wrap = bindings.wrap;
+  // A `DOMString?` argument: null and undefined are null.
+  const stringOrNull = (value) => value === null || value === undefined ? null : String(value);
 
   class Node extends bindings.interfaces.EventTarget {
     constructor() { bindings.illegalConstructor(); }
@@ -87,6 +99,22 @@
       return current;
     }
     isSameNode(other) { return this === other; }
+    // https://dom.spec.whatwg.org/#dom-node-comparedocumentposition
+    compareDocumentPosition(other) {
+      return native.compareDocumentPosition(node(this), node(other));
+    }
+    // https://dom.spec.whatwg.org/#dom-node-isequalnode
+    isEqualNode(other) {
+      return other === null || other === undefined ? false : native.isEqualNode(node(this), node(other));
+    }
+    // https://dom.spec.whatwg.org/#dom-node-lookupprefix
+    lookupPrefix(namespace) { return native.lookupPrefix(node(this), stringOrNull(namespace)); }
+    // https://dom.spec.whatwg.org/#dom-node-lookupnamespaceuri
+    lookupNamespaceURI(prefix) { return native.lookupNamespaceURI(node(this), stringOrNull(prefix)); }
+    // https://dom.spec.whatwg.org/#dom-node-isdefaultnamespace
+    isDefaultNamespace(namespace) {
+      return native.isDefaultNamespace(node(this), stringOrNull(namespace));
+    }
     cloneNode(subtree = false) { return wrap(native.cloneNode(node(this), Boolean(subtree))); }
     appendChild(child) { return wrap(native.insertBefore(node(this), node(child), null)); }
     insertBefore(child, reference) {
@@ -98,7 +126,7 @@
     }
   }
 
-  for (const [name, value] of Object.entries(nodeTypes)) {
+  for (const [name, value] of Object.entries({ ...nodeTypes, ...documentPositions })) {
     Object.defineProperty(Node, name, { value, enumerable: true });
     Object.defineProperty(Node.prototype, name, { value, enumerable: true });
   }

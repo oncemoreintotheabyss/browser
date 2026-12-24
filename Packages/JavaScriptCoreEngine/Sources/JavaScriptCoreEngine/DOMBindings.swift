@@ -163,6 +163,7 @@ final class DOMBindings {
   /// Defines the native functions, then runs the binding scripts.
   func install() {
     installTreeFunctions()
+    installNodeComparisonFunctions()
     installElementFunctions()
     installQueryFunctions()
     installMutationFunctions()

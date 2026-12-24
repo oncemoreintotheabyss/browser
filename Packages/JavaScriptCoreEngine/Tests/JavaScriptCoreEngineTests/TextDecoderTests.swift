@@ -18,6 +18,13 @@ import Testing
     )
   }
 
+  @Test func anInputDetachedWhileItsOptionsAreConvertedDecodesAsEmpty() throws {
+    let page = DocumentPage("bindings.html", encodings: PageEncodings())
+    try page.run("text-decoder-detached.js")
+
+    #expect(page.messages == ["\"\"", "\"\""])
+  }
+
   @Test func withoutTextEncodingsThereIsNoTextDecoderClass() throws {
     let page = DocumentPage("bindings.html", encodings: nil)
     try page.run("no-text-decoder.js")

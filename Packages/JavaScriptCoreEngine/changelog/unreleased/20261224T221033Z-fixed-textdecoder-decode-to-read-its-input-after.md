@@ -1,0 +1,1 @@
+- Fixed TextDecoder.decode() to read its input after converting its options.

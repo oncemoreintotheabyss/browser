@@ -26,15 +26,23 @@
 
   // The bytes of an AllowSharedBufferSource, copied.
   // https://webidl.spec.whatwg.org/#AllowSharedBufferSource
+  // Converts `input` to an `AllowSharedBufferSource`, which only checks its type: its bytes are
+  // read later, after the other arguments, by `bufferSourceBytes()`.
+  function checkBufferSource(input) {
+    if (ArrayBuffer.isView(input)) return input;
+    const tag = Object.prototype.toString.call(input);
+    if (tag === "[object ArrayBuffer]" || tag === "[object SharedArrayBuffer]") return input;
+    throw new TypeError("The input must be an ArrayBuffer or a view of one");
+  }
+
+  // A copy of the bytes a buffer source holds: none once its buffer is detached.
+  // https://webidl.spec.whatwg.org/#dfn-get-buffer-source-copy
   function bufferSourceBytes(input) {
+    if (input.byteLength === 0) return new Uint8Array(0);
     if (ArrayBuffer.isView(input)) {
       return new Uint8Array(input.buffer, input.byteOffset, input.byteLength).slice();
     }
-    const tag = Object.prototype.toString.call(input);
-    if (tag === "[object ArrayBuffer]" || tag === "[object SharedArrayBuffer]") {
-      return new Uint8Array(input).slice();
-    }
-    throw new TypeError("The input must be an ArrayBuffer or a view of one");
+    return new Uint8Array(input).slice();
   }
 
   class TextDecoder {
@@ -57,8 +65,11 @@
     // https://encoding.spec.whatwg.org/#dom-textdecoder-decode
     decode(input = undefined, options = undefined) {
       const { decoder } = state(this);
-      const bytes = input === undefined ? new Uint8Array(0) : bufferSourceBytes(input);
+      // Web IDL converts every argument before the method runs, so a getter in `options` may
+      // detach the input's buffer before its bytes are read.
+      const source = input === undefined ? new Uint8Array(0) : checkBufferSource(input);
       const stream = Boolean(dictionary(options).stream);
+      const bytes = bufferSourceBytes(source);
       const text = native.decodeText(decoder, bindings.toByteString(bytes), stream);
       if (text === null) throw new TypeError("The encoded data is not valid");
       return text;

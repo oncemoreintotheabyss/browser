@@ -15,7 +15,7 @@ import Testing
 /// expected ones are rounded to six decimals and ours come out of the same
 /// conversions in another order.
 struct ColorFileTests {
-  static let suite = Fixtures.packageFolder.appending(path: "Suites/css-parsing-tests")
+  static let suite = ConformanceRatchet.folders.suites.appending(path: "css-parsing-tests")
 
   static let files = [
     "color_function_4.json",

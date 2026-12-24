@@ -60,12 +60,24 @@ let package = Package(
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
+    // Unit tests: `swift test --filter StyleTests` is the fast loop.
     .testTarget(
       name: "StyleTests",
       dependencies: [
+        "CSSParser", "DocumentParser", "DOM", "Selectors", "Style", "StyleOutput", "StyleTool",
+        "Typesetting",
+      ],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    // The conformance ratchets, and what only they depend on.
+    .testTarget(
+      name: "StyleConformanceTests",
+      dependencies: [
         "ConformanceRunner", "CSSParser", "DocumentParser", "DOM", "Infra", "JavaScriptCoreEngine",
-        "ScriptEngineInterface", "Selectors", "Style", "StyleOutput", "StyleTool", "Typesetting",
-        "WPTSubtests", "WPTTestharness",
+        "ScriptEngineInterface", "Selectors", "Style", "StyleOutput", "WPTSubtests",
+        "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

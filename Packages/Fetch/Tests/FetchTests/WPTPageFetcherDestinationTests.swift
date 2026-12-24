@@ -3,6 +3,8 @@ import ScriptEngineInterface
 import Testing
 import WPTPageFetching
 
+@testable import FetchTestSupport
+
 /// A test page's request goes out with the destination the page gave it, which wptserve sees
 /// as `Sec-Fetch-Dest` (#2365).
 @MainActor

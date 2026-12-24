@@ -1,6 +1,7 @@
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// One scenario of a generated referrer-policy file, at the request level: the subresource's
 /// request from the top-level page, with the page's policy as its policy container's and the

@@ -2,6 +2,7 @@ import CryptoKit
 import Testing
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// web-platform-tests' `fetch/content-encoding/` files that call `fetch()`, ported from their
 /// scripts at commit 81d7e265a21b36ca4e752e6359d2024d8fffba78: for `gzip`, `br`, and `zstd`,

@@ -2,6 +2,7 @@ import WPTPageFetching
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// What a ported web-platform-tests page does when its script calls `fetch()`: requests from
 /// the page's origin with the page as referrer, mode "cors" unless the test says otherwise,

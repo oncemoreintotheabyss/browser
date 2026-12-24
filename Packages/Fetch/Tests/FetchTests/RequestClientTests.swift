@@ -2,6 +2,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// A request's origin, referrer, and referrer policy "client" come from its client: "populate
 /// request from client", main fetch step 8, and "determine request's referrer".

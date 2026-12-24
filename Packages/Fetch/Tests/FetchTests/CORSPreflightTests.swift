@@ -3,6 +3,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// The CORS-preflight fetch (https://fetch.spec.whatwg.org/#cors-preflight-fetch) and the
 /// CORS-preflight cache, against `WPTPreflight`.

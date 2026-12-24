@@ -3,6 +3,7 @@ import WebSecurity
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// Main fetch's Content Security Policy steps: 4 (report-only violations), 7 (block the
 /// request, on every redirect), and 20 (block the response).

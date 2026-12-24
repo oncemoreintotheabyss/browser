@@ -2,6 +2,7 @@ import MIMESniffing
 import Testing
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// The parts of opaque-response blocking that need no server; `WPTOpaqueResponseBlockingTests`
 /// runs the whole check against wptserve.

@@ -3,6 +3,7 @@ import Testing
 import WPTPageFetching
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// web-platform-tests' generated `fetch/metadata/generated/fetch.sub.html` and
 /// `fetch.https.sub.html` at commit 81d7e265a21b36ca4e752e6359d2024d8fffba78, which call only

@@ -6,6 +6,7 @@ import WPTPageFetching
 import WPTTestharness
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// web-platform-tests' `mimesniff/mime-types/parsing.any.js`, run whole through
 /// `WPTTestharness` (#1022): it fetches its two data files from wptserve (`WPTPageFetcher`),

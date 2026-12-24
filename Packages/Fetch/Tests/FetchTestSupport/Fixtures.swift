@@ -7,7 +7,6 @@ enum Fixtures {
     .deletingLastPathComponent()
     .deletingLastPathComponent()
     .deletingLastPathComponent()
-    .deletingLastPathComponent()
 
   /// `Tests/Fixtures`.
   static let root = package.appending(path: "Tests/Fixtures")

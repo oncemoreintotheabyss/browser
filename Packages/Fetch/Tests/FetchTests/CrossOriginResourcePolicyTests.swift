@@ -2,6 +2,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// The cross-origin resource policy check
 /// (https://fetch.spec.whatwg.org/#cross-origin-resource-policy-check) on "no-cors" responses,

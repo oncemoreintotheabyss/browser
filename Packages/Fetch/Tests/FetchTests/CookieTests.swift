@@ -3,6 +3,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 @Suite struct CookieTests {
   static func web(_ name: String) -> WebURL { WebURL("https://fixture.test/\(name)")! }

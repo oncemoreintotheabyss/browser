@@ -2,6 +2,7 @@ import Foundation
 import Testing
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// `fetch/content-length/parsing.window.js` at commit 81d7e265a21b36ca4e752e6359d2024d8fffba78,
 /// over its data, `resources/content-lengths.json`. For each input, `resources/content-length.py`

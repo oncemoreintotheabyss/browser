@@ -3,6 +3,7 @@ import WebSecurity
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// Main fetch step 5: upgrade-insecure-requests, and its `Upgrade-Insecure-Requests` header.
 @Suite struct UpgradeInsecureRequestsTests {

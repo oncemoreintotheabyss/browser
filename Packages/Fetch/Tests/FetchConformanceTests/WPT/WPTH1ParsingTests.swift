@@ -2,6 +2,7 @@ import Foundation
 import Testing
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// `fetch/h1-parsing` at commit 81d7e265a21b36ca4e752e6359d2024d8fffba78. Each test has a
 /// server write a response by hand and close the connection: an `.asis` file served as it is,

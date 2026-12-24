@@ -1,6 +1,7 @@
 import Testing
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// A stored part of a resource offered to a request for all of it: Fetch asks for the rest,
 /// with `If-Range`, and the cache combines the two.

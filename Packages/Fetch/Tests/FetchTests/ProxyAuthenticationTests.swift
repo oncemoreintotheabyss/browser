@@ -2,6 +2,7 @@ import Synchronization
 import Testing
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// A forward proxy that answers 407 Proxy Authentication Required gets the request again with
 /// `Proxy-Authorization`, with credentials from the provider Fetch is given (Fetch,

@@ -3,6 +3,7 @@ import Testing
 import WPTPageFetching
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// `fetch/nosniff/parsing-nosniff.window.js` at commit 81d7e265a21b36ca4e752e6359d2024d8fffba78,
 /// over its data, `resources/x-content-type-options.json`. Each case loads wptserve's

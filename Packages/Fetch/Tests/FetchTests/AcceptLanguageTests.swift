@@ -2,6 +2,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 @Suite struct AcceptLanguageTests {
   static let url = WebURL("https://fixture.test/script")!

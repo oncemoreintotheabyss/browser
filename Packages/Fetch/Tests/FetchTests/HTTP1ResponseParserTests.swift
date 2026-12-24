@@ -1,6 +1,7 @@
 import Testing
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// RFC 9112's message parsing and framing, over recorded byte streams split at every boundary.
 @Suite struct HTTP1ResponseParserTests {

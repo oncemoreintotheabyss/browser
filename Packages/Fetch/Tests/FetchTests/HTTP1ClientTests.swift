@@ -2,6 +2,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// The HTTP/1.1 client over a scripted server: requests written, responses read, failures
 /// as network errors.

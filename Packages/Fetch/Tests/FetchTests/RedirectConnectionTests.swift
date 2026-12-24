@@ -2,6 +2,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// A redirect's body is read to its end before the redirect is followed, so its connection is
 /// free for the next request instead of held until the whole chain returns.

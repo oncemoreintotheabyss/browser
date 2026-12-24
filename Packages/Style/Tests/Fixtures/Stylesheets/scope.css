@@ -1,0 +1,35 @@
+/* CSS Cascading and Inheritance 6, section 2.5: @scope rules. */
+@scope (.card) to (.content) {
+  img { border: 1px solid; }
+  :scope > p { margin: 0; }
+  > h2 { color: green; }
+  & .title { color: blue; }
+  color: black;
+}
+
+@scope (.outer) {
+  @scope (.inner) {
+    span { color: red; }
+  }
+}
+
+@scope (.a, .b) to (:scope > .c) {
+  .x { color: green; }
+}
+
+.parent {
+  @scope (.child) {
+    em { color: green; }
+  }
+}
+
+/* A scope-start that is not a valid selector list drops the rule. */
+@scope (::-unknown-pseudo) {
+  p { color: red; }
+}
+
+/* An implicit scope needs the stylesheet's owner node, which a
+   stylesheet does not have here: dropped for now. */
+@scope {
+  p { color: red; }
+}

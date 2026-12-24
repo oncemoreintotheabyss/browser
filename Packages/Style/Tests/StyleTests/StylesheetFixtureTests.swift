@@ -4,8 +4,8 @@ import Testing
 /// What stylesheets read to: `Tests/Fixtures/Stylesheets/`. Each
 /// `<name>.css` is a stylesheet and `<name>.parsed` lists its items in
 /// order: layers named by `@layer`, and style rules with their selectors,
-/// layer, whether their media conditions match an 800 by 600 viewport, and
-/// declarations; then the `@import` rules.
+/// layer, `@scope` ranges, whether their media conditions match an 800 by
+/// 600 viewport, and declarations; then the `@import` rules.
 ///
 /// To record the `.parsed` file of a new fixture, run
 /// `STYLE_RECORD_FIXTURES=1 script/test`, then read the result.
@@ -23,6 +23,7 @@ struct StylesheetFixtureTests {
       case .styleRule(let rule):
         var line = "rule \(rule.selectors.serialization)"
         if let layer = rule.layer { line += " layer(\(Self.describe(layer)))" }
+        for scope in rule.scopes { line += " \(Self.describe(scope))" }
         output += line + Self.describe(rule.conditions) + "\n"
         for declaration in rule.declarations {
           let value = ValueDescription.declared(declaration.declaration.value)
@@ -45,6 +46,11 @@ struct StylesheetFixtureTests {
       case .named(let name): name
       }
     }.joined(separator: ".")
+  }
+
+  static func describe(_ scope: ScopeRange) -> String {
+    let end = scope.end.map { " to (\($0.serialization))" } ?? ""
+    return "scope(\(scope.start.serialization))\(end)"
   }
 
   static func describe(_ conditions: [MediaQueryList]) -> String {

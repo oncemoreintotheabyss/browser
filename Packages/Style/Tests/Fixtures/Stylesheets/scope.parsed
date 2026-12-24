@@ -1,0 +1,31 @@
+rule :is(:where(:scope)) img scope(.card) to (:is(:where(:scope)) .content)
+  border-top-width: 1px
+  border-top-style: solid
+  border-top-color: initial
+  border-right-width: 1px
+  border-right-style: solid
+  border-right-color: initial
+  border-bottom-width: 1px
+  border-bottom-style: solid
+  border-bottom-color: initial
+  border-left-width: 1px
+  border-left-style: solid
+  border-left-color: initial
+rule :scope > p scope(.card) to (:is(:where(:scope)) .content)
+  margin-top: 0px
+  margin-right: 0px
+  margin-bottom: 0px
+  margin-left: 0px
+rule :is(:where(:scope)) > h2 scope(.card) to (:is(:where(:scope)) .content)
+  color: rgba(0, 128, 0, 1)
+rule :is(:where(:scope)) .title scope(.card) to (:is(:where(:scope)) .content)
+  color: rgba(0, 0, 255, 1)
+rule :where(:scope) scope(.card) to (:is(:where(:scope)) .content)
+  color: rgba(0, 0, 0, 1)
+rule :is(:where(:scope)) span scope(.outer) scope(:is(:where(:scope)) .inner)
+  color: rgba(255, 0, 0, 1)
+rule :is(:where(:scope)) .x scope(.a, .b) to (:scope > .c)
+  color: rgba(0, 128, 0, 1)
+rule .parent
+rule :is(:where(:scope)) em scope(:is(.parent) .child)
+  color: rgba(0, 128, 0, 1)

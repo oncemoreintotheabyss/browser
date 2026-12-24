@@ -13,6 +13,9 @@ extension RuleSet {
   struct MatchedRule: Hashable {
     var rule: Int
     var specificity: SelectorSpecificity
+    /// The generations between the element and its scoping root, or
+    /// `Int.max` for a rule outside `@scope`.
+    var scopeProximity = Int.max
   }
 
   /// The rules whose selectors match `element`, or its `pseudoElement`,
@@ -29,6 +32,18 @@ extension RuleSet {
     func consider(_ bucket: [Entry]?) {
       for entry in bucket ?? [] where entry.pseudoElement == pseudoElement {
         guard filter.mayContainAll(entry.ancestorHashes) else { continue }
+        let scopes = rules[entry.rule].scopes
+        if !scopes.isEmpty {
+          let proximity = Self.scopeProximity(
+            of: entry.selector, element, isOriginating: pseudoElement != nil,
+            scopes: scopes[...], matcher: matcher)
+          if let proximity {
+            entries.append(
+              MatchedRule(
+                rule: entry.rule, specificity: entry.specificity, scopeProximity: proximity))
+          }
+          continue
+        }
         let isMatch =
           pseudoElement == nil
           ? matcher.matches(entry.selector, element)
@@ -75,6 +90,7 @@ extension RuleSet {
           layer: CascadePriority.layer(
             rank: rule.layer, count: rule.layerCount, isImportant: declaration.isImportant),
           specificity: match.specificity,
+          scopeProximity: match.scopeProximity,
           order: rule.order
         )
         result.append(

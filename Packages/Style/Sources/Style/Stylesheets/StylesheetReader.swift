@@ -12,15 +12,16 @@ import Selectors
 ///   selectors after it, when it comes before every other rule but
 ///   `@charset`, `@import`, and `@layer` statements.
 /// - `@import`: kept in `imports` for a loader, when it comes first.
+/// - `@scope`: its rules carry the scope (see `readScope`).
 /// - Everything else (`@font-face`, `@keyframes`, `@page`, `@container`,
-///   `@scope`, unknown at-rules): dropped with its contents.
+///   unknown at-rules): dropped with its contents.
 struct StylesheetReader {
   private(set) var items: [StylesheetItem] = []
   private(set) var imports: [ImportRule] = []
-  private var namespaces = SelectorNamespaces()
+  private(set) var namespaces = SelectorNamespaces()
   /// The stylesheet's text, which the component values' source ranges
   /// point into, so that forgiven selectors keep their text.
-  private let text: String?
+  let text: String?
   private var anonymousLayerCount = 0
   /// Whether a rule has been seen that ends the prologue where `@import`
   /// and `@namespace` are allowed.
@@ -47,6 +48,11 @@ struct StylesheetReader {
     var conditions: [MediaQueryList] = []
     /// The enclosing style rule's resolved selectors, for nested rules.
     var parentSelectors: SelectorList?
+    /// The `@scope` rules the rules sit in, outermost first.
+    var scopes: [ScopeRange] = []
+    /// Whether the rules are directly in an `@scope` rule, where their
+    /// selectors are scoped selectors.
+    var isScopeBody = false
   }
 
   mutating func read(_ rules: [CSSRule]) {
@@ -74,7 +80,9 @@ struct StylesheetReader {
   private mutating func readStyleRule(_ rule: CSSQualifiedRule, in context: Context) {
     let parser = SelectorParser(namespaces: namespaces, source: text)
     let selectors: SelectorList?
-    if let parent = context.parentSelectors {
+    if context.isScopeBody {
+      selectors = scopedSelectors(rule.prelude)
+    } else if let parent = context.parentSelectors {
       selectors = parser.parseNestedSelectorList(rule.prelude)?.replacingNestingSelector(
         with: parent)
     } else {
@@ -86,6 +94,7 @@ struct StylesheetReader {
     appendRule(selectors, Self.declarations(rule.declarations), in: context)
     var nested = context
     nested.parentSelectors = selectors
+    nested.isScopeBody = false
     read(rule.childRules, in: nested)
   }
 
@@ -98,7 +107,8 @@ struct StylesheetReader {
       selectors: selectors,
       declarations: declarations,
       layer: context.layer,
-      conditions: context.conditions
+      conditions: context.conditions,
+      scopes: context.scopes
     )
     items.append(.styleRule(rule))
   }
@@ -153,6 +163,8 @@ struct StylesheetReader {
       if SupportsCondition.evaluate(rule.prelude, namespaces: namespaces) == true {
         read(children, in: context)
       }
+    case "scope":
+      readScope(rule, children: children, in: context)
     default:
       break
     }

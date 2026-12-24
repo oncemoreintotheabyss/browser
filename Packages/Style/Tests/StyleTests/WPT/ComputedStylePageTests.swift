@@ -13,8 +13,7 @@ import WPTTestharness
 ///
 /// A file is listed when the page runs and some of its subtests pass for what they check.
 /// Files whose subtests would pass only because a feature is missing (a custom property or
-/// an unsupported function reading as empty, an `@scope` rule that never applies) are left
-/// for when the feature lands.
+/// an unsupported function reading as empty) are left for when the feature lands.
 struct ComputedStylePageTests {
   static let files: [String] = [
     "css/css-cascade/duplicate-stylesheets.html",
@@ -35,6 +34,12 @@ struct ComputedStylePageTests {
     "css/css-cascade/revert-val-004.html",
     "css/css-cascade/revert-val-005.html",
     "css/css-cascade/revert-val-011.html",
+    "css/css-cascade/scope-deep.html",
+    "css/css-cascade/scope-layer.html",
+    "css/css-cascade/scope-media.html",
+    "css/css-cascade/scope-overlapping-has.html",
+    "css/css-cascade/scope-specificity.html",
+    "css/css-cascade/scope-supports.html",
     "css/css-color/color-initial-canvastext.html",
     "css/css-color/color-mix-missing-components.html",
     "css/css-color/color-mix-variadic-computed-integration.html",

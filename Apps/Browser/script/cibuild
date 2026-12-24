@@ -3,6 +3,12 @@
 set -e
 cd "$(dirname "$0")/.."
 
+# Builds share this Mac's build slots with every agent and local run: run
+# again holding one, unless this run already does or is on CI.
+if [ -z "$LOCAL_RUN_SLOT" ] && [ -z "$CI" ]; then
+  exec ../../script/with-build-slot script/cibuild
+fi
+
 script/lint
 script/build
 

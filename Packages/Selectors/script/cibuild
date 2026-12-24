@@ -3,4 +3,5 @@ set -e
 cd "$(dirname "$0")/.."
 
 script/lint
-script/test
+# Builds share this Mac's build slots with every agent and local run.
+../../script/with-build-slot script/test

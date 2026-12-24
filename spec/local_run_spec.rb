@@ -142,5 +142,39 @@ RSpec.describe LocalRun do
 
       expect(run_aside.join(1)&.value).to eq(:ran)
     end
+
+    it 'says once that it is waiting while every slot is held' do
+      expect do
+        described_class.holding_a_slot(paths, wait: 0.01) do
+          described_class.holding_a_slot(paths, wait: 0.01) { run_aside.join(0.1) }
+        end
+        run_aside.join(1)
+      end.to output("Waiting: all 2 build slots are busy with other builds on this Mac.\n").to_stdout
+    end
+  end
+
+  describe '.within_slot' do
+    let(:paths) { Array.new(2) { File.join(directory, "local-run-#{it}.lock") } }
+    let(:directory) { Dir.mktmpdir }
+
+    after do
+      FileUtils.remove_entry(directory)
+      ENV.delete('LOCAL_RUN_SLOT')
+    end
+
+    it 'tells the commands it starts which slot it holds' do
+      slot = described_class.within_slot(paths) { ENV.fetch('LOCAL_RUN_SLOT', nil) }
+
+      expect(slot).to eq('0')
+    end
+
+    it 'runs in the slot of the run that started it, without taking another' do
+      ENV['LOCAL_RUN_SLOT'] = '1'
+      nested = described_class.holding_a_slot(paths, wait: 0.01) do
+        described_class.holding_a_slot(paths, wait: 0.01) { described_class.within_slot(paths) { it } }
+      end
+
+      expect(nested).to eq(1)
+    end
   end
 end

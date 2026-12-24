@@ -41,8 +41,17 @@ let package = Package(
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
+    // Unit tests: `swift test --filter JSInterpreterTests` is the fast loop.
     .testTarget(
       name: "JSInterpreterTests",
+      dependencies: ["JSInterpreter"],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    // The conformance ratchets, and what only they depend on.
+    .testTarget(
+      name: "JSInterpreterConformanceTests",
       dependencies: ["ConformanceRunner", "JSInterpreter", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

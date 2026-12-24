@@ -36,6 +36,31 @@ final class PageFetches: ResourceFetching {
     }
   }
 
+  /// The fetches `fetchInRequestOrder` sent whose answers are not yet queued, oldest first.
+  private var inRequestOrder: [HeldAnswer] = []
+
+  /// A fetch whose answer is queued only after the answers of every earlier fetch sent this
+  /// way, whichever the network answers first: popup windows' navigations, so a page that
+  /// counts its popups' messages sees them in the order it opened the popups, on every run.
+  func fetchInRequestOrder(
+    _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
+  ) {
+    let held = HeldAnswer(wait: startWaiting())
+    inRequestOrder.append(held)
+    fetcher.fetch(request) { [weak self] response in
+      held.deliver = { completion(response) }
+      self?.queueAnswersInRequestOrder()
+    }
+  }
+
+  /// Queues the held answers from the oldest up to the first that has not come.
+  private func queueAnswersInRequestOrder() {
+    while let held = inRequestOrder.first, let deliver = held.deliver {
+      inRequestOrder.removeFirst()
+      answered(held.wait, owner: nil, deliver: deliver)
+    }
+  }
+
   /// A synchronous request goes straight to the caller's fetcher: the page waits for it.
   func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
     fetcher.fetchSynchronously(request)

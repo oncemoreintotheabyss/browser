@@ -56,7 +56,10 @@ final class PageFrames: FrameLoading {
     let request = ResourceRequest(
       url: url, mode: "navigate", credentials: "include", destination: navigation.destination,
       client: navigation.client)
-    fetches.fetch(request) { [weak self] response in
+    // An auxiliary window's document loads in the order the windows were opened, so a page
+    // that counts its popups' messages sees the same order on every run.
+    let fetch = navigation.destination == "document" ? fetches.fetchInRequestOrder : fetches.fetch
+    fetch(request) { [weak self] response in
       let html = response.map { String(decoding: $0.body, as: UTF8.self) } ?? ""
       let location = response?.url ?? url
       let policies = (response?.headers ?? []).filter { $0.name.lowercased() == "referrer-policy" }

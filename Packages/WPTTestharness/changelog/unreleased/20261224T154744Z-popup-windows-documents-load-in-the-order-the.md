@@ -1,0 +1,1 @@
+- Popup windows' documents load in the order the page opened them, whichever answer comes first, so pages that count their popups' messages run the same way every time.

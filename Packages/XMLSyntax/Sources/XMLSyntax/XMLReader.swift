@@ -16,16 +16,29 @@ public struct XMLReader: Sendable {
   /// An error found before the first token, while decoding the document's bytes.
   private var decodingError: XMLSyntaxError?
 
-  public init(_ text: String, limits: XMLLimits = XMLLimits()) {
-    tokenizer = XMLTokenizer(text, limits: limits)
+  /// Reads a document's text. A document whose public identifier is one of the XHTML or MathML
+  /// ones gets `namedCharacterReferences`, as the HTML Standard says.
+  public init(
+    _ text: String,
+    limits: XMLLimits = XMLLimits(),
+    namedCharacterReferences: (any XMLNamedCharacterReferences)? = nil
+  ) {
+    tokenizer = XMLTokenizer(
+      text, limits: limits, namedCharacterReferences: namedCharacterReferences)
   }
 
   /// Reads a document's bytes, in the encoding its byte order mark or XML declaration names,
   /// or UTF-8. An error in decoding them is the first thing ``nextToken()`` throws.
-  public init(bytes: some Collection<UInt8>, limits: XMLLimits = XMLLimits()) {
+  public init(
+    bytes: some Collection<UInt8>,
+    limits: XMLLimits = XMLLimits(),
+    namedCharacterReferences: (any XMLNamedCharacterReferences)? = nil
+  ) {
     let decoder = XMLDocumentDecoder(bytes: Array(bytes))
     let decoded = Result { () throws(XMLSyntaxError) in try decoder.text() }
-    self.init((try? decoded.get()) ?? "", limits: limits)
+    self.init(
+      (try? decoded.get()) ?? "", limits: limits,
+      namedCharacterReferences: namedCharacterReferences)
     if case .failure(let error) = decoded { decodingError = error }
   }
 

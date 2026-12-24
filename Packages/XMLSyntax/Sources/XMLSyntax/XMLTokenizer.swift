@@ -29,9 +29,18 @@ public struct XMLTokenizer: Sendable {
   /// Bytes of the document read when the outermost expansion began.
   var inputReadBeforeExpansion = 0
 
-  public init(_ text: String, limits: XMLLimits = XMLLimits()) {
+  /// The HTML Standard's named character references, for a document whose public identifier
+  /// gets them.
+  let namedCharacterReferences: (any XMLNamedCharacterReferences)?
+
+  public init(
+    _ text: String,
+    limits: XMLLimits = XMLLimits(),
+    namedCharacterReferences: (any XMLNamedCharacterReferences)? = nil
+  ) {
     scanner = XMLScanner(text)
     self.limits = limits
+    self.namedCharacterReferences = namedCharacterReferences
   }
 
   /// The next token, ``XMLToken/endOfFile`` at the end, and `nil` after that.

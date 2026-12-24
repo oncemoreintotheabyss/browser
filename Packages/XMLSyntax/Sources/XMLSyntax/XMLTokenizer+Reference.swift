@@ -67,10 +67,20 @@ extension XMLTokenizer {
     ofEntity name: String, at start: XMLSourcePosition
   ) throws(XMLSyntaxError) -> XMLEntityDeclaration.Definition? {
     if let entity = definition.generalEntities[name] { return entity.definition }
+    if let characters = definition.externalCharacterReferences?.characters(named: name) {
+      return .replacementText(Self.characterReferences(to: characters))
+    }
     if definition.requiresDeclaredEntities(isStandalone: isStandalone) {
       throw error(.undeclaredEntity, at: start)
     }
     return nil
+  }
+
+  /// Replacement text that stands for `characters` literally, as a declaration such as
+  /// `<!ENTITY LT "&#38;#60;">` gives: a character reference for each, so that `<` and `&`
+  /// are text rather than markup.
+  private static func characterReferences(to characters: String) -> String {
+    characters.unicodeScalars.map { "&#x\(String($0.value, radix: 16));" }.joined()
   }
 
   /// Reads a character reference after `&#`: decimal digits, or `x` and hexadecimal digits,

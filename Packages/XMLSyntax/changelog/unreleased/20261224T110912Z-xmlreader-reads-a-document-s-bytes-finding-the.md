@@ -1,0 +1,1 @@
+- XMLReader reads a document's bytes, finding the encoding from its byte order mark and XML declaration and decoding through TextEncoding.

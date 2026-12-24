@@ -77,4 +77,11 @@ public enum XMLSyntaxErrorCode: String, Sendable {
   /// Text, an attribute value, a comment, a CDATA section, or a processing instruction longer
   /// than `XMLLimits.contentLength`.
   case contentTooLong = "content-too-long"
+  /// An encoding declaration that contradicts the bytes: a byte order mark of another
+  /// encoding, or UTF-16 declared in a document whose bytes are not UTF-16.
+  case encodingMismatch = "encoding-mismatch"
+  /// An encoding declaration naming an encoding the Encoding Standard does not define.
+  case unsupportedEncoding = "unsupported-encoding"
+  /// Bytes that are not legal in the document's encoding.
+  case invalidByteSequence = "invalid-byte-sequence"
 }

@@ -1,0 +1,25 @@
+#!/bin/sh
+# Run a command holding one of the build slots this Mac's builds share with
+# script/ci-local and script/backstop-main (LocalRun::SLOTS in
+# script/lib/local_run.rb), waiting, with a line saying so, while all are
+# busy. Memory bounds how many Swift builds can run at once, however many
+# agents are working. A package's script/cibuild runs its tests this way:
+#
+#   ../../script/with-build-slot script/test
+#
+# Inside a run that already holds a slot (script/ci-local testing a package)
+# the command runs in that slot, and on CI's runners, which have a machine
+# each and may not have the repo's Ruby, it runs straight away.
+set -e
+
+if [ "$#" -eq 0 ]; then
+  echo "usage: script/with-build-slot command [argument ...]" >&2
+  exit 64
+fi
+
+if [ -n "$CI" ] || [ -n "$LOCAL_RUN_SLOT" ]; then
+  exec "$@"
+fi
+
+exec ruby -r "$(cd "$(dirname "$0")" && pwd)/lib/local_run" \
+  -e 'LocalRun.exclusively(directory: Dir.pwd) { exit(system(*ARGV) ? 0 : 1) }' -- "$@"

@@ -79,16 +79,36 @@ module LocalRun
   def exclusively(directory:, &)
     common = capture('git', 'rev-parse', '--path-format=absolute', '--git-common-dir', directory:).chomp
     paths = Array.new(SLOTS) { File.join(common, "local-run-#{it}.lock") }
-    holding_a_slot(paths, &)
+    within_slot(paths, &)
+  end
+
+  # Runs the block holding one of the locks at `paths`, and tells the commands
+  # it starts which, in LOCAL_RUN_SLOT. A run that such a command starts, a
+  # package's script/cibuild under script/ci-local, say, runs in that slot
+  # instead of waiting for a second one, which could never come.
+  def within_slot(paths, &)
+    return yield Integer(ENV.fetch('LOCAL_RUN_SLOT')) if ENV.key?('LOCAL_RUN_SLOT')
+
+    holding_a_slot(paths) do |slot|
+      ENV['LOCAL_RUN_SLOT'] = slot.to_s
+      yield slot
+    ensure
+      ENV.delete('LOCAL_RUN_SLOT')
+    end
   end
 
   # Runs the block holding a lock on one of the files at `paths`, checking
-  # every `wait` seconds while all of them are held, and gives it the index of
-  # the one it holds. The lock goes when the block ends, or when the process
-  # does.
+  # every `wait` seconds while all of them are held, and saying so once, and
+  # gives it the index of the one it holds. The lock goes when the block ends,
+  # or when the process does.
   def holding_a_slot(paths, wait: 5)
     files = paths.map { File.open(it, File::RDWR | File::CREAT) }
-    sleep(wait) until (slot = files.index { it.flock(File::LOCK_EX | File::LOCK_NB) })
+    said = false
+    until (slot = files.index { it.flock(File::LOCK_EX | File::LOCK_NB) })
+      puts "Waiting: all #{paths.length} build slots are busy with other builds on this Mac." unless said
+      said = true
+      sleep(wait)
+    end
     yield slot
   ensure
     files&.each(&:close)

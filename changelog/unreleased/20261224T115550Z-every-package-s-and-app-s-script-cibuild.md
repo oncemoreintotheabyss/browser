@@ -1,0 +1,1 @@
+- Every package's and app's script/cibuild takes one of the build slots script/ci-local and script/backstop-main share, through script/with-build-slot.

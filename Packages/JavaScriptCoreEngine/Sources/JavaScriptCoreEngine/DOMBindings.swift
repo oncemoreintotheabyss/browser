@@ -52,6 +52,9 @@ final class DOMBindings {
   /// for scripts to prepare.
   var mayHaveInsertedScripts = false
 
+  /// The `script` element whose script is running, which `document.currentScript` names.
+  var currentScript: NodeID?
+
   /// The `link` elements connected to the document when the bindings last looked.
   var connectedLinks: Set<NodeID> = []
 
@@ -161,6 +164,7 @@ final class DOMBindings {
     installElementFunctions()
     installQueryFunctions()
     installMutationFunctions()
+    installScriptFunctions()
     installFrameFunctions()
     installAuxiliaryWindowFunctions()
     installImageFunctions()

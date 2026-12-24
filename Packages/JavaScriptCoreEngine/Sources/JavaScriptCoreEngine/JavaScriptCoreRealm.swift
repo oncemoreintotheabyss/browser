@@ -70,7 +70,9 @@ final class JavaScriptCoreRealm: ScriptRealm {
   /// it is thrown to the caller.
   func runClassicScript(_ script: ScriptSource) throws(ScriptError) {
     guard let bindings else { return try evaluate(script) }
-    try bindings.asEntry { () throws(ScriptError) in try evaluate(script) }
+    try bindings.asEntry { () throws(ScriptError) in
+      try bindings.running(script.element) { () throws(ScriptError) in try evaluate(script) }
+    }
   }
 
   private func evaluate(_ script: ScriptSource) throws(ScriptError) {

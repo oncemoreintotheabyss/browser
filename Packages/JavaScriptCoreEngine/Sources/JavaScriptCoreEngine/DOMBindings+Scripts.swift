@@ -7,6 +7,32 @@ import ScriptEngineInterface
 ///
 /// https://html.spec.whatwg.org/multipage/scripting.html#script-processing-model
 extension DOMBindings {
+  func installScriptFunctions() {
+    // `currentScript(document)`: the running script's element, when it is in that document.
+    define("currentScript") { [unowned self] arguments in
+      let dom = self.host.tree.dom
+      guard let element = self.currentScript, let document = arguments.node(0),
+        dom.nodeDocument(of: element) == document
+      else { return .node(nil) }
+      return .node(element)
+    }
+  }
+
+  /// Runs `body` with `element` as the current script, as "execute the script element" sets
+  /// `currentScript` for a classic script and then restores it; a script no element runs
+  /// leaves it as it was.
+  ///
+  /// https://html.spec.whatwg.org/multipage/scripting.html#execute-the-script-element
+  func running<Result, Failure: Error>(
+    _ element: NodeID?, _ body: () throws(Failure) -> Result
+  ) throws(Failure) -> Result {
+    guard let element else { return try body() }
+    let outer = currentScript
+    currentScript = element
+    defer { currentScript = outer }
+    return try body()
+  }
+
   /// Called when a script first meets a `script` element (its wrapper is made): from here on,
   /// mutations look for scripts to prepare. The scripts already in the document are the
   /// parser's, so they have already started.
@@ -47,7 +73,11 @@ extension DOMBindings {
   private func preparation(for element: NodeID) -> ScriptElementPreparation {
     ScriptElementPreparation(
       element: element, sourceURL: scriptSourceURL(of: element),
-      run: { [weak self] in self?.runsScript?($0) },
+      run: { [weak self] script in
+        var script = script
+        script.element = element
+        self?.runsScript?(script)
+      },
       finish: { [weak self] in self?.fireScriptEvent(at: element, loaded: $0) })
   }
 

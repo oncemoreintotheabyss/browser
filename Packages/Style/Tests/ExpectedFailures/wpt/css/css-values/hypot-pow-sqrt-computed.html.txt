@@ -1,6 +1,1 @@
-calc(1 / pow(-0, 1)) is calc(-infinity) as <number>
-calc(1 / pow(-0, 3)) is calc(-infinity) as <number>
-calc(1 / sqrt(-0)) is calc(-infinity) as <number>
 calc(pow(tan(atan2(round(up,1px,100%),round(up,1px,100%))),2)*1px) is calc(pow(tan(atan2(round(up,1px,100%),round(up,1px,100%))),2)*1px) as <length>
-pow(-0, -1) is calc(-infinity) as <number>
-pow(-0, -3) is calc(-infinity) as <number>

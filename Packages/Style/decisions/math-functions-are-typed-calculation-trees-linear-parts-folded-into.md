@@ -16,6 +16,7 @@ Not supported, each making its declaration invalid:
   They need Foundation, which `StyleOutput` does not use, and no real stylesheet puts a percentage there.
 - `round(line-width, ...)`, which needs the device pixel ratio while parsing.
 
-`-0` is read as 0⁺.
-Section 10.9.2 says "''0'', ''+0'' and ''-0'' all produce the standard "unsigned" zero", while five web-platform-tests cases (`pow(-0, -1)`, `calc(1 / sqrt(-0))`) expect 0⁻, as browsers do; the spec's text wins here, and the cases stay listed as failures.
+A written `-0` inside a math function is read as 0⁻, as browsers read it (#2519).
+Section 10.9.2 says "''0'', ''+0'' and ''-0'' all produce the standard "unsigned" zero", but Chrome 162, Firefox 164, and Safari Technology Preview 259 each pass all 162 subtests of web-platform-tests' `css/css-values/signed-zero.html` (wpt.fyi, WPT 87cad1c4fe), which expect 0⁻.
+Rejected: the spec's unsigned zero, which no shipping engine follows; a CSSWG issue on the text is drafted on #2519.
 Rejected: keeping only `calc()` and adding `min()` and `max()` by hand, which repeats the type checking for each function.

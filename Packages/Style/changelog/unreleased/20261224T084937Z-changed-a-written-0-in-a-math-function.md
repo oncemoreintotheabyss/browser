@@ -1,0 +1,1 @@
+- Changed a written -0 in a math function to read as negative zero, as browsers do.

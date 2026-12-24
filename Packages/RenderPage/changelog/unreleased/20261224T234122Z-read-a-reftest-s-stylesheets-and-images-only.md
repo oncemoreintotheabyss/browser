@@ -1,0 +1,1 @@
+- Read a reftest's stylesheets and images only from the folders the package fetched.

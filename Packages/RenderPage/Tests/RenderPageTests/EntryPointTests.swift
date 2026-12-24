@@ -42,6 +42,24 @@ import Testing
     #expect(bitmap.pixel(column: 2, row: 50) == Pixel(red: 0, green: 128, blue: 0))
   }
 
+  @Test func stylesheetsOutsideTheReadableFoldersAreMissing() async throws {
+    let page = ReferenceImage.fixtures.appending(path: "linked/page.html")
+    let pipeline = PagePipeline(
+      viewport: Size(width: 400, height: 300),
+      readableFolders: [ReferenceImage.fixtures.appending(path: "samples")])
+    let bitmap = try ReferenceImage.bitmap(png: try await pipeline.png(of: .html(page)), scale: 1)
+    #expect(bitmap.pixel(column: 2, row: 290) == Pixel(red: 255, green: 255, blue: 255))
+  }
+
+  @Test func stylesheetsInsideTheReadableFoldersAreRead() async throws {
+    let page = ReferenceImage.fixtures.appending(path: "linked/page.html")
+    let pipeline = PagePipeline(
+      viewport: Size(width: 400, height: 300),
+      readableFolders: [ReferenceImage.fixtures.appending(path: "linked/styles")])
+    let bitmap = try ReferenceImage.bitmap(png: try await pipeline.png(of: .html(page)), scale: 1)
+    #expect(bitmap.pixel(column: 2, row: 50) == Pixel(red: 0, green: 128, blue: 0))
+  }
+
   @Test func quirksModeHTMLIsLaidOutInQuirksMode() async throws {
     let input = RenderOptions.Input.html(
       ReferenceImage.fixtures.appending(path: "quirks/percentage-height.html")

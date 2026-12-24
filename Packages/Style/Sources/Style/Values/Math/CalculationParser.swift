@@ -196,12 +196,12 @@ extension CalculationParser {
   func leaf(_ kind: CSSToken.Kind) -> Typed? {
     switch kind {
     case .number(let number):
-      return Typed(node: .number(Self.unsigned(number.value)), type: .number)
+      return Typed(node: .number(number.value), type: .number)
     case .percentage(let number):
       let type = CalculationType.percentage(resolvedAgainst: percentagesResolveAgainst)
-      return Typed(node: .percentage(Self.unsigned(number.value)), type: type)
+      return Typed(node: .percentage(number.value), type: type)
     case .dimension(let number, let unitName):
-      let value = Self.unsigned(number.value)
+      let value = number.value
       if let unit = LengthUnit(unit: unitName) {
         return Typed(node: .length(value, unit), type: CalculationType(.length))
       }
@@ -214,12 +214,6 @@ extension CalculationParser {
     default:
       return nil
     }
-  }
-
-  /// A written zero is unsigned: `0`, `+0`, and `-0` are all 0⁺ (section
-  /// 10.9.2).
-  private static func unsigned(_ value: Double) -> Double {
-    value == 0 ? 0 : value
   }
 
   /// `<calc-keyword>`: the constants of section 10.7.1 and 10.7.2, and the

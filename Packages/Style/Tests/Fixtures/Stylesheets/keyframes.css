@@ -1,0 +1,33 @@
+/* CSS Animations 1, section 3: @keyframes rules. */
+@keyframes slide {
+  from { margin-left: 0; }
+  50%, 75% { margin-left: 10px; color: red !important; }
+  to { margin-left: 20px; animation-duration: 2s; }
+}
+
+@keyframes "quoted name" {
+  0% { opacity: 0; }
+  101% { opacity: 1; }
+  bogus { opacity: 0.5; }
+}
+
+@layer motion {
+  @keyframes Fade { to { opacity: 0; } }
+}
+
+@media (max-width: 100px) {
+  @keyframes narrow { to { opacity: 0; } }
+}
+
+@scope (.card) {
+  @keyframes scoped { to { opacity: 0; } }
+}
+
+/* Invalid names drop the rule. */
+@keyframes none { to { opacity: 0; } }
+@keyframes initial { to { opacity: 0; } }
+@keyframes two words { to { opacity: 0; } }
+
+p {
+  @keyframes nested { to { opacity: 0; } }
+}

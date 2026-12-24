@@ -139,6 +139,9 @@ extension Stylesheet {
       case .styleRule(var rule):
         rule.conditions.insert(media, at: 0)
         items[index] = .styleRule(rule)
+      case .keyframes(var rule):
+        rule.conditions.insert(media, at: 0)
+        items[index] = .keyframes(rule)
       }
     }
   }

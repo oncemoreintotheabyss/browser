@@ -80,6 +80,19 @@ public struct RuleSet: Sendable {
     }
   }
 
+  /// An `@keyframes` rule takes no part in matching, but its layer takes
+  /// its place in the layer order all the same.
+  private static func registerLayer(
+    of rule: KeyframesRule,
+    stylesheet index: Int,
+    in layers: LayerOrder,
+    _ environment: MediaEnvironment
+  ) {
+    guard rule.conditions.allSatisfy({ $0.matches(environment) }), let layer = rule.layer
+    else { return }
+    layers.register(key(layer, stylesheet: index))
+  }
+
   private mutating func add(
     _ sheets: [(index: Int, sheet: Stylesheet)],
     origin: CascadeOrigin,
@@ -98,6 +111,8 @@ public struct RuleSet: Sendable {
           let layer = rule.layer.map { Self.key($0, stylesheet: index) }
           if let layer { layers.register(layer) }
           applicable.append((rule, layer))
+        case .keyframes(let rule):
+          Self.registerLayer(of: rule, stylesheet: index, in: layers, environment)
         }
       }
     }

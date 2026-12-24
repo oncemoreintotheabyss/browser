@@ -143,6 +143,9 @@ extension StylesheetItem {
     case .styleRule(var rule):
       rule.layer = LayerName(parent.segments + (rule.layer?.segments ?? []))
       return .styleRule(rule)
+    case .keyframes(var rule):
+      rule.layer = LayerName(parent.segments + (rule.layer?.segments ?? []))
+      return .keyframes(rule)
     }
   }
 
@@ -151,6 +154,7 @@ extension StylesheetItem {
     switch self {
     case .layer(let name, _): name.largestAnonymousSegment
     case .styleRule(let rule): rule.layer?.largestAnonymousSegment ?? 0
+    case .keyframes(let rule): rule.layer?.largestAnonymousSegment ?? 0
     }
   }
 
@@ -164,6 +168,9 @@ extension StylesheetItem {
     case .styleRule(var rule):
       rule.layer = rule.layer?.offsettingAnonymous(by: offset)
       return .styleRule(rule)
+    case .keyframes(var rule):
+      rule.layer = rule.layer?.offsettingAnonymous(by: offset)
+      return .keyframes(rule)
     }
   }
 }

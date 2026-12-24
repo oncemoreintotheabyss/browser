@@ -1,15 +1,16 @@
 import Foundation
 import Testing
+import TextEncoding
 import XMLSyntax
 
 @Suite struct XMLEncodingTests {
-  static func reader(_ path: String) throws -> XMLReader {
+  static func reader(_ path: String, transportEncoding: Encoding? = nil) throws -> XMLReader {
     let data = try Data(contentsOf: XMLReaderTests.fixtures.appending(path: path))
-    return XMLReader(bytes: Array(data))
+    return XMLReader(bytes: Array(data), transportEncoding: transportEncoding)
   }
 
-  static func rootText(_ path: String) throws -> String {
-    var reader = try reader(path)
+  static func rootText(_ path: String, transportEncoding: Encoding? = nil) throws -> String {
+    var reader = try reader(path, transportEncoding: transportEncoding)
     var isInsideRoot = false
     var text = ""
     while let token = try reader.nextToken() {
@@ -46,6 +47,23 @@ import XMLSyntax
 
   @Test func decodesALegacyMultibyteEncoding() throws {
     #expect(try Self.rootText("Encodings/shift-jis-declared.xml") == "\u{65E5}\u{672C}")
+  }
+
+  @Test func reportsTheEncodingItDecodesWith() throws {
+    #expect(try Self.reader("Encodings/iso-8859-1-declared.xml").encoding == .windows1252)
+    #expect(try Self.reader("Encodings/utf-16be-byte-order-mark.xml").encoding == .utf16BE)
+    #expect(try Self.reader("WellFormed/every-token.xml").encoding == .utf8)
+  }
+
+  @Test func theTransportEncodingOverridesTheDeclaration() throws {
+    let path = "Encodings/utf-8-declared-windows-1252.xml"
+    #expect(try Self.rootText(path, transportEncoding: .utf8) == "caf\u{E9}")
+    #expect(try Self.reader(path, transportEncoding: .utf8).encoding == .utf8)
+  }
+
+  @Test func aByteOrderMarkOverridesTheTransportEncoding() throws {
+    let path = "Encodings/utf-16le-byte-order-mark.xml"
+    #expect(try Self.rootText(path, transportEncoding: .windows1252) == "caf\u{E9}")
   }
 
   @Test func rejectsADeclarationThatContradictsTheByteOrderMark() throws {

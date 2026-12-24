@@ -48,6 +48,18 @@ struct SitePlaceholderTests {
   }
 
   @Test(
+    "an address directly of a file is shown by the file's kind, wherever it is",
+    arguments: [
+      "https://example.com/photo.jpg",
+      "http://localhost:3000/photo.jpg",
+      "file:///tmp/photo.jpg",
+    ])
+  func file(address: String) throws {
+    let url = try #require(URL(string: address))
+    #expect(SitePlaceholder(url: url) == .symbol("photo"))
+  }
+
+  @Test(
     "an international domain is shown by its own first character, encoded or not",
     arguments: [
       ("https://xn--bcher-kva.example", SitePlaceholder.symbol("b.square.fill")),

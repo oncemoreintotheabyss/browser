@@ -2,8 +2,8 @@ import Foundation
 import Network
 
 /// What stands in for a site's icon while it has none: the first character
-/// of its domain, or a symbol for the kind of address when it has no domain
-/// to take one from.
+/// of its domain, or a symbol for the kind of address when it is directly of
+/// a file or has no domain.
 enum SitePlaceholder: Equatable {
   /// An emoji, drawn as it is.
   case emoji(String)
@@ -28,6 +28,7 @@ enum SitePlaceholder: Equatable {
       return .symbol("square.dashed")
     }
     guard scheme != "data" else { return .symbol("app.grid.2x2") }
+    if let fileSymbol = FileSymbol(url: url).name { return .symbol(fileSymbol) }
     guard !url.isFileURL else { return .symbol("document.fill") }
     guard let host = url.host()?.lowercased() else { return .symbol("globe") }
     guard host != "localhost" else { return .symbol("house.fill") }

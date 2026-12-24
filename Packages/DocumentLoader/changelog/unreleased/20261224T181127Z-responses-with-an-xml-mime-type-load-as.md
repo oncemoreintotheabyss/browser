@@ -1,0 +1,1 @@
+- Responses with an XML MIME type load as XML documents, decoded as XML says and parsed by XMLSyntax, with any well-formedness error in LoadedDocument.xmlError.

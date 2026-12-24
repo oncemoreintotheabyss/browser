@@ -25,6 +25,8 @@ let package = Package(
     .package(path: "../MIMESniffing"),
     .package(path: "../TextEncoding"),
     .package(path: "../WebURL"),
+    // XMLDecoding: finds an XML document's encoding and decodes its bytes.
+    .package(path: "../XMLSyntax"),
     // Conformance tests only: names the subtests of the files ported by hand and of the files not run yet.
     .package(path: "../WPTSubtests"),
   ],
@@ -34,6 +36,8 @@ let package = Package(
       dependencies: [
         "DOM", "DocumentParser", "Fetch", "HTMLParser", "Infra", "MIMESniffing", "TextEncoding",
         "WebURL",
+        .product(name: "XMLDecoding", package: "XMLSyntax"),
+        .product(name: "XMLSyntax", package: "XMLSyntax"),
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

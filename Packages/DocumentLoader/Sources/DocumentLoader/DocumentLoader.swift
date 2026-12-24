@@ -82,6 +82,9 @@ public struct DocumentLoader: Sendable {
     if loadsTextDocuments, let textType = Self.textDocumentMIMEType(of: response) {
       return textDocument(from: response, mimeType: textType, isLocal: isLocal)
     }
+    if let xmlType = Self.xmlMIMEType(of: response) {
+      return xmlDocument(from: response, mimeType: xmlType)
+    }
     let mimeType = try Self.htmlMIMEType(of: response)
     let origin = DocumentOrigin(response.url.origin)
     var encodingSniffer = sniffer(for: mimeType, isLocal: isLocal)

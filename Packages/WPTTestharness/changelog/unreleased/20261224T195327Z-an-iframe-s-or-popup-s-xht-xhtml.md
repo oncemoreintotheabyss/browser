@@ -1,0 +1,1 @@
+- An iframe's or popup's .xht, .xhtml, or .xml document is parsed as XML.

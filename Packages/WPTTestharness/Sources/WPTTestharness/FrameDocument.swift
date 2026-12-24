@@ -43,7 +43,7 @@ struct FrameDocument {
         ? .opaque(OpaqueOriginID()) : URLOrigin.origin(of: originURL, urls: window.host.urls),
       host: window.host, referrerPolicy: referrerPolicy)
     var tree = DocumentTree()
-    let document = tree.parseDocument(html, isScriptingEnabled: true, scripts: &runner)
+    let document = markup.parse(html, into: &tree, scripts: &runner)
     tree.dom.setURL(url, of: document)
     runner.prepare(document, in: &tree)
     runner.runner.finishParsing(in: &tree)
@@ -52,6 +52,10 @@ struct FrameDocument {
     try? window.realm.runClassicScript(ScriptSource(text: TestharnessPage.loadEvents, url: url))
     navigation.finish()
   }
+
+  /// How the document is parsed: by its URL's extension, as wptserve's content type for the
+  /// file makes a browser parse it, so a `.xhtml` document is XML; a srcdoc document is HTML.
+  private var markup: PageMarkup { PageMarkup(path: URL(string: url)?.path() ?? "") }
 
   /// The URL whose origin the document has: its own, or for a srcdoc document, its parent's,
   /// which the page's URL stands for here.

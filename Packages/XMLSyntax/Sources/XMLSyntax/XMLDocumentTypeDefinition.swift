@@ -21,6 +21,20 @@ struct XMLDocumentTypeDefinition {
     isStandalone || (!hasExternalSubset && !hasParameterEntityReferences)
   }
 
+  /// Declared attributes, by element name, in the order declared.
+  var attributeDeclarations: [String: [XMLAttributeDeclaration]] = [:]
+
+  /// Records an attribute declaration, unless an earlier one declared the same attribute of
+  /// the element or declarations are no longer processed
+  /// (https://www.w3.org/TR/xml/#attdecls).
+  mutating func declare(_ attribute: XMLAttributeDeclaration, of element: String) {
+    guard !hasSkippedDeclarations else { return }
+    var declarations = attributeDeclarations[element, default: []]
+    guard !declarations.contains(where: { $0.name == attribute.name }) else { return }
+    declarations.append(attribute)
+    attributeDeclarations[element] = declarations
+  }
+
   /// Records an entity declaration, unless an earlier one bound the name or declarations
   /// are no longer processed.
   mutating func declare(_ entity: XMLEntityDeclaration, isParameter: Bool) {

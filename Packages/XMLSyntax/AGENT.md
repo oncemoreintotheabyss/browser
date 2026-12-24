@@ -20,11 +20,12 @@ It checks what spans tokens: one root element, matching end tags, nesting depth,
 A namespace error's position is its start tag's.
 A document type declaration comes out as an `XMLDocumentType` (name and identifiers); its internal subset is read and every markup declaration in it checked, and the external subset is never loaded.
 Internal parameter entities between declarations are expanded, under the entity nesting and expansion limits; after a reference to an external or undeclared one, entity declarations are no longer processed, as XML 1.0 section 5.1 says for processors that read no external markup.
-Entity declarations are kept in an `XMLDocumentTypeDefinition`; content models and attribute-list declarations are checked, not kept.
+Entity and attribute declarations are kept in an `XMLDocumentTypeDefinition`; content models are checked, not kept.
+A start tag gets the declared defaults of the attributes it leaves out, and values of attributes declared other than `CDATA` have their spaces collapsed, before namespaces are processed, so a defaulted `xmlns` counts.
 Internal general entities are expanded: in content, the tokenizer reads the replacement text through an `XMLEntityFrame` as if it stood in the document, and checks that its elements nest within it; in attribute values, it appends the replacement text normalized.
 Errors inside replacement text are reported at the outermost reference in the document.
 Every expansion counts against the entity expansion, nesting, and amplification limits, and recursion is fatal.
-References to entities never read add nothing (see the decision); attribute defaults are #2852.
+References to entities never read add nothing (see the decision).
 Encoding detection (#2594) and tree events with incremental input (#2595) are not built yet.
 DocumentParser is the consumer (#2667).
 

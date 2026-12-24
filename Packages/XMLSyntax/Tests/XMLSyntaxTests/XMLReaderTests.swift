@@ -108,6 +108,20 @@ import XMLSyntax
     #expect(Array(tokens) == expected)
   }
 
+  @Test func appliesAttributeDeclarations() throws {
+    let svg = "http://www.w3.org/2000/svg"
+    let tokens = try Self.tokens("WellFormed/attribute-defaults.xml")
+    let expected = XMLStartTag(
+      name: "svg", namespace: svg,
+      attributes: [
+        XMLAttribute(name: "id", value: "x"),
+        XMLAttribute(name: "version", value: " 2 "),
+        XMLAttribute(name: "xmlns", namespace: "http://www.w3.org/2000/xmlns/", value: svg),
+        XMLAttribute(name: "class", value: "a b"),
+      ], isEmpty: true)
+    #expect(tokens.contains(.startTag(expected)))
+  }
+
   struct ErrorCase: Sendable, CustomStringConvertible {
     var file: String
     var code: XMLSyntaxErrorCode

@@ -78,9 +78,12 @@ extension XMLTokenizer {
   }
 
   /// Reads a name that must be a `QName`: an element type's, an attribute's.
-  mutating func readQualifiedName() throws(XMLSyntaxError) {
+  @discardableResult
+  mutating func readQualifiedName() throws(XMLSyntaxError) -> String {
     let start = scanner.position
-    if XMLQualifiedName(try readName()) == nil { throw error(.invalidQualifiedName, at: start) }
+    let name = try readName()
+    if XMLQualifiedName(name) == nil { throw error(.invalidQualifiedName, at: start) }
+    return name
   }
 
   mutating func requireWhitespace() throws(XMLSyntaxError) {

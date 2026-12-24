@@ -6,24 +6,30 @@ extension XMLTokenizer {
   ]
 
   /// Reads `<!ATTLIST` S Name AttDef* S? `>` (https://www.w3.org/TR/xml/#NT-AttlistDecl).
-  /// Defaults are applied by #2852; here the declaration is checked.
+  /// Each attribute's type and default are kept, for start tags of the element to use.
   mutating func readAttributeListDeclaration() throws(XMLSyntaxError) {
     try requireWhitespace()
-    try readQualifiedName()
+    let element = try readQualifiedName()
     while true {
       let hadWhitespace = scanner.skipWhitespace()
       if scanner.skip(">") { return }
       guard hadWhitespace else { throw markupDeclarationError() }
-      try readQualifiedName()
+      let name = try readQualifiedName()
       try requireWhitespace()
-      try readAttributeType()
+      let isCDATA = try readAttributeType()
       try requireWhitespace()
-      try readDefaultDeclaration()
+      let defaultValue = try readDefaultDeclaration().map { value in
+        isCDATA ? value : Self.collapsingSpaces(value)
+      }
+      definition.declare(
+        XMLAttributeDeclaration(name: name, isCDATA: isCDATA, defaultValue: defaultValue),
+        of: element)
     }
   }
 
-  private mutating func readAttributeType() throws(XMLSyntaxError) {
-    for keyword in Self.keywordTypes where scanner.skip(keyword) { return }
+  /// Reads an attribute type, and says whether it is `CDATA`.
+  private mutating func readAttributeType() throws(XMLSyntaxError) -> Bool {
+    for keyword in Self.keywordTypes where scanner.skip(keyword) { return keyword == "CDATA" }
     if scanner.skip("NOTATION") {
       try requireWhitespace()
       guard scanner.skip("(") else { throw markupDeclarationError() }
@@ -33,6 +39,13 @@ extension XMLTokenizer {
     } else {
       throw markupDeclarationError()
     }
+    return false
+  }
+
+  /// A value of a type other than `CDATA`, normalized further: no leading or trailing spaces,
+  /// and each run of spaces one space (https://www.w3.org/TR/xml/#AVNormalize).
+  static func collapsingSpaces(_ value: String) -> String {
+    value.split(separator: " ").joined(separator: " ")
   }
 
   /// Reads `S? item (S? | S? item)* S? )` after a `(`.
@@ -65,12 +78,13 @@ extension XMLTokenizer {
 
   /// Reads `#REQUIRED`, `#IMPLIED`, or an optionally `#FIXED` default value
   /// (https://www.w3.org/TR/xml/#NT-DefaultDecl).
-  private mutating func readDefaultDeclaration() throws(XMLSyntaxError) {
-    if scanner.skip("#REQUIRED") || scanner.skip("#IMPLIED") { return }
+  /// Returns the default value, if there is one.
+  private mutating func readDefaultDeclaration() throws(XMLSyntaxError) -> String? {
+    if scanner.skip("#REQUIRED") || scanner.skip("#IMPLIED") { return nil }
     if scanner.skip("#FIXED") { try requireWhitespace() }
     // The value is expanded and normalized as a start tag's is, which checks its references:
     // declared before it, not external, not recursive, and no `<` in what they stand for.
-    _ = try readAttributeValue()
+    return try readAttributeValue()
   }
 
   /// Reads a reference at `&` inside a declaration: a character reference becomes its

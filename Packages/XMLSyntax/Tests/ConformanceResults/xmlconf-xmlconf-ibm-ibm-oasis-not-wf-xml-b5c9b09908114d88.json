@@ -5,15 +5,17 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 0,
+  "passing" : 46,
   "path" : "xmlconf/ibm/ibm_oasis_not-wf.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs XMLSyntax's parser" : 424,
+    "an error a processor may report or not, so nothing to check" : 1,
+    "needs encoding detection (#2594)" : 2,
+    "needs the internal subset (#2593)" : 375,
     "not supported, as decided in XMLSyntax decisions/strict-xml-1-0-and-namespaces-fatal-at-the-first.md" : 307
   },
-  "skipped" : 731,
+  "skipped" : 685,
   "suite" : "xmlconf",
-  "total" : 0,
+  "total" : 46,
   "upstreamTotal" : 731
 }

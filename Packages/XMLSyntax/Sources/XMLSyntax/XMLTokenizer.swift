@@ -1,0 +1,91 @@
+/// Reads an XML document's text into tokens, checking each against the grammar of XML 1.0
+/// (Fifth Edition) and stopping at the first error.
+///
+/// What spans tokens (elements nest and match, one root element) is ``XMLReader``'s check.
+public struct XMLTokenizer: Sendable {
+  var scanner: XMLScanner
+  let limits: XMLLimits
+  /// Where the token last handed out began.
+  public private(set) var tokenStart = XMLSourcePosition.start
+  /// Whether the tokenizer is inside the root element, where references may appear in text.
+  /// ``XMLReader`` keeps it current.
+  public var isInsideRootElement = false
+  private var isFinished = false
+
+  public init(_ text: String, limits: XMLLimits = XMLLimits()) {
+    scanner = XMLScanner(text)
+    self.limits = limits
+  }
+
+  /// The next token, ``XMLToken/endOfFile`` at the end, and `nil` after that.
+  public mutating func nextToken() throws(XMLSyntaxError) -> XMLToken? {
+    guard !isFinished else { return nil }
+    tokenStart = scanner.position
+    guard let scalar = scanner.peek() else {
+      isFinished = true
+      return .endOfFile
+    }
+    if scalar != "<" { return try readText() }
+    return try readMarkup()
+  }
+
+  private mutating func readMarkup() throws(XMLSyntaxError) -> XMLToken {
+    if tokenStart.offset == 0, isAtDeclaration {
+      _ = scanner.skip("<?xml")
+      return .declaration(try readDeclaration())
+    }
+    if scanner.skip("<?") { return try readProcessingInstruction() }
+    if scanner.skip("<!--") { return .comment(try readComment()) }
+    if scanner.skip("<![CDATA[") { return .cdataSection(try readCDATASection()) }
+    if scanner.hasPrefix("<!DOCTYPE") { throw error(.unsupportedDocumentType, at: tokenStart) }
+    if scanner.skip("</") { return .endTag(name: try readEndTag()) }
+    scanner.advance()
+    guard let scalar = scanner.peek(), XMLCharacterClasses.isNameStart(scalar) else {
+      throw error(.invalidMarkup, at: tokenStart)
+    }
+    return .startTag(try readStartTag())
+  }
+
+  /// Whether the text starts with `<?xml` and white space: the XML declaration, rather than a
+  /// processing instruction whose target merely starts with `xml`.
+  private var isAtDeclaration: Bool {
+    for whitespace in [" ", "\t", "\n", "\r"] where scanner.hasPrefix("<?xml" + whitespace) {
+      return true
+    }
+    return false
+  }
+
+  /// Reads one character, which must be a `Char`.
+  mutating func readCharacter() throws(XMLSyntaxError) -> Unicode.Scalar {
+    let position = scanner.position
+    guard let scalar = scanner.advance() else { throw error(.unexpectedEndOfFile) }
+    guard XMLCharacterClasses.isCharacter(scalar) else {
+      throw error(.invalidCharacter, at: position)
+    }
+    return scalar
+  }
+
+  /// Reads a `Name`.
+  mutating func readName() throws(XMLSyntaxError) -> String {
+    let start = scanner.position
+    guard let first = scanner.peek(), XMLCharacterClasses.isNameStart(first) else {
+      throw error(.invalidName)
+    }
+    var name = ""
+    while let scalar = scanner.peek(), XMLCharacterClasses.isName(scalar) {
+      name.unicodeScalars.append(scalar)
+      scanner.advance()
+      if name.utf8.count > limits.nameLength { throw error(.nameTooLong, at: start) }
+    }
+    return name
+  }
+
+  /// Throws when `content` has grown past the content limit.
+  func checkLength(of content: String, from start: XMLSourcePosition) throws(XMLSyntaxError) {
+    if content.utf8.count > limits.contentLength { throw error(.contentTooLong, at: start) }
+  }
+
+  func error(_ code: XMLSyntaxErrorCode, at position: XMLSourcePosition? = nil) -> XMLSyntaxError {
+    XMLSyntaxError(code: code, position: position ?? scanner.position)
+  }
+}

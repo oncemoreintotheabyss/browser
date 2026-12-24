@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- a comment -->
+<?stylesheet href="a.css"?>
+<root lang='en' title="a&amp;b&#x20;	c">
+  text &lt;&#233;&gt;<empty/><![CDATA[<raw>]]>
+</root>

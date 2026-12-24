@@ -5,16 +5,18 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 0,
+  "passing" : 85,
   "path" : "xmlconf/xmltest/xmltest.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs XMLSyntax's parser" : 358,
+    "an error a processor may report or not, so nothing to check" : 1,
+    "needs encoding detection (#2594)" : 6,
+    "needs the internal subset (#2593)" : 266,
     "not supported, as decided in XMLSyntax decisions/no-validation-but-the-internal-subset-is-read.md" : 4,
     "not supported, as decided in XMLSyntax decisions/strict-xml-1-0-and-namespaces-fatal-at-the-first.md" : 3
   },
-  "skipped" : 365,
+  "skipped" : 280,
   "suite" : "xmlconf",
-  "total" : 0,
+  "total" : 85,
   "upstreamTotal" : 365
 }

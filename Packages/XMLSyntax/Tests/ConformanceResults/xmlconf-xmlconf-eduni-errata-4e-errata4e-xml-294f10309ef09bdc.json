@@ -9,9 +9,11 @@
   "path" : "xmlconf/eduni/errata-4e/errata4e.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs XMLSyntax's parser" : 369,
+    "an error a processor may report or not, so nothing to check" : 4,
+    "needs encoding detection (#2594)" : 8,
+    "needs the internal subset (#2593)" : 358,
     "not supported, as decided in XMLSyntax decisions/no-validation-but-the-internal-subset-is-read.md" : 18,
-    "not supported, as decided in XMLSyntax decisions/strict-xml-1-0-and-namespaces-fatal-at-the-first.md" : 6
+    "not supported, as decided in XMLSyntax decisions/strict-xml-1-0-and-namespaces-fatal-at-the-first.md" : 5
   },
   "skipped" : 393,
   "suite" : "xmlconf",

@@ -27,8 +27,12 @@ struct XMLConformanceCase {
     namespace = attributes["NAMESPACE"]
   }
 
-  /// Why the test does not run: something decided against, or the parser not built yet.
-  var skipReason: SkipReason {
+  /// Why the test does not run, when it tests something decided against, or has nothing to
+  /// check.
+  var skipReason: SkipReason? {
+    if type == "error" {
+      return .other("an error a processor may report or not, so nothing to check")
+    }
     if isXML11 {
       return .notSupported(
         decision: Self.decision("out-of-scope-xml-1-1-xinclude-xpath-xslt-catalogs"))
@@ -40,7 +44,7 @@ struct XMLConformanceCase {
       return .notSupported(
         decision: Self.decision("strict-xml-1-0-and-namespaces-fatal-at-the-first"))
     }
-    return .needsFeature("XMLSyntax's parser")
+    return nil
   }
 
   private static func decision(_ name: String) -> String {

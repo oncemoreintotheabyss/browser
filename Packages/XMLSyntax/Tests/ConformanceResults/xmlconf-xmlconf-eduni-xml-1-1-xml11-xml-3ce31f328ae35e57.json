@@ -9,7 +9,8 @@
   "path" : "xmlconf/eduni/xml-1.1/xml11.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "not supported, as decided in XMLSyntax decisions/out-of-scope-xml-1-1-xinclude-xpath-xslt-catalogs.md" : 57
+    "an error a processor may report or not, so nothing to check" : 5,
+    "not supported, as decided in XMLSyntax decisions/out-of-scope-xml-1-1-xinclude-xpath-xslt-catalogs.md" : 52
   },
   "skipped" : 57,
   "suite" : "xmlconf",

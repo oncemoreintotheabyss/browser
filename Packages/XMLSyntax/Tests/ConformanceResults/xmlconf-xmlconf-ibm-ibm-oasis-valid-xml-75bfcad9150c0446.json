@@ -9,7 +9,7 @@
   "path" : "xmlconf/ibm/ibm_oasis_valid.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs XMLSyntax's parser" : 149
+    "needs the internal subset (#2593)" : 149
   },
   "skipped" : 149,
   "suite" : "xmlconf",

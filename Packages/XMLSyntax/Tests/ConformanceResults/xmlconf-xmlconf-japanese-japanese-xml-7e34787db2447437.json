@@ -9,7 +9,9 @@
   "path" : "xmlconf/japanese/japanese.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs XMLSyntax's parser" : 12
+    "an error a processor may report or not, so nothing to check" : 6,
+    "needs encoding detection (#2594)" : 4,
+    "needs the internal subset (#2593)" : 2
   },
   "skipped" : 12,
   "suite" : "xmlconf",

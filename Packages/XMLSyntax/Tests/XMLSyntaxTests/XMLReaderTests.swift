@@ -1,0 +1,90 @@
+import Foundation
+import Testing
+import XMLSyntax
+
+@Suite struct XMLReaderTests {
+  static let fixtures = URL(filePath: #filePath)
+    .deletingLastPathComponent().deletingLastPathComponent()
+    .appending(path: "Fixtures")
+
+  static func text(_ path: String) throws -> String {
+    try String(contentsOf: fixtures.appending(path: path), encoding: .utf8)
+  }
+
+  static func tokens(_ path: String) throws -> [XMLToken] {
+    var reader = XMLReader(try text(path))
+    var tokens: [XMLToken] = []
+    while let token = try reader.nextToken() { tokens.append(token) }
+    return tokens
+  }
+
+  @Test func readsEveryKindOfToken() throws {
+    let tokens = try Self.tokens("WellFormed/every-token.xml")
+    let expected: [XMLToken] = [
+      .declaration(XMLDeclaration(version: "1.0", encoding: "UTF-8", standalone: true)),
+      .text("\n"),
+      .comment(" a comment "),
+      .text("\n"),
+      .processingInstruction(target: "stylesheet", data: "href=\"a.css\""),
+      .text("\n"),
+      .startTag(
+        XMLStartTag(
+          name: "root",
+          attributes: [
+            XMLAttribute(name: "lang", value: "en"),
+            XMLAttribute(name: "title", value: "a&b  c"),
+          ])),
+      .text("\n  text <\u{E9}>"),
+      .startTag(XMLStartTag(name: "empty", isEmpty: true)),
+      .cdataSection("<raw>"),
+      .text("\n"),
+      .endTag(name: "root"),
+      .text("\n"),
+      .endOfFile,
+    ]
+    #expect(tokens == expected)
+  }
+
+  struct ErrorCase: Sendable, CustomStringConvertible {
+    var file: String
+    var code: XMLSyntaxErrorCode
+    var position: XMLSourcePosition
+    var description: String { file }
+  }
+
+  static let errorCases: [ErrorCase] = [
+    ErrorCase(
+      file: "cdata-end-in-text.xml", code: .cdataSectionEndInText,
+      position: XMLSourcePosition(line: 1, column: 6, offset: 6)),
+    ErrorCase(
+      file: "double-hyphen-in-comment.xml", code: .invalidComment,
+      position: XMLSourcePosition(line: 2, column: 10, offset: 13)),
+    ErrorCase(
+      file: "duplicate-attribute.xml", code: .duplicateAttribute,
+      position: XMLSourcePosition(line: 1, column: 10, offset: 9)),
+    ErrorCase(
+      file: "mismatched-end-tag.xml", code: .mismatchedEndTag,
+      position: XMLSourcePosition(line: 2, column: 6, offset: 10)),
+    ErrorCase(
+      file: "misplaced-declaration.xml", code: .reservedProcessingInstructionTarget,
+      position: XMLSourcePosition(line: 2, column: 1, offset: 1)),
+    ErrorCase(
+      file: "second-root-element.xml", code: .contentOutsideRootElement,
+      position: XMLSourcePosition(line: 2, column: 1, offset: 5)),
+    ErrorCase(
+      file: "unclosed-element.xml", code: .unexpectedEndOfFile,
+      position: XMLSourcePosition(line: 3, column: 1, offset: 10)),
+    ErrorCase(
+      file: "undeclared-entity.xml", code: .undeclaredEntity,
+      position: XMLSourcePosition(line: 1, column: 4, offset: 3)),
+  ]
+
+  @Test(arguments: errorCases)
+  func stopsAtTheFirstError(_ errorCase: ErrorCase) throws {
+    var reader = XMLReader(try Self.text("NotWellFormed/\(errorCase.file)"))
+    #expect(throws: XMLSyntaxError(code: errorCase.code, position: errorCase.position)) {
+      try reader.readToEnd()
+    }
+    #expect(try reader.nextToken() == nil)
+  }
+}

@@ -46,6 +46,29 @@ struct SerializationTests {
     }
   }
 
+  @Test
+  func componentValuesSerialize() throws {
+    for pair in try Self.pairs(in: "component-values") {
+      var parser = CSSSyntaxParser(pair.value)
+      let values = parser.parseComponentValueList()
+      #expect(CSSSerialization.componentValues(values) == pair.serialization, "\(pair.value)")
+    }
+  }
+
+  @Test
+  func serializedComponentValuesTokenizeBackToTheirTokens() throws {
+    for pair in try Self.pairs(in: "component-values") {
+      #expect(Self.tokenKinds(pair.serialization) == Self.tokenKinds(pair.value), "\(pair.value)")
+    }
+  }
+
+  /// The kinds of the text's tokens, as a parser reads them: without the
+  /// comments, which leave no token.
+  private static func tokenKinds(_ text: String) -> [CSSToken.Kind] {
+    var tokenizer = CSSTokenizer(text)
+    return tokenizer.remainingTokens().map(\.kind)
+  }
+
   private struct Pair {
     var value: String
     var serialization: String

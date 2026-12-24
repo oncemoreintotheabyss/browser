@@ -27,7 +27,7 @@ Exposed, all `Sendable` plain data:
   Preludes and values are left as component values for the Selectors and Style packages to match against their grammars.
 - `CSSAnPlusB`: the step and offset of an An+B, matched from component values with `CSSAnPlusB(_:)`.
 - `CSSStylesheetDecoding.decode(_:protocolEncodingLabel:environmentEncoding:)`: CSS Syntax's "decode" of a stylesheet's bytes, with the fallback encoding of "determine the fallback encoding": a byte order mark, else the `Content-Type` `charset`, else a `@charset "…";` at the start (UTF-16 meaning UTF-8), else the referring document's encoding, else UTF-8.
-- `CSSSerialization`: the CSSOM's "serialize an identifier" and "serialize a string", and CSS Syntax's "serialize an `<an+b>` value", for every package that writes CSS back out.
+- `CSSSerialization`: the CSSOM's "serialize an identifier" and "serialize a string", and CSS Syntax's "serialize an `<an+b>` value" and serialization of component values (section 9), for every package that writes CSS back out.
 
 Consumed: `Encoding` from TextEncoding, for decoding, and Infra's ASCII case operations, for keyword matching.
 Those are the only packages this one depends on.

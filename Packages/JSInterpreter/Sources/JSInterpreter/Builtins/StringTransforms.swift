@@ -40,9 +40,7 @@ extension JSRuntime {
       let filler = fillArgument.isUndefined ? [0x20] : try runtime.stringUnits(fillArgument)
       guard !filler.isEmpty else { return runtime.stringValue(units) }
       let fillLength = maximumLength - units.count
-      guard fillLength < 1 << 30 else {
-        throw runtime.makeError(.rangeError, "Invalid string length")
-      }
+      try runtime.checkStringLength(maximumLength)
       let padding = (0..<fillLength).map { filler[$0 % filler.count] }
       return runtime.stringValue(atStart ? padding + units : units + padding)
     }
@@ -57,7 +55,8 @@ extension JSRuntime {
       throw runtime.makeError(.rangeError, "Invalid count value: \(numberToString(count))")
     }
     if units.isEmpty || count == 0 { return runtime.stringValue([]) }
-    guard Double(units.count) * count < Double(1 << 30) else {
+    // The length as a Double, since `count` may be far beyond any Int.
+    guard Double(units.count) * count <= Double(runtime.maximumStringLength) else {
       throw runtime.makeError(.rangeError, "Invalid string length")
     }
     return runtime.stringValue(Array([[UInt16]](repeating: units, count: Int(count)).joined()))

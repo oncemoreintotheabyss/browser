@@ -35,11 +35,14 @@ extension JSRuntime {
           match, template: runtime.stringUnits(replaceValue))
       }
       if match.position >= nextSourcePosition {
+        try runtime.checkStringLength(
+          accumulated.count + match.position - nextSourcePosition + replacement.count)
         accumulated += input[nextSourcePosition..<match.position] + replacement
         nextSourcePosition = match.position + match.matched.count
       }
     }
     guard nextSourcePosition < input.count else { return runtime.stringValue(accumulated) }
+    try runtime.checkStringLength(accumulated.count + input.count - nextSourcePosition)
     return runtime.stringValue(accumulated + input[nextSourcePosition...])
   }
 

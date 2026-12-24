@@ -36,6 +36,7 @@ extension JSRuntime {
       let rightString = try toString(rightPrimitive)
       if heap.length(of: rightString) == 0 { return .string(leftString) }
       if heap.length(of: leftString) == 0 { return .string(rightString) }
+      try checkStringLength(heap.length(of: leftString) + heap.length(of: rightString))
       return .string(
         heap.makeString(heap.codeUnits(of: leftString) + heap.codeUnits(of: rightString)))
     }

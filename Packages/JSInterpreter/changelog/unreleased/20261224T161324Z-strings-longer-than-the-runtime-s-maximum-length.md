@@ -1,0 +1,1 @@
+- Strings longer than the runtime's maximum length now throw a RangeError before their code units are gathered, from concatenation, replace, and replaceAll as from repeat and padStart.

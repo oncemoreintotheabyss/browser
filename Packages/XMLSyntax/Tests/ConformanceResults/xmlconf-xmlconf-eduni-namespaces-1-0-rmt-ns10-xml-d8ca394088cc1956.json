@@ -2,10 +2,10 @@
   "area" : "XML",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 14,
+  "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 1,
+  "passing" : 15,
   "path" : "xmlconf/eduni/namespaces/1.0/rmt-ns10.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {

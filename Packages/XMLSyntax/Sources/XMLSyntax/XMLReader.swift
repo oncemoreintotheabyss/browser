@@ -1,12 +1,14 @@
 /// Reads an XML document into tokens and checks that the document is well-formed: on top of
 /// each token's own grammar, which ``XMLTokenizer`` checks, that there is one root element,
 /// that elements nest and their end tags match, and that nothing but comments, processing
-/// instructions, and white space surrounds the root element.
+/// instructions, and white space surrounds the root element. It processes namespaces as
+/// Namespaces in XML 1.0 says, resolving each element's and attribute's namespace.
 ///
 /// The first error is thrown, and the reader hands out nothing after it.
 public struct XMLReader: Sendable {
   private var tokenizer: XMLTokenizer
   private var openElements: [String] = []
+  private var namespaces = XMLNamespaceScopes()
   private var hasRootElement = false
   private var hasFailed = false
 
@@ -23,8 +25,7 @@ public struct XMLReader: Sendable {
     tokenizer.isInsideRootElement = !openElements.isEmpty
     do throws(XMLSyntaxError) {
       guard let token = try tokenizer.nextToken() else { return nil }
-      try check(token)
-      return token
+      return try check(token)
     } catch {
       hasFailed = true
       throw error
@@ -36,27 +37,38 @@ public struct XMLReader: Sendable {
     while try nextToken() != nil {}
   }
 
-  private mutating func check(_ token: XMLToken) throws(XMLSyntaxError) {
+  /// Checks the token, and returns it with its names' namespaces resolved.
+  private mutating func check(_ token: XMLToken) throws(XMLSyntaxError) -> XMLToken {
     switch token {
-    case .startTag(let tag): try open(tag)
+    case .startTag(let tag): return .startTag(try open(tag))
     case .endTag(let name): try close(name)
     case .text(let text): try checkOutsideRootElement(text)
     case .cdataSection: try checkInsideRootElement()
     case .endOfFile: try checkEnd()
-    case .comment, .declaration, .processingInstruction: break
+    case .processingInstruction(let target, _):
+      if target.contains(":") { throw error(.invalidQualifiedName) }
+    case .comment, .declaration: break
     }
+    return token
   }
 
-  private mutating func open(_ tag: XMLStartTag) throws(XMLSyntaxError) {
+  private mutating func open(_ tag: XMLStartTag) throws(XMLSyntaxError) -> XMLStartTag {
     if openElements.isEmpty, hasRootElement { throw error(.contentOutsideRootElement) }
     hasRootElement = true
     if openElements.count >= tokenizer.limits.nestingDepth { throw error(.nestingTooDeep) }
-    if !tag.isEmpty { openElements.append(tag.name) }
+    let resolved = try namespaces.open(tag, at: tokenizer.tokenStart)
+    if tag.isEmpty {
+      namespaces.close()
+    } else {
+      openElements.append(tag.name)
+    }
+    return resolved
   }
 
   private mutating func close(_ name: String) throws(XMLSyntaxError) {
     guard openElements.last == name else { throw error(.mismatchedEndTag) }
     openElements.removeLast()
+    namespaces.close()
   }
 
   private func checkOutsideRootElement(_ text: String) throws(XMLSyntaxError) {

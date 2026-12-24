@@ -45,6 +45,39 @@ import XMLSyntax
     #expect(tokens == expected)
   }
 
+  @Test func resolvesNamespaces() throws {
+    let svg = "http://www.w3.org/2000/svg"
+    let xlink = "http://www.w3.org/1999/xlink"
+    let xmlns = "http://www.w3.org/2000/xmlns/"
+    let tokens = try Self.tokens("WellFormed/namespaces.xml")
+    let expected: [XMLToken] = [
+      .startTag(
+        XMLStartTag(
+          name: "svg", namespace: svg,
+          attributes: [
+            XMLAttribute(name: "xmlns", namespace: xmlns, value: svg),
+            XMLAttribute(name: "xmlns:xlink", namespace: xmlns, value: xlink),
+          ])),
+      .startTag(
+        XMLStartTag(
+          name: "use", namespace: svg,
+          attributes: [
+            XMLAttribute(name: "xlink:href", namespace: xlink, value: "#a"),
+            XMLAttribute(
+              name: "xml:lang", namespace: "http://www.w3.org/XML/1998/namespace", value: "en"),
+            XMLAttribute(name: "id", value: "b"),
+          ], isEmpty: true)),
+      .startTag(
+        XMLStartTag(
+          name: "p", attributes: [XMLAttribute(name: "xmlns", namespace: xmlns, value: "")],
+          isEmpty: true)),
+      .endTag(name: "svg"),
+      .text("\n"),
+      .endOfFile,
+    ]
+    #expect(tokens == expected)
+  }
+
   struct ErrorCase: Sendable, CustomStringConvertible {
     var file: String
     var code: XMLSyntaxErrorCode
@@ -74,6 +107,9 @@ import XMLSyntax
     ErrorCase(
       file: "unclosed-element.xml", code: .unexpectedEndOfFile,
       position: XMLSourcePosition(line: 3, column: 1, offset: 10)),
+    ErrorCase(
+      file: "undeclared-prefix.xml", code: .undeclaredPrefix,
+      position: XMLSourcePosition(line: 2, column: 3, offset: 6)),
     ErrorCase(
       file: "undeclared-entity.xml", code: .undeclaredEntity,
       position: XMLSourcePosition(line: 1, column: 4, offset: 3)),

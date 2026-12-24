@@ -1,0 +1,1 @@
+- Added the Intl package, with Unicode BCP 47 language tags parsed and put in canonical syntax.

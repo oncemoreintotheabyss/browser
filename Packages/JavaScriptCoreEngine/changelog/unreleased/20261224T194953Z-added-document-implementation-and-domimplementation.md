@@ -1,0 +1,1 @@
+- Added document.implementation and DOMImplementation.

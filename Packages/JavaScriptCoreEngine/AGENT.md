@@ -10,6 +10,8 @@ A realm is a `JSContext` with `window`, `self`, and `frames` naming its global o
 With a document, the global is a `Window`, an `EventTarget` (#2035; see its decision).
 
 The DOM bindings (#420): `Node`, `Element`, `HTMLElement`, `Document`, `DocumentType`, `DocumentFragment`, the `CharacterData` nodes, `NodeList`, `HTMLCollection`, `DOMTokenList` (as `classList`, over the `class` attribute), `DOMException`, the window's `document`, `parent`, `top`, `opener`, its named elements, and `getComputedStyle()`, over the page's tree in its `DocumentHost`.
+A document's `URL`, `documentURI`, `characterSet` (with `charset` and `inputEncoding`), `contentType`, and `doctype`, and a doctype's `publicId` and `systemId` (#2580), are what the DOM keeps for them.
+`document.implementation` is a `DOMImplementation`, the same one each time, whose `createDocumentType()`, `createDocument()`, and `createHTMLDocument()` make doctypes and documents in the page's tree; a new document's URL is about:blank, and its origin is left unset rather than taken from the page's document, as a `DOMParser` document's is.
 Events (part of #421): `Event`, `CustomEvent`, `ErrorEvent`, `EventTarget` for nodes, the window, and `new EventTarget()`, with dispatch through the tree to the window, and "report an exception" as an `error` event at the window.
 `UIEvent` and `MouseEvent` (#2297), with EventModifierInit's keys and `getModifierState()`, and the legacy `initUIEvent()` and `initMouseEvent()`; with no layout or scrolling, CSSOM View's `x`, `y`, `pageX`, `pageY`, `offsetX`, and `offsetY`, and the legacy `layerX` and `layerY`, are the client coordinates.
 An event a binding fires is trusted (`bindings.trusted`, #2127); one a script makes is not.

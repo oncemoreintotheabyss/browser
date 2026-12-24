@@ -1,0 +1,1 @@
+- Two xhr Document-body files pass now that Document has its doctype and implementation.

@@ -102,6 +102,7 @@ final class DOMBindings {
     "HTMLScriptElement",
     "HTMLTemplateElement",
     "Document",
+    "DOMImplementation",
     "NodeIterator",
     "DOMParser",
     "CSSStyleDeclaration",
@@ -185,6 +186,8 @@ final class DOMBindings {
     installTextEncodingFunctions()
     installBase64Functions()
     installCookieStoreFunctions()
+    installDocumentPropertyFunctions()
+    installDOMImplementationFunctions()
     for name in Self.scripts {
       runBindingScript(named: name)
     }

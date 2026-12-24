@@ -1,0 +1,1 @@
+- Added DecodedImage.unpremultipliedPixels, an image's pixels as a canvas reads them back.

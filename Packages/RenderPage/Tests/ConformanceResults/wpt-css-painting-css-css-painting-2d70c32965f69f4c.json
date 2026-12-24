@@ -1,0 +1,18 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-painting",
+  "package" : "RenderPage",
+  "passing" : 0,
+  "path" : "css/css-painting",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not run yet: a reftest outside the folders the ratchet runs, or scripted" : 1
+  },
+  "skipped" : 1,
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 1
+}

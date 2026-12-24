@@ -1,0 +1,26 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-borders",
+  "package" : "RenderPage",
+  "passing" : 0,
+  "path" : "css/css-borders",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not run yet: a reftest outside the folders the ratchet runs, or scripted" : 5168
+  },
+  "skipped" : 5168,
+  "spec" : "css-borders-4",
+  "standings" : {
+    "tentative" : {
+      "passing" : 0,
+      "total" : 0,
+      "upstreamTotal" : 419
+    }
+  },
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 5168
+}

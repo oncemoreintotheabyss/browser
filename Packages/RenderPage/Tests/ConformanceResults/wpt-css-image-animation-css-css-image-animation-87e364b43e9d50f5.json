@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-image-animation",
+  "package" : "RenderPage",
+  "passing" : 0,
+  "path" : "css/css-image-animation",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not run yet: a reftest outside the folders the ratchet runs, or scripted" : 27
+  },
+  "skipped" : 27,
+  "spec" : "css-image-animation-1",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 27
+}

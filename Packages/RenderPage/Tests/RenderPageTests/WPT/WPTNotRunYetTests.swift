@@ -7,10 +7,25 @@ import WPTSubtests
 /// which need scripts), reported as not run yet, one record per directory, so that the rows
 /// measure the whole directory.
 @Suite struct WPTNotRunYetTests {
-  /// The directories reported whole, each in the row `ReftestConformanceTests.rowNames` names,
-  /// for the spec `ReftestConformanceTests.specs` names.
-  static let directories = [
-    "css/CSS2"
+  /// The directories reported whole, each with its report row's name and the browser-specs
+  /// shortname of the spec it measures (the current level of its series), if browser-specs
+  /// has one. The CSS painting modules' rows are RenderPage's because their tests are
+  /// reftests, which its ratchet will run.
+  static let directories: [String: (name: String, spec: String?)] = [
+    "css/CSS2": ("wpt CSS2", "CSS2"),
+    "css/compositing": ("wpt compositing", "compositing-2"),
+    "css/css-backgrounds": ("wpt css-backgrounds", "css-backgrounds-3"),
+    "css/css-borders": ("wpt css-borders", "css-borders-4"),
+    "css/css-image-animation": ("wpt css-image-animation", "css-image-animation-1"),
+    "css/css-images": ("wpt css-images", "css-images-3"),
+    "css/css-masking": ("wpt css-masking", "css-masking-1"),
+    "css/css-painting": ("wpt css-painting", nil),
+    "css/css-shadow": ("wpt css-shadow", "css-shadow-1"),
+    "css/css-text-decor": ("wpt css-text-decor", "css-text-decor-3"),
+    "css/css-ui": ("wpt css-ui", "css-ui-4"),
+    "css/css-will-change": ("wpt css-will-change", "css-will-change-1"),
+    "css/fill-stroke": ("wpt fill-stroke", "fill-stroke-3"),
+    "css/filter-effects": ("wpt filter-effects", "filter-effects-1"),
   ]
 
   @Test func findsTheTestFiles() throws {
@@ -19,11 +34,11 @@ import WPTSubtests
     #expect(cases.count > 8_000, "run script/bootstrap to fetch web-platform-tests")
   }
 
-  @Test(arguments: directories)
+  @Test(arguments: directories.keys.sorted())
   func reportsTheTestsNotRunYet(directory path: String) async throws {
-    let name = try #require(ReftestConformanceTests.rowNames[path])
+    let reported = try #require(Self.directories[path])
     let row = ReportRow(
-      name: name, area: .css, suite: "wpt", path: path, spec: ReftestConformanceTests.specs[path])
+      name: reported.name, area: .css, suite: "wpt", path: path, spec: reported.spec)
     let notRun = WPTDirectoryCases(directory: directory(path), excluding: try Self.reftestsRun())
     try await Ratchet(row: row).run(notRun) { _ in
       .skip(.other("not run yet: a reftest outside the folders the ratchet runs, or scripted"))

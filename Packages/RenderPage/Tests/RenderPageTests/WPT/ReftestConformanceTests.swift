@@ -21,17 +21,14 @@ struct ReftestConformanceTests {
     "css/CSS2/box-display",
     "css/css-flexbox",
   ]
-  /// The browser-specs shortname of the spec each folder run, or directory not run yet
-  /// (`WPTNotRunYetTests`), measures.
+  /// The browser-specs shortname of the spec each folder measures.
   static let specs = [
-    "css/CSS2": "CSS2",
     "css/CSS2/box-display": "CSS2",
     "css/css-flexbox": "css-flexbox-1",
   ]
-  /// The report row each folder or directory adds up in: one per spec, shared with the other
-  /// packages that report the spec's directory, so the site shows each spec once.
+  /// The report row each folder adds up in: one per spec, shared with the other packages that
+  /// report the spec's directory, so the site shows each spec once.
   static let rowNames = [
-    "css/CSS2": "wpt CSS2",
     "css/CSS2/box-display": "wpt CSS2",
     "css/css-flexbox": "wpt css-flexbox",
   ]
@@ -40,7 +37,25 @@ struct ReftestConformanceTests {
   /// The folders `script/bootstrap` fetches: scripts are read only from these, so that what
   /// other packages fetched into the shared cache does not change what is found.
   static let fetchedFolders = [
-    "common", "css/CSS2", "css/css-flexbox", "css/reference", "css/support", "resources",
+    "common",
+    "css/CSS2",
+    "css/compositing",
+    "css/css-backgrounds",
+    "css/css-borders",
+    "css/css-flexbox",
+    "css/css-image-animation",
+    "css/css-images",
+    "css/css-masking",
+    "css/css-painting",
+    "css/css-shadow",
+    "css/css-text-decor",
+    "css/css-ui",
+    "css/css-will-change",
+    "css/fill-stroke",
+    "css/filter-effects",
+    "css/reference",
+    "css/support",
+    "resources",
   ]
 
   @Test(arguments: folders)

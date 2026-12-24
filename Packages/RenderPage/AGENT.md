@@ -108,7 +108,8 @@ Pages are read as HTML even when they are `.xht` or `.xhtml` (#1308), and render
 `css/CSS2/margin-padding-clear` (684 tests, 16 passing, three minutes) was tried first and left out until rendering is faster; most of its references draw with tables and images.
 Add folders one at a time, watching the run's length.
 
-**The rest of each directory the package reports is counted as not run yet** (`WPTNotRunYetTests`), so its row measures the whole directory: `css/CSS2` so far.
+**The rest of each directory the package reports is counted as not run yet** (`WPTNotRunYetTests`), so its row measures the whole directory: `css/CSS2`, and the CSS painting modules' directories (#912), which no ratchet runs yet: `css/css-backgrounds`, `css/css-borders`, `css/css-images`, `css/css-masking`, `css/compositing`, `css/filter-effects`, `css/css-shadow`, `css/css-text-decor`, `css/css-ui`, `css/css-image-animation`, `css/css-will-change`, `css/fill-stroke`, and `css/css-painting`, each a row named after its directory.
+`script/bootstrap` fetches each whole.
 Each is one record, WPTSubtests' `WPTDirectoryCases` over the directory less the reftests the ratchet reports: every other reftest is one skipped case, and every testharness.js file its subtests as the counter finds them.
 A folder added to the ratchet leaves the directory's record by itself.
 

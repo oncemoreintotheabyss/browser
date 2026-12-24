@@ -1,0 +1,26 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-backgrounds",
+  "package" : "RenderPage",
+  "passing" : 0,
+  "path" : "css/css-backgrounds",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not run yet: a reftest outside the folders the ratchet runs, or scripted" : 4017
+  },
+  "skipped" : 4017,
+  "spec" : "css-backgrounds-3",
+  "standings" : {
+    "tentative" : {
+      "passing" : 0,
+      "total" : 0,
+      "upstreamTotal" : 2
+    }
+  },
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 4017
+}

@@ -13,7 +13,8 @@ A test-time tool: a package with a ratchet depends on it from its test target, a
 A `.any.js` or `.window.js` file runs in a window, in the page the server would wrap it in (`ScriptTestPage`, after wptserve's `any.html` and `window.html` templates: its `META: title` and `META: script` lines, and `self.GLOBAL`); its worker and shadow-realm variants do not.
 
 A `.xht`, `.xhtml`, or `.xml` page is parsed as XML by `DocumentParser`'s `parseXMLDocument` (`PageMarkup`, #1416), with the content type wptserve sends it with (`application/xhtml+xml`, or `application/xml`), and its scripts run as the XML parser reaches them; every other page is parsed as HTML.
-An iframe's or popup's document is still parsed as HTML.
+An iframe's or popup's document is parsed the same way, by its URL's extension (#2925), whether it was fetched or read from the checkout; a srcdoc document is HTML.
+A fetched document's `Content-Type` is not read yet, so a `.py` handler's XML answer is parsed as HTML (#2930).
 
 wptserve's `sub` pipe applies, as the server would, to a page or script whose file name has `.sub.` in it and to a script asked for with `pipe=sub` (`ServerSubstitutions`, issue 1482): `{{host}}`, `{{domains[…]}}`, `{{hosts[…][…]}}`, and `{{ports[…][…]}}`, with the server's usual hosts and ports, and `{{uuid()}}`, a new UUID each time (#2389); other templates stay as they are.
 Its path rewrites apply too: `/resources/WebIDLParser.js`, which every `idlharness` file loads, is read from `/resources/webidl2/lib/webidl2.js` (`PageScriptFiles.rewrites`, issue 1958).

@@ -117,7 +117,8 @@ enum ValueDescription {
   }
 
   static func offset(_ offset: PositionOffset) -> String {
-    (offset.isFromFarEdge ? "far " : "") + length(offset.offset)
+    (offset.isLogical ? "logical " : "") + (offset.isFromFarEdge ? "far " : "")
+      + length(offset.offset)
   }
 
   static func length(_ length: SpecifiedLength) -> String {

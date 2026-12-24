@@ -1,0 +1,26 @@
+object-position: center
+  object-position: 50% 50%
+object-position: left
+  object-position: 0% 50%
+object-position: 10% 20px
+  object-position: 10% 20px
+object-position: bottom right
+  object-position: 100% 100%
+object-position: right 10px bottom 20%
+  object-position: far 10px far 20%
+object-position: center 50px
+  object-position: 50% 50px
+object-position: right 10px top
+  invalid
+object-position: center center 10px
+  invalid
+object-position: 10px 20px 30px
+  invalid
+object-position: left right
+  invalid
+object-position: center 10px center
+  invalid
+object-position: x-start
+  object-position: logical 0% 50%
+object-position: y-end 10px x-end 20%
+  object-position: logical far 20% logical far 10px

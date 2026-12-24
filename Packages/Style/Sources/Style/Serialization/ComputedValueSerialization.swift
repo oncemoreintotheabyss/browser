@@ -9,7 +9,7 @@ public enum ComputedValueSerialization {
     switch property {
     case .backgroundColor: color(style.backgroundColor)
     case .backgroundClip, .backgroundImage, .backgroundOrigin, .backgroundPosition,
-      .backgroundRepeat, .backgroundSize:
+      .backgroundRepeat, .backgroundSize, .objectPosition:
       BackgroundSerialization.value(of: property, in: style)
     case .borderBottomColor: color(style.borderBottomColor)
     case .borderLeftColor: color(style.borderLeftColor)

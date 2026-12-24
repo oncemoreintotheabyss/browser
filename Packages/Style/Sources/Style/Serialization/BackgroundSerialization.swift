@@ -10,6 +10,7 @@ enum BackgroundSerialization {
     case .backgroundPosition: list(style.backgroundPosition.map(position))
     case .backgroundRepeat: list(style.backgroundRepeat.map(repeatStyle))
     case .backgroundSize: list(style.backgroundSize.map(size))
+    case .objectPosition: position(style.objectPosition)
     default: ""
     }
   }

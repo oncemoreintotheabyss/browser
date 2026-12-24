@@ -292,6 +292,7 @@ all: initial
   max-width: initial
   min-height: initial
   min-width: initial
+  object-position: initial
   opacity: initial
   order: initial
   orphans: initial

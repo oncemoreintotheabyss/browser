@@ -10,7 +10,7 @@ extension StyleComputer {
     case .boxShadow, .textShadow:
       computeShadows(value, for: property, in: &style)
     case .backgroundClip, .backgroundImage, .backgroundOrigin, .backgroundPosition,
-      .backgroundRepeat, .backgroundSize:
+      .backgroundRepeat, .backgroundSize, .objectPosition:
       computeBackground(value, for: property, in: &style)
     case .fontFamily, .fontFeatureSettings, .fontSize, .fontStretch, .fontStyle, .fontWeight,
       .lineHeight:

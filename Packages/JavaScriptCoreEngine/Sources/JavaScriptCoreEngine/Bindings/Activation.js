@@ -1,9 +1,9 @@
-// HTMLElement's click(): a synthetic `click` at the element, and then, unless a listener
-// canceled it, the activation behavior of the element or its nearest ancestor that has one.
-// The activation behaviors so far are a hyperlink's, which navigates its window, and a submit
-// button's, which submits its form owner (HTMLFormElement.js); an image button's selected coordinate is (0, 0), as for any click
-// without a pointer. The event is a `MouseEvent` (HTML's is a `PointerEvent`, which is not
-// here yet), and an event a script dispatches itself activates nothing.
+// Activation behavior, which dispatch runs for a `click` MouseEvent that was not canceled, at
+// the element or its nearest ancestor that has one, and HTMLElement's click(), a synthetic
+// `click` at the element. The activation behaviors so far are a hyperlink's, which navigates
+// its window, and a submit button's, which submits its form owner (HTMLFormElement.js); an
+// image button's selected coordinate is (0, 0), as for any click without a pointer. click()'s
+// event is a `MouseEvent` (HTML's is a `PointerEvent`, which is not here yet).
 // https://html.spec.whatwg.org/multipage/interaction.html#dom-click
 // https://dom.spec.whatwg.org/#eventtarget-activation-behavior
 (function (native, bindings) {
@@ -22,14 +22,20 @@
       element.namespaceURI === htmlNamespace && element.hasAttribute("href");
   }
 
-  // The element whose activation behavior a click at `target` runs, or null.
-  function activationTarget(target) {
-    for (let handle = target; handle !== null; handle = native.parent(handle)) {
-      if (native.nodeType(handle) !== 1) continue;
-      if (bindings.isSubmitButton(handle) || isHyperlink(handle)) return handle;
-    }
-    return null;
-  }
+  // Whether an event's target or ancestor in its path has activation behavior.
+  bindings.hasActivationBehavior = function (target) {
+    if (bindings.isWindow(target) || !(target instanceof bindings.interfaces.Node)) return false;
+    const handle = bindings.handle(target);
+    if (native.nodeType(handle) !== 1) return false;
+    return bindings.isSubmitButton(handle) || isHyperlink(handle);
+  };
+
+  // Whether dispatching the event runs activation behavior: a `click` MouseEvent.
+  // https://dom.spec.whatwg.org/#concept-event-dispatch
+  bindings.isActivationEvent = (event) =>
+    event instanceof bindings.interfaces.MouseEvent && event.type === "click";
+
+  bindings.runActivationBehavior = (target) => activate(bindings.handle(target));
 
   // Follows a hyperlink: its `href` parsed against the document's base URL navigates the
   // window its `target` chooses. No target, or `_self`, chooses the element's own window,
@@ -57,6 +63,7 @@
   // https://html.spec.whatwg.org/multipage/input.html#the-input-element:activation-behaviour
   function activate(handle) {
     if (isHyperlink(handle)) return followHyperlink(bindings.wrap(handle));
+    if (bindings.isDisabledFormControl(handle)) return;
     const form = bindings.formOwner(handle);
     if (form !== null) bindings.submitForm(form, handle, false);
   }
@@ -68,8 +75,7 @@
       const event = new bindings.interfaces.MouseEvent("click", {
         bubbles: true, cancelable: true, composed: true, view: bindings.window
       });
-      const target = activationTarget(element);
-      if (bindings.wrap(element).dispatchEvent(event) && target !== null) activate(target);
+      bindings.wrap(element).dispatchEvent(event);
     } finally {
       clicking.delete(element);
     }

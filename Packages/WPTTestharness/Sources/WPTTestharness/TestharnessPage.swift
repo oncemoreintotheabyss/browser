@@ -86,7 +86,9 @@ public struct TestharnessPage: Sendable {
       styleDeclarations: styleDeclarations, frames: frames,
       scripts: PageScriptElements(page: self, timers: timers))
     let run = PageRun(url: url, engine: engine, host: host)
-    timers.onAdvance = { run.advanceClock(to: $0) }
+    // Weak: the run keeps the host, which keeps the timers, and a cycle would keep the realm
+    // and its JavaScript heap after the run (#2878).
+    timers.onAdvance = { [weak run] in run?.advanceClock(to: $0) }
     var tree = run.parse(html, scripts: scripts)
     host.lending(&tree) {
       run.fireLoadEvents(waitingFor: frames)
@@ -134,7 +136,9 @@ public struct TestharnessPage: Sendable {
       scripts: PageScriptElements(page: self, timers: timers, fetches: fetches), images: images)
     let run = PageRun(url: url, engine: engine, host: host)
     let offset = PageClockOffset()
-    offset.onChange = { run.advanceClock(to: $0) }
+    // Weak: the run keeps the host, which keeps the timers and the fetches, which keep the
+    // offset, and a cycle would keep the realm and its JavaScript heap after the run (#2878).
+    offset.onChange = { [weak run] in run?.advanceClock(to: $0) }
     timers.onAdvance = { offset.timersSkipped(to: $0) }
     fetches.onWaited = { offset.waitedForNetwork($0) }
     cookies?.onWaited = { offset.waitedForNetwork($0) }

@@ -1,0 +1,1 @@
+- Fixed a page run keeping its realm and JavaScript heap alive after it finished, which grew a run of many pages by megabytes per page.

@@ -3,6 +3,8 @@ import ScriptEngineInterface
 import Testing
 import WPTPageFetching
 
+@testable import FetchTestSupport
+
 /// A test page's request from a frame's document goes out with that document as its client:
 /// its URL is the referrer, under its own referrer policy, not the page's (#2411).
 @MainActor

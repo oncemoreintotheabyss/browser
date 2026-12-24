@@ -2,6 +2,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 @Suite struct BlobFetchTests {
   static let url = WebURL("blob:https://fixture.test/7d5f6b0e-5d43-4c1b-9c49-0e8d1d2f0a11")!

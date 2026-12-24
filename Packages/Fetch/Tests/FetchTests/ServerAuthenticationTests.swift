@@ -4,6 +4,7 @@ import WPTPageFetching
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// A server that answers 401 gets the request again with `Authorization`, from credentials the
 /// provider prompts for, from the URL, or from an authentication entry (Fetch,

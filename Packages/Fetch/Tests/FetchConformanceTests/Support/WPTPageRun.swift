@@ -6,6 +6,8 @@ import WPTPageFetching
 import WPTSubtests
 import WPTTestharness
 
+@testable import FetchTestSupport
+
 /// One web-platform-tests file run whole through `WPTTestharness` against wptserve, and checked
 /// against its expected-failure list: in JavaScriptCore with this package's header rules
 /// (`PageHeaderRules`), `WebURL`'s parser (`PageURLs`), `FormEncoding`'s encodings

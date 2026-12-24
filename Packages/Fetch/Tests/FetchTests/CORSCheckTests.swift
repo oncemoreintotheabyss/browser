@@ -2,6 +2,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// The CORS check (https://fetch.spec.whatwg.org/#cors-check) and the cross-origin requests
 /// in "cors" mode that it lets through without a CORS-preflight fetch.

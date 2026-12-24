@@ -1,6 +1,8 @@
 import Testing
 import WPTSubtests
 
+@testable import FetchTestSupport
+
 /// The rest of web-platform-tests' `fetch` and `referrer-policy` directories, the directories
 /// of the standards built on Fetch, and those of a body's types (`FileAPI`, `streams`): every
 /// test file no ratchet here runs, reported as not run yet with its subtests counted, so each

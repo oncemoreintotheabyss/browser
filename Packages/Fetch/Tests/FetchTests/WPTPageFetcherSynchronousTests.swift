@@ -2,6 +2,8 @@ import ScriptEngineInterface
 import Testing
 import WPTPageFetching
 
+@testable import FetchTestSupport
+
 /// A synchronous request blocks the main thread, but the page's streamed bodies go on being
 /// read meanwhile, so the connections they hold free up for it (#2476).
 @MainActor

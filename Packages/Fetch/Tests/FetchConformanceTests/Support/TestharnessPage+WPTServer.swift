@@ -5,6 +5,8 @@ import Testing
 import WPTPageFetching
 import WPTTestharness
 
+@testable import FetchTestSupport
+
 extension TestharnessPage {
   /// Runs the page in JavaScriptCore with this package's rules, its fetches going to this
   /// run's wptserve (`WPTPageFetcher`), while holding one of `WPTPageSlots`' slots.

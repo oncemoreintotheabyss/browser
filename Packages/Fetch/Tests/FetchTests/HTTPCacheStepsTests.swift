@@ -2,6 +2,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// HTTP-network-or-cache fetch's use of an HTTP cache partition, per cache mode, against a
 /// fake partition.

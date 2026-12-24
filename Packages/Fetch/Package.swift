@@ -74,14 +74,35 @@ let package = Package(
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
+    // What both test targets use: the fixtures' paths, a fake network serving them and ports
+    // of wptserve's handlers, a feed of recorded HTTP/1.1 bytes, and the run's wptserve.
+    .target(
+      name: "FetchTestSupport",
+      dependencies: ["Fetch", "Infra", "WebURL", "WPTPageFetching"],
+      path: "Tests/FetchTestSupport",
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    // Unit tests: `swift test --filter FetchTests` is the fast loop.
     .testTarget(
       name: "FetchTests",
       dependencies: [
-        "ConformanceRunner", "Cookies", "DocumentParser", "DOM", "Fetch", "FormEncoding", "HPACK",
-        "HTMLParser", "Images", "Infra",
-        "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface", "Selectors",
-        "Style", "TextEncoding", "WebSecurity", "WebURL", "WPTPageFetching", "WPTSubtests",
-        "WPTTestharness",
+        "Cookies", "Fetch", "FetchTestSupport", "HPACK", "MIMESniffing", "QPACK",
+        "ScriptEngineInterface", "WebSecurity", "WebURL", "WPTPageFetching",
+      ],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    // The conformance ratchets, and what only they depend on.
+    .testTarget(
+      name: "FetchConformanceTests",
+      dependencies: [
+        "ConformanceRunner", "DocumentParser", "DOM", "Fetch", "FetchTestSupport", "FormEncoding",
+        "HTMLParser", "Images", "Infra", "JavaScriptCoreEngine", "JSParser", "MIMESniffing",
+        "ScriptEngineInterface", "Selectors", "Style", "TextEncoding", "WebSecurity", "WebURL",
+        "WPTPageFetching", "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

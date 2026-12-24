@@ -3,6 +3,7 @@ import WebSecurity
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// A stale-while-revalidate response is served at once to a request with a client, and
 /// validated in the background; a request without a client waits for the validation.

@@ -3,6 +3,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// Persistent connections (RFC 9112 section 9.3): kept after a response, reused per endpoint,
 /// and a request retried once when a reused connection turns out to be closed.

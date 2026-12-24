@@ -2,6 +2,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// The pool's cap on connections open to one endpoint: a request that needs another waits,
 /// in order, for one to close, and gives up when its task is cancelled.

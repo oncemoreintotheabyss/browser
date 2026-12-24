@@ -3,6 +3,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// A request's cookies follow its client's site for cookies (RFC 6265bis 5.2): `SameSite`
 /// cookies stay off cross-site requests, and off every request from a frame with a cross-site

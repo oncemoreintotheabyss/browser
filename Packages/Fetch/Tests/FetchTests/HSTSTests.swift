@@ -3,6 +3,7 @@ import WebSecurity
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// HSTS in Fetch: HTTP-network fetch stores `Strict-Transport-Security`, main fetch step 10
 /// upgrades a Known HSTS Host, and step 5's `Upgrade-Insecure-Requests` header asks whether a

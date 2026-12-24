@@ -3,6 +3,8 @@ import Testing
 import WPTPageFetching
 import WPTTestharness
 
+@testable import FetchTestSupport
+
 /// web-platform-tests' `mimesniff/sniffing/mislabeled-binary-resource.tentative.window.js`,
 /// run whole through `WPTTestharness` against wptserve, which serves its resources with their
 /// `.headers` files. Reported here: its one `fetch()` subtest, that a binary resource served

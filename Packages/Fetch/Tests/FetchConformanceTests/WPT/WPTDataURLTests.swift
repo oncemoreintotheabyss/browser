@@ -3,6 +3,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// web-platform-tests' `data:` URL data, used as it is: `fetch/data-urls/resources/data-urls.json`
 /// (run by `processing.any.js`) and `base64.json` (run by `base64.any.js`). Each input goes

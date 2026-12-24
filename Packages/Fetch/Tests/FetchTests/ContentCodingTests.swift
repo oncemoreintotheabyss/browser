@@ -3,6 +3,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// Content codings (RFC 9110 section 8.4.1) over recorded encoded bodies, and Fetch's "handle
 /// content codings".

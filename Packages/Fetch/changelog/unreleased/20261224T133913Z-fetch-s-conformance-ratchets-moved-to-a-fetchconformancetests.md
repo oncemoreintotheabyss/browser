@@ -1,0 +1,1 @@
+- Fetch's conformance ratchets moved to a FetchConformanceTests target, so swift test --filter FetchTests runs the unit tests alone.

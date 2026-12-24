@@ -2,6 +2,8 @@ import Foundation
 import Testing
 import WPTPageFetching
 
+@testable import FetchTestSupport
+
 /// The generated `referrer-policy` pages whose scenarios send a `fetch()`, an
 /// `XMLHttpRequest`, a `script` element's request, an `img` element's request (whose headers
 /// come back in the image's pixels, read through a canvas), a nested iframe's navigation, or a

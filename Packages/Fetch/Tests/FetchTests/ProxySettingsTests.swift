@@ -3,6 +3,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// Which proxy a connection goes through, from the system's proxy settings (fixtures in the
 /// shape `CFNetworkCopySystemProxySettings` returns).

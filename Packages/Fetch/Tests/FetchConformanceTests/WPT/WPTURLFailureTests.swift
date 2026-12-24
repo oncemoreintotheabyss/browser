@@ -3,6 +3,8 @@ import WPTPageFetching
 import WPTSubtests
 import WPTTestharness
 
+@testable import FetchTestSupport
+
 /// web-platform-tests' `url/failure.html`, run whole through `WPTTestharness` against wptserve,
 /// which serves the `urltestdata` files it fetches. Reported here, in the "wpt url" row: its
 /// subtests that hand each input to a window's API, which parses it with the page's parser and

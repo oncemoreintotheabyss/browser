@@ -3,6 +3,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// Which proxy a connection goes through when the network hands out a proxy auto-configuration
 /// (PAC) script: CFNetwork runs its `FindProxyForURL`, and the first answer is the route.

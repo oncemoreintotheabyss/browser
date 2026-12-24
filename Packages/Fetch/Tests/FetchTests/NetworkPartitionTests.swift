@@ -2,6 +2,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// Connections are partitioned by the site of the request's client's top-level origin.
 @Suite struct NetworkPartitionTests {

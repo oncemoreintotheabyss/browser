@@ -1,6 +1,7 @@
 import Testing
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// A request to an HTTP proxy that forwards it names its target in absolute form (RFC 9112
 /// section 3.2.2), keeping `Host`; to a server, in origin form.

@@ -1,5 +1,7 @@
 import Foundation
 
+@testable import FetchTestSupport
+
 /// Copied from `WebSecurity`'s tests, which read the same files.
 ///
 /// A web-platform-tests `spec.src.json` of the security-features kind (`mixed-content/`,

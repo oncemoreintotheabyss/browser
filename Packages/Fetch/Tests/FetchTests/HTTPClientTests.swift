@@ -2,6 +2,7 @@ import Testing
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// `HTTPClient`: HTTP/2 for an `https` server that chooses `h2`, HTTP/1.1 otherwise, and a
 /// refused request sent again on a new connection.

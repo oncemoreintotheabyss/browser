@@ -3,6 +3,7 @@ import WebSecurity
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// Main fetch's mixed content steps: 6 (upgrade), 7 (block the request), and 20 (block the
 /// response), for a client that is a secure page.

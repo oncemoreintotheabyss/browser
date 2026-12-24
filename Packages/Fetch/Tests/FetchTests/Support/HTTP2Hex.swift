@@ -1,5 +1,7 @@
 import Foundation
 
+@testable import FetchTestSupport
+
 /// Reads a `.hex` fixture from `Tests/Fixtures/HTTP2/` (or another folder): hex octets separated by white space,
 /// and `#` comments to the end of a line.
 enum HTTP2Hex {

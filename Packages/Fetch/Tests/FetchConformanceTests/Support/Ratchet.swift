@@ -2,6 +2,8 @@ import ConformanceRunner
 import Foundation
 import Testing
 
+@testable import FetchTestSupport
+
 /// The conformance ratchet: each upstream test file has a list of the cases expected to fail in
 /// `Tests/ExpectedFailures/`, at the file's path in its suite plus `.txt`. A missing list means
 /// no expected failures. A failure not on the list fails the run, and so does a listed case

@@ -2,6 +2,8 @@ import ScriptEngineInterface
 import Testing
 import WPTPageFetching
 
+@testable import FetchTestSupport
+
 /// A cross-origin no-cors response is opaque: `fetch()` sees no body, but the page's own
 /// request for an element, a `script` element's, reads the internal response's (#2383).
 @MainActor

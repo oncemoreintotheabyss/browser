@@ -3,6 +3,7 @@ import WPTPageFetching
 import WebURL
 
 @testable import Fetch
+@testable import FetchTestSupport
 
 /// Fetch reaches wptserve, run beside the tests by `script/wpt-server`, by WPT host name over
 /// http, https, and h2, trusting its test certificate authority. Skipped without wptserve

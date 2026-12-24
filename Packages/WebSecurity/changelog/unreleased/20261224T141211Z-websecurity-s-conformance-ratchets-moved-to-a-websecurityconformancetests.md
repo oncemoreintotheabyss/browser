@@ -1,0 +1,1 @@
+- WebSecurity's conformance ratchets moved to a WebSecurityConformanceTests target, so swift test --filter WebSecurityTests runs the unit tests alone.

@@ -1,0 +1,1 @@
+- Ran test262's intl402 under the ratchet, so its passing runs count.

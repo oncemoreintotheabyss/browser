@@ -1,0 +1,16 @@
+branding.js sloppy
+branding.js strict
+caching.js sloppy
+caching.js strict
+length.js sloppy
+length.js strict
+name.js sloppy
+name.js strict
+order.js sloppy
+order.js strict
+prop-desc.js sloppy
+prop-desc.js strict
+resolved-numbering-system-unicode-extensions-and-options.js sloppy
+resolved-numbering-system-unicode-extensions-and-options.js strict
+type.js sloppy
+type.js strict

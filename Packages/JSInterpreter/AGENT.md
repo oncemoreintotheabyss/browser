@@ -94,7 +94,7 @@ Consumed: `Packages/Infra/` (the scalar value string check and convert, for `isW
 ## Conformance
 
 test262's `test/language`, `test/built-ins`, `test/annexB`, `test/intl402`, and `test/staging`, pinned to JSParser's commit, are fetched by `script/bootstrap` into `Suites/test262` with the `harness` folder.
-`test/intl402` is read from its front matter and every run is reported as skipped (see Decisions); the other four run.
+All five run; `intl402` fails nearly everywhere until Intl exists (see Decisions).
 The files in `Test262SkippedFiles.swift` are reported as skipped too, each with the issue that would let it run: they take minutes in a debug build, in places the step limit does not reach.
 The tests are two targets: `JSInterpreterTests` holds the unit tests, and `JSInterpreterConformanceTests` the ratchets (test262, JSONTestSuite, the WebAssembly spec tests, and the web-platform-tests files not run yet), with ConformanceRunner and WPTSubtests, which only they need.
 `swift test --filter JSInterpreterTests` is the fast loop; `script/test` runs both.
@@ -116,7 +116,7 @@ The tests are two targets: `JSInterpreterTests` holds the unit tests, and `JSInt
 - Each folder is a test, run one after the other.
   Each scores directories on at most four threads outside CI and on every core in CI (`JSINTERPRETER_TEST262_THREADS` overrides).
   The whole run takes under two minutes on an 8-core Apple M1 in a debug build at four threads (language about 40 seconds, built-ins about 65), so all of it is part of `script/test` and CI runs all of it.
-  `staging` adds about two and a half minutes on a laptop at four threads, most of it a few slow files at the end.
+  `staging` adds about two and a half minutes on a laptop at four threads, most of it a few slow files at the end, and `intl402` about 35 seconds.
   Every run its test files' front matter asks for is a case, so the slow directories below are reported as skipped.
 - While working, run one directory at a time: `script/test built-ins/Array built-ins/JSON` runs only the test262 tests below those directories (it sets `JSINTERPRETER_TEST262`), checks only their lists, and records only them.
   A partial run reports no conformance numbers.

@@ -1,0 +1,8 @@
+bind.js sloppy
+bind.js strict
+builtins.js sloppy
+builtins.js strict
+properties.js sloppy
+properties.js strict
+prototype.js sloppy
+prototype.js strict

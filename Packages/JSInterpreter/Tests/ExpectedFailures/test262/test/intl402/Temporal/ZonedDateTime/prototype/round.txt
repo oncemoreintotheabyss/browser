@@ -1,0 +1,2 @@
+same-date-starts-twice.js sloppy
+same-date-starts-twice.js strict

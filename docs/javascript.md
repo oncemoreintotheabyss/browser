@@ -23,7 +23,7 @@ These run:
 
 How many pass is on [the conformance site's JavaScript page](https://oncemoreintotheabyss.github.io/spec/javascript/).
 
-The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). The built-ins run leaves out two RegExp folders that sweep every code point and take minutes in a debug build. Temporal runs in the ISO 8601 calendar, with named time zones from Foundation; `intl402`, where its other calendars are tested, is not run yet.
+The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). The built-ins run leaves out two RegExp folders that sweep every code point and take minutes in a debug build. Temporal runs in the ISO 8601 calendar, with named time zones from Foundation; `intl402`, where its other calendars are tested, runs, and fails nearly everywhere until Intl exists.
 
 ## What does not work yet
 

@@ -1,0 +1,8 @@
+special_casing_Azeri.js sloppy
+special_casing_Azeri.js strict
+special_casing_Lithuanian.js sloppy
+special_casing_Lithuanian.js strict
+special_casing_Turkish.js sloppy
+special_casing_Turkish.js strict
+validates-all-locale-identifiers.js sloppy
+validates-all-locale-identifiers.js strict

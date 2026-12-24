@@ -1,0 +1,2 @@
+non-iso-calendar-basic.js sloppy
+non-iso-calendar-basic.js strict

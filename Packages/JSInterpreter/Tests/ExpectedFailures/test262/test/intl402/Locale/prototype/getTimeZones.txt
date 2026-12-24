@@ -1,0 +1,12 @@
+branding.js sloppy
+branding.js strict
+name.js sloppy
+name.js strict
+output-array-sorted.js sloppy
+output-array-sorted.js strict
+output-array-undefined.js sloppy
+output-array-undefined.js strict
+output-array.js sloppy
+output-array.js strict
+prop-desc.js sloppy
+prop-desc.js strict

@@ -2,18 +2,18 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 142,
   "name" : "test262 intl402",
   "package" : "JSInterpreter",
   "passing" : 0,
   "path" : "test/intl402/Temporal/PlainDate/prototype/with",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {
-    "needs Intl" : 142
+
   },
-  "skipped" : 142,
+  "skipped" : 0,
   "spec" : "ecma-402",
   "suite" : "test262",
-  "total" : 0,
+  "total" : 142,
   "upstreamTotal" : 142
 }

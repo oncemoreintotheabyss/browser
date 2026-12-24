@@ -1,0 +1,8 @@
+builtin.js sloppy
+builtin.js strict
+prop-desc.js sloppy
+prop-desc.js strict
+this-value-collator-prototype.js sloppy
+this-value-collator-prototype.js strict
+this-value-not-collator.js sloppy
+this-value-not-collator.js strict

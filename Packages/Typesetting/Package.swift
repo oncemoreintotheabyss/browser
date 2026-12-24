@@ -17,6 +17,8 @@ let package = Package(
   dependencies: [
     .package(path: "../ConformanceRunner"),
     .package(path: "../DisplayList"),
+    // For the tests only: counting the web-platform-tests directories not run yet.
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .target(
@@ -28,7 +30,7 @@ let package = Package(
     ),
     .testTarget(
       name: "TypesettingTests",
-      dependencies: ["ConformanceRunner", "DisplayList", "Typesetting"],
+      dependencies: ["ConformanceRunner", "DisplayList", "Typesetting", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

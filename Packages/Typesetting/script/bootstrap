@@ -13,10 +13,10 @@ cd "$(dirname "$0")/.."
 
 ../../script/fetch-suite ucd https://github.com/oncemoreintotheabyss/ucd 2c268d8a2f669207374dfa5834c1de19efdc22df ucd
 
-# web-platform-tests css/css-text is reading material only: its tests
-# compare rendered pages, which needs the whole pipeline. Cases are ported
-# by hand into tests that name this commit and the file they came from.
-# Only the folders ported from are fetched.
+# web-platform-tests css/css-text is reading material: its tests compare
+# rendered pages, which needs the whole pipeline. Cases are ported by hand
+# into tests that name this commit and the file they came from. The text
+# and font modules' directories are fetched whole and counted as not run
+# yet (WPTNotRunYetTests), with the harness folders the counter reads.
 ../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 \
-  css/css-text/line-breaking css/css-text/white-space css/css-text/letter-spacing \
-  css/css-text/word-spacing css/css-text/tab-size
+  common css/WOFF2 css/css-fonts css/css-size-adjust css/css-text css/support resources

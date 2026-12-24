@@ -94,7 +94,12 @@
   bindings.mixin(DocumentType, bindings.ChildNode);
 
   class DocumentFragment extends bindings.interfaces.Node {
-    constructor() { bindings.illegalConstructor(); }
+    // A new fragment in the window's document.
+    // https://dom.spec.whatwg.org/#dom-documentfragment-documentfragment
+    constructor() {
+      const handle = native.createDocumentFragment(native.document());
+      return bindings.makeWrapper(new.target.prototype, handle);
+    }
 
     getElementById(id) { return wrap(native.getElementById(node(this), String(id))); }
   }

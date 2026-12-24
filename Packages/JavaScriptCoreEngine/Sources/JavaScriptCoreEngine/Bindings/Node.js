@@ -21,7 +21,14 @@
     let wrapper = wrappers.get(handle);
     if (wrapper !== undefined) return wrapper;
     const constructor = bindings.interfaces[native.interfaceName(handle)];
-    wrapper = Object.create(constructor.prototype);
+    return bindings.makeWrapper(constructor.prototype, handle);
+  };
+
+  // A new wrapper with `prototype` for the node with this handle, which has none yet: how a
+  // constructor such as `new Text()` makes its node's wrapper, with the prototype of whatever
+  // class it was called through.
+  bindings.makeWrapper = function (prototype, handle) {
+    const wrapper = Object.create(prototype);
     handles.set(wrapper, handle);
     wrappers.set(handle, wrapper);
     return wrapper;

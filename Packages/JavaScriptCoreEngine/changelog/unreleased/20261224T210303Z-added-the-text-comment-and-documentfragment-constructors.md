@@ -1,0 +1,1 @@
+- Added the Text, Comment, and DocumentFragment constructors.

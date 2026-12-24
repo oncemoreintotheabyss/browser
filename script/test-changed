@@ -1,0 +1,38 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Run the test suites for the files changed on this branch, for red/green.
+# Run it from a package's folder:
+#
+#   ../../script/test-changed
+#
+# The changed files are those changed since origin/main, committed or not, and
+# new untracked ones. Each maps to its suite by the one-spec-unit-per-file
+# naming (see script/lib/test_selection.rb), or else to the package's unit
+# target. The whole script/cibuild still runs before each push.
+
+require 'open3'
+require_relative 'lib/test_selection'
+
+def git_lines(*arguments)
+  output, status = Open3.capture2('git', *arguments)
+  abort "git #{arguments.join(' ')} failed" unless status.success?
+  output.lines.map(&:chomp)
+end
+
+abort 'Run script/test-changed from a package folder.' unless File.exist?('Package.swift')
+
+changed = git_lines('diff', '--name-only', '--relative', 'origin/main...HEAD', '--', '.') +
+          git_lines('diff', '--name-only', '--relative', 'HEAD', '--', '.') +
+          git_lines('ls-files', '--others', '--exclude-standard', '--', '.')
+filters = TestSelection.new(package: Dir.pwd).filters(changed.uniq)
+
+if filters.empty?
+  puts 'Nothing changed in this package since origin/main.'
+  exit
+end
+
+system(File.expand_path('ensure-bootstrapped', __dir__), exception: true)
+command = %w[swift test] + filters.flat_map { ['--filter', it] }
+puts command.join(' ')
+exec(*command)

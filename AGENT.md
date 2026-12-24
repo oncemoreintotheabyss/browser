@@ -60,7 +60,7 @@ Every piece of work that is not done is an open issue. Not a line in a closing c
 ## How to work
 
 - Small moves. Test first: a small failing test, make it pass, commit.
-- While going red and green, run only the tests you are changing, with `swift test --filter <Target>.<Suite>`, so each step takes seconds.
+- While going red and green, run only the tests you are changing, with `swift test --filter <Target>.<Suite>`, so each step takes seconds. `script/test-changed`, run from your package's folder, picks the suites for the files changed on your branch by their names.
 - Refactors and behavior changes go in separate commits.
 - One logical change per commit. One-line commit messages. Commit small and often.
 - Before each commit, `script/lint` and your package's unit tests pass: its `<Name>Tests` target, without the conformance ratchets.

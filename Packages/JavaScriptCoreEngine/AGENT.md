@@ -33,6 +33,7 @@ An `a` or `area` with an `href` follows it (#2444), and so do an SVG `a` with an
 Names are not looked for beyond the document's own iframes, and `download` is ignored.
 `Element`'s `insertAdjacentHTML()` parses into a shallow copy of its context and moves the result into place, and `Document`'s `getElementsByName()` is a snapshot `NodeList`.
 `new Text()`, `new Comment()`, and `new DocumentFragment()` (#2581) make a node in the window's document, its wrapper made by the constructor (`bindings.makeWrapper`) with the prototype of the class it was called through, since the interfaces above them cannot be constructed.
+`new Document()` makes an empty XML document of type `application/xml`, its origin unset as a `DOMImplementation` document's is.
 `URLSearchParams` when the host has `FormEntryEncoding`, standing alone or as a `URL`'s `searchParams`, which it updates when its list changes.
 `URL` when the host has both `URLParsing` and `FormEntryEncoding` (#975): each one keeps the attributes the page's parser gave, and its setters hand the page the URL's `href` and get the changed URL back; `webkitURL` names it too.
 `URL.createObjectURL()` and `revokeObjectURL()` (#2076) keep a blob URL store in the realm, its URLs in the document's origin; `Request` and `XMLHttpRequest`'s `open()` resolve a `blob:` URL against it as they parse it, and the request carries the blob's bytes and type to the page's fetcher as its `blobURLEntry`.

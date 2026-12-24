@@ -60,10 +60,11 @@ Every piece of work that is not done is an open issue. Not a line in a closing c
 ## How to work
 
 - Small moves. Test first: a small failing test, make it pass, commit.
-- While going red and green, run only the tests you are changing, with `swift test --filter <Target>.<Suite>`, so each step takes seconds. The whole `script/cibuild` runs before each commit.
+- While going red and green, run only the tests you are changing, with `swift test --filter <Target>.<Suite>`, so each step takes seconds.
 - Refactors and behavior changes go in separate commits.
-- One logical change per commit. One-line commit messages.
-- `script/cibuild` must pass in your package before every commit.
+- One logical change per commit. One-line commit messages. Commit small and often.
+- Before each commit, `script/lint` and your package's unit tests pass: its `<Name>Tests` target, without the conformance ratchets.
+- Before each push, the whole `script/cibuild` passes in your package, conformance ratchets included.
 - Add a changelog entry for each meaningful change with `script/changelog-add "Added the thing."`, run from your package's or app's folder (or with `--package Name`, `--app Name`, or `--repo` for a repo-wide change), and commit the file it prints. Never edit a `CHANGELOG.md` by hand: each entry is its own file under `changelog/unreleased/`, so two pull requests never conflict, and `script/changelog-collect` moves them into `CHANGELOG.md`, newest first, in a pull request of its own.
 - Small PRs, merged fast. Rebase on `main` often. A long-lived branch is a bug.
 - PRs merge automatically when CI is green. CI is the only reviewer, so do not weaken a check to get a PR through.

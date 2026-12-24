@@ -43,12 +43,31 @@ let package = Package(
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
+    // What both test targets use: a clock the tests move, a temporary directory, and the kinds
+    // of store.
+    .target(
+      name: "CookiesTestSupport",
+      dependencies: ["Cookies"],
+      path: "Tests/CookiesTestSupport",
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    // Unit tests: `swift test --filter CookiesTests` is the fast loop.
     .testTarget(
       name: "CookiesTests",
+      dependencies: ["Cookies", "CookiesTestSupport", "WebURL"],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    // The conformance ratchets, and what only they depend on.
+    .testTarget(
+      name: "CookiesConformanceTests",
       dependencies: [
-        "ConformanceRunner", "Cookies", "DocumentParser", "DOM", "FormEncoding",
-        "JavaScriptCoreEngine", "ScriptEngineInterface", "TextEncoding", "WebURL", "WPTSubtests",
-        "WPTTestharness",
+        "ConformanceRunner", "Cookies", "CookiesTestSupport", "DocumentParser", "DOM",
+        "FormEncoding", "JavaScriptCoreEngine", "ScriptEngineInterface", "TextEncoding", "WebURL",
+        "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

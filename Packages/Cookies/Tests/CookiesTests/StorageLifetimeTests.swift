@@ -1,6 +1,8 @@
 import Cookies
 import Testing
 
+@testable import CookiesTestSupport
+
 /// RFC 6265bis (draft-ietf-httpbis-rfc6265bis-22) 5.7: expiry, replacement,
 /// eviction, and the end of a session; and the order of 5.8.3 step 4.
 struct StorageLifetimeTests {

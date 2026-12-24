@@ -2,6 +2,8 @@ import Cookies
 import Testing
 import WebURL
 
+@testable import CookiesTestSupport
+
 /// Ported from web-platform-tests at `81d7e265a21b36ca4e752e6359d2024d8fffba78`:
 /// `cookies/size/name-and-value.html`, whose cases are built by
 /// `cookieStringWithNameAndValueLengths` in `cookies/resources/cookie-test.js`, and the two

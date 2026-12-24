@@ -2,6 +2,8 @@ import Cookies
 import Testing
 import WebURL
 
+@testable import CookiesTestSupport
+
 /// Ported from web-platform-tests at `81d7e265a21b36ca4e752e6359d2024d8fffba78`:
 /// `cookies/value/value-overwrite.https.window.js`. Each case sets a cookie and then the same
 /// cookie with another value, through `Set-Cookie` from `/cookies/resources/cookie.py` (in

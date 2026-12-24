@@ -2,6 +2,8 @@ import Cookies
 import Testing
 import WebURL
 
+@testable import CookiesTestSupport
+
 /// Ported from web-platform-tests at `81d7e265a21b36ca4e752e6359d2024d8fffba78`:
 /// `cookies/prefix/__host.header.html`, `__host.header.https.html`, `__secure.header.html`,
 /// and `__secure.header.https.html`. Each builds its cases in a loop over extra attributes,

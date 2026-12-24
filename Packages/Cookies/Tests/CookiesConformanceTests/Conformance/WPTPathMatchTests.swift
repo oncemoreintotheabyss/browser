@@ -3,6 +3,8 @@ import Foundation
 import Testing
 import WebURL
 
+@testable import CookiesTestSupport
+
 /// Ported from web-platform-tests at `81d7e265a21b36ca4e752e6359d2024d8fffba78`:
 /// `cookies/path/match.html`. Each path in its table is set from
 /// `/cookies/resources/echo-cookie.html`, first through `document.cookie`

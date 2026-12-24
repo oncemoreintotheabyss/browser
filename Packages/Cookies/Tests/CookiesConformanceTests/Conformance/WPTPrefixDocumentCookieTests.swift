@@ -2,6 +2,8 @@ import Cookies
 import Testing
 import WebURL
 
+@testable import CookiesTestSupport
+
 /// Ported from web-platform-tests at `81d7e265a21b36ca4e752e6359d2024d8fffba78`:
 /// `cookies/prefix/document-cookie.non-secure.html`, `__host.document-cookie.html`,
 /// `__host.document-cookie.https.html`, `__secure.document-cookie.html`, and

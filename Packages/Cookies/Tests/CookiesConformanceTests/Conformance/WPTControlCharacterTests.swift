@@ -2,6 +2,8 @@ import Cookies
 import Testing
 import WebURL
 
+@testable import CookiesTestSupport
+
 /// Ported from web-platform-tests at `81d7e265a21b36ca4e752e6359d2024d8fffba78`:
 /// `cookies/name/name-ctl.html`, `cookies/value/value-ctl.html`, and
 /// `cookies/attributes/attributes-ctl.sub.html`. Each builds its cases in a loop over the

@@ -2,6 +2,8 @@ import Cookies
 import Foundation
 import WebURL
 
+@testable import CookiesTestSupport
+
 /// A web-platform-tests page and a fresh store it runs against, for cases that set cookies
 /// through responses or `document.cookie` and read them back the same two ways.
 ///

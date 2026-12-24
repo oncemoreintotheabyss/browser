@@ -2,6 +2,7 @@ import Foundation
 import Testing
 
 @testable import Cookies
+@testable import CookiesTestSupport
 
 struct SQLiteCookieStoreTests {
   private let request = StoreHarness.request("https://example.com/")

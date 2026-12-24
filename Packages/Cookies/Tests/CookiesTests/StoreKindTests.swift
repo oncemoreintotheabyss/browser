@@ -2,6 +2,8 @@ import Cookies
 import Foundation
 import Testing
 
+@testable import CookiesTestSupport
+
 /// The same behavior from every store. The algorithms are shared (`CookieJar`), so these check
 /// what each store's table does with them: lookups, replacement, ordering, expiry, eviction.
 struct StoreKindTests {

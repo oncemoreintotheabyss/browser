@@ -1,0 +1,1 @@
+- script/generate makes a separate <Name>ConformanceTests target for the ratchets, so unit tests run without them.

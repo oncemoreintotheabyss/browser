@@ -6,16 +6,27 @@ import TextEncoding
 ///
 /// A declaration that contradicts the byte order mark, or the bytes' width, is fatal; so is an
 /// encoding TextEncoding does not know, and so are bytes that are not legal in the encoding.
+///
+/// An encoding the transport gave, a response's `charset`, comes after the byte order mark and
+/// before everything else, as RFC 7303 section 3.2 says; the declaration is then not consulted.
 struct XMLDocumentDecoder {
   let bytes: [UInt8]
+  var transportEncoding: Encoding?
 
-  /// The document's text, without its byte order mark.
-  func text() throws(XMLSyntaxError) -> String {
+  /// The encoding the bytes are in. Throws when they cannot be decoded with one.
+  func encoding() throws(XMLSyntaxError) -> Encoding {
     let byteOrderMark = Encoding.sniffBOM(bytes)
+    if byteOrderMark == nil, let transportEncoding { return transportEncoding }
     let body = bytes.dropFirst(byteOrderMark.map(Self.byteOrderMarkLength) ?? 0)
     let detected = byteOrderMark ?? Self.utf16WithoutByteOrderMark(body)
     let declared = try Self.declaredEncoding(XMLDeclarationPrefix(body, encoding: detected))
-    let encoding = try Self.encoding(detected: detected, declared: declared)
+    return try Self.encoding(detected: detected, declared: declared)
+  }
+
+  /// The document's text, without its byte order mark, decoded with `encoding`.
+  func text(in encoding: Encoding) throws(XMLSyntaxError) -> String {
+    let byteOrderMark = Encoding.sniffBOM(bytes)
+    let body = bytes.dropFirst(byteOrderMark.map(Self.byteOrderMarkLength) ?? 0)
     return try Self.decode(body, as: encoding)
   }
 

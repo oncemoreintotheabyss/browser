@@ -30,7 +30,7 @@ let package = Package(
     ),
     .testTarget(
       name: "XMLSyntaxTests",
-      dependencies: ["ConformanceRunner", "XMLSyntax"],
+      dependencies: ["ConformanceRunner", "TextEncoding", "XMLSyntax"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

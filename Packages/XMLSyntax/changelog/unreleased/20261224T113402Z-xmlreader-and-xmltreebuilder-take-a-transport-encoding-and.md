@@ -1,0 +1,1 @@
+- XMLReader and XMLTreeBuilder take a transport encoding and report the encoding they decoded with.

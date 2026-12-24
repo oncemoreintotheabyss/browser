@@ -7,7 +7,9 @@
 # into Tests/Fixtures/cases/, each naming this commit and the file it came
 # from. Only the folders ported from are fetched. css/css-flexbox's
 # check-layout pages run under a ratchet (FlexboxConformanceTests), with
-# the stylesheets of css/support they link to.
+# the stylesheets of css/support they link to. The box, flow, and
+# fragmentation modules' directories are fetched whole and counted as not
+# run yet (WPTModulesNotRunYetTests).
 set -e
 cd "$(dirname "$0")/.."
 
@@ -16,4 +18,7 @@ cd "$(dirname "$0")/.."
   css/CSS2/linebox css/CSS2/text css/CSS2/floats css/CSS2/floats-clear \
   css/CSS2/abspos css/CSS2/positioning \
   css/css-text/line-breaking css/css-text/overflow-wrap css/css-text/word-break \
-  css/css-text/white-space css/css-lists css/css-flexbox css/support common resources
+  css/css-text/white-space css/css-lists css/css-flexbox css/support common resources \
+  css/css-align css/css-box css/css-break css/css-content css/css-display css/css-gaps \
+  css/css-inline css/css-logical css/css-multicol css/css-overflow css/css-position \
+  css/css-pseudo css/css-sizing css/css-tables css/css-viewport css/css-writing-modes

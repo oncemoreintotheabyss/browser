@@ -4,8 +4,8 @@ import WPTSubtests
 
 /// The rest of web-platform-tests' `css/css-flexbox`: every test file that is neither one of
 /// the check-layout pages `FlexboxConformanceTests` runs nor a reftest, which RenderPage runs
-/// and reports in its "wpt css reftests" row, nor in `parsing`, which Style runs and reports in
-/// its row of the same name, reported as skipped subtest by subtest, so that the rows measure
+/// and reports in its row of the same name, nor in `parsing`, which Style runs and reports in
+/// its row of the same name too, reported as skipped subtest by subtest, so that the rows measure
 /// the whole suite once between them.
 @Suite struct WPTNotRunYetTests {
   /// The folder of property files Style reports.

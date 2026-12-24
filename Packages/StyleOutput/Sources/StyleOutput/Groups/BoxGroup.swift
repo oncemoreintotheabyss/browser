@@ -11,6 +11,7 @@ struct BoxGroup: Hashable, Sendable {
   var float = FloatSide.none
   var initialLetter = InitialLetter.normal
   var maxLines = MaximumLines.none
+  var objectPosition = BackgroundPosition.center
   var opacity = 1.0
   var overflowX = Overflow.visible
   var overflowY = Overflow.visible
@@ -33,6 +34,7 @@ struct BoxGroup: Hashable, Sendable {
     float = try container.value(of: .float, default: float)
     initialLetter = try container.value(of: .initialLetter, default: initialLetter)
     maxLines = try container.value(of: .maxLines, default: maxLines)
+    objectPosition = try container.value(of: .objectPosition, default: objectPosition)
     opacity = try container.value(of: .opacity, default: opacity)
     overflowX = try container.value(of: .overflowX, default: overflowX)
     overflowY = try container.value(of: .overflowY, default: overflowY)
@@ -56,6 +58,7 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(float, as: .float, unless: initial.float)
     try container.encode(initialLetter, as: .initialLetter, unless: initial.initialLetter)
     try container.encode(maxLines, as: .maxLines, unless: initial.maxLines)
+    try container.encode(objectPosition, as: .objectPosition, unless: initial.objectPosition)
     try container.encode(opacity, as: .opacity, unless: initial.opacity)
     try container.encode(overflowX, as: .overflowX, unless: initial.overflowX)
     try container.encode(overflowY, as: .overflowY, unless: initial.overflowY)
@@ -129,6 +132,14 @@ extension ComputedStyle {
   public var maxLines: MaximumLines {
     get { box.value.maxLines }
     set { box.value.maxLines = newValue }
+  }
+
+  /// `object-position`. Initial value: `50% 50%`. Where a replaced
+  /// element's content sits in its box, resolved as a background layer's
+  /// position is; nothing places it yet.
+  public var objectPosition: BackgroundPosition {
+    get { box.value.objectPosition }
+    set { box.value.objectPosition = newValue }
   }
 
   /// `opacity`, from 0 to 1. Initial value: 1.

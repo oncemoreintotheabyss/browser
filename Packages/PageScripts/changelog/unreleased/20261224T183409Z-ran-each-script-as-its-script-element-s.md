@@ -1,0 +1,1 @@
+- Ran each script as its script element's, for document.currentScript.

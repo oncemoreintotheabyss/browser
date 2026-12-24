@@ -8,6 +8,12 @@ import Testing
     #expect(source.startLine == 1)
   }
 
+  @Test func aScriptBelongsToNoElementUnlessTold() {
+    let source = ScriptSource(text: "run()", url: "https://example.org/app.js")
+
+    #expect(source.element == nil)
+  }
+
   @Test func anErrorKnowsOnlyItsMessageUnlessTold() {
     let error = ScriptError(message: "ReferenceError: x is not defined")
 

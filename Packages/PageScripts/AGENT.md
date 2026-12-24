@@ -18,6 +18,7 @@ Exposed:
   The caller resolves and fetches them.
 - `PageScriptRunner`: a `@MainActor` `ScriptElementHandling` for `DocumentTree.parseDocument(_:isScriptingEnabled:scripts:)`, made with a realm, the document's URL, the fetched scripts by `src`, and where to report uncaught exceptions.
   `finishParsing()` runs the `defer` scripts, then the `async` ones.
+  Each `ScriptSource` it runs carries its `script` element, for `document.currentScript`.
   Given the realm's `DocumentHost` (`document:`), it lends the tree being parsed to the host while each script runs and sets the host's document; call `finishParsing(in:)` with the parsed tree then, so the last scripts see it too.
 - `ScriptType`: classic, module, import map, or data block, from `type` and `language`.
 

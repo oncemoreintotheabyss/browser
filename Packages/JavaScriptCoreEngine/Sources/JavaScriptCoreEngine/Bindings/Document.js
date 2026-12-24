@@ -36,6 +36,9 @@
     // The window's document's referrer, as the page gave it; another document has none.
     // https://html.spec.whatwg.org/multipage/dom.html#dom-document-referrer
     get referrer() { return this === globalThis.document ? native.documentReferrer() : ""; }
+    // The `script` element whose classic script is running, when it is in this document.
+    // https://html.spec.whatwg.org/multipage/dom.html#dom-document-currentscript
+    get currentScript() { return wrap(native.currentScript(node(this))); }
     get compatMode() { return native.isQuirksMode(node(this)) ? "BackCompat" : "CSS1Compat"; }
 
     getElementById(id) { return wrap(native.getElementById(node(this), String(id))); }

@@ -59,14 +59,23 @@ public struct PageScriptRunner: ScriptElementHandling {
       break
     case .inline(let text):
       guard allowsInlineScript(script, text, tree.dom) else { break }
-      run(ScriptSource(text: text, url: documentURL, startLine: startLine ?? 1), in: &tree)
+      let inline = ScriptSource(
+        text: text, url: documentURL, startLine: startLine ?? 1, element: script)
+      run(inline, in: &tree)
     case .blocking(let source):
-      if let blocking = externalScripts[source] { run(blocking, in: &tree) }
+      if let blocking = external(source, of: script) { run(blocking, in: &tree) }
     case .deferred(let source):
-      deferredScripts += externalScripts[source].map { [$0] } ?? []
+      deferredScripts += external(source, of: script).map { [$0] } ?? []
     case .asynchronous(let source):
-      asynchronousScripts += externalScripts[source].map { [$0] } ?? []
+      asynchronousScripts += external(source, of: script).map { [$0] } ?? []
     }
+  }
+
+  /// The fetched script of `element`'s `src`, as `element`'s; nil when it failed to load.
+  private func external(_ source: String, of element: NodeID) -> ScriptSource? {
+    guard var script = externalScripts[source] else { return nil }
+    script.element = element
+    return script
   }
 
   /// Runs the scripts that wait for the end of parsing: "the end", step 3, then the

@@ -1,3 +1,5 @@
+import DOM
+
 /// The text of a script and where it came from.
 public struct ScriptSource: Equatable, Sendable {
   /// The script's source text.
@@ -11,9 +13,16 @@ public struct ScriptSource: Equatable, Sendable {
   /// of the `script` start tag for an inline one.
   public var startLine: Int
 
-  public init(text: String, url: String, startLine: Int = 1) {
+  /// The `script` element whose script this is, which `document.currentScript` names while
+  /// it runs; nil for a script no element runs.
+  ///
+  /// https://html.spec.whatwg.org/multipage/scripting.html#execute-the-script-element
+  public var element: NodeID?
+
+  public init(text: String, url: String, startLine: Int = 1, element: NodeID? = nil) {
     self.text = text
     self.url = url
     self.startLine = startLine
+    self.element = element
   }
 }

@@ -30,7 +30,7 @@ extension DocumentTree {
     scripts: inout some ScriptElementHandling
   ) -> ParsedXMLDocument {
     let document = dom.createDocument(language: .xml, contentType: contentType)
-    var builder = XMLTreeBuilder(text)
+    var builder = XMLTreeBuilder(text, namedCharacterReferences: HTMLCharacterReferenceTable())
     var applier = XMLTreeEventApplier(document: document)
     do throws(XMLSyntaxError) {
       while let event = try builder.nextEvent() {

@@ -3,7 +3,7 @@ import Testing
 
 @testable import BrowserUI
 
-struct SitePlaceholderSymbolTests {
+struct SitePlaceholderTests {
   @Test(
     "a site is shown by its domain's first letter or digit",
     arguments: [
@@ -15,7 +15,7 @@ struct SitePlaceholderSymbolTests {
     ])
   func firstCharacter(address: String, name: String) throws {
     let url = try #require(URL(string: address))
-    #expect(SitePlaceholderSymbol(url: url).name == name)
+    #expect(SitePlaceholder(url: url) == .symbol(name))
   }
 
   @Test(
@@ -28,7 +28,7 @@ struct SitePlaceholderSymbolTests {
     ])
   func subdomains(address: String, name: String) throws {
     let url = try #require(URL(string: address))
-    #expect(SitePlaceholderSymbol(url: url).name == name)
+    #expect(SitePlaceholder(url: url) == .symbol(name))
   }
 
   @Test(
@@ -44,28 +44,50 @@ struct SitePlaceholderSymbolTests {
     ])
   func addressKinds(address: String, name: String) throws {
     let url = try #require(URL(string: address))
-    #expect(SitePlaceholderSymbol(url: url).name == name)
+    #expect(SitePlaceholder(url: url) == .symbol(name))
   }
 
   @Test(
-    "an international domain gets a question mark",
+    "an international domain is shown by its own first character, encoded or not",
     arguments: [
-      "https://xn--bcher-kva.example",
-      "https://www.xn--bcher-kva.example",
-      "https://例え.jp",
+      ("https://xn--bcher-kva.example", SitePlaceholder.symbol("b.square.fill")),
+      ("https://bücher.example", .symbol("b.square.fill")),
+      ("https://xn--lan-9la.example", .letter("É")),
+      ("https://élan.example", .letter("É")),
+      ("https://xn--r8jz45g.jp", .letter("例")),
+      ("https://www.xn--r8jz45g.jp", .letter("例")),
     ])
-  func internationalDomain(address: String) throws {
+  func internationalDomain(address: String, placeholder: SitePlaceholder) throws {
     let url = try #require(URL(string: address))
-    #expect(SitePlaceholderSymbol(url: url).name == "questionmark.square.fill")
+    #expect(SitePlaceholder(url: url) == placeholder)
+  }
+
+  @Test(
+    "an emoji domain is shown by its emoji, in color",
+    arguments: [
+      ("https://xn--ls8h.la", "💩"),
+      ("https://💩.la", "💩"),
+      // Plain text unless its color form is asked for.
+      ("https://xn--n3h.net", "\u{2603}\u{FE0F}"),
+    ])
+  func emojiDomain(address: String, emoji: String) throws {
+    let url = try #require(URL(string: address))
+    #expect(SitePlaceholder(url: url) == .emoji(emoji))
+  }
+
+  @Test("a domain that cannot be decoded gets a question mark")
+  func undecodableDomain() throws {
+    let url = try #require(URL(string: "https://xn--.example"))
+    #expect(SitePlaceholder(url: url) == .symbol("questionmark.square.fill"))
   }
 
   @Test("a blank tab gets a dashed square")
   func blankTab() {
-    #expect(SitePlaceholderSymbol(url: nil).name == "square.dashed")
+    #expect(SitePlaceholder(url: nil) == .symbol("square.dashed"))
   }
 
   @Test("a page that failed to load gets a struck-through square")
   func failedPage() {
-    #expect(SitePlaceholderSymbol(url: nil, hasFailed: true).name == "square.slash")
+    #expect(SitePlaceholder(url: nil, hasFailed: true) == .symbol("square.slash"))
   }
 }

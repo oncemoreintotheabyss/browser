@@ -1,0 +1,1 @@
+- A site with no icon shows the first letter of its domain in a square, or its emoji, instead of a globe, and blank tabs, failed pages, local files, and other addresses without a domain each have a symbol of their own.

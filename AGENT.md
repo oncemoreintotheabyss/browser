@@ -85,6 +85,7 @@ Follow [STYLE.md](STYLE.md) for how code is written.
 - Targets: macOS 27+ and iOS/iPadOS 27+, Apple Silicon.
 - Use Apple system frameworks for everything that is not the engine itself.
 - A package depends on other packages in this repo by relative path, and only when it truly needs to. Prefer a small protocol over a dependency.
+- One implementation per algorithm. Every new capability reaches the package that owns the algorithm through a seam. No second implementation, even a temporary one.
 - No third-party dependencies without an issue discussing it first.
   Every `Package.resolved` SwiftPM writes is committed, locking each one to a commit; a build that changes one fails `script/cibuild` until the changed file is committed.
 - JavaScript in tests and tooling runs in JavaScriptCore: the framework in tests (through `ScriptEngineInterface` when it runs a page), or the `jsc` shell that ships with macOS in offline scripts. Later it runs in our own engine, behind the same interface. No homemade JavaScript interpreters in test targets, no Node, no npm. Reading scripts without running them (JSLexer, JSParser) is fine.

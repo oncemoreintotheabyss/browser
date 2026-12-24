@@ -1,0 +1,2 @@
+-webkit-flex is a legacy name alias for flex
+-webkit-flex-flow is a legacy name alias for flex-flow

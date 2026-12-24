@@ -1,8 +1,9 @@
 // Location and the window's location, reading the document's URL through the page's URL
 // parser. The href setter, assign(), and replace() parse their URL against the document's
 // base URL, throwing a SyntaxError on failure, and navigate an iframe's window through its
-// iframe; a top-level window cannot navigate, so they throw NotSupportedError there, as do
-// reload() and the other setters. Defined only when the page gives a URL parser.
+// iframe, and an opened window through its opener's page; reload() navigates it to its
+// document's URL. A top-level window cannot navigate, so they throw NotSupportedError there,
+// as do the other setters. Defined only when the page gives a URL parser.
 // https://html.spec.whatwg.org/multipage/nav-history-apis.html#the-location-interface
 (function (native, bindings) {
   "use strict";
@@ -50,7 +51,14 @@
 
     replace(url) { navigate(this, url); }
 
-    reload() { attributes(this); cannotNavigate(); }
+    // Reloads the document by navigating its iframe or opened window to the document's URL
+    // again, which fetches it afresh; a detached window's document does nothing.
+    // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-location-reload
+    reload() {
+      attributes(this);
+      if (bindings.detached) return;
+      if (!native.navigateFrame(native.documentURL())) cannotNavigate();
+    }
 
     toString() { return attributes(this).href ?? ""; }
   }

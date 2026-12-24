@@ -36,7 +36,7 @@ Its members:
 - `parsePlainTextDocument(_:contentType:) -> NodeID`: parse the decoded text of a text file (`text/plain` and the other types a browser shows as text) into a new HTML document whose body is one `pre` holding the text, through `HTMLTreeBuilder(plainText:)`.
   The document's content type is `contentType`, the response's MIME type, `text/plain` when not given.
   The loader decodes it with the plain-text encoding rules.
-- `parseXMLDocument(_:contentType:)` and `parseXMLDocument(_:contentType:scripts:) -> ParsedXMLDocument`: parse the bytes of an XML document (XMLSyntax finds the encoding) into a new XML document whose content type is `contentType`, `application/xml` when not given.
+- `parseXMLDocument(_:contentType:)` and `parseXMLDocument(_:contentType:scripts:) -> ParsedXMLDocument`: parse the decoded text of an XML document (a loader decodes its bytes with XMLSyntax's `XMLDecoding` product; this package links only `XMLSyntax`, which depends on nothing, so TextEncoding's tests can keep using it) into a new XML document whose content type is `contentType`, `application/xml` when not given.
   The handler gets each HTML or SVG `script` after its end tag.
   `ParsedXMLDocument` holds the document and the `XMLSyntaxError` that stopped the parse, if one did; the document keeps what was built before it, and reporting the error is the caller's.
 - `parseFragment(_:into:isScriptingEnabled:)`: parse in the context of the element `into` and replace its children with the result (its template contents, for a `template`).

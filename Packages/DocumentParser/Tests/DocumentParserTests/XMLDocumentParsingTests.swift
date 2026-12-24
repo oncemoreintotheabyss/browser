@@ -17,8 +17,8 @@ private struct RecordedScripts: ScriptElementHandling {
 }
 
 @Suite struct XMLDocumentParsingTests {
-  static func bytes(_ path: String) -> [UInt8] {
-    Array(Fixture.text(path).utf8)
+  static func text(_ path: String) -> String {
+    Fixture.text(path)
   }
 
   static func documentElement(of document: NodeID, in tree: DocumentTree) -> NodeID? {
@@ -28,7 +28,7 @@ private struct RecordedScripts: ScriptElementHandling {
   @Test func buildsAnXMLDocument() throws {
     var tree = DocumentTree()
     let parsed = tree.parseXMLDocument(
-      Self.bytes("XML/page.xhtml"), contentType: "application/xhtml+xml")
+      Self.text("XML/page.xhtml"), contentType: "application/xhtml+xml")
     let document = parsed.document
     #expect(parsed.error == nil)
     #expect(!tree.dom.isHTMLDocument(document))
@@ -55,14 +55,14 @@ private struct RecordedScripts: ScriptElementHandling {
   @Test func pausesAtScriptsWithTheirStartLines() {
     var tree = DocumentTree()
     var scripts = RecordedScripts()
-    _ = tree.parseXMLDocument(Self.bytes("XML/page.xhtml"), scripts: &scripts)
+    _ = tree.parseXMLDocument(Self.text("XML/page.xhtml"), scripts: &scripts)
     #expect(scripts.texts == ["run()"])
     #expect(scripts.startLines == [6])
   }
 
   @Test func keepsWhatWasBuiltBeforeAnErrorAndReportsIt() throws {
     var tree = DocumentTree()
-    let parsed = tree.parseXMLDocument(Self.bytes("XML/mismatched-end-tag.xhtml"))
+    let parsed = tree.parseXMLDocument(Self.text("XML/mismatched-end-tag.xhtml"))
     #expect(parsed.error?.code == .mismatchedEndTag)
     let html = try #require(Self.documentElement(of: parsed.document, in: tree))
     #expect(tree.dom.textContent(of: html) == "kept")

@@ -1,0 +1,1 @@
+- Added to AGENT.md that red/green steps run only the tests being changed, with the whole script/cibuild before each commit.

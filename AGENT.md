@@ -60,6 +60,7 @@ Every piece of work that is not done is an open issue. Not a line in a closing c
 ## How to work
 
 - Small moves. Test first: a small failing test, make it pass, commit.
+- While going red and green, run only the tests you are changing, with `swift test --filter <Target>.<Suite>`, so each step takes seconds. The whole `script/cibuild` runs before each commit.
 - Refactors and behavior changes go in separate commits.
 - One logical change per commit. One-line commit messages.
 - `script/cibuild` must pass in your package before every commit.

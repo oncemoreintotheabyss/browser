@@ -1,0 +1,1 @@
+- A flex shorthand without a basis sets flex-basis to 0%, as browsers do.

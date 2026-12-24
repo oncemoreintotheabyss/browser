@@ -1,0 +1,1 @@
+- Ran web-platform-tests fetch/fetch-later through the bindings' fetchLater().

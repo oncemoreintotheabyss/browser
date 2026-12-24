@@ -1,0 +1,5 @@
+(harness)
+A blank window[target=''][features=''] can trigger fetchLater.
+A blank window[target=''][features='popup'] can trigger fetchLater.
+A blank window[target='_blank'][features=''] can trigger fetchLater.
+A blank window[target='_blank'][features='popup'] can trigger fetchLater.

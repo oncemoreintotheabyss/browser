@@ -1,0 +1,1 @@
+- Replaced a language tag's aliases from CLDR 49.1's data, completing CanonicalizeUnicodeLocaleId.

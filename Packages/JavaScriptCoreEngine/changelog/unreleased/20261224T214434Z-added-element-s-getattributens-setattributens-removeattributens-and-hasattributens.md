@@ -1,0 +1,1 @@
+- Added Element's getAttributeNS(), setAttributeNS(), removeAttributeNS(), and hasAttributeNS().

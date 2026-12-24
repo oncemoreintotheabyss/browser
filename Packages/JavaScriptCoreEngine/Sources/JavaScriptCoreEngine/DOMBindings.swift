@@ -165,6 +165,7 @@ final class DOMBindings {
     installTreeFunctions()
     installNodeComparisonFunctions()
     installElementFunctions()
+    installNamespacedAttributeFunctions()
     installQueryFunctions()
     installMutationFunctions()
     installScriptFunctions()

@@ -79,15 +79,30 @@ struct TabCell: View {
         .truncationMode(.tail)
       Spacer(minLength: 0)
       if showsEngineName {
-        Text(tab.engineName)
-          .font(.caption2)
-          .foregroundStyle(.secondary)
-          .lineLimit(1)
+        engineMark
       }
     }
     .padding(.horizontal, 8)
     .frame(height: 28)
     .background(selection, in: .rect(cornerRadius: 6))
+  }
+
+  /// The engine that renders the tab: a symbol for WebKit, else its name.
+  @ViewBuilder private var engineMark: some View {
+    if tab.engineName == "WebKit" {
+      Image(systemName: "globe")
+        .resizable()
+        .scaledToFit()
+        .foregroundStyle(.secondary)
+        // As large as the site icon.
+        .frame(width: 16, height: 16)
+        .help(tab.engineName)
+    } else {
+      Text(tab.engineName)
+        .font(.caption2)
+        .foregroundStyle(.secondary)
+        .lineLimit(1)
+    }
   }
 
   /// `thumbnail` with the tab's icon and title below it, the title cut off
@@ -140,8 +155,9 @@ struct TabCell: View {
     layout == .iconAndTitle ? .trailing : .topLeading
   }
 
-  /// How far the close button sits in from the cell's edges: in a
-  /// snapshot's corner, as far in as the site icon's badge.
+  /// How far the close button sits in from the cell's edges: in a row,
+  /// centered over the engine's symbol; in a snapshot's corner, as far in
+  /// as the site icon's badge.
   private var closeButtonInset: EdgeInsets {
     layout == .iconAndTitle
       ? EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 7)

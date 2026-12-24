@@ -1,0 +1,1 @@
+- A WebKit tab in the tabs drawer shows a globe instead of the word WebKit.

@@ -1,0 +1,1 @@
+- An inline script's text includes its CDATA sections, as in an XHTML page's <script><![CDATA[ ... ]]></script>.

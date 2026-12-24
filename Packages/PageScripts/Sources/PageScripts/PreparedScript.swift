@@ -53,12 +53,13 @@ enum PreparedScript: Equatable {
     return .blocking(source: source)
   }
 
-  /// The concatenated data of the element's `Text` children, not of its descendants.
+  /// The concatenated data of the element's `Text` children, not of its descendants. A CDATA
+  /// section, in an XML document, is a `Text` node too.
   ///
   /// https://dom.spec.whatwg.org/#concept-child-text-content
   static func childTextContent(of element: NodeID, in dom: DOMTree) -> String {
     dom.children(of: element)
-      .filter { dom.kind(of: $0) == .text }
+      .filter { dom.kind(of: $0) == .text || dom.kind(of: $0) == .cdataSection }
       .compactMap { dom.data(of: $0) }
       .joined()
   }

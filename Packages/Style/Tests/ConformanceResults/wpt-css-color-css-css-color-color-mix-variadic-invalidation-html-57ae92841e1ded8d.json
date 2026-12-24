@@ -5,15 +5,15 @@
   "expectedFailures" : 0,
   "name" : "wpt css-color",
   "package" : "Style",
-  "passing" : 0,
+  "passing" : 5,
   "path" : "css/css-color/color-mix-variadic-invalidation.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported: most need rendering or the CSSOM" : 5
+
   },
-  "skipped" : 5,
+  "skipped" : 0,
   "spec" : "css-color-4",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 5,
   "upstreamTotal" : 5
 }

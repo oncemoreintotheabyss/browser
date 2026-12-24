@@ -1,0 +1,1 @@
+- Added ScriptSource's element: the script element whose script it is.

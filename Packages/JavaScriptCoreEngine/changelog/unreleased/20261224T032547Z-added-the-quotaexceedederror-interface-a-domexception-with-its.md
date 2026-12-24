@@ -1,0 +1,1 @@
+- Added the QuotaExceededError interface, a DOMException with its quota and requested.

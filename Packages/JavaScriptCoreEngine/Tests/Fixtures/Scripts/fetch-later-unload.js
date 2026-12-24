@@ -1,0 +1,10 @@
+const frame = document.createElement("iframe");
+document.body.appendChild(frame);
+const later = frame.contentWindow.fetchLater;
+later("https://example.org/on-unload");
+const controller = new frame.contentWindow.AbortController();
+later("https://example.org/aborted", { signal: controller.signal });
+controller.abort();
+const result = later("https://example.org/also");
+frame.remove();
+console.log(result.activated);

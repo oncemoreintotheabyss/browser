@@ -14,4 +14,17 @@ import Testing
       ]
     )
   }
+
+  @Test func quotaExceededErrorIsADOMExceptionWithItsQuotaAndRequested() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("quota-exceeded-error.js")
+
+    #expect(
+      page.messages == [
+        "true true QuotaExceededError Too big 22 10 12",
+        "true null null true",
+        "RangeError RangeError RangeError TypeError 22",
+      ]
+    )
+  }
 }

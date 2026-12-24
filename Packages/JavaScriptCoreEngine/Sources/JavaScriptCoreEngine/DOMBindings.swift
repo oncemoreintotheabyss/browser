@@ -136,6 +136,7 @@ final class DOMBindings {
     "Response",
     "Request",
     "Fetch",
+    "FetchLater",
     "Navigator",
     "EventSource",
     "XMLHttpRequest",

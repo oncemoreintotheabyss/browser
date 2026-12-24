@@ -1,0 +1,1 @@
+- Added fetchLater() and FetchLaterResult: deferred requests sent after activateAfter or when the document unloads, within the deferred-fetch quota.

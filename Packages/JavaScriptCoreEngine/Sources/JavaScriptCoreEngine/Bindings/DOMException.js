@@ -86,8 +86,55 @@
     Object.defineProperty(DOMException.prototype, attribute, { enumerable: true });
   }
 
+  // A dictionary member of type `double`: a finite number, or a TypeError.
+  // https://webidl.spec.whatwg.org/#js-double
+  function toDouble(value, member) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) throw new TypeError(`${member} is not a finite number`);
+    return number;
+  }
+
+  // QuotaExceededError, the DOMException that says how much was asked for and how much was
+  // allowed.
+  // https://webidl.spec.whatwg.org/#quotaexceedederror
+  class QuotaExceededError extends DOMException {
+    #quota = null;
+    #requested = null;
+
+    constructor(message = "", options = undefined) {
+      super(message, "QuotaExceededError");
+      if (options !== undefined && options !== null && typeof options !== "object" && typeof options !== "function") {
+        throw new TypeError("The options are not a dictionary");
+      }
+      const quota = options?.quota;
+      const requested = options?.requested;
+      if (quota !== undefined) {
+        this.#quota = toDouble(quota, "quota");
+        if (this.#quota < 0) throw new RangeError("quota is negative");
+      }
+      if (requested !== undefined) {
+        this.#requested = toDouble(requested, "requested");
+        if (this.#requested < 0) throw new RangeError("requested is negative");
+      }
+      if (this.#quota !== null && this.#requested !== null && this.#requested < this.#quota) {
+        throw new RangeError("requested is less than quota");
+      }
+    }
+
+    get quota() { return this.#quota; }
+    get requested() { return this.#requested; }
+  }
+  for (const attribute of ["quota", "requested"]) {
+    Object.defineProperty(QuotaExceededError.prototype, attribute, { enumerable: true });
+  }
+
   bindings.makeDOMException = (name, message) => new DOMException(message, name);
+  bindings.makeQuotaExceededError = (message, quota, requested) =>
+    new QuotaExceededError(message, { quota, requested });
   Object.defineProperty(globalThis, "DOMException", {
     value: DOMException, writable: true, configurable: true
+  });
+  Object.defineProperty(globalThis, "QuotaExceededError", {
+    value: QuotaExceededError, writable: true, configurable: true
   });
 })

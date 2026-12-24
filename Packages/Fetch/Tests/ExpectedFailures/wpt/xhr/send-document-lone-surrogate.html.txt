@@ -1,1 +1,0 @@
-send() with Document containing lone surrogate should not throw

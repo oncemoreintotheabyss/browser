@@ -51,6 +51,9 @@ public struct TestharnessPage: Sendable {
     return origin + "/" + ScriptTestPage(path: path, source: "").pagePath
   }
 
+  /// How the page's file is parsed: as XML for a `.xht`, `.xhtml`, or `.xml` file, else HTML.
+  var markup: PageMarkup { PageMarkup(path: path) }
+
   /// The page's markup: the file, or for a script test the page the server wraps it in.
   func html() throws -> String {
     let text = try String(contentsOf: root.appending(path: path), encoding: .utf8)
@@ -89,7 +92,7 @@ public struct TestharnessPage: Sendable {
     // Weak: the run keeps the host, which keeps the timers, and a cycle would keep the realm
     // and its JavaScript heap after the run (#2878).
     timers.onAdvance = { [weak run] in run?.advanceClock(to: $0) }
-    var tree = run.parse(html, scripts: scripts)
+    var tree = run.parse(html, as: markup, scripts: scripts)
     host.lending(&tree) {
       run.fireLoadEvents(waitingFor: frames)
       timers.run(until: { run.isFinished }, limit: Self.timeLimit)
@@ -144,7 +147,8 @@ public struct TestharnessPage: Sendable {
     cookies?.onWaited = { offset.waitedForNetwork($0) }
     // The host keeps the tree from here on: answers come between awaits, where no one else
     // could lend it.
-    host.tree = run.parse(html, scripts: scripts, referrerPolicy: referrerPolicy)
+    host.tree = run.parse(
+      html, as: markup, scripts: scripts, referrerPolicy: referrerPolicy)
     run.fireLoadEvents(waitingFor: frames)
     while !run.isFinished {
       guard await runNextTask(timers: timers, fetches: fetches, cookies: cookies) else { break }

@@ -40,12 +40,13 @@ final class PageRun {
   /// Whether the harness has reported its results.
   var isFinished: Bool { reported != nil }
 
-  /// Parses `html`, running its scripts, and returns the tree. `referrerPolicy` is the one the
-  /// page's response gave its policy container, which its `<meta name="referrer">` elements
-  /// replace.
-  func parse(_ html: String, scripts: [String: ScriptSource], referrerPolicy: String = "")
-    -> DocumentTree
-  {
+  /// Parses `html` as `markup` says, running its scripts, and returns the tree.
+  /// `referrerPolicy` is the one the page's response gave its policy container, which its
+  /// `<meta name="referrer">` elements replace.
+  func parse(
+    _ html: String, as markup: PageMarkup, scripts: [String: ScriptSource],
+    referrerPolicy: String = ""
+  ) -> DocumentTree {
     guard let realm else { return DocumentTree() }
     var runner = DocumentScripts(
       runner: PageScriptRunner(
@@ -54,7 +55,7 @@ final class PageRun {
       aboutBaseURL: nil, origin: URLOrigin.origin(of: url, urls: host.urls), host: host,
       referrerPolicy: referrerPolicy)
     var tree = DocumentTree()
-    let document = tree.parseDocument(html, isScriptingEnabled: true, scripts: &runner)
+    let document = markup.parse(html, into: &tree, scripts: &runner)
     runner.prepare(document, in: &tree)
     runner.runner.finishParsing(in: &tree)
     return tree

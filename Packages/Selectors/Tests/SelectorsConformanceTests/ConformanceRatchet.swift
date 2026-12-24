@@ -13,13 +13,8 @@ import Testing
 /// `CONFORMANCE_RATCHET=tighten script/test` to drop them from the lists.
 /// Never add a case to a list by hand.
 enum ConformanceRatchet {
-  /// The package's folder.
-  static let packageFolder = Fixtures.folder
-    .deletingLastPathComponent()
-    .deletingLastPathComponent()
-
   /// The pinned web-platform-tests checkout that `script/bootstrap` fetches.
-  static let suite = packageFolder.appending(path: "Suites/wpt")
+  static let suite = PackageFolders(containing: #filePath).suites.appending(path: "wpt")
 
   /// The folders `script/bootstrap` fetches: scripts are read only from these, so that the
   /// counts do not depend on what other packages fetched into the shared cache.

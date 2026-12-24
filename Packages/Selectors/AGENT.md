@@ -42,9 +42,16 @@ Exposed, all `Sendable`, `Hashable` plain data:
 Consumed: `CSSParser`, for component values, `CSSAnPlusB`, and `CSSSerialization`; and `Infra`, for ASCII case, ASCII case-insensitive matching, and "identical to".
 The tests also use `DOM`, to prove `SelectorTree` against the real tree, `DocumentParser`, to parse wpt's pages, and `WPTSubtests`, to count wpt's subtests; the library does not.
 
+### Tests
+
+- `SelectorsTests` holds the unit tests: the fixtures, the benchmark, and the matcher's caches.
+  `swift test --filter SelectorsTests` is the fast loop.
+- `SelectorsConformanceTests` holds the wpt ratchets and what only they use: ConformanceRunner, `DocumentParser`, `WPTSubtests`, `WPTTestharness`, and JavaScriptCore.
+- `SelectorsTestSupport`, a target that is not a product, holds `DOMSelectorTree`, which both use.
+
 ### What the Style package should know
 
-- Conform the real tree in a library by copying `Tests/SelectorsTests/DOMSelectorTree.swift`, and make the type and its methods `public` and `@inlinable`.
+- Conform the real tree in a library by copying `Tests/SelectorsTestSupport/DOMSelectorTree.swift`, already `public` and `@inlinable`.
   The matcher is generic and `@inlinable`, so it is specialized for the conformer; an `any SelectorTree` would undo that.
   The conformer's long-term home is the package that owns both a `DOMTree` and the state of its elements (hover, focus, form controls, links): Style, or a Document package below it.
   It cannot be `DOM`, which must not know selectors, nor this package, which must not know `DOM`.

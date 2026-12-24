@@ -5,4 +5,5 @@ A page opened from either goes to the browser window last in front: each `Browse
 (The browser window is now brought forward, see above.)
 The Bookmarks menu's items use the same path, so they work while the bookmarks window has the focus.
 Both windows are not restored at launch and are left out of the Window menu.
-The lists inside are the same `BookmarkList` and `HistoryList` the sheet uses.
+The lists inside are the same `BookmarkList` and `HistoryList` the iOS sheet uses.
+Each has a search field; a row's context menu deletes it (and renames or moves a bookmark); the history has Clear History for the last hour, today, or everything.

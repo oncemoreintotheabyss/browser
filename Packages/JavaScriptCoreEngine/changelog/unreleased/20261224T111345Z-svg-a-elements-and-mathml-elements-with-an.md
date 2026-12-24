@@ -1,0 +1,1 @@
+- SVG a elements and MathML elements with an href follow their link when clicked.

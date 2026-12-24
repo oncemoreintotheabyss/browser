@@ -13,14 +13,31 @@
   const clicking = new Set();
 
   const htmlNamespace = "http://www.w3.org/1999/xhtml";
+  const svgNamespace = "http://www.w3.org/2000/svg";
+  const mathMLNamespace = "http://www.w3.org/1998/Math/MathML";
 
-  // An `a` or `area` element with an `href`, whose activation behavior follows it.
+  // An element whose activation behavior follows its link: an HTML `a` or `area` with an
+  // `href`, an SVG `a` with an `href` or `xlink:href`, or a MathML element with an `href`.
   // https://html.spec.whatwg.org/multipage/links.html#the-a-element:activation-behaviour
+  // https://svgwg.org/svg2-draft/linking.html#AElement
+  // https://w3c.github.io/mathml-core/#interactions-with-the-host-language
   function isHyperlink(handle) {
     const element = bindings.wrap(handle);
-    return (element.localName === "a" || element.localName === "area") &&
-      element.namespaceURI === htmlNamespace && element.hasAttribute("href");
+    switch (element.namespaceURI) {
+      case htmlNamespace:
+        return (element.localName === "a" || element.localName === "area") && element.hasAttribute("href");
+      case svgNamespace:
+        return element.localName === "a" && linkOf(element) !== null;
+      case mathMLNamespace:
+        return element.hasAttribute("href");
+      default:
+        return false;
+    }
   }
+
+  // The link an element follows: its `href`, or an SVG `a`'s `xlink:href`.
+  const linkOf = (element) => element.getAttribute("href") ??
+    (element.namespaceURI === svgNamespace ? element.getAttribute("xlink:href") : null);
 
   // Whether an event's target or ancestor in its path has activation behavior.
   bindings.hasActivationBehavior = function (target) {
@@ -47,7 +64,7 @@
   // https://html.spec.whatwg.org/multipage/document-sequences.html#the-rules-for-choosing-a-navigable
   function followHyperlink(element) {
     if (!native.hasURLParsing()) return;
-    const parsed = native.parseURL(element.getAttribute("href"), native.documentBaseURL());
+    const parsed = native.parseURL(linkOf(element), native.documentBaseURL());
     if (parsed.length === 0) return;
     const target = element.getAttribute("target") ?? "";
     const keyword = target.toLowerCase();

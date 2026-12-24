@@ -1,0 +1,5 @@
+<!DOCTYPE a [
+  <!ENTITY % p "&#37;p;">
+  %p;
+]>
+<a/>

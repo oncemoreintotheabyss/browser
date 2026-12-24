@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!DOCTYPE doc PUBLIC "-//Example//DTD Doc 1.0//EN" "doc.dtd" [
+  <!-- every kind of markup declaration -->
+  <!ELEMENT doc (head?, (p | list)*)>
+  <!ELEMENT head EMPTY>
+  <!ELEMENT p (#PCDATA | em)*>
+  <!ELEMENT em ANY>
+  <!ELEMENT list (#PCDATA)>
+  <!ATTLIST doc
+    id ID #IMPLIED
+    kind (a | b | c) "a"
+    note NOTATION (png) #IMPLIED
+    version CDATA #FIXED "1&#46;0">
+  <!ENTITY % declarations "<!ENTITY greeting 'hello'>">
+  %declarations;
+  <!ENTITY logo SYSTEM "logo.png" NDATA png>
+  <!NOTATION png PUBLIC "image/png">
+  <?subset-instruction data?>
+]>
+<doc/>

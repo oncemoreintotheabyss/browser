@@ -11,6 +11,7 @@ public struct XMLReader: Sendable {
   private var namespaces = XMLNamespaceScopes()
   private var hasRootElement = false
   private var hasFailed = false
+  private var hasDocumentType = false
 
   public init(_ text: String, limits: XMLLimits = XMLLimits()) {
     tokenizer = XMLTokenizer(text, limits: limits)
@@ -47,6 +48,10 @@ public struct XMLReader: Sendable {
     case .endOfFile: try checkEnd()
     case .processingInstruction(let target, _):
       if target.contains(":") { throw error(.invalidQualifiedName) }
+    case .documentType(let documentType):
+      if hasRootElement || hasDocumentType { throw error(.misplacedDocumentType) }
+      hasDocumentType = true
+      if XMLQualifiedName(documentType.name) == nil { throw error(.invalidQualifiedName) }
     case .comment, .declaration: break
     }
     return token

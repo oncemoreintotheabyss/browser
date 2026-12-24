@@ -11,6 +11,14 @@ public struct XMLTokenizer: Sendable {
   /// ``XMLReader`` keeps it current.
   public var isInsideRootElement = false
   private var isFinished = false
+  /// Whether the XML declaration says the document is standalone.
+  var isStandalone = false
+  /// What the internal subset declared.
+  var definition = XMLDocumentTypeDefinition()
+  /// The parameter entities being expanded, outermost first.
+  var parameterEntitiesBeingExpanded: [String] = []
+  /// How many entity references have been expanded, against `XMLLimits.entityExpansions`.
+  var entityExpansions = 0
 
   public init(_ text: String, limits: XMLLimits = XMLLimits()) {
     scanner = XMLScanner(text)
@@ -32,12 +40,14 @@ public struct XMLTokenizer: Sendable {
   private mutating func readMarkup() throws(XMLSyntaxError) -> XMLToken {
     if tokenStart.offset == 0, isAtDeclaration {
       _ = scanner.skip("<?xml")
-      return .declaration(try readDeclaration())
+      let declaration = try readDeclaration()
+      isStandalone = declaration.standalone == true
+      return .declaration(declaration)
     }
     if scanner.skip("<?") { return try readProcessingInstruction() }
     if scanner.skip("<!--") { return .comment(try readComment()) }
     if scanner.skip("<![CDATA[") { return .cdataSection(try readCDATASection()) }
-    if scanner.hasPrefix("<!DOCTYPE") { throw error(.unsupportedDocumentType, at: tokenStart) }
+    if scanner.skip("<!DOCTYPE") { return .documentType(try readDocumentType()) }
     if scanner.skip("</") { return .endTag(name: try readEndTag()) }
     scanner.advance()
     guard let scalar = scanner.peek(), XMLCharacterClasses.isNameStart(scalar) else {

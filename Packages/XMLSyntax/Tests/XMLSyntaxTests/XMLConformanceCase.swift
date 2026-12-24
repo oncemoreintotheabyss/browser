@@ -16,6 +16,8 @@ struct XMLConformanceCase {
   var edition: String?
   /// `no` when it is to be parsed without namespaces.
   var namespace: String?
+  /// Which external entities the test refers to: `none`, `general`, `parameter`, or `both`.
+  var entities: String
 
   init(attributes: [String: String]) {
     id = attributes["ID"] ?? ""
@@ -25,6 +27,7 @@ struct XMLConformanceCase {
     version = attributes["VERSION"]
     edition = attributes["EDITION"]
     namespace = attributes["NAMESPACE"]
+    entities = attributes["ENTITIES"] ?? "none"
   }
 
   /// Why the test does not run, when it tests something decided against, or has nothing to
@@ -47,7 +50,7 @@ struct XMLConformanceCase {
     return nil
   }
 
-  private static func decision(_ name: String) -> String {
+  static func decision(_ name: String) -> String {
     "XMLSyntax decisions/\(name).md"
   }
 

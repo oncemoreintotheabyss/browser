@@ -44,8 +44,25 @@ public enum XMLSyntaxErrorCode: String, Sendable {
   /// to another namespace, of another prefix to the `xml` or `xmlns` namespace, or of a
   /// prefix to the empty string; or an element named with the `xmlns` prefix.
   case invalidNamespaceDeclaration = "invalid-namespace-declaration"
-  /// A document type declaration, which XMLSyntax does not read yet (#2593).
-  case unsupportedDocumentType = "unsupported-document-type"
+  /// A malformed document type declaration, or a malformed markup declaration in its
+  /// internal subset.
+  case invalidMarkupDeclaration = "invalid-markup-declaration"
+  /// A document type declaration after the root element, or a second one.
+  case misplacedDocumentType = "misplaced-document-type"
+  /// A parameter entity reference inside a markup declaration of the internal subset
+  /// (https://www.w3.org/TR/xml/#wfc-PEinInternalSubset).
+  case parameterEntityInMarkupDeclaration = "parameter-entity-in-markup-declaration"
+  /// A reference in an attribute value to an external or unparsed entity.
+  case externalEntityReference = "external-entity-reference"
+  /// An entity whose expansion refers to itself.
+  case recursiveEntity = "recursive-entity"
+  /// Entities expanded inside one another deeper than `XMLLimits.entityNesting`.
+  case entityNestingTooDeep = "entity-nesting-too-deep"
+  /// More entity references expanded than `XMLLimits.entityExpansions`.
+  case tooManyEntityExpansions = "too-many-entity-expansions"
+  /// A reference to a general entity the internal subset declares, or that it may have left
+  /// undeclared, which XMLSyntax does not expand yet (#2851).
+  case unsupportedEntityReference = "unsupported-entity-reference"
   /// More elements open at once than `XMLLimits.nestingDepth`.
   case nestingTooDeep = "nesting-too-deep"
   /// More attributes on one start tag than `XMLLimits.attributesPerElement`.

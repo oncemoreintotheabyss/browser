@@ -1,0 +1,1 @@
+- XMLSyntax reads the document type declaration and checks its internal subset, expanding internal parameter entities.

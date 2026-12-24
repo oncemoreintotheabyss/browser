@@ -9,5 +9,8 @@
     const { Event, PageTransitionEvent } = bindings.interfaces;
     globalThis.dispatchEvent(bindings.trusted(new PageTransitionEvent("pagehide", { persisted: false })));
     globalThis.dispatchEvent(bindings.trusted(new Event("unload")));
+    // The document's fetch group is terminated: its deferred fetches go out.
+    // https://fetch.spec.whatwg.org/#concept-fetch-group-terminate
+    bindings.processDeferredFetches?.();
   };
 })

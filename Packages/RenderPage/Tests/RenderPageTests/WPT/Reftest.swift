@@ -37,6 +37,19 @@ struct Reftest {
     guard !matches.isEmpty || !mismatches.isEmpty else { return nil }
   }
 
+  /// The references, matches and mismatches, that are not in any of `folders` of the checkout
+  /// at `root`: the shared suite cache may hold them because another package fetched them,
+  /// and a ratchet must give the same result on every machine.
+  func references(outside folders: [String], of root: URL) -> [URL] {
+    let rootPath = root.standardizedFileURL.path(percentEncoded: false)
+    let start = rootPath.hasSuffix("/") ? rootPath : rootPath + "/"
+    let folderPaths = folders.map { start + ($0.hasSuffix("/") ? $0 : $0 + "/") }
+    return (matches + mismatches).filter { reference in
+      let path = reference.standardizedFileURL.path(percentEncoded: false)
+      return !folderPaths.contains { path.hasPrefix($0) }
+    }
+  }
+
   private mutating func readLink(_ link: NodeID, in dom: DOMTree) {
     guard let href = dom.attribute("href", of: link),
       let target = URL(string: href, relativeTo: file)?.absoluteURL

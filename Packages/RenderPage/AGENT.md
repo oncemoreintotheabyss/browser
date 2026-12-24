@@ -99,6 +99,8 @@ A page with a `script` element is not run, since scripts are not, and counts onl
 Each other test page (read by `Reftest` through DocumentLoader) and each reference are rendered through every stage with `PagePipeline` at 800 by 600 and scale 1, with the system's fonts, and compared pixel by pixel; `<meta name=fuzzy>` gives the largest channel difference and the most differing pixels allowed.
 A folder's pages are rendered in four shards at once, each rendering a reference once (`ReftestRenderer`), and layout, paint, and raster run on a thread with a 64 MB stack.
 A test passes when it matches every `match` and differs from every `mismatch`.
+A test with a reference in no folder `script/bootstrap` fetches fails without being rendered (#2934), even when another package has put the reference in the shared suite cache, so the ratchet gives the same result on every machine.
+Stylesheets and images a page loads are still read from wherever the cache has them (#2944).
 
 The tests expected to fail are listed one per line, by path from the folder, in `Tests/ExpectedFailures/wpt/<folder>.txt`; the ratchet runs on ConformanceRunner, so `CONFORMANCE_RATCHET=tighten script/test` drops those that pass, `CONFORMANCE_RATCHET=record` writes the list of a new folder, and `RENDER_PAGE_WPT_LOG=<file>` appends each test's result and time to a file as it ends.
 A page that never finishes rendering cannot be timed out inside the process, so `<folder>.hangs.txt` lists such pages with their issue; they are not run and count as errors, so they are on the folder's list too (in css-flexbox, #1301 and #1307).

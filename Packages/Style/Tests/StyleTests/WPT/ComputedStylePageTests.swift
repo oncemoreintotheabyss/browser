@@ -5,8 +5,8 @@ import Testing
 import WPTSubtests
 import WPTTestharness
 
-/// The web-platform-tests files of `css-cascade`, `css-color`, `css-contain`, and
-/// `css-values` that check the cascade and computed values through `getComputedStyle()`,
+/// The web-platform-tests files of `css-cascade`, `css-color`, `css-contain`,
+/// `css-flexbox/parsing`, and `css-values` that check the cascade and computed values through `getComputedStyle()`,
 /// run whole as a browser would, the way `SelectorsPageTests` runs `css/selectors` pages:
 /// through `WPTTestharness` in JavaScriptCore, with `Selectors` and this package's
 /// `getComputedStyle()` (`PageComputedStyle`).
@@ -53,6 +53,30 @@ struct ComputedStylePageTests {
     "css/css-contain/content-visibility/parsing/content-visibility-valid.html",
     "css/css-contain/inheritance.html",
     "css/css-contain/parsing/contain-computed-children.html",
+    "css/css-flexbox/parsing/flex-basis-computed.html",
+    "css/css-flexbox/parsing/flex-basis-invalid.html",
+    "css/css-flexbox/parsing/flex-basis-valid.html",
+    "css/css-flexbox/parsing/flex-direction-computed.html",
+    "css/css-flexbox/parsing/flex-direction-invalid.html",
+    "css/css-flexbox/parsing/flex-direction-valid.html",
+    "css/css-flexbox/parsing/flex-flow-invalid.html",
+    "css/css-flexbox/parsing/flex-flow-shorthand.html",
+    "css/css-flexbox/parsing/flex-flow-valid.html",
+    "css/css-flexbox/parsing/flex-grow-computed.html",
+    "css/css-flexbox/parsing/flex-grow-invalid.html",
+    "css/css-flexbox/parsing/flex-grow-valid.html",
+    "css/css-flexbox/parsing/flex-invalid.html",
+    "css/css-flexbox/parsing/flex-shorthand.html",
+    "css/css-flexbox/parsing/flex-shrink-computed.html",
+    "css/css-flexbox/parsing/flex-shrink-invalid.html",
+    "css/css-flexbox/parsing/flex-shrink-valid.html",
+    "css/css-flexbox/parsing/flex-valid.html",
+    "css/css-flexbox/parsing/flex-wrap-computed.html",
+    "css/css-flexbox/parsing/flex-wrap-invalid.html",
+    "css/css-flexbox/parsing/flex-wrap-valid.html",
+    "css/css-flexbox/parsing/order-computed.html",
+    "css/css-flexbox/parsing/order-invalid.html",
+    "css/css-flexbox/parsing/order-valid.html",
     "css/css-values/absolute-length-units-001.html",
     "css/css-values/acos-asin-atan-atan2-serialize.html",
     "css/css-values/calc-angle-values.html",

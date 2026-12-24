@@ -1,0 +1,2 @@
+Property clear value 'inline-end'
+Property clear value 'inline-start'

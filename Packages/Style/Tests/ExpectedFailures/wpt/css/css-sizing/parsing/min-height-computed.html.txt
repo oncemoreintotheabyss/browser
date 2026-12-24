@@ -1,0 +1,4 @@
+Property min-height value 'fit-content(10px)'
+Property min-height value 'fit-content(20%)'
+Property min-height value 'fit-content(calc(10% + 40px))'
+Property min-height value 'fit-content(calc(10px + 0.5em))'

@@ -1,0 +1,4 @@
+Property max-height value 'fit-content(10px)'
+Property max-height value 'fit-content(20%)'
+Property max-height value 'fit-content(calc(10% + 40px))'
+Property max-height value 'fit-content(calc(10px + 0.5em))'

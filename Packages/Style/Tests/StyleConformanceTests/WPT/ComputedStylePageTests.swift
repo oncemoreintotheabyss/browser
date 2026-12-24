@@ -5,8 +5,9 @@ import Testing
 import WPTSubtests
 import WPTTestharness
 
-/// The web-platform-tests files of `css-cascade`, `css-color`, `css-contain`,
-/// `css-flexbox/parsing`, and `css-values` that check the cascade and computed values through `getComputedStyle()`,
+/// The web-platform-tests files of `css-box/parsing`, `css-cascade`, `css-color`, `css-contain`,
+/// `css-flexbox/parsing`, `css-sizing/parsing`, and `css-values` that check the cascade and
+/// computed values through `getComputedStyle()`,
 /// run whole as a browser would, the way `SelectorsPageTests` runs `css/selectors` pages:
 /// through `WPTTestharness` in JavaScriptCore, with `Selectors` and this package's
 /// `getComputedStyle()` (`PageComputedStyle`).
@@ -16,6 +17,35 @@ import WPTTestharness
 /// an unsupported function reading as empty) are left for when the feature lands.
 struct ComputedStylePageTests {
   static let files: [String] = [
+    "css/css-box/parsing/clear-computed.html",
+    "css/css-box/parsing/clear-invalid.html",
+    "css/css-box/parsing/float-computed.html",
+    "css/css-box/parsing/float-invalid.html",
+    "css/css-box/parsing/height-invalid.html",
+    "css/css-box/parsing/margin-computed.html",
+    "css/css-box/parsing/margin-invalid.html",
+    "css/css-box/parsing/margin-shorthand.html",
+    "css/css-box/parsing/max-height-invalid.html",
+    "css/css-box/parsing/max-width-invalid.html",
+    "css/css-box/parsing/overflow-invalid.html",
+    "css/css-box/parsing/padding-computed.html",
+    "css/css-box/parsing/padding-invalid.html",
+    "css/css-box/parsing/padding-shorthand.html",
+    "css/css-box/parsing/visibility-computed.html",
+    "css/css-box/parsing/visibility-invalid.html",
+    "css/css-box/parsing/width-invalid.html",
+    "css/css-sizing/parsing/box-sizing-computed.html",
+    "css/css-sizing/parsing/box-sizing-invalid.html",
+    "css/css-sizing/parsing/height-invalid.html",
+    "css/css-sizing/parsing/max-height-computed.html",
+    "css/css-sizing/parsing/max-height-invalid.html",
+    "css/css-sizing/parsing/max-width-computed.html",
+    "css/css-sizing/parsing/max-width-invalid.html",
+    "css/css-sizing/parsing/min-height-computed.html",
+    "css/css-sizing/parsing/min-height-invalid.html",
+    "css/css-sizing/parsing/min-width-computed.html",
+    "css/css-sizing/parsing/min-width-invalid.html",
+    "css/css-sizing/parsing/width-invalid.html",
     "css/css-cascade/duplicate-stylesheets.html",
     "css/css-cascade/important-vs-inline-001.html",
     "css/css-cascade/important-vs-inline-002.html",

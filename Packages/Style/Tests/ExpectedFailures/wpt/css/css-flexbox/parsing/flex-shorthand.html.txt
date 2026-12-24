@@ -1,4 +1,0 @@
-e.style['flex'] = "1" should set flex-basis
-e.style['flex'] = "2 2" should set flex-basis
-e.style['flex'] = "2 3" should set flex-basis
-e.style['flex'] = "2" should set flex-basis

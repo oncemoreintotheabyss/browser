@@ -4,9 +4,9 @@ import StyleOutput
 /// 5.3 and 7.1, and CSS Box Alignment 3, section 8.3.
 enum FlexShorthands {
   /// `none | [ <'flex-grow'> <'flex-shrink'>? || <'flex-basis'> ]`. A
-  /// grow factor given alone leaves shrink at 1 and basis at 0 (section
-  /// 7.1: "When omitted from the flex shorthand, its specified value is
-  /// 0"); `none` is `0 0 auto`, and `auto` (a basis alone) is `1 1 auto`.
+  /// grow factor given alone leaves shrink at 1 and basis at `0%`, as Blink,
+  /// Gecko, and WebKit set it and web-platform-tests expect (section 7.1
+  /// says 0); `none` is `0 0 auto`, and `auto` (a basis alone) is `1 1 auto`.
   static let flex = PropertyDefinition(
     longhands: [.physical(.flexGrow), .physical(.flexShrink), .physical(.flexBasis)]
   ) { cursor in
@@ -31,7 +31,7 @@ enum FlexShorthands {
     return [
       .specified(.number(grow ?? 1)),
       .specified(.number(shrink ?? 1)),
-      .specified(basis ?? .length(.zero)),
+      .specified(basis ?? .length(.percent(0))),
     ]
   }
 

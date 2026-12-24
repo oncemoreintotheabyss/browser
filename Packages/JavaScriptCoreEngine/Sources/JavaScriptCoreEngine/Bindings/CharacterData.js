@@ -17,8 +17,17 @@
   bindings.mixin(CharacterData, bindings.ChildNode);
   bindings.mixin(CharacterData, bindings.NonDocumentTypeChildNode);
 
+  // The window's document, which a constructed node belongs to.
+  const windowDocument = () => native.document();
+
   class Text extends CharacterData {
-    constructor() { bindings.illegalConstructor(); }
+    // A new text node in the window's document; the wrapper is made here, since the
+    // constructors above it are illegal.
+    // https://dom.spec.whatwg.org/#dom-text-text
+    constructor(data = "") {
+      const handle = native.createTextNode(windowDocument(), String(data));
+      return bindings.makeWrapper(new.target.prototype, handle);
+    }
 
     get wholeText() {
       let first = this;
@@ -38,7 +47,11 @@
   }
 
   class Comment extends CharacterData {
-    constructor() { bindings.illegalConstructor(); }
+    // https://dom.spec.whatwg.org/#dom-comment-comment
+    constructor(data = "") {
+      const handle = native.createComment(windowDocument(), String(data));
+      return bindings.makeWrapper(new.target.prototype, handle);
+    }
   }
 
   class ProcessingInstruction extends CharacterData {

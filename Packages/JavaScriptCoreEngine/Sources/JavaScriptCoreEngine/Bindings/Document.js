@@ -20,7 +20,13 @@
   }
 
   class Document extends bindings.interfaces.Node {
-    constructor() { bindings.illegalConstructor(); }
+    // A new empty XML document of type application/xml; its origin is left unset, as a
+    // DOMImplementation document's is (#2929).
+    // https://dom.spec.whatwg.org/#dom-document-document
+    constructor() {
+      const handle = native.createEmptyDocument(false, "application/xml");
+      return bindings.makeWrapper(new.target.prototype, handle);
+    }
 
     get documentElement() { return this.firstElementChild; }
     get head() { return htmlChild(this.documentElement, "head"); }
@@ -94,7 +100,12 @@
   bindings.mixin(DocumentType, bindings.ChildNode);
 
   class DocumentFragment extends bindings.interfaces.Node {
-    constructor() { bindings.illegalConstructor(); }
+    // A new fragment in the window's document.
+    // https://dom.spec.whatwg.org/#dom-documentfragment-documentfragment
+    constructor() {
+      const handle = native.createDocumentFragment(native.document());
+      return bindings.makeWrapper(new.target.prototype, handle);
+    }
 
     getElementById(id) { return wrap(native.getElementById(node(this), String(id))); }
   }

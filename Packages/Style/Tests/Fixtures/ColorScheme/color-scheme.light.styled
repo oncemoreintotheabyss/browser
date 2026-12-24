@@ -10,7 +10,7 @@ html
     "\n"
     style
       display: none;
-      "\nhtml { color-scheme: light dark; background-color: light-dark(#eeeeee, #222222); }\n#inherits { border-top-color: light-dark(red, lime); }\n#light-only { color-scheme: light; color: light-dark(red, lime); }\n#unsupported { color-scheme: sepia; color: light-dark(red, lime); }\n#dark-first { color-scheme: dark light; color: light-dark(red, lime); }\n#system { color: LinkText; background-color: Canvas; }\n#variable { --pair: light-dark(red, lime); color: var(--pair); }\n#mixed { color: color-mix(in srgb, light-dark(white, black) 50%, red); }\n@media (prefers-color-scheme: dark) { #media { color: lime; } }\n#invalid { color: light-dark(red); }\n#initial { color: initial; }\n"
+      "\nhtml { color-scheme: light dark; background-color: light-dark(#eeeeee, #222222); }\n#inherits { border-top-color: light-dark(red, lime); }\n#light-only { color-scheme: light; color: light-dark(red, lime); }\n#unsupported { color-scheme: sepia; color: light-dark(red, lime); }\n#dark-first { color-scheme: dark light; color: light-dark(red, lime); }\n#system { color: LinkText; background-color: Canvas; }\n#variable { --pair: light-dark(red, lime); color: var(--pair); }\n#mixed { color: color-mix(in srgb, light-dark(white, black) 50%, red); }\n@media (prefers-color-scheme: dark) { #media { color: lime; } }\n#invalid { color: light-dark(red); }\n#initial { color: initial; }\n#image { background-image: light-dark(url(light.png), linear-gradient(red, blue)); }\n#image-not-color { background-image: light-dark(red, url(dark.png)); }\n"
     "\n"
   "\n"
   body
@@ -87,4 +87,17 @@ html
       margin-bottom: 16px;
       margin-top: 16px;
       "j"
+    "\n"
+    p#image
+      background-image: url("light.png");
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "k"
+    "\n"
+    p#image-not-color
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "l"
     "\n\n\n"

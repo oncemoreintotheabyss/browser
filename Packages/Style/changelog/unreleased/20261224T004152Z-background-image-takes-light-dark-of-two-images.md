@@ -1,0 +1,1 @@
+- background-image takes light-dark() of two images, picked by the element's used color scheme.

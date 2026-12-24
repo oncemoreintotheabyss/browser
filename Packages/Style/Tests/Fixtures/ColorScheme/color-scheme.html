@@ -14,6 +14,8 @@ html { color-scheme: light dark; background-color: light-dark(#eeeeee, #222222);
 @media (prefers-color-scheme: dark) { #media { color: lime; } }
 #invalid { color: light-dark(red); }
 #initial { color: initial; }
+#image { background-image: light-dark(url(light.png), linear-gradient(red, blue)); }
+#image-not-color { background-image: light-dark(red, url(dark.png)); }
 </style>
 </head>
 <body>
@@ -27,5 +29,7 @@ html { color-scheme: light dark; background-color: light-dark(#eeeeee, #222222);
 <p id="media" title="lime only when dark is preferred.">h</p>
 <p id="invalid" title="One argument is invalid: inherits CanvasText.">i</p>
 <p id="initial" title="color: initial is CanvasText for the used scheme.">j</p>
+<p id="image" title="light-dark() of images: light.png when light, the gradient when dark.">k</p>
+<p id="image-not-color" title="A color is not an image: invalid, no background image.">l</p>
 </body>
 </html>

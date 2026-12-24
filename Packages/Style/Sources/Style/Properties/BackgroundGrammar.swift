@@ -36,12 +36,32 @@ enum BackgroundGrammar {
         _ = cursor.consume()
         return .gradient(gradient)
       }
+      if name == "light-dark" {
+        guard let chosen = lightDarkImage(function) else { return nil }
+        _ = cursor.consume()
+        return chosen
+      }
       guard name == "image" || name == "image-set" || name == "cross-fade" else { return nil }
       _ = cursor.consume()
       return .image(.none)
     default:
       return nil
     }
+  }
+
+  /// `light-dark(<image> | none, <image> | none)` (CSS Color 5, section 7):
+  /// the image the element's used color scheme picks; nil while the scheme
+  /// is not known, so the declaration is parsed again when computed. A
+  /// `none` stands for `image(transparent)`, which draws nothing, as
+  /// `none` does.
+  private static func lightDarkImage(_ function: CSSFunction) -> BackgroundLayerValue? {
+    let chosen = ColorParser.lightDarkChoice(function) { argument in
+      var cursor = ValueCursor([argument])
+      return image(&cursor) != nil && cursor.isAtEnd
+    }
+    guard let chosen else { return nil }
+    var cursor = ValueCursor([chosen])
+    return image(&cursor)
   }
 
   /// `<visual-box> = border-box | padding-box | content-box`.

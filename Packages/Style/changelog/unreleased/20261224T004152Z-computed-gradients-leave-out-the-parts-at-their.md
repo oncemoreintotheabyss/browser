@@ -1,0 +1,1 @@
+- Computed gradients leave out the parts at their defaults: 180deg, ellipse farthest-corner, from 0deg, and at 50% 50%.

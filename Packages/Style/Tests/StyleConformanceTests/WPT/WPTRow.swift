@@ -56,6 +56,22 @@ struct WPTRow: Sendable {
     ComputedStylePageTests.files(in: "css/css-flexbox/parsing")
   }
 
+  /// The property files of `css/css-box`, which check what Style parses and computes.
+  /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
+  static let boxParsing = WPTRow(
+    name: "wpt css-box", directory: "css/css-box/parsing", spec: "css-box-3"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-box/parsing")
+  }
+
+  /// The property files of `css/css-sizing`, which check what Style parses and computes.
+  /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
+  static let sizingParsing = WPTRow(
+    name: "wpt css-sizing", directory: "css/css-sizing/parsing", spec: "css-sizing-3"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-sizing/parsing")
+  }
+
   static let selectors = WPTRow(
     name: "wpt css/selectors", directory: CSS3SelectorsTests.folder, spec: "selectors-4"
   ) {
@@ -107,6 +123,7 @@ struct WPTRow: Sendable {
   }
 
   static let all: [WPTRow] = [
+    boxParsing,
     cascade,
     color,
     contain,
@@ -115,6 +132,7 @@ struct WPTRow: Sendable {
     selectorsInvalidation,
     selectorsLang,
     selectorsPages,
+    sizingParsing,
     values,
   ]
 

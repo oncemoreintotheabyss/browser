@@ -1,0 +1,1 @@
+- Ran the property files of css-box/parsing and css-sizing/parsing, reported in the wpt css-box and wpt css-sizing rows.

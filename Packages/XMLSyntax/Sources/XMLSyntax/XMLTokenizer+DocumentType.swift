@@ -8,6 +8,11 @@ extension XMLTokenizer {
       documentType.publicIdentifier = identifier.publicIdentifier
       documentType.systemIdentifier = identifier.systemIdentifier
       definition.hasExternalSubset = true
+      if let publicIdentifier = identifier.publicIdentifier,
+        XMLHTMLPublicIdentifiers.all.contains(publicIdentifier)
+      {
+        definition.externalCharacterReferences = namedCharacterReferences
+      }
       scanner.skipWhitespace()
     }
     if scanner.skip("[") {

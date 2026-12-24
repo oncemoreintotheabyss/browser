@@ -7,6 +7,9 @@ struct XMLDocumentTypeDefinition {
   var parameterEntities: [String: XMLEntityDeclaration] = [:]
   /// Whether the declaration names an external subset, which is never read.
   var hasExternalSubset = false
+  /// The HTML Standard's named character references, when the external subset's public
+  /// identifier is one that declares them. The internal subset's declarations come first.
+  var externalCharacterReferences: (any XMLNamedCharacterReferences)?
   /// Whether the internal subset refers to a parameter entity.
   var hasParameterEntityReferences = false
   /// Whether a reference to an external parameter entity, which is never read, or to an

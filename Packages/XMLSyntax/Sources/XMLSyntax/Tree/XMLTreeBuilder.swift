@@ -19,14 +19,25 @@ public struct XMLTreeBuilder: Sendable {
     var isScript: Bool
   }
 
-  public init(_ text: String, limits: XMLLimits = XMLLimits()) {
-    reader = XMLReader(text, limits: limits)
+  /// Reads a document's text. A document whose public identifier is one of the XHTML or MathML
+  /// ones gets `namedCharacterReferences`, as the HTML Standard says.
+  public init(
+    _ text: String,
+    limits: XMLLimits = XMLLimits(),
+    namedCharacterReferences: (any XMLNamedCharacterReferences)? = nil
+  ) {
+    reader = XMLReader(text, limits: limits, namedCharacterReferences: namedCharacterReferences)
   }
 
   /// Reads a document's bytes, in the encoding its byte order mark or XML declaration names,
   /// or UTF-8.
-  public init(bytes: some Collection<UInt8>, limits: XMLLimits = XMLLimits()) {
-    reader = XMLReader(bytes: bytes, limits: limits)
+  public init(
+    bytes: some Collection<UInt8>,
+    limits: XMLLimits = XMLLimits(),
+    namedCharacterReferences: (any XMLNamedCharacterReferences)? = nil
+  ) {
+    reader = XMLReader(
+      bytes: bytes, limits: limits, namedCharacterReferences: namedCharacterReferences)
   }
 
   /// The next event, ``XMLTreeEvent/finish`` at the end, and `nil` after that or after an

@@ -5,4 +5,5 @@ A reference to an undeclared entity also adds nothing when XML 1.0 does not make
 Otherwise an undeclared entity is fatal, as XML 1.0 requires.
 In an attribute value, a reference to an external entity is always fatal, as XML 1.0 requires (<https://www.w3.org/TR/xml/#NoExternalRefs>), and one to an unparsed entity in content is too (<https://www.w3.org/TR/xml/#textent>).
 Rejected: treating every undeclared entity as fatal, which XML 1.0 does not ask of a processor that reads no external markup.
-The XHTML and MathML public identifiers, whose named character references the HTML Standard supplies, are #2853.
+A document whose public identifier is one of the XHTML or MathML ones the HTML Standard lists gets its named character references instead, as if its external subset declared them, each standing for its characters literally (`&LT;` is the text `<`).
+The table is not copied into XMLSyntax: the consumer passes HTMLParser's through `XMLNamedCharacterReferences`, and without one such references add nothing as before.

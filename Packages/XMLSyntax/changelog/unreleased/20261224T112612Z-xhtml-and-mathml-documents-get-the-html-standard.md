@@ -1,0 +1,1 @@
+- XHTML and MathML documents get the HTML Standard's named character references, from a table the consumer passes in.

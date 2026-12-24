@@ -3,13 +3,14 @@ import Testing
 import WPTPageFetching
 
 /// The generated `referrer-policy` pages whose scenarios send a `fetch()`, an
-/// `XMLHttpRequest`, a `script` element's request, a nested iframe's navigation, or a link's
-/// navigation of a nested iframe from an iframe or a srcdoc document, run
+/// `XMLHttpRequest`, a `script` element's request, an `img` element's request (whose headers
+/// come back in the image's pixels, read through a canvas), a nested iframe's navigation, or a
+/// link's navigation of a nested iframe from an iframe or a srcdoc document, run
 /// whole through `WPTTestharness` against wptserve, as the `fetch/` pages
 /// `WPTFetchClassesTests` runs are: `common/security-features/`' scripts make the frame, its
 /// policy delivered by its `<meta name="referrer">` or its response's `Referrer-Policy`, or a
 /// srcdoc document's inherited from the page, and send each request from it. The other kinds
-/// need pixels read back from an image (`img-tag`), SVG or MathML links, or workers.
+/// need SVG or MathML links, or workers.
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(30)))
 struct WPTReferrerPolicyFrameTests {
@@ -26,6 +27,7 @@ struct WPTReferrerPolicyFrameTests {
     "a-tag.http.html",
     "fetch.http.html",
     "iframe-tag.http.html",
+    "img-tag.http.html",
     "script-tag.http.html",
     "xhr.http.html",
   ]
@@ -39,7 +41,7 @@ struct WPTReferrerPolicyFrameTests {
   }.sorted()
 
   @Test func everyFolderHasItsFiles() {
-    #expect(Self.files.count == 280, "Suites/wpt is missing referrer-policy: run script/bootstrap")
+    #expect(Self.files.count == 336, "Suites/wpt is missing referrer-policy: run script/bootstrap")
   }
 
   @MainActor

@@ -1,0 +1,1 @@
+- Ran the generated referrer-policy img-tag pages from frames and srcdoc documents, now that a canvas reads an image's pixels back.

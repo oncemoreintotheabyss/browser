@@ -1,0 +1,1 @@
+- Added CSSSerialization.componentValues, which writes component values back out as CSS Syntax 3, section 9, says.

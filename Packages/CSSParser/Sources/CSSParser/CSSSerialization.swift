@@ -73,7 +73,7 @@ public enum CSSSerialization {
 
   /// "Escape a character as code point": a backslash, the code point in
   /// lowercase hexadecimal, and a space.
-  private static func escapedAsCodePoint(_ scalar: Unicode.Scalar) -> String {
+  static func escapedAsCodePoint(_ scalar: Unicode.Scalar) -> String {
     "\\" + String(scalar.value, radix: 16) + " "
   }
 }

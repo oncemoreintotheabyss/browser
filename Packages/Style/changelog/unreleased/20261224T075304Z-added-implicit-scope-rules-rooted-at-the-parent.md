@@ -1,0 +1,1 @@
+- Added implicit @scope rules, rooted at the parent of the stylesheet's owner node.

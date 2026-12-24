@@ -45,6 +45,14 @@
 <span title="black">out of scope</span>
 <div class="outer"><div class="inner"><b title="green">nested</b></div></div>
 <div class="inner"><b title="black">inner without outer</b></div>
+<section title="green">
+  <style>
+    /* An implicit scope is rooted at the style element's parent. */
+    @scope { --accent: green; color: var(--accent); u { color: green; } }
+  </style>
+  <u title="green">implicitly scoped</u>
+</section>
+<u title="black">outside the implicit scope</u>
 <div class="dark"><div class="light"><i title="green">near</i><b id="specific" title="green">specific</b></div></div>
 </body>
 </html>

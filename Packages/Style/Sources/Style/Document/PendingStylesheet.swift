@@ -1,3 +1,5 @@
+import DOM
+
 /// One of a document's stylesheets before it is loaded: a `style`
 /// element's text or a `link` element's URL, and the element's `media`
 /// attribute, which limits it once loaded.
@@ -9,6 +11,9 @@ struct PendingStylesheet: Sendable {
 
   var source: Source
   var media: String?
+  /// The parent of the `style` or `link` element, the root of the
+  /// stylesheet's implicit scopes.
+  var ownerParent: NodeID?
 
   /// The stylesheet with its `@import`s loaded through `loader`, or nil
   /// when a linked stylesheet fails to load.

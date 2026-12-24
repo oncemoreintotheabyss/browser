@@ -66,6 +66,24 @@ html
         font-weight: 700;
         "inner without outer"
     "\n"
+    section
+      color: rgb(0, 128, 0);
+      display: block;
+      "\n  "
+      style
+        display: none;
+        "\n    /* An implicit scope is rooted at the style element's parent. */\n    @scope { --accent: green; color: var(--accent); u { color: green; } }\n  "
+      "\n  "
+      u
+        color: rgb(0, 128, 0);
+        text-decoration-line: underline;
+        "implicitly scoped"
+      "\n"
+    "\n"
+    u
+      text-decoration-line: underline;
+      "outside the implicit scope"
+    "\n"
     div.dark
       display: block;
       div.light

@@ -39,16 +39,34 @@ enum IntegrityMetadata {
     var value: String
   }
 
-  /// "Parse metadata": each whitespace-separated hash expression whose algorithm is known,
-  /// options after `?` dropped. The value is everything after the first `-`, so a base64url
-  /// value keeps its hyphens.
+  /// "Parse metadata": each whitespace-separated hash expression whose algorithm is known and
+  /// whose value is base64 or base64url, options after `?` dropped. The value is everything
+  /// after the first `-`, so a base64url value keeps its hyphens. An expression with an empty
+  /// or malformed value is dropped, as browsers do, so metadata with no valid item is none
+  /// (see the decision).
   ///
   /// https://w3c.github.io/webappsec-subresource-integrity/#parse-metadata
   static func parse(_ metadata: String) -> [Item] {
     expressions(metadata).compactMap { expression in
-      guard let algorithm = Algorithm(token: expression.algorithm) else { return nil }
+      guard let algorithm = Algorithm(token: expression.algorithm), isBase64(expression.value)
+      else { return nil }
       return Item(algorithm: algorithm, value: expression.value)
     }
+  }
+
+  /// Whether the value is base64 or base64url, padded or not.
+  private static func isBase64(_ value: String) -> Bool {
+    guard !value.isEmpty, !value.unicodeScalars.contains(where: \.isASCIIWhitespace) else {
+      return false
+    }
+    let standard = value.replacing("-", with: "+").replacing("_", with: "/")
+    return ForgivingBase64.decode(standard) != nil
+  }
+
+  /// Whether the metadata has an item that integrity checks look at: a valid hash or an
+  /// Ed25519 key. Metadata with neither counts as none.
+  static func hasValidItem(_ metadata: String) -> Bool {
+    !parse(metadata).isEmpty || !signatureKeys(metadata).isEmpty
   }
 
   /// The Ed25519 public keys among the metadata's signature expressions (`ed25519-` and a

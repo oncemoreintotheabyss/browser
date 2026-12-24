@@ -2,11 +2,13 @@ extension Fetcher {
   /// Main fetch step 22: with integrity metadata, the body is read in full and checked
   /// before the response is handed on. An opaque response or a null body is a network error,
   /// and so is a body that does not match or cannot be read. A response that passes carries
-  /// the bytes it was checked with.
+  /// the bytes it was checked with. Metadata with no valid item counts as none, as browsers
+  /// have it (see the decision), so it fails no response.
   ///
   /// https://fetch.spec.whatwg.org/#concept-main-fetch
   static func checkIntegrity(_ response: Response, for request: Request) async -> Response {
-    guard !request.integrityMetadata.isEmpty, !response.isNetworkError else { return response }
+    guard IntegrityMetadata.hasValidItem(request.integrityMetadata), !response.isNetworkError
+    else { return response }
     var internalResponse = response.unfiltered
     guard request.responseTainting != .opaque, let body = internalResponse.body else {
       return .networkError("integrity metadata needs a response body that is not opaque")

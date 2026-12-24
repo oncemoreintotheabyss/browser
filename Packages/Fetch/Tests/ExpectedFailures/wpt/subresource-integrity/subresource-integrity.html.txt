@@ -1,7 +1,3 @@
-Script: Cross-origin, not CORS request, with unknown algorithm only.
-Script: Same-origin with malformed integrity (no -).
-Script: Same-origin with malformed integrity (no hash after -).
-Script: Same-origin with non-Base64 hash.
 Style: <crossorigin='anonymous'> with correct hash, ACAO: *
 Style: <crossorigin='use-credentials'> with correct hash, CORS-eligible
 Style: Cross-origin, empty integrity

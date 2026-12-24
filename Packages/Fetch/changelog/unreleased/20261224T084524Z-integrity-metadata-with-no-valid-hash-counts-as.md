@@ -1,0 +1,1 @@
+- Integrity metadata with no valid hash counts as none, as browsers have it: a malformed integrity value no longer blocks a script or a no-cors response.

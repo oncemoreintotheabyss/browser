@@ -61,8 +61,12 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
       declarations.first { $0.property == longhand }
     }
     guard found.count == longhands.count, let first = found.first,
-      found.allSatisfy({ $0.value == first.value && $0.isImportant == first.isImportant })
+      found.allSatisfy({ $0.isImportant == first.isImportant })
     else { return "" }
+    guard found.allSatisfy({ $0.value == first.value }) else {
+      let values = Dictionary(found.map { ($0.property, $0.value) }) { first, _ in first }
+      return SpecifiedValueSerialization.shorthandValue(of: property, longhands: values) ?? ""
+    }
     if longhands.count == 1, !property.hasPrefix("--"),
       shorthands[Self.key(first)] != nil, !parses(first.property, first.value)
     {
@@ -102,13 +106,19 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
   /// shorthand it came from.
   private func parse(_ declaration: CSSDeclaration, value authored: String) -> [StyleDeclaration] {
     let longhands = DeclarationParser.parse(declaration)
+    let name = declaration.name.hasPrefix("--") ? declaration.name : declaration.name.lowercased()
+    if let serialized = Self.serializedLonghands(longhands, of: declaration, name: name) {
+      return zip(longhands, serialized).map {
+        StyleDeclaration(
+          property: $0.property.name, value: $1, isImportant: declaration.isImportant)
+      }
+    }
     let value =
       Self.transformText(of: declaration) ?? Self.mathFunctionText(of: declaration) ?? authored
     let result = longhands.map {
       StyleDeclaration(
         property: $0.property.name, value: value, isImportant: declaration.isImportant)
     }
-    let name = declaration.name.hasPrefix("--") ? declaration.name : declaration.name.lowercased()
     if result.count > 1 || result.first?.property != name {
       for item in result { shorthands[Self.key(item)] = name }
     }
@@ -134,6 +144,22 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
 
   private func parses(_ property: String, _ value: String) -> Bool {
     declarations(setting: property, to: value) != nil
+  }
+
+  /// Each longhand's value as `SpecifiedValueSerialization` writes it, for a declaration it
+  /// can write whole: a longhand of a single token (several tokens may hold what parsing
+  /// drops, such as `safe`), or `flex` or `flex-flow` without functions. Nil otherwise.
+  private static func serializedLonghands(
+    _ longhands: [PropertyDeclaration], of declaration: CSSDeclaration, name: String
+  ) -> [String]? {
+    let components = declaration.value.filter { !$0.isWhitespace }
+    guard !longhands.isEmpty, components.allSatisfy({ if case .token = $0 { true } else { false } })
+    else { return nil }
+    let isLonghand = longhands.count == 1 && longhands[0].property.name == name
+    let isSerializableShorthand = ["flex", "flex-flow"].contains(name)
+    guard (isLonghand && components.count == 1) || isSerializableShorthand else { return nil }
+    let values = longhands.compactMap { SpecifiedValueSerialization.value(of: $0.value) }
+    return values.count == longhands.count ? values : nil
   }
 
   private static func key(_ declaration: StyleDeclaration) -> Key {

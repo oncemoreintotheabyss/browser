@@ -1,0 +1,1 @@
+// SuiteConformanceTests.swift

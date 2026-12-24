@@ -1,0 +1,1 @@
+- script/test-changed runs the test suites for the files changed on a branch, from a package's folder.

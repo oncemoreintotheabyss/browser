@@ -85,6 +85,10 @@ All three run their whole file, so their upstream totals are what ran.
 They report as `Unicode bidi` (both bidi files, one row) and `Unicode line breaking`; the revision is the mirror's commit.
 How many pass is on [the conformance site's text page](https://oncemoreintotheabyss.github.io/browser/spec/text/).
 
+**The text and font modules' web-platform-tests directories are counted as not run yet** (`WPTNotRunYetTests`, #908): `css/css-text`, `css/css-fonts`, `css/WOFF2`, and `css/css-size-adjust`, fetched whole by `script/bootstrap`.
+Each is one row named after its directory ("wpt css-text"), with its spec's current level, reported as one record by WPTSubtests' `WPTDirectoryCases`: every reftest one skipped case, every testharness.js file its subtests.
+The cases ported by hand into this package's tests stay counted as not run: they check the fake measurer, not a rendered page.
+
 There is no upstream suite for font matching against an operating system's fonts.
 The tests are instead:
 

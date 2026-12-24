@@ -30,6 +30,14 @@ Dir.chdir(package) do
     File.write(file, ERB.new(source, trim_mode: '-').result_with_hash(name: name))
   end
 
+  # Unit tests and conformance ratchets are separate targets, so the unit tests'
+  # red/green loop builds and runs no ratchet.
+  conformance_tests = File.join('Tests', "#{name}ConformanceTests")
+  FileUtils.mkdir_p(conformance_tests)
+  source = File.read(File.join(template, 'ConformanceTests.swift.erb'))
+  File.write(File.join(conformance_tests, "#{name}ConformanceTests.swift"),
+             ERB.new(source, trim_mode: '-').result_with_hash(name: name))
+
   FileUtils.cp_r(File.join(template, 'script'), 'script')
   system('script/format', exception: true)
 end

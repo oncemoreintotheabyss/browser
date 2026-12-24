@@ -14,6 +14,10 @@ let package = Package(
       targets: ["<%= name %>"]
     )
   ],
+  dependencies: [
+    // Conformance tests only: the ratchets.
+    .package(path: "../ConformanceRunner")
+  ],
   targets: [
     .target(
       name: "<%= name %>",
@@ -21,9 +25,18 @@ let package = Package(
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
+    // Unit tests: `swift test --filter <%= name %>Tests` is the fast loop.
     .testTarget(
       name: "<%= name %>Tests",
       dependencies: ["<%= name %>"],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    // The conformance ratchets, and whatever only they depend on.
+    .testTarget(
+      name: "<%= name %>ConformanceTests",
+      dependencies: ["ConformanceRunner", "<%= name %>"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

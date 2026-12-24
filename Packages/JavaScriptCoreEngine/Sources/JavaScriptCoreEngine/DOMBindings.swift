@@ -185,6 +185,7 @@ final class DOMBindings {
     installTextEncodingFunctions()
     installBase64Functions()
     installCookieStoreFunctions()
+    installDocumentPropertyFunctions()
     for name in Self.scripts {
       runBindingScript(named: name)
     }

@@ -1,0 +1,1 @@
+- Added Document's URL, documentURI, characterSet, charset, inputEncoding, contentType, and doctype, and DocumentType's publicId and systemId.

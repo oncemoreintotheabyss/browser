@@ -33,6 +33,23 @@
       return title === undefined ? "" : title.textContent.replace(/[\t\n\f\r ]+/g, " ").trim();
     }
     get defaultView() { return globalThis; }
+    // https://dom.spec.whatwg.org/#dom-document-url
+    get URL() { return native.nodeURL(node(this)); }
+    get documentURI() { return native.nodeURL(node(this)); }
+    // https://dom.spec.whatwg.org/#dom-document-characterset
+    get characterSet() { return native.encodingName(node(this)); }
+    get charset() { return native.encodingName(node(this)); }
+    get inputEncoding() { return native.encodingName(node(this)); }
+    // https://dom.spec.whatwg.org/#dom-document-contenttype
+    get contentType() { return native.contentType(node(this)); }
+    // The first child that is a doctype.
+    // https://dom.spec.whatwg.org/#dom-document-doctype
+    get doctype() {
+      for (let child = this.firstChild; child !== null; child = child.nextSibling) {
+        if (child.nodeType === 10) return child;
+      }
+      return null;
+    }
     // The window's document's referrer, as the page gave it; another document has none.
     // https://html.spec.whatwg.org/multipage/dom.html#dom-document-referrer
     get referrer() { return this === globalThis.document ? native.documentReferrer() : ""; }
@@ -71,6 +88,8 @@
     constructor() { bindings.illegalConstructor(); }
 
     get name() { return native.nodeName(node(this)); }
+    get publicId() { return native.publicID(node(this)); }
+    get systemId() { return native.systemID(node(this)); }
   }
   bindings.mixin(DocumentType, bindings.ChildNode);
 

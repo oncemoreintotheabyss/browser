@@ -27,9 +27,12 @@ Errors inside replacement text are reported at the outermost reference in the do
 Every expansion counts against the entity expansion, nesting, and amplification limits, and recursion is fatal.
 References to entities never read add nothing (see the decision).
 A document whose public identifier is one of the XHTML or MathML ones gets the HTML Standard's named character references from the `XMLNamedCharacterReferences` its consumer passes in; XMLSyntax keeps the list of identifiers, not the table.
-`XMLReader(bytes:)` decodes a document's bytes first: `XMLDocumentDecoder` finds the encoding from the byte order mark, UTF-16's `<?` without one, and the XML declaration's `encoding`, which `XMLDeclarationPrefix` reads as ASCII before decoding, and decodes through TextEncoding in its fatal mode.
-A `transportEncoding` (a response's `charset`) comes after the byte order mark and before the declaration, which is then not consulted, as RFC 7303 says; `encoding` on the reader and the tree builder says what was used.
-A decoding error is the first thing `nextToken()` throws; illegal bytes are reported where they start in the text.
+The package has two products.
+`XMLSyntax` reads text and depends on nothing; `XMLDecoding` turns bytes into text through TextEncoding.
+They are apart because TextEncoding's own tests use DocumentParser, which depends on XMLSyntax: if XMLSyntax linked TextEncoding, those tests would link it twice.
+`XMLDocumentDecoder(bytes:transportEncoding:)` finds the encoding from the byte order mark, UTF-16's `<?` without one, and the XML declaration's `encoding`, which `XMLDeclarationPrefix` reads as ASCII before decoding, and decodes through TextEncoding in its fatal mode.
+A `transportEncoding` (a response's `charset`) comes after the byte order mark and before the declaration, which is then not consulted, as RFC 7303 says; `encoding()` says what is used, and `decoded` is the text or the error.
+`XMLReader(decoded:)` and `XMLTreeBuilder(decoded:)` take that result: a decoding error is the first thing they throw; illegal bytes are reported where they start in the text.
 `XMLTreeBuilder` turns the reader's tokens into `XMLTreeEvent`s, in the shape of HTMLParser's: `nextEvent()` hands out one at a time, elements are named by `XMLNodeID`s in increasing order (`XMLNodeID.document` is the document), and `XMLElementDescription` and `XMLTreeAttribute` carry names split into namespace, prefix, and local name as the DOM keeps them.
 Nodes are only ever appended to a parent, so an insertion point is a parent id.
 Text read in pieces is merged into one `insertText`, white space outside the root element makes no event, and CDATA sections come out as their own nodes.

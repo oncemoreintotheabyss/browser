@@ -1,0 +1,1 @@
+- Decoding moved to a separate XMLDecoding product; XMLReader and XMLTreeBuilder take its result with init(decoded:), and XMLSyntax depends on nothing.

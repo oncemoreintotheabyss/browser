@@ -1,4 +1,5 @@
 import TextEncoding
+import XMLSyntax
 
 /// Finds a document's encoding from its byte order mark and its XML declaration, as XML 1.0's
 /// appendix F describes (https://www.w3.org/TR/xml/#sec-guessing), and decodes its bytes with
@@ -9,12 +10,26 @@ import TextEncoding
 ///
 /// An encoding the transport gave, a response's `charset`, comes after the byte order mark and
 /// before everything else, as RFC 7303 section 3.2 says; the declaration is then not consulted.
-struct XMLDocumentDecoder {
+///
+/// It lives apart from XMLSyntax, which reads text and depends on nothing, so that packages
+/// TextEncoding's own tests use can parse XML without linking TextEncoding a second time.
+public struct XMLDocumentDecoder: Sendable {
   let bytes: [UInt8]
-  var transportEncoding: Encoding?
+  let transportEncoding: Encoding?
+
+  public init(bytes: some Collection<UInt8>, transportEncoding: Encoding? = nil) {
+    self.bytes = Array(bytes)
+    self.transportEncoding = transportEncoding
+  }
+
+  /// The document's text, or the error that kept it from being decoded, for
+  /// `XMLReader(decoded:)` and `XMLTreeBuilder(decoded:)`.
+  public var decoded: Result<String, XMLSyntaxError> {
+    Result { () throws(XMLSyntaxError) in try text(in: try encoding()) }
+  }
 
   /// The encoding the bytes are in. Throws when they cannot be decoded with one.
-  func encoding() throws(XMLSyntaxError) -> Encoding {
+  public func encoding() throws(XMLSyntaxError) -> Encoding {
     let byteOrderMark = Encoding.sniffBOM(bytes)
     if byteOrderMark == nil, let transportEncoding { return transportEncoding }
     let body = bytes.dropFirst(byteOrderMark.map(Self.byteOrderMarkLength) ?? 0)
@@ -24,7 +39,7 @@ struct XMLDocumentDecoder {
   }
 
   /// The document's text, without its byte order mark, decoded with `encoding`.
-  func text(in encoding: Encoding) throws(XMLSyntaxError) -> String {
+  public func text(in encoding: Encoding) throws(XMLSyntaxError) -> String {
     let byteOrderMark = Encoding.sniffBOM(bytes)
     let body = bytes.dropFirst(byteOrderMark.map(Self.byteOrderMarkLength) ?? 0)
     return try Self.decode(body, as: encoding)
@@ -101,8 +116,6 @@ struct XMLDocumentDecoder {
       guard let decoded = try? decoder.decode([byte]) else { break }
       text += decoded
     }
-    var scanner = XMLScanner(text)
-    while scanner.advance() != nil {}
-    return scanner.position
+    return XMLSourcePosition(atEndOf: text)
   }
 }

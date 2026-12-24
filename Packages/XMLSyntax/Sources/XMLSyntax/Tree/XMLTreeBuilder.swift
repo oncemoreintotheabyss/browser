@@ -1,5 +1,3 @@
-import TextEncoding
-
 /// Turns an XML document into tree-construction events, as HTMLParser's `HTMLTreeBuilder` does
 /// for HTML: a consumer pulls one ``XMLTreeEvent`` at a time and applies it to its own tree.
 ///
@@ -31,21 +29,16 @@ public struct XMLTreeBuilder: Sendable {
     reader = XMLReader(text, limits: limits, namedCharacterReferences: namedCharacterReferences)
   }
 
-  /// Reads a document's bytes, in the encoding its byte order mark names, or else
-  /// `transportEncoding`, or else what its XML declaration names, or else UTF-8.
+  /// Reads a document's text as decoded from its bytes, which XMLDecoding does: an error in
+  /// decoding them is the first thing ``nextEvent()`` throws.
   public init(
-    bytes: some Collection<UInt8>,
-    transportEncoding: Encoding? = nil,
+    decoded: Result<String, XMLSyntaxError>,
     limits: XMLLimits = XMLLimits(),
     namedCharacterReferences: (any XMLNamedCharacterReferences)? = nil
   ) {
     reader = XMLReader(
-      bytes: bytes, transportEncoding: transportEncoding, limits: limits,
-      namedCharacterReferences: namedCharacterReferences)
+      decoded: decoded, limits: limits, namedCharacterReferences: namedCharacterReferences)
   }
-
-  /// The encoding the document's bytes were decoded with.
-  public var encoding: Encoding { reader.encoding }
 
   /// The next event, ``XMLTreeEvent/finish`` at the end, and `nil` after that or after an
   /// error.

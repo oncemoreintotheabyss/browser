@@ -5,7 +5,7 @@ import TextEncoding
 /// the bytes are UTF-16, up to the first `>` or the first character outside ASCII.
 ///
 /// It only finds the name. The declaration's grammar is checked later, on the decoded text, by
-/// ``XMLTokenizer``.
+/// XMLSyntax's `XMLTokenizer`.
 struct XMLDeclarationPrefix {
   private var characters: [UInt8] = []
 

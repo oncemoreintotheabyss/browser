@@ -42,6 +42,9 @@ public struct JSRuntime: ~Copyable {
   /// built-ins) nest run loops on the native stack; deeper than this throws
   /// a RangeError. Calls between scripts do not count.
   public var maximumNestedRuns = 300
+  /// Strings longer than this many code units throw a RangeError before their code units are
+  /// gathered, instead of exhausting memory.
+  public var maximumStringLength = (1 << 30) - 1
   var nestedRuns = 0
   /// The GlobalSymbolRegistry of `Symbol.for`, keyed by code units, shared
   /// by every realm. Its symbols are persistent roots: they never die.

@@ -60,13 +60,17 @@ extension JSRuntime {
     var end = 0
     for position in positions {
       try countStep()
-      result += string[end..<position]
-      result += try replacement(
+      let replaced = try replacement(
         replaceValue, isFunctional: isFunctional, matched: search, string: string,
         position: position)
+      try checkStringLength(result.count + position - end + replaced.count)
+      result += string[end..<position]
+      result += replaced
       end = position + search.count
     }
-    return stringValue(result + string[min(end, string.count)...])
+    let rest = string[min(end, string.count)...]
+    try checkStringLength(result.count + rest.count)
+    return stringValue(result + rest)
   }
 
   /// The replacement for one match of a string: the function's result, or
@@ -95,20 +99,28 @@ extension JSRuntime {
   mutating func getSubstitution(_ match: SubstitutionMatch, template: [UInt16]) throws(JSThrow)
     -> [UInt16]
   {
-    var result: [UInt16] = []
+    // The pieces first, sharing the captures' storage, so that a result too long to be a
+    // string throws before its code units are gathered.
+    var pieces: [ArraySlice<UInt16>] = []
+    var length = 0
+    var literalStart = 0
     var index = 0
     while index < template.count {
-      let unit = template[index]
-      guard unit == 0x24, index + 1 < template.count else {
-        result.append(unit)
+      guard template[index] == 0x24, index + 1 < template.count else {
         index += 1
         continue
       }
       let (replacement, consumed) = try substitution(template, at: index, match)
-      result += replacement
+      pieces.append(template[literalStart..<index])
+      pieces.append(replacement[...])
+      length += index - literalStart + replacement.count
+      try checkStringLength(length)
       index += consumed
+      literalStart = index
     }
-    return result
+    pieces.append(template[literalStart...])
+    try checkStringLength(length + template.count - literalStart)
+    return Array(pieces.joined())
   }
 
   /// One `$` sequence at `index` of the template: what it stands for and

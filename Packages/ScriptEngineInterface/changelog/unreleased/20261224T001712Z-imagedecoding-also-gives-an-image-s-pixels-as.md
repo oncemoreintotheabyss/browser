@@ -1,0 +1,1 @@
+- ImageDecoding also gives an image's pixels, as ImagePixels, for a canvas that draws it.

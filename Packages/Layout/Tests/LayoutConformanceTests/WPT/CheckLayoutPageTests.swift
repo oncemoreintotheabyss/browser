@@ -1,9 +1,11 @@
+import ConformanceRunner
 import Foundation
 import Testing
 
 /// How `CheckLayoutPage` tells a page it can check from one that needs scripting.
 struct CheckLayoutPageTests {
-  static let folder = Fixtures.folder.appending(path: "check-layout")
+  static let folder = PackageFolders(containing: #filePath).fixtures
+    .appending(path: "check-layout")
 
   func outcome(of name: String) async throws -> CheckLayoutOutcome {
     try await CheckLayoutPage(file: Self.folder.appending(path: name), suiteRoot: Self.folder)

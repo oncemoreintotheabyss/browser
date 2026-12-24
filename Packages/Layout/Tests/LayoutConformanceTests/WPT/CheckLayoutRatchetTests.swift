@@ -1,10 +1,11 @@
+import ConformanceRunner
 import Testing
 
 /// Which pages a `CheckLayoutRatchet` runs.
 struct CheckLayoutRatchetTests {
   @Test func runsThePagesOfTheWholeFolderButNotItsSupportFiles() throws {
-    let ratchet = CheckLayoutRatchet(
-      name: "fixtures", path: "check-layout", suiteRoot: Fixtures.folder)
+    let fixtures = PackageFolders(containing: #filePath).fixtures
+    let ratchet = CheckLayoutRatchet(name: "fixtures", path: "check-layout", suiteRoot: fixtures)
     #expect(
       try ratchet.pages() == [
         "checks-only.html",

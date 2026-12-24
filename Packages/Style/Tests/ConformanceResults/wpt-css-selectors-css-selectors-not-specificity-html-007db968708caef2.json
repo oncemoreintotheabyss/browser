@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 8,
+  "expectedFailures" : 0,
   "name" : "wpt css/selectors",
   "package" : "Style",
-  "passing" : 0,
+  "passing" : 8,
   "path" : "css/selectors/not-specificity.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

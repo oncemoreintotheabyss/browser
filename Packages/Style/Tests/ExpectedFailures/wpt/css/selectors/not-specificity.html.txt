@@ -1,8 +1,0 @@
-:not(#foo) wins over :not(.foo)
-:not(.bar, #foo) has same specificity as :not(#foo, .bar)
-:not(.bar, #foo) wins over :not(.foo, .bar)
-:not(div#foo) wins over :not(#foo)
-:not(span + span) wins over :not(span)
-:not(span, #foo, p) wins over :not(span, :where(.a#foo), p)
-:not(span, :not(:not(.a#foo)), p) wins over :not(span, #foo, p)
-:not(span, li, p) wins over :not(span, lo, p)

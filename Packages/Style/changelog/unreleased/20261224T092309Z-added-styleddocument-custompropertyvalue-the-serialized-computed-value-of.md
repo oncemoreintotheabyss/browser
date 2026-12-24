@@ -1,0 +1,1 @@
+- Added StyledDocument.customPropertyValue, the serialized computed value of an element's custom property.

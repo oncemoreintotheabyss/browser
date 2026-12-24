@@ -1,3 +1,4 @@
+import CSSParser
 import DOM
 import StyleOutput
 
@@ -36,16 +37,35 @@ public struct StyledDocument: Sendable {
     SystemColors.color(named: "canvas", in: colorScheme) ?? AbsoluteColor(rgb: 0xffffff)
   }
 
+  /// Each element's computed custom properties, for the elements that
+  /// have any.
+  private let customProperties: [NodeID: [String: [CSSComponentValue]]]
+
   init(
     tree: StyledTree,
     nodes: [NodeID],
     styledNodes: [NodeID: StyledNodeID],
+    customProperties: [NodeID: [String: [CSSComponentValue]]] = [:],
     colorScheme: ColorScheme = .light
   ) {
     self.tree = tree
     self.nodes = nodes
     self.styledNodes = styledNodes
+    self.customProperties = customProperties
     self.colorScheme = colorScheme
+  }
+
+  /// The computed value of a DOM element's custom property `name`
+  /// (`--` included), serialized: its tokens with `var()` substituted,
+  /// without white space at either end (CSS Custom Properties 1, section
+  /// 2). Nil when the element has no such property, or it is the
+  /// guaranteed-invalid value.
+  public func customPropertyValue(_ name: String, of element: NodeID) -> String? {
+    guard let values = customProperties[element]?[name] else { return nil }
+    var trimmed = values[...]
+    while trimmed.first?.isWhitespace == true { trimmed.removeFirst() }
+    while trimmed.last?.isWhitespace == true { trimmed.removeLast() }
+    return CSSSerialization.componentValues(Array(trimmed))
   }
 
   /// The computed style of a DOM element.

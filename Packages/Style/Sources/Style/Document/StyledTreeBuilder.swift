@@ -1,3 +1,4 @@
+import CSSParser
 import DOM
 import Infra
 import Selectors
@@ -21,6 +22,9 @@ struct StyledTreeBuilder {
   /// Each DOM node's number in `nodes`.
   var numbers: [NodeID: UInt64] = [:]
   var styledNodes: [NodeID: StyledNodeID] = [:]
+  /// Each element's computed custom properties, for the elements that
+  /// have any; an element shares its parent's storage until it sets one.
+  var customProperties: [NodeID: [String: [CSSComponentValue]]] = [:]
   /// The depth of nested quotes, for `open-quote` and `close-quote`.
   var quoteDepth = 0
   /// Counters, as the walk meets elements in tree order.
@@ -123,6 +127,7 @@ struct StyledTreeBuilder {
       origin: origin(of: rootElement),
       elementName: htmlElementName(of: rootElement))
     styledNodes[rootElement] = rootNode
+    recordCustomProperties(of: rootElement, rootStyle)
     let rootCounters = elementCounters(rootStyle, of: rootElement, parent: nil)
     counterScopes.record(rootCounters.set, node: rootNode.index, parent: nil, hasChildren: true)
     enterStyleContainment(rootStyle, node: rootNode, creator: rootCounters.creator)
@@ -143,8 +148,15 @@ struct StyledTreeBuilder {
       }
     }
     return StyledDocument(
-      tree: tree, nodes: nodes, styledNodes: styledNodes,
+      tree: tree, nodes: nodes, styledNodes: styledNodes, customProperties: customProperties,
       colorScheme: rootStyle.usedColorScheme)
+  }
+
+  /// Keeps an element's custom properties for `StyledDocument`, when it
+  /// has any.
+  private mutating func recordCustomProperties(of element: NodeID, _ style: ComputedElement) {
+    guard !style.customProperties.isEmpty else { return }
+    customProperties[element] = style.customProperties
   }
 
   /// The page's supported color schemes: the `content` of the first HTML
@@ -179,6 +191,7 @@ struct StyledTreeBuilder {
         elementName: htmlElementName(of: node),
         to: parent)
       styledNodes[node] = styledNode
+      recordCustomProperties(of: node, style)
       let counters = elementCounters(style, of: node, parent: parent)
       counterScopes.record(
         counters.set, node: styledNode.index, parent: parent.index, hasChildren: true)

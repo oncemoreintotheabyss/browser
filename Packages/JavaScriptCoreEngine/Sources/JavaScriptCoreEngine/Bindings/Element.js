@@ -7,6 +7,17 @@
   const node = (object) => bindings.handle(object);
   const wrap = bindings.wrap;
 
+  function needs(count, name, args) {
+    if (args.length < count) throw new TypeError(`${name} needs ${count} arguments`);
+  }
+
+  // A namespace argument: null, undefined, and the empty string are null.
+  function namespaceOrNull(namespace) {
+    if (namespace === null || namespace === undefined) return null;
+    const string = String(namespace);
+    return string === "" ? null : string;
+  }
+
   class Element extends bindings.interfaces.Node {
     constructor() { bindings.illegalConstructor(); }
 
@@ -32,6 +43,24 @@
     hasAttribute(name) { return native.hasAttribute(node(this), String(name)); }
     hasAttributes() { return native.getAttributeNames(node(this)).length > 0; }
     getAttributeNames() { return native.getAttributeNames(node(this)); }
+    // An empty namespace is null.
+    // https://dom.spec.whatwg.org/#dom-element-getattributens
+    getAttributeNS(namespace, localName) {
+      needs(2, "getAttributeNS", arguments);
+      return native.getAttributeNS(node(this), namespaceOrNull(namespace), String(localName));
+    }
+    setAttributeNS(namespace, qualifiedName, value) {
+      needs(3, "setAttributeNS", arguments);
+      native.setAttributeNS(node(this), namespaceOrNull(namespace), String(qualifiedName), String(value));
+    }
+    removeAttributeNS(namespace, localName) {
+      needs(2, "removeAttributeNS", arguments);
+      native.removeAttributeNS(node(this), namespaceOrNull(namespace), String(localName));
+    }
+    hasAttributeNS(namespace, localName) {
+      needs(2, "hasAttributeNS", arguments);
+      return native.hasAttributeNS(node(this), namespaceOrNull(namespace), String(localName));
+    }
 
     matches(selectors) { return native.matches(node(this), String(selectors)); }
     webkitMatchesSelector(selectors) { return this.matches(selectors); }

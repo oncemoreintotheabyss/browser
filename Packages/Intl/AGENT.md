@@ -10,9 +10,15 @@ JSInterpreter depends on this package and makes the `Intl` objects; this package
 
 What exists:
 
-- `LanguageTag`: a Unicode BCP 47 locale identifier, parsed by UTS 35's `unicode_locale_id` grammar with ECMA-402's IsStructurallyValidLanguageTag, and its canonical syntax.
+- `LanguageTag`: a Unicode BCP 47 locale identifier, parsed by UTS 35's `unicode_locale_id` grammar with ECMA-402's IsStructurallyValidLanguageTag, and its canonical form (CanonicalizeUnicodeLocaleId), with aliases replaced from CLDR's data as UTS 35's Annex C says.
 
-Not yet: replacing aliases from CLDR's data (the rest of CanonicalizeUnicodeLocaleId), locale negotiation, and the formatters.
+Not yet: locale negotiation and the formatters.
+
+## Data
+
+`script/generate-locale-data` writes `Sources/Intl/Resources/` from CLDR's JSON release, pinned in the script: the alias rules, likely subtags, and the BCP 47 data's aliases of extension values, one rule per line in lowercase.
+The files are committed; run the script only to move to another CLDR version.
+`AliasData.standard` reads them once.
 
 ## Contract
 
@@ -20,6 +26,7 @@ Not yet: replacing aliases from CLDR's data (the rest of CanonicalizeUnicodeLoca
   Its parts are `identifier` (`LanguageIdentifier`: language, script, region, variants), `unicodeExtension` (`UnicodeExtension`: attributes and `UnicodeKeyword`s), `transformedExtension` (`TransformedExtension`: an optional `LanguageIdentifier` and `TransformedField`s), `otherExtensions` (`OtherExtension`), and `privateUse`.
 - Every subtag is stored in lowercase; `description` writes canonical case (a titlecase script, an uppercase region).
 - `canonicalSyntax` puts variants, attributes, keywords, and fields in order, drops repeated attributes and keys, and leaves out a keyword's value of `true`.
+- `canonicalized` is CanonicalizeUnicodeLocaleId: the language identifier's aliases (languageAlias, scriptAlias, territoryAlias with likely subtags choosing among a split region's replacements, variantAlias), a transformed extension's language and field values, and a Unicode extension's values (the BCP 47 data, and subdivisionAlias for `rg` and `sd`), then `canonicalSyntax`.
 
 ## Conformance
 

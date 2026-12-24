@@ -17,6 +17,9 @@ let package = Package(
   targets: [
     .target(
       name: "Intl",
+      resources: [
+        .process("Resources")
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

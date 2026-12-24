@@ -82,6 +82,7 @@ struct ComputedStylePageTests {
     "css/css-values/calc-z-index-fractions-001.html",
     "css/css-values/clamp-color-computed.html",
     "css/css-values/clamp-color-invalid.html",
+    "css/css-values/clamp-partial-serialize.tentative.html",
     "css/css-values/clamp-length-serialize.html",
     "css/css-values/clamp-none-whitespace.html",
     "css/css-values/exp-log-serialize.html",

@@ -1,0 +1,1 @@
+- clamp() with a none bound serializes as min() or max() of the other two, and with both as its value.

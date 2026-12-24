@@ -56,7 +56,10 @@ struct MathFunctionSerializationTests {
     ("calc(min(1em, 10px))", "min(1em, 10px)"),
     ("max(1em, 1px, 2px)", "max(1em, 2px)"),
     ("clamp(1em, 2px, 3px)", "clamp(1em, 2px, 3px)"),
-    ("clamp(none, 1em, 3px)", "clamp(none, 1em, 3px)"),
+    ("clamp(none, 1em, 3px)", "min(1em, 3px)"),
+    ("clamp(1em, 2px, none)", "max(1em, 2px)"),
+    ("clamp(none, 1em, none)", "calc(1em)"),
+    ("clamp(1px, 2px, clamp(none, 4px, 5em))", "clamp(1px, 2px, min(4px, 5em))"),
     ("calc(min(1em, 10px) / 2)", "calc(0.5 * min(1em, 10px))"),
     ("calc(10px - min(1em, 10px))", "calc(10px - min(1em, 10px))"),
   ])

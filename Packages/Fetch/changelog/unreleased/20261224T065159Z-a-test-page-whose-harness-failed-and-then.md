@@ -1,0 +1,1 @@
+- A test page whose harness failed and then completed when run again counts as passing, not as failing.

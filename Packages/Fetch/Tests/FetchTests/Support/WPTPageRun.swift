@@ -30,7 +30,18 @@ struct WPTPageRun {
   /// page can under load (#2014).
   func check() async throws {
     try await Ratchet(upstreamPath: "wpt/" + path).check(
-      try await outcomes(), retryingWith: outcomes)
+      try await outcomes(), retryingWith: { Self.withHarnessCase(try await outcomes()) })
+  }
+
+  /// A run's outcomes with the harness case passing when the harness completed: the case is
+  /// there only when the harness fails, so without it a first run's harness failure could not
+  /// pass when the page is run again (#2803).
+  static func withHarnessCase(_ outcomes: [(name: String, passed: Bool)]) -> [(
+    name: String, passed: Bool
+  )] {
+    let harness = Ratchet.escaped(TestharnessResults.harnessCaseID)
+    if outcomes.contains(where: { $0.name == harness }) { return outcomes }
+    return outcomes + [(name: harness, passed: true)]
   }
 
   private func outcomes() async throws -> [(name: String, passed: Bool)] {

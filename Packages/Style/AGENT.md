@@ -61,6 +61,9 @@ Layout places it by the item's `list-style-position` (see `StyleOutput`'s "What 
 
 ## Conformance
 
+The tests are two targets: `StyleTests` holds the unit and fixture tests, and `StyleConformanceTests` the ratchets on web-platform-tests and css-parsing-tests, with everything only they need (ConformanceRunner, JavaScriptCoreEngine, WPTTestharness, WPTSubtests).
+`swift test --filter StyleTests` is the fast loop; `script/test` runs both.
+
 Declarations and stylesheets are covered by hand-written fixtures: `Tests/Fixtures/Declarations/` holds pairs of `<name>.css`, a declaration list, and `<name>.parsed`, what each declaration parses to; `Tests/Fixtures/Stylesheets/` holds stylesheets and what they read to.
 `Tests/Fixtures/Documents/` holds HTML documents, parsed by `DocumentParser`, and `<name>.styled`, their dump; each element's `title` says what the specification expects, and `cascade.html` ports the examples of CSS Cascading and Inheritance 5, sections 6 and 7 (with `cascade.user.css` as a user stylesheet).
 `Tests/Fixtures/Linked/` is a page with `link` elements and `@import`s and the stylesheets they load, read by a loader over the folder; `Tests/Fixtures/FontMetrics/` is styled with `FixedWidthTextMeasurer`.

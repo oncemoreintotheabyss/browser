@@ -1,0 +1,1 @@
+- Style's conformance ratchets moved to a StyleConformanceTests target, so StyleTests builds without them.

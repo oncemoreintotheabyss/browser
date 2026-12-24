@@ -8,10 +8,10 @@ import Foundation
 /// making more cases pass, run `CONFORMANCE_RATCHET=tighten script/test` to
 /// drop them from the lists. Never add a case to a list by hand.
 enum ConformanceRatchet {
-  static let folders = PackageFolders(package: Fixtures.packageFolder)
+  static let folders = PackageFolders(containing: #filePath)
 
   /// The pinned web-platform-tests checkout that `script/bootstrap` fetches.
-  static let suite = Fixtures.packageFolder.appending(path: "Suites/wpt")
+  static let suite = folders.suites.appending(path: "wpt")
 
   /// The folders of web-platform-tests `script/bootstrap` fetches, the only ones `WPTSubtests`
   /// reads scripts from, so the counts do not depend on what other packages fetch into the

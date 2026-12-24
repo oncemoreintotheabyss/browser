@@ -6,7 +6,8 @@ import WPTSubtests
 /// runs yet, each reported whole as not run yet in one record, so that each module's row
 /// measures its whole directory. Most are reftests, which RenderPage's ratchet will run.
 ///
-/// Not here: `css/css-contain`, which Style's "wpt css-contain" row reports whole;
+/// Not here: the `parsing` folders of `css/css-box` and `css/css-sizing`, which Style reports;
+/// `css/css-contain`, which Style's "wpt css-contain" row reports whole;
 /// `css/css-flexbox`, which `FlexboxConformanceTests` and `WPTNotRunYetTests` report; and
 /// `css/css-grid` (#878); and `css/css-zoom`, whose one test is a crash test, which WPTSubtests
 /// does not count yet (#2935).
@@ -33,15 +34,25 @@ import WPTSubtests
     "css/css-writing-modes": "css-writing-modes-4",
   ]
 
+  /// The folders of property files Style runs and reports in its rows of the same names.
+  static let styleFolders = [
+    "css/css-box/parsing/",
+    "css/css-sizing/parsing/",
+  ]
+
   @Test(arguments: directories.keys.sorted())
   func reportsTheDirectoryNotRunYet(path: String) async throws {
     let directory = WPTTestDirectory(
       path: path, suiteFolder: FlexboxConformanceTests.ratchet.suiteRoot,
       fetchedFolders: CheckLayoutRatchet.fetchedFolders)
+    let styleFiles = try directory.testFiles().map(\.path).filter { file in
+      Self.styleFolders.contains { file.hasPrefix($0) }
+    }
     let name = String(path.dropFirst("css/".count))
     let row = ReportRow(
       name: "wpt \(name)", area: .css, suite: "wpt", path: path, spec: Self.directories[path])
-    try await Ratchet(row: row).run(WPTDirectoryCases(directory: directory)) { _ in
+    let cases = WPTDirectoryCases(directory: directory, excluding: Set(styleFiles))
+    try await Ratchet(row: row).run(cases) { _ in
       .skip(.other("not run yet: most are reftests, which need rendering"))
     }
   }

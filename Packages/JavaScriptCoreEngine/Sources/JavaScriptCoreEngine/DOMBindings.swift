@@ -97,6 +97,7 @@ final class DOMBindings {
     "HTMLLinkElement",
     "HTMLMediaElement",
     "HTMLScriptElement",
+    "HTMLTemplateElement",
     "Document",
     "NodeIterator",
     "DOMParser",

@@ -1,0 +1,1 @@
+- Added HTMLTemplateElement and its content.

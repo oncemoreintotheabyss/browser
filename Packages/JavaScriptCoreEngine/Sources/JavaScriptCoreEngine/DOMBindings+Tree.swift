@@ -19,6 +19,9 @@ extension DOMBindings {
     define("isQuirksMode") { [unowned self] arguments in
       .boolean(arguments.node(0).flatMap(self.host.tree.dom.mode) == .quirks)
     }
+    define("templateContents") { [unowned self] arguments in
+      .node(arguments.node(0).flatMap(self.host.tree.dom.templateContents))
+    }
     define("nodeDocument") { [unowned self] arguments in
       .node(arguments.node(0).map { self.host.tree.dom.nodeDocument(of: $0) })
     }
@@ -104,6 +107,8 @@ extension DOMBindings {
       case "script":
         noteScriptElement()
         return "HTMLScriptElement"
+      case "template":
+        return "HTMLTemplateElement"
       case "video":
         return "HTMLVideoElement"
       default:

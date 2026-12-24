@@ -95,8 +95,18 @@
     if (state.dispatching) throw bindings.makeDOMException("InvalidStateError", "The event is being dispatched");
     state.dispatching = true;
     state.target = target;
+    // A `click` MouseEvent runs the activation behavior of its target, or of the nearest
+    // ancestor that has one when it bubbles, once it was dispatched and not canceled.
+    const isActivationEvent = bindings.isActivationEvent?.(event) ?? false;
+    let activationTarget = null;
+    if (isActivationEvent && bindings.hasActivationBehavior(target)) activationTarget = target;
     const path = [];
-    for (let current = target; current !== null; current = parentOf(current, event)) path.push(current);
+    for (let current = target; current !== null; current = parentOf(current, event)) {
+      path.push(current);
+      if (isActivationEvent && state.bubbles && activationTarget === null && bindings.hasActivationBehavior(current)) {
+        activationTarget = current;
+      }
+    }
     state.path = path;
     for (let index = path.length - 1; index > 0 && !state.stopPropagation; index -= 1) {
       state.eventPhase = 1;
@@ -116,6 +126,7 @@
     state.dispatching = false;
     state.stopPropagation = false;
     state.stopImmediatePropagation = false;
+    if (activationTarget !== null && !state.canceled) bindings.runActivationBehavior(activationTarget, event);
     return !state.canceled;
   }
   bindings.dispatchSteps = dispatchSteps;

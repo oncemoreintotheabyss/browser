@@ -1,0 +1,1 @@
+- A click MouseEvent a script dispatches runs its target's activation behavior, as click() does.

@@ -13,6 +13,13 @@
   },
   "skipped" : 2,
   "spec" : "rfc6265bis",
+  "standings" : {
+    "tentative" : {
+      "passing" : 0,
+      "total" : 0,
+      "upstreamTotal" : 2
+    }
+  },
   "suite" : "wpt",
   "total" : 0,
   "upstreamTotal" : 2

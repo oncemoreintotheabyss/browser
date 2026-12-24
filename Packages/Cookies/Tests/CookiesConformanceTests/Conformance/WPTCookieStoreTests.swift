@@ -64,7 +64,8 @@ import WebURL
       subtests, notPorted: .other("not registered by the page"))
     let harness = results.caseResults.filter { $0.id == harnessID }
     let row = ReportRow(
-      name: "wpt cookiestore", area: .networking, suite: "wpt", path: path, spec: "cookiestore")
+      name: "wpt cookiestore", area: .networking, suite: "wpt", path: path, spec: "cookiestore",
+      standing: CaseStanding(webPlatformTestPath: path))
     try ConformanceRunner.Ratchet(row: row, folders: Ratchet.folders).check(matched + harness)
     for name in unknownNames {
       Issue.record("\(path): no upstream subtest is named \(name)")

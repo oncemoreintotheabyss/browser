@@ -1,0 +1,1 @@
+- Marked tentative web-platform-tests in Cookies' ratchets, so the site leaves them out of the Standard percentage.

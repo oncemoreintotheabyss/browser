@@ -5,18 +5,17 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 341,
+  "passing" : 347,
   "path" : "xmlconf/xmltest/xmltest.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
     "an error a processor may report or not, so nothing to check" : 1,
-    "needs encoding detection (#2594)" : 6,
     "not supported, as decided in XMLSyntax decisions/never-fetch-external-entities-or-dtds.md" : 10,
     "not supported, as decided in XMLSyntax decisions/no-validation-but-the-internal-subset-is-read.md" : 4,
     "not supported, as decided in XMLSyntax decisions/strict-xml-1-0-and-namespaces-fatal-at-the-first.md" : 3
   },
-  "skipped" : 24,
+  "skipped" : 18,
   "suite" : "xmlconf",
-  "total" : 341,
+  "total" : 347,
   "upstreamTotal" : 365
 }

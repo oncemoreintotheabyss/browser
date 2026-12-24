@@ -13,8 +13,20 @@ public struct XMLReader: Sendable {
   private var hasFailed = false
   private var hasDocumentType = false
 
+  /// An error found before the first token, while decoding the document's bytes.
+  private var decodingError: XMLSyntaxError?
+
   public init(_ text: String, limits: XMLLimits = XMLLimits()) {
     tokenizer = XMLTokenizer(text, limits: limits)
+  }
+
+  /// Reads a document's bytes, in the encoding its byte order mark or XML declaration names,
+  /// or UTF-8. An error in decoding them is the first thing ``nextToken()`` throws.
+  public init(bytes: some Collection<UInt8>, limits: XMLLimits = XMLLimits()) {
+    let decoder = XMLDocumentDecoder(bytes: Array(bytes))
+    let decoded = Result { () throws(XMLSyntaxError) in try decoder.text() }
+    self.init((try? decoded.get()) ?? "", limits: limits)
+    if case .failure(let error) = decoded { decodingError = error }
   }
 
   /// Where the token last handed out began.
@@ -23,6 +35,10 @@ public struct XMLReader: Sendable {
   /// The next token, ``XMLToken/endOfFile`` at the end, and `nil` after that.
   public mutating func nextToken() throws(XMLSyntaxError) -> XMLToken? {
     guard !hasFailed else { return nil }
+    if let decodingError {
+      hasFailed = true
+      throw decodingError
+    }
     tokenizer.isInsideRootElement = !openElements.isEmpty
     do throws(XMLSyntaxError) {
       guard let token = try tokenizer.nextToken() else { return nil }

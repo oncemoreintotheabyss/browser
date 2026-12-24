@@ -16,11 +16,14 @@ let package = Package(
   ],
   dependencies: [
     // Tests only: the conformance ratchet.
-    .package(path: "../ConformanceRunner")
+    .package(path: "../ConformanceRunner"),
+    // Decoding a document's bytes.
+    .package(path: "../TextEncoding"),
   ],
   targets: [
     .target(
       name: "XMLSyntax",
+      dependencies: ["TextEncoding"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

@@ -5,17 +5,16 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 358,
+  "passing" : 366,
   "path" : "xmlconf/eduni/errata-4e/errata4e.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
     "an error a processor may report or not, so nothing to check" : 4,
-    "needs encoding detection (#2594)" : 8,
     "not supported, as decided in XMLSyntax decisions/no-validation-but-the-internal-subset-is-read.md" : 18,
     "not supported, as decided in XMLSyntax decisions/strict-xml-1-0-and-namespaces-fatal-at-the-first.md" : 5
   },
-  "skipped" : 35,
+  "skipped" : 27,
   "suite" : "xmlconf",
-  "total" : 358,
+  "total" : 366,
   "upstreamTotal" : 393
 }

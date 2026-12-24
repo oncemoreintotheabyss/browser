@@ -1,4 +1,5 @@
 import Testing
+import WebURL
 
 @testable import Fetch
 
@@ -8,18 +9,39 @@ import Testing
   static let top = Array("top".utf8)
 
   @Test func parsesHashesAndSkipsUnknownAlgorithms() {
-    let parsed = IntegrityMetadata.parse("sha256-abc?opt md5-xyz  SHA384-def sha512")
-    #expect(parsed.map(\.algorithm) == [.sha256, .sha384, .sha512])
-    #expect(parsed.map(\.value) == ["abc", "def", ""])
+    let parsed = IntegrityMetadata.parse("sha256-abc?opt md5-xyz  SHA384-def")
+    #expect(parsed.map(\.algorithm) == [.sha256, .sha384])
+    #expect(parsed.map(\.value) == ["abc", "def"])
+  }
+
+  /// As browsers do, not as the editor's draft says (#2494): an empty or malformed value drops
+  /// its expression, so metadata with no valid item is none.
+  @Test(arguments: ["sha256", "sha256-", "sha256-...", "-sha256", "sha256?-abc", "-?", "sha256-a"])
+  func dropsAHashWhoseValueIsNotBase64(metadata: String) {
+    #expect(IntegrityMetadata.parse(metadata).isEmpty)
+    #expect(!IntegrityMetadata.hasValidItem(metadata))
+  }
+
+  @Test func anOpaqueResponseFailsOnlyWhenTheMetadataHasAValidItem() async {
+    var request = Request(url: WebURL("https://example.test/script.js")!)
+    request.responseTainting = .opaque
+    var internalResponse = Response(status: 200)
+    internalResponse.body = .bytes(Self.top)
+    let opaque = Response(filtering: internalResponse, as: .opaque)
+
+    request.integrityMetadata = "sha256-... md5-abc"
+    #expect(await !Fetcher.checkIntegrity(opaque, for: request).isNetworkError)
+    request.integrityMetadata = "sha256-" + Self.topSHA256
+    #expect(await Fetcher.checkIntegrity(opaque, for: request).isNetworkError)
   }
 
   @Test func keepsTheValueAfterTheFirstHyphen() {
-    #expect(IntegrityMetadata.parse("sha512-a-b_c").map(\.value) == ["a-b_c"])
+    #expect(IntegrityMetadata.parse("sha512-ab-c_d").map(\.value) == ["ab-c_d"])
   }
 
   @Test func theStrongestAreTheItemsOfTheStrongestAlgorithm() {
-    let parsed = IntegrityMetadata.parse("sha256-a sha512-b sha384-c sha512-d")
-    #expect(IntegrityMetadata.strongest(parsed).map(\.value) == ["b", "d"])
+    let parsed = IntegrityMetadata.parse("sha256-aa sha512-bb sha384-cc sha512-dd")
+    #expect(IntegrityMetadata.strongest(parsed).map(\.value) == ["bb", "dd"])
   }
 
   @Test func emptyOrUnknownMetadataMatchesAnything() {

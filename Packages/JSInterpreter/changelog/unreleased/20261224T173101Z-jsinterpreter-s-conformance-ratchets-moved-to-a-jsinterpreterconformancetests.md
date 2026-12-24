@@ -1,0 +1,1 @@
+- JSInterpreter's conformance ratchets moved to a JSInterpreterConformanceTests target, so swift test --filter JSInterpreterTests runs the unit tests alone.

@@ -26,12 +26,13 @@ private final class RecordingRealm: ScriptRealm {
     "deferred.js": ScriptSource(text: "log(\"deferred\")", url: "https://example.org/deferred.js"),
   ]
 
+  @discardableResult
   private func parse(
     realm: RecordingRealm, errors: inout [ScriptError],
     allowsInlineScript: @escaping @MainActor (NodeID, String, DOMTree) -> Bool = { _, _, _ in
       true
     }
-  ) {
+  ) -> DocumentTree {
     var reported: [ScriptError] = []
     var runner = PageScriptRunner(
       realm: realm,
@@ -45,6 +46,7 @@ private final class RecordingRealm: ScriptRealm {
     _ = tree.parseDocument(html, isScriptingEnabled: true, scripts: &runner)
     runner.finishParsing()
     errors = reported
+    return tree
   }
 
   @Test func runsClassicScriptsInOrderAndDeferredAndAsyncOnesAfterParsing() {
@@ -67,14 +69,29 @@ private final class RecordingRealm: ScriptRealm {
     )
   }
 
-  @Test func anInlineScriptIsKnownByTheDocumentAndItsLine() {
+  @Test func anInlineScriptIsKnownByTheDocumentAndItsLine() throws {
     let realm = RecordingRealm()
     var errors: [ScriptError] = []
     parse(realm: realm, errors: &errors)
+    let inline = try #require(realm.ran.first)
 
-    let expected = ScriptSource(text: "log(\"inline\")", url: documentURL, startLine: 3)
+    #expect(inline.text == "log(\"inline\")" && inline.url == documentURL && inline.startLine == 3)
+  }
 
-    #expect(realm.ran.first == expected)
+  @Test func eachScriptRunsAsItsElements() {
+    let realm = RecordingRealm()
+    var errors: [ScriptError] = []
+    let tree = parse(realm: realm, errors: &errors)
+
+    let elements = realm.ran.map { script in
+      script.element.map { tree.dom.attribute("src", of: $0) ?? tree.dom.textContent(of: $0) }
+    }
+
+    #expect(
+      elements == [
+        "log(\"inline\")", "blocking.js", "log(\"type with spaces\")", "log(\"language\")",
+        "throw \"thrown\"", "log(\"after the throw\")", "blocking.js", "deferred.js", "async.js",
+      ])
   }
 
   @Test func anInlineScriptRunsOnlyWhenAllowed() {

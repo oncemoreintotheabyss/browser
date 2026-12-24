@@ -89,6 +89,7 @@ final class DOMBindings {
     "ChildNode",
     "CharacterData",
     "Element",
+    "HTMLCanvasElement",
     "HTMLIFrameElement",
     "HTMLImageElement",
     "HTMLLinkElement",
@@ -160,6 +161,7 @@ final class DOMBindings {
     installFrameFunctions()
     installAuxiliaryWindowFunctions()
     installImageFunctions()
+    installCanvasFunctions()
     installMediaFunctions()
     installStyleSheetLinkFunctions()
     installMarkupFunctions()

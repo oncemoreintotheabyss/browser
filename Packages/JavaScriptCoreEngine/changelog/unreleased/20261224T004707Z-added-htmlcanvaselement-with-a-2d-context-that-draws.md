@@ -1,0 +1,1 @@
+- Added HTMLCanvasElement with a 2D context that draws an img and reads its pixels back with getImageData(), ImageData, and an img's clientWidth and clientHeight.

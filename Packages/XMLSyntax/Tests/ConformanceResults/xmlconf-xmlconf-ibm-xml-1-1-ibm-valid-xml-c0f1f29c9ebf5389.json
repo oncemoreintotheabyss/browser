@@ -1,0 +1,18 @@
+{
+  "area" : "XML",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "xmlconf",
+  "package" : "XMLSyntax",
+  "passing" : 0,
+  "path" : "xmlconf/ibm/xml-1.1/ibm_valid.xml",
+  "revision" : "xmlts20130923",
+  "skipReasons" : {
+    "not supported, as decided in XMLSyntax decisions/out-of-scope-xml-1-1-xinclude-xpath-xslt-catalogs.md" : 53
+  },
+  "skipped" : 53,
+  "suite" : "xmlconf",
+  "total" : 0,
+  "upstreamTotal" : 53
+}

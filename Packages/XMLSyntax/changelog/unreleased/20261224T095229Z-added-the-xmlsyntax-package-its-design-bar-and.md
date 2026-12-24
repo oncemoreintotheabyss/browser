@@ -1,0 +1,1 @@
+- Added the XMLSyntax package: its design bar and hard limits as decisions, XMLLimits, and the W3C XML Conformance Test Suite counted as not run yet.

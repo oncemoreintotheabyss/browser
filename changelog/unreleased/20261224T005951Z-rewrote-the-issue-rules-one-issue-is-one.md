@@ -1,0 +1,1 @@
+- Rewrote the issue rules: one issue is one pull request, with package:, track:, and needs:owner labels, issue types, and no component tracking issues.

@@ -1,0 +1,13 @@
+-webkit-align-content: center;
+-webkit-align-items: flex-start;
+-webkit-align-self: flex-end;
+-webkit-flex: 2 3 10px;
+-webkit-flex-basis: 5px;
+-webkit-flex-direction: column;
+-webkit-flex-flow: row-reverse wrap;
+-webkit-flex-grow: 2;
+-webkit-flex-shrink: 0;
+-webkit-flex-wrap: wrap;
+-webkit-justify-content: space-between;
+-webkit-order: 3;
+-webkit-flex-gap: 1px;

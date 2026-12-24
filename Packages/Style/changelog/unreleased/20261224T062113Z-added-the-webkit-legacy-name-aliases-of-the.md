@@ -1,0 +1,1 @@
+- Added the -webkit- legacy name aliases of the flex and alignment properties.

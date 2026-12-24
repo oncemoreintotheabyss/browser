@@ -80,6 +80,7 @@ struct ComputedStylePageTests {
     "css/css-flexbox/parsing/order-computed.html",
     "css/css-flexbox/parsing/order-invalid.html",
     "css/css-flexbox/parsing/order-valid.html",
+    "css/css-flexbox/parsing/webkit-aliases.html",
     "css/css-values/absolute-length-units-001.html",
     "css/css-values/acos-asin-atan-atan2-serialize.html",
     "css/css-values/calc-angle-values.html",

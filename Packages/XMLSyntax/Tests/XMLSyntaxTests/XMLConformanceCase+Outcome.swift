@@ -18,9 +18,6 @@ extension XMLConformanceCase {
         }
       }
     } catch {
-      if error.code == .unsupportedEntityReference {
-        return .skip(.needsFeature("expanding entities (#2851)"))
-      }
       return type == "not-wf" ? .pass : .fail(expected: "well-formed", actual: "\(error)")
     }
     guard type == "not-wf" else { return .pass }

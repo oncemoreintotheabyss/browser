@@ -5,18 +5,17 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 380,
+  "passing" : 389,
   "path" : "xmlconf/ibm/ibm_oasis_not-wf.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
     "an error a processor may report or not, so nothing to check" : 1,
     "needs encoding detection (#2594)" : 2,
-    "needs expanding entities (#2851)" : 14,
-    "not supported, as decided in XMLSyntax decisions/never-fetch-external-entities-or-dtds.md" : 27,
+    "not supported, as decided in XMLSyntax decisions/never-fetch-external-entities-or-dtds.md" : 32,
     "not supported, as decided in XMLSyntax decisions/strict-xml-1-0-and-namespaces-fatal-at-the-first.md" : 307
   },
-  "skipped" : 351,
+  "skipped" : 342,
   "suite" : "xmlconf",
-  "total" : 380,
+  "total" : 389,
   "upstreamTotal" : 731
 }

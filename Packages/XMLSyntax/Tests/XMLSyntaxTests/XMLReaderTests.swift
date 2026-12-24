@@ -86,6 +86,28 @@ import XMLSyntax
     #expect(tokens.last == .endOfFile)
   }
 
+  @Test func expandsEntities() throws {
+    let tokens = try Self.tokens("WellFormed/entities.xml").drop { token in
+      if case .documentType = token { return false }
+      return true
+    }
+    let expected: [XMLToken] = [
+      .documentType(XMLDocumentType(name: "doc")),
+      .text("\n"),
+      .startTag(
+        XMLStartTag(name: "doc", attributes: [XMLAttribute(name: "title", value: "Hello World\t!")])
+      ),
+      .startTag(XMLStartTag(name: "b")),
+      .text("World"),
+      .endTag(name: "b"),
+      .text(" text &"),
+      .endTag(name: "doc"),
+      .text("\n"),
+      .endOfFile,
+    ]
+    #expect(Array(tokens) == expected)
+  }
+
   struct ErrorCase: Sendable, CustomStringConvertible {
     var file: String
     var code: XMLSyntaxErrorCode
@@ -103,6 +125,9 @@ import XMLSyntax
     ErrorCase(
       file: "duplicate-attribute.xml", code: .duplicateAttribute,
       position: XMLSourcePosition(line: 1, column: 10, offset: 9)),
+    ErrorCase(
+      file: "entity-not-well-formed.xml", code: .entityNotWellFormed,
+      position: XMLSourcePosition(line: 2, column: 4, offset: 36)),
     ErrorCase(
       file: "mismatched-end-tag.xml", code: .mismatchedEndTag,
       position: XMLSourcePosition(line: 2, column: 6, offset: 10)),

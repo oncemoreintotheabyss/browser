@@ -1,0 +1,1 @@
+- XMLSyntax expands internal general entities in content and attribute values, under the entity limits.

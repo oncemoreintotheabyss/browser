@@ -5,19 +5,18 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 248,
+  "passing" : 250,
   "path" : "xmlconf/oasis/oasis.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
     "an error a processor may report or not, so nothing to check" : 1,
     "needs encoding detection (#2594)" : 31,
-    "needs expanding entities (#2851)" : 2,
     "not supported, as decided in XMLSyntax decisions/never-fetch-external-entities-or-dtds.md" : 11,
     "not supported, as decided in XMLSyntax decisions/no-validation-but-the-internal-subset-is-read.md" : 54,
     "not supported, as decided in XMLSyntax decisions/strict-xml-1-0-and-namespaces-fatal-at-the-first.md" : 1
   },
-  "skipped" : 100,
+  "skipped" : 98,
   "suite" : "xmlconf",
-  "total" : 248,
+  "total" : 250,
   "upstreamTotal" : 348
 }

@@ -60,9 +60,14 @@ public enum XMLSyntaxErrorCode: String, Sendable {
   case entityNestingTooDeep = "entity-nesting-too-deep"
   /// More entity references expanded than `XMLLimits.entityExpansions`.
   case tooManyEntityExpansions = "too-many-entity-expansions"
-  /// A reference to a general entity the internal subset declares, or that it may have left
-  /// undeclared, which XMLSyntax does not expand yet (#2851).
-  case unsupportedEntityReference = "unsupported-entity-reference"
+  /// A reference in content to an unparsed entity, one declared with `NDATA`.
+  case unparsedEntityReference = "unparsed-entity-reference"
+  /// An entity whose replacement text is not well-formed content where it is used: it closes
+  /// an element it did not open, or leaves open one it did.
+  case entityNotWellFormed = "entity-not-well-formed"
+  /// More expanded entity text than `XMLLimits.amplificationRatio` times the document read,
+  /// once past `XMLLimits.amplificationThreshold`.
+  case amplificationTooLarge = "amplification-too-large"
   /// More elements open at once than `XMLLimits.nestingDepth`.
   case nestingTooDeep = "nesting-too-deep"
   /// More attributes on one start tag than `XMLLimits.attributesPerElement`.

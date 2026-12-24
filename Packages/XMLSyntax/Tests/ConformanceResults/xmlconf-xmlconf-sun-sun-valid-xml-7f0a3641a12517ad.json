@@ -5,14 +5,14 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 17,
+  "passing" : 28,
   "path" : "xmlconf/sun/sun-valid.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs expanding entities (#2851)" : 11
+
   },
-  "skipped" : 11,
+  "skipped" : 0,
   "suite" : "xmlconf",
-  "total" : 17,
+  "total" : 28,
   "upstreamTotal" : 28
 }

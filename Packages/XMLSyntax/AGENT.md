@@ -21,7 +21,10 @@ A namespace error's position is its start tag's.
 A document type declaration comes out as an `XMLDocumentType` (name and identifiers); its internal subset is read and every markup declaration in it checked, and the external subset is never loaded.
 Internal parameter entities between declarations are expanded, under the entity nesting and expansion limits; after a reference to an external or undeclared one, entity declarations are no longer processed, as XML 1.0 section 5.1 says for processors that read no external markup.
 Entity declarations are kept in an `XMLDocumentTypeDefinition`; content models and attribute-list declarations are checked, not kept.
-A reference to a declared general entity, or to an undeclared one where that is not a well-formedness error, is reported as `unsupportedEntityReference` until entities are expanded (#2851); attribute defaults are #2852.
+Internal general entities are expanded: in content, the tokenizer reads the replacement text through an `XMLEntityFrame` as if it stood in the document, and checks that its elements nest within it; in attribute values, it appends the replacement text normalized.
+Errors inside replacement text are reported at the outermost reference in the document.
+Every expansion counts against the entity expansion, nesting, and amplification limits, and recursion is fatal.
+References to entities never read add nothing (see the decision); attribute defaults are #2852.
 Encoding detection (#2594) and tree events with incremental input (#2595) are not built yet.
 DocumentParser is the consumer (#2667).
 
@@ -32,7 +35,7 @@ The W3C XML Conformance Test Suite defines done.
 The `xmlconf` rows, in the XML area, count every test in every catalog the suite lists.
 A `not-wf` test passes when it is rejected, and a `valid` one when it is accepted.
 XML 1.1, Namespaces 1.1, validity, `NAMESPACE="no"`, and editions-one-to-four tests are skipped as not supported, citing their decisions, and `error` tests as having nothing to check.
-Documents that refer to declared entities wait for #2851, and documents not in UTF-8 for #2594.
+Documents not in UTF-8 wait for #2594.
 A `not-wf` test that refers to external entities and is accepted is skipped as not supported, since its error may be in an entity that is never read.
 The numbers are on [the conformance site](https://oncemoreintotheabyss.github.io/spec/).
 

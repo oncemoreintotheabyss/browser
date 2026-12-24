@@ -1,6 +1,34 @@
 extension XMLTokenizer {
-  /// Reads a start tag or empty-element tag after `<` (https://www.w3.org/TR/xml/#NT-STag).
+  /// Reads a start tag or empty-element tag after `<` (https://www.w3.org/TR/xml/#NT-STag),
+  /// with what the internal subset declares for its element applied.
   mutating func readStartTag() throws(XMLSyntaxError) -> XMLStartTag {
+    let tag = try readStartTagAsWritten()
+    guard let declarations = definition.attributeDeclarations[tag.name] else { return tag }
+    return Self.applying(declarations, to: tag)
+  }
+
+  /// The tag with values of attributes declared other than `CDATA` normalized further, and
+  /// the declared defaults of attributes it does not give added
+  /// (https://www.w3.org/TR/xml/#sec-attr-defaults).
+  static func applying(
+    _ declarations: [XMLAttributeDeclaration], to tag: XMLStartTag
+  ) -> XMLStartTag {
+    var tag = tag
+    for index in tag.attributes.indices {
+      let name = tag.attributes[index].name
+      if let declaration = declarations.first(where: { $0.name == name }), !declaration.isCDATA {
+        tag.attributes[index].value = collapsingSpaces(tag.attributes[index].value)
+      }
+    }
+    for declaration in declarations
+    where !tag.attributes.contains(where: { $0.name == declaration.name }) {
+      guard let value = declaration.defaultValue else { continue }
+      tag.attributes.append(XMLAttribute(name: declaration.name, value: value))
+    }
+    return tag
+  }
+
+  private mutating func readStartTagAsWritten() throws(XMLSyntaxError) -> XMLStartTag {
     var tag = XMLStartTag(name: try readName())
     var names: Set<String> = []
     while true {

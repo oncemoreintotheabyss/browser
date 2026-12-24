@@ -1,0 +1,1 @@
+- XMLSyntax applies attribute defaults from the internal subset and normalizes values of declared non-CDATA attributes.

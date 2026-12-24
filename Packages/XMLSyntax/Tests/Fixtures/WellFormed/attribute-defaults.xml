@@ -1,0 +1,9 @@
+<!DOCTYPE svg [
+  <!ATTLIST svg
+    xmlns CDATA #FIXED "http://www.w3.org/2000/svg"
+    class NMTOKENS "  a   b "
+    version CDATA "1.1"
+    id ID #IMPLIED>
+  <!ATTLIST svg version CDATA "ignored">
+]>
+<svg id="  x  " version=" 2 "/>

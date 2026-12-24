@@ -68,45 +68,9 @@ extension XMLTokenizer {
   private mutating func readDefaultDeclaration() throws(XMLSyntaxError) {
     if scanner.skip("#REQUIRED") || scanner.skip("#IMPLIED") { return }
     if scanner.skip("#FIXED") { try requireWhitespace() }
-    try readDefaultValue()
-  }
-
-  /// Reads a default value's `AttValue`, checking its references' syntax: no `<`, and each
-  /// `&` a character reference or `&Name;`.
-  private mutating func readDefaultValue() throws(XMLSyntaxError) {
-    let quote = try readOpeningQuote()
-    var value = ""
-    while let scalar = scanner.peek(), scalar != quote {
-      switch scalar {
-      case "<": throw error(.invalidAttribute)
-      case "&":
-        let start = scanner.position
-        let reference = try readUnexpandedReference()
-        try checkReferenceInDefaultValue(reference, at: start)
-        value += reference
-      default: value.unicodeScalars.append(try readCharacter())
-      }
-      try checkLength(of: value, from: tokenStart)
-    }
-    guard scanner.skip(String(quote)) else { throw error(.unexpectedEndOfFile) }
-  }
-
-  /// An entity a default value refers to must already be declared, when declarations are
-  /// required, and may not be external (https://www.w3.org/TR/xml/#NoExternalRefs).
-  private func checkReferenceInDefaultValue(
-    _ reference: String, at start: XMLSourcePosition
-  ) throws(XMLSyntaxError) {
-    guard reference.hasPrefix("&"), reference.count > 1 else { return }
-    let name = String(reference.dropFirst().dropLast())
-    if Self.predefinedEntities[name] != nil { return }
-    switch definition.generalEntities[name]?.definition {
-    case .external: throw error(.externalEntityReference, at: start)
-    case .replacementText: return
-    case nil:
-      if definition.requiresDeclaredEntities(isStandalone: isStandalone) {
-        throw error(.undeclaredEntity, at: start)
-      }
-    }
+    // The value is expanded and normalized as a start tag's is, which checks its references:
+    // declared before it, not external, not recursive, and no `<` in what they stand for.
+    _ = try readAttributeValue()
   }
 
   /// Reads a reference at `&` inside a declaration: a character reference becomes its

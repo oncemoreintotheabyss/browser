@@ -1,18 +1,25 @@
 extension XMLTokenizer {
-  /// Reads character data up to the next `<` (https://www.w3.org/TR/xml/#NT-CharData).
-  mutating func readText() throws(XMLSyntaxError) -> XMLToken {
+  /// Reads character data up to the next `<` (https://www.w3.org/TR/xml/#NT-CharData),
+  /// carrying on through the replacement text of entities it refers to and out of them.
+  /// Returns `nil` when that came to no text, as with an empty entity.
+  mutating func readText() throws(XMLSyntaxError) -> XMLToken? {
     var text = ""
-    while let scalar = scanner.peek(), scalar != "<" {
+    while true {
+      if scanner.isAtEnd, !entityFrames.isEmpty {
+        try leaveEntity()
+        continue
+      }
+      guard let scalar = scanner.peek(), scalar != "<" else { break }
       if scalar == "&" {
         guard isInsideRootElement else { throw error(.contentOutsideRootElement) }
-        try readReference(into: &text)
+        try readContentReference(into: &text)
       } else {
         if scanner.hasPrefix("]]>") { throw error(.cdataSectionEndInText) }
         text.unicodeScalars.append(try readCharacter())
       }
       try checkLength(of: text, from: tokenStart)
     }
-    return .text(text)
+    return text.isEmpty ? nil : .text(text)
   }
 
   /// Reads a CDATA section's text, after `<![CDATA[` (https://www.w3.org/TR/xml/#NT-CDSect).

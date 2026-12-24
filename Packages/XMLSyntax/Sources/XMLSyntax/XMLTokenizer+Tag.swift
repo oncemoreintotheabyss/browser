@@ -53,13 +53,7 @@ extension XMLTokenizer {
     scanner.advance()
     var value = ""
     while let scalar = scanner.peek(), scalar != quote {
-      switch scalar {
-      case "<": throw error(.invalidAttribute)
-      case "&": try readReference(into: &value)
-      default:
-        let character = try readCharacter()
-        value.unicodeScalars.append(XMLCharacterClasses.isWhitespace(character) ? " " : character)
-      }
+      try appendAttributeCharacter(scalar, to: &value)
       try checkLength(of: value, from: start)
     }
     guard scanner.skip(String(quote)) else { throw error(.unexpectedEndOfFile) }

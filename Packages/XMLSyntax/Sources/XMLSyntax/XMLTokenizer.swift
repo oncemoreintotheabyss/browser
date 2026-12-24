@@ -19,6 +19,15 @@ public struct XMLTokenizer: Sendable {
   var parameterEntitiesBeingExpanded: [String] = []
   /// How many entity references have been expanded, against `XMLLimits.entityExpansions`.
   var entityExpansions = 0
+  /// The internal entities whose replacement text is being read as content, outermost first.
+  var entityFrames: [XMLEntityFrame] = []
+  /// The general entities being expanded, in content or in an attribute value, outermost
+  /// first.
+  var generalEntitiesBeingExpanded: [String] = []
+  /// Bytes of replacement text expanded so far, against the amplification limit.
+  var expandedEntityBytes = 0
+  /// Bytes of the document read when the outermost expansion began.
+  var inputReadBeforeExpansion = 0
 
   public init(_ text: String, limits: XMLLimits = XMLLimits()) {
     scanner = XMLScanner(text)
@@ -28,17 +37,20 @@ public struct XMLTokenizer: Sendable {
   /// The next token, ``XMLToken/endOfFile`` at the end, and `nil` after that.
   public mutating func nextToken() throws(XMLSyntaxError) -> XMLToken? {
     guard !isFinished else { return nil }
-    tokenStart = scanner.position
-    guard let scalar = scanner.peek() else {
-      isFinished = true
-      return .endOfFile
+    while true {
+      while scanner.isAtEnd, !entityFrames.isEmpty { try leaveEntity() }
+      tokenStart = entityFrames.first?.reference ?? scanner.position
+      guard let scalar = scanner.peek() else {
+        isFinished = true
+        return .endOfFile
+      }
+      if scalar == "<" { return try readMarkup() }
+      if let text = try readText() { return text }
     }
-    if scalar != "<" { return try readText() }
-    return try readMarkup()
   }
 
   private mutating func readMarkup() throws(XMLSyntaxError) -> XMLToken {
-    if tokenStart.offset == 0, isAtDeclaration {
+    if entityFrames.isEmpty, tokenStart.offset == 0, isAtDeclaration {
       _ = scanner.skip("<?xml")
       let declaration = try readDeclaration()
       isStandalone = declaration.standalone == true
@@ -48,12 +60,18 @@ public struct XMLTokenizer: Sendable {
     if scanner.skip("<!--") { return .comment(try readComment()) }
     if scanner.skip("<![CDATA[") { return .cdataSection(try readCDATASection()) }
     if scanner.skip("<!DOCTYPE") { return .documentType(try readDocumentType()) }
-    if scanner.skip("</") { return .endTag(name: try readEndTag()) }
+    if scanner.skip("</") {
+      let name = try readEndTag()
+      try closeElementInEntity()
+      return .endTag(name: name)
+    }
     scanner.advance()
     guard let scalar = scanner.peek(), XMLCharacterClasses.isNameStart(scalar) else {
       throw error(.invalidMarkup, at: tokenStart)
     }
-    return .startTag(try readStartTag())
+    let tag = try readStartTag()
+    if !tag.isEmpty { openElementInEntity() }
+    return .startTag(tag)
   }
 
   /// Whether the text starts with `<?xml` and white space: the XML declaration, rather than a
@@ -95,7 +113,10 @@ public struct XMLTokenizer: Sendable {
     if content.utf8.count > limits.contentLength { throw error(.contentTooLong, at: start) }
   }
 
+  /// An error at `position`, or where the scanner is; inside an entity's replacement text,
+  /// at the outermost entity's reference instead.
   func error(_ code: XMLSyntaxErrorCode, at position: XMLSourcePosition? = nil) -> XMLSyntaxError {
-    XMLSyntaxError(code: code, position: position ?? scanner.position)
+    XMLSyntaxError(
+      code: code, position: entityFrames.first?.reference ?? position ?? scanner.position)
   }
 }

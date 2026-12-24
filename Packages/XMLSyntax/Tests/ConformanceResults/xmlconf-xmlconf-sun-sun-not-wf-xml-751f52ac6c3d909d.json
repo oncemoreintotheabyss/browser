@@ -9,8 +9,7 @@
   "path" : "xmlconf/sun/sun-not-wf.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs expanding entities (#2851)" : 1,
-    "not supported, as decided in XMLSyntax decisions/never-fetch-external-entities-or-dtds.md" : 4
+    "not supported, as decided in XMLSyntax decisions/never-fetch-external-entities-or-dtds.md" : 5
   },
   "skipped" : 5,
   "suite" : "xmlconf",

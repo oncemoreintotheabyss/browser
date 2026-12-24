@@ -5,14 +5,14 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 129,
+  "passing" : 149,
   "path" : "xmlconf/ibm/ibm_oasis_valid.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs expanding entities (#2851)" : 20
+
   },
-  "skipped" : 20,
+  "skipped" : 0,
   "suite" : "xmlconf",
-  "total" : 129,
+  "total" : 149,
   "upstreamTotal" : 149
 }

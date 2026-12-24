@@ -5,16 +5,15 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 1,
+  "passing" : 2,
   "path" : "xmlconf/japanese/japanese.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
     "an error a processor may report or not, so nothing to check" : 6,
-    "needs encoding detection (#2594)" : 4,
-    "needs expanding entities (#2851)" : 1
+    "needs encoding detection (#2594)" : 4
   },
-  "skipped" : 11,
+  "skipped" : 10,
   "suite" : "xmlconf",
-  "total" : 1,
+  "total" : 2,
   "upstreamTotal" : 12
 }

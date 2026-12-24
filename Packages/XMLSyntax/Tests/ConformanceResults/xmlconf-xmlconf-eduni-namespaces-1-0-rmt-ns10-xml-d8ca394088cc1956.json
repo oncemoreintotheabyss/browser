@@ -5,16 +5,15 @@
   "expectedFailures" : 1,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 26,
+  "passing" : 27,
   "path" : "xmlconf/eduni/namespaces/1.0/rmt-ns10.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
     "an error a processor may report or not, so nothing to check" : 3,
-    "needs expanding entities (#2851)" : 1,
     "not supported, as decided in XMLSyntax decisions/no-validation-but-the-internal-subset-is-read.md" : 17
   },
-  "skipped" : 21,
+  "skipped" : 20,
   "suite" : "xmlconf",
-  "total" : 27,
+  "total" : 28,
   "upstreamTotal" : 48
 }

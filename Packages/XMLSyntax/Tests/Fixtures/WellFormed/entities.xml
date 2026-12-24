@@ -1,0 +1,8 @@
+<!DOCTYPE doc [
+  <!ENTITY name "World">
+  <!ENTITY markup "<b>&name;</b>">
+  <!ENTITY ampersand "&#38;#38;">
+  <!ENTITY external SYSTEM "external.xml">
+  <!ENTITY empty "">
+]>
+<doc title="Hello &name;&#9;!">&markup; &external;&empty;text &ampersand;</doc>

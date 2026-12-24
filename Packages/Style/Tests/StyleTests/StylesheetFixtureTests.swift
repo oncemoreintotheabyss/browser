@@ -20,6 +20,8 @@ struct StylesheetFixtureTests {
       switch item {
       case .layer(let layer, let conditions):
         output += "@layer \(Self.describe(layer))\(Self.describe(conditions))\n"
+      case .keyframes(let rule):
+        output += Self.describe(rule)
       case .styleRule(let rule):
         var line = "rule \(rule.selectors.serialization)"
         if let layer = rule.layer { line += " layer(\(Self.describe(layer)))" }
@@ -46,6 +48,19 @@ struct StylesheetFixtureTests {
       case .named(let name): name
       }
     }.joined(separator: ".")
+  }
+
+  static func describe(_ rule: KeyframesRule) -> String {
+    var output = "@keyframes \(rule.name.debugDescription)"
+    if let layer = rule.layer { output += " layer(\(describe(layer)))" }
+    output += describe(rule.conditions) + "\n"
+    for keyframe in rule.keyframes {
+      output += "  keyframe \(keyframe.offsets.map { "\($0 * 100)%" }.joined(separator: ", "))\n"
+      for declaration in keyframe.declarations {
+        output += "    \(declaration.property.name): \(ValueDescription.declared(declaration.value))\n"
+      }
+    }
+    return output
   }
 
   static func describe(_ scope: ScopeRange) -> String {

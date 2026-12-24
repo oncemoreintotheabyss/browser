@@ -13,7 +13,8 @@ import Selectors
 ///   `@charset`, `@import`, and `@layer` statements.
 /// - `@import`: kept in `imports` for a loader, when it comes first.
 /// - `@scope`: its rules carry the scope (see `readScope`).
-/// - Everything else (`@font-face`, `@keyframes`, `@page`, `@container`,
+/// - `@keyframes`: kept as an item, for animations (see `readKeyframes`).
+/// - Everything else (`@font-face`, `@page`, `@container`,
 ///   unknown at-rules): dropped with its contents.
 struct StylesheetReader {
   private(set) var items: [StylesheetItem] = []
@@ -36,6 +37,10 @@ struct StylesheetReader {
   mutating func nextAnonymousLayer() -> Int {
     anonymousLayerCount += 1
     return anonymousLayerCount
+  }
+
+  mutating func appendKeyframes(_ rule: KeyframesRule) {
+    items.append(.keyframes(rule))
   }
 
   mutating func appendLayer(_ layer: LayerName, in context: Context) {
@@ -163,6 +168,8 @@ struct StylesheetReader {
       if SupportsCondition.evaluate(rule.prelude, namespaces: namespaces) == true {
         read(children, in: context)
       }
+    case "keyframes":
+      readKeyframes(rule, children: children, in: context)
     case "scope":
       readScope(rule, children: children, in: context)
     default:

@@ -61,6 +61,8 @@ public enum StylesheetItem: Sendable, Hashable {
   /// 5, section 6.4.3).
   case layer(LayerName, conditions: [MediaQueryList])
   case styleRule(StyleRule)
+  /// An `@keyframes` rule, which takes no part in matching.
+  case keyframes(KeyframesRule)
 }
 
 /// A style rule: selectors and declarations, and where it sits.

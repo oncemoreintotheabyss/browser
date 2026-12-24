@@ -1,0 +1,1 @@
+- click() fires a MouseEvent.

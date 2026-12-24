@@ -2,8 +2,8 @@
 // canceled it, the activation behavior of the element or its nearest ancestor that has one.
 // The activation behaviors so far are a hyperlink's, which navigates its window, and a submit
 // button's, which submits its form owner (HTMLFormElement.js); an image button's selected coordinate is (0, 0), as for any click
-// without a pointer. The event is an `Event`, as there is no `MouseEvent` yet, and an event a
-// script dispatches itself activates nothing.
+// without a pointer. The event is a `MouseEvent` (HTML's is a `PointerEvent`, which is not
+// here yet), and an event a script dispatches itself activates nothing.
 // https://html.spec.whatwg.org/multipage/interaction.html#dom-click
 // https://dom.spec.whatwg.org/#eventtarget-activation-behavior
 (function (native, bindings) {
@@ -65,7 +65,9 @@
     if (bindings.isDisabledFormControl(element) || clicking.has(element)) return;
     clicking.add(element);
     try {
-      const event = new bindings.interfaces.Event("click", { bubbles: true, cancelable: true, composed: true });
+      const event = new bindings.interfaces.MouseEvent("click", {
+        bubbles: true, cancelable: true, composed: true, view: bindings.window
+      });
       const target = activationTarget(element);
       if (bindings.wrap(element).dispatchEvent(event) && target !== null) activate(target);
     } finally {

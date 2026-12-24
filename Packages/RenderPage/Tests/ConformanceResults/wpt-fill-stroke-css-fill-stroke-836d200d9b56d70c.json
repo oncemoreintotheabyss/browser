@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt fill-stroke",
+  "package" : "RenderPage",
+  "passing" : 0,
+  "path" : "css/fill-stroke",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not run yet: a reftest outside the folders the ratchet runs, or scripted" : 372
+  },
+  "skipped" : 372,
+  "spec" : "fill-stroke-3",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 372
+}

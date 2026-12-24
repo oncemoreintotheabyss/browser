@@ -1,0 +1,1 @@
+- Counted the CSS painting modules' web-platform-tests directories as not run yet, one row per module.

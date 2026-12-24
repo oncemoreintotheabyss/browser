@@ -12,4 +12,7 @@ set -e
 cd "$(dirname "$0")/.."
 
 ../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 \
-  common css/CSS2 css/css-flexbox css/reference css/support resources
+  common css/CSS2 css/css-flexbox css/reference css/support resources \
+  css/compositing css/css-backgrounds css/css-borders css/css-image-animation css/css-images \
+  css/css-masking css/css-painting css/css-shadow css/css-text-decor css/css-ui \
+  css/css-will-change css/fill-stroke css/filter-effects

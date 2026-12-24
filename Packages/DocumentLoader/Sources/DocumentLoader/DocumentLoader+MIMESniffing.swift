@@ -31,6 +31,13 @@ extension DocumentLoader {
     return mimeType
   }
 
+  /// The response's computed MIME type when it is an XML MIME type, which HTML loads as an XML
+  /// document.
+  static func xmlMIMEType(of response: TransportResponse) -> MIMEType? {
+    let mimeType = computedMIMEType(of: response)
+    return mimeType.isXML ? mimeType : nil
+  }
+
   /// The response's computed MIME type when it is one HTML loads as a text document: a
   /// JavaScript or JSON MIME type, `text/css`, `text/plain`, or `text/vtt`.
   ///

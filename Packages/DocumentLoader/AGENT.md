@@ -8,7 +8,9 @@ This file adds what is specific to this package.
 The first step of plan component E16's loading pipeline, for milestone E-6: bytes in, a parsed HTML document out.
 It gets `file`, `about`, and `data` URLs from Fetch's scheme fetch and `http` and `https` URLs through a transport (Fetch by default), takes the MIME type and `charset` from `Content-Type` and runs MIME sniffing for a browsing context (`MIMESniffing`), runs the HTML standard's encoding sniffing algorithm (byte order mark, transport `charset`, the `<meta>` prescan of the first 1024 bytes, "get an XML encoding", a default), decodes with `TextEncoding`, parses with `DocumentParser`, and reparses when a `meta` the parser meets changes a tentative encoding.
 
-Not here: the Fetch standard itself (`Fetch`), MIME types and sniffing themselves (`MIMESniffing`), documents that are not HTML or text (XML, images), navigation and session history, incremental (streaming) parsing, and scripts.
+A response with an XML MIME type is decoded with XMLSyntax's `XMLDocumentDecoder` and parsed into an XML document with `DocumentParser`'s `parseXMLDocument`.
+
+Not here: the Fetch standard itself (`Fetch`), MIME types and sniffing themselves (`MIMESniffing`), documents that are not HTML, XML, or text (images, media), navigation and session history, incremental (streaming) parsing, and scripts.
 
 ## Contract
 
@@ -19,7 +21,10 @@ Exposed, all `Sendable`:
 - `LoadedDocument`: the `DocumentTree`, the document's `NodeID`, its `url` (the final one, after redirects), `mimeType`, `encoding`, and `confidence`.
   The document node carries the same URL and encoding name (`url(of:)`, `encodingName(of:)`), the encoding after any reparse, and its URL's origin (`origin(of:)`): a tuple origin, or a new opaque one for an opaque origin (`file`, `data`, `about`).
   An inherited origin (`about:blank` in a frame, `srcdoc`) is navigation's to set.
-- `LoadingError`: `unreadableFile`, `unsupportedMIMEType` (anything but `text/html`), `unsupportedScheme`, `transportFailed`, each with a `message`.
+  `xmlError` is, for an XML document, the `XMLSyntaxError` that stopped decoding or parsing it; the document keeps what was built before it (nothing, when the bytes did not decode), and showing the error is the caller's.
+- XML documents: a response whose computed MIME type is an XML MIME type (`text/xml`, `application/xml`, or a `+xml` subtype) loads as an XML document whose content type is that essence.
+  Its encoding is the byte order mark's, then the `Content-Type` `charset`, then the XML declaration's, then UTF-8, with confidence `certain`.
+- `LoadingError`: `unreadableFile`, `unsupportedMIMEType` (anything but HTML, XML, and, when asked for, text), `unsupportedScheme`, `transportFailed`, each with a `message`.
 - `HTTPTransport`: the protocol a transport conforms to, one `fetch(_: WebURL) async throws -> TransportResponse` that follows redirects.
   `FetchTransport` (the default) runs the Fetch package's fetch of a navigation request and throws Fetch's `NetworkError`, whose `kind` a caller can show; `URLSessionTransport`, the one it replaced, is kept for source compatibility.
   `TransportResponse` is the final URL, the `Content-Type` header value, the body, `isNoSniff`, and `contentDisposition`.
@@ -32,7 +37,7 @@ Exposed, all `Sendable`:
 - Text documents: with `loadsTextDocuments: true`, `load` and `document(from:isLocal:)` turn a text file (`text/plain`, `text/css`, JavaScript, JSON, `text/vtt`) into a document whose body is one `pre` element holding its text, and whose `head` has a `style` element that wraps long lines (`textDocumentStyleSheet`), instead of `unsupportedMIMEType`.
   Off by default.
 
-Consumed: `DocumentTree` from `DocumentParser`; `HTMLTokenizer` from `HTMLParser`; isomorphic decode, ASCII whitespace, and ASCII lowercase from `Infra`; `DOMTree` reads and `NodeID` from `DOM`; `MIMEType`, `ResourceMetadata`, and `MIMETypeSniffer` from `MIMESniffing`; `Encoding` from `TextEncoding`; `WebURL` from `WebURL`; `Fetcher`, `Request`, `Response`, `NetworkError`, and `HTTPNetwork` from `Fetch`.
+Consumed: `DocumentTree` from `DocumentParser`; `HTMLTokenizer` from `HTMLParser`; isomorphic decode, ASCII whitespace, and ASCII lowercase from `Infra`; `DOMTree` reads and `NodeID` from `DOM`; `MIMEType`, `ResourceMetadata`, and `MIMETypeSniffer` from `MIMESniffing`; `Encoding` from `TextEncoding`; `WebURL` from `WebURL`; `Fetcher`, `Request`, `Response`, `NetworkError`, and `HTTPNetwork` from `Fetch`; `XMLDocumentDecoder` from XMLSyntax's `XMLDecoding` product and `XMLSyntaxError` from `XMLSyntax`.
 Foundation (`URLSession`, for `URLSessionTransport` only) from the system.
 
 ## Conformance
@@ -81,11 +86,12 @@ The expected failures, and why:
   A navigation algorithm should take Fetch's `Response` (headers, status, the URL list, a streaming body) directly; then `HTTPTransport` can be deprecated, and `URLSessionTransport` removed once nobody names it.
 - **Navigation's referrer, origin, and policy container**: `FetchTransport` sends `Request.navigation(to:)` (no referrer, an opaque origin).
   HTML's navigate algorithm supplies them when it exists.
-- **Documents that are not HTML**: XML and images are `unsupportedMIMEType`, and so is text unless `loadsTextDocuments` is on.
-  HTML's loaders for XML and media documents go here.
+- **Documents that are not HTML**: images are `unsupportedMIMEType`, and so is text unless `loadsTextDocuments` is on.
+  HTML's loader for media documents goes here.
+- **XML documents** are parsed whole, after all their bytes have come; no scripts run in them, and nothing shows an `xmlError` in the page yet.
 - **Steps 2 and 7 of encoding sniffing** (a user's override, a remembered encoding) need a browsing context.
   Step 6 takes the parent as `parent:`; nothing passes one until the engine loads frames.
-- **The document's content type** is the DOM's `text/html` default for an HTML document and the essence of the computed MIME type for a text document; a loader for other types sets it when the document is created.
+- **The document's content type** is the DOM's `text/html` default for an HTML document and the essence of the computed MIME type for a text or XML document; a loader for other types sets it when the document is created.
 
 ## Decisions
 

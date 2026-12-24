@@ -2,6 +2,7 @@ import DOM
 import DocumentParser
 import TextEncoding
 import WebURL
+import XMLSyntax
 
 /// A parsed document and what loading found out about it.
 public struct LoadedDocument: Sendable {
@@ -23,6 +24,10 @@ public struct LoadedDocument: Sendable {
   /// How the encoding was arrived at: certain from a byte order mark, the transport, or a
   /// `meta` the parser met; tentative from the prescan or the default.
   public var confidence: Confidence
+
+  /// For an XML document, the error that stopped decoding or parsing it, if one did: the
+  /// document then holds what was built before it. Showing the error is the caller's.
+  public var xmlError: XMLSyntaxError?
 
   public init(
     tree: DocumentTree,

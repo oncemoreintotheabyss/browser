@@ -293,6 +293,15 @@ This file has ✅⚠️❌ statuses, not spec conformance numbers.
 | VisualDiff        | Renders a page in WebKitEngine and SwiftEngine, diffs the images            | ❌  |
 | DevTools          | Inspector, console, network panel                                           | ❌  |
 
+| #   | Milestone                          | Demo                                                                                                                       |     |
+| --- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | --- |
+| T-1 | Conformance site, whole suites     | Every spec's row counts its whole upstream suite and drills down to each test by name, with its status and reason          | ⚠️  |
+| T-2 | Spec standing                      | Each row and test shows its standing (standard, draft, proposal, tentative) and our support decision                       | ⚠️  |
+| T-3 | Trustworthy CI                     | A green pull request means green: local-ci and the backstop catch every break, with no flaky tests and no compiler warnings | ⚠️  |
+| T-4 | Every testharness page runs        | WPTTestharness and WPTSubtests run or count every testharness page, `.sub.` and `.xhtml` included, on either engine         | ⚠️  |
+| T-5 | VisualDiff                         | A page renders in WebKitEngine and SwiftEngine side by side, with the pixel diff                                           | ❌  |
+| T-6 | DevTools                           | An inspector, console, and network panel on a live page                                                                    | ❌  |
+
 ## Dependency shape
 
 ```txt

@@ -13,6 +13,13 @@
   },
   "skipped" : 22,
   "spec" : "fetch",
+  "standings" : {
+    "tentative" : {
+      "passing" : 0,
+      "total" : 0,
+      "upstreamTotal" : 22
+    }
+  },
   "suite" : "wpt",
   "total" : 0,
   "upstreamTotal" : 22

@@ -1,3 +1,4 @@
+import DocumentLoaderTestSupport
 import Testing
 import WebURL
 

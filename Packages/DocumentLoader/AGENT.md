@@ -64,6 +64,8 @@ The run fails on an unlisted failure and on a listed case that passes.
 A web-platform-tests file ported by hand runs over its upstream subtests, found by name with `WPTSubtestCases`, the ones not ported skipped; where `WPTSubtests` finds no named subtest (a reftest, a page that registers its tests once its frames load, or one test named by the page's title, which it does not read), the ported cases are the file's tests.
 A reftest's one case is named by its path.
 Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTConformance.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
+The ratchets are in the `DocumentLoaderConformanceTests` target, apart from the unit tests in `DocumentLoaderTests`, so that `swift test --filter DocumentLoaderTests` builds and runs no ratchet.
+What both use (`FixtureNetwork`, `HeadersFile`, `HTML5LibEncodingCase`) is in `DocumentLoaderTestSupport`, a target that is not a product.
 
 The expected failures, and why:
 

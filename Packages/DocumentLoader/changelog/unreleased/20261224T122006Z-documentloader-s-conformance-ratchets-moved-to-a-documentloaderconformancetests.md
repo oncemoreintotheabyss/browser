@@ -1,0 +1,1 @@
+- DocumentLoader's conformance ratchets moved to a DocumentLoaderConformanceTests target, and what they share with the unit tests to a DocumentLoaderTestSupport target, so the unit tests run without them.

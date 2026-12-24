@@ -1,8 +1,7 @@
+import DocumentLoader
 import Fetch
 import Foundation
 import WebURL
-
-@testable import DocumentLoader
 
 /// A fake HTTP layer for Fetch that never touches the network. It serves
 /// `https://example.test/<name>` from `Tests/Fixtures/Responses/<name>`, with the headers in
@@ -10,15 +9,15 @@ import WebURL
 /// makes the response a 302 with no body, which Fetch follows. A `Status` line, which is not a
 /// header and is not sent as one, gives the response's status code and message. A `Trickle`
 /// line, not sent either, sends that many bytes of the body one at a time before the rest.
-struct FixtureNetwork: HTTPNetwork {
-  struct NotFound: Error {}
+public struct FixtureNetwork: HTTPNetwork {
+  public struct NotFound: Error {}
 
-  static let folder = WPTConformance.fixtures.appending(path: "Responses")
+  public static let folder = Fixtures.folder.appending(path: "Responses")
 
   /// The loader's real transport, Fetch, over this network.
-  static let transport = FetchTransport(fetcher: Fetcher(network: FixtureNetwork()))
+  public static let transport = FetchTransport(fetcher: Fetcher(network: FixtureNetwork()))
 
-  func send(_ request: Request) async throws -> Response {
+  public func send(_ request: Request) async throws -> Response {
     let url = request.currentURL
     guard url.host?.serialized == "example.test", case .segments(let segments) = url.path,
       let name = segments.last

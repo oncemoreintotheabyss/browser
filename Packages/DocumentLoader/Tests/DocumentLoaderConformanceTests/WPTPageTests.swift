@@ -1,5 +1,6 @@
 import ConformanceRunner
 import DOM
+import DocumentLoaderTestSupport
 import Foundation
 import Testing
 import TextEncoding

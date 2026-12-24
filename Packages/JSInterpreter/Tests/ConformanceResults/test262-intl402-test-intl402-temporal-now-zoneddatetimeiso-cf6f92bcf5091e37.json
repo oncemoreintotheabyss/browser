@@ -5,15 +5,15 @@
   "expectedFailures" : 0,
   "name" : "test262 intl402",
   "package" : "JSInterpreter",
-  "passing" : 0,
+  "passing" : 4,
   "path" : "test/intl402/Temporal/Now/zonedDateTimeISO",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {
-    "needs Intl" : 4
+
   },
-  "skipped" : 4,
+  "skipped" : 0,
   "spec" : "ecma-402",
   "suite" : "test262",
-  "total" : 0,
+  "total" : 4,
   "upstreamTotal" : 4
 }

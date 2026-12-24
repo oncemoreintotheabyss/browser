@@ -176,6 +176,7 @@ final class DOMBindings {
     installMediaFunctions()
     installStyleSheetLinkFunctions()
     installMarkupFunctions()
+    installTextEditingFunctions()
     installStyleFunctions()
     installStyleDeclarationFunctions()
     installTimerFunctions()

@@ -1,0 +1,1 @@
+- css/selectors/invalidation/heading-pseudo-class-in-has.html passes now that insertAdjacentElement exists.

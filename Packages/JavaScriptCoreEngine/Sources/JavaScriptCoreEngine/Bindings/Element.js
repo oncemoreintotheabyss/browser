@@ -105,6 +105,20 @@
       else if (where === "beforeend") this.appendChild(fragment);
       else parent.insertBefore(fragment, this.nextSibling);
     }
+
+    // https://dom.spec.whatwg.org/#dom-element-insertadjacentelement
+    insertAdjacentElement(where, element) {
+      if (arguments.length < 2) throw new TypeError("insertAdjacentElement needs 2 arguments");
+      if (!(element instanceof Element)) throw new TypeError("insertAdjacentElement needs an Element");
+      return bindings.wrap(
+        native.insertAdjacentElement(bindings.handle(this), String(where), bindings.handle(element)));
+    }
+
+    // https://dom.spec.whatwg.org/#dom-element-insertadjacenttext
+    insertAdjacentText(where, data) {
+      if (arguments.length < 2) throw new TypeError("insertAdjacentText needs 2 arguments");
+      native.insertAdjacentText(bindings.handle(this), String(where), String(data));
+    }
   }
 
   // The fragment `markup` parses to in the context of `context`, as the fragment parsing

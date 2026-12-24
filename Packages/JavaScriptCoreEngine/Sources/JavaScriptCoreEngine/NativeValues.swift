@@ -27,6 +27,12 @@ struct NativeArguments {
     return values[index].toString()
   }
 
+  /// A whole number the binding script has already converted, such as an `unsigned long`.
+  func integer(_ index: Int) -> Int {
+    guard index < values.count else { return 0 }
+    return Int(values[index].toDouble())
+  }
+
   func boolean(_ index: Int) -> Bool {
     guard index < values.count else { return false }
     return values[index].toBool()

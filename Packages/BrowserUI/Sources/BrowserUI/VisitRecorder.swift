@@ -3,13 +3,15 @@ import Foundation
 /// Decides, from one tab's page state as it changes, when a visit goes into
 /// history and when a recorded page's title changes.
 ///
-/// A visit is recorded when the page has finished loading an `http` or
-/// `https` address without failing, and that address is not the one this tab
+/// A visit is recorded when the page has finished loading a web address or a
+/// local file without failing, and that address is not the one this tab
 /// recorded last. So a reload, which shows the same address again, is not a
 /// new visit; going back to the previous page is. A title that arrives or
 /// changes after the visit updates the recorded page.
 struct VisitRecorder {
-  private static let recordedSchemes: Set<String> = ["http", "https"]
+  /// The schemes of places a person visits and may want to go back to, so not
+  /// `about:`, `blob:`, or `data:`.
+  private static let recordedSchemes: Set<String> = ["file", "http", "https"]
 
   /// The address of the last visit this tab recorded, or the one it was
   /// restored at, which should not count as a visit when it loads again.

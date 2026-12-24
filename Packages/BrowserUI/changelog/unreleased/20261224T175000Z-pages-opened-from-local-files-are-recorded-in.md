@@ -1,0 +1,1 @@
+- Pages opened from local files are recorded in history, and suggested in the address bar.

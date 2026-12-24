@@ -53,12 +53,23 @@ struct VisitRecorderTests {
   }
 
   @Test
-  mutating func `only web addresses are recorded`() throws {
-    let blank = try #require(URL(string: "about:blank"))
-    let file = try #require(URL(string: "file:///tmp/page.html"))
+  mutating func `a local file is a visit`() {
+    let file = URL(filePath: "/tmp/page.html")
 
-    #expect(recorder.change(for: loaded(blank)) == nil)
-    #expect(recorder.change(for: loaded(file)) == nil)
+    #expect(recorder.change(for: loaded(file, title: "Page")) == .visit(url: file, title: "Page"))
+  }
+
+  @Test(
+    arguments: ["about:blank", "blob:https://example.com/1", "data:text/html,hello"])
+  func `an address that is not a place to go back to is not a visit`(address: String) throws {
+    var recorder = VisitRecorder()
+    let url = try #require(URL(string: address))
+
+    #expect(recorder.change(for: loaded(url)) == nil)
+  }
+
+  @Test
+  mutating func `a blank tab is not a visit`() {
     #expect(recorder.change(for: loaded(nil)) == nil)
   }
 

@@ -1,0 +1,1 @@
+- XMLTreeBuilder turns an XML document into tree-construction events in HTMLParser's shape, with runScript at an HTML or SVG script's end tag.

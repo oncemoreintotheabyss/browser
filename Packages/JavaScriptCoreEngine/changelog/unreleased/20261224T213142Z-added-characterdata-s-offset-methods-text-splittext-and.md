@@ -1,0 +1,1 @@
+- Added CharacterData's offset methods, Text.splitText(), and Element's insertAdjacentElement() and insertAdjacentText().

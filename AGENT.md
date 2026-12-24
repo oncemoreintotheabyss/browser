@@ -10,10 +10,12 @@ Packages may add their own `AGENT.md` and a `decisions/` folder. Read both befor
 
 ## Staying out of each other's way
 
-- One task, one package, one worktree, one branch, one PR.
+- One task, one package, one branch, one PR.
 - Touch only your package's folder. If your task needs a change in another package, that is a separate task and a separate PR.
 - Claim a task before starting it: assign yourself the GitHub issue. If there is no issue, create one first.
-- Create the task's branch with `gh issue develop <number> --base main`, never a name of your own: it names the branch after the issue and links the two. Then `git fetch` and `git worktree add ../worktrees/<number> <branch>`.
+- Each agent keeps one worktree of its own, at a fixed path, for good: `../worktrees/agent-<n>`, created once with `git worktree add --detach ../worktrees/agent-<n> origin/main`. Its `.build` then stays warm from task to task. Never work in another agent's worktree.
+- Start each task in your worktree on a new branch: check that `git status` is clean and `git clean -n` lists nothing, then `git fetch` and `gh issue develop <number> --base main --checkout`. Never name a branch yourself: `gh issue develop` names it after the issue and links the two.
+- Once your pull request is pushed and `script/ci-local` is running, start your next task: it tests in a checkout of its own, so you need not wait for the merge. Every branch starts from `main`; never base one on another unmerged branch.
 
 ## Issues
 

@@ -83,7 +83,8 @@ The remaining failures are `::first-line` and `::first-letter`, interaction (`:h
 
 **The other `css/selectors` pages that check matching through computed style run as a browser would.** `SelectorsPageTests` runs the files it lists through `WPTTestharness`: parsed by `DocumentParser`, their scripts run in JavaScriptCore with upstream's `testharness.js`, selectors from `Selectors` (`PageSelectors`), and `getComputedStyle()` from this package (`PageComputedStyle`, which styles the whole page on each read).
 Same ratchet.
-The failures read custom properties, which `ComputedStyle` does not carry; use `document.styleSheets` or `CSSStyleSheet`, which the bindings do not have; are XHTML, which the adapter parses as HTML; or need `:placeholder-shown` and the `:is()` pseudo-class combinations of `is-where-pseudo-classes.html`.
+Custom properties are read from `StyledDocument.customPropertyValue(_:of:)`, since `ComputedStyle` does not carry them.
+The failures use `document.styleSheets` or `CSSStyleSheet`, which the bindings do not have; are XHTML, which the adapter parses as HTML; or need `:placeholder-shown` and the `:is()` pseudo-class combinations of `is-where-pseudo-classes.html`.
 
 **The `css/selectors/invalidation` pages run the same way.** `InvalidationPageTests` runs each testharness file of the folder: its script changes the DOM and reads `getComputedStyle()`, and `PageComputedStyle` styles the whole page on each read, so the files test which elements match after a change, not how little is restyled.
 The folder's reftests are reported as not run yet; `has-complexity.html`, whose 50,000 elements under `:has()` rules were quadratic to match, runs since Selectors answers `:has()` once per anchor (#2060).

@@ -35,6 +35,7 @@ struct ComputedStylePageTests {
     "css/css-cascade/revert-val-005.html",
     "css/css-cascade/revert-val-011.html",
     "css/css-cascade/scope-deep.html",
+    "css/css-cascade/scope-implicit-remove-sheet.html",
     "css/css-cascade/scope-layer.html",
     "css/css-cascade/scope-media.html",
     "css/css-cascade/scope-overlapping-has.html",

@@ -86,4 +86,15 @@ import Testing
     #expect(requests == ["https://example.org/dir/button.png image no-cors"])
     #expect(page.messages == ["load true"])
   }
+
+  @Test func thePageDecoderGivesAnImagesPixelsUnpremultipliedAndNoneForWhatIsNotAnImage() throws {
+    let image = try Self.response("rgba-4x2.png", contentType: "image/png")
+    let pixels = try #require(PageImages().pixels(of: image.body, contentType: "image/png"))
+    #expect(pixels.width == 4 && pixels.height == 2)
+    #expect(pixels.rgba.prefix(4) == [255, 0, 0, 255])
+    #expect(pixels.rgba.suffix(4) == [0, 0, 0, 0])
+
+    let text = try Self.response("not-an-image.txt", contentType: "text/plain")
+    #expect(PageImages().pixels(of: text.body, contentType: "text/plain") == nil)
+  }
 }

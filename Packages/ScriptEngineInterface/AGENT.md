@@ -40,7 +40,7 @@ Exposed, all plain data or `@MainActor` protocols:
   Scripts the parser inserts, and those `innerHTML` and `DOMParser` make, are already started, so the engine never hands them over.
 - `StyleDeclarationParsing`, which a `DocumentHost` optionally carries as `styleDeclarations` (for `element.style` and `CSS.supports()`): a block's text as `StyleDeclaration`s (longhand or custom property, serialized value, `isImportant`), the declarations setting one property gives (nil when invalid), a property's longhands, `getPropertyValue()` over a block, the block serialized, and both forms of `CSS.supports()`.
   The engine keeps the declarations in the element's `style` attribute and rewrites it after each change, so the attribute is the only state.
-- `ImageDecoding`, which a `DocumentHost` optionally carries as `images` (for the images `img` elements fetch, #2435): the natural size, an `ImageNaturalSize` in CSS pixels, of the image a response's body holds, sniffed with its `Content-Type`, or nil when it does not decode, which fires `error`.
+- `ImageDecoding`, which a `DocumentHost` optionally carries as `images` (for the images `img` elements fetch, #2435): the natural size, an `ImageNaturalSize` in CSS pixels, of the image a response's body holds, sniffed with its `Content-Type`, or nil when it does not decode, which fires `error`; and its pixels (#2507), `ImagePixels`: width, height, and 8-bit sRGB RGBA, not premultiplied, rows packed, as a 2D canvas that draws the image reads them back.
 
 Consumed: `DOMTree`, `NodeID`, `DOMError`, and `ElementSelector` from `DOM`; `DocumentTree` from `DocumentParser`.
 

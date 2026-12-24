@@ -1,0 +1,2 @@
+Check that sibling-index() is resolved in serialization of computed value of linear-gradient() inside cross-fade()
+Check that sibling-index() is resolved in serialization of computed value of linear-gradient() inside image-set()

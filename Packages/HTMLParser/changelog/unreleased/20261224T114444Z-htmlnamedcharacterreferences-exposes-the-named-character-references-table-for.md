@@ -1,0 +1,1 @@
+- HTMLNamedCharacterReferences exposes the named character references table for XHTML documents.

@@ -23,6 +23,7 @@ All are `Sendable` value types.
 - `HTMLAttribute`, `HTMLDoctype`: the data carried by start tag and DOCTYPE tokens.
 - `HTMLParseError`: an `HTMLParseErrorCode` (the specification's code, as a string) with a one-based line and column.
 - `HTMLTreeBuilder`, `HTMLTreeEvent`, and the plain data the events carry: see Tree construction.
+- `HTMLNamedCharacterReferences.characters(named:)`: the named character references table's names that end in `;`, looked up without it, for DocumentParser to give XHTML and MathML documents through XMLSyntax.
 
 Consumed from other packages: Infra's code point classes, which are inlinable so the tokenizer's per-code-point tests cost no call.
 

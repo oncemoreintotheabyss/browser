@@ -1,1 +1,0 @@
-- A site with no icon shows the first letter of its domain in a square instead of a globe, in tabs, bookmarks, and history.

@@ -6,6 +6,9 @@ import SwiftUI
 struct SiteIconView: View {
   let url: URL?
 
+  /// Whether the page failed to load, which has a placeholder of its own.
+  var hasFailed = false
+
   /// The icon's width and height, in points.
   var size: CGFloat = 16
 
@@ -19,7 +22,7 @@ struct SiteIconView: View {
           .interpolation(.high)
           .scaledToFit()
       } else {
-        Image(systemName: SitePlaceholderSymbol(url: url).name)
+        Image(systemName: SitePlaceholderSymbol(url: url, hasFailed: hasFailed).name)
           .resizable()
           .scaledToFit()
           .foregroundStyle(.secondary)

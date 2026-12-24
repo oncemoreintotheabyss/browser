@@ -10,8 +10,8 @@ struct SitePlaceholderSymbolTests {
       ("https://example.com/page", "e.square.fill"),
       ("https://9to5mac.com", "9.square.fill"),
       ("https://EXAMPLE.com", "e.square.fill"),
-      ("http://127.0.0.1:8000", "1.square.fill"),
-      ("http://localhost", "l.square.fill"),
+      ("https://1.1.1.1.example.com", "1.square.fill"),
+      ("https://localhost.example.com", "l.square.fill"),
     ])
   func firstCharacter(address: String, name: String) throws {
     let url = try #require(URL(string: address))
@@ -32,21 +32,40 @@ struct SitePlaceholderSymbolTests {
   }
 
   @Test(
-    "a page with no letter to show gets a globe",
+    "an address with no domain is shown by its kind",
     arguments: [
-      "about:blank",
-      "file:///tmp/page.html",
-      "http://[::1]/",
-      "https://xn--bcher-kva.example",
-      "https://www.xn--bcher-kva.example",
+      ("about:blank", "square.dashed"),
+      ("data:text/html,hello", "app.grid.2x2"),
+      ("file:///tmp/page.html", "document.fill"),
+      ("http://localhost:3000", "house.fill"),
+      ("http://127.0.0.1:8000", "globe"),
+      ("http://[::1]/", "network"),
+      ("blob:https://example.com/1", "globe"),
     ])
-  func globe(address: String) throws {
+  func addressKinds(address: String, name: String) throws {
     let url = try #require(URL(string: address))
-    #expect(SitePlaceholderSymbol(url: url).name == "globe")
+    #expect(SitePlaceholderSymbol(url: url).name == name)
   }
 
-  @Test("a blank tab gets a globe")
-  func noAddress() {
-    #expect(SitePlaceholderSymbol(url: nil).name == "globe")
+  @Test(
+    "an international domain gets a question mark",
+    arguments: [
+      "https://xn--bcher-kva.example",
+      "https://www.xn--bcher-kva.example",
+      "https://例え.jp",
+    ])
+  func internationalDomain(address: String) throws {
+    let url = try #require(URL(string: address))
+    #expect(SitePlaceholderSymbol(url: url).name == "questionmark.square.fill")
+  }
+
+  @Test("a blank tab gets a dashed square")
+  func blankTab() {
+    #expect(SitePlaceholderSymbol(url: nil).name == "square.dashed")
+  }
+
+  @Test("a page that failed to load gets a struck-through square")
+  func failedPage() {
+    #expect(SitePlaceholderSymbol(url: nil, hasFailed: true).name == "square.slash")
   }
 }

@@ -59,7 +59,7 @@ struct TabThumbnail: View {
   }
 
   private func icon(size: CGFloat) -> some View {
-    SiteIconView(url: tab.pageURL, size: size)
+    SiteIconView(url: tab.pageURL, hasFailed: tab.navigationFailure != nil, size: size)
       .clipShape(.rect(cornerRadius: size / 5))
   }
 }

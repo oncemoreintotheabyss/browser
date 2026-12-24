@@ -80,6 +80,8 @@ final class DOMBindings {
     "MessageEvent",
     "PageTransitionEvent",
     "ProgressEvent",
+    "UIEvent",
+    "MouseEvent",
     "SubmitEvent",
     "EventTarget",
     "XMLHttpRequestEventTarget",

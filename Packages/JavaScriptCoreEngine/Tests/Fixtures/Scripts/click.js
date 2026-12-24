@@ -6,7 +6,7 @@ const form = document.getElementById("order");
 const byID = (id) => document.getElementById(id);
 const seen = [];
 document.addEventListener("click", (event) => {
-  seen.push(`click:${event.target.id}:${event.bubbles}:${event.cancelable}:${event.composed}:${event.isTrusted}`);
+  seen.push(`click:${event.constructor.name}:${event.target.id}:${event.bubbles}:${event.cancelable}:${event.composed}:${event.isTrusted}`);
 });
 form.addEventListener("submit", (event) => {
   seen.push(`submit:${event.submitter?.id ?? "none"}`);

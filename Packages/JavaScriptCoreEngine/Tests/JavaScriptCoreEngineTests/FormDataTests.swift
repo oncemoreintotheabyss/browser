@@ -53,12 +53,12 @@ import Testing
 
     #expect(
       page.messages == [
-        "click:map:true:true:true:false submit:map formdata:kept,yes|map.x,0|map.y,0",
-        "click:go:true:true:true:false submit:go",
-        "click:plain:true:true:true:false",
+        "click:MouseEvent:map:true:true:true:false submit:map formdata:kept,yes|map.x,0|map.y,0",
+        "click:MouseEvent:go:true:true:true:false submit:go",
+        "click:MouseEvent:plain:true:true:true:false",
         "",
-        "click:label:true:true:true:false submit:go",
-        "click:go:true:true:true:false",
+        "click:MouseEvent:label:true:true:true:false submit:go",
+        "click:MouseEvent:go:true:true:true:false",
       ]
     )
   }

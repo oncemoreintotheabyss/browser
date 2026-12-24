@@ -5,15 +5,14 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 0,
+  "passing" : 4,
   "path" : "xmlconf/eduni/errata-3e/errata3e.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs the internal subset (#2593)" : 4,
     "not supported, as decided in XMLSyntax decisions/no-validation-but-the-internal-subset-is-read.md" : 9
   },
-  "skipped" : 13,
+  "skipped" : 9,
   "suite" : "xmlconf",
-  "total" : 0,
+  "total" : 4,
   "upstreamTotal" : 13
 }

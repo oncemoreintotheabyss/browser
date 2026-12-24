@@ -19,15 +19,21 @@ extension XMLTokenizer {
       return
     }
     let name = try readName()
-    guard scanner.skip(";"), let replacement = Self.predefinedEntities[name] else {
+    guard scanner.skip(";") else { throw error(.undeclaredEntity, at: start) }
+    if let replacement = Self.predefinedEntities[name] {
+      text += replacement
+      return
+    }
+    let isDeclared = definition.generalEntities[name] != nil
+    if !isDeclared, definition.requiresDeclaredEntities(isStandalone: isStandalone) {
       throw error(.undeclaredEntity, at: start)
     }
-    text += replacement
+    throw error(.unsupportedEntityReference, at: start)
   }
 
   /// Reads a character reference after `&#`: decimal digits, or `x` and hexadecimal digits,
   /// then `;`, naming a `Char`.
-  private mutating func readCharacterReference(
+  mutating func readCharacterReference(
     from start: XMLSourcePosition
   ) throws(XMLSyntaxError) -> Unicode.Scalar {
     let radix: UInt32 = scanner.skip("x") ? 16 : 10

@@ -6,6 +6,8 @@ public enum XMLToken: Equatable, Sendable {
   case comment(String)
   /// The XML declaration, which only comes first.
   case declaration(XMLDeclaration)
+  /// The document type declaration. Its internal subset has been read.
+  case documentType(XMLDocumentType)
   /// The end of the text. It is the last token.
   case endOfFile
   /// An end tag.

@@ -18,12 +18,17 @@ extension XMLConformanceCase {
         }
       }
     } catch {
-      if error.code == .unsupportedDocumentType {
-        return .skip(.needsFeature("the internal subset (#2593)"))
+      if error.code == .unsupportedEntityReference {
+        return .skip(.needsFeature("expanding entities (#2851)"))
       }
       return type == "not-wf" ? .pass : .fail(expected: "well-formed", actual: "\(error)")
     }
-    return type == "not-wf" ? .fail(expected: "not well-formed", actual: "well-formed") : .pass
+    guard type == "not-wf" else { return .pass }
+    // The error may be in an external entity, which is never read.
+    if entities != "none" {
+      return .skip(.notSupported(decision: Self.decision("never-fetch-external-entities-or-dtds")))
+    }
+    return .fail(expected: "not well-formed", actual: "well-formed")
   }
 
   private static let needsEncodingDetection = SkipReason.needsFeature("encoding detection (#2594)")

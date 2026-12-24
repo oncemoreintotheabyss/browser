@@ -5,14 +5,14 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 0,
+  "passing" : 3,
   "path" : "xmlconf/eduni/namespaces/errata-1e/errata1e.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs the internal subset (#2593)" : 3
+
   },
-  "skipped" : 3,
+  "skipped" : 0,
   "suite" : "xmlconf",
-  "total" : 0,
+  "total" : 3,
   "upstreamTotal" : 3
 }

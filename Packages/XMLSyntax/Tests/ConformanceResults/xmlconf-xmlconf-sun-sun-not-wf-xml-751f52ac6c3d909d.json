@@ -5,14 +5,15 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 9,
+  "passing" : 51,
   "path" : "xmlconf/sun/sun-not-wf.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs the internal subset (#2593)" : 47
+    "needs expanding entities (#2851)" : 1,
+    "not supported, as decided in XMLSyntax decisions/never-fetch-external-entities-or-dtds.md" : 4
   },
-  "skipped" : 47,
+  "skipped" : 5,
   "suite" : "xmlconf",
-  "total" : 9,
+  "total" : 51,
   "upstreamTotal" : 56
 }

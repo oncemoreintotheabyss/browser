@@ -78,6 +78,14 @@ import XMLSyntax
     #expect(tokens == expected)
   }
 
+  @Test func readsTheInternalSubset() throws {
+    let tokens = try Self.tokens("WellFormed/internal-subset.xml")
+    let documentType = XMLDocumentType(
+      name: "doc", publicIdentifier: "-//Example//DTD Doc 1.0//EN", systemIdentifier: "doc.dtd")
+    #expect(tokens.contains(.documentType(documentType)))
+    #expect(tokens.last == .endOfFile)
+  }
+
   struct ErrorCase: Sendable, CustomStringConvertible {
     var file: String
     var code: XMLSyntaxErrorCode
@@ -101,6 +109,15 @@ import XMLSyntax
     ErrorCase(
       file: "misplaced-declaration.xml", code: .reservedProcessingInstructionTarget,
       position: XMLSourcePosition(line: 2, column: 1, offset: 1)),
+    ErrorCase(
+      file: "misplaced-document-type.xml", code: .misplacedDocumentType,
+      position: XMLSourcePosition(line: 2, column: 1, offset: 5)),
+    ErrorCase(
+      file: "parameter-entity-in-declaration.xml", code: .parameterEntityInMarkupDeclaration,
+      position: XMLSourcePosition(line: 2, column: 15, offset: 28)),
+    ErrorCase(
+      file: "recursive-parameter-entity.xml", code: .recursiveEntity,
+      position: XMLSourcePosition(line: 3, column: 3, offset: 42)),
     ErrorCase(
       file: "second-root-element.xml", code: .contentOutsideRootElement,
       position: XMLSourcePosition(line: 2, column: 1, offset: 5)),

@@ -28,8 +28,13 @@ Every expansion counts against the entity expansion, nesting, and amplification 
 References to entities never read add nothing (see the decision).
 `XMLReader(bytes:)` decodes a document's bytes first: `XMLDocumentDecoder` finds the encoding from the byte order mark, UTF-16's `<?` without one, and the XML declaration's `encoding`, which `XMLDeclarationPrefix` reads as ASCII before decoding, and decodes through TextEncoding in its fatal mode.
 A decoding error is the first thing `nextToken()` throws; illegal bytes are reported where they start in the text.
-Tree events with incremental input (#2595) are not built yet.
-DocumentParser is the consumer (#2667).
+`XMLTreeBuilder` turns the reader's tokens into `XMLTreeEvent`s, in the shape of HTMLParser's: `nextEvent()` hands out one at a time, elements are named by `XMLNodeID`s in increasing order (`XMLNodeID.document` is the document), and `XMLElementDescription` and `XMLTreeAttribute` carry names split into namespace, prefix, and local name as the DOM keeps them.
+Nodes are only ever appended to a parent, so an insertion point is a parent id.
+Text read in pieces is merged into one `insertText`, white space outside the root element makes no event, and CDATA sections come out as their own nodes.
+An HTML or SVG `script` gets `runScript` right after its `closeElement`, as the HTML Standard's XML parser section runs scripts.
+The text read before an error is handed out before the error is thrown.
+Input in chunks is not built (#2864); both parsers take whole documents.
+DocumentParser is the consumer (#2597, #2667).
 
 ## Conformance
 

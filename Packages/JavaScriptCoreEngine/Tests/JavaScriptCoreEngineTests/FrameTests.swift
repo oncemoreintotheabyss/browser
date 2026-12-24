@@ -137,6 +137,19 @@ import Testing
     #expect(loaded)
   }
 
+  @Test func reloadingAFrameNavigatesItsIframeToItsDocumentsURL() throws {
+    let frames = ManualFrames()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), frames: frames, url: "https://example.org/dir/page.html")
+    try page.run("frame-reload.js")
+    let first = "https://example.org/dir/first.html"
+    try frames.load(0, page: "bindings.html", url: first, script: "frame-child.js")
+
+    try page.run("frame-reload-loaded.js")
+
+    #expect(frames.sources == [.url(first), .url(first)])
+  }
+
   @Test func clickingALinkInAFrameNavigatesTheFrameAndOnTheTopLevelPageNothing() throws {
     let frames = ManualFrames()
     let page = DocumentPage(

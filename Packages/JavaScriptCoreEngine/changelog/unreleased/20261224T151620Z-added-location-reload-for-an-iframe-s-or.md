@@ -1,0 +1,1 @@
+- Added location.reload() for an iframe's or opened window's document: it navigates the window to the document's URL again.

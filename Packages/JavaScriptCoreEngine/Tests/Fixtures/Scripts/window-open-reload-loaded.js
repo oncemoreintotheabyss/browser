@@ -1,0 +1,1 @@
+popup.location.reload();

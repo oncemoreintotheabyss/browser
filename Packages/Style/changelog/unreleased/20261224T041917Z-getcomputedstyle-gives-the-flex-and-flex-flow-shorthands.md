@@ -1,0 +1,1 @@
+- getComputedStyle() gives the flex and flex-flow shorthands.

@@ -20,6 +20,18 @@ enum FlexSerialization {
     }
   }
 
+  /// `flex` and `flex-flow` from their longhands, every longhand written in the shorthand's
+  /// order, as `getComputedStyle()` resolves them; nil for any other name.
+  static func shorthandValue(of name: String, in style: ComputedStyle) -> String? {
+    let longhands: [StyleProperty]
+    switch name {
+    case "flex": longhands = [.flexGrow, .flexShrink, .flexBasis]
+    case "flex-flow": longhands = [.flexDirection, .flexWrap]
+    default: return nil
+    }
+    return longhands.compactMap { value(of: $0, in: style) }.joined(separator: " ")
+  }
+
   private static func gap(_ value: Gap) -> String {
     switch value {
     case .normal: "normal"

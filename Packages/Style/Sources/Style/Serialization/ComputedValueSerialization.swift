@@ -53,9 +53,10 @@ public enum ComputedValueSerialization {
 
   /// The resolved value of a shorthand, serialized from its longhands
   /// (CSSOM, section 9), for the shorthands that have one here: `grid-row`,
-  /// `grid-column`, and `grid-area`. Nil for any other name.
+  /// `grid-column`, `grid-area`, `flex`, and `flex-flow`. Nil for any other name.
   public static func value(ofShorthand name: String, in style: ComputedStyle) -> String? {
     GridSerialization.shorthandValue(of: name, in: style)
+      ?? FlexSerialization.shorthandValue(of: name, in: style)
   }
 
   /// Every property whose value differs from its initial value, in

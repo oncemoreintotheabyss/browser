@@ -1,4 +1,5 @@
 import DOM
+import DocumentLoaderTestSupport
 import Testing
 import TextEncoding
 

@@ -2,9 +2,9 @@ import Foundation
 
 /// The headers web-platform-tests serves a file with: `<file>.headers` beside it, one
 /// `Name: value` per line.
-enum HeadersFile {
+public enum HeadersFile {
   /// Header values by lowercased name, in order; empty when there is no headers file.
-  static func headers(for file: URL) -> [String: [String]] {
+  public static func headers(for file: URL) -> [String: [String]] {
     let url = file.deletingLastPathComponent().appending(path: file.lastPathComponent + ".headers")
     guard let text = try? String(contentsOf: url, encoding: .utf8) else { return [:] }
     var headers: [String: [String]] = [:]
@@ -18,7 +18,7 @@ enum HeadersFile {
   }
 
   /// The `Content-Type` values joined by `, `, as a header list's "get" does.
-  static func contentType(for file: URL) -> String? {
+  public static func contentType(for file: URL) -> String? {
     headers(for: file)["content-type"]?.joined(separator: ", ")
   }
 }

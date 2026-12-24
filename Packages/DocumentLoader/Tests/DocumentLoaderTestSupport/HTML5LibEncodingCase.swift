@@ -2,14 +2,14 @@ import Foundation
 
 /// One case of html5lib-tests' encoding format: `#data`, the document's bytes on the following
 /// lines, then `#encoding` and the expected encoding's label on the line after.
-struct HTML5LibEncodingCase {
-  var number: Int
-  var data: [UInt8]
-  var expectedLabel: String
+public struct HTML5LibEncodingCase {
+  public var number: Int
+  public var data: [UInt8]
+  public var expectedLabel: String
 
   /// The case's number and the start of its first line, with bytes outside printable ASCII
   /// written as `\xNN`, so each name is one stable line.
-  var name: String {
+  public var name: String {
     let firstLine = data.prefix { $0 != 0x0A }.prefix(48)
     let text = firstLine.map { byte in
       (0x20...0x7E).contains(byte)
@@ -19,7 +19,7 @@ struct HTML5LibEncodingCase {
   }
 
   /// Every case in a file. The file is read as bytes: some inputs are not UTF-8.
-  static func cases(in file: URL) throws -> [Self] {
+  public static func cases(in file: URL) throws -> [Self] {
     let lines = try Data(contentsOf: file).split(separator: 0x0A, omittingEmptySubsequences: false)
     var cases: [Self] = []
     var index = 0

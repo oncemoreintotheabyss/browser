@@ -15,7 +15,7 @@ let package = Package(
     )
   ],
   dependencies: [
-    // Tests only: the conformance ratchets.
+    // Conformance tests only: the ratchets.
     .package(path: "../ConformanceRunner"),
     .package(path: "../DOM"),
     .package(path: "../DocumentParser"),
@@ -25,7 +25,7 @@ let package = Package(
     .package(path: "../MIMESniffing"),
     .package(path: "../TextEncoding"),
     .package(path: "../WebURL"),
-    // Tests only: names the subtests of the files ported by hand and of the files not run yet.
+    // Conformance tests only: names the subtests of the files ported by hand and of the files not run yet.
     .package(path: "../WPTSubtests"),
   ],
   targets: [
@@ -39,11 +39,33 @@ let package = Package(
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
+    // What the unit tests and the conformance ratchets share: the fixture network and the
+    // readers of headers files and html5lib's encoding format. Not a product.
+    .target(
+      name: "DocumentLoaderTestSupport",
+      dependencies: ["DocumentLoader", "Fetch", "WebURL"],
+      path: "Tests/DocumentLoaderTestSupport",
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    // Unit tests: `swift test --filter DocumentLoaderTests` is the fast loop.
     .testTarget(
       name: "DocumentLoaderTests",
       dependencies: [
-        "ConformanceRunner", "DOM", "DocumentLoader", "DocumentParser", "Fetch", "TextEncoding",
-        "WebURL", "WPTSubtests",
+        "DOM", "DocumentLoader", "DocumentLoaderTestSupport", "DocumentParser", "Fetch",
+        "TextEncoding", "WebURL",
+      ],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    // The conformance ratchets, and what only they depend on.
+    .testTarget(
+      name: "DocumentLoaderConformanceTests",
+      dependencies: [
+        "ConformanceRunner", "DOM", "DocumentLoader", "DocumentLoaderTestSupport",
+        "DocumentParser", "TextEncoding", "WebURL", "WPTSubtests",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

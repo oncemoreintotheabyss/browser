@@ -1,4 +1,5 @@
 import DOM
+import DocumentLoaderTestSupport
 import DocumentParser
 import Foundation
 import TextEncoding

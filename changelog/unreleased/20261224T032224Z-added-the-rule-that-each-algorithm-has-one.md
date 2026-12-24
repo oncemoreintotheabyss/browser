@@ -1,0 +1,1 @@
+- Added the rule that each algorithm has one implementation, reached through a seam.

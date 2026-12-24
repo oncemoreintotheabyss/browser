@@ -1,0 +1,1 @@
+- Reworked the close button in the tabs drawer: it sits inside the tab, stands out more, and darkens under the pointer; in the icon-only layouts only the selected tab shows it, centered over the icon.

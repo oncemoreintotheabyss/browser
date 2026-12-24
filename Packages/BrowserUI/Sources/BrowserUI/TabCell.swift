@@ -13,6 +13,9 @@ struct TabCell: View {
   /// window offers a choice and the tab is off the default engine.
   let showsEngineName: Bool
 
+  /// The close button's size in the layouts with a 16-point site icon.
+  private static let smallCloseButtonSize: CGFloat = 18
+
   let settings: DrawerSettings
   let close: () -> Void
 
@@ -31,8 +34,7 @@ struct TabCell: View {
       // button of its own.
       .overlay(alignment: closeButtonAlignment) {
         if isHovering {
-          TabCloseButton(action: close)
-            .padding(closeButtonInset)
+          closeButton
         }
       }
       .onHover { isHovering = $0 }
@@ -105,18 +107,45 @@ struct TabCell: View {
     }
   }
 
-  /// Where the close button sits: at the end of a row, else over the top
+  /// The button that closes the tab. A cell that is only an icon has no
+  /// room for both, so there only the selected tab has one, centered over
+  /// the faded icon.
+  @ViewBuilder private var closeButton: some View {
+    switch layout {
+    case .compactIcon:
+      if isSelected { closeButtonOverIcon(size: Self.smallCloseButtonSize, cornerRadius: 6) }
+    case .largeIcon:
+      if isSelected { closeButtonOverIcon(size: 24, cornerRadius: 10) }
+    case .iconAndTitle:
+      TabCloseButton(size: Self.smallCloseButtonSize, action: close)
+        .padding(closeButtonInset)
+    case .landscape, .landscapeWithTitle, .portrait, .portraitWithTitle:
+      TabCloseButton(action: close)
+        .padding(closeButtonInset)
+    }
+  }
+
+  private func closeButtonOverIcon(size: CGFloat, cornerRadius: CGFloat) -> some View {
+    RoundedRectangle(cornerRadius: cornerRadius)
+      // The opposite of the button's circle, so the circle stands out.
+      .fill(.background.opacity(0.55))
+      .overlay {
+        TabCloseButton(size: size, action: close)
+      }
+  }
+
+  /// Where the close button sits: at the end of a row, else in the top
   /// leading corner.
   private var closeButtonAlignment: Alignment {
     layout == .iconAndTitle ? .trailing : .topLeading
   }
 
-  /// How far the close button sits in from the cell's edge: inside a row,
-  /// half over the corner of an icon or a snapshot.
+  /// How far the close button sits in from the cell's edges: in a
+  /// snapshot's corner, as far in as the site icon's badge.
   private var closeButtonInset: EdgeInsets {
     layout == .iconAndTitle
-      ? EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 6)
-      : EdgeInsets(top: -6, leading: -6, bottom: 0, trailing: 0)
+      ? EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 7)
+      : EdgeInsets(top: 6, leading: 6, bottom: 0, trailing: 0)
   }
 
   /// How this tab's snapshot is drawn, as Settings says for the selected

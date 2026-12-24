@@ -61,11 +61,16 @@ struct ReftestConformanceTests {
       tests[name] = try? Reftest(file: directory.appending(path: name))
     }
     #expect(!tests.isEmpty, "no reference tests in \(folder); run script/bootstrap")
-    let failures = await Self.failures(of: tests.filter { hanging[$0.key] == nil })
+    // A reference outside the fetched folders is missing, wherever the shared cache has it.
+    let unfetched = Set(tests.filter { Self.hasUnfetchedReference($0.value) }.keys)
+    let failures = await Self.failures(
+      of: tests.filter { hanging[$0.key] == nil && !unfetched.contains($0.key) })
     for name in tests.keys {
       let outcome: Outcome =
         if let issue = hanging[name] {
           .error("never finishes rendering, \(issue)")
+        } else if unfetched.contains(name) {
+          .fail(expected: "matches its references", actual: "a reference is in no folder fetched")
         } else if failures.contains(name) {
           .fail(expected: "matches its references", actual: "does not")
         } else {
@@ -77,6 +82,11 @@ struct ReftestConformanceTests {
       name: Self.rowNames[folder] ?? "wpt css reftests", area: .css, suite: "wpt", path: folder,
       spec: Self.specs[folder])
     try Ratchet(row: row).check(outcomes)
+  }
+
+  /// Whether a reference of `test` is in no folder `script/bootstrap` fetches (#2934).
+  private static func hasUnfetchedReference(_ test: Reftest) -> Bool {
+    !test.references(outside: fetchedFolders, of: suiteRoot).isEmpty
   }
 
   /// The pages of `folder` that never finish rendering, each with the

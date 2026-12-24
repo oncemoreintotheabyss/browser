@@ -1,0 +1,1 @@
+- A reftest whose reference is in no folder RenderPage fetched now fails, whatever the shared suite cache holds.

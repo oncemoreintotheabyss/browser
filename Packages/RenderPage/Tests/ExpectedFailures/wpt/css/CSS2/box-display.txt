@@ -1,6 +1,5 @@
 anonymous-box-generation-001.xht
 anonymous-boxes-inheritance-001.xht
-anonymous-inline-whitespace-001.xht
 block-in-inline-001.xht
 block-in-inline-002.xht
 block-in-inline-003.xht
@@ -28,14 +27,8 @@ containing-block-026.xht
 containing-block-027.xht
 containing-block-028.xht
 containing-block-029.xht
-descendant-display-none-001.xht
-descendant-display-override-001.xht
 display-008.xht
 display-009.xht
-display-016.xht
 display-018.xht
-display-none-001.xht
-display-none-002.xht
-display-none-003.xht
 root-box-002.xht
 root-canvas-001.xht

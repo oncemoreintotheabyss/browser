@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 41,
-  "name" : "wpt css reftests",
+  "expectedFailures" : 34,
+  "name" : "wpt CSS2",
   "package" : "RenderPage",
-  "passing" : 45,
+  "passing" : 52,
   "path" : "css/CSS2/box-display",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

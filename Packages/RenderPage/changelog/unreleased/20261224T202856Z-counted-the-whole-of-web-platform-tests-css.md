@@ -1,0 +1,1 @@
+- Counted the whole of web-platform-tests css/CSS2 in the "wpt CSS2" row, and named the reftest rows by spec.

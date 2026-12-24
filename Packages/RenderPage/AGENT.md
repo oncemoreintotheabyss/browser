@@ -93,7 +93,7 @@ Once those land, add `acid1.html` as a sample with WebKit's rendering as the ref
 ## Conformance
 
 **web-platform-tests reference tests run under a ratchet** (`ReftestConformanceTests`).
-`script/bootstrap` fetches the folders it runs, `css/CSS2/box-display` and `css/css-flexbox` so far, with `css/CSS2/support`, `css/reference`, and `css/support`.
+It runs `css/CSS2/box-display` and `css/css-flexbox` so far; `script/bootstrap` fetches the whole of `css/CSS2` and `css/css-flexbox`, with `css/reference`, `css/support`, and the `common` and `resources` folders the subtest counter reads.
 The tests of a folder, its subfolders included, are the files WPTSubtests' `WPTTestDirectory` finds whose `kind()` is `.reftest` (a `<link rel=match>` or `rel=mismatch`, no testharness.js), the same pages Layout's not-run-yet count looks at.
 A page with a `script` element is not run, since scripts are not, and counts only toward the upstream total.
 Each other test page (read by `Reftest` through DocumentLoader) and each reference are rendered through every stage with `PagePipeline` at 800 by 600 and scale 1, with the system's fonts, and compared pixel by pixel; `<meta name=fuzzy>` gives the largest channel difference and the most differing pixels allowed.
@@ -103,10 +103,14 @@ A test passes when it matches every `match` and differs from every `mismatch`.
 The tests expected to fail are listed one per line, by path from the folder, in `Tests/ExpectedFailures/wpt/<folder>.txt`; the ratchet runs on ConformanceRunner, so `CONFORMANCE_RATCHET=tighten script/test` drops those that pass, `CONFORMANCE_RATCHET=record` writes the list of a new folder, and `RENDER_PAGE_WPT_LOG=<file>` appends each test's result and time to a file as it ends.
 A page that never finishes rendering cannot be timed out inside the process, so `<folder>.hangs.txt` lists such pages with their issue; they are not run and count as errors, so they are on the folder's list too (in css-flexbox, #1301 and #1307).
 A page with a script is skipped as needing scripting.
-Results go to the conformance report as "wpt css reftests" under CSS ([the conformance site's CSS page](https://oncemoreintotheabyss.github.io/browser/spec/css/)); the two folders take about two minutes together in a debug build.
+Results go to the conformance report under CSS, in the row of the folder's spec ("wpt CSS2", "wpt css-flexbox"), which adds up with the other packages' rows of the same name ([the conformance site's CSS page](https://oncemoreintotheabyss.github.io/browser/spec/css/)); the two folders take about two minutes together in a debug build.
 Pages are read as HTML even when they are `.xht` or `.xhtml` (#1308), and rendered without images and in no-quirks mode (#1258); many expected failures are for those reasons.
 `css/CSS2/margin-padding-clear` (684 tests, 16 passing, three minutes) was tried first and left out until rendering is faster; most of its references draw with tables and images.
 Add folders one at a time, watching the run's length.
+
+**The rest of each directory the package reports is counted as not run yet** (`WPTNotRunYetTests`), so its row measures the whole directory: `css/CSS2` so far.
+Each is one record, WPTSubtests' `WPTDirectoryCases` over the directory less the reftests the ratchet reports: every other reftest is one skipped case, and every testharness.js file its subtests as the counter finds them.
+A folder added to the ratchet leaves the directory's record by itself.
 
 ## Decisions
 

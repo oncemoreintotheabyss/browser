@@ -37,8 +37,17 @@ let package = Package(
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
+    // Unit tests: `swift test --filter WebSecurityTests` is the fast loop.
     .testTarget(
       name: "WebSecurityTests",
+      dependencies: ["WebSecurity", "WebURL"],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    // The conformance ratchets, and what only they depend on.
+    .testTarget(
+      name: "WebSecurityConformanceTests",
       dependencies: [
         "ConformanceRunner", "HTMLParser", "JSParser", "MIMESniffing", "WebSecurity", "WebURL",
         "WPTSubtests",

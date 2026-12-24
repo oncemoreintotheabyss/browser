@@ -4,9 +4,13 @@ import WPTSubtests
 
 /// The rest of web-platform-tests' `css/css-flexbox`: every test file that is neither one of
 /// the check-layout pages `FlexboxConformanceTests` runs nor a reftest, which RenderPage runs
-/// and reports in its "wpt css reftests" row, reported as skipped subtest by subtest, so that
-/// the two rows measure the whole suite once between them.
+/// and reports in its "wpt css reftests" row, nor in `parsing`, which Style runs and reports in
+/// its row of the same name, reported as skipped subtest by subtest, so that the rows measure
+/// the whole suite once between them.
 @Suite struct WPTNotRunYetTests {
+  /// The folder of property files Style reports.
+  static let styleFolder = "css/css-flexbox/parsing/"
+
   /// The test files not run, one argument each, so that they are counted in parallel:
   /// counting runs each file in JavaScriptCore.
   static let filesNotRun: [String] = {
@@ -17,13 +21,12 @@ import WPTSubtests
       fetchedFolders: CheckLayoutRatchet.fetchedFolders
     ).testFiles()
     return (files ?? []).filter { (try? $0.kind()) != .reftest }.map(\.path)
-      .filter { !pagesRun.contains($0) }
+      .filter { !pagesRun.contains($0) && !$0.hasPrefix(styleFolder) }
   }()
 
   @Test func findsTheTestFiles() {
     #expect(Self.filesNotRun.count > 100)
   }
-
   /// Every subtest the counter finds is skipped. A file it finds no subtest in still holds one
   /// test, as a reftest does; a count that is only a lower bound still keeps the row from being
   /// complete.

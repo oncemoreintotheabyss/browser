@@ -14,13 +14,31 @@ Packages may add their own `AGENT.md` and a `decisions/` folder. Read both befor
 - Touch only your package's folder. If your task needs a change in another package, that is a separate task and a separate PR.
 - Claim a task before starting it: assign yourself the GitHub issue. If there is no issue, create one first.
 - Create the task's branch with `gh issue develop <number> --base main`, never a name of your own: it names the branch after the issue and links the two. Then `git fetch` and `git worktree add ../worktrees/<number> <branch>`.
-- A task issue has the `task` label and its track's label, sits under its component's tracking issue as a sub-issue, and carries the milestone it serves.
+
+## Issues
+
+An issue is one task: work that one pull request finishes.
+Something bigger is not an issue; split it into issues that each fit one pull request.
+
+Every issue carries:
+
+- **One `package:` label,** for the package or app it changes: `package:Style`, `package:Fetch`. Work on shared files (root `script/`, `.github/`, `Templates/`, this file, `project/PLAN.md`) is `package:repo`.
+- **One `track:` label,** the package's track in [project/PLAN.md](project/PLAN.md): `track:app`, `track:rendering-engine`, `track:javascript-engine`, `track:networking`, `track:platform`, or `track:tooling`.
+- **One milestone,** the one it serves in [project/PLAN.md](project/PLAN.md).
+- **An issue type:** Task, Bug, or Feature.
+
+And, only when it applies:
+
+- **Blocked work** links the issue that blocks it with GitHub's "blocked by" relationship, not a label, so the block lifts when that issue closes.
+- **`needs:owner`** marks an issue waiting on the owner's approval or decision: an upstream post, a spec call, a choice between products.
+- **Sub-issues** are for a split that coordination forces, such as a contract change and then the code that uses it: a parent with two or three sub-issues. They are not for grouping work by package or topic; labels and milestones do that.
+- **`maybe`** marks an idea not committed to; **`accessibility`** and **`documentation`** say what the work is about; **`duplicate`** closes a repeat.
 
 ## Work still to do lives in issues
 
 Every piece of work that is not done is an open issue. Not a line in a closing comment, not a "Still owed" list in a report, not a note in an `AGENT.md`, a thread, or an agent's memory: those are read once and lost.
 
-- **Before you close an issue,** turn everything left from its scope into successor issues: one issue per coherent piece of work, labelled (`task` and the track label), placed under the same component's tracking issue as a sub-issue, with the milestone it serves. An issue may be closed when it is mostly done, as long as what remains has been extracted this way.
+- **Before you close an issue,** turn everything left from its scope into successor issues: one issue per pull request's worth of work, labelled and typed as [Issues](#issues) says, with the milestone it serves. An issue may be closed when it is mostly done, as long as what remains has been extracted this way.
 - **The closing comment** summarizes what landed and what was decided, and links the successor issues ("Continued in #123, #124"). It does not list remaining work itself.
 - **Work you discover along the way** that is outside your scope (a bug in another package, a missing feature something needs) becomes a new issue when you find it, with a sentence on why it matters. Do not fix it in your pull request, and do not leave it only in your report.
 - **Your final report** to whoever started you lists the issue numbers you created, not the work itself.

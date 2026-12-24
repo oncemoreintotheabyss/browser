@@ -1,10 +1,13 @@
 import SwiftUI
 
 /// A site's icon, at the size of a line of text unless asked for another,
-/// or a globe while the site has none. Loads a saved icon for the site when
-/// it appears.
+/// or a placeholder while the site has none. Loads a saved icon for the site
+/// when it appears.
 struct SiteIconView: View {
   let url: URL?
+
+  /// Whether the page failed to load, which has a placeholder of its own.
+  var hasFailed = false
 
   /// The icon's width and height, in points.
   var size: CGFloat = 16
@@ -19,10 +22,8 @@ struct SiteIconView: View {
           .interpolation(.high)
           .scaledToFit()
       } else {
-        Image(systemName: "globe")
-          .resizable()
-          .scaledToFit()
-          .foregroundStyle(.secondary)
+        SitePlaceholderView(
+          placeholder: SitePlaceholder(url: url, hasFailed: hasFailed), size: size)
       }
     }
     .frame(width: size, height: size)

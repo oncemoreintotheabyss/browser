@@ -13,7 +13,7 @@ struct TabBarItem: View {
     HStack(spacing: 4) {
       Button(action: select) {
         HStack(spacing: 6) {
-          SiteIconView(url: tab.pageURL)
+          SiteIconView(url: tab.pageURL, hasFailed: tab.navigationFailure != nil)
           Text(tab.title)
             .lineLimit(1)
             .truncationMode(.tail)

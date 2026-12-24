@@ -1,0 +1,1 @@
+- An address directly of a file (video, audio, image, PDF, JSON, CSV, XML, feed, contact card, or text) shows a symbol for its kind when the site has no icon.

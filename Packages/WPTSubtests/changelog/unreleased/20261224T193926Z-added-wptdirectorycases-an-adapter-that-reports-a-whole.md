@@ -1,0 +1,1 @@
+- Added WPTDirectoryCases, an adapter that reports a whole web-platform-tests directory not run yet as one record.

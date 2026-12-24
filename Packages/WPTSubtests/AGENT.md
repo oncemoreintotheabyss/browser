@@ -22,6 +22,9 @@ It does not judge any subtest, and it is a test-time tool: no product code depen
 - `WPTSubtestCases(file:)`: ConformanceRunner's adapter for one file.
   Its cases are the subtests the counter finds, ID and input the name (escaped to one line for the ID, a repeat numbered); a file with none found is one case named by its path.
   A ratchet runs a file not run yet as a skip per case, and a hand-ported file as its ported subtests matched by name, the rest skipped.
+- `WPTDirectoryCases(directory:excluding:)`: the adapter for a whole directory not run yet, reported as one record.
+  Its cases are every test file's `WPTSubtestCases`, less the files `excluding` names (paths from the checkout's root, for those a ratchet runs elsewhere), counted at once.
+  A case's ID is the file's path from the directory, then ` | ` and the subtest's ID when the file has named subtests; its input is the file's path from the root; its standing is `CaseStanding(webPlatformTestPath:)` of the file.
 - `WPTPortedFile(file:)`: a hand-ported file as cases.
   `matched(_:notPorted:)` matches the ported outcomes to upstream's subtests by name, skips the rest, and returns the ported names upstream lacks for the caller to fail on; a file with no named subtest is its ported outcomes.
   `padded(_:notPorted:)` is for ports named by their fixtures rather than upstream: the ported cases under the IDs given, then skips up to the count the counter finds.

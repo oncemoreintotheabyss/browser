@@ -5,15 +5,14 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 4,
+  "passing" : 7,
   "path" : "xmlconf/eduni/misc/ht-bh.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs encoding detection (#2594)" : 3,
     "not supported, as decided in XMLSyntax decisions/no-validation-but-the-internal-subset-is-read.md" : 2
   },
-  "skipped" : 5,
+  "skipped" : 2,
   "suite" : "xmlconf",
-  "total" : 4,
+  "total" : 7,
   "upstreamTotal" : 9
 }

@@ -5,18 +5,17 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 16,
+  "passing" : 18,
   "path" : "xmlconf/eduni/errata-2e/errata2e.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
     "an error a processor may report or not, so nothing to check" : 3,
-    "needs encoding detection (#2594)" : 2,
     "not supported, as decided in XMLSyntax decisions/never-fetch-external-entities-or-dtds.md" : 1,
     "not supported, as decided in XMLSyntax decisions/no-validation-but-the-internal-subset-is-read.md" : 11,
     "not supported, as decided in XMLSyntax decisions/out-of-scope-xml-1-1-xinclude-xpath-xslt-catalogs.md" : 1
   },
-  "skipped" : 18,
+  "skipped" : 16,
   "suite" : "xmlconf",
-  "total" : 16,
+  "total" : 18,
   "upstreamTotal" : 34
 }

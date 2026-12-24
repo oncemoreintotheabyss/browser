@@ -26,7 +26,9 @@ Internal general entities are expanded: in content, the tokenizer reads the repl
 Errors inside replacement text are reported at the outermost reference in the document.
 Every expansion counts against the entity expansion, nesting, and amplification limits, and recursion is fatal.
 References to entities never read add nothing (see the decision).
-Encoding detection (#2594) and tree events with incremental input (#2595) are not built yet.
+`XMLReader(bytes:)` decodes a document's bytes first: `XMLDocumentDecoder` finds the encoding from the byte order mark, UTF-16's `<?` without one, and the XML declaration's `encoding`, which `XMLDeclarationPrefix` reads as ASCII before decoding, and decodes through TextEncoding in its fatal mode.
+A decoding error is the first thing `nextToken()` throws; illegal bytes are reported where they start in the text.
+Tree events with incremental input (#2595) are not built yet.
 DocumentParser is the consumer (#2667).
 
 ## Conformance
@@ -36,7 +38,7 @@ The W3C XML Conformance Test Suite defines done.
 The `xmlconf` rows, in the XML area, count every test in every catalog the suite lists.
 A `not-wf` test passes when it is rejected, and a `valid` one when it is accepted.
 XML 1.1, Namespaces 1.1, validity, `NAMESPACE="no"`, and editions-one-to-four tests are skipped as not supported, citing their decisions, and `error` tests as having nothing to check.
-Documents not in UTF-8 wait for #2594.
+Each test document is read as bytes, so its encoding is detected as a page's would be.
 A `not-wf` test that refers to external entities and is accepted is skipped as not supported, since its error may be in an entity that is never read.
 The numbers are on [the conformance site](https://oncemoreintotheabyss.github.io/spec/).
 

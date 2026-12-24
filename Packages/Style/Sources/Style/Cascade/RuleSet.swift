@@ -128,7 +128,7 @@ public struct RuleSet: Sendable {
 
   /// The host states a scope's roots and limits depend on.
   private static func elementStates(of scope: ScopeRange) -> Set<ElementState> {
-    let selectors = scope.start.selectors + (scope.end?.selectors ?? [])
+    let selectors = (scope.start?.selectors ?? []) + (scope.end?.selectors ?? [])
     return selectors.reduce(into: []) { $0.formUnion($1.elementStates) }
   }
 

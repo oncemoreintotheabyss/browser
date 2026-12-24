@@ -50,7 +50,7 @@ struct StylesheetFixtureTests {
 
   static func describe(_ scope: ScopeRange) -> String {
     let end = scope.end.map { " to (\($0.serialization))" } ?? ""
-    return "scope(\(scope.start.serialization))\(end)"
+    return "scope(\(scope.start?.serialization ?? "implicit"))\(end)"
   }
 
   static func describe(_ conditions: [MediaQueryList]) -> String {

@@ -30,9 +30,13 @@ extension RuleSet {
       return isMatch ? generations(from: element, to: root, in: matcher) : nil
     }
     var nearest: Int?
+    scoped.scope = outerRoot
     for root in ancestorsOrSelf(of: element, upTo: outerRoot, in: matcher) {
-      scoped.scope = outerRoot
-      guard scoped.matches(range.start, root),
+      let isRoot =
+        if let start = range.start { scoped.matches(start, root) } else {
+          root == range.implicitRoot
+        }
+      guard isRoot,
         !isLimited(element, root: root, by: range.end, matcher: matcher),
         let proximity = scopeProximity(
           of: selector, element, isOriginating: isOriginating, scopes: scopes.dropFirst(),

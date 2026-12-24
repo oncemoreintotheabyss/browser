@@ -28,8 +28,8 @@
   p { color: red; }
 }
 
-/* An implicit scope needs the stylesheet's owner node, which a
-   stylesheet does not have here: dropped for now. */
+/* An implicit scope, rooted at the stylesheet's owner node's parent once
+   the stylesheet is in a document. */
 @scope {
   p { color: red; }
 }

@@ -25,6 +25,7 @@ public enum DocumentStylesheets {
       guard let text = styleElementText(node, in: tree, policy: policy) else { continue }
       var sheet = Stylesheet(parsing: text, origin: .author)
       limit(&sheet, toMediaOf: node, in: tree)
+      if let parent = tree.parent(of: node) { sheet.rootImplicitScopes(at: parent) }
       sheets.append(sheet)
     }
     return sheets
@@ -55,6 +56,7 @@ public enum DocumentStylesheets {
       if let media = stylesheet.media {
         sheet.limit(to: MediaQueryParser.parseList(media))
       }
+      if let parent = stylesheet.ownerParent { sheet.rootImplicitScopes(at: parent) }
       return sheet
     }
   }
@@ -83,11 +85,12 @@ public enum DocumentStylesheets {
     tree.descendants(of: document).compactMap { node in
       guard tree.kind(of: node) == .element else { return nil }
       let media = tree.attribute(localName: "media", namespace: nil, of: node)
+      let parent = tree.parent(of: node)
       if let text = styleElementText(node, in: tree, policy: policy) {
-        return PendingStylesheet(source: .text(text), media: media)
+        return PendingStylesheet(source: .text(text), media: media, ownerParent: parent)
       }
       guard let href = LinkedStylesheet.href(of: node, in: tree) else { return nil }
-      return PendingStylesheet(source: .link(href), media: media)
+      return PendingStylesheet(source: .link(href), media: media, ownerParent: parent)
     }
   }
 
@@ -137,6 +140,19 @@ extension Stylesheet {
         rule.conditions.insert(media, at: 0)
         items[index] = .styleRule(rule)
       }
+    }
+  }
+
+  /// Roots every implicit `@scope` at `parent`, the parent of the
+  /// stylesheet's owner node (CSS Cascading and Inheritance 6, section
+  /// 2.5.1).
+  mutating func rootImplicitScopes(at parent: NodeID) {
+    for index in items.indices {
+      guard case .styleRule(var rule) = items[index],
+        rule.scopes.first.map({ $0.start == nil }) == true
+      else { continue }
+      rule.scopes[0].implicitRoot = parent
+      items[index] = .styleRule(rule)
     }
   }
 }

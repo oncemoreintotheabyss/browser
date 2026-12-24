@@ -22,22 +22,20 @@ extension StylesheetReader {
   /// The prelude's range, or nil when it is invalid.
   ///
   /// Without `<scope-start>`, the roots are the parent style rule's
-  /// elements, or the enclosing scope's roots; at the top level they are
-  /// the stylesheet's owner node's parent, which is not known here, so that
-  /// rule is dropped.
+  /// elements, or the enclosing scope's roots; at the top level the root
+  /// is the stylesheet's owner node's parent, which the document sets
+  /// later.
   private func scopeRange(_ prelude: [CSSComponentValue], in context: Context) -> ScopeRange? {
     var cursor = ValueCursor(prelude)
-    let start: SelectorList
+    let start: SelectorList?
     if let values = Self.parenthesized(cursor.next) {
       _ = cursor.consume()
       guard let parsed = scopeStart(values, in: context) else { return nil }
       start = parsed
     } else if context.isScopeBody {
       start = SelectorParser().parseSelectorList(":scope") ?? SelectorList([])
-    } else if let parent = context.parentSelectors {
-      start = parent
     } else {
-      return nil
+      start = context.parentSelectors
     }
     var end: SelectorList?
     if cursor.consumeKeyword("to") {

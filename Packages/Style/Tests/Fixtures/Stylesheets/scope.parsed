@@ -29,3 +29,5 @@ rule :is(:where(:scope)) .x scope(.a, .b) to (:scope > .c)
 rule .parent
 rule :is(:where(:scope)) em scope(:is(.parent) .child)
   color: rgba(0, 128, 0, 1)
+rule :is(:where(:scope)) p scope(implicit)
+  color: rgba(255, 0, 0, 1)

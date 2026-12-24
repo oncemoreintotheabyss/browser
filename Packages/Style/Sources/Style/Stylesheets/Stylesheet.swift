@@ -1,4 +1,5 @@
 import CSSParser
+import DOM
 import Selectors
 
 /// Where a stylesheet comes from: CSS Cascading and Inheritance 5, section
@@ -102,16 +103,24 @@ public struct StyleRule: Sendable, Hashable {
 /// neither it nor an ancestor below the root matches `end`, the scoping
 /// limit.
 public struct ScopeRange: Sendable, Hashable {
-  /// `<scope-start>`, with `:scope` meaning a root of the enclosing scope.
-  public var start: SelectorList
+  /// `<scope-start>`, with `:scope` meaning a root of the enclosing scope,
+  /// or nil for an implicit scope: one at the top level of a stylesheet
+  /// with no `<scope-start>`, whose root is `implicitRoot`.
+  public var start: SelectorList?
 
   /// `<scope-end>`, with `:scope` meaning the scoping root, or nil for no
   /// limit.
   public var end: SelectorList?
 
-  public init(start: SelectorList, end: SelectorList? = nil) {
+  /// The root of an implicit scope: the parent of the stylesheet's owner
+  /// node (section 2.5.1). Nil until the stylesheet is placed in a
+  /// document, and then the scope has no root.
+  public var implicitRoot: NodeID?
+
+  public init(start: SelectorList?, end: SelectorList? = nil, implicitRoot: NodeID? = nil) {
     self.start = start
     self.end = end
+    self.implicitRoot = implicitRoot
   }
 }
 

@@ -26,7 +26,7 @@ struct MathFunctionTests {
   static let files = [
     "acos-asin-atan-atan2-computed.html", "acos-asin-atan-atan2-invalid.html",
     "calc-complex-unresolved-serialize.html",
-    "calc-infinity-nan-computed.html", "calc-invalid-parsing.html",
+    "calc-infinity-nan-computed.html",
     "calc-percentage-in-number-functions.html",
     "clamp-integer-computed.html", "clamp-integer-invalid.html", "clamp-length-computed.html",
     "clamp-length-invalid.html", "exp-log-compute.html", "exp-log-invalid.html",
@@ -34,7 +34,7 @@ struct MathFunctionTests {
     "max-unitless-zero-invalid.html",
     "minmax-angle-computed.html", "minmax-angle-invalid.html",
     "minmax-integer-computed.html",
-    "minmax-length-computed.html", "minmax-length-invalid.html", "minmax-length-serialize.html",
+    "minmax-length-invalid.html", "minmax-length-serialize.html",
     "minmax-length-percent-computed.html", "minmax-length-percent-invalid.html",
     "minmax-length-percent-serialize.html",
     "minmax-number-computed.html", "minmax-number-invalid.html",

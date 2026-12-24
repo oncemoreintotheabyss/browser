@@ -76,16 +76,42 @@ public struct StyleRule: Sendable, Hashable {
   /// The `@media` conditions the rule is nested in; all must match.
   public var conditions: [MediaQueryList]
 
+  /// The `@scope` rules the rule is nested in, outermost first. Each
+  /// scope's roots are found within the scope around it, and `:scope` in
+  /// `selectors` is a root of the innermost.
+  public var scopes: [ScopeRange]
+
   public init(
     selectors: SelectorList,
     declarations: [CascadeDeclaration],
     layer: LayerName? = nil,
-    conditions: [MediaQueryList] = []
+    conditions: [MediaQueryList] = [],
+    scopes: [ScopeRange] = []
   ) {
     self.selectors = selectors
     self.declarations = declarations
     self.layer = layer
     self.conditions = conditions
+    self.scopes = scopes
+  }
+}
+
+/// The prelude of an `@scope` rule: CSS Cascading and Inheritance 6,
+/// section 2.5.1. The scoping roots are the elements `start` matches; an
+/// element is in scope when it is a root or a descendant of one, and
+/// neither it nor an ancestor below the root matches `end`, the scoping
+/// limit.
+public struct ScopeRange: Sendable, Hashable {
+  /// `<scope-start>`, with `:scope` meaning a root of the enclosing scope.
+  public var start: SelectorList
+
+  /// `<scope-end>`, with `:scope` meaning the scoping root, or nil for no
+  /// limit.
+  public var end: SelectorList?
+
+  public init(start: SelectorList, end: SelectorList? = nil) {
+    self.start = start
+    self.end = end
   }
 }
 

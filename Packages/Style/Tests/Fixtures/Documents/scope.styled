@@ -1,0 +1,81 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n:where(body *) { color: black; }\n\n/* A scope's selectors are relative to its root, which they cannot match\n   without :scope; the limit and what is below it are out of scope. */\n@scope (.card) to (.content) {\n  span { color: green; }\n  .card { color: red; }\n  :scope > p { color: blue; }\n  > em { color: purple; }\n  color: teal;\n}\n\n/* Nested scopes: the inner root is within the outer scope. */\n@scope (.outer) {\n  @scope (.inner) {\n    b { color: green; }\n  }\n}\n\n/* Proximity, after specificity: the nearer root wins over a later rule\n   of the same specificity, and loses to a more specific one. */\n@scope (.light) { i { color: green; } }\n@scope (.dark) { i { color: red; } }\n@scope (.light) { b { color: red; } }\n@scope (.dark) { b#specific { color: green; } }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div.card
+      color: rgb(0, 128, 128);
+      display: block;
+      "\n  "
+      span
+        color: rgb(0, 128, 0);
+        "in scope"
+      "\n  "
+      p
+        color: rgb(0, 0, 255);
+        display: block;
+        margin-bottom: 16px;
+        margin-top: 16px;
+        "child of the root"
+      "\n  "
+      em
+        color: rgb(128, 0, 128);
+        font-style: italic;
+        "child of the root"
+      "\n  "
+      div
+        display: block;
+        em
+          font-style: italic;
+          "not a child of the root"
+      "\n  "
+      div.content
+        display: block;
+        span
+          "below the limit"
+      "\n"
+    "\n"
+    span
+      "out of scope"
+    "\n"
+    div.outer
+      display: block;
+      div.inner
+        display: block;
+        b
+          color: rgb(0, 128, 0);
+          font-weight: 700;
+          "nested"
+    "\n"
+    div.inner
+      display: block;
+      b
+        font-weight: 700;
+        "inner without outer"
+    "\n"
+    div.dark
+      display: block;
+      div.light
+        display: block;
+        i
+          color: rgb(0, 128, 0);
+          font-style: italic;
+          "near"
+        b#specific
+          color: rgb(0, 128, 0);
+          font-weight: 700;
+          "specific"
+    "\n\n\n"

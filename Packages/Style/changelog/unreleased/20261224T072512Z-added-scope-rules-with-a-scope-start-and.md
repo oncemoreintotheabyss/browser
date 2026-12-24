@@ -1,0 +1,1 @@
+- Added @scope rules with a scope start and end, and scope proximity in the cascade.

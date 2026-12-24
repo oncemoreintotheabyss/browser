@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!--
+  @scope rules of CSS Cascading and Inheritance 6, section 2.5, and scope
+  proximity in the cascade, section 6.1. Each element's expected color is
+  in its title.
+-->
+<style>
+:where(body *) { color: black; }
+
+/* A scope's selectors are relative to its root, which they cannot match
+   without :scope; the limit and what is below it are out of scope. */
+@scope (.card) to (.content) {
+  span { color: green; }
+  .card { color: red; }
+  :scope > p { color: blue; }
+  > em { color: purple; }
+  color: teal;
+}
+
+/* Nested scopes: the inner root is within the outer scope. */
+@scope (.outer) {
+  @scope (.inner) {
+    b { color: green; }
+  }
+}
+
+/* Proximity, after specificity: the nearer root wins over a later rule
+   of the same specificity, and loses to a more specific one. */
+@scope (.light) { i { color: green; } }
+@scope (.dark) { i { color: red; } }
+@scope (.light) { b { color: red; } }
+@scope (.dark) { b#specific { color: green; } }
+</style>
+</head>
+<body>
+<div class="card" title="teal">
+  <span title="green">in scope</span>
+  <p title="blue">child of the root</p>
+  <em title="purple">child of the root</em>
+  <div title="black"><em title="black">not a child of the root</em></div>
+  <div class="content" title="black"><span title="black">below the limit</span></div>
+</div>
+<span title="black">out of scope</span>
+<div class="outer"><div class="inner"><b title="green">nested</b></div></div>
+<div class="inner"><b title="black">inner without outer</b></div>
+<div class="dark"><div class="light"><i title="green">near</i><b id="specific" title="green">specific</b></div></div>
+</body>
+</html>

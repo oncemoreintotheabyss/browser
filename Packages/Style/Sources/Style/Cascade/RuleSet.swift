@@ -20,6 +20,8 @@ public struct RuleSet: Sendable {
     var layerCount: Int
     /// Order of appearance across all stylesheets.
     var order: Int
+    /// The `@scope` rules the rule sits in, outermost first.
+    var scopes: [ScopeRange] = []
   }
 
   /// One complex selector of a rule.
@@ -109,8 +111,12 @@ public struct RuleSet: Sendable {
           origin: origin,
           layer: layer.flatMap { ranks[$0] } ?? count,
           layerCount: count,
-          order: ruleIndex
+          order: ruleIndex,
+          scopes: rule.scopes
         ))
+      for scope in rule.scopes {
+        usedStates.formUnion(Self.elementStates(of: scope))
+      }
       if !usesTreeCounting {
         usesTreeCounting = rule.declarations.contains { Self.usesTreeCounting($0.declaration) }
       }
@@ -118,6 +124,12 @@ public struct RuleSet: Sendable {
         file(selector, rule: ruleIndex)
       }
     }
+  }
+
+  /// The host states a scope's roots and limits depend on.
+  private static func elementStates(of scope: ScopeRange) -> Set<ElementState> {
+    let selectors = scope.start.selectors + (scope.end?.selectors ?? [])
+    return selectors.reduce(into: []) { $0.formUnion($1.elementStates) }
   }
 
   private static func key(_ name: LayerName, stylesheet: Int) -> [LayerOrder.Key] {

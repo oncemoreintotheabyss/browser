@@ -1,9 +1,10 @@
 import Selectors
 
 /// Where a declaration sits in the cascade: CSS Cascading and Inheritance
-/// 5, section 6.1. Comparing two priorities compares the criteria in the
-/// section's order: origin and importance, element-attached styles, layers,
-/// specificity, order of appearance. A greater priority wins.
+/// 5, section 6.1, with scope proximity from level 6. Comparing two
+/// priorities compares the criteria in the section's order: origin and
+/// importance, element-attached styles, layers, specificity, scope
+/// proximity, order of appearance. A greater priority wins.
 struct CascadePriority: Comparable {
   /// Origin and importance, from normal user-agent declarations (0) to
   /// important user-agent declarations (5). Transitions and animations are
@@ -21,6 +22,11 @@ struct CascadePriority: Comparable {
   var layer: Int
 
   var specificity: SelectorSpecificity
+
+  /// Scope proximity (CSS Cascading and Inheritance 6, section 6.1): the
+  /// generations between the element and the scoping root, fewer winning,
+  /// with `Int.max` for declarations outside `@scope`.
+  var scopeProximity = Int.max
 
   /// Order of appearance; a `style` attribute comes after every stylesheet.
   var order: Int
@@ -53,6 +59,9 @@ struct CascadePriority: Comparable {
     if lhs.level != rhs.level { return lhs.level < rhs.level }
     if lhs.layer != rhs.layer { return lhs.layer < rhs.layer }
     if lhs.specificity != rhs.specificity { return lhs.specificity < rhs.specificity }
+    if lhs.scopeProximity != rhs.scopeProximity {
+      return lhs.scopeProximity > rhs.scopeProximity
+    }
     return lhs.order < rhs.order
   }
 }

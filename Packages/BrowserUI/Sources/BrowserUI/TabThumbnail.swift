@@ -2,13 +2,15 @@ import BrowserData
 import SwiftUI
 
 /// The top of a tab's page, cropped to `aspectRatio`, with its site's icon
-/// in a corner when badged. The icon stands in until the first snapshot.
+/// in a corner when badged, and its engine in the opposite one when asked.
+/// The icon stands in until the first snapshot.
 /// The selected tab has an accent border.
 struct TabThumbnail: View {
   let tab: BrowserTabViewModel
   let aspectRatio: CGFloat
   let isSelected: Bool
   let style: ThumbnailStyle
+  let showsEngineName: Bool
   var isBadged = false
 
   var body: some View {
@@ -29,12 +31,14 @@ struct TabThumbnail: View {
       .clipShape(.rect(cornerRadius: 8))
       .overlay(alignment: .bottomLeading) {
         if isBadged, tab.snapshot != nil {
-          icon(size: 16)
+          badge(icon(size: 16))
             // Matches the snapshot it sits on.
             .grayscale(grayscale)
-            .padding(4)
-            .background(.regularMaterial, in: .rect(cornerRadius: 6))
-            .padding(6)
+        }
+      }
+      .overlay(alignment: .bottomTrailing) {
+        if showsEngineName {
+          badge(EngineMark(engineName: tab.engineName))
         }
       }
       .overlay {
@@ -44,6 +48,14 @@ struct TabThumbnail: View {
             lineWidth: isSelected ? 3 : 1
           )
       }
+  }
+
+  /// `content` on a small panel of its own, set in from the corner.
+  private func badge(_ content: some View) -> some View {
+    content
+      .padding(4)
+      .background(.regularMaterial, in: .rect(cornerRadius: 6))
+      .padding(6)
   }
 
   private func icon(size: CGFloat) -> some View {

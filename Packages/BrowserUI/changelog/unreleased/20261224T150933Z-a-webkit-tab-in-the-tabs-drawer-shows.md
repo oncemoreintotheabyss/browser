@@ -1,0 +1,1 @@
+- A WebKit tab in the tabs drawer shows a symbol, two stacked layers, instead of the word WebKit, and now in the thumbnail layouts too.

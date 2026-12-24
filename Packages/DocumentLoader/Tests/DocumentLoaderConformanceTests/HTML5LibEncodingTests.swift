@@ -15,7 +15,7 @@ import WebURL
 @Suite struct HTML5LibEncodingTests {
   static let fileNames = ["test-yahoo-jp.dat", "tests1.dat", "tests2.dat"]
 
-  @Test(arguments: fileNames)
+  /// The ratchet of an upstream file, by its path in html5lib-tests.
   static func ratchet(_ path: String) -> Ratchet {
     Ratchet(
       row: WPTConformance.row(suite: "html5lib-tests", path), folders: WPTConformance.folders)

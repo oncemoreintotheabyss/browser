@@ -1,0 +1,1 @@
+- Changed AGENT.md so each agent keeps one worktree at a fixed path and starts each task on a new branch in it.

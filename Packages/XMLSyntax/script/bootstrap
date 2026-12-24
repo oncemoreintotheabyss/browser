@@ -1,0 +1,33 @@
+#!/bin/sh
+# Fetch what this package's tests need. Runs on every machine and in CI
+# before the tests, so keep it fast and safe to run twice.
+#
+# The W3C XML Conformance Test Suite is not in a git repository: the W3C
+# publishes it only as a tarball, last revised on 2013-09-23. So it is not
+# fetched with ../../script/fetch-suite but downloaded here, checked against
+# a pinned SHA-256, and unpacked into the same shared suite cache, which
+# links it at Suites/xmlconf. See decisions/the-w3c-xml-suite-is-a-pinned-tarball.md.
+set -e
+cd "$(dirname "$0")/.."
+
+release="xmlts20130923"
+url="https://www.w3.org/XML/Test/$release.tar.gz"
+sha256="9b61db9f5dbffa545f4b8d78422167083a8568c59bd1129f94138f936cf6fc1f"
+
+cache="${BROWSER_SUITE_CACHE:-$HOME/Library/Caches/oncemoreintotheabyss/browser/suites}"
+suite="$cache/xmlconf/$release"
+
+if [ ! -f "$suite/xmlconf/xmlconf.xml" ]; then
+  mkdir -p "$cache/xmlconf"
+  download="$(mktemp -d "$cache/xmlconf/download.XXXXXX")"
+  curl --fail --silent --show-error --location --output "$download/$release.tar.gz" "$url"
+  echo "$sha256  $download/$release.tar.gz" | shasum -a 256 --check --quiet
+  mkdir -p "$download/unpacked"
+  tar -xzf "$download/$release.tar.gz" -C "$download/unpacked"
+  rm -rf "$suite"
+  mv "$download/unpacked" "$suite"
+  rm -rf "$download"
+fi
+
+mkdir -p Suites
+ln -sfn "$suite" Suites/xmlconf

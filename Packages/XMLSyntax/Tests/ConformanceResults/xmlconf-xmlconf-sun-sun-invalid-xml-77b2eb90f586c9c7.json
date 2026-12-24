@@ -1,0 +1,18 @@
+{
+  "area" : "XML",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "xmlconf",
+  "package" : "XMLSyntax",
+  "passing" : 0,
+  "path" : "xmlconf/sun/sun-invalid.xml",
+  "revision" : "xmlts20130923",
+  "skipReasons" : {
+    "not supported, as decided in XMLSyntax decisions/no-validation-but-the-internal-subset-is-read.md" : 74
+  },
+  "skipped" : 74,
+  "suite" : "xmlconf",
+  "total" : 0,
+  "upstreamTotal" : 74
+}

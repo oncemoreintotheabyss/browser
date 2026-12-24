@@ -3,9 +3,15 @@ import Foundation
 import Raster
 import RenderPage
 
-/// Renders the pages of reference tests, each reference once.
+/// Renders the pages of reference tests, each reference once. Stylesheets and images are read
+/// only from the folders the package fetched: the shared suite cache may hold others because
+/// another package fetched them, and a ratchet must give the same result on every machine.
 struct ReftestRenderer {
-  private let pipeline = PagePipeline(viewport: Size(width: 800, height: 600))
+  private let pipeline = PagePipeline(
+    viewport: Size(width: 800, height: 600),
+    readableFolders: ReftestConformanceTests.fetchedFolders.map {
+      ReftestConformanceTests.suiteRoot.appending(path: $0)
+    })
   private var rendered: [URL: Bitmap] = [:]
 
   /// Whether the test renders as its matches do, within its fuzziness, and

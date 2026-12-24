@@ -18,13 +18,16 @@ struct LocalImages {
   /// The page's own URL, which `src` and `data` are relative to.
   let base: WebURL
 
+  /// The files that may be read; any other is treated as missing.
+  var readableFiles = ReadableFiles(folders: nil)
+
   /// Marks `styled`'s `img` elements, and its `object` elements whose files
   /// are images, replaced with what their files hold, and answers the
   /// decoded images by the numbers the tree now names.
   func load(into styled: inout StyledDocument, dom: DOMTree) -> [ImageIdentifier: CGImage] {
     let images = Set(styled.imageElements(in: dom))
     let objects = Set(styled.objectElements(in: dom))
-    var files = LocalImageFiles()
+    var files = LocalImageFiles(readableFiles: readableFiles)
     var contents: [NodeID: ReplacedContent] = [:]
     for element in styled.nodes where images.contains(element) || objects.contains(element) {
       let attribute = images.contains(element) ? "src" : "data"

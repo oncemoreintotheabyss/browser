@@ -8,6 +8,9 @@ import WebURL
 /// The image files a page names, each read and decoded once, with `Images`,
 /// and numbered from 1 in the order they are first asked for.
 struct LocalImageFiles {
+  /// The files that may be read; any other is treated as missing.
+  let readableFiles: ReadableFiles
+
   /// The decoded images, by the number each one's content names.
   private(set) var images: [ImageIdentifier: CGImage] = [:]
 
@@ -23,7 +26,7 @@ struct LocalImageFiles {
       return known
     }
     var content: ReplacedContent?
-    if let decoded = Self.decode(url) {
+    if let decoded = decode(url) {
       let identifier = UInt64(images.count + 1)
       images[ImageIdentifier(rawValue: identifier)] = decoded.image
       content = Self.content(of: decoded, identifier: identifier)
@@ -32,9 +35,9 @@ struct LocalImageFiles {
     return content
   }
 
-  private static func decode(_ url: WebURL) -> DecodedImage? {
+  private func decode(_ url: WebURL) -> DecodedImage? {
     guard url.scheme == "file", let fileURL = URL(string: url.attributes.href),
-      let data = try? Data(contentsOf: fileURL)
+      let data = readableFiles.data(at: fileURL)
     else { return nil }
     return try? ImageDecoder().decode(data)
   }

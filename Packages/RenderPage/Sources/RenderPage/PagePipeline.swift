@@ -25,9 +25,16 @@ public struct PagePipeline: Sendable {
   /// the app expect, though no script runs here.
   static let scripting = MediaScripting.enabled
 
-  public init(viewport: Size, scale: Double = 1) {
+  /// The files a page's stylesheets and images may be read from.
+  private let readableFiles: ReadableFiles
+
+  /// A pipeline for `viewport` at `scale`. When `readableFolders` is given, a page's
+  /// stylesheets and images are read only from files inside those folders, and any other is
+  /// treated as missing; otherwise from any local file.
+  public init(viewport: Size, scale: Double = 1, readableFolders: [URL]? = nil) {
     self.viewport = viewport
     self.scale = scale
+    readableFiles = ReadableFiles(folders: readableFolders)
   }
 
   /// Parses an HTML file, sniffing its encoding as a local file's, and
@@ -56,7 +63,8 @@ public struct PagePipeline: Sendable {
     let loaded = try documentLoader.document(from: response, isLocal: true)
     let environment = MediaEnvironment(
       width: viewport.width, height: viewport.height, scripting: Self.scripting)
-    let loader = FileStylesheetLoader(documentURL: webURL, documentEncoding: loaded.encoding)
+    let loader = FileStylesheetLoader(
+      documentURL: webURL, documentEncoding: loaded.encoding, readableFiles: readableFiles)
     var styled = await StyleResolver.styleDocument(
       loaded.tree.dom,
       document: loaded.document,
@@ -64,7 +72,8 @@ public struct PagePipeline: Sendable {
       textMeasurer: TextMeasurer(),
       loader: loader
     )
-    let images = LocalImages(base: webURL).load(into: &styled, dom: loaded.tree.dom)
+    let localImages = LocalImages(base: webURL, readableFiles: readableFiles)
+    let images = localImages.load(into: &styled, dom: loaded.tree.dom)
     let isQuirksMode = loaded.tree.dom.mode(of: loaded.document) == .quirks
     return StyledPage(tree: styled.tree, images: images, isQuirksMode: isQuirksMode)
   }

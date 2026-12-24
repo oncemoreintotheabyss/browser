@@ -1,5 +1,6 @@
 import DOM
 import Selectors
+import SelectorsTestSupport
 import Testing
 
 /// `:has()` asked about one anchor by many elements, as

@@ -1,6 +1,7 @@
 import DOM
 import Foundation
 import Selectors
+import SelectorsTestSupport
 import Testing
 
 /// How long matching takes: a few hundred selectors against every element of

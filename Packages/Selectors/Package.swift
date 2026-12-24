@@ -38,11 +38,22 @@ let package = Package(
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
+    // What the unit tests and the conformance ratchets share: the `SelectorTree` conformer for
+    // the real `DOMTree`. Not a product: the library must not depend on `DOM`.
+    .target(
+      name: "SelectorsTestSupport",
+      dependencies: ["DOM", "Infra", "Selectors"],
+      path: "Tests/SelectorsTestSupport",
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
     .testTarget(
       name: "SelectorsTests",
       dependencies: [
         "ConformanceRunner", "DOM", "DocumentParser", "Infra", "JavaScriptCoreEngine",
-        "ScriptEngineInterface", "Selectors", "WPTSubtests", "WPTTestharness",
+        "ScriptEngineInterface", "Selectors", "SelectorsTestSupport", "WPTSubtests",
+        "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

@@ -2,6 +2,7 @@ import DOM
 import Foundation
 import Infra
 import Selectors
+import SelectorsTestSupport
 import Testing
 
 /// web-platform-tests `css/selectors/attribute-selectors/attribute-case/`,

@@ -12,6 +12,9 @@ A test-time tool: a package with a ratchet depends on it from its test target, a
 
 A `.any.js` or `.window.js` file runs in a window, in the page the server would wrap it in (`ScriptTestPage`, after wptserve's `any.html` and `window.html` templates: its `META: title` and `META: script` lines, and `self.GLOBAL`); its worker and shadow-realm variants do not.
 
+A `.xht`, `.xhtml`, or `.xml` page is parsed as XML by `DocumentParser`'s `parseXMLDocument` (`PageMarkup`, #1416), with the content type wptserve sends it with (`application/xhtml+xml`, or `application/xml`), and its scripts run as the XML parser reaches them; every other page is parsed as HTML.
+An iframe's or popup's document is still parsed as HTML.
+
 wptserve's `sub` pipe applies, as the server would, to a page or script whose file name has `.sub.` in it and to a script asked for with `pipe=sub` (`ServerSubstitutions`, issue 1482): `{{host}}`, `{{domains[…]}}`, `{{hosts[…][…]}}`, and `{{ports[…][…]}}`, with the server's usual hosts and ports, and `{{uuid()}}`, a new UUID each time (#2389); other templates stay as they are.
 Its path rewrites apply too: `/resources/WebIDLParser.js`, which every `idlharness` file loads, is read from `/resources/webidl2/lib/webidl2.js` (`PageScriptFiles.rewrites`, issue 1958).
 
@@ -31,7 +34,7 @@ Without the page's URL parser, no `src` parses, so every external one fires `err
 Inserted external scripts run in the order their answers come, not in insertion order, and module scripts do not run (#473): an external one fires `error`, so a page waiting on it goes on (#2396).
 With the page's URL parser, the page's document and each iframe's have the origin of their URL before their first script runs (#2283), a new opaque one for a `data:` URL or a navigation whose iframe's `sandbox` lacks `allow-same-origin` (#2317), and a `srcdoc` document the page's; without one, each keeps the new opaque origin it was made with.
 
-Not here yet: serving pages (wptserve, issue 1003), so pages that need the server's other substitutions, headers, or other windows do not run; XHTML pages, which need an XML parser; `test_driver`; and the harness's output into the page.
+Not here yet: serving pages (wptserve, issue 1003), so pages that need the server's other substitutions, headers, or other windows do not run; `.svg` pages; `test_driver`; and the harness's output into the page.
 
 ## Contract
 

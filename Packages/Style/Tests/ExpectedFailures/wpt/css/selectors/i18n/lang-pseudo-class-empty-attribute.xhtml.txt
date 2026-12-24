@@ -1,1 +1,0 @@
-Test if empty language attributes are supported

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>An XHTML page</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+</head>
+<body>
+<p id="mixed"><Mixed/></p>
+<script>
+test(() => {
+  assert_equals(document.getElementById("mixed").firstChild.localName, "Mixed");
+}, "an element's name keeps its case");
+test(() => {
+  assert_true(1 &lt; 2);
+}, "a script's character references are resolved");
+</script>
+</body>
+</html>

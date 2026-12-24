@@ -1,0 +1,1 @@
+- A .xht, .xhtml, or .xml test page is parsed as XML, with its scripts run as the XML parser reaches them.

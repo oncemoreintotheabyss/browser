@@ -15,7 +15,7 @@ struct PageScriptFiles {
   /// out, so it fails to load, as a 404 would.
   func sources(for html: String) throws -> [String: ScriptSource] {
     var tree = DocumentTree()
-    let document = tree.parseDocument(html)
+    let document = page.markup.parse(html, into: &tree)
     var sources: [String: ScriptSource] = [:]
     for source in ExternalScripts.sources(in: tree, document: document) {
       guard let path = servedPath(of: source) else { continue }

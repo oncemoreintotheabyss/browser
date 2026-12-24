@@ -1,0 +1,1 @@
+- Added the XML area for XML 1.0 and Namespaces in XML rows.

@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 6,
+  "expectedFailures" : 0,
   "name" : "wpt css-flexbox",
   "package" : "Style",
-  "passing" : 1,
+  "passing" : 7,
   "path" : "css/css-flexbox/parsing/flex-flow-valid.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

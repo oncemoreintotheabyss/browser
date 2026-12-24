@@ -40,7 +40,7 @@ flex-flow: column wrap
   flex-direction: column
   flex-wrap: wrap
 flex-flow: wrap-reverse
-  flex-direction: initial
+  flex-direction: row
   flex-wrap: wrap-reverse
 flex-flow: row row
   invalid

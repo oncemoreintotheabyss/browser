@@ -1,0 +1,67 @@
+import CSSParser
+import Style
+import Testing
+
+/// Specified values as CSSOM's "serialize a CSS value" writes them, for the values that have a
+/// serialization here, and the `flex` and `flex-flow` shorthands from their longhands.
+struct SpecifiedValueSerializationTests {
+  private func serialized(_ text: String) -> [String?] {
+    var parser = CSSSyntaxParser(text)
+    let declaration = parser.parseDeclarationList()[0]
+    return DeclarationParser.parse(declaration).map {
+      SpecifiedValueSerialization.value(of: $0.value)
+    }
+  }
+
+  @Test func numbersAreWrittenWithoutExponentsOrExtraDigits() {
+    #expect(serialized("flex-grow: 23.4e5") == ["2340000"])
+    #expect(serialized("flex-grow: .0") == ["0"])
+    #expect(serialized("flex-grow: 1.50") == ["1.5"])
+  }
+
+  @Test func integersAreWrittenAsIntegers() {
+    #expect(serialized("order: +3") == ["3"])
+  }
+
+  @Test func keywordsAreLowercase() {
+    #expect(serialized("flex-direction: COLUMN") == ["column"])
+  }
+
+  @Test func lengthsInOneUnitKeepTheirUnit() {
+    #expect(serialized("flex-basis: 2.50EM") == ["2.5em"])
+    #expect(serialized("flex-basis: 0") == ["0px"])
+    #expect(serialized("flex-basis: 7%") == ["7%"])
+  }
+
+  @Test func cssWideKeywordsAreThemselves() {
+    #expect(serialized("flex-grow: INHERIT") == ["inherit"])
+  }
+
+  @Test func calculationsHaveNoSerializationHere() {
+    #expect(serialized("flex-basis: calc(10px + 5%)") == [nil])
+  }
+
+  @Test func flexIsItsThreeLonghands() {
+    let longhands = ["flex-grow": "2", "flex-shrink": "3", "flex-basis": "0px"]
+
+    #expect(
+      SpecifiedValueSerialization.shorthandValue(of: "flex", longhands: longhands) == "2 3 0px")
+  }
+
+  @Test func flexFlowLeavesOutInitialValues() {
+    func flexFlow(_ direction: String, _ wrap: String) -> String? {
+      SpecifiedValueSerialization.shorthandValue(
+        of: "flex-flow", longhands: ["flex-direction": direction, "flex-wrap": wrap])
+    }
+
+    #expect(flexFlow("column", "nowrap") == "column")
+    #expect(flexFlow("row", "wrap") == "wrap")
+    #expect(flexFlow("row", "nowrap") == "row")
+    #expect(flexFlow("row-reverse", "wrap") == "row-reverse wrap")
+  }
+
+  @Test func aShorthandWithALonghandMissingHasNoValue() {
+    #expect(
+      SpecifiedValueSerialization.shorthandValue(of: "flex", longhands: ["flex-grow": "2"]) == nil)
+  }
+}

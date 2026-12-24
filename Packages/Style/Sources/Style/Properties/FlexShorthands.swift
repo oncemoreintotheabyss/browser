@@ -53,7 +53,11 @@ enum FlexShorthands {
       }
     }
     guard direction != nil || wrap != nil else { return nil }
-    return [direction, wrap].map { $0.map(DeclaredValue.specified) ?? .cssWide(.initial) }
+    // A longhand left out is its initial value, as written, so that it serializes as one.
+    return [
+      .specified(direction ?? .keyword(FlexDirection.row.rawValue)),
+      .specified(wrap ?? .keyword(FlexWrap.noWrap.rawValue)),
+    ]
   }
 
   /// `<'row-gap'> <'column-gap'>?`, the column gap the row gap when left out.

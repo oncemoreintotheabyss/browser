@@ -1,4 +1,0 @@
-e.style['flex-flow'] = "nowrap column" should set flex-direction
-e.style['flex-flow'] = "nowrap column" should set flex-wrap
-e.style['flex-flow'] = "wrap row-reverse" should set flex-direction
-e.style['flex-flow'] = "wrap row-reverse" should set flex-wrap

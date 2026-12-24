@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A site's icon, at the size of a line of text unless asked for another,
-/// or a globe while the site has none. Loads a saved icon for the site when
+/// or its domain's first letter while the site has none. Loads a saved icon for the site when
 /// it appears.
 struct SiteIconView: View {
   let url: URL?
@@ -19,7 +19,7 @@ struct SiteIconView: View {
           .interpolation(.high)
           .scaledToFit()
       } else {
-        Image(systemName: "globe")
+        Image(systemName: SitePlaceholderSymbol(url: url).name)
           .resizable()
           .scaledToFit()
           .foregroundStyle(.secondary)

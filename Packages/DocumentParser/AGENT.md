@@ -11,7 +11,9 @@ It also does the work the HTML standard assigns to element creation, insertion, 
 (Template contents are the DOM's.)
 And the way back: the HTML fragment serialization algorithm, which is what `innerHTML` returns.
 
-Not here: decoding bytes, running scripts, `document.write()`, custom elements, form control state (values, checkedness, the reset algorithm), shadow roots, and XML serialization.
+It also joins `XMLSyntax` to the DOM: `parseXMLDocument` applies `XMLTreeBuilder`'s events to a new XML document, as the HTML Standard's XML parser section says.
+
+Not here: decoding HTML bytes, running scripts, `document.write()`, custom elements, form control state (values, checkedness, the reset algorithm), shadow roots, and XML serialization.
 
 Where the rest attaches:
 
@@ -34,6 +36,9 @@ Its members:
 - `parsePlainTextDocument(_:contentType:) -> NodeID`: parse the decoded text of a text file (`text/plain` and the other types a browser shows as text) into a new HTML document whose body is one `pre` holding the text, through `HTMLTreeBuilder(plainText:)`.
   The document's content type is `contentType`, the response's MIME type, `text/plain` when not given.
   The loader decodes it with the plain-text encoding rules.
+- `parseXMLDocument(_:contentType:)` and `parseXMLDocument(_:contentType:scripts:) -> ParsedXMLDocument`: parse the decoded text of an XML document (a loader decodes its bytes with XMLSyntax's `XMLDecoding` product; this package links only `XMLSyntax`, which depends on nothing, so TextEncoding's tests can keep using it) into a new XML document whose content type is `contentType`, `application/xml` when not given.
+  The handler gets each HTML or SVG `script` after its end tag.
+  `ParsedXMLDocument` holds the document and the `XMLSyntaxError` that stopped the parse, if one did; the document keeps what was built before it, and reporting the error is the caller's.
 - `parseFragment(_:into:isScriptingEnabled:)`: parse in the context of the element `into` and replace its children with the result (its template contents, for a `template`).
 - `templateContents(of:) -> NodeID?`: a `template` element's contents, a document fragment.
   It forwards to `dom.templateContents(of:)`.
@@ -42,7 +47,7 @@ Its members:
   `serializeHTML(of:isScriptingEnabled:) -> String` writes the node itself too, as `outerHTML` does.
 - `html5libFormat(of:) -> String`: the descendants of a node in the html5lib tree-construction tests' format, used by the conformance tests and by the `HeadlessShell` tool.
 
-Consumed: `HTMLTreeBuilder` and its event types from `HTMLParser`; `DOMTree`, `NodeID`, `Attribute`, and `DocumentMode` from `DOM`; code point classes and the namespaces (`.htmlNamespace` and the rest) from `Infra`.
+Consumed: `HTMLTreeBuilder` and its event types from `HTMLParser`; `XMLTreeBuilder`, its event types, and `XMLSyntaxError` from `XMLSyntax`; `DOMTree`, `NodeID`, `Attribute`, and `DocumentMode` from `DOM`; code point classes and the namespaces (`.htmlNamespace` and the rest) from `Infra`.
 
 `DocumentTree` is a value, like `DOMTree`.
 The DOM package's two usage hazards apply to it unchanged: keep it in one stored property and mutate it there, and do not create nodes inside the arguments of a read.

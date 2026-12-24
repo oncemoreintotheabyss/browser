@@ -1,0 +1,1 @@
+- parseXMLDocument parses an XML document's bytes into a new XML document through XMLSyntax, pausing at HTML and SVG scripts and returning the error that stopped it.

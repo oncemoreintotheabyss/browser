@@ -20,11 +20,12 @@ let package = Package(
     .package(path: "../DOM"),
     .package(path: "../HTMLParser"),
     .package(path: "../Infra"),
+    .package(path: "../XMLSyntax"),
   ],
   targets: [
     .target(
       name: "DocumentParser",
-      dependencies: ["DOM", "HTMLParser", "Infra"],
+      dependencies: ["DOM", "HTMLParser", "Infra", "XMLSyntax"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
@@ -38,7 +39,9 @@ let package = Package(
     ),
     .testTarget(
       name: "DocumentParserTests",
-      dependencies: ["ConformanceRunner", "DOM", "DocumentParser", "HTMLParser", "Infra"],
+      dependencies: [
+        "ConformanceRunner", "DOM", "DocumentParser", "HTMLParser", "Infra", "XMLSyntax",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

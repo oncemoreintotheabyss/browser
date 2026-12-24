@@ -26,6 +26,12 @@ struct ReftestConformanceTests {
     "css/CSS2/box-display": "CSS2",
     "css/css-flexbox": "css-flexbox-1",
   ]
+  /// The report row each folder adds up in: one per spec, shared with the other packages that
+  /// report the spec's directory, so the site shows each spec once.
+  static let rowNames = [
+    "css/CSS2/box-display": "wpt CSS2",
+    "css/css-flexbox": "wpt css-flexbox",
+  ]
   static let suiteRoot = ReferenceImage.packages.appending(path: "RenderPage/Suites/wpt")
 
   /// The folders `script/bootstrap` fetches: scripts are read only from these, so that what
@@ -65,7 +71,8 @@ struct ReftestConformanceTests {
       outcomes.append(CaseResult(id: name, outcome: outcome))
     }
     let row = ReportRow(
-      name: "wpt css reftests", area: .css, suite: "wpt", path: folder, spec: Self.specs[folder])
+      name: Self.rowNames[folder] ?? "wpt css reftests", area: .css, suite: "wpt", path: folder,
+      spec: Self.specs[folder])
     try Ratchet(row: row).check(outcomes)
   }
 

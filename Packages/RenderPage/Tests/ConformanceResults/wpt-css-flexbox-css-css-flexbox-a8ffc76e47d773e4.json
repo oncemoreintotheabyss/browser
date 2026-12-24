@@ -3,7 +3,7 @@
   "errata" : 0,
   "errors" : 9,
   "expectedFailures" : 414,
-  "name" : "wpt css reftests",
+  "name" : "wpt css-flexbox",
   "package" : "RenderPage",
   "passing" : 545,
   "path" : "css/css-flexbox",

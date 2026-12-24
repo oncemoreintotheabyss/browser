@@ -3,7 +3,7 @@
   "errata" : 0,
   "errors" : 0,
   "expectedFailures" : 41,
-  "name" : "wpt css reftests",
+  "name" : "wpt CSS2",
   "package" : "RenderPage",
   "passing" : 45,
   "path" : "css/CSS2/box-display",

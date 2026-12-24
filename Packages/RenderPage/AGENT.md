@@ -103,7 +103,7 @@ A test passes when it matches every `match` and differs from every `mismatch`.
 The tests expected to fail are listed one per line, by path from the folder, in `Tests/ExpectedFailures/wpt/<folder>.txt`; the ratchet runs on ConformanceRunner, so `CONFORMANCE_RATCHET=tighten script/test` drops those that pass, `CONFORMANCE_RATCHET=record` writes the list of a new folder, and `RENDER_PAGE_WPT_LOG=<file>` appends each test's result and time to a file as it ends.
 A page that never finishes rendering cannot be timed out inside the process, so `<folder>.hangs.txt` lists such pages with their issue; they are not run and count as errors, so they are on the folder's list too (in css-flexbox, #1301 and #1307).
 A page with a script is skipped as needing scripting.
-Results go to the conformance report as "wpt css reftests" under CSS ([the conformance site's CSS page](https://oncemoreintotheabyss.github.io/browser/spec/css/)); the two folders take about two minutes together in a debug build.
+Results go to the conformance report under CSS, in the row of the folder's spec ("wpt CSS2", "wpt css-flexbox"), which adds up with the other packages' rows of the same name ([the conformance site's CSS page](https://oncemoreintotheabyss.github.io/browser/spec/css/)); the two folders take about two minutes together in a debug build.
 Pages are read as HTML even when they are `.xht` or `.xhtml` (#1308), and rendered without images and in no-quirks mode (#1258); many expected failures are for those reasons.
 `css/CSS2/margin-padding-clear` (684 tests, 16 passing, three minutes) was tried first and left out until rendering is faster; most of its references draw with tables and images.
 Add folders one at a time, watching the run's length.

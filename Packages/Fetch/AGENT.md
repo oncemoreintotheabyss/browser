@@ -69,7 +69,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
 - The generated `referrer-policy` files whose scenarios send a `fetch()`, an `XMLHttpRequest`, a `script` element's request, a nested iframe's navigation, or a link's navigation of a nested iframe (#2449) from an iframe or a srcdoc document (`gen/iframe.*`, `gen/srcdoc*`), run whole through `WPTTestharness` (`WPTReferrerPolicyFrameTests`, #1040): each frame's document is the client of its requests, with its own referrer policy (#2411), and its `document.referrer` is the referrer its navigation went out with (#2414).
   A srcdoc document under a page inherits the page's policy, from its `.headers` file or its `<meta name="referrer">` (#2413).
   The `img-tag` files run too (#2486): `image.py` writes the request's headers into the image's pixels, which the page reads back through a 2D canvas.
-  The SVG and MathML link and worker files do not run.
+  So do the SVG and MathML link files (#2820), whose links a script clicks with a `MouseEvent`; the worker files do not run.
 - `fetch/content-length/parsing.window.js`, over `resources/content-lengths.json`: each response is written as `content-length.py` writes it and read by `HTTP1ResponseParser`.
 - Ported from `fetch/h1-parsing/`, the subtests that only call `fetch()`, each response read by `HTTP1ResponseParser` as the server writes it: `h1-parsing.tentative.html` (its failures are in Decisions), `lone-cr.window.js`, `status-code.window.js`, `resources-with-0x00-in-header.window.js`.
   The frame, script, and image subtests need a page.

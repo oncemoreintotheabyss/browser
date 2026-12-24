@@ -156,6 +156,11 @@ Subtests are counted from scripts read only from the folders `script/bootstrap` 
 The ratchet and its adapter are in the `LayoutConformanceTests` target, apart from the unit tests in `LayoutTests`, so that `swift test --filter LayoutTests` builds and runs no ratchet.
 ConformanceRunner, DocumentParser, DOM, Images, JSLexer, Style, and WPTSubtests are dependencies of `LayoutConformanceTests` only.
 
+**The box, flow, and fragmentation modules' directories are counted as not run yet** (`WPTModulesNotRunYetTests`, #906), one row per module named after its directory ("wpt css-display") with its spec's current level, each one record by WPTSubtests' `WPTDirectoryCases`: every reftest one skipped case, every testharness.js file its subtests.
+`script/bootstrap` fetches those directories whole.
+Left out: `css/css-contain` (Style's row), `css/css-grid` (#878), and `css/css-zoom`, whose only test is a crash test that WPTSubtests does not count yet (#2935).
+When RenderPage's reftest ratchet starts running one of these directories, the files it runs leave this count in the same change.
+
 For everything else, until then:
 
 - `script/bootstrap` fetches nine folders of `css/CSS2`, four of `css/css-text`, and `css/css-lists` at a pinned commit to `Suites/wpt`, for reading.

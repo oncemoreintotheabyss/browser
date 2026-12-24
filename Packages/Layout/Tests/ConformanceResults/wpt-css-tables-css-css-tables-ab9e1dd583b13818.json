@@ -1,0 +1,26 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-tables",
+  "package" : "Layout",
+  "passing" : 0,
+  "path" : "css/css-tables",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not run yet: most are reftests, which need rendering" : 668
+  },
+  "skipped" : 668,
+  "spec" : "css-tables-3",
+  "standings" : {
+    "tentative" : {
+      "passing" : 0,
+      "total" : 0,
+      "upstreamTotal" : 67
+    }
+  },
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 668
+}

@@ -1,0 +1,1 @@
+- A test page whose harness fails and then completes on a second run takes that run, so its total stays as it was.

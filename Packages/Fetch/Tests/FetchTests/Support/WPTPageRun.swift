@@ -1,4 +1,5 @@
 import ConformanceRunner
+import Foundation
 import JavaScriptCoreEngine
 import Testing
 import WPTPageFetching
@@ -29,19 +30,30 @@ struct WPTPageRun {
   /// Runs the page and checks it, running it once more when a subtest fails unexpectedly, as a
   /// page can under load (#2014).
   func check() async throws {
-    try await Ratchet(upstreamPath: "wpt/" + path).check(
-      try await outcomes(), retryingWith: { Self.withHarnessCase(try await outcomes()) })
+    let expectedFailures = Fixtures.package.appending(
+      path: "Tests/ExpectedFailures/wpt/\(path).txt")
+    let listed = (try? String(contentsOf: expectedFailures, encoding: .utf8)) ?? ""
+    let listsHarness = listed.split(separator: "\n").contains { $0 == Self.harnessCase }
+    let first = try await Self.harnessSettled(
+      try await outcomes(), listsHarness: listsHarness, rerun: outcomes)
+    try await Ratchet(upstreamPath: "wpt/" + path).check(first, retryingWith: outcomes)
   }
 
-  /// A run's outcomes with the harness case passing when the harness completed: the case is
-  /// there only when the harness fails, so without it a first run's harness failure could not
-  /// pass when the page is run again (#2803).
-  static func withHarnessCase(_ outcomes: [(name: String, passed: Bool)]) -> [(
-    name: String, passed: Bool
-  )] {
-    let harness = Ratchet.escaped(TestharnessResults.harnessCaseID)
-    if outcomes.contains(where: { $0.name == harness }) { return outcomes }
-    return outcomes + [(name: harness, passed: true)]
+  private static let harnessCase = Ratchet.escaped(TestharnessResults.harnessCaseID)
+
+  /// The outcomes of a page whose harness failed without being listed, run once more: when
+  /// its harness then completes, the second run is taken whole, since a harness that completes
+  /// leaves no case of its own; otherwise the first run stands (#2803, #2832).
+  static func harnessSettled(
+    _ first: [(name: String, passed: Bool)], listsHarness: Bool,
+    rerun: () async throws -> [(name: String, passed: Bool)]
+  ) async throws -> [(name: String, passed: Bool)] {
+    let failed = { (run: [(name: String, passed: Bool)]) in
+      run.contains { $0.name == harnessCase && !$0.passed }
+    }
+    guard failed(first), !listsHarness else { return first }
+    let again = try await rerun()
+    return failed(again) ? first : again
   }
 
   private func outcomes() async throws -> [(name: String, passed: Bool)] {

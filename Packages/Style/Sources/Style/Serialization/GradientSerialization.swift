@@ -1,6 +1,11 @@
 import StyleOutput
 
-/// Computed gradients as CSS text, with every part written out.
+/// Computed gradients as CSS text, leaving out the parts at their defaults
+/// (a linear gradient's `180deg`, a radial gradient's `ellipse
+/// farthest-corner`, a conic gradient's `from 0deg`, and `at 50% 50%`), as
+/// CSSOM's "shortest serialization" principle asks and browsers do.
+///
+/// https://drafts.csswg.org/cssom/#serializing-css-values
 enum GradientSerialization {
   static func gradient(_ gradient: ImageGradient) -> String {
     switch gradient {
@@ -9,26 +14,51 @@ enum GradientSerialization {
         ComputedValueSerialization.color(stop.color)
           + (stop.turns.map { " " + ComputedValueSerialization.number($0 * 360) + "deg" } ?? "")
       }
-      return function("conic-gradient", conic.isRepeating) + "(from "
-        + ComputedValueSerialization.number(conic.from) + "deg at " + position(conic.position)
-        + ", " + stops.joined(separator: ", ") + ")"
+      let angle = ComputedValueSerialization.number(conic.from) + "deg"
+      let from = conic.from == 0 ? nil : "from " + angle
+      let parts = [from, at(conic.position)].compactMap(\.self).joined(separator: " ")
+      return function("conic-gradient", conic.isRepeating, parts, stops.joined(separator: ", "))
     case .linear(let linear):
-      return function("linear-gradient", linear.isRepeating) + "("
-        + direction(linear.direction) + ", " + colorStops(linear.stops) + ")"
+      return function(
+        "linear-gradient", linear.isRepeating, direction(linear.direction) ?? "",
+        colorStops(linear.stops))
     case .radial(let radial):
-      return function("radial-gradient", radial.isRepeating) + "(" + radial.shape.rawValue + " "
-        + size(radial.size) + " at " + position(radial.position) + ", "
-        + colorStops(radial.stops) + ")"
+      let parts = [shapeAndSize(radial), at(radial.position)].compactMap(\.self)
+      return function(
+        "radial-gradient", radial.isRepeating, parts.joined(separator: " "),
+        colorStops(radial.stops))
     }
   }
 
-  private static func function(_ name: String, _ isRepeating: Bool) -> String {
-    isRepeating ? "repeating-" + name : name
+  /// `name(parts, stops)`, or `name(stops)` when no part is written.
+  private static func function(
+    _ name: String, _ isRepeating: Bool, _ parts: String, _ stops: String
+  ) -> String {
+    let arguments = parts.isEmpty ? stops : parts + ", " + stops
+    return (isRepeating ? "repeating-" + name : name) + "(" + arguments + ")"
   }
 
-  private static func direction(_ direction: GradientDirection) -> String {
+  /// A radial gradient's shape and size; nil for the default, `ellipse
+  /// farthest-corner`, and the shape alone for a circle that size.
+  private static func shapeAndSize(_ radial: RadialGradient) -> String? {
+    guard radial.size == .farthestCorner else {
+      return radial.shape.rawValue + " " + size(radial.size)
+    }
+    return radial.shape == .ellipse ? nil : radial.shape.rawValue
+  }
+
+  /// `at` and a position; nil for the center.
+  private static func at(_ position: BackgroundPosition) -> String? {
+    let center = LengthPercentage.percentage(percent: 50)
+    guard position.horizontal != center || position.vertical != center else { return nil }
+    return "at " + self.position(position)
+  }
+
+  /// The direction; nil for the default, `180deg` (`to bottom`).
+  private static func direction(_ direction: GradientDirection) -> String? {
     switch direction {
-    case .angle(let degrees): ComputedValueSerialization.number(degrees) + "deg"
+    case .angle(let degrees):
+      degrees == 180 ? nil : ComputedValueSerialization.number(degrees) + "deg"
     case .toward(let horizontal, let vertical):
       "to " + [vertical?.rawValue, horizontal?.rawValue].compactMap(\.self).joined(separator: " ")
     }

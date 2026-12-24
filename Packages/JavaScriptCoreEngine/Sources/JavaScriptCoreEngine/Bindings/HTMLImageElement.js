@@ -72,7 +72,8 @@
   const updates = new WeakMap();
 
   // Each image's current request, once its update has an answer: whether it is completely
-  // available, and its natural width and height. An image with none is unavailable.
+  // available, its natural width and height, and, when it is, the native image a canvas draws
+  // (`image`). An image with none is unavailable.
   // https://html.spec.whatwg.org/multipage/images.html#image-request
   const currentRequests = new WeakMap();
 
@@ -106,10 +107,11 @@
         setting === "anonymous" ? "same-origin" : "include",
         image.referrerPolicy ?? ""
       ];
-      const started = url !== undefined && native.fetchImage(fields, (loaded, width, height) => {
+      const started = url !== undefined && native.fetchImage(fields, (loaded, width, height, loadedImage) => {
         if (updates.get(image) !== update) return;
         updates.delete(image);
-        currentRequests.set(image, loaded ? { width, height } : { width: 0, height: 0 });
+        currentRequests.set(
+          image, loaded ? { width, height, image: loadedImage } : { width: 0, height: 0 });
         fire(image, loaded ? "load" : "error");
       });
       if (started) return;
@@ -199,6 +201,24 @@
     }
   }
   bindings.expose("HTMLImageElement", HTMLImageElement);
+
+  // What a canvas's `drawImage()` finds in an `img`: "broken" when its current request is,
+  // null while it has no image yet, or else its native image, whose pixels a canvas asks the
+  // page for.
+  // https://html.spec.whatwg.org/multipage/canvas.html#check-the-usability-of-the-image-argument
+  bindings.imageForCanvas = function (image) {
+    const request = currentRequests.get(image);
+    if (request === undefined) return null;
+    if (request.image === undefined) return "broken";
+    return request.image;
+  };
+
+  // With no layout, an `img`'s rendered size is the one its `width` and `height` give, which
+  // `clientWidth` and `clientHeight` read (Element.js).
+  bindings.renderedSize = function (element) {
+    if (!(element instanceof HTMLImageElement)) return null;
+    return { width: element.width, height: element.height };
+  };
 
   // The legacy factory function `new Image(width, height)`: an `img` element of the window's
   // document, with the `width` and `height` given.

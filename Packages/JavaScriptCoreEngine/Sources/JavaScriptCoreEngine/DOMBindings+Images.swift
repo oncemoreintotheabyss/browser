@@ -1,4 +1,5 @@
 import DOM
+import Foundation
 import ScriptEngineInterface
 
 /// Native functions behind an `img` element's image: `Bindings/HTMLImageElement.js` decides
@@ -9,7 +10,8 @@ import ScriptEngineInterface
 extension DOMBindings {
   func installImageFunctions() {
     // `fetchImage(fields, answer)`: `fields` is the URL, mode, credentials mode, and referrer
-    // policy. `answer` gets whether the image loaded, and its natural width and height.
+    // policy. `answer` gets whether the image loaded, its natural width and height, and, when
+    // it loaded, the image as a `NativeLoadedImage` for a canvas to draw.
     // False, and no request, when the page has no Fetch.
     define("fetchImage") { [unowned self] arguments in
       guard let fetcher = self.host.fetcher, arguments.values.count > 1 else {
@@ -20,8 +22,10 @@ extension DOMBindings {
       fetcher.fetch(request) { [weak self] response in
         guard let self else { return }
         let size = self.naturalSize(of: response)
+        let image: Any =
+          size == nil ? NSNull() : response.map(Self.loadedImage(of:)) ?? NSNull()
         self.callFromHost(
-          answer, withArguments: [size != nil, size?.width ?? 0, size?.height ?? 0])
+          answer, withArguments: [size != nil, size?.width ?? 0, size?.height ?? 0, image])
       }
       return .boolean(true)
     }
@@ -35,9 +39,19 @@ extension DOMBindings {
   private func naturalSize(of response: ResourceResponse?) -> ImageNaturalSize? {
     guard let response else { return nil }
     guard let images = host.images else { return ImageNaturalSize(width: 0, height: 0) }
+    return images.naturalSize(of: response.body, contentType: Self.contentType(of: response))
+  }
+
+  private static func loadedImage(of response: ResourceResponse) -> NativeLoadedImage {
+    NativeLoadedImage(
+      body: response.body, contentType: contentType(of: response),
+      isOriginClean: response.type != "opaque")
+  }
+
+  /// The response's `Content-Type` values combined, or nil when it has none.
+  private static func contentType(of response: ResourceResponse) -> String? {
     let contentTypes = response.headers.filter { $0.name.lowercased() == "content-type" }
-    let contentType = contentTypes.isEmpty ? nil : contentTypes.map(\.value).joined(separator: ", ")
-    return images.naturalSize(of: response.body, contentType: contentType)
+    return contentTypes.isEmpty ? nil : contentTypes.map(\.value).joined(separator: ", ")
   }
 
   /// Tells the image bindings that an attribute of `element` was set, changed, or removed,

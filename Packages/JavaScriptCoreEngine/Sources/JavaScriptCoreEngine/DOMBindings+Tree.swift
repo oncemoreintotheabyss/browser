@@ -89,6 +89,8 @@ extension DOMBindings {
       switch dom.localName(of: node) {
       case "audio":
         return "HTMLAudioElement"
+      case "canvas":
+        return "HTMLCanvasElement"
       case "form":
         return "HTMLFormElement"
       case "iframe":

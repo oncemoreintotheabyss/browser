@@ -47,6 +47,12 @@
     set innerHTML(value) { native.setInnerHTML(node(this), value === null ? "" : String(value)); }
     get outerHTML() { return native.outerHTML(node(this)); }
 
+    // With no layout, no element has a box, so its client area is 0 by 0, except an `img`,
+    // whose rendered size the image bindings give (`bindings.renderedSize`).
+    // https://drafts.csswg.org/cssom-view/#dom-element-clientwidth
+    get clientWidth() { return bindings.renderedSize?.(this)?.width ?? 0; }
+    get clientHeight() { return bindings.renderedSize?.(this)?.height ?? 0; }
+
     // https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-insertadjacenthtml
     insertAdjacentHTML(position, string) {
       if (arguments.length < 2) throw new TypeError("insertAdjacentHTML needs 2 arguments");

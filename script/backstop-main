@@ -49,7 +49,8 @@ def report_failure(sha, description)
   open = LocalRun.capture('gh', 'issue', 'list', '--state', 'open', '--search', "\"#{ISSUE_TITLE}\" in:title",
                           '--json', 'number', '--jq', '.[0].number // empty', directory: ROOT).chomp
   if open.empty?
-    LocalRun.capture('gh', 'issue', 'create', '--title', ISSUE_TITLE, '--label', 'task', '--label', 'tooling',
+    LocalRun.capture('gh', 'issue', 'create', '--title', ISSUE_TITLE, '--label', 'package:repo',
+                     '--label', 'track:tooling', '--milestone', 'T-3: Trustworthy CI',
                      '--body', body, directory: ROOT)
   else
     LocalRun.capture('gh', 'issue', 'comment', open, '--body', body, directory: ROOT)

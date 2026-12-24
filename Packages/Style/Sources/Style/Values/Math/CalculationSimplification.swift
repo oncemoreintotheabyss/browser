@@ -18,7 +18,7 @@ enum CalculationSimplification {
     case .minimum(let children): return .minimum(combined(children.map(simplify), keep: <))
     case .maximum(let children): return .maximum(combined(children.map(simplify), keep: >))
     case .clamp(let minimum, let value, let maximum):
-      return .clamp(
+      return clamp(
         minimum: minimum.map(simplify), value: simplify(value), maximum: maximum.map(simplify))
     case .round(let strategy, let value, let step):
       return .round(strategy, simplify(value), simplify(step))
@@ -32,6 +32,20 @@ enum CalculationSimplification {
     case .binary(let function, let first, let second):
       return .binary(function, simplify(first), simplify(second))
     case .number, .length, .dimension, .percentage: return node
+    }
+  }
+
+  /// `clamp()` with a bound of `none` is `min()` or `max()` of the other
+  /// two, and with both its value alone, as web-platform-tests'
+  /// `clamp-partial-serialize.tentative.html` serializes it.
+  private static func clamp(
+    minimum: CalculationNode?, value: CalculationNode, maximum: CalculationNode?
+  ) -> CalculationNode {
+    switch (minimum, maximum) {
+    case (nil, nil): value
+    case (nil, let maximum?): .minimum(combined([value, maximum], keep: <))
+    case (let minimum?, nil): .maximum(combined([minimum, value], keep: >))
+    case (let minimum?, let maximum?): .clamp(minimum: minimum, value: value, maximum: maximum)
     }
   }
 

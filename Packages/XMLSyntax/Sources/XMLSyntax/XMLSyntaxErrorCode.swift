@@ -35,6 +35,15 @@ public enum XMLSyntaxErrorCode: String, Sendable {
   /// A processing instruction whose target is `xml` in any case, other than the XML
   /// declaration at the very start.
   case reservedProcessingInstructionTarget = "reserved-processing-instruction-target"
+  /// A name that is not a `QName` (two colons, or one at either end), or a colon in a name
+  /// that may have none, such as a processing instruction's target.
+  case invalidQualifiedName = "invalid-qualified-name"
+  /// A prefix with no namespace declaration in scope.
+  case undeclaredPrefix = "undeclared-prefix"
+  /// A namespace declaration Namespaces in XML 1.0 forbids: of the `xmlns` prefix, of `xml`
+  /// to another namespace, of another prefix to the `xml` or `xmlns` namespace, or of a
+  /// prefix to the empty string; or an element named with the `xmlns` prefix.
+  case invalidNamespaceDeclaration = "invalid-namespace-declaration"
   /// A document type declaration, which XMLSyntax does not read yet (#2593).
   case unsupportedDocumentType = "unsupported-document-type"
   /// More elements open at once than `XMLLimits.nestingDepth`.

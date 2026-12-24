@@ -16,7 +16,9 @@ It does not build a DOM, run scripts, or decide what a document becomes after an
 `XMLReader` reads a whole document's text into `XMLToken`s and throws an `XMLSyntaxError` (an `XMLSyntaxErrorCode` and an `XMLSourcePosition`: line, UTF-16 column, UTF-8 offset) at the first well-formedness error or limit passed, then hands out nothing more.
 It checks what spans tokens: one root element, matching end tags, nesting depth, and nothing but comments, processing instructions, and white space around the root.
 `XMLTokenizer` checks each token's own grammar: characters, names, references, comments, processing instructions, CDATA sections, the XML declaration, and attribute-value normalization for undeclared attributes.
-A document type declaration is reported as `unsupportedDocumentType` until the internal subset is read (#2593); namespaces (#2592), encoding detection (#2594), and tree events with incremental input (#2595) are not built yet.
+`XMLReader` also processes namespaces: it resolves each `XMLStartTag`'s and `XMLAttribute`'s `namespace` and rejects what Namespaces in XML 1.0 forbids; `XMLQualifiedName` splits a name into prefix and local name.
+A namespace error's position is its start tag's.
+A document type declaration is reported as `unsupportedDocumentType` until the internal subset is read (#2593); encoding detection (#2594) and tree events with incremental input (#2595) are not built yet.
 DocumentParser is the consumer (#2667).
 
 ## Conformance
@@ -24,7 +26,7 @@ DocumentParser is the consumer (#2667).
 The W3C XML Conformance Test Suite defines done.
 `script/bootstrap` fetches its pinned tarball into `Suites/xmlconf`.
 The `xmlconf` rows, in the XML area, count every test in every catalog the suite lists.
-A `not-wf` test passes when it is rejected, and a `valid` one when it is accepted; a namespace error is not caught yet, so those `not-wf` tests are expected failures.
+A `not-wf` test passes when it is rejected, and a `valid` one when it is accepted.
 XML 1.1, Namespaces 1.1, validity, `NAMESPACE="no"`, and editions-one-to-four tests are skipped as not supported, citing their decisions, and `error` tests as having nothing to check.
 Documents with a DTD wait for #2593, and documents not in UTF-8 for #2594.
 The numbers are on [the conformance site](https://oncemoreintotheabyss.github.io/spec/).

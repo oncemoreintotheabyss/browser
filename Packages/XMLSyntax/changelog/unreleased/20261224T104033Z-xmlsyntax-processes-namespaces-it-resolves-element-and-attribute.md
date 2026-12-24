@@ -1,0 +1,1 @@
+- XMLSyntax processes namespaces: it resolves element and attribute namespaces and rejects what Namespaces in XML 1.0 forbids.

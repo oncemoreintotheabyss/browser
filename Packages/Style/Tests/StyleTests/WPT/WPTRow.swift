@@ -48,6 +48,14 @@ struct WPTRow: Sendable {
       .union(ComputedStylePageTests.files(in: "css/css-contain"))
   }
 
+  /// The property files of `css/css-flexbox`, which check what Style parses and computes.
+  /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
+  static let flexboxParsing = WPTRow(
+    name: "wpt css-flexbox", directory: "css/css-flexbox/parsing", spec: "css-flexbox-1"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-flexbox/parsing")
+  }
+
   static let selectors = WPTRow(
     name: "wpt css/selectors", directory: CSS3SelectorsTests.folder, spec: "selectors-4"
   ) {
@@ -102,6 +110,7 @@ struct WPTRow: Sendable {
     cascade,
     color,
     contain,
+    flexboxParsing,
     selectors,
     selectorsInvalidation,
     selectorsLang,

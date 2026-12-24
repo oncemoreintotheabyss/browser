@@ -21,6 +21,7 @@ enum ConformanceRatchet {
     "css/css-cascade",
     "css/css-color",
     "css/css-contain",
+    "css/css-flexbox/parsing",
     "css/css-values",
     "css/selectors",
     "css/support",

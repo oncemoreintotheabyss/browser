@@ -1,0 +1,1 @@
+Property flex-basis value 'calc(10% + 0px)'

@@ -11,6 +11,7 @@ public struct ReportRow: Hashable, Sendable {
     case networking = "Networking"
     case text = "Text"
     case url = "URL"
+    case xml = "XML"
   }
 
   /// The label of the report's row, such as `wpt url`. Results with the same name add up to one

@@ -1,0 +1,1 @@
+- Changed AGENT.md so the whole script/cibuild runs before each push, and lint and unit tests before each commit.

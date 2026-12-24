@@ -4,10 +4,12 @@
 #
 # web-platform-tests reference tests run under a ratchet
 # (ReftestConformanceTests): each test page and the page it must match are
-# rendered and compared pixel by pixel. Only the folders the ratchet runs
-# are fetched, with the shared reference pages and support files they use.
+# rendered and compared pixel by pixel. The rest of each directory the
+# package reports is counted as not run yet (WPTNotRunYetTests), so the
+# whole directory is fetched, with the shared reference pages and support
+# files, and the harness folders the counter reads scripts from.
 set -e
 cd "$(dirname "$0")/.."
 
 ../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 \
-  css/CSS2/box-display css/CSS2/support css/css-flexbox css/reference css/support
+  common css/CSS2 css/css-flexbox css/reference css/support resources

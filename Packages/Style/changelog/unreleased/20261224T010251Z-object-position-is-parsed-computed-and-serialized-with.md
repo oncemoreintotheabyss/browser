@@ -1,0 +1,1 @@
+- object-position is parsed, computed, and serialized, with CSS Values 5's x-start, x-end, y-start, and y-end mapped by the element's writing mode.

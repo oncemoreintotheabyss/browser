@@ -20,6 +20,11 @@ public struct BackgroundPosition: Sendable, Hashable {
   public static let topLeft = Self(
     horizontal: .percentage(percent: 0), vertical: .percentage(percent: 0))
 
+  /// `50% 50%`: the initial value of `object-position`, which is a
+  /// position of the same kind.
+  public static let center = Self(
+    horizontal: .percentage(percent: 50), vertical: .percentage(percent: 50))
+
   public init(horizontal: LengthPercentage, vertical: LengthPercentage) {
     self.horizontal = horizontal
     self.vertical = vertical

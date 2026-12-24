@@ -8,12 +8,28 @@ enum PositionPart: Hashable {
   case keyword(String)
   case length(SpecifiedLength)
 
-  private static let horizontalKeywords: Set<String> = ["center", "left", "right"]
-  private static let verticalKeywords: Set<String> = ["bottom", "center", "top"]
+  private static let horizontalKeywords: Set<String> = [
+    "center", "left", "right", "x-end", "x-start",
+  ]
+  private static let verticalKeywords: Set<String> = [
+    "bottom", "center", "top", "y-end", "y-start",
+  ]
+  private static let logicalKeywords: Set<String> = ["x-end", "x-start", "y-end", "y-start"]
 
   static func parse(_ cursor: inout ValueCursor) -> Self? {
+    parse(&cursor, allowsLogical: false)
+  }
+
+  /// A part of CSS Values 5's `<position>`, which also takes the logical
+  /// `x-start`, `x-end`, `y-start`, and `y-end` (section 9.1, tentative).
+  static func parseAllowingLogical(_ cursor: inout ValueCursor) -> Self? {
+    parse(&cursor, allowsLogical: true)
+  }
+
+  private static func parse(_ cursor: inout ValueCursor, allowsLogical: Bool) -> Self? {
     if let keyword = cursor.nextKeyword,
-      horizontalKeywords.contains(keyword) || verticalKeywords.contains(keyword)
+      horizontalKeywords.contains(keyword) || verticalKeywords.contains(keyword),
+      allowsLogical || !logicalKeywords.contains(keyword)
     {
       _ = cursor.consume()
       return .keyword(keyword)
@@ -34,7 +50,7 @@ enum PositionPart: Hashable {
   private static func oneValue(_ part: Self) -> (PositionOffset, PositionOffset)? {
     switch part {
     case .length(let length): (PositionOffset(offset: length), .center)
-    case .keyword("top"), .keyword("bottom"): (.center, offset(part, nil))
+    case .keyword(let keyword) where isVertical(keyword) == true: (.center, offset(part, nil))
     case .keyword: (offset(part, nil), .center)
     }
   }
@@ -79,12 +95,13 @@ enum PositionPart: Hashable {
     }
   }
 
-  /// True for `top` and `bottom`, false for `left` and `right`, nil for
-  /// `center`, which fits either axis.
+  /// True for `top`, `bottom`, `y-start`, and `y-end`, false for `left`,
+  /// `right`, `x-start`, and `x-end`, nil for `center`, which fits either
+  /// axis.
   private static func isVertical(_ keyword: String) -> Bool? {
     switch keyword {
-    case "top", "bottom": true
-    case "left", "right": false
+    case "bottom", "top", "y-end", "y-start": true
+    case "left", "right", "x-end", "x-start": false
     default: nil
     }
   }
@@ -103,6 +120,10 @@ enum PositionPart: Hashable {
     case .keyword("center"): return .center
     case .keyword("right"), .keyword("bottom"):
       return length.map { PositionOffset(isFromFarEdge: true, offset: $0) } ?? .far
+    case .keyword("x-start"), .keyword("y-start"):
+      return PositionOffset(isLogical: true, offset: length ?? .percent(0))
+    case .keyword("x-end"), .keyword("y-end"):
+      return PositionOffset(isFromFarEdge: true, isLogical: true, offset: length ?? .percent(0))
     case .keyword:
       return length.map { PositionOffset(offset: $0) } ?? .near
     }

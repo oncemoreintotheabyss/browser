@@ -173,6 +173,7 @@ enum PropertyRegistry {
     "min-height": SizeProperties.minHeight,
     "min-inline-size": SizeProperties.minInlineSize,
     "min-width": SizeProperties.minWidth,
+    "object-position": ObjectPositionProperty.definition,
     "opacity": BoxProperties.opacity,
     "order": FlexProperties.order,
     "orphans": FragmentationProperties.orphans,

@@ -23,6 +23,10 @@ extension StyleComputer {
       style.update(\.backgroundRepeat, to: values.compactMap(Self.repeatStyle))
     case .backgroundSize:
       style.update(\.backgroundSize, to: values.compactMap { Self.size($0, context) })
+    case .objectPosition:
+      let physical = values.first.map { LogicalPosition.physical($0, in: style) }
+      guard let position = physical.flatMap({ Self.position($0, context) }) else { return }
+      style.update(\.objectPosition, to: position)
     default: break
     }
   }

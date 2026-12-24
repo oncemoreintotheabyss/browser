@@ -91,6 +91,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case maxWidth = "max-width"
   case minHeight = "min-height"
   case minWidth = "min-width"
+  case objectPosition = "object-position"
   case opacity
   case order
   case orphans
@@ -197,6 +198,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .left,
       .marginBottom, .marginLeft, .marginRight, .marginTop,
       .maxHeight, .maxLines, .maxWidth, .minHeight, .minWidth,
+      .objectPosition,
       .opacity,
       .order,
       .overflowX, .overflowY,

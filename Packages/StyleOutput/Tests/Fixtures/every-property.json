@@ -91,6 +91,7 @@
       "max-width": "max-content",
       "min-height": "min-content",
       "min-width": 100,
+      "object-position": [{ "percent": 25 }, 10],
       "opacity": 0.5,
       "order": -1,
       "orphans": 3,

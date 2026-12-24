@@ -1,0 +1,13 @@
+object-position: center;
+object-position: left;
+object-position: 10% 20px;
+object-position: bottom right;
+object-position: right 10px bottom 20%;
+object-position: center 50px;
+object-position: right 10px top;
+object-position: center center 10px;
+object-position: 10px 20px 30px;
+object-position: left right;
+object-position: center 10px center;
+object-position: x-start;
+object-position: y-end 10px x-end 20%;

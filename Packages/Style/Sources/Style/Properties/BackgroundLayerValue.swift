@@ -17,13 +17,17 @@ public enum BackgroundLayerValue: Sendable, Hashable {
 
 /// One axis of a `<bg-position>`: an offset from the near edge (left or
 /// top) or from the far edge (right or bottom). `center` is 50% from the
-/// near edge.
+/// near edge. A logical offset (`x-start`, `y-end`) is from the axis's
+/// start edge, or from its end edge when `isFromFarEdge`, until the
+/// element's writing mode says which physical edge that is.
 public struct PositionOffset: Sendable, Hashable {
   public var isFromFarEdge: Bool
+  public var isLogical: Bool
   public var offset: SpecifiedLength
 
-  public init(isFromFarEdge: Bool = false, offset: SpecifiedLength) {
+  public init(isFromFarEdge: Bool = false, isLogical: Bool = false, offset: SpecifiedLength) {
     self.isFromFarEdge = isFromFarEdge
+    self.isLogical = isLogical
     self.offset = offset
   }
 

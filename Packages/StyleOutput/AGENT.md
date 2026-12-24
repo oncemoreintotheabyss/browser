@@ -118,6 +118,7 @@ A computed style is an object keyed by CSS property name, and it reads like a de
 - `text-decoration-line` is `"none"` or a list of its keywords, each once: `["underline", "line-through"]`.
   `text-decoration-thickness` is `"auto"`, `"from-font"`, or pixels; `text-underline-offset` is `"auto"` or pixels (their percentages are of 1em and already lengths).
 - The background layer properties are lists, one value per layer, the top layer first: `background-image` is `["none"]` or holds `{ "url": "a.png", "baseURL": "https://…/style.css" }` or a gradient, `{ "linear": … }`, `{ "radial": … }`, or `{ "conic": … }`, each with its members keyed by name (`ImageGradient`); `background-position` pairs (`[[{ "percent": 50 }, 10]]`); `background-size` `"cover"`, `"contain"`, or `["auto", 10]` pairs; `background-repeat` keyword pairs (`[["repeat", "no-repeat"]]`); `background-origin` and `background-clip` box keywords.
+- `object-position` is one `BackgroundPosition` pair (`[{ "percent": 25 }, 10]`), resolved against the box less the replaced content as a background layer's is; nothing places replaced content by it yet.
 - A tree may list the images its styles name, as loaded: `"images": [{ "reference": { "url": … }, "content": { "image": 1, "naturalWidth": 4, "naturalHeight": 2 } }]`, next to `"root"`.
 
 A styled tree is nested the way the document is:

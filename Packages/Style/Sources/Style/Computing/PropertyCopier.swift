@@ -85,6 +85,7 @@ enum PropertyCopier {
     .maxWidth: copier(\.maxWidth),
     .minHeight: copier(\.minHeight),
     .minWidth: copier(\.minWidth),
+    .objectPosition: copier(\.objectPosition),
     .opacity: copier(\.opacity),
     .orphans: copier(\.orphans),
     .overflowWrap: copier(\.overflowWrap),

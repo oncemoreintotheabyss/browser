@@ -1,0 +1,1 @@
+- Added object-position to ComputedStyle and StyleProperty, a BackgroundPosition, with BackgroundPosition.center as its initial value.

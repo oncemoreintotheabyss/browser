@@ -1,0 +1,1 @@
+- XHTML and MathML documents get HTMLParser's named character references, so &nbsp; and the rest work in them.

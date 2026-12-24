@@ -37,6 +37,7 @@ Its members:
   The document's content type is `contentType`, the response's MIME type, `text/plain` when not given.
   The loader decodes it with the plain-text encoding rules.
 - `parseXMLDocument(_:contentType:)` and `parseXMLDocument(_:contentType:scripts:) -> ParsedXMLDocument`: parse the decoded text of an XML document (a loader decodes its bytes with XMLSyntax's `XMLDecoding` product; this package links only `XMLSyntax`, which depends on nothing, so TextEncoding's tests can keep using it) into a new XML document whose content type is `contentType`, `application/xml` when not given.
+  A document whose public identifier is one of the XHTML or MathML ones gets HTMLParser's named character references (`&nbsp;` and the rest), through `HTMLCharacterReferenceTable`, XMLSyntax's `XMLNamedCharacterReferences` over `HTMLNamedCharacterReferences`.
   The handler gets each HTML or SVG `script` after its end tag.
   `ParsedXMLDocument` holds the document and the `XMLSyntaxError` that stopped the parse, if one did; the document keeps what was built before it, and reporting the error is the caller's.
 - `parseFragment(_:into:isScriptingEnabled:)`: parse in the context of the element `into` and replace its children with the result (its template contents, for a `template`).
@@ -47,7 +48,7 @@ Its members:
   `serializeHTML(of:isScriptingEnabled:) -> String` writes the node itself too, as `outerHTML` does.
 - `html5libFormat(of:) -> String`: the descendants of a node in the html5lib tree-construction tests' format, used by the conformance tests and by the `HeadlessShell` tool.
 
-Consumed: `HTMLTreeBuilder` and its event types from `HTMLParser`; `XMLTreeBuilder`, its event types, and `XMLSyntaxError` from `XMLSyntax`; `DOMTree`, `NodeID`, `Attribute`, and `DocumentMode` from `DOM`; code point classes and the namespaces (`.htmlNamespace` and the rest) from `Infra`.
+Consumed: `HTMLTreeBuilder`, its event types, and `HTMLNamedCharacterReferences` from `HTMLParser`; `XMLTreeBuilder`, its event types, `XMLNamedCharacterReferences`, and `XMLSyntaxError` from `XMLSyntax`; `DOMTree`, `NodeID`, `Attribute`, and `DocumentMode` from `DOM`; code point classes and the namespaces (`.htmlNamespace` and the rest) from `Infra`.
 
 `DocumentTree` is a value, like `DOMTree`.
 The DOM package's two usage hazards apply to it unchanged: keep it in one stored property and mutate it there, and do not create nodes inside the arguments of a read.

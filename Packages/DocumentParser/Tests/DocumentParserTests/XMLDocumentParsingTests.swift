@@ -67,4 +67,12 @@ private struct RecordedScripts: ScriptElementHandling {
     let html = try #require(Self.documentElement(of: parsed.document, in: tree))
     #expect(tree.dom.textContent(of: html) == "kept")
   }
+
+  @Test func anXHTMLDocumentHasHTMLsNamedCharacterReferences() throws {
+    var tree = DocumentTree()
+    let parsed = tree.parseXMLDocument(Self.text("XML/named-references.xhtml"))
+    #expect(parsed.error == nil)
+    let html = try #require(Self.documentElement(of: parsed.document, in: tree))
+    #expect(tree.dom.textContent(of: html) == "café\u{A0}&A")
+  }
 }

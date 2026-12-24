@@ -1,0 +1,10 @@
+branding.js sloppy
+branding.js strict
+name.js sloppy
+name.js strict
+prop-desc.js sloppy
+prop-desc.js strict
+valid-id.js sloppy
+valid-id.js strict
+valid-options.js sloppy
+valid-options.js strict

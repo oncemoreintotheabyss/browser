@@ -1,0 +1,2 @@
+infinity-throws-rangeerror.js sloppy
+infinity-throws-rangeerror.js strict

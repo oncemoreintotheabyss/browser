@@ -1,0 +1,2 @@
+prop-desc.js sloppy
+prop-desc.js strict

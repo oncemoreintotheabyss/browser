@@ -1,0 +1,2 @@
+calendar-intl-objects.js sloppy
+calendar-intl-objects.js strict

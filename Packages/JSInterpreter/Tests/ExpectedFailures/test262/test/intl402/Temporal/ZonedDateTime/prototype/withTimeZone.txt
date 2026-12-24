@@ -1,0 +1,2 @@
+preserves-calendar.js sloppy
+preserves-calendar.js strict

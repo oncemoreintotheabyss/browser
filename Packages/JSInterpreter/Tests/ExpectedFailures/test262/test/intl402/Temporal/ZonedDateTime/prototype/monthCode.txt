@@ -1,0 +1,10 @@
+chinese-calendar-dates.js sloppy
+chinese-calendar-dates.js strict
+dangi-calendar-dates.js sloppy
+dangi-calendar-dates.js strict
+leap-months-hebrew.js sloppy
+leap-months-hebrew.js strict
+no-leap-months-non-lunisolar.js sloppy
+no-leap-months-non-lunisolar.js strict
+no-leap-months-persian.js sloppy
+no-leap-months-persian.js strict

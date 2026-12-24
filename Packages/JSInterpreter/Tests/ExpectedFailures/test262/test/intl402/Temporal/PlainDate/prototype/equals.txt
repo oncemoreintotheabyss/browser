@@ -1,0 +1,10 @@
+argument-object-valid.js sloppy
+argument-object-valid.js strict
+argument-string.js sloppy
+argument-string.js strict
+calendar-is-compared.js sloppy
+calendar-is-compared.js strict
+canonicalize-calendar.js sloppy
+canonicalize-calendar.js strict
+infinity-throws-rangeerror.js sloppy
+infinity-throws-rangeerror.js strict

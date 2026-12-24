@@ -1,0 +1,8 @@
+ctor-custom-get-prototype-poison-throws.js sloppy
+ctor-custom-get-prototype-poison-throws.js strict
+ctor-custom-prototype.js sloppy
+ctor-custom-prototype.js strict
+ctor-default-prototype.js sloppy
+ctor-default-prototype.js strict
+proto-from-ctor-realm.js sloppy
+proto-from-ctor-realm.js strict

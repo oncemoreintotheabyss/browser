@@ -1,0 +1,4 @@
+chinese-calendar-dates.js sloppy
+chinese-calendar-dates.js strict
+dangi-calendar-dates.js sloppy
+dangi-calendar-dates.js strict

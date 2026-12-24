@@ -1,0 +1,6 @@
+disregards-calendar-if-exact-times-equal.js sloppy
+disregards-calendar-if-exact-times-equal.js strict
+exhaustive.js sloppy
+exhaustive.js strict
+infinity-throws-rangeerror.js sloppy
+infinity-throws-rangeerror.js strict

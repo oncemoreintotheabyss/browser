@@ -1,0 +1,4 @@
+calendar-ignored.js sloppy
+calendar-ignored.js strict
+infinity-throws-rangeerror.js sloppy
+infinity-throws-rangeerror.js strict

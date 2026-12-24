@@ -1,0 +1,2 @@
+basic-roc.js sloppy
+basic-roc.js strict

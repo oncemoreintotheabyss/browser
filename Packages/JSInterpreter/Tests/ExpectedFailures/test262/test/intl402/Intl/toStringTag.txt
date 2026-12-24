@@ -1,0 +1,4 @@
+toString.js sloppy
+toString.js strict
+toStringTag.js sloppy
+toStringTag.js strict

@@ -1,0 +1,6 @@
+toString-removed-tag.js sloppy
+toString-removed-tag.js strict
+toString.js sloppy
+toString.js strict
+toStringTag.js sloppy
+toStringTag.js strict

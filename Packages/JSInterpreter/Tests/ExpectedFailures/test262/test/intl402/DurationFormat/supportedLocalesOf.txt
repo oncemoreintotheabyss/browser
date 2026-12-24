@@ -1,0 +1,16 @@
+basic.js sloppy
+basic.js strict
+branding.js sloppy
+branding.js strict
+length.js sloppy
+length.js strict
+locales-empty.js sloppy
+locales-empty.js strict
+locales-invalid.js sloppy
+locales-invalid.js strict
+locales-specific.js sloppy
+locales-specific.js strict
+name.js sloppy
+name.js strict
+prop-desc.js sloppy
+prop-desc.js strict

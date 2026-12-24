@@ -1,0 +1,14 @@
+calendarname-always.js sloppy
+calendarname-always.js strict
+calendarname-auto.js sloppy
+calendarname-auto.js strict
+calendarname-critical.js sloppy
+calendarname-critical.js strict
+calendarname-never.js sloppy
+calendarname-never.js strict
+calendarname-undefined.js sloppy
+calendarname-undefined.js strict
+calendarname-wrong-type.js sloppy
+calendarname-wrong-type.js strict
+options-undefined.js sloppy
+options-undefined.js strict

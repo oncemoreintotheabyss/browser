@@ -36,7 +36,7 @@ struct EngineSwitchTests {
   func `the next engine is named for the menu`() throws {
     let window = BrowserWindowViewModel(
       engines: [FakeEngine(), HelloEngine()], searchProvider: .example)
-    try #require(window.openTab(loading: url))
+    _ = try #require(window.openTab(loading: url))
 
     #expect(window.nextEngine?.name == "Hello")
   }

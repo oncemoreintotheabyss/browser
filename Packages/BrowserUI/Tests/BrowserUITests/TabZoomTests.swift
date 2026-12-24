@@ -38,14 +38,14 @@ struct TabZoomTests {
     tab.zoomIn()
 
     #expect(page.zoom == 1.25)
-    #expect(await eventually { try await store.zoom(forPageAt: swiftBlog) == 1.25 })
+    #expect(await eventually { await store.zoom(forPageAt: swiftBlog) == 1.25 })
   }
 
   @Test
   func `a page of a site with a remembered zoom gets it, and other sites their own size`()
-    async throws
+    async
   {
-    try await store.saveZoom(1.5, forPageAt: swift)
+    await store.saveZoom(1.5, forPageAt: swift)
     let tab = makeTab()
 
     tab.load(swiftBlog)
@@ -56,8 +56,8 @@ struct TabZoomTests {
   }
 
   @Test
-  func `actual size forgets the site's zoom`() async throws {
-    try await store.saveZoom(2, forPageAt: swift)
+  func `actual size forgets the site's zoom`() async {
+    await store.saveZoom(2, forPageAt: swift)
     let tab = makeTab()
     tab.load(swift)
     #expect(await eventually { page.zoom == 2 })
@@ -65,6 +65,6 @@ struct TabZoomTests {
     tab.resetZoom()
 
     #expect(page.zoom == 1)
-    #expect(await eventually { try await store.zoom(forPageAt: swift) == nil })
+    #expect(await eventually { await store.zoom(forPageAt: swift) == nil })
   }
 }

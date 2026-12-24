@@ -1,6 +1,7 @@
 import DOM
 import Foundation
 import Selectors
+import SelectorsTestSupport
 import Testing
 
 /// Selectors with the elements of a tree they match:

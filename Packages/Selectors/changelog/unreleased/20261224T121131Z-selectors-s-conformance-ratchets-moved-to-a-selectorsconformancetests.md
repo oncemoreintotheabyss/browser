@@ -1,0 +1,1 @@
+- Selectors's conformance ratchets moved to a SelectorsConformanceTests target, and DOMSelectorTree to a SelectorsTestSupport target, so the unit tests build and run without them.

@@ -2,6 +2,7 @@ import DOM
 import DocumentParser
 import ScriptEngineInterface
 import Selectors
+import SelectorsTestSupport
 
 /// This package's selectors, as a page's scripts reach them through `querySelector()`,
 /// `matches()`, and `closest()`: parsed by `SelectorParser`, matched by `SelectorMatcher`

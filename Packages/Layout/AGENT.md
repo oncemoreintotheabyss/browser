@@ -153,7 +153,8 @@ Most failures are vertical writing modes and `last baseline` (all that is left o
 Results go to the conformance report as "wpt css-flexbox" under CSS.
 The folder's `parsing` files check property values, not layout: Style runs them and reports them under the same row name, and this package leaves them out.
 Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`CheckLayoutRatchet.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
-DocumentParser, DOM, Images, JSLexer, and Style are dependencies of the test target only.
+The ratchet and its adapter are in the `LayoutConformanceTests` target, apart from the unit tests in `LayoutTests`, so that `swift test --filter LayoutTests` builds and runs no ratchet.
+ConformanceRunner, DocumentParser, DOM, Images, JSLexer, Style, and WPTSubtests are dependencies of `LayoutConformanceTests` only.
 
 For everything else, until then:
 

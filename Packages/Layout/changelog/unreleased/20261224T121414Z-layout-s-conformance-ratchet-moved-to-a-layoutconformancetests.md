@@ -1,0 +1,1 @@
+- Layout's conformance ratchet moved to a LayoutConformanceTests target, so the unit tests build and run without it.

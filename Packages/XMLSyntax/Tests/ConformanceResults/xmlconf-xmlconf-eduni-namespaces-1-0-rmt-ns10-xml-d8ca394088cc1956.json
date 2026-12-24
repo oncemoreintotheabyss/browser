@@ -2,18 +2,19 @@
   "area" : "XML",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 14,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 0,
+  "passing" : 1,
   "path" : "xmlconf/eduni/namespaces/1.0/rmt-ns10.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs XMLSyntax's parser" : 31,
+    "an error a processor may report or not, so nothing to check" : 3,
+    "needs the internal subset (#2593)" : 13,
     "not supported, as decided in XMLSyntax decisions/no-validation-but-the-internal-subset-is-read.md" : 17
   },
-  "skipped" : 48,
+  "skipped" : 33,
   "suite" : "xmlconf",
-  "total" : 0,
+  "total" : 15,
   "upstreamTotal" : 48
 }

@@ -9,7 +9,7 @@
   "path" : "xmlconf/sun/sun-error.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs XMLSyntax's parser" : 1
+    "an error a processor may report or not, so nothing to check" : 1
   },
   "skipped" : 1,
   "suite" : "xmlconf",

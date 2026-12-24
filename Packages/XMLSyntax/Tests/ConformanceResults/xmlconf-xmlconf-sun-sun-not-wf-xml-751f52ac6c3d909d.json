@@ -5,14 +5,14 @@
   "expectedFailures" : 0,
   "name" : "xmlconf",
   "package" : "XMLSyntax",
-  "passing" : 0,
+  "passing" : 9,
   "path" : "xmlconf/sun/sun-not-wf.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs XMLSyntax's parser" : 56
+    "needs the internal subset (#2593)" : 47
   },
-  "skipped" : 56,
+  "skipped" : 47,
   "suite" : "xmlconf",
-  "total" : 0,
+  "total" : 9,
   "upstreamTotal" : 56
 }

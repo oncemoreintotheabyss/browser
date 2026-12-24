@@ -9,7 +9,9 @@
   "path" : "xmlconf/eduni/errata-2e/errata2e.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs XMLSyntax's parser" : 22,
+    "an error a processor may report or not, so nothing to check" : 3,
+    "needs encoding detection (#2594)" : 2,
+    "needs the internal subset (#2593)" : 17,
     "not supported, as decided in XMLSyntax decisions/no-validation-but-the-internal-subset-is-read.md" : 11,
     "not supported, as decided in XMLSyntax decisions/out-of-scope-xml-1-1-xinclude-xpath-xslt-catalogs.md" : 1
   },

@@ -9,7 +9,7 @@
   "path" : "xmlconf/eduni/errata-3e/errata3e.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs XMLSyntax's parser" : 4,
+    "needs the internal subset (#2593)" : 4,
     "not supported, as decided in XMLSyntax decisions/no-validation-but-the-internal-subset-is-read.md" : 9
   },
   "skipped" : 13,

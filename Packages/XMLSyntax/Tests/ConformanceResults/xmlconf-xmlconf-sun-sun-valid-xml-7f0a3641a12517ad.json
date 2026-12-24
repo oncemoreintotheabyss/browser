@@ -9,7 +9,7 @@
   "path" : "xmlconf/sun/sun-valid.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs XMLSyntax's parser" : 28
+    "needs the internal subset (#2593)" : 28
   },
   "skipped" : 28,
   "suite" : "xmlconf",

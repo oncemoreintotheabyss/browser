@@ -1,0 +1,1 @@
+- XMLSyntax reads XML documents without a DTD into tokens and stops at the first well-formedness error, with its position.

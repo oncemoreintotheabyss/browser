@@ -9,7 +9,7 @@
   "path" : "xmlconf/ibm/ibm_oasis_invalid.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs XMLSyntax's parser" : 8,
+    "an error a processor may report or not, so nothing to check" : 8,
     "not supported, as decided in XMLSyntax decisions/no-validation-but-the-internal-subset-is-read.md" : 40
   },
   "skipped" : 48,

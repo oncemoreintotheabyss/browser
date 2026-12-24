@@ -9,7 +9,7 @@
   "path" : "xmlconf/eduni/namespaces/errata-1e/errata1e.xml",
   "revision" : "xmlts20130923",
   "skipReasons" : {
-    "needs XMLSyntax's parser" : 3
+    "needs the internal subset (#2593)" : 3
   },
   "skipped" : 3,
   "suite" : "xmlconf",

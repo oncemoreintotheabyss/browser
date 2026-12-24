@@ -1,5 +1,6 @@
 import ConformanceRunner
 import Foundation
+import XMLDecoding
 import XMLSyntax
 
 extension XMLConformanceCase {
@@ -9,7 +10,7 @@ extension XMLConformanceCase {
     guard let data = try? Data(contentsOf: folder.appending(path: uri)) else {
       return .error("\(uri) is missing")
     }
-    var reader = XMLReader(bytes: data)
+    var reader = XMLReader(decoded: XMLDocumentDecoder(bytes: data).decoded)
     do {
       try reader.readToEnd()
     } catch {

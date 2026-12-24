@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import XMLDecoding
 import XMLSyntax
 
 @Suite struct XMLTreeBuilderTests {
@@ -8,7 +9,7 @@ import XMLSyntax
 
   static func builder(_ path: String) throws -> XMLTreeBuilder {
     let data = try Data(contentsOf: XMLReaderTests.fixtures.appending(path: path))
-    return XMLTreeBuilder(bytes: data)
+    return XMLTreeBuilder(decoded: XMLDocumentDecoder(bytes: data).decoded)
   }
 
   static func events(_ path: String) throws -> [XMLTreeEvent] {

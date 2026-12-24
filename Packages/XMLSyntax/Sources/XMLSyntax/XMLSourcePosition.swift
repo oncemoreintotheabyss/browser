@@ -18,4 +18,11 @@ public struct XMLSourcePosition: Hashable, Sendable {
 
   /// The start of the text.
   public static let start = XMLSourcePosition(line: 1, column: 1, offset: 0)
+
+  /// The end of `text`, counted as the parser counts: where an error found after it is.
+  public init(atEndOf text: String) {
+    var scanner = XMLScanner(text)
+    while scanner.advance() != nil {}
+    self = scanner.position
+  }
 }

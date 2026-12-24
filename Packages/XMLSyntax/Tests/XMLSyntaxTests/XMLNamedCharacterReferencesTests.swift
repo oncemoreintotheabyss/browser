@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import XMLDecoding
 import XMLSyntax
 
 /// A few of the HTML Standard's named character references, standing in for HTMLParser's
@@ -13,7 +14,9 @@ struct FakeNamedCharacterReferences: XMLNamedCharacterReferences {
 @Suite struct XMLNamedCharacterReferencesTests {
   static func root(_ path: String) throws -> (text: String, attributes: [XMLAttribute]) {
     let data = try Data(contentsOf: XMLReaderTests.fixtures.appending(path: path))
-    var reader = XMLReader(bytes: data, namedCharacterReferences: FakeNamedCharacterReferences())
+    var reader = XMLReader(
+      decoded: XMLDocumentDecoder(bytes: data).decoded,
+      namedCharacterReferences: FakeNamedCharacterReferences())
     var text = ""
     var attributes: [XMLAttribute] = []
     while let token = try reader.nextToken() {

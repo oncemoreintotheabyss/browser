@@ -1,5 +1,3 @@
-import TextEncoding
-
 /// Reads an XML document into tokens and checks that the document is well-formed: on top of
 /// each token's own grammar, which ``XMLTokenizer`` checks, that there is one root element,
 /// that elements nest and their end tags match, and that nothing but comments, processing
@@ -29,30 +27,18 @@ public struct XMLReader: Sendable {
       text, limits: limits, namedCharacterReferences: namedCharacterReferences)
   }
 
-  /// Reads a document's bytes, in the encoding its byte order mark names, or else
-  /// `transportEncoding` (a response's `charset`), or else what its XML declaration names, or
-  /// else UTF-8. An error in decoding them is the first thing ``nextToken()`` throws.
+  /// Reads a document's text as decoded from its bytes, which XMLDecoding does: an error in
+  /// decoding them is the first thing ``nextToken()`` throws.
   public init(
-    bytes: some Collection<UInt8>,
-    transportEncoding: Encoding? = nil,
+    decoded: Result<String, XMLSyntaxError>,
     limits: XMLLimits = XMLLimits(),
     namedCharacterReferences: (any XMLNamedCharacterReferences)? = nil
   ) {
-    let decoder = XMLDocumentDecoder(bytes: Array(bytes), transportEncoding: transportEncoding)
-    let encoding = Result { () throws(XMLSyntaxError) in try decoder.encoding() }
-    let decoded = encoding.flatMap { encoding in
-      Result { () throws(XMLSyntaxError) in try decoder.text(in: encoding) }
-    }
     self.init(
       (try? decoded.get()) ?? "", limits: limits,
       namedCharacterReferences: namedCharacterReferences)
-    self.encoding = (try? encoding.get()) ?? .utf8
     if case .failure(let error) = decoded { decodingError = error }
   }
-
-  /// The encoding the document's bytes were decoded with: UTF-8 for a document read as text,
-  /// or when no encoding could be found.
-  public private(set) var encoding = Encoding.utf8
 
   /// Where the token last handed out began.
   public var position: XMLSourcePosition { tokenizer.tokenStart }

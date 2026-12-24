@@ -1,12 +1,23 @@
 import Foundation
 import Testing
 import TextEncoding
+import XMLDecoding
 import XMLSyntax
 
 @Suite struct XMLEncodingTests {
-  static func reader(_ path: String, transportEncoding: Encoding? = nil) throws -> XMLReader {
+  static func decoder(_ path: String, transportEncoding: Encoding? = nil) throws
+    -> XMLDocumentDecoder
+  {
     let data = try Data(contentsOf: XMLReaderTests.fixtures.appending(path: path))
-    return XMLReader(bytes: Array(data), transportEncoding: transportEncoding)
+    return XMLDocumentDecoder(bytes: data, transportEncoding: transportEncoding)
+  }
+
+  static func reader(_ path: String, transportEncoding: Encoding? = nil) throws -> XMLReader {
+    XMLReader(decoded: try decoder(path, transportEncoding: transportEncoding).decoded)
+  }
+
+  static func encoding(_ path: String, transportEncoding: Encoding? = nil) throws -> Encoding {
+    try decoder(path, transportEncoding: transportEncoding).encoding()
   }
 
   static func rootText(_ path: String, transportEncoding: Encoding? = nil) throws -> String {
@@ -50,15 +61,15 @@ import XMLSyntax
   }
 
   @Test func reportsTheEncodingItDecodesWith() throws {
-    #expect(try Self.reader("Encodings/iso-8859-1-declared.xml").encoding == .windows1252)
-    #expect(try Self.reader("Encodings/utf-16be-byte-order-mark.xml").encoding == .utf16BE)
-    #expect(try Self.reader("WellFormed/every-token.xml").encoding == .utf8)
+    #expect(try Self.encoding("Encodings/iso-8859-1-declared.xml") == .windows1252)
+    #expect(try Self.encoding("Encodings/utf-16be-byte-order-mark.xml") == .utf16BE)
+    #expect(try Self.encoding("WellFormed/every-token.xml") == .utf8)
   }
 
   @Test func theTransportEncodingOverridesTheDeclaration() throws {
     let path = "Encodings/utf-8-declared-windows-1252.xml"
     #expect(try Self.rootText(path, transportEncoding: .utf8) == "caf\u{E9}")
-    #expect(try Self.reader(path, transportEncoding: .utf8).encoding == .utf8)
+    #expect(try Self.encoding(path, transportEncoding: .utf8) == .utf8)
   }
 
   @Test func aByteOrderMarkOverridesTheTransportEncoding() throws {

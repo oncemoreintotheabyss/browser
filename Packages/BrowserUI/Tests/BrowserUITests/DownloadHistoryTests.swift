@@ -20,7 +20,7 @@ struct DownloadHistoryTests {
 
     download.bytesReceived = 1_000
     download.state = .finished
-    #expect(await eventually { try await store.downloads().count == 1 })
+    #expect(await eventually { await store.downloads().count == 1 })
 
     let relaunched = DownloadList(folder: folder, store: store)
     await relaunched.load()
@@ -31,8 +31,8 @@ struct DownloadHistoryTests {
   }
 
   @Test
-  func `a failed download comes back failed, and clearing forgets them all`() async throws {
-    try await store.saveDownload(
+  func `a failed download comes back failed, and clearing forgets them all`() async {
+    await store.saveDownload(
       DownloadRecord(
         sourceURL: report, fileURL: folder.appending(path: "report.pdf"), byteCount: 0,
         failure: "No network.", endedAt: .now))
@@ -43,6 +43,6 @@ struct DownloadHistoryTests {
     list.clear()
 
     #expect(list.downloads.isEmpty)
-    #expect(await eventually { try await store.downloads().isEmpty })
+    #expect(await eventually { await store.downloads().isEmpty })
   }
 }

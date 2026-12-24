@@ -34,7 +34,7 @@ struct SiteIconsTests {
     await icons.keep(icon, forPageAt: page, saving: true)
 
     #expect(icons.image(forPageAt: otherPage) != nil)
-    #expect(try await store.icon(forPageAt: otherPage) == icon.data)
+    #expect(await store.icon(forPageAt: otherPage) == icon.data)
   }
 
   @Test
@@ -47,14 +47,14 @@ struct SiteIconsTests {
     await icons.keep(icon, forPageAt: page, saving: false)
 
     #expect(icons.image(forPageAt: page) != nil)
-    let stored = try await store.icon(forPageAt: page)
+    let stored = await store.icon(forPageAt: page)
     #expect(stored == nil)
   }
 
   @Test
   func `a stored icon is loaded for a site not seen since launch`() async throws {
     let store = InMemoryBrowserDataStore()
-    try await store.saveIcon(try SiteIconFixture.data(), forPageAt: page)
+    await store.saveIcon(try SiteIconFixture.data(), forPageAt: page)
     let icons = SiteIcons(store: store)
     #expect(icons.image(forPageAt: otherPage) == nil)
 

@@ -27,7 +27,7 @@ struct TabIconTests {
     page.icon = try icon()
 
     #expect(await eventually { icons.image(forPageAt: swift) != nil })
-    #expect(await eventually { try await store.icon(forPageAt: swift) != nil })
+    #expect(await eventually { await store.icon(forPageAt: swift) != nil })
   }
 
   @Test
@@ -40,7 +40,7 @@ struct TabIconTests {
     page.icon = try icon()
 
     #expect(await eventually { icons.image(forPageAt: swift) != nil })
-    let stored = try await store.icon(forPageAt: swift)
+    let stored = await store.icon(forPageAt: swift)
     #expect(stored == nil)
   }
 }

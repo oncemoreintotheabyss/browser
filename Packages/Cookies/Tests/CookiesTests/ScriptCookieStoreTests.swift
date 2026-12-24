@@ -2,6 +2,8 @@ import Cookies
 import Testing
 import WebURL
 
+@testable import CookiesTestSupport
+
 /// The Cookie Store API's method steps and its "query cookies", "set a cookie", and "delete a
 /// cookie" (https://cookiestore.spec.whatwg.org/#algorithms), over a store.
 struct ScriptCookieStoreTests {

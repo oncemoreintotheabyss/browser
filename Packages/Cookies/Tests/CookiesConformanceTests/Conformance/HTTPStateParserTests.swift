@@ -4,6 +4,8 @@ import Foundation
 import Testing
 import WebURL
 
+@testable import CookiesTestSupport
+
 /// The http-state parser tests, `tests/data/parser/<id>-test` and `<id>-expected`, run as the
 /// suite's server (`tools/testserver/testserver.py`) runs them: a top-level GET of
 /// `http://home.example.org:8888/cookie-parser?<id>` answers with the test file's headers and a

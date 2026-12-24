@@ -1,6 +1,8 @@
 import Cookies
 import Testing
 
+@testable import CookiesTestSupport
+
 /// "Remove excess cookies", RFC 6265bis (draft-ietf-httpbis-rfc6265bis-22) 5.7.
 struct ExcessCookieRemovalTests {
   @Test func removesTheLeastRecentlyUsedCookieOfAFullDomain() async throws {

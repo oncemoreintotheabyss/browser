@@ -2,6 +2,8 @@ import Cookies
 import Foundation
 import WebURL
 
+@testable import CookiesTestSupport
+
 /// A store under test, its clock, and shorthands for setting and reading cookies.
 struct StoreHarness {
   let store: any CookieStore

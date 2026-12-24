@@ -1,0 +1,1 @@
+- Cookies' conformance ratchets moved to a CookiesConformanceTests target, so swift test --filter CookiesTests runs the unit tests alone.

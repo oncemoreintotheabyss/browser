@@ -56,6 +56,9 @@ Each redirect hop is a new request: store that hop's `Set-Cookie`s against that 
 ## Conformance
 
 Run `script/bootstrap` once, then `script/test`.
+The tests are two targets: `CookiesTests` holds the unit tests, and `CookiesConformanceTests` the ratchets (http-state, the public suffix list's tests, and the web-platform-tests files), with everything only they need (ConformanceRunner, JavaScriptCoreEngine, WPTTestharness, WPTSubtests, and the rest).
+`swift test --filter CookiesTests` is the fast loop; `script/test` runs both.
+What both use (`ManualClock`, `TemporaryDirectory`, `StoreKind`) is the `CookiesTestSupport` target in `Tests/CookiesTestSupport/`, which each imports `@testable`.
 Suites, pinned in `script/bootstrap`:
 
 - [http-state](https://github.com/abarth/http-state) at `155e45c6168e6de2eb727193010fd12e3c789185`, its last commit (2017; the repository is still at that address and not archived).

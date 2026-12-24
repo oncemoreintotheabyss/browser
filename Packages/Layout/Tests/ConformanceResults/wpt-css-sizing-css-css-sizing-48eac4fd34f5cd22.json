@@ -9,9 +9,9 @@
   "path" : "css/css-sizing",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: most are reftests, which need rendering" : 5370
+    "not run yet: most are reftests, which need rendering" : 5009
   },
-  "skipped" : 5370,
+  "skipped" : 5009,
   "spec" : "css-sizing-3",
   "standings" : {
     "tentative" : {
@@ -22,5 +22,5 @@
   },
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 5370
+  "upstreamTotal" : 5009
 }

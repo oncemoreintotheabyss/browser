@@ -158,7 +158,7 @@ ConformanceRunner, DocumentParser, DOM, Images, JSLexer, Style, and WPTSubtests 
 
 **The box, flow, and fragmentation modules' directories are counted as not run yet** (`WPTModulesNotRunYetTests`, #906), one row per module named after its directory ("wpt css-display") with its spec's current level, each one record by WPTSubtests' `WPTDirectoryCases`: every reftest one skipped case, every testharness.js file its subtests.
 `script/bootstrap` fetches those directories whole.
-Left out: `css/css-contain` (Style's row), `css/css-grid` (#878), and `css/css-zoom`, whose only test is a crash test that WPTSubtests does not count yet (#2935).
+Left out: the `parsing` folders of `css/css-box` and `css/css-sizing`, which Style runs and reports in its rows of the same names, `css/css-contain` (Style's row), `css/css-grid` (#878), and `css/css-zoom`, whose only test is a crash test that WPTSubtests does not count yet (#2935).
 When RenderPage's reftest ratchet starts running one of these directories, the files it runs leave this count in the same change.
 
 For everything else, until then:

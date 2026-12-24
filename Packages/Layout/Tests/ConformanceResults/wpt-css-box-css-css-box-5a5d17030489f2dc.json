@@ -9,11 +9,11 @@
   "path" : "css/css-box",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: most are reftests, which need rendering" : 1009
+    "not run yet: most are reftests, which need rendering" : 754
   },
-  "skipped" : 1009,
+  "skipped" : 754,
   "spec" : "css-box-3",
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 1009
+  "upstreamTotal" : 754
 }

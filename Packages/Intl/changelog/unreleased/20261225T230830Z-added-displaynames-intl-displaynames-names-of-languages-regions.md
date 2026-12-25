@@ -1,0 +1,1 @@
+- Added DisplayNames, Intl.DisplayNames' names of languages, regions, scripts, currencies, and calendars, and CanonicalCodeForDisplayNames.

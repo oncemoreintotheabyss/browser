@@ -13,7 +13,7 @@ What exists:
 - `LanguageTag`: a Unicode BCP 47 locale identifier, parsed by UTS 35's `unicode_locale_id` grammar with ECMA-402's IsStructurallyValidLanguageTag, and its canonical form (CanonicalizeUnicodeLocaleId), with aliases replaced from CLDR's data as UTS 35's Annex C says.
 - CLDR's cardinal and ordinal plural rules and PluralRuleSelect, for `Intl.PluralRules`.
 - Adding and removing likely subtags, for `Intl.Locale`'s `maximize` and `minimize`.
-
+- FormatNumericToString with its digit options and rounding modes, for `Intl.PluralRules` and later `Intl.NumberFormat`.
 - Locale negotiation (`AvailableLocales`): BestAvailableLocale, LookupMatcher (which BestFitMatcher is too), ResolveLocale, and LookupSupportedLocales, over Foundation's available locales with the host's current locale as DefaultLocale.
 
 Not yet: the formatters.
@@ -38,6 +38,8 @@ The files are committed; run the script only to move to another CLDR version.
 - `LanguageIdentifier.addingLikelySubtags` and `removingLikelySubtags` are UTS 35's Add Likely Subtags and Remove Likely Subtags (favoring the region), keeping the variants; an identifier with no likely subtags comes back unchanged.
 - `PluralOperands(formatted:)` reads the digits of a number as FormatNumericToString writes it; `PluralRules.select(locale:type:operands:)` is PluralRuleSelect, `categories(locale:type:)` lists a locale's categories in ECMA-402's order, and `locales` is Intl.PluralRules's available locales.
   A locale without rules of its own takes its longest prefix's, and with none has only `other`.
+- `DecimalValue(parsing:)` reads a finite number as Number::toString writes it, sign and negative zero kept.
+  `formatNumericToString(_:_:)` is FormatNumericToString under a `NumberDigitOptions` (the slots SetNumberFormatDigitOptions fills; the JavaScript side reads the options): its `formatted` digits have no sign, its `rounded` value keeps it.
 
 ## Conformance
 

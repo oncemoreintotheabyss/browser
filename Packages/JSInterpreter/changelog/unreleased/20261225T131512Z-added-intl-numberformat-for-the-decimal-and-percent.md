@@ -1,0 +1,1 @@
+- Added Intl.NumberFormat for the decimal and percent styles, with format, formatToParts, resolvedOptions, and supportedLocalesOf, and Number and BigInt toLocaleString with locales and options through it.

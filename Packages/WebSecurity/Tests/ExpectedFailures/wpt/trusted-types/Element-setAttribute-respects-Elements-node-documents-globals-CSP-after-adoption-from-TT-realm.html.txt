@@ -1,0 +1,4 @@
+Trusted types are not enforced for setAttributeNode and\u{A}              setAttributeNS after moving the target node from a TT-realm to a\u{A}              non-TT realm for iframe.srcdoc
+Trusted types are not enforced for setAttributeNode and\u{A}              setAttributeNS after moving the target node from a TT-realm to a\u{A}              non-TT realm for script.href
+Trusted types are not enforced for setAttributeNode and\u{A}              setAttributeNS after moving the target node from a TT-realm to a\u{A}              non-TT realm for script.src
+Trusted types are not enforced for setAttributeNode and\u{A}              setAttributeNS after moving the target node from a TT-realm to a\u{A}              non-TT realm for script.xlink:href

@@ -1,0 +1,2 @@
+setInterval() runs the default policy and then blocks the rewritten string handler
+setTimeout() runs the default policy and then blocks the rewritten string handler

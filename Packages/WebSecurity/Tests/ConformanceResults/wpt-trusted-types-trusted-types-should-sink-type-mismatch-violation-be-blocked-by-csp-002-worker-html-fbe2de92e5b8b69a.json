@@ -1,19 +1,19 @@
 {
   "area" : "Networking",
   "errata" : 0,
-  "errors" : 0,
-  "expectedFailures" : 0,
+  "errors" : 1,
+  "expectedFailures" : 1,
   "name" : "wpt trusted-types",
   "package" : "WebSecurity",
   "passing" : 0,
   "path" : "trusted-types/should-sink-type-mismatch-violation-be-blocked-by-csp-002-worker.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 1
+
   },
-  "skipped" : 1,
+  "skipped" : 0,
   "spec" : "trusted-types",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 1,
   "upstreamTotal" : 1
 }

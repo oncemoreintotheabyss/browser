@@ -1,0 +1,2 @@
+Create ServiceWorker via ScriptTestUrl
+Create ServiceWorker via string with default policy.

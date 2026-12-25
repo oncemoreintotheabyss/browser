@@ -1,0 +1,3 @@
+`iframe.srcdoc = null` throws.
+`iframe.srcdoc = string` assigned via default policy (successful HTML transformation).
+`iframe.srcdoc = string` throws.

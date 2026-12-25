@@ -1,0 +1,4 @@
+Element.setAttributeNS accepts a URL on <svg:image xlink:href/>
+Element.setAttributeNS assigned via policy (successful HTML transformation)
+Element.setAttributeNS assigned via policy (successful Script transformation)
+Element.setAttributeNS assigned via policy (successful ScriptURL transformation)

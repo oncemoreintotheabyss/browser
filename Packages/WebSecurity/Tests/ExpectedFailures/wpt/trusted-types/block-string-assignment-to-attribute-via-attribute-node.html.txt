@@ -1,0 +1,2 @@
+(harness)
+Sanity check: Setting non-TT attributes still works.

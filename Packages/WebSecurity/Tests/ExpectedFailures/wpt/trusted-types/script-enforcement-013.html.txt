@@ -1,0 +1,2 @@
+(harness)
+SVG script is untrusted even if source was set before TrustedTypes got enabled.

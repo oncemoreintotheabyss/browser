@@ -1,0 +1,8 @@
+TrustedScript with forged toString() at index 0 (default policy not invoked).
+TrustedScript with forged toString() at index 1 (default policy not invoked).
+TrustedScript with forged toString() at index 2 (default policy not invoked).
+TrustedScript with forged toString() at index 3 (default policy not invoked).
+plain string at index 0 (default policy modifying the function text).
+plain string at index 1 (default policy modifying the function text).
+plain string at index 2 (default policy modifying the function text).
+plain string at index 3 (default policy modifying the function text).

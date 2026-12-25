@@ -1,0 +1,10 @@
+AsyncFunction constructor of string fails.
+AsyncGeneratorFunction constructor of string fails.
+Function constructor of all strings fails.
+Function constructor of string and TrustedScript fails.
+Function constructor of string fails.
+GeneratorFunction constructor of string fails.
+eval of TrustedScript works.
+eval of string fails.
+indirect eval of TrustedScript works.
+indirect eval of string fails.

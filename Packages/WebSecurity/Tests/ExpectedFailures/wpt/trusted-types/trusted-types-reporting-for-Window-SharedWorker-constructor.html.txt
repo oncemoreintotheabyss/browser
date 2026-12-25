@@ -1,0 +1,3 @@
+(harness)
+No violation reported for SharedWorker constructor with TrustedScriptURL.
+Violation report for SharedWorker constructor with plain string.

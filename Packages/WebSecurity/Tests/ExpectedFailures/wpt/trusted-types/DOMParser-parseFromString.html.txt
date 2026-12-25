@@ -1,0 +1,2 @@
+document.innerText = null.
+document.innerText assigned via policy (successful HTML transformation).

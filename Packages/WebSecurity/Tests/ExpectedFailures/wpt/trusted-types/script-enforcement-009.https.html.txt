@@ -1,0 +1,6 @@
+(harness)
+Untrusted SVGScriptElement of 2 importmap types use the source text returned by the default policy for inline CSP check.
+Untrusted SVGScriptElement of importmap type uses the source text returned by the default policy for inline CSP check.
+Untrusted SVGScriptElement of module type uses the source text returned by the default policy for inline CSP check.
+Untrusted SVGScriptElement with classic type uses the source text returned by the default policy for inline CSP check.
+script-src CSP directive is properly set.

@@ -1,0 +1,2 @@
+(harness)
+Passing a plain string to eval throws.

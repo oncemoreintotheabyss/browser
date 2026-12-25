@@ -1,0 +1,12 @@
+`document.write(string)` observes default policy
+`document.write(string, TrustedHTML)` observes default policy
+`document.write(string, string)` observes default policy
+`document.write` passes the correct sink string to the default policy
+`document.writeln(string)` observes default policy
+`document.writeln(string, TrustedHTML)` observes default policy
+`document.writeln(string, string)` observes default policy
+`document.writeln` passes the correct sink string to the default policy
+document.write with html assigned via policy (successful URL transformation).
+document.write with multiple trusted arguments.
+document.writeln with html assigned via policy (successful URL transformation).
+document.writeln with multiple trusted arguments.

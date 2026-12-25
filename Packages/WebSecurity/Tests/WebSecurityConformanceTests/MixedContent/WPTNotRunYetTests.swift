@@ -7,7 +7,8 @@ import WPTSubtests
 /// that no ratchet here runs, reported as skipped subtest by subtest, so each row
 /// measures its whole suite: every file less the ones `PortedFiles` reports and the generated
 /// files `SecurityFeaturesConformanceTests` and `CSPGeneratedConformanceTests` run, and the
-/// embedded-enforcement files `EmbeddedEnforcementConformanceTests` runs.
+/// embedded-enforcement files `EmbeddedEnforcementConformanceTests` runs, and the trusted-types
+/// pages `WPTTrustedTypesPageTests` runs.
 @Suite struct WPTNotRunYetTests {
   static let directories = [
     "content-security-policy",
@@ -52,6 +53,7 @@ import WPTSubtests
       .union(SecurityFeaturesConformanceTests.paths)
       .union(CSPGeneratedConformanceTests.paths)
       .union(EmbeddedEnforcementConformanceTests.paths)
+      .union(WPTTrustedTypesPageTests.paths)
     return directories.flatMap { directory in
       let files = try? WPTTestDirectory(
         path: directory, suiteFolder: suiteFolder, fetchedFolders: fetchedFolders

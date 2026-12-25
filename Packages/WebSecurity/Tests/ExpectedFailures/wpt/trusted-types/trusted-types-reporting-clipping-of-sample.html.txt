@@ -1,0 +1,13 @@
+(harness)
+Clipping of violation sample for Element.innerHTML = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+Clipping of violation sample for Element.innerHTML = "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+Clipping of violation sample for Element.innerHTML = "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+Clipping of violation sample for Element.innerHTML = "\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}"
+Clipping of violation sample for Element.innerHTML = "\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}"
+Clipping of violation sample for Element.innerHTML = "\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}"
+Clipping of violation sample for createPolicy(AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA)
+Clipping of violation sample for createPolicy(BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB)
+Clipping of violation sample for createPolicy(CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC)
+Clipping of violation sample for createPolicy(\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109}\u{2109})
+Clipping of violation sample for createPolicy(\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9}\u{C9})
+Clipping of violation sample for createPolicy(\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0}\u{D0})

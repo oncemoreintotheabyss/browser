@@ -1,0 +1,2 @@
+(harness)
+HTML script is untrusted even if its source was set before TrustedTypes got enabled.

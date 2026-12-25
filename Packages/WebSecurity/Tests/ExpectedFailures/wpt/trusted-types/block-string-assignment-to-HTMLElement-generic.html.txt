@@ -1,0 +1,9 @@
+div.innerHTML accepts only TrustedHTML
+div.innerHTML accepts string and null after default policy was created
+iframe.srcdoc accepts only TrustedHTML
+iframe.srcdoc accepts string and null after default policy was created
+script.innerText accepts only TrustedScript
+script.src accepts only TrustedScriptURL
+script.src accepts string and null after default policy was created
+script.text accepts only TrustedScript
+script.textContent accepts only TrustedScript

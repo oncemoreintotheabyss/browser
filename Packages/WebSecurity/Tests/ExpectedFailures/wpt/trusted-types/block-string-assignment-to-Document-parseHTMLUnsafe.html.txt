@@ -1,0 +1,3 @@
+'Document.parseHTMLUnsafe(null)' assigned via default policy does not throw
+'Document.parseHTMLUnsafe(string)' assigned via default policy (successful HTML transformation).
+Document.parseHTMLUnsafe assigned via policy (successful HTML transformation).

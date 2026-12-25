@@ -1,0 +1,5 @@
+Document.execCommand("insertHTML") works as usual with a default policy.
+Document.execCommand("insertHTML") works with a TrustedHTML argument.
+Document.execCommand("paste") works as usual with a default policy.
+Document.execCommand("paste") works as usual."
+Document.execCommand("paste") works with a TrustedHTML argument.

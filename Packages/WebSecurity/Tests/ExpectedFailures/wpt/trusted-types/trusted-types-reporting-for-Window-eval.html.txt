@@ -1,0 +1,3 @@
+(harness)
+No violation reported for eval with TrustedScript.
+Violation report for eval with plain string.

@@ -5,6 +5,12 @@ struct FontGroup: Hashable, Sendable {
   var size = 16.0
   var stretch = 100.0
   var style = FontStyle.normal
+  var variantCaps = FontVariantCaps.normal
+  var variantEastAsian = FontVariantEastAsian.normal
+  var variantEmoji = FontVariantEmoji.normal
+  var variantLigatures = FontVariantLigatures.normal
+  var variantNumeric = FontVariantNumeric.normal
+  var variantPosition = FontVariantPosition.normal
   var weight = 400.0
 
   init() {}
@@ -15,6 +21,12 @@ struct FontGroup: Hashable, Sendable {
     size = try container.value(of: .fontSize, default: size)
     stretch = try container.value(of: .fontStretch, default: stretch)
     style = try container.value(of: .fontStyle, default: style)
+    variantCaps = try container.value(of: .fontVariantCaps, default: variantCaps)
+    variantEastAsian = try container.value(of: .fontVariantEastAsian, default: variantEastAsian)
+    variantEmoji = try container.value(of: .fontVariantEmoji, default: variantEmoji)
+    variantLigatures = try container.value(of: .fontVariantLigatures, default: variantLigatures)
+    variantNumeric = try container.value(of: .fontVariantNumeric, default: variantNumeric)
+    variantPosition = try container.value(of: .fontVariantPosition, default: variantPosition)
     weight = try container.value(of: .fontWeight, default: weight)
   }
 
@@ -26,6 +38,15 @@ struct FontGroup: Hashable, Sendable {
     try container.encode(size, as: .fontSize, unless: initial.size)
     try container.encode(stretch, as: .fontStretch, unless: initial.stretch)
     try container.encode(style, as: .fontStyle, unless: initial.style)
+    try container.encode(variantCaps, as: .fontVariantCaps, unless: initial.variantCaps)
+    try container.encode(
+      variantEastAsian, as: .fontVariantEastAsian, unless: initial.variantEastAsian)
+    try container.encode(variantEmoji, as: .fontVariantEmoji, unless: initial.variantEmoji)
+    try container.encode(
+      variantLigatures, as: .fontVariantLigatures, unless: initial.variantLigatures)
+    try container.encode(variantNumeric, as: .fontVariantNumeric, unless: initial.variantNumeric)
+    try container.encode(
+      variantPosition, as: .fontVariantPosition, unless: initial.variantPosition)
     try container.encode(weight, as: .fontWeight, unless: initial.weight)
   }
 }
@@ -62,6 +83,42 @@ extension ComputedStyle {
   public var fontStyle: FontStyle {
     get { font.value.style }
     set { font.value.style = newValue }
+  }
+
+  /// `font-variant-caps`. Initial value: `normal`.
+  public var fontVariantCaps: FontVariantCaps {
+    get { font.value.variantCaps }
+    set { font.value.variantCaps = newValue }
+  }
+
+  /// `font-variant-east-asian`. Initial value: `normal`.
+  public var fontVariantEastAsian: FontVariantEastAsian {
+    get { font.value.variantEastAsian }
+    set { font.value.variantEastAsian = newValue }
+  }
+
+  /// `font-variant-emoji`. Initial value: `normal`.
+  public var fontVariantEmoji: FontVariantEmoji {
+    get { font.value.variantEmoji }
+    set { font.value.variantEmoji = newValue }
+  }
+
+  /// `font-variant-ligatures`. Initial value: `normal`.
+  public var fontVariantLigatures: FontVariantLigatures {
+    get { font.value.variantLigatures }
+    set { font.value.variantLigatures = newValue }
+  }
+
+  /// `font-variant-numeric`. Initial value: `normal`.
+  public var fontVariantNumeric: FontVariantNumeric {
+    get { font.value.variantNumeric }
+    set { font.value.variantNumeric = newValue }
+  }
+
+  /// `font-variant-position`. Initial value: `normal`.
+  public var fontVariantPosition: FontVariantPosition {
+    get { font.value.variantPosition }
+    set { font.value.variantPosition = newValue }
   }
 
   /// `font-weight` as a number from 1 to 1000, where 400 is `normal` and 700

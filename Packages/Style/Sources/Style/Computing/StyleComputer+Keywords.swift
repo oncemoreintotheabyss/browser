@@ -17,6 +17,12 @@ extension StyleComputer {
       style.update(\.whiteSpaceTrim, to: trim)
     case (.display, .display(let display)):
       style.update(\.display, to: display)
+    case (.fontVariantEastAsian, .keywords(let keywords)):
+      style.update(\.fontVariantEastAsian, to: FontVariantEastAsian(keywords: keywords) ?? .normal)
+    case (.fontVariantLigatures, .keywords(let keywords)):
+      style.update(\.fontVariantLigatures, to: FontVariantLigatures(keywords: keywords) ?? .normal)
+    case (.fontVariantNumeric, .keywords(let keywords)):
+      style.update(\.fontVariantNumeric, to: FontVariantNumeric(keywords: keywords) ?? .normal)
     case (.listStyleType, .listStyleType(let type)):
       style.update(\.listStyleType, to: type)
     case (.opacity, .number(let number)):
@@ -70,6 +76,13 @@ extension StyleComputer {
     case .contentVisibility: set(\.contentVisibility, keyword, &style)
     case .direction: set(\.direction, keyword, &style)
     case .float: set(\.float, keyword, &style)
+    case .fontVariantCaps: set(\.fontVariantCaps, keyword, &style)
+    case .fontVariantEastAsian: style.update(\.fontVariantEastAsian, to: .normal)
+    case .fontVariantEmoji: set(\.fontVariantEmoji, keyword, &style)
+    case .fontVariantLigatures:
+      style.update(\.fontVariantLigatures, to: keyword == "none" ? .none : .normal)
+    case .fontVariantNumeric: style.update(\.fontVariantNumeric, to: .normal)
+    case .fontVariantPosition: set(\.fontVariantPosition, keyword, &style)
     case .lineBreak: set(\.lineBreak, keyword, &style)
     case .listStylePosition: set(\.listStylePosition, keyword, &style)
     case .overflowWrap: set(\.overflowWrap, keyword, &style)

@@ -270,6 +270,12 @@ all: initial
   font-size: initial
   font-stretch: initial
   font-style: initial
+  font-variant-caps: initial
+  font-variant-east-asian: initial
+  font-variant-emoji: initial
+  font-variant-ligatures: initial
+  font-variant-numeric: initial
+  font-variant-position: initial
   font-weight: initial
   grid-auto-columns: initial
   grid-auto-flow: initial

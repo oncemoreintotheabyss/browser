@@ -17,8 +17,8 @@ public enum SpecifiedValueSerialization {
   }
 
   /// A shorthand from its longhands' serialized values, by longhand name, as CSSOM's
-  /// `getPropertyValue()` gives it: `flex`, `flex-flow`, `text-wrap`, `white-space`, the
-  /// shorthands of four sides
+  /// `getPropertyValue()` gives it: `flex`, `flex-flow`, `font-variant`, `text-wrap`,
+  /// `white-space`, the shorthands of four sides
   /// (`margin`, `padding`, `inset`, `border-width`, `border-style`, `border-color`), and those
   /// of two values (`gap`, `overflow`, `place-*`, `margin-block`, and the other flow-relative
   /// pairs). Nil for another shorthand, when a longhand is missing, or when the longhands mix a
@@ -34,6 +34,7 @@ public enum SpecifiedValueSerialization {
     switch name {
     case "flex": return values.joined(separator: " ")
     case "flex-flow": return flexFlow(direction: values[0], wrap: values[1])
+    case "font-variant": return fontVariant(values)
     case "text-wrap", "white-space":
       return TextShorthandSerialization.shorthandValue(of: name, keywords: values)
     default: break
@@ -51,6 +52,7 @@ public enum SpecifiedValueSerialization {
     switch name {
     case "flex": ["flex-grow", "flex-shrink", "flex-basis"]
     case "flex-flow": ["flex-direction", "flex-wrap"]
+    case "font-variant": FontVariantShorthand.longhands.map(\.rawValue)
     case "text-wrap": ["text-wrap-mode", "text-wrap-style"]
     case "white-space": ["white-space-collapse", "text-wrap-mode", "white-space-trim"]
     default: ShorthandLonghandNames.sides(of: name) ?? ShorthandLonghandNames.pair(of: name)
@@ -67,10 +69,21 @@ public enum SpecifiedValueSerialization {
     }
   }
 
+  /// `font-variant` writes the longhands that are not `normal`, in the grammar's order, and is
+  /// `normal` when they all are. `none` stands for the ligatures alone, so the shorthand cannot
+  /// write it beside another value: then it is empty.
+  private static func fontVariant(_ values: [String]) -> String {
+    let others = values.dropFirst().filter { $0 != "normal" }
+    if values[0] == "none" { return others.isEmpty ? "none" : "" }
+    let parts = values.filter { $0 != "normal" }
+    return parts.isEmpty ? "normal" : parts.joined(separator: " ")
+  }
+
   private static func value(of value: SpecifiedValue) -> String? {
     switch value {
     case .integer(let integer): String(integer)
     case .keyword(let keyword): keyword
+    case .keywords(let keywords): keywords.joined(separator: " ")
     case .length(let length): self.length(length)
     case .number(let number): self.number(number)
     case .whiteSpaceTrim(let trim): TextShorthandSerialization.whiteSpaceTrim(trim)

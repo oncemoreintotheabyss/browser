@@ -84,70 +84,166 @@ line-height: -1
   invalid
 font: 12pt/14pt sans-serif
   font-style: initial
+  font-variant-caps: initial
   font-weight: initial
   font-stretch: initial
   font-size: 12pt
   line-height: 14pt
   font-family: sans-serif
+  font-variant-east-asian: initial
+  font-variant-emoji: initial
+  font-variant-ligatures: initial
+  font-variant-numeric: initial
+  font-variant-position: initial
 font: 80% sans-serif
   font-style: initial
+  font-variant-caps: initial
   font-weight: initial
   font-stretch: initial
   font-size: 80%
   line-height: initial
   font-family: sans-serif
+  font-variant-east-asian: initial
+  font-variant-emoji: initial
+  font-variant-ligatures: initial
+  font-variant-numeric: initial
+  font-variant-position: initial
 font: x-large/110% "new century schoolbook", serif
   font-style: initial
+  font-variant-caps: initial
   font-weight: initial
   font-stretch: initial
   font-size: x-large
   line-height: 110%
   font-family: "new century schoolbook", serif
+  font-variant-east-asian: initial
+  font-variant-emoji: initial
+  font-variant-ligatures: initial
+  font-variant-numeric: initial
+  font-variant-position: initial
 font: bold italic large Palatino, serif
   font-style: italic
+  font-variant-caps: initial
   font-weight: 700
   font-stretch: initial
   font-size: large
   line-height: initial
   font-family: "Palatino", serif
+  font-variant-east-asian: initial
+  font-variant-emoji: initial
+  font-variant-ligatures: initial
+  font-variant-numeric: initial
+  font-variant-position: initial
 font: normal small-caps 120%/120% fantasy
   font-style: initial
+  font-variant-caps: small-caps
   font-weight: initial
   font-stretch: initial
   font-size: 120%
   line-height: 120%
   font-family: fantasy
+  font-variant-east-asian: initial
+  font-variant-emoji: initial
+  font-variant-ligatures: initial
+  font-variant-numeric: initial
+  font-variant-position: initial
 font: condensed oblique 12pt "Helvetica Neue", serif
   font-style: oblique 14deg
+  font-variant-caps: initial
   font-weight: initial
   font-stretch: number 75
   font-size: 12pt
   line-height: initial
   font-family: "Helvetica Neue", serif
+  font-variant-east-asian: initial
+  font-variant-emoji: initial
+  font-variant-ligatures: initial
+  font-variant-numeric: initial
+  font-variant-position: initial
 font: condensed oblique 25deg 753 12pt "Helvetica Neue", serif
   font-style: oblique 25deg
+  font-variant-caps: initial
   font-weight: 753
   font-stretch: number 75
   font-size: 12pt
   line-height: initial
   font-family: "Helvetica Neue", serif
+  font-variant-east-asian: initial
+  font-variant-emoji: initial
+  font-variant-ligatures: initial
+  font-variant-numeric: initial
+  font-variant-position: initial
 font: menu
   font-style: initial
+  font-variant-caps: initial
   font-weight: initial
   font-stretch: initial
   font-size: initial
   line-height: initial
   font-family: system-ui
+  font-variant-east-asian: initial
+  font-variant-emoji: initial
+  font-variant-ligatures: initial
+  font-variant-numeric: initial
+  font-variant-position: initial
 font: large menu
   font-style: initial
+  font-variant-caps: initial
   font-weight: initial
   font-stretch: initial
   font-size: large
   line-height: initial
   font-family: "menu"
+  font-variant-east-asian: initial
+  font-variant-emoji: initial
+  font-variant-ligatures: initial
+  font-variant-numeric: initial
+  font-variant-position: initial
 font: 12px
   invalid
 font: bold serif
   invalid
 font: normal normal normal normal normal 12px serif
+  invalid
+font-variant-caps: all-petite-caps
+  font-variant-caps: all-petite-caps
+font-variant-caps: small-caps normal
+  invalid
+font-variant-numeric: slashed-zero tabular-nums
+  font-variant-numeric: keywords tabular-nums slashed-zero
+font-variant-numeric: lining-nums oldstyle-nums
+  invalid
+font-variant-ligatures: none
+  font-variant-ligatures: none
+font-variant-ligatures: no-contextual common-ligatures
+  font-variant-ligatures: keywords common-ligatures no-contextual
+font-variant-ligatures: none contextual
+  invalid
+font-variant-east-asian: ruby jis04
+  font-variant-east-asian: keywords jis04 ruby
+font-variant-east-asian: normal ruby
+  invalid
+font-variant-position: super
+  font-variant-position: super
+font-variant-emoji: unicode
+  font-variant-emoji: unicode
+font-variant: none
+  font-variant-ligatures: none
+  font-variant-caps: normal
+  font-variant-numeric: normal
+  font-variant-east-asian: normal
+  font-variant-position: normal
+  font-variant-emoji: normal
+font-variant: text sub jis04 tabular-nums small-caps contextual
+  font-variant-ligatures: keywords contextual
+  font-variant-caps: small-caps
+  font-variant-numeric: keywords tabular-nums
+  font-variant-east-asian: keywords jis04
+  font-variant-position: sub
+  font-variant-emoji: text
+font-variant: normal small-caps
+  invalid
+font-variant: sub super
+  invalid
+font-variant: stylistic(flowing)
   invalid

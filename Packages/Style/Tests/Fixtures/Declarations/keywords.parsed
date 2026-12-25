@@ -109,11 +109,17 @@ padding: revert-layer
   padding-left: revert-layer
 font: revert-rule
   font-style: revert-rule
+  font-variant-caps: revert-rule
   font-weight: revert-rule
   font-stretch: revert-rule
   font-size: revert-rule
   line-height: revert-rule
   font-family: revert-rule
+  font-variant-east-asian: revert-rule
+  font-variant-emoji: revert-rule
+  font-variant-ligatures: revert-rule
+  font-variant-numeric: revert-rule
+  font-variant-position: revert-rule
 display: inherit block
   invalid
 unknown-property: 1px

@@ -59,6 +59,12 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case fontSize = "font-size"
   case fontStretch = "font-stretch"
   case fontStyle = "font-style"
+  case fontVariantCaps = "font-variant-caps"
+  case fontVariantEastAsian = "font-variant-east-asian"
+  case fontVariantEmoji = "font-variant-emoji"
+  case fontVariantLigatures = "font-variant-ligatures"
+  case fontVariantNumeric = "font-variant-numeric"
+  case fontVariantPosition = "font-variant-position"
   case fontWeight = "font-weight"
   case gridAutoColumns = "grid-auto-columns"
   case gridAutoFlow = "grid-auto-flow"
@@ -147,6 +153,12 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .fontSize,
       .fontStretch,
       .fontStyle,
+      .fontVariantCaps,
+      .fontVariantEastAsian,
+      .fontVariantEmoji,
+      .fontVariantLigatures,
+      .fontVariantNumeric,
+      .fontVariantPosition,
       .fontWeight,
       .hyphenateLimitChars,
       .hyphenateLimitLines,

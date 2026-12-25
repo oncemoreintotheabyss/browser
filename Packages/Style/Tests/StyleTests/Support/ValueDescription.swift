@@ -45,6 +45,7 @@ enum ValueDescription {
     case .initialLetter(.letter(let size, let sink)): "letter \(number(size)) sink \(sink)"
     case .integer(let integer): "integer \(integer)"
     case .keyword(let keyword): keyword
+    case .keywords(let keywords): "keywords " + keywords.joined(separator: " ")
     case .length(let length): self.length(length)
     case .lengthPair(let horizontal, let vertical):
       self.length(horizontal) + " " + self.length(vertical)

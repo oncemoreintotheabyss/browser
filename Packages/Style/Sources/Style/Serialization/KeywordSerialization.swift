@@ -65,6 +65,19 @@ enum KeywordSerialization {
     case .orphans: String(style.orphans)
     case .textCombineUpright: textCombineUpright(style.textCombineUpright)
     case .widows: String(style.widows)
+    default: fontVariant(of: property, in: style)
+    }
+  }
+
+  /// The `font-variant-*` longhands.
+  private static func fontVariant(of property: StyleProperty, in style: ComputedStyle) -> String {
+    switch property {
+    case .fontVariantCaps: style.fontVariantCaps.rawValue
+    case .fontVariantEastAsian: keywords(style.fontVariantEastAsian.keywords)
+    case .fontVariantEmoji: style.fontVariantEmoji.rawValue
+    case .fontVariantLigatures: keywords(style.fontVariantLigatures.keywords)
+    case .fontVariantNumeric: keywords(style.fontVariantNumeric.keywords)
+    case .fontVariantPosition: style.fontVariantPosition.rawValue
     default: ""
     }
   }
@@ -129,6 +142,11 @@ enum KeywordSerialization {
       let tag = "\"" + escaped + "\""
       return setting.value == 1 ? tag : tag + " " + String(setting.value)
     }.joined(separator: ", ")
+  }
+
+  /// A set of keywords in the order the grammar lists them; `normal` when empty.
+  private static func keywords(_ keywords: [String]) -> String {
+    keywords.isEmpty ? "normal" : keywords.joined(separator: " ")
   }
 
   private static func fontStyle(_ style: FontStyle) -> String {

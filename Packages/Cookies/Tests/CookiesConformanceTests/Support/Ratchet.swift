@@ -60,8 +60,11 @@ struct Ratchet {
     let skipped = (0..<missing).map { index in
       CaseResult(id: "not ported \(index + 1)", outcome: .skip(.other("not ported")))
     }
+    // A tentative web-platform-tests file is left out of the site's Standard percentage.
+    let standing = suite == "wpt" ? CaseStanding(webPlatformTestPath: path) : nil
     let row = ReportRow(
-      name: name ?? "not reported", area: .networking, suite: suite, path: path, spec: spec)
+      name: name ?? "not reported", area: .networking, suite: suite, path: path, spec: spec,
+      standing: standing)
     var ratchet = ConformanceRunner.Ratchet(row: row, folders: Self.folders)
     ratchet.isReported = name != nil
     try ratchet.check(Self.numbered(outcomes) + skipped, sourceLocation: sourceLocation)

@@ -1,0 +1,1 @@
+- A last-baseline flex or grid item takes its fallback alignment, and an absolutely positioned flex child aligned by a baseline has its static position at its fallback.

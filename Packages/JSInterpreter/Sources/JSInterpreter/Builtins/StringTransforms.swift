@@ -1,5 +1,6 @@
 import Foundation
 import Infra
+import Intl
 import JSHeap
 import JSNumerics
 
@@ -201,17 +202,20 @@ extension JSRuntime {
     }
   }
 
-  /// String.prototype.localeCompare ( that ): without ECMA-402, the code
-  /// points of the canonical (NFC) forms compared in order, so canonically
-  /// equivalent strings compare equal.
+  /// String.prototype.localeCompare ( that [ , locales [ , options ] ] ):
+  /// the two strings compared by a new Intl.Collator.
+  ///
+  /// ECMA-402 section 19.1.1: <https://tc39.es/ecma402/#sup-String.prototype.localeCompare>
   static func stringLocaleCompare(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
     -> JSValue
   {
     let units = try runtime.thisStringUnits(call, "String.prototype.localeCompare")
     let that = try runtime.stringUnits(runtime.argument(call, 0))
-    let left = normalized(String(decoding: units, as: UTF16.self), "NFC").unicodeScalars
-    let right = normalized(String(decoding: that, as: UTF16.self), "NFC").unicodeScalars
-    if left.elementsEqual(right) { return .number(0) }
-    return .number(left.lexicographicallyPrecedes(right) ? -1 : 1)
+    let record = try runtime.initializeCollator(
+      locales: runtime.argument(call, 1), options: runtime.argument(call, 2))
+    let collator = Collator(record.options)
+    let left = String(decoding: units, as: UTF16.self)
+    let right = String(decoding: that, as: UTF16.self)
+    return .number(Double(collator.compare(left, right)))
   }
 }

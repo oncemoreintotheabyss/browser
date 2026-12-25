@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'fileutils'
 require 'json'
 require 'open3'
 
@@ -34,6 +35,7 @@ module LocalRun
   # and app jobs do, one after another, each failing when its build changed a
   # Package.resolved. The names of those that failed.
   def test(packages:, apps:, directory:)
+    remove_embedded_bundles(directory:)
     failed_packages = packages.reject do |package|
       run('script/each-package', 'bootstrap', package, directory:) && run('script/cibuild', package, directory:)
     end
@@ -41,6 +43,15 @@ module LocalRun
       run("Apps/#{app}/script/cibuild", directory:) && run('script/check-resolved', directory:)
     end
     failed_packages + failed_apps
+  end
+
+  # Removes the copies of resource bundles that builds put inside test bundles
+  # in the checkout at `directory`. A checkout reused across commits keeps a
+  # stale copy that lacks resources added since, and the tests find that copy
+  # first; the next build copies them afresh (#3073).
+  def remove_embedded_bundles(directory:)
+    pattern = File.join(directory, '{Packages,Apps}/*/.build/**/*.xctest/Contents/Resources/*.bundle')
+    Dir.glob(pattern).each { FileUtils.remove_entry(it) }
   end
 
   # The one line a commit status shows: what passed or what failed, the Xcode

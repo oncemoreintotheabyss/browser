@@ -115,6 +115,28 @@ RSpec.describe LocalRun do
     end
   end
 
+  describe '.remove_embedded_bundles' do
+    let(:directory) { Dir.mktmpdir }
+    let(:products) { File.join(directory, 'Packages/Intl/.build/out/Products/Debug') }
+    let(:embedded) { File.join(products, 'IntlTests.xctest/Contents/Resources/Intl_Intl.bundle') }
+    let(:built) { File.join(products, 'Intl_Intl.bundle') }
+
+    before do
+      [embedded, built].each { FileUtils.mkdir_p(it) }
+      described_class.remove_embedded_bundles(directory:)
+    end
+
+    after { FileUtils.remove_entry(directory) }
+
+    it 'removes the copy of a resource bundle inside a test bundle' do
+      expect(File.exist?(embedded)).to be(false)
+    end
+
+    it 'keeps the resource bundle the build made' do
+      expect(File.exist?(built)).to be(true)
+    end
+  end
+
   describe '.holding_a_slot' do
     let(:paths) { Array.new(2) { File.join(directory, "local-run-#{it}.lock") } }
     let(:directory) { Dir.mktmpdir }

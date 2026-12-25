@@ -1,0 +1,1 @@
+- Local runs remove the stale copies of resource bundles inside test bundles before building, so a reused checkout tests with current resources.

@@ -73,6 +73,10 @@ public final class DocumentHost {
   /// `cookieStore`.
   public let cookieStore: (any CookieStoreAccess)?
 
+  /// The page's cookies, as a document's `cookie` attribute reads and writes them. Without
+  /// them, `document.cookie` reads "" and ignores writes.
+  public let documentCookies: (any DocumentCookieAccess)?
+
   /// Parses and serializes style declarations. Without it, elements have no `style` and the
   /// realm has no `CSS.supports()`.
   public let styleDeclarations: (any StyleDeclarationParsing)?
@@ -104,6 +108,7 @@ public final class DocumentHost {
     encodings: (any TextEncodings)? = nil,
     base64: (any Base64Encoding)? = nil,
     cookieStore: (any CookieStoreAccess)? = nil,
+    documentCookies: (any DocumentCookieAccess)? = nil,
     styleDeclarations: (any StyleDeclarationParsing)? = nil,
     frames: (any FrameLoading)? = nil,
     scripts: (any ScriptElementLoading)? = nil,
@@ -123,6 +128,7 @@ public final class DocumentHost {
     self.encodings = encodings
     self.base64 = base64
     self.cookieStore = cookieStore
+    self.documentCookies = documentCookies
     self.styleDeclarations = styleDeclarations
     self.frames = frames
     self.scripts = scripts

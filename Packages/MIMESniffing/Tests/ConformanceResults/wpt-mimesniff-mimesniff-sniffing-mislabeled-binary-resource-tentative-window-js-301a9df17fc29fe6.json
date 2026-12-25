@@ -13,6 +13,13 @@
   },
   "skipped" : 0,
   "spec" : "mimesniff",
+  "standings" : {
+    "tentative" : {
+      "passing" : 3,
+      "total" : 3,
+      "upstreamTotal" : 3
+    }
+  },
   "suite" : "wpt",
   "total" : 3,
   "upstreamTotal" : 3

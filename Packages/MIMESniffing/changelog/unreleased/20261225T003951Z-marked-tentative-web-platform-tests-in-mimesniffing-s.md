@@ -1,0 +1,1 @@
+- Marked tentative web-platform-tests in MIMESniffing's ratchets, so the site leaves them out of the Standard percentage.

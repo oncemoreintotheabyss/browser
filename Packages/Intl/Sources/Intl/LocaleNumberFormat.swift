@@ -17,24 +17,13 @@ public struct LocaleNumberFormat: Hashable, Sendable {
   /// the locale's `latn` data, as ICU does.
   public static func of(locale: String, numberingSystem: String) -> LocaleNumberFormat {
     let formats = NumberFormatData.standard.formats
-    let fallbacks = fallbackChain(locale.lowercased())
+    let fallbacks = LocaleFallback.chain(locale)
     for system in [numberingSystem, "latn"] {
       if let format = fallbacks.lazy.compactMap({ formats["\($0) \(system)"] }).first {
         return format
       }
     }
     preconditionFailure("Intl's number-formats.txt has no root latn data.")
-  }
-
-  /// A locale, then each of its prefixes, then `und`.
-  private static func fallbackChain(_ locale: String) -> [String] {
-    var subtags = locale.split(separator: "-")
-    var chain: [String] = []
-    while !subtags.isEmpty {
-      chain.append(subtags.joined(separator: "-"))
-      subtags.removeLast()
-    }
-    return chain + ["und"]
   }
 
   /// The fields of a `number-formats.txt` line after its locale and

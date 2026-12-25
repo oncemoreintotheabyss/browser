@@ -1,0 +1,2 @@
+Property border-inline-color value 'currentcolor lime'
+Property border-inline-start-color value 'currentcolor'

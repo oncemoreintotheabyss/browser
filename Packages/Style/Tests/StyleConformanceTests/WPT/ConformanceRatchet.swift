@@ -29,6 +29,7 @@ enum ConformanceRatchet {
     "css/css-fonts/parsing",
     "css/css-inline/parsing",
     "css/css-lists/parsing",
+    "css/css-logical/parsing",
     "css/css-overflow/parsing",
     "css/css-position/parsing",
     "css/css-sizing/parsing",

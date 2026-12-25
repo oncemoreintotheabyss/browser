@@ -1,0 +1,4 @@
+Property inline-size value '20%'
+Property inline-size value 'auto'
+Property inline-size value 'max-content'
+Property inline-size value 'min-content'

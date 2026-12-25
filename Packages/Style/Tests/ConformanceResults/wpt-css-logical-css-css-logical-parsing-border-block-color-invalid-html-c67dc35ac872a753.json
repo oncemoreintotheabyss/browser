@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-logical",
+  "package" : "Style",
+  "passing" : 15,
+  "path" : "css/css-logical/parsing/border-block-color-invalid.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "css-logical-1",
+  "suite" : "wpt",
+  "total" : 15,
+  "upstreamTotal" : 15
+}

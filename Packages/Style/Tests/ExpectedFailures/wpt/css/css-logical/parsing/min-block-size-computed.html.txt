@@ -1,0 +1,1 @@
+Property min-block-size value 'auto'

@@ -1,0 +1,1 @@
+- Ran the property files of web-platform-tests' css-logical parsing folder.

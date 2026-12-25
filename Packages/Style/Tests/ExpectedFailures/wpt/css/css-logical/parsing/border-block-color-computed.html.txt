@@ -1,0 +1,2 @@
+Property border-block-color value 'currentcolor lime'
+Property border-block-start-color value 'currentcolor'

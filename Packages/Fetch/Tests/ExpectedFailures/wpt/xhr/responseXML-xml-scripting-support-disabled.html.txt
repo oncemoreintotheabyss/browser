@@ -1,5 +1,0 @@
-XMLHttpRequest responseXML, svg script, append adoptNode result
-XMLHttpRequest responseXML, svg script, append importNode result
-XMLHttpRequest responseXML, svg script, appendChild
-XMLHttpRequest responseXML, xhtml script, append adoptNode result
-XMLHttpRequest responseXML, xhtml script, append importNode result

@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<!-- Gaps: CSS Box Alignment 3, section 8. Each element's title says what its gaps must compute to. -->
+<style>
+  .a { font-size: 40px; column-gap: calc(10px - 0.5em); row-gap: calc(10px + 0.5em); }
+  .b { font-size: 40px; gap: calc(-0.5em + 10px) 20%; }
+</style>
+<div class="a" title="column-gap 0px: a negative calc() clamps; row-gap 30px"></div>
+<div class="b" title="row-gap 0px, column-gap 20%"></div>

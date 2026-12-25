@@ -7,13 +7,14 @@ enum BoxProperties {
   static let boxSizing = PropertyDefinition.keyword(
     .boxSizing, ValueGrammar.keywords(of: BoxSizing.self))
 
-  /// CSS 2, section 9.5.2. (CSS Logical Properties 1 adds `inline-start`
-  /// and `inline-end`, which are not supported.)
-  static let clear = PropertyDefinition.keyword(.clear, ValueGrammar.keywords(of: Clear.self))
+  /// CSS 2, section 9.5.2, with CSS Logical Properties 1's `inline-start`
+  /// and `inline-end` (section 2.1), made physical when computed.
+  static let clear = PropertyDefinition.keyword(
+    .clear, ValueGrammar.keywords(of: Clear.self).union(["inline-end", "inline-start"]))
 
-  /// CSS 2, section 9.5.1.
+  /// CSS 2, section 9.5.1, with `inline-start` and `inline-end` as `clear` has them.
   static let float = PropertyDefinition.keyword(
-    .float, ValueGrammar.keywords(of: FloatSide.self))
+    .float, ValueGrammar.keywords(of: FloatSide.self).union(["inline-end", "inline-start"]))
 
   /// CSS Color 4, section 3.3: `<opacity-value> = <number> | <percentage>`,
   /// kept as a number; it is clamped to [0, 1] when computed.

@@ -46,6 +46,6 @@ extension StyleComputer {
 
   private func gap(_ value: SpecifiedValue, _ context: LengthContext) -> Gap {
     guard case .length(let length) = value else { return .normal }
-    return .lengthPercentage(context.lengthPercentage(length))
+    return .lengthPercentage(context.lengthPercentage(length).clampedToNonNegative)
   }
 }

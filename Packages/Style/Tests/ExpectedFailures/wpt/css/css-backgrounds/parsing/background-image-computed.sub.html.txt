@@ -1,0 +1,7 @@
+Property background-image value 'conic-gradient(red 0%, gold 100%)'
+Property background-image value 'conic-gradient(white -50%, black 150%)'
+Property background-image value 'light-dark(none, none)'
+Property background-image value 'linear-gradient(10deg, red 0%, 25%, blue)'
+Property background-image value 'radial-gradient(farthest-corner, red, 35%, blue)'
+Property background-image value 'repeating-linear-gradient(red, 35%, blue)'
+Property background-image value 'repeating-radial-gradient(red, 81%, blue)'

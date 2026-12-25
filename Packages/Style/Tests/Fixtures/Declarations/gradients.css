@@ -1,0 +1,9 @@
+background-image: radial-gradient(at center left 1px, red, blue);
+background-image: radial-gradient(at top 0px, red, blue);
+background-image: radial-gradient(at right 30% top 60px, red, blue);
+background-image: conic-gradient(at left 5% bottom 10px, red, blue);
+background-image: conic-gradient(at right top 5px, red, blue);
+background-image: linear-gradient(red);
+background-image: linear-gradient(red 0%);
+background-image: radial-gradient(circle, red);
+background-image: conic-gradient(red);

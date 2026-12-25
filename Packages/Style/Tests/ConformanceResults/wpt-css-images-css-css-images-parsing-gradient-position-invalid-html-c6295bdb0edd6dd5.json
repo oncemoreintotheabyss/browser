@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 8,
+  "expectedFailures" : 0,
   "name" : "wpt css-images",
   "package" : "Style",
-  "passing" : 3,
+  "passing" : 11,
   "path" : "css/css-images/parsing/gradient-position-invalid.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

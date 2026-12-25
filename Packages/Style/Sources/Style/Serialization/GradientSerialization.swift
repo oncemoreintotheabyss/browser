@@ -38,13 +38,17 @@ enum GradientSerialization {
     return (isRepeating ? "repeating-" + name : name) + "(" + arguments + ")"
   }
 
-  /// A radial gradient's shape and size; nil for the default, `ellipse
-  /// farthest-corner`, and the shape alone for a circle that size.
+  /// A radial gradient's shape and size, leaving out the defaults, `ellipse` and
+  /// `farthest-corner`, and `circle` when one radius says it, as browsers write them; nil
+  /// when both are left out.
   private static func shapeAndSize(_ radial: RadialGradient) -> String? {
-    guard radial.size == .farthestCorner else {
-      return radial.shape.rawValue + " " + size(radial.size)
+    switch (radial.shape, radial.size) {
+    case (_, .radius), (_, .radii): size(radial.size)
+    case (.circle, .farthestCorner): "circle"
+    case (.circle, _): "circle " + size(radial.size)
+    case (.ellipse, .farthestCorner): nil
+    case (.ellipse, _): size(radial.size)
     }
-    return radial.shape == .ellipse ? nil : radial.shape.rawValue
   }
 
   /// `at` and a position; nil for the center.
@@ -60,7 +64,7 @@ enum GradientSerialization {
     case .angle(let degrees):
       degrees == 180 ? nil : ComputedValueSerialization.number(degrees) + "deg"
     case .toward(let horizontal, let vertical):
-      "to " + [vertical?.rawValue, horizontal?.rawValue].compactMap(\.self).joined(separator: " ")
+      "to " + [horizontal?.rawValue, vertical?.rawValue].compactMap(\.self).joined(separator: " ")
     }
   }
 

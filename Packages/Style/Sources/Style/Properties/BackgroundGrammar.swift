@@ -41,7 +41,11 @@ enum BackgroundGrammar {
         _ = cursor.consume()
         return chosen
       }
-      guard name == "image" || name == "image-set" || name == "cross-fade" else { return nil }
+      if name == "cross-fade" {
+        guard isCrossFade(function) else { return nil }
+      } else {
+        guard name == "image" || name == "image-set" else { return nil }
+      }
       _ = cursor.consume()
       return .image(.none)
     default:
@@ -62,6 +66,28 @@ enum BackgroundGrammar {
     guard let chosen else { return nil }
     var cursor = ValueCursor([chosen])
     return image(&cursor)
+  }
+
+  /// `cross-fade( <cf-image># )`, `<cf-image> = [ <image> | <color> ] &&
+  /// <percentage [0,100]>?` (CSS Images 4, section 2.6).
+  private static func isCrossFade(_ function: CSSFunction) -> Bool {
+    let arguments = function.value.filter { !$0.isWhitespace }
+      .split { $0.tokenKind == .comma }
+    guard !arguments.isEmpty else { return false }
+    return arguments.allSatisfy { argument in
+      var percentages = 0
+      var images = 0
+      for component in argument {
+        if case .percentage(let value) = component.tokenKind, (0...100).contains(value.value) {
+          percentages += 1
+          continue
+        }
+        var cursor = ValueCursor([component])
+        guard image(&cursor) != nil || cursor.consumeColor() != nil else { return false }
+        images += 1
+      }
+      return images == 1 && percentages <= 1
+    }
   }
 
   /// `<visual-box> = border-box | padding-box | content-box`.
@@ -117,7 +143,19 @@ enum BackgroundGrammar {
   /// The longest run of up to four parts that is a position wins, since a
   /// position may be followed by other values of the layer.
   static func position(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
-    for count in stride(from: 4, through: 1, by: -1) {
+    position(&cursor, partCounts: [4, 3, 2, 1])
+  }
+
+  /// `<position>` (CSS Values 4, section 9.1), which a gradient's `at` takes: a
+  /// `<bg-position>` without the three-part form.
+  static func gradientPosition(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
+    position(&cursor, partCounts: [4, 2, 1])
+  }
+
+  private static func position(_ cursor: inout ValueCursor, partCounts: [Int])
+    -> BackgroundLayerValue?
+  {
+    for count in partCounts {
       var trial = cursor
       var parts: [PositionPart] = []
       while parts.count < count, let part = trial.attempt(PositionPart.parse) {

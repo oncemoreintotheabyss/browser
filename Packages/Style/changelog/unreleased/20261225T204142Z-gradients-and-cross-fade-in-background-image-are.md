@@ -1,0 +1,1 @@
+- Gradients and cross-fade() in background-image are written in their canonical form by element.style, a gradient's at takes a position without the three-part form, and one color stop is a valid gradient.

@@ -1,0 +1,24 @@
+vertical-align: 0
+  vertical-align: baseline
+vertical-align: baseline 0
+  vertical-align: baseline
+vertical-align: first
+  vertical-align: baseline
+vertical-align: last baseline sub
+  vertical-align: sub
+vertical-align: central
+  vertical-align: middle
+vertical-align: center
+  vertical-align: middle
+vertical-align: text-top first 10%
+  vertical-align: 10%
+vertical-align: 1em last
+  vertical-align: 1em
+vertical-align: first last
+  invalid
+vertical-align: sub super
+  invalid
+vertical-align: middle top
+  vertical-align: top
+vertical-align: 1px 2px
+  invalid

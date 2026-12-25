@@ -43,6 +43,7 @@ public enum ComponentSpecifiedSerialization {
   /// A longhand whose value is a list, written whole.
   private static func wholeValue(of name: String, _ components: [CSSComponentValue]) -> String? {
     switch name {
+    case "background-image": BackgroundImageSpecifiedSerialization.value(of: components)
     case "background-position", "background-repeat", "background-size":
       BackgroundSpecifiedSerialization.value(of: name, components)
     case "box-shadow", "text-shadow": ShadowSpecifiedSerialization.value(of: components)
@@ -53,6 +54,7 @@ public enum ComponentSpecifiedSerialization {
       CounterSpecifiedSerialization.value(of: components, defaultValue: 0)
     case "object-position": BackgroundSpecifiedSerialization.value(of: name, components)
     case "text-decoration-line": TextDecorationSpecifiedSerialization.line(components)
+    case "vertical-align": VerticalAlignSpecifiedSerialization.value(of: components)
     default: nil
     }
   }

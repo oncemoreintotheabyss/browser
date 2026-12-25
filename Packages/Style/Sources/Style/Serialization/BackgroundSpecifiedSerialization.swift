@@ -26,6 +26,14 @@ enum BackgroundSpecifiedSerialization {
     return layers.joined(separator: ", ")
   }
 
+  /// A position of one layer, such as a gradient's after `at`; nil when a part has no
+  /// serialization here.
+  static func position(of components: [CSSComponentValue]) -> String? {
+    let parts = components.compactMap(part)
+    guard parts.count == components.count, !parts.isEmpty else { return nil }
+    return position(parts)
+  }
+
   private static func part(_ component: CSSComponentValue) -> String? {
     if case .identifier(let keyword) = component.tokenKind { return keyword.asciiLowercased() }
     return SpecifiedComponent.length(component)

@@ -58,7 +58,16 @@ enum VariableSubstitution {
       }
     }
     guard let comma else { return nil }
-    return substitute(Array(arguments[(comma + 1)...]), lookup: lookup)
+    return substitute(unwrapped(Array(arguments[(comma + 1)...])), lookup: lookup)
+  }
+
+  /// A fallback that is one `{}`-block, with white space around it, stands for the block's
+  /// contents (CSS Values 5, section 8.2: "{}-wrapped"), so that it can hold a top-level comma.
+  private static func unwrapped(_ fallback: [CSSComponentValue]) -> [CSSComponentValue] {
+    let values = fallback.filter { !$0.isWhitespace }
+    guard values.count == 1, case .block(let block) = values[0], block.kind == .curlyBracket
+    else { return fallback }
+    return block.value
   }
 
   /// The custom properties of an element with `var()` resolved in their

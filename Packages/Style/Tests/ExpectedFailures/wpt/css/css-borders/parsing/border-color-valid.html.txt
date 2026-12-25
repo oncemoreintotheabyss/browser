@@ -1,1 +1,0 @@
-e.style['border-color'] = "currentColor" should set the property value

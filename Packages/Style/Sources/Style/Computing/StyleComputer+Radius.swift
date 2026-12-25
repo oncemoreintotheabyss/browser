@@ -11,11 +11,11 @@ extension StyleComputer {
     let radius: CornerRadius
     switch value {
     case .length(let length):
-      radius = CornerRadius(Self.nonNegative(context.lengthPercentage(length)))
+      radius = CornerRadius(context.lengthPercentage(length).clampedToNonNegative)
     case .lengthPair(let horizontal, let vertical):
       radius = CornerRadius(
-        horizontal: Self.nonNegative(context.lengthPercentage(horizontal)),
-        vertical: Self.nonNegative(context.lengthPercentage(vertical)))
+        horizontal: context.lengthPercentage(horizontal).clampedToNonNegative,
+        vertical: context.lengthPercentage(vertical).clampedToNonNegative)
     default:
       return
     }
@@ -25,14 +25,6 @@ extension StyleComputer {
     case .borderTopLeftRadius: style.update(\.borderTopLeftRadius, to: radius)
     case .borderTopRightRadius: style.update(\.borderTopRightRadius, to: radius)
     default: break
-    }
-  }
-
-  private static func nonNegative(_ value: LengthPercentage) -> LengthPercentage {
-    switch value {
-    case .length(let pixels): .length(pixels: max(0, pixels))
-    case .percentage(let percent): .percentage(percent: max(0, percent))
-    case .calculation, .expression: value
     }
   }
 }

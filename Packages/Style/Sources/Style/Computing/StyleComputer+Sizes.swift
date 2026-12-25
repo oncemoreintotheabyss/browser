@@ -45,11 +45,7 @@ extension StyleComputer {
   /// Sizes are never negative: a `calc()` that is clamps to 0 (CSS Values
   /// 4, section 10.12), and only a `calc()` can be.
   private func nonNegative(_ value: SpecifiedValue, _ context: LengthContext) -> LengthPercentage {
-    switch lengthPercentage(value, context) {
-    case .length(let pixels): .length(pixels: max(pixels, 0))
-    case .percentage(let percent): .percentage(percent: max(percent, 0))
-    case let other: other
-    }
+    lengthPercentage(value, context).clampedToNonNegative
   }
 
   private func padding(_ value: SpecifiedValue, _ context: LengthContext) -> LengthPercentage {

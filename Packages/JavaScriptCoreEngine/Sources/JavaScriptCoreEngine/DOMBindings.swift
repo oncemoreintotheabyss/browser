@@ -148,6 +148,7 @@ final class DOMBindings {
     "EventSource",
     "XMLHttpRequest",
     "CookieStore",
+    "DocumentCookie",
     "StructuredClone",
     "WindowPostMessage",
   ]
@@ -190,6 +191,7 @@ final class DOMBindings {
     installTextEncodingFunctions()
     installBase64Functions()
     installCookieStoreFunctions()
+    installDocumentCookieFunctions()
     installDocumentPropertyFunctions()
     installDOMImplementationFunctions()
     for name in Self.scripts {

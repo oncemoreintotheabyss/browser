@@ -1,0 +1,1 @@
+- Added DocumentCookieAccess, the seam behind document.cookie.

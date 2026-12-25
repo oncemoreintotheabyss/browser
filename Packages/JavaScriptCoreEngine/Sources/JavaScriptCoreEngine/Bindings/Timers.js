@@ -35,6 +35,9 @@
     define("setTimeout", function setTimeout(handler, timeout = 0, ...handlerArguments) {
       return native.startTimer(toLong(timeout), false, runner(handler, handlerArguments));
     });
+    // A task the bindings queue themselves, which a page script's own setTimeout cannot
+    // change.
+    bindings.queueTask = (steps) => native.startTimer(0, false, runner(steps, []));
     define("setInterval", function setInterval(handler, timeout = 0, ...handlerArguments) {
       return native.startTimer(toLong(timeout), true, runner(handler, handlerArguments));
     });

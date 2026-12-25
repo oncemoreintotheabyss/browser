@@ -1,0 +1,198 @@
+// Trusted Types' injection sinks: each one the bindings have takes its trusted type, or a
+// string the default policy turns into one, when the page's Content Security Policy
+// requires trusted types for scripts (`require-trusted-types-for 'script'`); otherwise a
+// string is a violation, which blocks unless the policy only reports. Each sink wraps the
+// member that does the work, so it loads after every interface it wraps.
+// https://w3c.github.io/trusted-types/dist/spec/#enforcement-in-sinks
+(function (native, bindings) {
+  "use strict";
+
+  const { isTrusted, dataOf, attributeType, defaultPolicyValue } = bindings.trustedTypes;
+  const htmlNamespace = "http://www.w3.org/1999/xhtml";
+  const svgNamespace = "http://www.w3.org/2000/svg";
+
+  // Get Trusted Type compliant string: `input`'s data when it is an `expectedType`, else the
+  // string `stringify` makes of it, run through the default policy when trusted types are
+  // required, and checked against the policy when that gives nothing.
+  // https://w3c.github.io/trusted-types/dist/spec/#get-trusted-type-compliant-string-algorithm
+  function compliantString(expectedType, input, sink, stringify = String) {
+    if (isTrusted(input, expectedType)) return dataOf(input);
+    const value = stringify(input);
+    if (!native.trustedTypesRequired(true)) return value;
+    const converted = defaultPolicyValue(expectedType, value, sink);
+    if (converted !== null) return converted;
+    const check = native.trustedTypesSinkTypeMismatch(sink, value);
+    bindings.reportViolations(check.violations);
+    if (check.blocked) throw new TypeError(`${sink} requires a ${expectedType}`);
+    return value;
+  }
+
+  // While a sink that has already checked its value hands it on to a member that is a sink
+  // too (`srcdoc` to `setAttribute()`, `text` to `textContent`), the second does not check
+  // it again.
+  let checked = false;
+  function alreadyChecked(body) {
+    const outer = checked;
+    checked = true;
+    try {
+      return body();
+    } finally {
+      checked = outer;
+    }
+  }
+
+  // Wraps the setter of `name` on `prototype`, when it has one, so that it checks its value
+  // when `applies(object)`.
+  function wrapSetter(prototype, name, expectedType, sink, options = {}) {
+    const descriptor = Object.getOwnPropertyDescriptor(prototype, name);
+    if (descriptor === undefined || descriptor.set === undefined) return;
+    const original = descriptor.set;
+    const applies = options.applies ?? (() => true);
+    Object.defineProperty(prototype, name, {
+      ...descriptor,
+      set: {
+        [name](value) {
+          if (checked || !applies(this)) return Reflect.apply(original, this, [value]);
+          const verified = compliantString(expectedType, value, sink, options.stringify);
+          return alreadyChecked(() => Reflect.apply(original, this, [verified]));
+        },
+      }[name],
+    });
+  }
+
+  // Wraps the method `name` on `target`, so that its argument at `index` is checked.
+  function wrapMethod(target, name, index, expectedType, sink) {
+    const original = target[name];
+    if (typeof original !== "function") return;
+    const wrapper = {
+      [name](...args) {
+        if (!checked && args.length > index) {
+          args[index] = compliantString(expectedType, args[index], sink);
+        }
+        return alreadyChecked(() => Reflect.apply(original, this, args));
+      },
+    }[name];
+    Object.defineProperty(wrapper, "length", { value: original.length });
+    Object.defineProperty(target, name, {
+      ...Object.getOwnPropertyDescriptor(target, name),
+      value: wrapper,
+    });
+  }
+
+  const { Element, Node, Attr, DOMParser, HTMLIFrameElement, HTMLScriptElement } = bindings.interfaces;
+  const nullIsEmpty = (value) => (value === null ? "" : String(value));
+  const isHTMLScript = (object) => object instanceof HTMLScriptElement;
+
+  wrapSetter(Element.prototype, "innerHTML", "TrustedHTML", "Element innerHTML", { stringify: nullIsEmpty });
+  wrapMethod(Element.prototype, "insertAdjacentHTML", 1, "TrustedHTML", "Element insertAdjacentHTML");
+  wrapMethod(DOMParser.prototype, "parseFromString", 0, "TrustedHTML", "DOMParser parseFromString");
+  wrapSetter(HTMLIFrameElement.prototype, "srcdoc", "TrustedHTML", "HTMLIFrameElement srcdoc");
+  wrapSetter(HTMLScriptElement.prototype, "src", "TrustedScriptURL", "HTMLScriptElement src", {
+    stringify: bindings.usvString,
+  });
+  wrapSetter(HTMLScriptElement.prototype, "text", "TrustedScript", "HTMLScriptElement text");
+  wrapSetter(Node.prototype, "textContent", "TrustedScript", "HTMLScriptElement textContent", {
+    applies: isHTMLScript, stringify: nullIsEmpty,
+  });
+
+  // The attribute's trusted type and the sink it is, or null when it is no sink.
+  // https://w3c.github.io/trusted-types/dist/spec/#abstract-opdef-get-trusted-type-data-for-attribute
+  function attributeSink(element, localName, namespace) {
+    const elementNamespace = element.namespaceURI;
+    const type = attributeType(element.localName, elementNamespace, localName, namespace);
+    if (type === null) return null;
+    if (type === "TrustedScript") return { type, sink: `Element ${localName}` };
+    if (type === "TrustedHTML") return { type, sink: "HTMLIFrameElement srcdoc" };
+    const sink = elementNamespace === svgNamespace ? "SVGScriptElement href" : "HTMLScriptElement src";
+    return { type, sink };
+  }
+
+  // Get Trusted Types-compliant attribute value.
+  // https://w3c.github.io/trusted-types/dist/spec/#get-trusted-types-compliant-attribute-value
+  function compliantAttributeValue(element, localName, namespace, value) {
+    const data = attributeSink(element, localName, namespace === "" ? null : namespace);
+    if (data === null) return String(value);
+    return compliantString(data.type, value, data.sink);
+  }
+
+  // setAttribute() lowercases the name of an HTML element's attribute in an HTML document.
+  const isHTMLDocument = (document) => document !== null && document.contentType === "text/html";
+  function setAttributeName(element, name) {
+    const qualifiedName = String(name);
+    const lowercases = element.namespaceURI === htmlNamespace && isHTMLDocument(element.ownerDocument);
+    return lowercases ? qualifiedName.replace(/[A-Z]/g, (letter) => letter.toLowerCase()) : qualifiedName;
+  }
+
+  const originalSetAttribute = Element.prototype.setAttribute;
+  Object.defineProperty(Element.prototype, "setAttribute", {
+    ...Object.getOwnPropertyDescriptor(Element.prototype, "setAttribute"),
+    value: function setAttribute(qualifiedName, value) {
+      if (checked || arguments.length < 2) return Reflect.apply(originalSetAttribute, this, arguments);
+      const verified = compliantAttributeValue(this, setAttributeName(this, qualifiedName), null, value);
+      return alreadyChecked(() => Reflect.apply(originalSetAttribute, this, [qualifiedName, verified]));
+    },
+  });
+
+  const originalSetAttributeNS = Element.prototype.setAttributeNS;
+  Object.defineProperty(Element.prototype, "setAttributeNS", {
+    ...Object.getOwnPropertyDescriptor(Element.prototype, "setAttributeNS"),
+    value: function setAttributeNS(namespace, qualifiedName, value) {
+      if (checked || arguments.length < 3) return Reflect.apply(originalSetAttributeNS, this, arguments);
+      const localName = String(qualifiedName).split(":").pop();
+      const attributeNamespace = namespace === undefined ? null : namespace;
+      const verified = compliantAttributeValue(this, localName, attributeNamespace, value);
+      return alreadyChecked(() =>
+        Reflect.apply(originalSetAttributeNS, this, [namespace, qualifiedName, verified]));
+    },
+  });
+
+  // setAttributeNode() and setAttributeNodeNS(), and NamedNodeMap's setNamedItem() and
+  // setNamedItemNS() through them: "set an attribute" checks the attribute's value first.
+  // https://dom.spec.whatwg.org/#concept-element-attributes-set
+  for (const name of ["setAttributeNode", "setAttributeNodeNS"]) {
+    const original = Element.prototype[name];
+    Object.defineProperty(Element.prototype, name, {
+      ...Object.getOwnPropertyDescriptor(Element.prototype, name),
+      value: {
+        [name](attribute) {
+          if (checked || !(attribute instanceof Attr)) return Reflect.apply(original, this, arguments);
+          const verified = compliantAttributeValue(this, attribute.localName, attribute.namespaceURI, attribute.value);
+          const owner = attribute.ownerElement;
+          if (owner === null) alreadyChecked(() => { attribute.value = verified; });
+          return alreadyChecked(() => Reflect.apply(original, this, [attribute]));
+        },
+      }[name],
+    });
+  }
+
+  // Attr's value, and its nodeValue and textContent through it: "set an existing attribute
+  // value" checks the value of an attribute that has an element.
+  // https://dom.spec.whatwg.org/#set-an-existing-attribute-value
+  const valueDescriptor = Object.getOwnPropertyDescriptor(Attr.prototype, "value");
+  Object.defineProperty(Attr.prototype, "value", {
+    ...valueDescriptor,
+    set: function value(newValue) {
+      const element = this.ownerElement;
+      if (checked || element === null) return Reflect.apply(valueDescriptor.set, this, [newValue]);
+      const verified = compliantAttributeValue(element, this.localName, this.namespaceURI, newValue);
+      return alreadyChecked(() => Reflect.apply(valueDescriptor.set, this, [verified]));
+    },
+  });
+
+  // setTimeout() and setInterval() given a string, which they would run as a script.
+  // https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timer-initialisation-steps
+  for (const name of ["setTimeout", "setInterval"]) {
+    const original = globalThis[name];
+    if (typeof original !== "function") continue;
+    Object.defineProperty(globalThis, name, {
+      ...Object.getOwnPropertyDescriptor(globalThis, name),
+      value: {
+        [name](handler, ...rest) {
+          if (typeof handler === "function") return Reflect.apply(original, this, [handler, ...rest]);
+          const verified = compliantString("TrustedScript", handler, `Window ${name}`);
+          return Reflect.apply(original, this, [verified, ...rest]);
+        },
+      }[name],
+    });
+  }
+})

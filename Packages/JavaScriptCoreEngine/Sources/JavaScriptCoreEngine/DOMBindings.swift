@@ -89,6 +89,7 @@ final class DOMBindings {
     "UIEvent",
     "MouseEvent",
     "SubmitEvent",
+    "SecurityPolicyViolationEvent",
     "EventTarget",
     "XMLHttpRequestEventTarget",
     "Node",
@@ -114,7 +115,6 @@ final class DOMBindings {
     "CSS",
     "Window",
     "EventHandlers",
-    "TrustedTypes",
     "UnloadDocument",
     "Performance",
     "Location",
@@ -157,6 +157,9 @@ final class DOMBindings {
     "DocumentCookie",
     "StructuredClone",
     "WindowPostMessage",
+    // After every interface with an injection sink, which it wraps.
+    "TrustedTypes",
+    "TrustedTypesSinks",
   ]
 
   init(host: DocumentHost, context: JSContext, childWindows: ChildWindows) {
@@ -202,6 +205,7 @@ final class DOMBindings {
     installDocumentPropertyFunctions()
     installDocumentNodeFunctions()
     installDOMImplementationFunctions()
+    installTrustedTypesFunctions()
     for name in Self.scripts {
       runBindingScript(named: name)
     }

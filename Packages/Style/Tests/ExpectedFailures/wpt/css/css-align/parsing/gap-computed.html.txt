@@ -1,2 +1,0 @@
-Property gap value 'calc(-0.5em + 10px) calc(0.5em + 10px)'
-Property gap value 'calc(-0.5em + 10px)'

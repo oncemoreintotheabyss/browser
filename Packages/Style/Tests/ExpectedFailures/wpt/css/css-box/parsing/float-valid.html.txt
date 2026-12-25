@@ -1,2 +1,0 @@
-e.style['float'] = "inline-end" should set the property value
-e.style['float'] = "inline-start" should set the property value

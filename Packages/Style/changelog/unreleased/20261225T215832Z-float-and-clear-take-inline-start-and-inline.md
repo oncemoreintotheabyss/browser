@@ -1,0 +1,1 @@
+- float and clear take inline-start and inline-end, computed to left or right by direction; a negative calc() gap clamps to zero; getComputedStyle reads grid-row-gap, grid-column-gap, and the other legacy name aliases of one longhand.

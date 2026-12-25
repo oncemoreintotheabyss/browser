@@ -28,7 +28,9 @@ enum WPTConformance {
     let name = isInSpecDirectory ? spec : folder
     return ReportRow(
       name: "wpt \(name)", area: .networking, suite: "wpt", path: path,
-      spec: isInSpecDirectory ? "mimesniff" : nil)
+      spec: isInSpecDirectory ? "mimesniff" : nil,
+      // A tentative file is left out of the site's Standard percentage.
+      standing: CaseStanding(webPlatformTestPath: path))
   }
 
   static func ratchet(_ path: String) -> Ratchet {

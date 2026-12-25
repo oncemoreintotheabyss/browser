@@ -46,7 +46,10 @@ enum ConformanceRows {
   }
 
   static func wptFetchRow(_ path: String) -> ReportRow {
-    ReportRow(name: "wpt fetch", area: .networking, suite: "wpt", path: path, spec: "fetch")
+    // A tentative file is left out of the site's Standard percentage.
+    ReportRow(
+      name: "wpt fetch", area: .networking, suite: "wpt", path: path, spec: "fetch",
+      standing: CaseStanding(webPlatformTestPath: path))
   }
 
   /// A test run's outcome: it passes unless the run throws, which is how a check fails.

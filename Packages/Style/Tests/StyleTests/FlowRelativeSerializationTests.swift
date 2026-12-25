@@ -30,6 +30,35 @@ struct FlowRelativeSerializationTests {
     #expect(ComputedValueSerialization.value(ofFlowRelative: "block-size", in: style) == "9px")
   }
 
+  @Test func marginBlockOfEqualSidesIsOneValue() {
+    var style = ComputedStyle()
+    style.marginTop = .length(pixels: 3)
+    style.marginBottom = .length(pixels: 3)
+
+    #expect(ComputedValueSerialization.value(ofFlowRelative: "margin-block", in: style) == "3px")
+  }
+
+  @Test func insetInlineIsStartThenEnd() {
+    var style = ComputedStyle()
+    style.left = .length(pixels: 1)
+
+    #expect(
+      ComputedValueSerialization.value(ofFlowRelative: "inset-inline", in: style) == "1px auto")
+  }
+
+  @Test func borderBlockWidthIsTopThenBottom() {
+    var style = ComputedStyle()
+    style.borderTopWidth = 2
+
+    #expect(
+      ComputedValueSerialization.value(ofFlowRelative: "border-block-width", in: style)
+        == "2px 0px")
+  }
+
+  @Test func physicalPairsHaveNoFlowRelativeValue() {
+    #expect(ComputedValueSerialization.value(ofFlowRelative: "gap", in: ComputedStyle()) == nil)
+  }
+
   @Test func physicalNamesHaveNoFlowRelativeValue() {
     #expect(ComputedValueSerialization.value(ofFlowRelative: "top", in: ComputedStyle()) == nil)
   }

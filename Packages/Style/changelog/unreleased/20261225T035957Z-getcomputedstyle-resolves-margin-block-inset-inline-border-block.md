@@ -1,0 +1,1 @@
+- getComputedStyle() resolves margin-block, inset-inline, border-block-color, and the other flow-relative pair shorthands.

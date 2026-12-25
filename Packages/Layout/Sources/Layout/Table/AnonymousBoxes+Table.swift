@@ -22,6 +22,9 @@ extension AnonymousBoxes {
       var columns = box
       columns.children = []
       return columns
+    case .rubyBase, .rubyBaseContainer, .rubyText, .rubyTextContainer:
+      // Laid out as inline boxes (`Display.laidOut`), so not met here.
+      return box
     case nil:
       let parts: Set<DisplayInternal> = [
         .tableCaption, .tableColumn, .tableColumnGroup, .tableFooterGroup, .tableHeaderGroup,

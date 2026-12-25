@@ -10,11 +10,16 @@ extension BrowserTabViewModel {
   static let snapshotWidth = 400.0
 
   /// Takes a new snapshot of the top of the page, keeping the last one when
-  /// the page has nothing to show.
+  /// the page has nothing to show, or went to another address meanwhile, so
+  /// that ``snapshotURL`` always says what the snapshot is of.
   func refreshSnapshot() async {
-    guard let image = await page.snapshot(of: Self.snapshotRegion, width: Self.snapshotWidth)
+    let page = page
+    let url = page.currentURL
+    guard let image = await page.snapshot(of: Self.snapshotRegion, width: Self.snapshotWidth),
+      page.currentURL == url
     else { return }
 
     snapshot = image
+    snapshotURL = url
   }
 }

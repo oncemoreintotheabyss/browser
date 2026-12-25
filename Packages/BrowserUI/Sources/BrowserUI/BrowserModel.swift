@@ -134,7 +134,8 @@ public final class BrowserModel {
       searchProvider: settings.searchProvider,
       store: store,
       siteIcons: siteIcons,
-      downloads: downloads
+      downloads: downloads,
+      pageActions: pageActions
     )
     if let url = urlForNextWindow {
       window.openTab(loading: url)

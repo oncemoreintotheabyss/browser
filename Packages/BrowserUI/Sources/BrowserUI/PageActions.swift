@@ -40,6 +40,9 @@ struct PageActions {
     case .bookmark: await toggleBookmark()
     case .flag, .readerMode:
       guard let pageURL else { return }
+      if action == .flag {
+        window.selectedTab?.coverAgain()
+      }
       await model.pageActions.toggle(action, forPageAt: pageURL)
     case .favorite, .readLater, .saveOffline: window.drawers.toggle(action)
     }

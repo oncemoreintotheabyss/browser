@@ -50,6 +50,10 @@ final class BrowserWindowViewModel: Identifiable {
   /// Where the window's tabs list their downloads, or `nil` for none.
   private let downloads: DownloadList?
 
+  /// Where the window's tabs find which pages are flagged, or `nil` to
+  /// cover none.
+  private let pageActions: PageActionLibrary?
+
   /// Whether the window's tabs record the pages they show in history. A
   /// private window will not.
   private let recordsHistory: Bool
@@ -60,10 +64,12 @@ final class BrowserWindowViewModel: Identifiable {
     store: (any BrowserDataStore)? = nil,
     siteIcons: SiteIcons? = nil,
     downloads: DownloadList? = nil,
+    pageActions: PageActionLibrary? = nil,
     recordsHistory: Bool = true
   ) {
     self.downloads = downloads
     self.engines = engines
+    self.pageActions = pageActions
     self.searchProvider = searchProvider
     self.store = store
     self.siteIcons = siteIcons
@@ -103,7 +109,7 @@ final class BrowserWindowViewModel: Identifiable {
   }
 
   private func makeTab(engine: any Engine, restoredURL: URL? = nil) -> BrowserTabViewModel {
-    BrowserTabViewModel(
+    let tab = BrowserTabViewModel(
       engine: engine,
       searchProvider: searchProvider,
       history: recordsHistory ? store : nil,
@@ -113,6 +119,8 @@ final class BrowserWindowViewModel: Identifiable {
       zoomStore: store,
       restoredURL: restoredURL
     )
+    tab.pageActions = pageActions
+    return tab
   }
 
   /// The tab the window is showing, or `nil` when it has no tabs.

@@ -110,6 +110,7 @@ final class DOMBindings {
     "CSS",
     "Window",
     "EventHandlers",
+    "TrustedTypes",
     "UnloadDocument",
     "Performance",
     "Location",

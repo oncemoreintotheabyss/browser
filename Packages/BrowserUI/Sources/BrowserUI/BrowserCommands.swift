@@ -96,18 +96,9 @@ public struct BrowserCommands: Commands {
       Divider()
       Button("Show History", action: showHistory)
         .keyboardShortcut("y", modifiers: .command)
-        .disabled(!canShowLibrary)
+        .disabled(!Self.canShowLibrary(over: window))
     }
-    CommandMenu("Bookmarks") {
-      Button("Show Bookmarks", action: showBookmarks)
-        .keyboardShortcut("b", modifiers: [.command, .option])
-        .disabled(!canShowLibrary)
-      Button("Bookmark This Page", action: bookmarkPage)
-        .keyboardShortcut("d", modifiers: .command)
-        .disabled(tab?.pageURL == nil)
-      Divider()
-      BookmarkMenuItems(nodes: model.bookmarks.tree, open: open)
-    }
+    PageCommands(model: model)
     CommandGroup(before: .windowArrangement) {
       #if os(macOS)
         Button("Downloads", action: showDownloads)
@@ -199,8 +190,8 @@ public struct BrowserCommands: Commands {
   }
 
   /// Whether Show Bookmarks and Show History can act: on macOS they open
-  /// windows of their own; elsewhere they are sheets over a browser window.
-  private var canShowLibrary: Bool {
+  /// windows of their own; elsewhere they are sheets over `window`.
+  static func canShowLibrary(over window: BrowserWindowViewModel?) -> Bool {
     #if os(macOS)
       true
     #else
@@ -221,33 +212,6 @@ public struct BrowserCommands: Commands {
       openWindow(id: DownloadsWindow.sceneID)
     }
   #endif
-
-  private func showBookmarks() {
-    #if os(macOS)
-      openWindow(id: BookmarksWindow.sceneID)
-    #else
-      window?.presentedSheet = .bookmarks
-    #endif
-  }
-
-  /// Opens a bookmark in the browser window with the focus, else in a new
-  /// tab of the one last in front, else in a new window.
-  private func open(_ url: URL) {
-    if let window {
-      window.show(url)
-    } else {
-      openWindow.openInFrontmostBrowserWindow(url, model: model)
-    }
-  }
-
-  private func bookmarkPage() {
-    guard let url = tab?.pageURL else { return }
-
-    let title = tab?.pageTitle ?? ""
-    Task {
-      await model.bookmarks.addBookmark(url: url, title: title)
-    }
-  }
 
   private func selectPreviousTab() {
     window?.selectPreviousTab()

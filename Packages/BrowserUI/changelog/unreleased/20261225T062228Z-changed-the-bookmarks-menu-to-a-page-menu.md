@@ -1,0 +1,1 @@
+- Changed the Bookmarks menu to a Page menu: Bookmark This Page, Show Bookmarks, and the bookmarks in a submenu.

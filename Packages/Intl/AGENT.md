@@ -11,6 +11,7 @@ JSInterpreter depends on this package and makes the `Intl` objects; this package
 What exists:
 
 - `LanguageTag`: a Unicode BCP 47 locale identifier, parsed by UTS 35's `unicode_locale_id` grammar with ECMA-402's IsStructurallyValidLanguageTag, and its canonical form (CanonicalizeUnicodeLocaleId), with aliases replaced from CLDR's data as UTS 35's Annex C says.
+- Adding and removing likely subtags, for `Intl.Locale`'s `maximize` and `minimize`.
 
 Not yet: locale negotiation and the formatters.
 
@@ -27,6 +28,7 @@ The files are committed; run the script only to move to another CLDR version.
 - Every subtag is stored in lowercase; `description` writes canonical case (a titlecase script, an uppercase region).
 - `canonicalSyntax` puts variants, attributes, keywords, and fields in order, drops repeated attributes and keys, and leaves out a keyword's value of `true`.
 - `canonicalized` is CanonicalizeUnicodeLocaleId: the language identifier's aliases (languageAlias, scriptAlias, territoryAlias with likely subtags choosing among a split region's replacements, variantAlias), a transformed extension's language and field values, and a Unicode extension's values (the BCP 47 data, and subdivisionAlias for `rg` and `sd`), then `canonicalSyntax`.
+- `LanguageIdentifier.addingLikelySubtags` and `removingLikelySubtags` are UTS 35's Add Likely Subtags and Remove Likely Subtags (favoring the region), keeping the variants; an identifier with no likely subtags comes back unchanged.
 
 ## Conformance
 

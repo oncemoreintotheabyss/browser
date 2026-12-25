@@ -74,4 +74,25 @@ struct BrowserSettingsTests {
     #expect(drawers.hiddenTabLayouts == ["landscape"])
     #expect(drawers.dimsOtherTabs)
   }
+
+  @Test
+  func `flagged pages are blurred in settings saved before there was a choice`() throws {
+    let data = try fixture("settings-with-only-a-home-page")
+
+    let settings = try JSONDecoder().decode(BrowserSettings.self, from: data)
+
+    #expect(settings.flaggedPageCover == .blur)
+  }
+
+  @Test
+  func `how a flagged page is hidden is read back as saved`() throws {
+    let data = try fixture("settings-with-flagged-page-cover")
+
+    let settings = try JSONDecoder().decode(BrowserSettings.self, from: data)
+    let savedAgain = try JSONDecoder().decode(
+      BrowserSettings.self, from: JSONEncoder().encode(settings))
+
+    #expect(settings.flaggedPageCover == .pixelate)
+    #expect(savedAgain == settings)
+  }
 }

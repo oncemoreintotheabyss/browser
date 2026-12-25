@@ -30,6 +30,11 @@ struct ValueCursor {
     values[position...]
   }
 
+  /// The component values consumed since `start`, a `position` this cursor had.
+  func consumed(since start: Int) -> ArraySlice<CSSComponentValue> {
+    values[start..<position]
+  }
+
   /// Consumes and returns the next component value.
   mutating func consume() -> CSSComponentValue? {
     guard let value = next else { return nil }

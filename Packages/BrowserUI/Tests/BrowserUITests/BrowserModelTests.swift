@@ -103,6 +103,51 @@ struct BrowserModelTests {
   }
 
   @Test
+  func `a new window's drawers start as the last ones changed were left`() async {
+    let model = makeModel()
+    await model.load()
+    let first = model.openWindow()
+    let second = model.openWindow()
+
+    first.drawers.toggle(.actions)
+    first.drawers.tabsLayout = .portrait
+    let third = model.openWindow()
+
+    #expect(third.drawers.saved == first.drawers.saved)
+    #expect(second.drawers.isOpen(.actions))
+
+    let saved = await eventually {
+      await store.loadSettings().drawers.lastUsed == first.drawers.saved
+    }
+    let nextLaunch = makeModel()
+    await nextLaunch.load()
+
+    #expect(saved)
+    #expect(nextLaunch.openWindow().drawers.saved == first.drawers.saved)
+  }
+
+  @Test
+  func `each restored window's drawers come back as that window left them`() async throws {
+    let model = makeModel()
+    await model.load()
+    let first = model.openWindow()
+    let second = model.openWindow()
+    first.drawers.flip()
+    second.drawers.toggle(.tabs)
+    let expected = [first.drawers.saved, second.drawers.saved]
+    let saved = await eventually {
+      await store.loadSession()?.windows.compactMap(\.drawers) == expected
+    }
+
+    let nextLaunch = makeModel()
+    await nextLaunch.load()
+    let restored = [nextLaunch.openWindow(), nextLaunch.openWindow()]
+
+    #expect(saved)
+    #expect(restored.map(\.drawers.saved) == expected)
+  }
+
+  @Test
   func `new settings reach open windows and are saved`() async {
     let model = makeModel()
     await model.load()

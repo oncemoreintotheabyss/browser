@@ -114,6 +114,18 @@ struct WindowDrawersTests {
   }
 
   @Test
+  func `restoring a layout that no longer exists keeps the one in use`() {
+    drawers.restore(
+      SavedDrawers(
+        isTabsDrawerOpen: false, isActionsDrawerOpen: true, isFlipped: true, tabsLayout: "gone"))
+
+    #expect(drawers.tabsLayout == .iconAndTitle)
+    #expect(!drawers.isOpen(.tabs))
+    #expect(drawers.isOpen(.actions))
+    #expect(drawers.isFlipped)
+  }
+
+  @Test
   func `the drawer shows the actions the settings do not hide, dropping empty groups`() {
     let settings = DrawerSettings(hiddenPageActions: ["readerMode", "flag", "bookmark"])
 

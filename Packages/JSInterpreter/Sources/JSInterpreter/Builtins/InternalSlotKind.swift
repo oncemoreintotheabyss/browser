@@ -77,6 +77,9 @@ enum InternalSlotKind: UInt8 {
   case intlNumberFormat
   /// An Intl.PluralRules: its slots as `PluralRulesRecord` stores them.
   case intlPluralRules
+  /// An Intl.RelativeTimeFormat: [[Locale]], the data locale,
+  /// [[NumberingSystem]], [[Style]], and [[Numeric]], as strings.
+  case intlRelativeTimeFormat
   /// [[IsRawJSON]] of an object JSON.rawJSON made: no values.
   case isRawJSON
   /// An Iterator Helper: `IteratorHelperRecord.values`.

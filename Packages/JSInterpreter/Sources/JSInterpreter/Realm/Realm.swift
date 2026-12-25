@@ -64,6 +64,7 @@ enum Intrinsic: Hashable {
   case intlLocalePrototype
   case intlNumberFormatPrototype
   case intlPluralRulesPrototype
+  case intlRelativeTimeFormatPrototype
   case iteratorHelperPrototype
   case mapIteratorPrototype
   case mapPrototype

@@ -15,6 +15,7 @@ extension JSRuntime {
     installLocaleBuiltins(&context, on: intl)
     installNumberFormatBuiltins(&context, on: intl)
     installPluralRulesBuiltins(&context, on: intl)
+    installRelativeTimeFormatBuiltins(&context, on: intl)
   }
 
   /// Intl.getCanonicalLocales ( locales ), ECMA-402 section 8.3.1.

@@ -26,7 +26,8 @@ enum FontShorthandSerialization {
     if style.lineHeight == .normal {
       parts.append(size)
     } else {
-      parts.append(size + " / " + ComputedValueSerialization.value(of: .lineHeight, in: style))
+      let lineHeight = ComputedValueSerialization.resolvedValue(of: .lineHeight, in: style)
+      parts.append(size + " / " + lineHeight)
     }
     parts.append(ComputedValueSerialization.value(of: .fontFamily, in: style))
     return parts.joined(separator: " ")

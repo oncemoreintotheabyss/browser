@@ -25,6 +25,15 @@ struct FontShorthandSerializationTests {
         == "italic 700 condensed 16px / 20px serif")
   }
 
+  @Test func fontWritesALineHeightNumberAsItsUsedLength() {
+    var style = ComputedStyle()
+    style.fontFamily = [.generic(.serif)]
+    style.lineHeight = .number(1.5)
+
+    #expect(
+      ComputedValueSerialization.value(ofShorthand: "font", in: style) == "16px / 24px serif")
+  }
+
   @Test func anObliqueOfNoAngleIsNormal() {
     var style = ComputedStyle()
     style.fontFamily = [.generic(.serif)]

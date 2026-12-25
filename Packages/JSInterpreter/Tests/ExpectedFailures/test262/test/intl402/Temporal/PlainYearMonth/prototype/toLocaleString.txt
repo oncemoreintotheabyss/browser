@@ -12,8 +12,6 @@ era.js sloppy
 era.js strict
 locales-undefined.js sloppy
 locales-undefined.js strict
-lone-options-accepted.js sloppy
-lone-options-accepted.js strict
 options-conflict.js sloppy
 options-conflict.js strict
 options-undefined.js sloppy

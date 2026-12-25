@@ -35,13 +35,13 @@ extension JSRuntime {
   }
 
   /// Temporal.PlainTime.prototype.toLocaleString ( [ locales [ , options ]
-  /// ] ), without ECMA-402: the same string as toJSON.
+  /// ] ), through Intl.DateTimeFormat.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal.plaintime.prototype.tolocalestring>
   static func plainTimeToLocaleString(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
-    let time = try runtime.thisPlainTime(call, "toLocaleString")
-    return runtime.stringValue(time.string(digits: nil).utf16)
+    _ = try runtime.thisPlainTime(call, "toLocaleString")
+    return try runtime.temporalLocaleString(call.this, call, required: .time, defaults: .time)
   }
 }

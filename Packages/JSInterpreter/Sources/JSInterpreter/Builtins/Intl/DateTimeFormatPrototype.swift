@@ -33,13 +33,17 @@ extension JSRuntime {
   }
 
   /// PartitionDateTimePattern ( dateTimeFormat, x ) of a `format`
-  /// argument: now when it is undefined, else its Number, clipped, with a
-  /// RangeError for a time out of range.
+  /// argument: now when it is undefined, a Temporal object in its own
+  /// format, else its Number, clipped, with a RangeError for a time out of
+  /// range.
   ///
   /// ECMA-402 section 11.5.6: <https://tc39.es/ecma402/#sec-partitiondatetimepattern>
   mutating func formatDateTime(_ record: DateTimeFormatRecord, _ date: JSValue)
     throws(JSThrow) -> [DateTimeFormatPart]
   {
+    if let temporal = try temporalFormattable(date, calendar: record.options.calendar) {
+      return try formatTemporal(record, temporal)
+    }
     let time = date.isUndefined ? Self.currentTime() : try toNumber(date)
     return try formatTimeValue(record, time)
   }

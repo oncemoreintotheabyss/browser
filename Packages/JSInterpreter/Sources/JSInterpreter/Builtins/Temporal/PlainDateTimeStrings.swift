@@ -41,14 +41,14 @@ extension JSRuntime {
   }
 
   /// Temporal.PlainDateTime.prototype.toLocaleString ( [ locales [ ,
-  /// options ] ] ), without ECMA-402: the same string as toJSON.
+  /// options ] ] ), through Intl.DateTimeFormat.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal.plaindatetime.prototype.tolocalestring>
   static func plainDateTimeToLocaleString(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
-    let dateTime = try runtime.thisPlainDateTime(call, "toLocaleString")
-    return runtime.stringValue(dateTime.string(digits: nil).utf16)
+    _ = try runtime.thisPlainDateTime(call, "toLocaleString")
+    return try runtime.temporalLocaleString(call.this, call, required: .any, defaults: .all)
   }
 
   /// Temporal.PlainDateTime.prototype.toPlainDate ( ).

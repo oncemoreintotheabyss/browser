@@ -26,13 +26,13 @@ extension JSRuntime {
   }
 
   /// Temporal.PlainMonthDay.prototype.toLocaleString ( [ locales [ ,
-  /// options ] ] ), without ECMA-402: the same string as toJSON.
+  /// options ] ] ), through Intl.DateTimeFormat.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal.plainmonthday.prototype.tolocalestring>
   static func plainMonthDayToLocaleString(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
-    let date = try runtime.thisPlainMonthDay(call, "toLocaleString")
-    return runtime.stringValue(date.monthDayString(showCalendar: "auto").utf16)
+    _ = try runtime.thisPlainMonthDay(call, "toLocaleString")
+    return try runtime.temporalLocaleString(call.this, call, required: .date, defaults: .date)
   }
 }

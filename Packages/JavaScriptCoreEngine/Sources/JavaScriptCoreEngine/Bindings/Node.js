@@ -69,6 +69,9 @@
 
     get nodeType() { return native.nodeType(node(this)); }
     get nodeName() { return native.nodeName(node(this)); }
+    // The node document's base URL; `base` elements are not read yet.
+    // https://dom.spec.whatwg.org/#dom-node-baseuri
+    get baseURI() { return native.nodeBaseURL(node(this)); }
     get ownerDocument() {
       return this.nodeType === 9 ? null : wrap(native.nodeDocument(node(this)));
     }

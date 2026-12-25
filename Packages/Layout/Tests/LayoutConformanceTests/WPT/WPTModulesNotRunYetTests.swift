@@ -48,6 +48,7 @@ import WPTSubtests
   static let styleFolders = [
     "css/css-align/parsing/",
     "css/css-box/parsing/",
+    "css/css-content/parsing/",
     "css/css-display/parsing/",
     "css/css-inline/parsing/",
     "css/css-lists/parsing/",
@@ -55,6 +56,7 @@ import WPTSubtests
     "css/css-overflow/parsing/",
     "css/css-position/parsing/",
     "css/css-sizing/parsing/",
+    "css/css-writing-modes/parsing/",
   ]
 
   @Test(arguments: directories.keys.sorted())

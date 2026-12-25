@@ -9,9 +9,9 @@
   "path" : "css/css-writing-modes",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: most are reftests, which need rendering" : 1467
+    "not run yet: most are reftests, which need rendering" : 1425
   },
-  "skipped" : 1467,
+  "skipped" : 1425,
   "spec" : "css-writing-modes-4",
   "standings" : {
     "tentative" : {
@@ -22,5 +22,5 @@
   },
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 1467
+  "upstreamTotal" : 1425
 }

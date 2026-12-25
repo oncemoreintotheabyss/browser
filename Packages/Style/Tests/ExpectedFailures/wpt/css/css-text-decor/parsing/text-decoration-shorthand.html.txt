@@ -1,0 +1,4 @@
+e.style['text-decoration'] = "overline from-font dotted green" should set text-decoration-color
+e.style['text-decoration'] = "overline from-font dotted green" should set text-decoration-line
+e.style['text-decoration'] = "overline from-font dotted green" should set text-decoration-style
+e.style['text-decoration'] = "overline from-font dotted green" should set text-decoration-thickness

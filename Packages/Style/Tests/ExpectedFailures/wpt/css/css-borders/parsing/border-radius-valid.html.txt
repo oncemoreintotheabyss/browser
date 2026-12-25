@@ -1,0 +1,3 @@
+e.style['border-radius'] = "1px 1px 1px 1px / 1px 1px 2% 1px" should set the property value
+e.style['border-radius'] = "1px 1px 1px 2% / 1px 2% 1px 2%" should set the property value
+e.style['border-radius'] = "1px 2% 2% 2% / 1px 2% 3px 2%" should set the property value

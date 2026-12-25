@@ -33,8 +33,10 @@ import WPTSubtests
     let name = String(path.dropFirst("css/".count))
     let row = ReportRow(
       name: "wpt \(name)", area: .css, suite: "wpt", path: path, spec: Self.directories[path])
+    // `css/css-color-adjust/parsing` is the row `WPTRow.colorAdjustParsing`.
+    let reported = try WPTRow.colorAdjustParsing.testFiles()
     try await Ratchet(row: row, folders: ConformanceRatchet.folders).run(
-      WPTDirectoryCases(directory: directory)
+      WPTDirectoryCases(directory: directory, excluding: reported)
     ) { _ in
       .skip(.other("not run yet: most are reftests, which need rendering, or check the CSSOM"))
     }

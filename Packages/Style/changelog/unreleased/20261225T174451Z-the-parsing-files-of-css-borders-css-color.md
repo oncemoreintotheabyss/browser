@@ -1,0 +1,1 @@
+- The parsing files of css-borders, css-color-adjust, css-content, css-images, css-text-decor, and css-writing-modes run in Style's rows.

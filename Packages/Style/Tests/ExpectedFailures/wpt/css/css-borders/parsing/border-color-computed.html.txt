@@ -1,0 +1,4 @@
+Property border-color value 'currentcolor'
+Property border-color value 'red yellow currentcolor'
+Property border-color value 'red yellow green blue'
+Property border-color value 'red yellow'

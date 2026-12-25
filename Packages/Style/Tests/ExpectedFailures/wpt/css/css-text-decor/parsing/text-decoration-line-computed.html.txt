@@ -1,0 +1,2 @@
+Property text-decoration-line value 'grammar-error'
+Property text-decoration-line value 'spelling-error'

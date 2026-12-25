@@ -1,0 +1,1 @@
+- Added FormatNumericToString: the digit options, ToRawPrecision, ToRawFixed, and the nine rounding modes on exact decimals.

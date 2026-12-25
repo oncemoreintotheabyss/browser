@@ -70,6 +70,14 @@ final class BookmarkLibrary {
     await refresh()
   }
 
+  /// Removes every bookmark of `url`, whichever folders they are in.
+  func removeBookmarks(of url: URL) async {
+    for bookmark in allItems where bookmark.url == url {
+      try? await store.deleteBookmarkItem(id: bookmark.id)
+    }
+    await refresh()
+  }
+
   func addFolder(title: String, in folderID: BookmarkItem.ID?) async {
     _ = try? await store.addBookmarkFolder(title: title, in: folderID, at: nil)
     await refresh()

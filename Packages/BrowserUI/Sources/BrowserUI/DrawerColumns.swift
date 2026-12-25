@@ -8,6 +8,7 @@ import SwiftUI
 /// bottom corner on its side.
 struct DrawerColumns<Page: View>: View {
   let window: BrowserWindowViewModel
+  let actions: PageActions
 
   /// What the drawers offer and how they draw it.
   let settings: DrawerSettings
@@ -68,7 +69,7 @@ struct DrawerColumns<Page: View>: View {
     if drawers.isOpen(drawer) {
       Group {
         switch drawer {
-        case .actions: ActionsDrawer(drawers: drawers, settings: settings)
+        case .actions: ActionsDrawer(actions: actions, settings: settings)
         case .tabs: TabsDrawer(window: window, settings: settings)
         }
       }

@@ -1,0 +1,3 @@
+Property word-wrap value 'anywhere'
+Property word-wrap value 'break-word'
+Property word-wrap value 'normal'

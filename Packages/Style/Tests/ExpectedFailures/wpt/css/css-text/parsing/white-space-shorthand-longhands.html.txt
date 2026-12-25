@@ -1,0 +1,19 @@
+`white-space-trim` set after `white-space` should not be overwritten
+`white-space` should overwrite a previously set `white-space-trim`
+white-space: break-spaces
+white-space: collapse
+white-space: collapse wrap discard-before discard-after discard-inner
+white-space: discard-after
+white-space: discard-before
+white-space: discard-before discard-after
+white-space: discard-inner
+white-space: discard-inner discard-after discard-before
+white-space: normal
+white-space: nowrap
+white-space: pre
+white-space: pre-line
+white-space: pre-wrap
+white-space: preserve
+white-space: preserve nowrap discard-inner
+white-space: preserve-breaks
+white-space: wrap

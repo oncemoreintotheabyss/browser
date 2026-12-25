@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 17,
+  "name" : "wpt css-text",
+  "package" : "Style",
+  "passing" : 0,
+  "path" : "css/css-text/parsing/text-wrap-computed.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "css-text-3",
+  "suite" : "wpt",
+  "total" : 17,
+  "upstreamTotal" : 17
+}

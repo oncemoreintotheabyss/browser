@@ -1,0 +1,1 @@
+- DOMParser parses text/xml, application/xml, application/xhtml+xml, and image/svg+xml, and throws a TypeError for an unsupported type.

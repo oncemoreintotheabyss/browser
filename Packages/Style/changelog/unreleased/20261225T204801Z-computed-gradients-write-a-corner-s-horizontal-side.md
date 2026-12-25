@@ -1,0 +1,1 @@
+- Computed gradients write a corner's horizontal side first and leave out a radial gradient's default shape, and negative radii from calc() are clamped to zero; background-image-computed.sub.html runs.

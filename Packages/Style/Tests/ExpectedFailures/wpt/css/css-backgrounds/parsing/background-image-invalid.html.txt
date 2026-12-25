@@ -1,6 +1,1 @@
-e.style['background-image'] = "cross-fade(-1% red, green)" should not set the property value
-e.style['background-image'] = "cross-fade(101% red, green)" should not set the property value
-e.style['background-image'] = "cross-fade(1px red, green)" should not set the property value
-e.style['background-image'] = "cross-fade(auto blue, 50% red)" should not set the property value
-e.style['background-image'] = "cross-fade(calc(1% + 1px) red, green)" should not set the property value
 e.style['background-image'] = "image-set(light-dark(\"light.png\", \"dark.png\") 1x)" should not set the property value

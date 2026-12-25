@@ -4,7 +4,7 @@ html
     display: none;
     style
       display: none;
-      "\n  .a { background-image: linear-gradient(red, blue); }\n  .b { background-image: linear-gradient(45deg, red 10%, blue 20px); }\n  .c { background-image: linear-gradient(to top right, red, green 30% 40%, blue); }\n  .d { background-image: linear-gradient(to left, red, 30%, blue); }\n  .e { background-image: repeating-linear-gradient(0.25turn, red 0 10px, blue 10px 20px); }\n  .f { background-image: radial-gradient(red, blue); }\n  .g { background-image: radial-gradient(circle 20px at left 10px top 5%, red, blue); }\n  .h { background-image: radial-gradient(10px 50%, red, blue); }\n  .i { background-image: radial-gradient(circle 50%, red, blue); }\n  .j { background-image: conic-gradient(from 90deg at 25% 75%, red, blue 50%, green 270deg); }\n  .k { background-image: linear-gradient(red); }\n  .l { background: linear-gradient(white, black) no-repeat, red; }\n  .m { font-size: 10px; background-image: radial-gradient(ellipse 2em 3em, red, blue 1em); }\n"
+      "\n  .a { background-image: linear-gradient(red, blue); }\n  .b { background-image: linear-gradient(45deg, red 10%, blue 20px); }\n  .c { background-image: linear-gradient(to top right, red, green 30% 40%, blue); }\n  .d { background-image: linear-gradient(to left, red, 30%, blue); }\n  .e { background-image: repeating-linear-gradient(0.25turn, red 0 10px, blue 10px 20px); }\n  .f { background-image: radial-gradient(red, blue); }\n  .g { background-image: radial-gradient(circle 20px at left 10px top 5%, red, blue); }\n  .h { background-image: radial-gradient(10px 50%, red, blue); }\n  .i { background-image: radial-gradient(circle 50%, red, blue); }\n  .j { background-image: conic-gradient(from 90deg at 25% 75%, red, blue 50%, green 270deg); }\n  .k { background-image: linear-gradient(red); }\n  .l { background: linear-gradient(white, black) no-repeat, red; }\n  .m { font-size: 10px; background-image: radial-gradient(ellipse 2em 3em, red, blue 1em); }\n  .n { background-image: linear-gradient(to top left, red, blue); }\n  .o { background-image: radial-gradient(ellipse farthest-side, red, blue); }\n  .p { font-size: 10px; background-image: radial-gradient(circle calc(5px - 1em), red, blue); }\n  .q { font-size: 10px; background-image: radial-gradient(calc(5px - 1em) 2px, red, blue); }\n"
     "\n"
   body
     display: block;
@@ -21,7 +21,7 @@ html
       display: block;
     "\n"
     div.c
-      background-image: linear-gradient(to top right, rgb(255, 0, 0), rgb(0, 128, 0) 30%, rgb(0, 128, 0) 40%, rgb(0, 0, 255));
+      background-image: linear-gradient(to right top, rgb(255, 0, 0), rgb(0, 128, 0) 30%, rgb(0, 128, 0) 40%, rgb(0, 0, 255));
       display: block;
     "\n"
     div.d
@@ -37,11 +37,11 @@ html
       display: block;
     "\n"
     div.g
-      background-image: radial-gradient(circle 20px at 10px 5%, rgb(255, 0, 0), rgb(0, 0, 255));
+      background-image: radial-gradient(20px at 10px 5%, rgb(255, 0, 0), rgb(0, 0, 255));
       display: block;
     "\n"
     div.h
-      background-image: radial-gradient(ellipse 10px 50%, rgb(255, 0, 0), rgb(0, 0, 255));
+      background-image: radial-gradient(10px 50%, rgb(255, 0, 0), rgb(0, 0, 255));
       display: block;
     "\n"
     div.i
@@ -66,7 +66,25 @@ html
       display: block;
     "\n"
     div.m
-      background-image: radial-gradient(ellipse 20px 30px, rgb(255, 0, 0), rgb(0, 0, 255) 10px);
+      background-image: radial-gradient(20px 30px, rgb(255, 0, 0), rgb(0, 0, 255) 10px);
+      display: block;
+      font-size: 10px;
+    "\n"
+    div.n
+      background-image: linear-gradient(to left top, rgb(255, 0, 0), rgb(0, 0, 255));
+      display: block;
+    "\n"
+    div.o
+      background-image: radial-gradient(farthest-side, rgb(255, 0, 0), rgb(0, 0, 255));
+      display: block;
+    "\n"
+    div.p
+      background-image: radial-gradient(0px, rgb(255, 0, 0), rgb(0, 0, 255));
+      display: block;
+      font-size: 10px;
+    "\n"
+    div.q
+      background-image: radial-gradient(0px 2px, rgb(255, 0, 0), rgb(0, 0, 255));
       display: block;
       font-size: 10px;
     "\n"

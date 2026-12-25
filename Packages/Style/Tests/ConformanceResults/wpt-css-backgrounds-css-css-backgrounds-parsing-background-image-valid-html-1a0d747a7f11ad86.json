@@ -2,7 +2,7 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 16,
+  "expectedFailures" : 0,
   "name" : "wpt css-backgrounds",
   "package" : "Style",
   "passing" : 35,

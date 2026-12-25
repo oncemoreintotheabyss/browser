@@ -24,16 +24,24 @@ extension StyleComputer {
       let size: RadialGradient.Size
       switch radial.size {
       case .extent(let extent): size = extent
-      case .radius(let length): size = .radius(context.pixels(length))
+      case .radius(let length): size = .radius(max(0, context.pixels(length)))
       case .radii(let horizontal, let vertical):
         size = .radii(
-          horizontal: context.lengthPercentage(horizontal),
-          vertical: context.lengthPercentage(vertical))
+          horizontal: nonNegative(context.lengthPercentage(horizontal)),
+          vertical: nonNegative(context.lengthPercentage(vertical)))
       }
       return .radial(
         RadialGradient(
           shape: radial.shape, size: size, position: position(radial.position),
           stops: stops(radial.stops), isRepeating: radial.isRepeating))
     }
+  }
+
+  /// A radius, which may not be negative: a math function that makes a negative length is
+  /// clamped to zero when computed (CSS Values 4, section 10.12). One with a percentage is
+  /// clamped when the reference length is known.
+  private static func nonNegative(_ radius: LengthPercentage) -> LengthPercentage {
+    guard case .length(let pixels) = radius else { return radius }
+    return .length(pixels: max(0, pixels))
   }
 }

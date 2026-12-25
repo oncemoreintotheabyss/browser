@@ -49,6 +49,7 @@ enum PropertyParsingPages {
     "css/css-backgrounds/parsing/background-color-computed.html",
     "css/css-backgrounds/parsing/background-color-invalid.html",
     "css/css-backgrounds/parsing/background-computed.html",
+    "css/css-backgrounds/parsing/background-image-computed.sub.html",
     "css/css-backgrounds/parsing/background-image-invalid.html",
     "css/css-backgrounds/parsing/background-invalid.html",
     "css/css-backgrounds/parsing/background-origin-computed.html",

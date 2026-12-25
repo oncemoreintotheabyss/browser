@@ -14,6 +14,10 @@
   .k { background-image: linear-gradient(red); }
   .l { background: linear-gradient(white, black) no-repeat, red; }
   .m { font-size: 10px; background-image: radial-gradient(ellipse 2em 3em, red, blue 1em); }
+  .n { background-image: linear-gradient(to top left, red, blue); }
+  .o { background-image: radial-gradient(ellipse farthest-side, red, blue); }
+  .p { font-size: 10px; background-image: radial-gradient(circle calc(5px - 1em), red, blue); }
+  .q { font-size: 10px; background-image: radial-gradient(calc(5px - 1em) 2px, red, blue); }
 </style>
 <div class="a" title="linear-gradient(180deg, red, blue)"></div>
 <div class="b" title="linear-gradient(45deg, red 10%, blue 20px)"></div>
@@ -28,3 +32,7 @@
 <div class="k" title="linear-gradient(red): one stop is a solid color, in CSS Images 4"></div>
 <div class="l" title="a gradient, with red as the color"></div>
 <div class="m" title="radial-gradient(ellipse 20px 30px at 50% 50%, red, blue 10px)"></div>
+<div class="n" title="linear-gradient(to left top, red, blue): the horizontal side first"></div>
+<div class="o" title="radial-gradient(farthest-side, red, blue): the default shape left out"></div>
+<div class="p" title="radial-gradient(0px, red, blue): a negative radius is clamped"></div>
+<div class="q" title="radial-gradient(0px 2px, red, blue): a negative radius is clamped"></div>

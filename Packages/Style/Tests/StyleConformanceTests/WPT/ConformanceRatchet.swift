@@ -19,6 +19,7 @@ enum ConformanceRatchet {
   static let fetchedFolders = [
     "common",
     "css/css-align/parsing",
+    "css/css-backgrounds/parsing",
     "css/css-box/parsing",
     "css/css-cascade",
     "css/css-color",

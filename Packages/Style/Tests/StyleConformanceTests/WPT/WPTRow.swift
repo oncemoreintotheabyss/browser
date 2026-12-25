@@ -72,6 +72,16 @@ struct WPTRow: Sendable {
     ComputedStylePageTests.files(in: "css/css-align/parsing")
   }
 
+  /// The property files of `css/css-backgrounds`, which check what Style parses and computes.
+  /// The rest of the directory is `RenderPage`'s row of the same name, which leaves this folder
+  /// out.
+  static let backgroundsParsing = WPTRow(
+    name: "wpt css-backgrounds", directory: "css/css-backgrounds/parsing",
+    spec: "css-backgrounds-3"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-backgrounds/parsing")
+  }
+
   /// The property files of `css/css-box`, which check what Style parses and computes.
   /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
   static let boxParsing = WPTRow(
@@ -156,6 +166,7 @@ struct WPTRow: Sendable {
 
   static let all: [WPTRow] = [
     alignParsing,
+    backgroundsParsing,
     boxParsing,
     cascade,
     color,

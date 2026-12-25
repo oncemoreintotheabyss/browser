@@ -1,5 +1,0 @@
-Property overflow-block value 'clip'
-Property overflow-block value 'hidden'
-Property overflow-block value 'visible'
-Property overflow-inline value 'scroll'
-Property overflow-inline value 'visible'

@@ -30,6 +30,10 @@ enum BoxProperties {
   static let overflowX = PropertyDefinition.longhand(.overflowX, overflowValue)
   static let overflowY = PropertyDefinition.longhand(.overflowY, overflowValue)
 
+  /// CSS Overflow 3, section 2.2: the flow-relative longhands of `overflow`.
+  static let overflowBlock = PropertyDefinition.logical(.overflowBlock, overflowValue)
+  static let overflowInline = PropertyDefinition.logical(.overflowInline, overflowValue)
+
   /// `overflow`: "sets the specified values of overflow-x and overflow-y in
   /// that order. If the second value is omitted, it is copied from the
   /// first."

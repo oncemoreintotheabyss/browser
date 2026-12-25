@@ -191,6 +191,8 @@ enum PropertyRegistry {
     "order": FlexProperties.order,
     "orphans": FragmentationProperties.orphans,
     "overflow": BoxProperties.overflow,
+    "overflow-block": BoxProperties.overflowBlock,
+    "overflow-inline": BoxProperties.overflowInline,
     "overflow-wrap": TextProperties.overflowWrap,
     "overflow-x": BoxProperties.overflowX,
     "overflow-y": BoxProperties.overflowY,

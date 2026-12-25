@@ -1,0 +1,10 @@
+overflow-block: clip
+  overflow-block: clip
+overflow-inline: scroll
+  overflow-inline: scroll
+overflow-block: overlay
+  overflow-block: auto
+overflow-inline: visible hidden
+  invalid
+overflow-block: inherit
+  overflow-block: inherit

@@ -1,0 +1,5 @@
+overflow-block: clip;
+overflow-inline: scroll;
+overflow-block: overlay;
+overflow-inline: visible hidden;
+overflow-block: inherit;

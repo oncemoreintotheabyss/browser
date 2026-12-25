@@ -158,6 +158,7 @@ final class DOMBindings {
     "DocumentCookie",
     "StructuredClone",
     "WindowPostMessage",
+    "Sanitizer",
     // After every interface with an injection sink, which it wraps.
     "TrustedTypes",
     "TrustedTypesSinks",
@@ -206,6 +207,7 @@ final class DOMBindings {
     installDocumentPropertyFunctions()
     installDocumentNodeFunctions()
     installDOMImplementationFunctions()
+    installSanitizerFunctions()
     installTrustedTypesFunctions()
     for name in Self.scripts {
       runBindingScript(named: name)

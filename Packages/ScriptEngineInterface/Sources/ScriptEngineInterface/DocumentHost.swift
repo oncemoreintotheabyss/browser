@@ -102,6 +102,9 @@ public final class DocumentHost {
   /// nothing requires trusted types and every policy may be created.
   public let trustedTypes: (any TrustedTypesEnforcement)?
 
+  /// Configures HTML sanitizers. Without it, the realm has no `Sanitizer` class.
+  public let sanitizing: (any HTMLSanitizing)?
+
   public init(
     tree: DocumentTree = DocumentTree(),
     document: NodeID? = nil,
@@ -123,7 +126,8 @@ public final class DocumentHost {
     scripts: (any ScriptElementLoading)? = nil,
     images: (any ImageDecoding)? = nil,
     baseURLs: (any DocumentBaseURLs)? = nil,
-    trustedTypes: (any TrustedTypesEnforcement)? = nil
+    trustedTypes: (any TrustedTypesEnforcement)? = nil,
+    sanitizing: (any HTMLSanitizing)? = nil
   ) {
     self.tree = tree
     self.document = document
@@ -146,6 +150,7 @@ public final class DocumentHost {
     self.images = images
     self.baseURLs = baseURLs
     self.trustedTypes = trustedTypes
+    self.sanitizing = sanitizing
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

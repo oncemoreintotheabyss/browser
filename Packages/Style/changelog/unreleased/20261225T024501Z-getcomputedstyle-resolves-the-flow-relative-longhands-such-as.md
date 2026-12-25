@@ -1,0 +1,1 @@
+- getComputedStyle() resolves the flow-relative longhands, such as inset-block-start, through the physical ones they map to.

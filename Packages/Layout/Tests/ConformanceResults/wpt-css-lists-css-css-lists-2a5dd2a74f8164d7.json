@@ -9,11 +9,11 @@
   "path" : "css/css-lists",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: most are reftests, which need rendering" : 1179
+    "not run yet: most are reftests, which need rendering" : 925
   },
-  "skipped" : 1179,
+  "skipped" : 925,
   "spec" : "css-lists-3",
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 1179
+  "upstreamTotal" : 925
 }

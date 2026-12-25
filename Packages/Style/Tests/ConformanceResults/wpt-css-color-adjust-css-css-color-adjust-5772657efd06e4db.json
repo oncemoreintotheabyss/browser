@@ -9,9 +9,9 @@
   "path" : "css/css-color-adjust",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: most are reftests, which need rendering, or check the CSSOM" : 187
+    "not run yet: most are reftests, which need rendering, or check the CSSOM" : 132
   },
-  "skipped" : 187,
+  "skipped" : 132,
   "spec" : "css-color-adjust-1",
   "standings" : {
     "tentative" : {
@@ -22,5 +22,5 @@
   },
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 187
+  "upstreamTotal" : 132
 }

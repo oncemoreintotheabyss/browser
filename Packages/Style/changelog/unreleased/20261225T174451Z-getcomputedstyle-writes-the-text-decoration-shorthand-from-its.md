@@ -1,0 +1,1 @@
+- getComputedStyle() writes the text-decoration shorthand from its longhands.

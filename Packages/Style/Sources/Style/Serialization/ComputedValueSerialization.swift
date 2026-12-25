@@ -55,7 +55,7 @@ public enum ComputedValueSerialization {
   /// (CSSOM, section 9), for the shorthands that have one here: `grid-row`,
   /// `grid-column`, `grid-area`, `flex`, `flex-flow`, `margin`, `padding`, `inset`, `gap`,
   /// `grid-gap`, `overflow`, `place-content`, `place-items`, `place-self`, `white-space`,
-  /// `text-wrap`, and `font`, and `word-wrap` and `font-width`, the names `StyleProperty`
+  /// `text-wrap`, `text-decoration`, and `font`, and `word-wrap` and `font-width`, the names `StyleProperty`
   /// has under another name. Nil for any other name.
   public static func value(ofShorthand name: String, in style: ComputedStyle) -> String? {
     GridSerialization.shorthandValue(of: name, in: style)

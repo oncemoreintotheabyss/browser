@@ -225,13 +225,17 @@ struct WPTRow: Sendable {
   static let all: [WPTRow] = [
     alignParsing,
     backgroundsParsing,
+    bordersParsing,
     boxParsing,
     cascade,
     color,
+    colorAdjustParsing,
     contain,
+    contentParsing,
     displayParsing,
     flexboxParsing,
     fontsParsing,
+    imagesParsing,
     inlineParsing,
     listsParsing,
     logicalParsing,
@@ -242,10 +246,12 @@ struct WPTRow: Sendable {
     selectorsLang,
     selectorsPages,
     sizingParsing,
+    textDecorParsing,
     textParsing,
     uiParsing,
     values,
     variables,
+    writingModesParsing,
   ]
 
   /// The test files of the directory the row measures, as

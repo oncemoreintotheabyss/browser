@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-writing-modes",
+  "package" : "Style",
+  "passing" : 3,
+  "path" : "css/css-writing-modes/parsing/writing-mode-valid.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "css-writing-modes-4",
+  "suite" : "wpt",
+  "total" : 3,
+  "upstreamTotal" : 3
+}

@@ -1,0 +1,7 @@
+e.style['color-scheme'] = "light none" should set the property value
+e.style['color-scheme'] = "none" should set the property value
+e.style['color-scheme'] = "only light dark" should set the property value
+e.style['color-scheme'] = "only light light" should set the property value
+e.style['color-scheme'] = "only light purple" should set the property value
+e.style['color-scheme'] = "only light" should set the property value
+e.style['color-scheme'] = "only none" should set the property value

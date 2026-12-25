@@ -1,0 +1,1 @@
+Property background-image value 'radial-gradient(10px 10px at center, red, blue)'

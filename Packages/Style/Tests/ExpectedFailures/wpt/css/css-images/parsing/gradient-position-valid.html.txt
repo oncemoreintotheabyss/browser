@@ -1,0 +1,5 @@
+e.style['background-image'] = "radial-gradient(at bottom 10% right 20%, red, blue)" should set the property value
+e.style['background-image'] = "radial-gradient(at bottom right, red, blue)" should set the property value
+e.style['background-image'] = "radial-gradient(at center left, red, blue)" should set the property value
+e.style['background-image'] = "radial-gradient(at top center, red, blue)" should set the property value
+e.style['background-image'] = "radial-gradient(circle closest-side at top left, red, blue)" should set the property value

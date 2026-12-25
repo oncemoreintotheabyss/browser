@@ -79,11 +79,21 @@ enum FlexProperties {
     return value
   }
 
-  /// `align-items` and `align-self`: `first baseline` and `last baseline`
-  /// are `baseline` (the last baseline is not told apart).
+  /// `align-items` and `align-self`: `first baseline` is `baseline`, and
+  /// `last baseline` is the keyword `last baseline` (CSS Box Alignment 3,
+  /// section 9.1).
   private static func alignment(_ cursor: inout ValueCursor, allowsAuto: Bool) -> SpecifiedValue? {
-    if cursor.consumeKeyword("first") || cursor.consumeKeyword("last") {
+    if cursor.consumeKeyword("first") {
       return cursor.consumeKeyword("baseline") ? .keyword("baseline") : nil
+    }
+    if cursor.consumeKeyword("last") {
+      return cursor.consumeKeyword("baseline") ? .keyword("last baseline") : nil
+    }
+    // `[ first | last ]? && baseline` lets the baseline come first.
+    if cursor.consumeKeyword("baseline") {
+      if cursor.consumeKeyword("last") { return .keyword("last baseline") }
+      _ = cursor.consumeKeyword("first")
+      return .keyword("baseline")
     }
     var keywords: Set<String> = [
       "baseline", "normal", "stretch",

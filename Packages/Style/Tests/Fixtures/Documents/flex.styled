@@ -9,7 +9,7 @@ html
     "\n"
     style
       display: none;
-      "\n#container { display: flex; flex-flow: column wrap-reverse; gap: 1em 5%; justify-content: center; align-items: baseline; align-content: space-around; }\n#item { flex: 2 0 50%; order: 3; align-self: flex-end; }\n#basis { flex: auto; flex-basis: content; }\n"
+      "\n#container { display: flex; flex-flow: column wrap-reverse; gap: 1em 5%; justify-content: center; align-items: baseline; align-content: space-around; }\n#item { flex: 2 0 50%; order: 3; align-self: flex-end; }\n#basis { flex: auto; flex-basis: content; }\n#first { align-self: first baseline; }\n#last { align-self: last baseline; }\n"
     "\n"
   "\n"
   body
@@ -43,5 +43,15 @@ html
         flex-basis: content;
         flex-grow: 1;
         "b"
+      "\n"
+      div#first
+        align-self: baseline;
+        display: block;
+        "c"
+      "\n"
+      div#last
+        align-self: last baseline;
+        display: block;
+        "d"
       "\n"
     "\n\n\n"

@@ -6,12 +6,16 @@
 #container { display: flex; flex-flow: column wrap-reverse; gap: 1em 5%; justify-content: center; align-items: baseline; align-content: space-around; }
 #item { flex: 2 0 50%; order: 3; align-self: flex-end; }
 #basis { flex: auto; flex-basis: content; }
+#first { align-self: first baseline; }
+#last { align-self: last baseline; }
 </style>
 </head>
 <body>
 <div id="container" title="Column, wrap-reverse, a 16px row gap and a 5% column gap.">
 <div id="item" title="2 0 50%, order 3, aligned to the end.">a</div>
 <div id="basis" title="1 1 content.">b</div>
+<div id="first" title="Aligned by the first baseline, which is baseline.">c</div>
+<div id="last" title="Aligned by the last baseline.">d</div>
 </div>
 </body>
 </html>

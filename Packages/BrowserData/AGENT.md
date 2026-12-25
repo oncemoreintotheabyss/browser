@@ -5,7 +5,7 @@ This file adds what is specific to this package.
 
 ## Scope
 
-What the browser remembers between launches: history, bookmarks, the last session's windows and tabs, settings, site icons, zoom levels, and ended downloads, as plain `Sendable` values, and a store that keeps them.
+What the browser remembers between launches: history, bookmarks, the last session's windows and tabs, settings, site icons, zoom levels, ended downloads, and which page actions are on, as plain `Sendable` values, and a store that keeps them.
 It knows nothing of the UI or of any engine: it depends on no package in this repo, and a saved tab names its engine only by an identifier string.
 It does not decide when to record or save anything; that is the UI's job.
 
@@ -14,7 +14,7 @@ It does not decide when to record or save anything; that is the UI's job.
 Exposed:
 
 - Models: `DownloadRecord`, `HistoryVisit`, `VisitedPage`, `BookmarkItem` (with `Kind`: `folder` or `bookmark(URL)`), `BookmarkNode`, `SavedSession`, `SavedWindow`, `SavedTab`, `BrowserSettings` (with `drawers`, a `DrawerSettings` using `ThumbnailStyle` and `ActionColoring`), `SearchProvider` (with `builtIn`: DuckDuckGo, Bing, Brave Search).
-- Store protocols: `HistoryStore`, `BookmarkStore`, `IconStore`, `SessionStore`, `SettingsStore`, `ZoomStore`, `DownloadStore`, and `BrowserDataStore`, which is all seven.
+- Store protocols: `HistoryStore`, `BookmarkStore`, `IconStore`, `SessionStore`, `SettingsStore`, `ZoomStore`, `DownloadStore`, `PageActionStore`, and `BrowserDataStore`, which is all of them.
   Every method is `async throws` and every store is `Sendable`, so a store is usable from any actor.
 - Stores: `SQLiteBrowserDataStore(url:)`, the real one, one database file; `InMemoryBrowserDataStore()`, which behaves the same and forgets everything when released, for other packages' tests.
 - Errors: `BrowserDataError` for requests that do not fit what is stored (a missing bookmark item, a bookmark used as a folder, a folder moved into itself); `SQLiteError` for the database.

@@ -11,7 +11,17 @@ enum SQLiteSchema {
     documents,
     icons,
     zoomLevels,
+    pageActions,
   ]
+
+  /// Page actions, one row per page and action that is on.
+  private static let pageActions = """
+    CREATE TABLE page_actions (
+      url TEXT NOT NULL,
+      action TEXT NOT NULL,
+      PRIMARY KEY (url, action)
+    ) WITHOUT ROWID;
+    """
 
   /// Page zoom, one level per host. A site at zoom 1 has no row.
   private static let zoomLevels = """

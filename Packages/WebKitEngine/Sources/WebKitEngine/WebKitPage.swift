@@ -15,6 +15,7 @@ import WebKit
 final class WebKitPage: Page {
   @ObservationIgnored private let downloads = WebKitDownloadStarter()
   @ObservationIgnored private let webPage: WebPage
+  @ObservationIgnored private let scrollMemory = WebKitScrollMemory()
 
   /// What find in page last looked for and found. Changed in
   /// `WebKitPage+Find`.
@@ -57,6 +58,7 @@ final class WebKitPage: Page {
       await Self.watchNavigations(
         of: webPage,
         report: { failure in self?.lastNavigationFailure = failure },
+        committed: { self?.scrollMemory.forget() },
         finished: {
           self?.applyZoom()
           self?.loadIcon()
@@ -95,7 +97,7 @@ final class WebKitPage: Page {
   }
 
   var contentView: AnyView {
-    AnyView(WebView(webPage))
+    AnyView(WebKitContentView(webPage: webPage, scrollMemory: scrollMemory))
   }
 
   func load(_ url: URL) {
@@ -185,7 +187,8 @@ final class WebKitPage: Page {
   }
 
   /// Follows every navigation of `webPage`, whoever started it, and reports
-  /// `nil` when one starts, a failure when one fails, and when one finishes.
+  /// `nil` when one starts, a failure when one fails, when its document takes
+  /// over from the last, and when it finishes.
   ///
   /// `WebPage.navigations` ends by throwing when a navigation fails, so each
   /// failure is followed by subscribing again. It ends without throwing when
@@ -193,6 +196,7 @@ final class WebKitPage: Page {
   private static func watchNavigations(
     of webPage: WebPage,
     report: @MainActor (NavigationFailure?) -> Void,
+    committed: @MainActor () -> Void,
     finished: @MainActor () -> Void
   ) async {
     while !Task.isCancelled {
@@ -200,6 +204,7 @@ final class WebKitPage: Page {
         for try await event in webPage.navigations {
           switch event {
           case .startedProvisionalNavigation: report(nil)
+          case .committed: committed()
           case .finished: finished()
           default: break
           }

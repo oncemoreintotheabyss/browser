@@ -24,7 +24,9 @@ public struct NumberFormatOptions: Hashable, Sendable {
 
 /// What a formatted number is: Intl.NumberFormat's `style` option, of the
 /// styles written so far.
-public enum NumberStyle: String, Hashable, Sendable {
+public enum NumberStyle: Hashable, Sendable {
+  /// An amount of money, with the currency's slots.
+  case currency(CurrencyFormatOptions)
   case decimal
   case percent
 }

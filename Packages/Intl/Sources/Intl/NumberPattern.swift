@@ -5,6 +5,8 @@
 public struct NumberPattern: Hashable, Sendable {
   /// A piece of the text before or after the number.
   public enum AffixPart: Hashable, Sendable {
+    /// Where the currency goes, a `¤` in the pattern.
+    case currency
     case literal(String)
     case minusSign
     case percentSign
@@ -40,8 +42,13 @@ public struct NumberPattern: Hashable, Sendable {
   public let secondaryGroupingSize: Int
 
   /// The affixes of a number written with a plus sign: the negative ones,
-  /// with a plus sign for the minus sign.
-  public var plus: Affixes { negative.withPlusSign }
+  /// with a plus sign for the minus sign, or a plus sign before the positive
+  /// ones where the negative ones have no minus sign, such as an accounting
+  /// pattern's parentheses, as ICU does.
+  public var plus: Affixes {
+    if (negative.prefix + negative.suffix).contains(.minusSign) { return negative.withPlusSign }
+    return Affixes(prefix: [.plusSign] + positive.prefix, suffix: positive.suffix)
+  }
 
   public init(parsing pattern: String) {
     let subpatterns = Self.split(pattern)
@@ -95,8 +102,9 @@ public struct NumberPattern: Hashable, Sendable {
     return (affixes, subpattern[start..<end])
   }
 
-  /// The parts of an affix's text: `-`, `+`, and `%` are signs, text in
-  /// single quotes is literal, and `''` is a quote.
+  /// The parts of an affix's text: `-`, `+`, and `%` are signs, a run of
+  /// `¤` is the currency, text in single quotes is literal, and `''` is a
+  /// quote.
   private static func affixParts(_ text: Substring) -> [AffixPart] {
     var parts: [AffixPart] = []
     var literal = ""
@@ -110,22 +118,26 @@ public struct NumberPattern: Hashable, Sendable {
         continue
       }
       previousWasQuote = false
-      let sign: AffixPart? =
-        switch character {
-        case "-" where !quoted: .minusSign
-        case "+" where !quoted: .plusSign
-        case "%" where !quoted: .percentSign
-        default: nil
-        }
-      guard let sign else {
+      guard let sign = quoted ? nil : symbol(character) else {
         literal.append(character)
         continue
       }
       if !literal.isEmpty { parts.append(.literal(literal)) }
       literal = ""
-      parts.append(sign)
+      if sign != .currency || parts.last != .currency { parts.append(sign) }
     }
     if !literal.isEmpty { parts.append(.literal(literal)) }
     return parts
+  }
+
+  /// The sign or currency an unquoted pattern character stands for, or nil.
+  private static func symbol(_ character: Character) -> AffixPart? {
+    switch character {
+    case "-": .minusSign
+    case "+": .plusSign
+    case "%": .percentSign
+    case "¤": .currency
+    default: nil
+    }
   }
 }

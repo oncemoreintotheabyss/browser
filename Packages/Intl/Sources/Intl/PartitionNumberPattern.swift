@@ -8,9 +8,10 @@ public func partitionNumberPattern(_ value: IntlMathematicalValue, _ options: Nu
 {
   let format = LocaleNumberFormat.of(
     locale: options.locale, numberingSystem: options.numberingSystem)
-  let pattern = NumberPattern(
-    parsing: options.style == .percent ? format.percentPattern : format.decimalPattern)
+  let currency = CurrencyWriter(options: options)
+  let pattern = NumberPattern(parsing: patternText(options, format, currency))
   var rounded = value
+  var formatted: String?
   var number: [NumberFormatPart]
   switch value {
   case .nan: number = [NumberFormatPart(type: .nan, value: format.symbols.nan)]
@@ -19,6 +20,7 @@ public func partitionNumberPattern(_ value: IntlMathematicalValue, _ options: Nu
     let scaled = options.style == .percent ? decimal.scaled(byPowerOfTen: 2) : decimal
     let result = formatNumericToString(scaled, options.digitOptions)
     rounded = .finite(result.rounded)
+    formatted = result.formatted
     let writer = NumberDigitsWriter(format: format, pattern: pattern, options: options)
     number = writer.parts(of: result.formatted)
   }
@@ -28,22 +30,54 @@ public func partitionNumberPattern(_ value: IntlMathematicalValue, _ options: Nu
     case .none: pattern.positive
     case .plus: pattern.plus
     }
-  return affixParts(affixes.prefix, format.symbols) + number
-    + affixParts(affixes.suffix, format.symbols)
+  let symbols = AffixSymbols(numberSymbols: format.symbols, currency: currency?.symbol ?? "")
+  let parts = AffixedNumber(
+    prefix: affixParts(affixes.prefix, symbols), number: number,
+    suffix: affixParts(affixes.suffix, symbols))
+  guard let currency else { return parts.joined }
+  return currency.parts(of: parts, formatted: formatted)
+}
+
+/// The pattern a style writes numbers by: its standard pattern, or for the
+/// currency style its standard or accounting pattern, or the decimal pattern
+/// when the name goes beside the number.
+private func patternText(
+  _ options: NumberFormatOptions, _ format: LocaleNumberFormat, _ currency: CurrencyWriter?
+) -> String {
+  if options.style == .percent { return format.percentPattern }
+  return currency?.patternText ?? format.decimalPattern
+}
+
+/// What an affix's signs and currency are written with.
+private struct AffixSymbols {
+  let numberSymbols: NumberSymbols
+  /// The currency's code or symbol; empty where there is none.
+  let currency: String
 }
 
 /// The pieces of an affix, each sign the locale's symbol.
-private func affixParts(_ affix: [NumberPattern.AffixPart], _ symbols: NumberSymbols)
+private func affixParts(_ affix: [NumberPattern.AffixPart], _ symbols: AffixSymbols)
   -> [NumberFormatPart]
 {
   affix.map { part in
     switch part {
+    case .currency: NumberFormatPart(type: .currency, value: symbols.currency)
     case .literal(let text): NumberFormatPart(type: .literal, value: text)
-    case .minusSign: NumberFormatPart(type: .minusSign, value: symbols.minusSign)
-    case .percentSign: NumberFormatPart(type: .percentSign, value: symbols.percentSign)
-    case .plusSign: NumberFormatPart(type: .plusSign, value: symbols.plusSign)
+    case .minusSign: NumberFormatPart(type: .minusSign, value: symbols.numberSymbols.minusSign)
+    case .percentSign:
+      NumberFormatPart(type: .percentSign, value: symbols.numberSymbols.percentSign)
+    case .plusSign: NumberFormatPart(type: .plusSign, value: symbols.numberSymbols.plusSign)
     }
   }
+}
+
+/// A number's pieces between the pieces of its prefix and suffix.
+struct AffixedNumber {
+  var prefix: [NumberFormatPart]
+  var number: [NumberFormatPart]
+  var suffix: [NumberFormatPart]
+
+  var joined: [NumberFormatPart] { prefix + number + suffix }
 }
 
 /// PartitionNotationSubPattern's writing of a finite number's digits: the

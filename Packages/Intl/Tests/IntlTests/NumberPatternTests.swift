@@ -33,6 +33,17 @@ import Testing
     #expect(pattern.plus == NumberPattern.Affixes(prefix: [.plusSign], suffix: [.percentSign]))
   }
 
+  @Test func aNegativePatternWithoutAMinusSignHasAPlusSignBeforeThePositiveAffixes() {
+    let pattern = NumberPattern(parsing: "¤#,##0.00;(¤#,##0.00)")
+    #expect(pattern.negative.prefix == [.literal("("), .currency])
+    #expect(pattern.plus == NumberPattern.Affixes(prefix: [.plusSign, .currency], suffix: []))
+  }
+
+  @Test func theCurrencySignIsAPlaceForTheCurrency() {
+    let pattern = NumberPattern(parsing: "#,##0.00\u{A0}¤")
+    #expect(pattern.positive.suffix == [.literal("\u{A0}"), .currency])
+  }
+
   @Test func indianPatternsHaveASecondaryGroupingSize() {
     let pattern = NumberPattern(parsing: "#,##,##0.###")
     #expect(pattern.primaryGroupingSize == 3)

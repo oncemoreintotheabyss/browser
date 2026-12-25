@@ -1,0 +1,1 @@
+- Added Trusted Types: window.trustedTypes, policies, and TrustedHTML, TrustedScript, and TrustedScriptURL.

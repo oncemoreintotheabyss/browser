@@ -106,6 +106,9 @@
     "unload",
   ];
 
+  // Every event handler's type, for the names of their content attributes.
+  bindings.eventHandlerTypes = [...globalTypes, "error", ...windowTypes];
+
   const isNode = (object) => {
     try {
       bindings.handle(object);

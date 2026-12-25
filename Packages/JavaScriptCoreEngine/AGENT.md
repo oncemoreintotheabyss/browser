@@ -47,6 +47,9 @@ Names are not looked for beyond the document's own iframes, and `download` is ig
 The proposed `URLPattern.compareComponent()` and `generate()` (#1977), which the page's patterns answer, as Chromium has them.
 `Node`'s `compareDocumentPosition()`, `isEqualNode()`, `lookupPrefix()`, `lookupNamespaceURI()`, and `isDefaultNamespace()`, with the `DOCUMENT_POSITION_*` constants (#2577), are the DOM's own; they take no `Attr` yet (#2576).
 `NodeFilter`, `NodeIterator`, and `document.createNodeIterator()` (#1877); an iterator is not moved when a node it points at is removed.
+Trusted Types (#2680): `window.trustedTypes`, a `TrustedTypePolicyFactory` with `createPolicy()`, the default policy, `isHTML()`, `isScript()`, `isScriptURL()`, `emptyHTML`, `emptyScript`, `getAttributeType()`, and `getPropertyType()`, and `TrustedHTML`, `TrustedScript`, and `TrustedScriptURL` with the proposed `fromLiteral()`.
+The page passes no Content Security Policy to the bindings, so every policy name is allowed and no sink requires a trusted type yet (#2681).
+`fromLiteral()` takes any frozen array with a frozen `raw` as a template strings array, since a script cannot tell a literal's from one made by hand.
 `Performance` and `window.performance` with `now()`, `timeOrigin`, and `toJSON()` (#1877), read from the wall clock to the millisecond.
 Its timeline holds a `PerformanceResourceTiming` entry for each `fetch()` and `sendBeacon()` that got a response, marked when the response comes rather than when its body ends, with `getEntries()`, `getEntriesByType()`, and `getEntriesByName()` (#2166); the network's own times are zero, and there are no other entry types, no observers, and no buffer limit.
 `Location` and `window.location` when the host has `URLParsing` (#1634), reading the document's URL, and `document.location`, the same object for the window's document and null for any other (#2414).

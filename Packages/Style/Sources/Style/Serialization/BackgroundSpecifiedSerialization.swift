@@ -1,8 +1,10 @@
 import CSSParser
+import Foundation
 import Infra
 
 /// `background-position`, `background-size`, and `background-repeat` values, already valid, as
-/// CSSOM writes their specified values, one layer after another, as browsers write them.
+/// CSSOM writes their specified values, one layer after another, as browsers write them;
+/// `object-position` as a position of one layer.
 enum BackgroundSpecifiedSerialization {
   /// The value of the longhand `name`, the value without white space, or nil for another
   /// property or when a part has no serialization here.
@@ -13,7 +15,7 @@ enum BackgroundSpecifiedSerialization {
       guard parts.count == layer.count, !parts.isEmpty else { return nil }
       let text: String? =
         switch name {
-        case "background-position": position(parts)
+        case "background-position", "object-position": position(parts)
         case "background-repeat": repeatStyle(parts)
         case "background-size": size(parts)
         default: nil
@@ -34,7 +36,7 @@ enum BackgroundSpecifiedSerialization {
   private static func position(_ parts: [String]) -> String {
     var groups: [[String]] = []
     for part in parts {
-      if isEdge(part) || part == "center" || parts.count < 3 {
+      if isKeyword(part) || parts.count < 3 {
         groups.append([part])
       } else if let last = groups.indices.last {
         groups[last].append(part)
@@ -65,9 +67,18 @@ enum BackgroundSpecifiedSerialization {
 
   private static func join(_ parts: [String]) -> String { parts.joined(separator: " ") }
 
-  private static func isEdge(_ part: String) -> Bool { isHorizontal(part) || isVertical(part) }
+  /// Whether a part is a keyword rather than an offset, which is a number with a unit or a math
+  /// function.
+  private static func isKeyword(_ part: String) -> Bool {
+    guard let first = part.unicodeScalars.first else { return false }
+    return CharacterSet.letters.contains(first) && !part.contains("(")
+  }
 
-  private static func isHorizontal(_ part: String) -> Bool { part == "left" || part == "right" }
+  private static func isHorizontal(_ part: String) -> Bool {
+    ["left", "right", "x-end", "x-start"].contains(part)
+  }
 
-  private static func isVertical(_ part: String) -> Bool { part == "top" || part == "bottom" }
+  private static func isVertical(_ part: String) -> Bool {
+    ["bottom", "top", "y-end", "y-start"].contains(part)
+  }
 }

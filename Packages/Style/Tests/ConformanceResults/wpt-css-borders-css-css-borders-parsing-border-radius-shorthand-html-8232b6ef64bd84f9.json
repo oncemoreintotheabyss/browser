@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 36,
+  "expectedFailures" : 0,
   "name" : "wpt css-borders",
   "package" : "Style",
-  "passing" : 14,
+  "passing" : 50,
   "path" : "css/css-borders/parsing/border-radius-shorthand.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

@@ -25,6 +25,11 @@ public enum ComponentSpecifiedSerialization {
     else { return nil }
     let components = value.filter { !$0.isWhitespace }
     if let whole = wholeValue(of: name, components) { return [whole] }
+    switch name {
+    case "border-radius": return BorderRadiusSpecifiedSerialization.longhandValues(components)
+    case "text-decoration": return TextDecorationSpecifiedSerialization.longhandValues(components)
+    default: break
+    }
     if let alignment = AlignmentSpecifiedSerialization.longhandValues(of: name, components) {
       return alignment
     }
@@ -41,12 +46,33 @@ public enum ComponentSpecifiedSerialization {
     case "background-position", "background-repeat", "background-size":
       BackgroundSpecifiedSerialization.value(of: name, components)
     case "box-shadow", "text-shadow": ShadowSpecifiedSerialization.value(of: components)
+    case "color-scheme": colorScheme(components)
     case "counter-increment":
       CounterSpecifiedSerialization.value(of: components, defaultValue: 1)
     case "counter-reset", "counter-set":
       CounterSpecifiedSerialization.value(of: components, defaultValue: 0)
+    case "object-position": BackgroundSpecifiedSerialization.value(of: name, components)
+    case "text-decoration-line": TextDecorationSpecifiedSerialization.line(components)
     default: nil
     }
+  }
+
+  /// `color-scheme`: its schemes as written, `light` and `dark` in lowercase, and `only` last,
+  /// as browsers write it.
+  private static func colorScheme(_ components: [CSSComponentValue]) -> String? {
+    var schemes: [String] = []
+    var isOnly = false
+    for component in components {
+      guard case .identifier(let name) = component.tokenKind else { return nil }
+      let lowercased = name.asciiLowercased()
+      if lowercased == "only" {
+        isOnly = true
+      } else {
+        let isKeyword = ["dark", "light", "normal"].contains(lowercased)
+        schemes.append(isKeyword ? lowercased : CSSSerialization.identifier(name))
+      }
+    }
+    return (schemes + (isOnly ? ["only"] : [])).joined(separator: " ")
   }
 
   /// Each side's value, from the components written: one for every side, or, for four sides,

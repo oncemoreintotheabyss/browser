@@ -70,9 +70,16 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
     guard found.count == longhands.count, let first = found.first,
       found.allSatisfy({ $0.isImportant == first.isImportant })
     else { return "" }
+    let values = Dictionary(found.map { ($0.property, $0.value) }) { first, _ in first }
     guard found.allSatisfy({ $0.value == first.value }) else {
-      let values = Dictionary(found.map { ($0.property, $0.value) }) { first, _ in first }
       return SpecifiedValueSerialization.shorthandValue(of: property, longhands: values) ?? ""
+    }
+    // Longhands that were serialized, not given the shorthand's text, may still write back as
+    // something else (`border-radius: 1px 2px` on each corner is `1px / 2px`).
+    if longhands.count > 1, shorthands[Self.key(first)] == nil,
+      let shorthand = SpecifiedValueSerialization.shorthandValue(of: property, longhands: values)
+    {
+      return shorthand
     }
     if longhands.count == 1, !property.hasPrefix("--"),
       shorthands[Self.key(first)] != nil, !parses(first.property, first.value)

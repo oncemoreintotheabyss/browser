@@ -19,6 +19,16 @@ struct BoxShorthandSerializationTests {
     #expect(ComputedValueSerialization.value(ofShorthand: "margin", in: style) == "1px 2px 3px")
   }
 
+  @Test func borderColorIsItsSidesResolvedColors() {
+    var style = ComputedStyle()
+    style.color = AbsoluteColor(red: 0, green: 0, blue: 1, alpha: 1)
+    style.borderTopColor = .absolute(AbsoluteColor(red: 1, green: 0, blue: 0, alpha: 1))
+
+    #expect(
+      ComputedValueSerialization.value(ofShorthand: "border-color", in: style)
+        == "rgb(255, 0, 0) rgb(0, 0, 255) rgb(0, 0, 255)")
+  }
+
   @Test func paddingOfTwoPairsIsTwoValues() {
     var style = ComputedStyle()
     style.paddingTop = .length(pixels: 1)

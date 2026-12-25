@@ -79,6 +79,7 @@ public struct BrowserWindow: View {
     }
     .task(openFirstTabs)
     .environment(model.siteIcons)
+    .environment(\.flaggedPageCover, model.settings.flaggedPageCover)
   }
 
   /// Whether the window is asking which file to open.

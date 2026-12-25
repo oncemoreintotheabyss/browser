@@ -56,7 +56,7 @@ What exists:
 - `Promise` with its constructor, `all`, `allSettled`, `any`, `race`, `reject`, `resolve`, `try`, `withResolvers`, @@species, and the prototype's `catch`, `finally`, and `then`, with capabilities, resolving functions, and reaction and thenable jobs on the runtime's job queue.
   The await dictionary proposal's `allKeyed` and `allSettledKeyed` share `all`'s and `allSettled`'s record and element functions, with the keys in a slot of the record.
 - `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
-- `Intl` in `Builtins/Intl/`, on the Intl package's algorithms: the namespace with @@toStringTag, CanonicalizeLocaleList, and `getCanonicalLocales`.
+- `Intl` in `Builtins/Intl/`, on the Intl package's algorithms: the namespace with @@toStringTag, CanonicalizeLocaleList, `getCanonicalLocales`, and `supportedValuesOf` (time zones are Foundation's, as Temporal's are, with `UTC` and the `Etc/GMT` offsets).
   `Intl.Locale` with its options, every accessor of the prototype (`firstDayOfWeek` and `variants` included), `maximize`, `minimize`, and `toString`, and the Intl Locale Info methods (`getCalendars`, `getCollations`, `getHourCycles`, `getNumberingSystems`, `getTimeZones`, `getTextInfo`, `getWeekInfo`) over the Intl package's `LocaleInfo`.
   `Intl.PluralRules` with SetNumberFormatDigitOptions (`NumberFormatDigitOptions.swift`, for NumberFormat to share), `select`, `selectRange`, `resolvedOptions`, and `supportedLocalesOf`, over the Intl package's plural rules and FormatNumericToString.
   A Locale keeps only its canonical tag in a slot; its other slots are read from the tag's keywords.

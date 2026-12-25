@@ -4,8 +4,6 @@ argument-valid.js sloppy
 argument-valid.js strict
 canonical-iana-names.js sloppy
 canonical-iana-names.js strict
-canonical-not-equal.js sloppy
-canonical-not-equal.js strict
 canonicalize-calendar.js sloppy
 canonicalize-calendar.js strict
 canonicalize-iana-identifiers-before-comparing.js sloppy

@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 50,
+  "expectedFailures" : 20,
   "name" : "test262 intl402",
   "package" : "JSInterpreter",
-  "passing" : 0,
+  "passing" : 30,
   "path" : "test/intl402/Intl/supportedValuesOf",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

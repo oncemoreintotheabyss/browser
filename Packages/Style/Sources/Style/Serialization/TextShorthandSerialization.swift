@@ -7,6 +7,7 @@ enum TextShorthandSerialization {
   /// The shorthand's value, or nil for any other name.
   static func shorthandValue(of name: String, in style: ComputedStyle) -> String? {
     switch name {
+    case "text-decoration": textDecoration(style)
     case "text-wrap": textWrap(style.textWrapMode, style.textWrapStyle)
     case "white-space":
       whiteSpace(style.whiteSpaceCollapse, style.textWrapMode, style.whiteSpaceTrim)
@@ -57,6 +58,20 @@ enum TextShorthandSerialization {
   }
 
   /// The longhands that are not at their initial values, or the mode alone when both are.
+  /// `text-decoration`: its line, style, thickness, and color, each left out at its initial
+  /// value (a color of `currentcolor`), as browsers write it; `none` when all are.
+  private static func textDecoration(_ style: ComputedStyle) -> String {
+    let initial = ComputedStyle.initial
+    let longhands: [StyleProperty] = [
+      .textDecorationLine, .textDecorationStyle, .textDecorationThickness, .textDecorationColor,
+    ]
+    let parts = longhands.compactMap { longhand in
+      let value = ComputedValueSerialization.value(of: longhand, in: style)
+      return value == ComputedValueSerialization.value(of: longhand, in: initial) ? nil : value
+    }
+    return parts.isEmpty ? "none" : parts.joined(separator: " ")
+  }
+
   private static func textWrap(_ mode: TextWrapMode, _ wrapStyle: TextWrapStyle) -> String {
     switch (mode, wrapStyle) {
     case (_, .auto): mode.rawValue

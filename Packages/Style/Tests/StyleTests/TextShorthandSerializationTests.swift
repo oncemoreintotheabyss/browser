@@ -78,6 +78,19 @@ struct TextShorthandSerializationTests {
     #expect(ComputedValueSerialization.value(of: .textWrapStyle, in: style) == "stable")
   }
 
+  @Test func textDecorationIsItsLonghandsThatAreNotInitial() {
+    var style = ComputedStyle()
+    #expect(ComputedValueSerialization.value(ofShorthand: "text-decoration", in: style) == "none")
+    style.textDecorationLine = TextDecorationLine(underline: true, overline: true)
+    style.textDecorationStyle = .double
+    style.textDecorationThickness = .fromFont
+    style.textDecorationColor = .absolute(AbsoluteColor(red: 1, green: 0, blue: 0, alpha: 1))
+
+    #expect(
+      ComputedValueSerialization.value(ofShorthand: "text-decoration", in: style)
+        == "underline overline double from-font rgb(255, 0, 0)")
+  }
+
   @Test func wordWrapIsOverflowWrap() {
     var style = ComputedStyle()
     style.overflowWrap = .breakWord

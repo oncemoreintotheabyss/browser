@@ -26,7 +26,7 @@ struct PageCommands: Commands {
   }
 
   private var actions: PageActions? {
-    window.map { PageActions(window: $0, bookmarks: model.bookmarks) }
+    window.map { PageActions(window: $0, model: model) }
   }
 
   /// Whether `action` is on, which its menu item shows with a checkmark.

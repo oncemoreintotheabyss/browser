@@ -18,7 +18,51 @@ struct PageActionsTests {
 
   init() {
     window = model.openWindow()
-    actions = PageActions(window: window, bookmarks: model.bookmarks)
+    actions = PageActions(window: window, model: model)
+  }
+
+  @Test(arguments: [PageAction.flag, .readerMode])
+  func `flag and reader mode follow the page, not the window`(action: PageAction) async {
+    let other = model.openWindow()
+    let otherActions = PageActions(window: other, model: model)
+
+    await actions.toggle(action)
+
+    #expect(actions.isOn(action))
+    #expect(otherActions.isOn(action))
+
+    window.show(swift)
+
+    #expect(!actions.isOn(action))
+    #expect(otherActions.isOn(action))
+
+    await otherActions.toggle(action)
+
+    #expect(!otherActions.isOn(action))
+  }
+
+  @Test
+  func `a flag is still there at the next launch`() async {
+    await actions.toggle(.flag)
+
+    let nextLaunch = BrowserModel(
+      engines: [FakeEngine()], store: model.store, homeURLOverride: model.homeURL)
+    await nextLaunch.load()
+    let nextActions = PageActions(window: nextLaunch.openWindow(), model: nextLaunch)
+
+    #expect(nextActions.isOn(.flag))
+    #expect(!nextActions.isOn(.readerMode))
+  }
+
+  @Test
+  func `a flag needs a page`() async {
+    window.openTab()
+
+    #expect(!actions.isAvailable(.flag))
+
+    await actions.toggle(.flag)
+
+    #expect(!actions.isOn(.flag))
   }
 
   @Test

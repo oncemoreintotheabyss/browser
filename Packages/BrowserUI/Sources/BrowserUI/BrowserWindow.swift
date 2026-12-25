@@ -96,7 +96,7 @@ public struct BrowserWindow: View {
     #if os(macOS)
       DrawerColumns(
         window: viewModel,
-        actions: PageActions(window: viewModel, bookmarks: model.bookmarks),
+        actions: PageActions(window: viewModel, model: model),
         settings: model.settings.drawers
       ) {
         selectedTab(of: viewModel)

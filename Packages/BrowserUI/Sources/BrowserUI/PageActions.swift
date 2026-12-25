@@ -9,25 +9,28 @@ import Foundation
 @MainActor
 struct PageActions {
   let window: BrowserWindowViewModel
-  let bookmarks: BookmarkLibrary
+  let model: BrowserModel
 
   /// The page the actions are for, or `nil` when the tab shows none.
   private var pageURL: URL? {
     window.selectedTab?.pageURL
   }
 
-  /// Whether `action` can be switched: a bookmark needs a page.
+  /// Whether `action` can be switched: one kept for the page needs a page.
   func isAvailable(_ action: PageAction) -> Bool {
     switch action {
-    case .bookmark: pageURL != nil
-    case .favorite, .flag, .readLater, .readerMode, .saveOffline: true
+    case .bookmark, .flag, .readerMode: pageURL != nil
+    case .favorite, .readLater, .saveOffline: true
     }
   }
 
   func isOn(_ action: PageAction) -> Bool {
     switch action {
-    case .bookmark: pageURL.map(bookmarks.contains) ?? false
-    case .favorite, .flag, .readLater, .readerMode, .saveOffline: window.drawers.isOn(action)
+    case .bookmark: pageURL.map(model.bookmarks.contains) ?? false
+    case .flag, .readerMode:
+      pageURL.map { model.pageActions.isOn(action, forPageAt: $0) } ?? false
+    // Not built yet: each only switches, for as long as the window is open.
+    case .favorite, .readLater, .saveOffline: window.drawers.isOn(action)
     }
   }
 
@@ -35,17 +38,20 @@ struct PageActions {
   func toggle(_ action: PageAction) async {
     switch action {
     case .bookmark: await toggleBookmark()
-    case .favorite, .flag, .readLater, .readerMode, .saveOffline: window.drawers.toggle(action)
+    case .flag, .readerMode:
+      guard let pageURL else { return }
+      await model.pageActions.toggle(action, forPageAt: pageURL)
+    case .favorite, .readLater, .saveOffline: window.drawers.toggle(action)
     }
   }
 
   private func toggleBookmark() async {
     guard let pageURL else { return }
 
-    if bookmarks.contains(pageURL) {
-      await bookmarks.removeBookmarks(of: pageURL)
+    if model.bookmarks.contains(pageURL) {
+      await model.bookmarks.removeBookmarks(of: pageURL)
     } else {
-      await bookmarks.addBookmark(url: pageURL, title: window.selectedTab?.pageTitle ?? "")
+      await model.bookmarks.addBookmark(url: pageURL, title: window.selectedTab?.pageTitle ?? "")
     }
   }
 }

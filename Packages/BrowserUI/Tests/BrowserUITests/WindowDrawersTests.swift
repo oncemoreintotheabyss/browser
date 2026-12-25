@@ -123,15 +123,15 @@ struct WindowDrawersTests {
 
   @Test
   func `a page action toggles on and off`() {
-    #expect(!drawers.isOn(.bookmark))
+    #expect(!drawers.isOn(.favorite))
 
-    drawers.toggle(.bookmark)
+    drawers.toggle(.favorite)
 
-    #expect(drawers.isOn(.bookmark))
-    #expect(!drawers.isOn(.flag))
+    #expect(drawers.isOn(.favorite))
+    #expect(!drawers.isOn(.readLater))
 
-    drawers.toggle(.bookmark)
+    drawers.toggle(.favorite)
 
-    #expect(!drawers.isOn(.bookmark))
+    #expect(!drawers.isOn(.favorite))
   }
 }

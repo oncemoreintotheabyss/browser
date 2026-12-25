@@ -1,0 +1,1 @@
+- Counted web-platform-tests' css-syntax and css-parser-api directories as not run yet.

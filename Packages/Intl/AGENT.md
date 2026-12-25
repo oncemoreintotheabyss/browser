@@ -18,15 +18,16 @@ What exists:
 - Locale info (`LocaleInfo`), for `Intl.Locale`'s `get` methods: calendars, collations, hour cycles, numbering systems, time zones, text direction, and week info.
 - The value lists of `Intl.supportedValuesOf` (`SupportedValues`) and each numbering system's digits (`NumberingSystems`).
 
-- PartitionNumberPattern for Intl.NumberFormat's decimal and percent styles in standard notation: each locale's CLDR number symbols, minimum grouping digits, and decimal and percent patterns (`LocaleNumberFormat`), patterns parsed (`NumberPattern`), and digits grouped by `useGrouping` (`NumberGrouping`).
-- The currency style in standard notation: ISO 4217's minor units (`currencyDigits(_:)`), each locale's standard and accounting currency patterns, currency spacing, and unit patterns (`LocaleCurrencyFormat`), and its currency symbols, narrow symbols, and names (`CurrencyNames`).
+- PartitionNumberPattern for Intl.NumberFormat's decimal and percent styles: each locale's CLDR number symbols, minimum grouping digits, and decimal and percent patterns (`LocaleNumberFormat`), patterns parsed (`NumberPattern`), and digits grouped by `useGrouping` (`NumberGrouping`).
+- The currency style: ISO 4217's minor units (`currencyDigits(_:)`), each locale's standard and accounting currency patterns, currency spacing, and unit patterns (`LocaleCurrencyFormat`), and its currency symbols, narrow symbols, and names (`CurrencyNames`).
+- The unit style (`UnitWriter`), over CLDR's unit patterns, and the scientific, engineering, and compact notations (`NotatedNumber`, ComputeExponent), over CLDR's compact decimal patterns.
 
 - CompareStrings for Intl.Collator (`Collator`), over Foundation's locale-aware comparison, with the collator's locale data.
 - CreatePartsFromList for Intl.ListFormat (`ListFormat`), over CLDR's list patterns.
 - PartitionRelativeTimePattern for Intl.RelativeTimeFormat (`RelativeTimeFormat`), over CLDR's relative time patterns, PartitionNumberPattern, and the plural rules.
 - Intl.DateTimeFormat's pattern and FormatDateTimePattern (`DateTimeFormat`), over Foundation's date formats.
 
-Not yet: the unit style, the other notations, ranges, DisplayNames, DurationFormat, and Segmenter.
+Not yet: ranges, DisplayNames, DurationFormat, and Segmenter.
 
 ## Data
 
@@ -43,6 +44,9 @@ Its fields are split at ASCII spaces, so the script stops if a symbol or pattern
 `currency-symbols.txt`, `currency-names.txt`, and `currency-unit-patterns.txt` hold one field per line, its value the rest of the line, spaces and all, keeping only the lines the lookup needs.
 `list-patterns.txt` holds each locale's list patterns the same way, keyed by the type and style (`or-short`) and the field (`start`, `middle`, `end`, `2`); `ListPatternData.standard` reads it once.
 `relative-time-patterns.txt` holds each locale's relative time patterns the same way, keyed by the unit and style (`day-short`) and the field: a value with a phrase of its own (`-1`), or a direction and plural category (`past-one`).
+`unit-patterns.txt` holds each locale's unit patterns the same way, keyed by the width and unit (`short meter`) and the field: a plural category, `per` for the pattern of a quantity per one of the unit, or, for the unit `per`, `compound`.
+`compact-patterns.txt` holds each locale's compact decimal patterns the same way, keyed by the numbering system and style (`latn-short`) and the field, a power of ten and plural category (`1000-one`).
+The script fetches each locale's files on several threads at a time.
 `currency-digits.txt` comes from ISO 4217's list one, which is not versioned; its header names the list's date.
 
 ## Contract
@@ -70,6 +74,10 @@ Its fields are split at ASCII spaces, so the script stops if a symbol or pattern
   The digit options are the caller's: `currencyDigits(_:)` gives the defaults SetNumberFormatDigitOptions takes.
   Its parts have the type `currency` for the code, symbol, or name.
   `LocaleCurrencyFormat.of(locale:numberingSystem:)` falls back as `LocaleNumberFormat.of` does; `CurrencyNames` takes an uppercase code and falls back to the code.
+- `NumberStyle.unit` carries `UnitFormatOptions`: a sanctioned single unit or one per another, and `UnitDisplay`; its parts have the type `unit` for the unit's text and `literal` for the whitespace at its ends.
+- `NumberFormatOptions.notation` is a `NumberNotation`, `.standard` by default; `.compact` carries `CompactDisplay`.
+  The digit options are the caller's: SetNumberFormatDigitOptions' compact defaults are the JavaScript side's.
+  Scientific and engineering parts end in `exponentSeparator`, `exponentMinusSign`, and `exponentInteger`; compact parts have the type `compact` for the abbreviation.
 - `Collator(_:)` takes `CollatorOptions` (data locale without extensions, `CollatorUsage`, `CollatorSensitivity`, `ignorePunctuation`, `numeric`, `CollatorCaseFirst`, and a collation type or `default`), each enum's raw values the option's; `compare(_:_:)` is CompareStrings, returning -1, 0, or 1.
   `Collator.availableLocales` is the system's; `Collator.localeData(locale:key:)` is [[SortLocaleData]] and [[SearchLocaleData]] for `co`, `kf`, and `kn`, and `ignoresPunctuationByDefault(locale:)` the locale's `ignorePunctuation` default.
 - `ListFormat(locale:type:style:)` takes a data locale without extensions, a `ListFormatType`, and a `ListFormatStyle`, each enum's raw values the option's; `parts(of:)` is CreatePartsFromList, giving `ListFormatPart`s whose `type` raw values are `formatToParts`'s.

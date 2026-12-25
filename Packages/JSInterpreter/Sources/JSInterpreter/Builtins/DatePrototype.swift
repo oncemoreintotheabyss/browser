@@ -6,15 +6,13 @@ extension JSRuntime {
   mutating func installDatePrototype(_ prototype: JSObject, _ context: RealmContext) {
     let localForms: [(String, (borrowing JSRuntime, Double) -> String)] = [
       ("toDateString", { runtime, time in Self.datePart(runtime.localTime(time)) }),
-      ("toLocaleDateString", { runtime, time in Self.datePart(runtime.localTime(time)) }),
-      ("toLocaleString", { runtime, time in runtime.dateString(time) }),
-      ("toLocaleTimeString", { runtime, time in runtime.localTimeString(time) }),
       ("toString", { runtime, time in runtime.dateString(time) }),
       ("toTimeString", { runtime, time in runtime.localTimeString(time) }),
     ]
     for (name, form) in localForms {
       defineMethod(prototype, name, 0, context, Self.dateFormatter(name, form))
     }
+    installDateLocaleMethods(prototype, context)
     defineMethod(prototype, "toISOString", 0, context, Self.dateToISOString)
     defineMethod(prototype, "toJSON", 1, context, Self.dateToJSON)
     let utcString = defineMethod(

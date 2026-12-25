@@ -1,5 +1,3 @@
-calendar-intl-objects.js sloppy
-calendar-intl-objects.js strict
 relativeto-dst-back-transition.js sloppy
 relativeto-dst-back-transition.js strict
 relativeto-infinity-throws-rangeerror.js sloppy

@@ -4,5 +4,3 @@ intl-legacy-constructed-symbol-property.js sloppy
 intl-legacy-constructed-symbol-property.js strict
 intl-legacy-constructed-symbol.js sloppy
 intl-legacy-constructed-symbol.js strict
-this-value-ignored.js sloppy
-this-value-ignored.js strict

@@ -1,2 +1,0 @@
-this-value-ignored.js sloppy
-this-value-ignored.js strict

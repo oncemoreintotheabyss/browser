@@ -60,6 +60,7 @@ enum Intrinsic: Hashable {
   case functionConstructor
   case generatorFunctionPrototype
   case intlCollatorPrototype
+  case intlDateTimeFormatPrototype
   case intlListFormatPrototype
   case intlLocalePrototype
   case intlNumberFormatPrototype

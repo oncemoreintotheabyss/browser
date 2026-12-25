@@ -1,2 +1,0 @@
-undefined-newtarget-throws.js sloppy
-undefined-newtarget-throws.js strict

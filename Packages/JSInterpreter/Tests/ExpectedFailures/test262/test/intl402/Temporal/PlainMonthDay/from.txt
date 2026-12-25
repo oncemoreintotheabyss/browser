@@ -1,7 +1,5 @@
 buddhist-month-codes.js sloppy
 buddhist-month-codes.js strict
-calendar-intl-objects.js sloppy
-calendar-intl-objects.js strict
 calendar-not-supporting-eras.js sloppy
 calendar-not-supporting-eras.js strict
 calendarresolvefields-error-ordering-chinese.js sloppy

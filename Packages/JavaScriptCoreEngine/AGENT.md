@@ -55,6 +55,8 @@ The page's `TrustedTypesEnforcement` (#2681) answers its Content Security Policy
 Those sinks are `innerHTML`, `insertAdjacentHTML()`, `DOMParser.parseFromString()`, an iframe's `srcdoc`, a script's `src`, `text`, and `textContent`, `setAttribute()`, `setAttributeNS()`, `setAttributeNode()`, an `Attr`'s value, and `setTimeout()` and `setInterval()` given a string; each wraps the member that does the work, and a sink that hands its checked value to another does not check it twice.
 Each violation is a `securitypolicyviolation` event at the document, a `SecurityPolicyViolationEvent`, fired in a task.
 Without the seam, every policy name is allowed and no sink requires a trusted type.
+`Sanitizer` when the host has `HTMLSanitizing` (#2676): each one keeps the page's `ScriptSanitizer`, which runs the configuration's algorithms; the bindings convert the `SanitizerConfig` dictionaries and unions and put `get()`'s members in Web IDL's order.
+`Element.setHTML()` and `Document.parseHTML()` wait on the parser sanitizing (#2677).
 `eval()` and `Function()` are not checked: JavaScriptCore gives the bindings no hook for string compilation.
 `fromLiteral()` takes any frozen array with a frozen `raw` as a template strings array, since a script cannot tell a literal's from one made by hand.
 `Performance` and `window.performance` with `now()`, `timeOrigin`, and `toJSON()` (#1877), read from the wall clock to the millisecond.

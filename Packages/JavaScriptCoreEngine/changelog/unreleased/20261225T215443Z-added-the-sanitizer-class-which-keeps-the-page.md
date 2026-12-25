@@ -1,0 +1,1 @@
+- Added the Sanitizer class, which keeps the page's sanitizer configuration and converts its dictionaries per Web IDL.

@@ -94,7 +94,11 @@ public struct BrowserWindow: View {
   @ViewBuilder
   private func tabs(of viewModel: BrowserWindowViewModel) -> some View {
     #if os(macOS)
-      DrawerColumns(window: viewModel, settings: model.settings.drawers) {
+      DrawerColumns(
+        window: viewModel,
+        actions: PageActions(window: viewModel, bookmarks: model.bookmarks),
+        settings: model.settings.drawers
+      ) {
         selectedTab(of: viewModel)
       }
     #else

@@ -11,9 +11,9 @@ struct PageCommands: Commands {
 
   var body: some Commands {
     CommandMenu("Page") {
-      Button("Bookmark This Page", action: bookmarkPage)
+      Toggle("Bookmark This Page", isOn: isOn(.bookmark))
         .keyboardShortcut("d", modifiers: .command)
-        .disabled(tab?.pageURL == nil)
+        .disabled(actions?.isAvailable(.bookmark) != true)
       Divider()
       Button("Show Bookmarks", action: showBookmarks)
         .keyboardShortcut("b", modifiers: [.command, .option])
@@ -25,17 +25,17 @@ struct PageCommands: Commands {
     }
   }
 
-  private var tab: BrowserTabViewModel? {
-    window?.selectedTab
+  private var actions: PageActions? {
+    window.map { PageActions(window: $0, bookmarks: model.bookmarks) }
   }
 
-  private func bookmarkPage() {
-    guard let url = tab?.pageURL else { return }
-
-    let title = tab?.pageTitle ?? ""
-    Task {
-      await model.bookmarks.addBookmark(url: url, title: title)
-    }
+  /// Whether `action` is on, which its menu item shows with a checkmark.
+  /// Setting it switches the action.
+  private func isOn(_ action: PageAction) -> Binding<Bool> {
+    Binding(
+      get: { actions?.isOn(action) ?? false },
+      set: { _ in Task { await actions?.toggle(action) } }
+    )
   }
 
   private func showBookmarks() {

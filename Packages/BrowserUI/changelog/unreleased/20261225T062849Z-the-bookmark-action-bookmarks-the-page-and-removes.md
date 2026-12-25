@@ -1,0 +1,1 @@
+- The Bookmark action bookmarks the page, and removes the bookmark when used again, from the actions drawer and with Bookmark This Page (Command-D).

@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// Something to do with the current page, in the actions drawer. Each is on
-/// or off; its symbol fills in when it is on. What each one does is still
-/// to come: for now they only switch. The raw value names the action in the
-/// saved settings, so it never changes.
+/// Something to do with the current page, in the actions drawer and the Page
+/// menu. Each is on or off; its symbol fills in when it is on.
+/// ``PageActions`` does them: Bookmark bookmarks the page, and what the
+/// others do is still to come, so for now they only switch. The raw value
+/// names the action in the saved settings, so it never changes.
 enum PageAction: String, CaseIterable, Identifiable, Sendable {
   case bookmark
   case favorite

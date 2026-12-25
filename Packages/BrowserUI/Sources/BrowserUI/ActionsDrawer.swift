@@ -4,7 +4,7 @@ import SwiftUI
 /// The page actions Settings shows, stacked down a narrow drawer beside the
 /// page, each group apart from the next.
 struct ActionsDrawer: View {
-  let drawers: WindowDrawers
+  let actions: PageActions
   let settings: DrawerSettings
 
   var body: some View {
@@ -25,11 +25,11 @@ struct ActionsDrawer: View {
 
   /// A button that switches `action` on and off, its symbol filled when on.
   private func button(_ action: PageAction) -> some View {
-    let isOn = drawers.isOn(action)
+    let isOn = actions.isOn(action)
     let coloring = isOn ? settings.selectedActionColoring : settings.unselectedActionColoring
     let color = coloring.color(for: action)
     return Button {
-      drawers.toggle(action)
+      Task { await actions.toggle(action) }
     } label: {
       Image(systemName: isOn ? action.filledSymbol : action.symbol)
         // An action with no color of its own keeps the symbol's colors.
@@ -40,6 +40,7 @@ struct ActionsDrawer: View {
         .contentShape(.rect)
     }
     .buttonStyle(.plain)
+    .disabled(!actions.isAvailable(action))
     .help(action.title)
     .accessibilityLabel(action.title)
     .accessibilityAddTraits(isOn ? .isSelected : [])

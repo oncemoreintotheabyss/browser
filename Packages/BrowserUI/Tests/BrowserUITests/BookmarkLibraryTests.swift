@@ -31,6 +31,22 @@ struct BookmarkLibraryTests {
   }
 
   @Test
+  func `removing a page's bookmark removes it from every folder, and nothing else`() async throws {
+    let other = URL(string: "https://example.com/")!
+    await library.addFolder(title: "Folder", in: nil)
+    let folder = try #require(library.tree.first?.item)
+    try await store.addBookmark(url: swift, title: "Swift")
+    try await store.addBookmark(url: swift, title: "Swift, filed", in: folder.id, at: nil)
+    try await store.addBookmark(url: other, title: "Example")
+    await library.refresh()
+
+    await library.removeBookmarks(of: swift)
+
+    #expect(!library.contains(swift))
+    #expect(library.tree.map(\.item.title) == ["Folder", "Example"])
+  }
+
+  @Test
   func `bookmarks in folders are found, renamed, moved, and deleted`() async throws {
     await library.addFolder(title: "Folder", in: nil)
     let folder = try #require(library.tree.first?.item)

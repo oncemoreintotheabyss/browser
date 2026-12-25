@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 13,
+  "expectedFailures" : 12,
   "name" : "wpt css-align",
   "package" : "Style",
-  "passing" : 9,
+  "passing" : 10,
   "path" : "css/css-align/parsing/justify-self-computed.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

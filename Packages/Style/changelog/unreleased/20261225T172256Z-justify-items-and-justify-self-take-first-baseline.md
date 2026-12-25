@@ -1,0 +1,1 @@
+- justify-items and justify-self take first baseline and last baseline, justify-items takes legacy after its position, and justify-self no longer takes legacy.

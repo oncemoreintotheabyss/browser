@@ -62,6 +62,19 @@ struct ComponentSpecifiedSerializationTests {
     #expect(serialized("background-repeat: space repeat, repeat-y") == ["space repeat, repeat-y"])
   }
 
+  @Test func alignmentKeywordsAreWrittenAsTheirShortestForm() {
+    #expect(serialized("justify-items: first baseline") == ["baseline"])
+    #expect(serialized("justify-items: right LEGACY") == ["legacy right"])
+    #expect(serialized("justify-self: left") == ["left"])
+    #expect(serialized("align-self: unsafe center") == ["unsafe center"])
+  }
+
+  @Test func placeShorthandsSplitBetweenTheirLonghands() {
+    #expect(serialized("place-self: last baseline") == ["last baseline", "last baseline"])
+    #expect(serialized("place-items: first baseline right legacy") == ["baseline", "legacy right"])
+    #expect(serialized("place-content: safe flex-start") == ["safe flex-start", "safe flex-start"])
+  }
+
   @Test func aValueWithAFunctionThisCannotWriteHasNoSerialization() {
     #expect(serialized("width: fit-content(10%)") == nil)
   }

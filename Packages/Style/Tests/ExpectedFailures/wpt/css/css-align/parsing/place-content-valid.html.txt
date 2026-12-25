@@ -9,7 +9,4 @@ e.style['place-content'] = "flow-start flow-end" should set the property value
 e.style['place-content'] = "flow-start" should set the property value
 e.style['place-content'] = "last baseline flex-start" should set the property value
 e.style['place-content'] = "last baseline" should set the property value
-e.style['place-content'] = "safe flex-start" should set the property value
 e.style['place-content'] = "safe flow-end unsafe flow-start" should set the property value
-e.style['place-content'] = "space-evenly unsafe end" should set the property value
-e.style['place-content'] = "unsafe end unsafe end" should set the property value

@@ -25,6 +25,9 @@ public enum ComponentSpecifiedSerialization {
     else { return nil }
     let components = value.filter { !$0.isWhitespace }
     if let whole = wholeValue(of: name, components) { return [whole] }
+    if let alignment = AlignmentSpecifiedSerialization.longhandValues(of: name, components) {
+      return alignment
+    }
     if let names = ShorthandLonghandNames.sides(of: name) ?? ShorthandLonghandNames.pair(of: name) {
       return sideValues(names, components)
     }

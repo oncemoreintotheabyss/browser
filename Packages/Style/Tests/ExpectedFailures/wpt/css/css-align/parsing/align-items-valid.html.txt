@@ -1,4 +1,3 @@
-e.style['align-items'] = "first baseline" should set the property value
 e.style['align-items'] = "flow-end" should set the property value
 e.style['align-items'] = "flow-start" should set the property value
 e.style['align-items'] = "safe flow-start" should set the property value

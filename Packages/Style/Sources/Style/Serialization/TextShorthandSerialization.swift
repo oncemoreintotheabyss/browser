@@ -15,6 +15,42 @@ enum TextShorthandSerialization {
     }
   }
 
+  /// `text-wrap` or `white-space` from its longhands' specified keywords, in the order of
+  /// their longhands, written as the computed value is; nil when one is not a keyword of its
+  /// longhand.
+  static func shorthandValue(of name: String, keywords: [String]) -> String? {
+    switch (name, keywords.count) {
+    case ("text-wrap", 2):
+      guard let mode = TextWrapMode(rawValue: keywords[0]),
+        let wrapStyle = TextWrapStyle(rawValue: keywords[1])
+      else { return nil }
+      return textWrap(mode, wrapStyle)
+    case ("white-space", 3):
+      guard let collapse = WhiteSpaceCollapse(rawValue: keywords[0]),
+        let mode = TextWrapMode(rawValue: keywords[1]),
+        let trim = whiteSpaceTrim(keywords[2])
+      else { return nil }
+      return whiteSpace(collapse, mode, trim)
+    default:
+      return nil
+    }
+  }
+
+  /// A `white-space-trim` from its serialization.
+  private static func whiteSpaceTrim(_ text: String) -> WhiteSpaceTrim? {
+    var trim = WhiteSpaceTrim.none
+    guard text != "none" else { return trim }
+    for keyword in text.split(separator: " ") {
+      switch keyword {
+      case "discard-after": trim.discardAfter = true
+      case "discard-before": trim.discardBefore = true
+      case "discard-inner": trim.discardInner = true
+      default: return nil
+      }
+    }
+    return trim
+  }
+
   /// `white-space-trim`: `none`, or its keywords in the grammar's order.
   static func whiteSpaceTrim(_ trim: WhiteSpaceTrim) -> String {
     trim.isNone ? "none" : trim.keywords.joined(separator: " ")

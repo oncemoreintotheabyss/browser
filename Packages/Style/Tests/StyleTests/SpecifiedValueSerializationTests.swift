@@ -60,6 +60,39 @@ struct SpecifiedValueSerializationTests {
     #expect(flexFlow("row-reverse", "wrap") == "row-reverse wrap")
   }
 
+  @Test func whiteSpaceTrimIsItsKeywordsInOrder() {
+    #expect(
+      serialized("white-space-trim: discard-inner discard-before")
+        == ["discard-before discard-inner"])
+  }
+
+  @Test func whiteSpaceIsItsKeywordOrItsLonghandsThatAreNotInitial() {
+    func whiteSpace(_ text: String) -> String? {
+      let names = ["white-space-collapse", "text-wrap-mode", "white-space-trim"]
+      let values = serialized("white-space: \(text)").map { $0 ?? "" }
+      return SpecifiedValueSerialization.shorthandValue(
+        of: "white-space", longhands: Dictionary(uniqueKeysWithValues: zip(names, values)))
+    }
+
+    #expect(whiteSpace("wrap collapse") == "normal")
+    #expect(whiteSpace("nowrap preserve") == "pre")
+    #expect(whiteSpace("nowrap preserve-breaks") == "preserve-breaks nowrap")
+    #expect(whiteSpace("discard-after nowrap") == "nowrap discard-after")
+  }
+
+  @Test func textWrapLeavesOutInitialValues() {
+    func textWrap(_ text: String) -> String? {
+      let values = serialized("text-wrap: \(text)").map { $0 ?? "" }
+      return SpecifiedValueSerialization.shorthandValue(
+        of: "text-wrap",
+        longhands: ["text-wrap-mode": values[0], "text-wrap-style": values[1]])
+    }
+
+    #expect(textWrap("auto") == "wrap")
+    #expect(textWrap("balance wrap") == "balance")
+    #expect(textWrap("stable nowrap") == "nowrap stable")
+  }
+
   @Test func marginLeavesOutTheSidesThatCopyAnother() {
     let longhands = [
       "margin-top": "1px", "margin-right": "2px", "margin-bottom": "3px", "margin-left": "2px",

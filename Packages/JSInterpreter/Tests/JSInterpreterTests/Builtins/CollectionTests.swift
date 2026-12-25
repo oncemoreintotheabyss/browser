@@ -38,6 +38,32 @@ import Testing
     #expect(evaluate(source) == expected)
   }
 
+  /// union and symmetricDifference copy the Set after reading the other's
+  /// keys iterator and its `next`, which may change the Set.
+  @Test func unionAndSymmetricDifferenceCopyTheSetOnceTheKeysIteratorIsOpen() {
+    let source = """
+      function done() { return { done: true } }
+      function other(s) {
+        var iterator = { get next() { s.add(2); return done } };
+        return { size: 0, has() {}, keys() { return iterator } };
+      }
+      var a = new Set([1]); var b = new Set([1]);
+      [...a.union(other(a))].join() + '|' + [...b.symmetricDifference(other(b))].join()
+      """
+    #expect(evaluate(source) == "1,2|1,2")
+  }
+
+  /// difference asks `has` about each value of its copy of the Set, not of
+  /// the Set as `has` changes it.
+  @Test func differenceVisitsItsCopyOfTheSet() {
+    let source = """
+      var s = new Set([1, 2]);
+      [...s.difference({ size: 9, has(v) { s.clear(); s.add(5); return v === 2 }, keys() {} })]
+        .join()
+      """
+    #expect(evaluate(source) == "1")
+  }
+
   /// A WeakRef keeps its target only until the job that made it ends.
   @Test func aWeakRefLetsItsTargetDieAfterTheJob() {
     var runtime = JSRuntime()

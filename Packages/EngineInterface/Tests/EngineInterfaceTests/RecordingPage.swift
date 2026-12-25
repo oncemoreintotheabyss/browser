@@ -17,6 +17,7 @@ final class RecordingPage: Page {
   private(set) var icon: PageIcon?
   var downloadsFolder = URL.downloadsDirectory
   var isMediaSuspended = false
+  var topInset = 0.0
   private var storedZoom = 1.0
 
   var zoom: Double {

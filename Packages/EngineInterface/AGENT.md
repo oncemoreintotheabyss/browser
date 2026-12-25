@@ -22,6 +22,7 @@ Exposed:
   Downloads: `downloadsFolder` and `downloadStarted`, both set by the app.
   Zoom: `zoom`, set by the app.
   Sound and video: `isMediaSuspended`, set by the app.
+  Place in the window: `topInset`, set by the app.
   Commands: `load(_:)`, `reload()`, `stopLoading()`, `goBack()`, `goForward()`, `find(_:direction:)` (async, returns a `FindResult`), `endFind()`.
   Content: `contentView`, and `snapshot(of:width:)` (async, a `CGImage` of a region of the page, for tab thumbnails).
 - `Download`: a `@MainActor`, observable object an engine makes for a file it saves instead of showing: `sourceURL`, `fileURL`, `bytesReceived`, `expectedBytes`, `state` (`DownloadState`: `inProgress`, `finished`, `failed(String)`, `cancelled`), `cancel()`, `retry()`.

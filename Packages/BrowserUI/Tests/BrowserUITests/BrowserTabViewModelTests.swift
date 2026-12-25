@@ -60,6 +60,15 @@ struct BrowserTabViewModelTests {
   }
 
   @Test
+  func `the new engine's page keeps its place under the title bar`() {
+    viewModel.page.topInset = 28
+
+    viewModel.switchEngine(to: HelloEngine())
+
+    #expect(viewModel.page.topInset == 28)
+  }
+
+  @Test
   func `switching engines on an empty tab loads nothing`() {
     viewModel.switchEngine(to: HelloEngine())
 

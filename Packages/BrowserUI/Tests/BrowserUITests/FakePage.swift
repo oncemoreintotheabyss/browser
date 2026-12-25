@@ -21,6 +21,7 @@ final class FakePage: Page {
   @ObservationIgnored var downloadsFolder = URL.downloadsDirectory
   var zoom = 1.0
   var isMediaSuspended = false
+  var topInset = 0.0
   @ObservationIgnored var downloadStarted: ((any Download) -> Void)?
 
   var currentURL: URL? {

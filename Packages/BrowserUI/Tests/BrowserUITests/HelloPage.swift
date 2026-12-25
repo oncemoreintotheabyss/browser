@@ -19,6 +19,7 @@ final class HelloPage: Page {
   var downloadsFolder = URL.downloadsDirectory
   var zoom = 1.0
   var isMediaSuspended = false
+  var topInset = 0.0
   var downloadStarted: ((any Download) -> Void)?
 
   var title: String {

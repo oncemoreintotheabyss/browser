@@ -22,7 +22,6 @@ import WPTSubtests
     "css/css-nesting": "css-nesting-1",
     "css/css-properties-values-api": "css-properties-values-api-1",
     "css/css-style-attr": "css-style-attr",
-    "css/css-variables": "css-variables-1",
     "css/mediaqueries": "mediaqueries-5",
   ]
 

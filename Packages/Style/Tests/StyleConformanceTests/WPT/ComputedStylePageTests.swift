@@ -18,7 +18,7 @@ import WPTTestharness
 /// Files whose subtests would pass only because a feature is missing (a custom property or
 /// an unsupported function reading as empty) are left for when the feature lands.
 struct ComputedStylePageTests {
-  static let files = PropertyParsingPages.files + otherFiles
+  static let files = PropertyParsingPages.files + otherFiles + VariablesPages.files
 
   /// The listed files outside the `parsing` folders.
   private static let otherFiles: [String] = [

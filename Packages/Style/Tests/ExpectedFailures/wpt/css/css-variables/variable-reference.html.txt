@@ -1,0 +1,2 @@
+Variable reference left open at end of stylesheet
+width: var();

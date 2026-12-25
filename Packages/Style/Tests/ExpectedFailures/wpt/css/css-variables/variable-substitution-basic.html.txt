@@ -1,0 +1,9 @@
+Fallback value
+Fallback value which is also a variable reference
+Multiple nested fallbacks
+Multiple var references in fallback value
+Multiple variable references in a single property
+Multiple variable references in a single property (no spaces)
+Simple substitution test
+You can't build up a single token where part of it is provided by a variable
+You can't build up a single token where part of it is provided by a variable (percentages)

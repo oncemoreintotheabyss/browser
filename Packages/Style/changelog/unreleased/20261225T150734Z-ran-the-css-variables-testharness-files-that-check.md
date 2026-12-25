@@ -1,0 +1,1 @@
+- Ran the css-variables testharness files that check custom properties and var() through getComputedStyle() and element.style.

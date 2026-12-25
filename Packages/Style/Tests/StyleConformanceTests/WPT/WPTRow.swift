@@ -215,6 +215,13 @@ struct WPTRow: Sendable {
       .union(ComputedStylePageTests.files(in: MathFunctionTests.folder))
   }
 
+  /// `css/css-variables`, whose testharness files `ComputedStylePageTests` runs.
+  static let variables = WPTRow(
+    name: "wpt css-variables", directory: "css/css-variables", spec: "css-variables-1"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-variables")
+  }
+
   static let all: [WPTRow] = [
     alignParsing,
     backgroundsParsing,
@@ -238,6 +245,7 @@ struct WPTRow: Sendable {
     textParsing,
     uiParsing,
     values,
+    variables,
   ]
 
   /// The test files of the directory the row measures, as

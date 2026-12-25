@@ -1,0 +1,2 @@
+Test changing 'white-space' value to become a css variable
+Test declaration changes on 'white-space' as variable

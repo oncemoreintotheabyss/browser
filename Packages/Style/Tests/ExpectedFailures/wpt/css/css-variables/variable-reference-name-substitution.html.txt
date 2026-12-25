@@ -1,0 +1,7 @@
+substituted name resolves a registered property
+var() name comes from attr()
+var() name comes from if()
+var() name comes from random-item()
+{}-wrapped literal name argument
+{}-wrapped name argument with whitespace
+{}-wrapped substituted name argument

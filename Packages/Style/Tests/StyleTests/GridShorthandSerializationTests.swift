@@ -35,6 +35,6 @@ struct GridShorthandSerializationTests {
   }
 
   @Test func otherNamesHaveNoShorthandValue() {
-    #expect(ComputedValueSerialization.value(ofShorthand: "margin", in: ComputedStyle()) == nil)
+    #expect(ComputedValueSerialization.value(ofShorthand: "border", in: ComputedStyle()) == nil)
   }
 }

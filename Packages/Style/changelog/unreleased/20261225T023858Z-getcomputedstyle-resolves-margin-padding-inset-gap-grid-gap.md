@@ -1,0 +1,1 @@
+- getComputedStyle() resolves margin, padding, inset, gap, grid-gap, overflow, place-content, place-items, and place-self from their longhands.

@@ -40,7 +40,7 @@ enum BoxShorthandSerialization {
 
   /// Top, right, bottom, and left, leaving out from the end each side that copies the one
   /// the shorthand would take it from: left from right, bottom from top, right from top.
-  private static func shortestSides(_ values: [String]) -> String {
+  static func shortestSides(_ values: [String]) -> String {
     var values = values
     if values[3] == values[1] {
       values.removeLast()

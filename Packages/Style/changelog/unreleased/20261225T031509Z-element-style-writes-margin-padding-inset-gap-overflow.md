@@ -1,0 +1,1 @@
+- element.style writes margin, padding, inset, gap, overflow, place-*, the border side shorthands, and the flow-relative pairs from their longhands' serialized values.

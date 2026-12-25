@@ -17,23 +17,39 @@ public enum SpecifiedValueSerialization {
   }
 
   /// A shorthand from its longhands' serialized values, by longhand name, as CSSOM's
-  /// `getPropertyValue()` gives it: `flex` and `flex-flow`. Nil for another shorthand, when
-  /// a longhand is missing, or when the longhands mix a CSS-wide keyword with other values.
+  /// `getPropertyValue()` gives it: `flex`, `flex-flow`, the shorthands of four sides
+  /// (`margin`, `padding`, `inset`, `border-width`, `border-style`, `border-color`), and those
+  /// of two values (`gap`, `overflow`, `place-*`, `margin-block`, and the other flow-relative
+  /// pairs). Nil for another shorthand, when a longhand is missing, or when the longhands mix a
+  /// CSS-wide keyword with other values.
   public static func shorthandValue(of name: String, longhands: [String: String]) -> String? {
-    let names: [String]
-    switch name {
-    case "flex": names = ["flex-grow", "flex-shrink", "flex-basis"]
-    case "flex-flow": names = ["flex-direction", "flex-wrap"]
-    default: return nil
-    }
+    guard let names = longhandNames(of: name) else { return nil }
     let values = names.compactMap { longhands[$0] }
     guard values.count == names.count, let first = values.first else { return nil }
     let wideKeywords = Set(CSSWideKeyword.allCases.map(\.rawValue))
     if values.contains(where: wideKeywords.contains) {
       return values.allSatisfy { $0 == first } ? first : nil
     }
-    guard name == "flex-flow" else { return values.joined(separator: " ") }
-    return flexFlow(direction: values[0], wrap: values[1])
+    switch name {
+    case "flex": return values.joined(separator: " ")
+    case "flex-flow": return flexFlow(direction: values[0], wrap: values[1])
+    default: break
+    }
+    if values.count == 4 { return BoxShorthandSerialization.shortestSides(values) }
+    return values[0] == values[1] ? values[0] : values.joined(separator: " ")
+  }
+
+  /// Whether `shorthandValue(of:longhands:)` writes this shorthand.
+  public static func writesShorthand(_ name: String) -> Bool {
+    longhandNames(of: name) != nil
+  }
+
+  private static func longhandNames(of name: String) -> [String]? {
+    switch name {
+    case "flex": ["flex-grow", "flex-shrink", "flex-basis"]
+    case "flex-flow": ["flex-direction", "flex-wrap"]
+    default: ShorthandLonghandNames.sides(of: name) ?? ShorthandLonghandNames.pair(of: name)
+    }
   }
 
   /// `flex-flow` leaves out a longhand at its initial value, as browsers write it, and is

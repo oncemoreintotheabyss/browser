@@ -1,6 +1,2 @@
-e.style['gap'] = "10px 20%" should set column-gap
-e.style['gap'] = "10px 20%" should set row-gap
-e.style['gap'] = "10px normal" should set column-gap
-e.style['gap'] = "10px normal" should set row-gap
 e.style['gap'] = "normal calc(20% + 10px)" should set grid-column-gap
 e.style['gap'] = "normal calc(20% + 10px)" should set grid-row-gap

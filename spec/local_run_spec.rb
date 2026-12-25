@@ -5,6 +5,16 @@ require 'tmpdir'
 require_relative '../script/lib/local_run'
 
 RSpec.describe LocalRun do
+  describe '.slots' do
+    it 'is two when this Mac does not say' do
+      expect(described_class.slots(environment: {})).to eq(2)
+    end
+
+    it 'is what LOCAL_RUN_SLOTS says' do
+      expect(described_class.slots(environment: { 'LOCAL_RUN_SLOTS' => '3' })).to eq(3)
+    end
+  end
+
   describe '.description' do
     it 'says what passed, with the Xcode it built with' do
       description = described_class.description(

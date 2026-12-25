@@ -1,6 +1,6 @@
 #!/bin/sh
 # Run a command holding one of the build slots this Mac's builds share with
-# script/ci-local and script/backstop-main (LocalRun::SLOTS in
+# script/ci-local and script/backstop-main (LocalRun.slots in
 # script/lib/local_run.rb), waiting, with a line saying so, while all are
 # busy. Memory bounds how many Swift builds can run at once, however many
 # agents are working. A package's script/cibuild runs its tests this way:

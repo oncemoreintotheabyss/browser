@@ -1,0 +1,1 @@
+- Local builds share two build slots, or as many as a Mac's `LOCAL_RUN_SLOTS` says.

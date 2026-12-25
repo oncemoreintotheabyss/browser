@@ -57,6 +57,8 @@ The twelve expected failures in `component_value_list` are all places where the 
 
 Both ratchets report to the repo's conformance report: one result per tokenizer folder under `css-tokenizer-tests`, and one per parser file under `css-parsing-tests`.
 
+web-platform-tests' `css/css-syntax` and `css/css-parser-api` are counted as not run yet (`WPTNotRunYetTests`), each directory one record by WPTSubtests' `WPTDirectoryCases`, as the rows "wpt css-syntax" and "wpt css-parser-api": most of their files parse through the CSSOM, which needs a page and its scripts.
+
 Rules and declarations are covered by hand-written fixtures, one folder of `Tests/Fixtures/` per parser entry point (`Stylesheets`, `DeclarationLists`, `Rules`, `Declarations`), as pairs of `<name>.css` and `<name>.parsed`.
 `CSS_PARSER_RECORD_FIXTURES=1 script/test` records them too.
 

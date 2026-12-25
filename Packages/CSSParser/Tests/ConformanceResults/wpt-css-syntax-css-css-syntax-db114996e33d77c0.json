@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-syntax",
+  "package" : "CSSParser",
+  "passing" : 0,
+  "path" : "css/css-syntax",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not run yet: most parse through the CSSOM, which needs a page" : 525
+  },
+  "skipped" : 525,
+  "spec" : "css-syntax-3",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 525
+}

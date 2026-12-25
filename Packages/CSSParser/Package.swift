@@ -19,6 +19,8 @@ let package = Package(
     .package(path: "../ConformanceRunner"),
     .package(path: "../Infra"),
     .package(path: "../TextEncoding"),
+    // Tests only: counts web-platform-tests' css-syntax files, which do not run yet.
+    .package(path: "../WPTSubtests"),
   ],
   targets: [
     .target(
@@ -30,7 +32,7 @@ let package = Package(
     ),
     .testTarget(
       name: "CSSParserTests",
-      dependencies: ["CSSParser", "ConformanceRunner", "TextEncoding"],
+      dependencies: ["CSSParser", "ConformanceRunner", "TextEncoding", "WPTSubtests"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

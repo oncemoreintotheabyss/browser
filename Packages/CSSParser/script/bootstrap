@@ -15,3 +15,9 @@ cd "$(dirname "$0")/.."
 
 # The parser conformance suite. See AGENT.md, "Conformance".
 ../../script/fetch-suite css-parsing-tests https://github.com/CourtBouillon/css-parsing-tests 203ce36bffd617db7f118c551e32794561fb273d
+
+# web-platform-tests' CSS Syntax and CSS Parser API directories, counted as
+# not run yet (WPTNotRunYetTests), with the scripts WPTSubtests runs to count
+# their subtests and the IDL css-parser-api's idlharness.html reads. The same commit as the other packages, so the shared cache
+# holds one copy.
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/css-syntax css/css-parser-api css/support common interfaces resources

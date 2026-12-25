@@ -15,9 +15,7 @@ extension JSRuntime {
     case nil:
       throw makeError(.typeError, "\(describeForError(callee)) is not a function")
     case .function(let function):
-      if function.flags.contains(.classConstructor) {
-        throw makeError(.typeError, "A class constructor cannot be called without new")
-      }
+      if function.flags.contains(.classConstructor) { throw classConstructorCalled(function) }
       return try callCode(
         function, callee: callee, this: this, arguments: arguments, newTarget: .undefined)
     case .host(let host):

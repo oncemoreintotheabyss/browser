@@ -51,10 +51,14 @@ extension JSRuntime {
     let record = try setRecord(argument(call, 0))
     let result = makeSet()
     _ = heap.root(.object(result))
-    if copy, let slots = heap.internalSlots(of: set) {
-      heap.setInternalSlots(slots, of: result)
-    }
+    if copy { copySetData(of: set, into: result) }
     return (record, result)
+  }
+
+  /// Makes `result`'s entries a copy of `set`'s, as they are now.
+  private mutating func copySetData(of set: JSObject, into result: JSObject) {
+    guard let slots = heap.internalSlots(of: set) else { return }
+    heap.setInternalSlots(slots, of: result)
   }
 
   /// Calls `has` of the other set-like object.
@@ -80,10 +84,12 @@ extension JSRuntime {
 
   /// Every value the other set-like object's `keys` iterator produces,
   /// until `body` returns false, which closes the iterator. Returns false
-  /// if it stopped early.
+  /// if it stopped early. `opened` runs once the iterator and its `next`
+  /// have been read, before the first value.
   @discardableResult
   private mutating func forEachOtherKey(
     _ record: SetRecord,
+    opened: (inout JSRuntime) -> Void = { _ in },
     _ body: (inout JSRuntime, JSValue) throws(JSThrow) -> Bool
   ) throws(JSThrow) -> Bool {
     let iterator = try callFunction(record.keys, this: record.set, arguments: [])
@@ -91,6 +97,7 @@ extension JSRuntime {
     _ = heap.root(iterator)
     let next = try getValue(iterator, keys.next)
     _ = heap.root(next)
+    opened(&self)
     let current = heap.root(.undefined)
     while true {
       try countStep()
@@ -121,8 +128,9 @@ extension JSRuntime {
     let scope = runtime.heap.openRootScope()
     defer { runtime.heap.closeRootScope(scope) }
     let set = try runtime.thisCollection(call, .set, "Set.prototype.union")
-    let (record, result) = try runtime.setOperands(set, call, copy: true)
-    try runtime.forEachOtherKey(record) { runtime, value in
+    let (record, result) = try runtime.setOperands(set, call, copy: false)
+    let copy = { (runtime: inout JSRuntime) in runtime.copySetData(of: set, into: result) }
+    try runtime.forEachOtherKey(record, opened: copy) { runtime, value in
       if runtime.entryPosition(result, value) == nil { runtime.appendEntry(result, [value]) }
       return true
     }
@@ -168,7 +176,9 @@ extension JSRuntime {
       }
     }
     if Double(runtime.entryCount(set)) <= record.size {
-      try runtime.forEachSetValue(set) { runtime, value throws(JSThrow) in
+      // The copy, which no script can reach, holds the values to ask about
+      // however `has` changes the Set.
+      try runtime.forEachSetValue(result) { runtime, value throws(JSThrow) in
         if try runtime.otherHas(record, value) { drop(&runtime, value) }
         return true
       }
@@ -188,8 +198,9 @@ extension JSRuntime {
     let scope = runtime.heap.openRootScope()
     defer { runtime.heap.closeRootScope(scope) }
     let set = try runtime.thisCollection(call, .set, "Set.prototype.symmetricDifference")
-    let (record, result) = try runtime.setOperands(set, call, copy: true)
-    try runtime.forEachOtherKey(record) { runtime, value in
+    let (record, result) = try runtime.setOperands(set, call, copy: false)
+    let copy = { (runtime: inout JSRuntime) in runtime.copySetData(of: set, into: result) }
+    try runtime.forEachOtherKey(record, opened: copy) { runtime, value in
       let inResult = runtime.entryPosition(result, value)
       if runtime.entryPosition(set, value) != nil {
         if let inResult { runtime.removeEntry(result, at: inResult, width: 1) }

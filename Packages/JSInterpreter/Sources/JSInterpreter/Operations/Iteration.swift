@@ -17,8 +17,19 @@ extension JSRuntime {
     set(record.advanced(by: 2), state, .false)
   }
 
-  mutating func iteratorAndNext(of iterable: JSValue) throws(JSThrow) -> (JSValue, JSValue) {
-    let method = try getValue(iterable, .symbol(symbols.iterator))
+  /// GetIterator, or with `method` GetIteratorFromMethod, which uses the
+  /// @@iterator method already read instead of reading it again.
+  ///
+  /// ECMA-262 section 7.4.2: <https://tc39.es/ecma262/#sec-getiteratorfrommethod>
+  mutating func iteratorAndNext(of iterable: JSValue, method known: JSValue? = nil)
+    throws(JSThrow) -> (JSValue, JSValue)
+  {
+    let method: JSValue
+    if let known {
+      method = known
+    } else {
+      method = try getValue(iterable, .symbol(symbols.iterator))
+    }
     guard heap.isCallable(method) else {
       throw makeError(.typeError, "\(describeForError(iterable)) is not iterable")
     }

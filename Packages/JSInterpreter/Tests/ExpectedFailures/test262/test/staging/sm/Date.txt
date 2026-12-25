@@ -1,4 +1,0 @@
-non-iso.js sloppy
-non-iso.js strict
-two-digit-years.js sloppy
-two-digit-years.js strict

@@ -49,22 +49,17 @@ extension JSRuntime {
       evalRealm: evalRealm)
   }
 
-  /// PerformShadowRealmEval: the Script run in the ShadowRealm's realm,
-  /// whose value comes out wrapped; whatever it throws comes out as a
-  /// TypeError of the caller's realm.
+  /// PerformShadowRealmEval: the Script run in the ShadowRealm's realm as
+  /// indirect eval code is, its lexical declarations in an environment of
+  /// their own, whose value comes out wrapped; whatever it throws comes out
+  /// as a TypeError of the caller's realm.
   ///
   /// ShadowRealm proposal: <https://tc39.es/proposal-shadowrealm/#sec-performshadowrealmeval>
   mutating func performShadowRealmEval(_ source: String, callerRealm: Int, evalRealm: Int)
     throws(JSThrow) -> JSValue
   {
-    let code: CodeBlock
-    do {
-      code = try Self.compile(source)
-    } catch {
-      switch error {
-      case .syntax(let message): throw makeError(.syntaxError, message)
-      default: throw makeError(.error, "ShadowRealm.prototype.evaluate: \(error)")
-      }
+    let code = try Self.compileIndirectEval(source) { (kind, message) throws(JSThrow) in
+      throw makeError(kind, message)
     }
     let result: JSValue
     do {

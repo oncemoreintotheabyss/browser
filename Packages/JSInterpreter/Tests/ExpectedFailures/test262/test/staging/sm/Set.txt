@@ -1,6 +1,0 @@
-difference.js sloppy
-difference.js strict
-symmetric-difference.js sloppy
-symmetric-difference.js strict
-union.js sloppy
-union.js strict

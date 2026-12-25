@@ -1,2 +1,0 @@
-from_proxy.js sloppy
-from_proxy.js strict

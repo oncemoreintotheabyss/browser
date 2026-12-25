@@ -7,7 +7,8 @@ import JSNumerics
 extension JSRuntime {
   /// %TypedArray%.prototype.copyWithin ( target, start [ , end ] ): bytes
   /// are copied one at a time in the direction that leaves an overlap
-  /// right, and stop at the end of a buffer that shrank meanwhile.
+  /// right, and no more of them than still fit in a buffer that shrank
+  /// meanwhile, at either end.
   ///
   /// ECMA-262 section 23.2.3.6: <https://tc39.es/ecma262/#sec-%typedarray%.prototype.copywithin>
   static func typedArrayCopyWithin(_ runtime: inout JSRuntime, _ call: HostCall)
@@ -18,12 +19,14 @@ extension JSRuntime {
     let target = try runtime.clampedIndexArgument(call, 0, length: length)
     let start = try runtime.clampedIndexArgument(call, 1, length: length)
     let end = try runtime.clampedIndexArgument(call, 2, length: length, default: length)
-    let count = min(end - start, length - target)
-    guard count > 0 else { return call.this }
+    let countAsked = min(end - start, length - target)
+    guard countAsked > 0 else { return call.this }
     let (_, currentLength) = try runtime.validateTypedArray(call.this, method)
-    guard let view = runtime.heap.typedArrayView(of: typedArray) else { return call.this }
+    let count = min(countAsked, currentLength - start, currentLength - target)
+    guard count > 0, let view = runtime.heap.typedArrayView(of: typedArray) else {
+      return call.this
+    }
     let size = view.elementType.size
-    let limit = currentLength * size + view.byteOffset
     var source = start * size + view.byteOffset
     var destination = target * size + view.byteOffset
     var remaining = count * size
@@ -34,7 +37,7 @@ extension JSRuntime {
       destination += remaining - 1
     }
     runtime.heap.withArrayBufferData(of: view.buffer) { data in
-      while remaining > 0, source < limit, destination < limit {
+      while remaining > 0 {
         let byte = data.bytes?[source] ?? 0
         data.bytes?[destination] = byte
         source += direction

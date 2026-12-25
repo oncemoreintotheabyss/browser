@@ -22,7 +22,9 @@ extension JSRuntime {
       let array = try runtime.constructOrArray(call.this, length: nil)
       _ = runtime.heap.root(.object(array))
       var index = 0
-      try runtime.forEachValue(of: items) { runtime, value throws(JSThrow) in
+      _ = runtime.heap.root(iteratorMethod)
+      try runtime.forEachValue(of: items, method: iteratorMethod) {
+        runtime, value throws(JSThrow) in
         let mapped = try runtime.mapped(value, index, mapping)
         try runtime.createDataPropertyOrThrow(array, runtime.indexKey(index), mapped)
         index += 1

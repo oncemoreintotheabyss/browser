@@ -22,9 +22,7 @@ extension JSRuntime {
     let returnRegister = state.base + Int(destination.index)
     switch slots {
     case .function(let function):
-      if function.flags.contains(.classConstructor) {
-        throw makeError(.typeError, "A class constructor cannot be called without new")
-      }
+      if function.flags.contains(.classConstructor) { throw classConstructorCalled(function) }
       try safepoint()
       frames[frames.count - 1].next = state.next
       try pushFrame(
@@ -78,6 +76,15 @@ extension JSRuntime {
       return
     }
     try replaceFrame(with: function, resolved, &state)
+  }
+
+  /// The TypeError of calling a class constructor without `new`, made in
+  /// the constructor's realm, as its [[Call]] makes it in the callee's
+  /// context (10.2.1 step 2).
+  mutating func classConstructorCalled(_ function: FunctionSlots) -> JSThrow {
+    let realm = realms[Int(function.realm)]
+    let message = "A class constructor cannot be called without new"
+    return JSThrow(.object(makeErrorObject(.typeError, message, realm: realm)))
   }
 
   /// Whether a tail call to `callee` can replace the frame: an ECMAScript

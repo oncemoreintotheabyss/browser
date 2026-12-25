@@ -1,0 +1,1 @@
+- The parsing folders of css-borders, css-images, and css-text-decor, which Style reports, are left out of the not-run-yet records.

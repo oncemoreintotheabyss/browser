@@ -9,9 +9,9 @@
   "path" : "css/css-images",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: a reftest outside the folders the ratchet runs, or scripted" : 4124
+    "not run yet: a reftest outside the folders the ratchet runs, or scripted" : 1275
   },
-  "skipped" : 4124,
+  "skipped" : 1275,
   "spec" : "css-images-3",
   "standings" : {
     "tentative" : {
@@ -22,5 +22,5 @@
   },
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 4124
+  "upstreamTotal" : 1275
 }

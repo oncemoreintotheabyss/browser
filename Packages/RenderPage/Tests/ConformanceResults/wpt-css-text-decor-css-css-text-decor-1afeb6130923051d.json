@@ -9,11 +9,11 @@
   "path" : "css/css-text-decor",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: a reftest outside the folders the ratchet runs, or scripted" : 1700
+    "not run yet: a reftest outside the folders the ratchet runs, or scripted" : 1401
   },
-  "skipped" : 1700,
+  "skipped" : 1401,
   "spec" : "css-text-decor-3",
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 1700
+  "upstreamTotal" : 1401
 }

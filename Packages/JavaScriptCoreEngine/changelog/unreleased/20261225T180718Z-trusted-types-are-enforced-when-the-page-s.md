@@ -1,0 +1,1 @@
+- Trusted Types are enforced when the page's TrustedTypesEnforcement requires them, at createPolicy() and the injection sinks the bindings have, with securitypolicyviolation events.

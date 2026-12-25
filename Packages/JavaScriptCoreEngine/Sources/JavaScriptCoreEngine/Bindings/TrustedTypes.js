@@ -1,6 +1,7 @@
 // Trusted Types: the window's `trustedTypes` factory, its policies, and TrustedHTML,
-// TrustedScript, and TrustedScriptURL. The page sends the bindings no Content Security
-// Policy, so every policy name is allowed and no injection sink requires a trusted type.
+// TrustedScript, and TrustedScriptURL. The page's Content Security Policy decides which
+// policies may be created (`native.trustedTypesPolicyCreation`); the injection sinks are
+// TrustedTypesSinks.js's.
 // https://w3c.github.io/trusted-types/dist/spec/
 (function (native, bindings) {
   "use strict";
@@ -165,6 +166,11 @@
       if (arguments.length < 1) throw new TypeError("createPolicy needs 1 argument");
       const factory = factoryOf(this);
       const name = String(policyName);
+      const check = native.trustedTypesPolicyCreation(name, factory.createdPolicyNames);
+      bindings.reportViolations(check.violations);
+      if (check.blocked) {
+        throw new TypeError(`Content Security Policy does not allow the policy ${name}`);
+      }
       if (name === "default" && factory.defaultPolicy !== null) {
         throw new TypeError("The default policy already exists");
       }
@@ -208,4 +214,24 @@
   Object.defineProperty(globalThis, "trustedTypes", {
     get() { return factory; }, enumerable: true, configurable: true
   });
+
+  // What the injection sinks need: whether a value is a trusted type, its data, an
+  // attribute's trusted type, and the default policy's value for a string.
+  bindings.trustedTypes = {
+    isTrusted,
+    dataOf,
+    attributeType,
+    // Process value with a default policy: the default policy's value for `input`, or null
+    // when there is no default policy, it has no callback for `type`, or the callback gives
+    // null or undefined. The callback gets `type` and `sink` after the input.
+    // https://w3c.github.io/trusted-types/dist/spec/#process-value-with-a-default-policy-algorithm
+    defaultPolicyValue(type, input, sink) {
+      const policy = factoryOf(factory).defaultPolicy;
+      if (policy === null) return null;
+      const callback = policyOf(policy).options[callbackNames[type]];
+      if (callback === undefined) return null;
+      const value = callback.call(undefined, input, type, sink);
+      return value === null || value === undefined ? null : String(value);
+    },
+  };
 })

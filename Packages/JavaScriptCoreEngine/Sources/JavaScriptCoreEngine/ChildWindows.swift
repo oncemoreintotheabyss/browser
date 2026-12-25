@@ -199,6 +199,7 @@ final class ChildWindows {
       mimeTypes: host.mimeTypes, encodings: host.encodings, base64: host.base64,
       cookieStore: host.cookieStore, documentCookies: host.documentCookies,
       styleDeclarations: host.styleDeclarations,
-      frames: host.frames, scripts: host.scripts, images: host.images, baseURLs: host.baseURLs)
+      frames: host.frames, scripts: host.scripts, images: host.images, baseURLs: host.baseURLs,
+      trustedTypes: host.trustedTypes)
   }
 }

@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 4,
+  "expectedFailures" : 0,
   "name" : "test262 built-ins",
   "package" : "JSInterpreter",
-  "passing" : 56,
+  "passing" : 60,
   "path" : "test/built-ins/String/prototype/toLowerCase",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

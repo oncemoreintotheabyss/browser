@@ -1,0 +1,1 @@
+- Fixed Object.prototype to keep its null prototype, as an immutable prototype exotic object.

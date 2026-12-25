@@ -1,0 +1,1 @@
+- Fixed TypedArray.prototype.with to convert the elements a shrinking coercion left undefined.

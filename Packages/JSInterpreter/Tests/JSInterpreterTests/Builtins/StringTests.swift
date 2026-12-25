@@ -16,6 +16,9 @@ import Testing
     ("'  a \\n'.trim() + '|' + ' a '.trimStart() + '|'", "a|a |"),
     ("'Straße'.toUpperCase()", "STRASSE"),
     ("'ÀB'.toLowerCase()", "àb"),
+    ("'ΟΔΟΣ ΣΑ.Σ'.toLowerCase()", "οδος σα.ς"),
+    ("'Σ'.toLowerCase() + 'ΣΣ'.toLowerCase()", "σσς"),
+    ("'A\\u180EΣ'.toLowerCase()", "a\u{180E}ς"),
     ("'\\u0041\\u030A'.normalize() === '\\u00C5'", "true"),
     ("'a\\uD800'.isWellFormed() + ' ' + 'a\\uD800'.toWellFormed().charCodeAt(1)", "false 65533"),
     (

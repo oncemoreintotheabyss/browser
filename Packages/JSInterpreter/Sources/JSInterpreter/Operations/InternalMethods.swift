@@ -18,6 +18,11 @@ extension JSRuntime {
     -> Bool
   {
     if heap.isProxy(object) { return try proxySetPrototypeOf(object, to: prototype) }
+    // %Object.prototype% is an immutable prototype exotic object, whose
+    // [[SetPrototypeOf]] is SetImmutablePrototype (ECMA-262 section 10.4.7).
+    if realms.contains(where: { $0.objectPrototype == object }) {
+      return prototype == heap.getPrototypeOf(object)
+    }
     return heap.setPrototypeOf(object, to: prototype)
   }
 

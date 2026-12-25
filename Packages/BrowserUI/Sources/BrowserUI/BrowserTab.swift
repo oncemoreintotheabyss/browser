@@ -40,6 +40,13 @@ struct BrowserTab: View {
         // The title still names the window in the Window menu.
         .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
         .toolbar(removing: .title)
+        // Outside the find bar, so a page does not move as that comes and
+        // goes.
+        .onGeometryChange(for: Double.self) { geometry in
+          geometry.safeAreaInsets.top
+        } action: { inset in
+          viewModel.page.topInset = inset
+        }
       #endif
       .navigationTitle(viewModel.title)
   }

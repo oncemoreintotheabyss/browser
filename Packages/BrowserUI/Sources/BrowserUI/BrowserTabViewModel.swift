@@ -216,8 +216,9 @@ final class BrowserTabViewModel: Identifiable {
     forgetRequestedURL()
     engine = newEngine
     findBar.hide()
-    let zoom = page.zoom
+    let (topInset, zoom) = (page.topInset, page.zoom)
     page = newEngine.makePage()
+    page.topInset = topInset
     page.zoom = zoom
     downloads?.connect(page)
     if let url {

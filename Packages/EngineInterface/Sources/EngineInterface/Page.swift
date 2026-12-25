@@ -59,6 +59,12 @@ public protocol Page: AnyObject, Observable {
   /// not be heard; it starts `false`.
   var isMediaSuspended: Bool { get set }
 
+  /// How much of the top of the page's content view the window's title bar
+  /// lies over, in points. A document the engine lays out itself, such as a
+  /// text file's, starts below it and scrolls under it; a web page has its
+  /// own layout, which this leaves alone. The app sets it; it starts at 0.
+  var topInset: Double { get set }
+
   /// The folder downloads are saved in. The app sets it; until then it is
   /// the user's Downloads folder.
   var downloadsFolder: URL { get set }

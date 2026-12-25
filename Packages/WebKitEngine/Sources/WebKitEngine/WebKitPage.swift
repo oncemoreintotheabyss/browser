@@ -42,6 +42,9 @@ final class WebKitPage: Page {
     didSet { applyMediaSuspension() }
   }
 
+  /// Kept, and not used yet (issue 3106).
+  var topInset = 0.0
+
   var downloadsFolder: URL {
     get { downloads.folder }
     set { downloads.folder = newValue }

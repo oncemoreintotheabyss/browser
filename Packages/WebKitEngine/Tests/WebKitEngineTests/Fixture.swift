@@ -5,6 +5,8 @@ enum Fixture: String {
   case find
   case first
   case icons
+  case media
+  case otherMedia = "other-media"
   case second
   case vectorIcon = "vector-icon"
 
@@ -13,6 +15,8 @@ enum Fixture: String {
     case .find: "Find fixture"
     case .first: "First fixture"
     case .icons: "Icons fixture"
+    case .media: "Media fixture"
+    case .otherMedia: "Other media fixture"
     case .second: "Second fixture"
     case .vectorIcon: "Vector icon fixture"
     }

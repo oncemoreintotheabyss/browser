@@ -18,6 +18,7 @@ final class HelloPage: Page {
   let icon: PageIcon? = nil
   var downloadsFolder = URL.downloadsDirectory
   var zoom = 1.0
+  var isMediaSuspended = false
   var downloadStarted: ((any Download) -> Void)?
 
   var title: String {

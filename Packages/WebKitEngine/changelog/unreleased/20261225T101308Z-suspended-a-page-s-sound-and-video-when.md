@@ -1,0 +1,1 @@
+- Suspended a page's sound and video when the app asks, until it lifts it.

@@ -1,0 +1,1 @@
+- Kept a flagged page's sound and video from playing while it is covered.

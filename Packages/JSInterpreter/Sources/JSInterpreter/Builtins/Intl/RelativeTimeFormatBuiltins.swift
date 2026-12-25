@@ -36,7 +36,8 @@ extension JSRuntime {
     let prototype = try runtime.prototype(from: call.newTarget) {
       $0[.intlRelativeTimeFormatPrototype]
     }
-    let relativeTimeFormat = runtime.makeObject(prototype: prototype, slots: .intlRelativeTimeFormat)
+    let relativeTimeFormat = runtime.makeObject(
+      prototype: prototype, slots: .intlRelativeTimeFormat)
     _ = runtime.heap.root(.object(relativeTimeFormat))
     let requested = try runtime.canonicalizeLocaleList(runtime.argument(call, 0))
     let options = try runtime.coerceOptionsToObject(runtime.argument(call, 1))

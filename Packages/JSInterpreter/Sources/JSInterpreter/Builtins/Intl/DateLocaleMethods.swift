@@ -5,16 +5,15 @@ import JSHeap
 /// section 21.4).
 extension JSRuntime {
   mutating func installDateLocaleMethods(_ prototype: JSObject, _ context: RealmContext) {
-    let methods: [(String, DateTimeFormatNeed, DateTimeFormatNeed)] = [
-      ("toLocaleDateString", .date, .date),
-      ("toLocaleString", .any, .all),
-      ("toLocaleTimeString", .time, .time),
-    ]
-    for (name, required, defaults) in methods {
-      defineMethod(
-        prototype, name, 0, context,
-        Self.dateLocaleMethod(name, required: required, defaults: defaults))
-    }
+    defineMethod(
+      prototype, "toLocaleDateString", 0, context,
+      Self.dateLocaleMethod("toLocaleDateString", required: .date, defaults: .date))
+    defineMethod(
+      prototype, "toLocaleString", 0, context,
+      Self.dateLocaleMethod("toLocaleString", required: .any, defaults: .all))
+    defineMethod(
+      prototype, "toLocaleTimeString", 0, context,
+      Self.dateLocaleMethod("toLocaleTimeString", required: .time, defaults: .time))
   }
 
   /// A method that formats this time value with a DateTimeFormat made from

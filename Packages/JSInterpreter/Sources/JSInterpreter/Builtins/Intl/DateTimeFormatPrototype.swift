@@ -112,7 +112,9 @@ extension JSRuntime {
     if options.dateStyle == nil, options.timeStyle == nil {
       values += resolvedComponentValues(format.resolvedComponents)
     }
-    let styles = [("dateStyle", options.dateStyle?.rawValue), ("timeStyle", options.timeStyle?.rawValue)]
+    let styles = [
+      ("dateStyle", options.dateStyle?.rawValue), ("timeStyle", options.timeStyle?.rawValue),
+    ]
     for case (let name, let style?) in styles {
       values.append((name, .string(heap.makeString(style))))
     }

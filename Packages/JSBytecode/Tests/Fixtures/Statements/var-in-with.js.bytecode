@@ -1,0 +1,25 @@
+script "" [usesThis] length 0 parameters 0 registers 8
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 newObject(r4)
+  4 loadInteger(r5, 1)
+  5 defineField(r4, n1, r5)
+  6 setGlobal(n0, r4)
+  7 getGlobal(r4, n0)
+  8 toObject(r4, r4)
+  9 loadUndefined(r3)
+  10 createEnvironment(r5, r2, 1)
+  11 setSlot(r5, 0, 0, r4)
+  12 loadUndefined(r6)
+  13 getSlot(r7, r5, 0, 0)
+  14 resolveWithBinding(r6, r7, n1)
+  15 loadInteger(r7, 2)
+  16 jumpIfUndefined(r6, @19)
+  17 setWithBinding(r6, n1, r7)
+  18 jump(@20)
+  19 setGlobal(n1, r7)
+  20 return(r3)
+  n0 = object
+  n1 = value
+  global var n0 n1

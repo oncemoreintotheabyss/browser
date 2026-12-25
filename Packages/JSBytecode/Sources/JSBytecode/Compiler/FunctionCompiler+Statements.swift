@@ -88,6 +88,10 @@ extension FunctionCompiler {
         continue
       }
       if initializer == nil, kind == .var { continue }
+      if kind == .var, let initializer, let scopes = try withScopes(of: target) {
+        try compileVarInWith(target, initializer, through: scopes)
+        continue
+      }
       let mark = nextRegister
       let value = allocate()
       if let initializer {
@@ -98,6 +102,20 @@ extension FunctionCompiler {
       try bindPattern(target, from: value, mode: kind == .var ? .assign : .initialize)
       release(to: mark)
     }
+  }
+
+  /// `var x = initializer` inside a `with`: the binding is resolved, through
+  /// the `with` objects, before the initializer runs, and written there even
+  /// if the initializer removed it (VariableDeclaration's evaluation).
+  private mutating func compileVarInWith(
+    _ target: JSNodeID, _ initializer: JSNodeID, through scopes: [WithScope]
+  ) throws(JSCompileError) {
+    let mark = nextRegister
+    let object = try resolveWithObject(target, through: scopes)
+    let value = allocate()
+    try compileValue(initializer, named: namingName(of: target), into: value)
+    try writeDynamic(target, object: object, from: value, mode: .assign)
+    release(to: mark)
   }
 
   /// The function was made when its scope was entered. In sloppy mode a

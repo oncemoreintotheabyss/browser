@@ -1,0 +1,1 @@
+- Added the locale info behind Intl.Locale's get methods: calendars, collations, hour cycles, numbering systems, time zones, text direction, and week info, from CLDR's data.

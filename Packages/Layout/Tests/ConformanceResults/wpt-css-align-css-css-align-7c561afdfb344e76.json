@@ -9,9 +9,9 @@
   "path" : "css/css-align",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: most are reftests, which need rendering" : 3949
+    "not run yet: most are reftests, which need rendering" : 3152
   },
-  "skipped" : 3949,
+  "skipped" : 3152,
   "spec" : "css-align-3",
   "standings" : {
     "tentative" : {
@@ -22,5 +22,5 @@
   },
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 3949
+  "upstreamTotal" : 3152
 }

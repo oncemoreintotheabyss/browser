@@ -1,0 +1,1 @@
+- Computed font-family names of identifiers are no longer quoted, font-width and font-style of no angle read as engines give them, letter-spacing of zero reads as normal, line-height numbers resolve to lengths, flow-relative border colors resolve currentcolor, and a font element's size attribute sets font-size.

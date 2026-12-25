@@ -113,4 +113,43 @@ struct PageActionsTests {
 
     #expect(actions.isAvailable(.bookmark))
   }
+
+  @Test
+  func `liking a page keeps it, in every window, and leaves its bookmark alone`() async {
+    let otherActions = PageActions(window: model.openWindow(), model: model)
+    await actions.toggle(.bookmark)
+
+    await actions.toggle(.favorite)
+
+    #expect(otherActions.isOn(.favorite))
+    #expect(model.likes.pages.map(\.url) == [URL(string: "https://example.com/")!])
+
+    await otherActions.toggle(.favorite)
+
+    #expect(!actions.isOn(.favorite))
+    #expect(model.likes.pages.isEmpty)
+    #expect(actions.isOn(.bookmark))
+  }
+
+  @Test
+  func `a like is still there at the next launch`() async {
+    await actions.toggle(.favorite)
+
+    let nextLaunch = BrowserModel(
+      engines: [FakeEngine()], store: model.store, homeURLOverride: model.homeURL)
+    await nextLaunch.load()
+
+    #expect(PageActions(window: nextLaunch.openWindow(), model: nextLaunch).isOn(.favorite))
+  }
+
+  @Test
+  func `a like needs a page`() async {
+    window.openTab()
+
+    #expect(!actions.isAvailable(.favorite))
+
+    await actions.toggle(.favorite)
+
+    #expect(model.likes.pages.isEmpty)
+  }
 }

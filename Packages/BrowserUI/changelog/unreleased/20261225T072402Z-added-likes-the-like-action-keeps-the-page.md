@@ -1,0 +1,1 @@
+- Added Likes: the Like action keeps the page, and Page > Show Likes lists the liked pages, newest first.

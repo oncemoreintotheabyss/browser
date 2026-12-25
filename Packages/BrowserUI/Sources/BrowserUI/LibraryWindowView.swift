@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 
-/// The contents of the bookmarks or the history window: a list whose pages
+/// The contents of the bookmarks, likes, or history window: a list whose pages
 /// open in a new tab of the browser window last in front, which comes
 /// forward, or in a new browser window when none is open.
 struct LibraryWindowView<List: View>: View {

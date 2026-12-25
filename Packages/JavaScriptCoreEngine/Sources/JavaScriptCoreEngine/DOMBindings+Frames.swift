@@ -147,7 +147,7 @@ extension DOMBindings {
       let document = host.document
     else { return .url("about:blank") }
     guard let urls = host.urls else { return .url(src) }
-    let base = Self.baseURL(of: document, in: dom)
+    let base = Self.baseURL(of: document, in: host)
     return .url(urls.parse(src, base: base)?.href ?? "about:blank")
   }
 

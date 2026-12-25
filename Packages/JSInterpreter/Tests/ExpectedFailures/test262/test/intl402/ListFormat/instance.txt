@@ -1,4 +1,0 @@
-extensibility.js sloppy
-extensibility.js strict
-prototype.js sloppy
-prototype.js strict

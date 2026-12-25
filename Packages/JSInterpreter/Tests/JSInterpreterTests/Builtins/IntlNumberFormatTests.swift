@@ -50,4 +50,27 @@ import Testing
   func numberFormat(_ source: String, _ expected: String) {
     #expect(evaluate(source) == expected)
   }
+
+  /// Each case: the options after `style: 'currency'`, what is done with the
+  /// formatter, and the result.
+  @Test(arguments: [
+    ("currency: 'USD'", "format(-1234.5)", "-$1,234.50"),
+    ("currency: 'JPY'", "format(1234.5)", "¥1,235"),
+    ("currency: 'KWD'", "resolvedOptions().maximumFractionDigits", "3"),
+    ("currency: 'USD', currencySign: 'accounting'", "format(-5)", "($5.00)"),
+    ("currency: 'USD', currencyDisplay: 'name'", "format(2)", "2.00 US dollars"),
+    (
+      "currency: 'EUR', currencyDisplay: 'code'", "formatToParts(1).map((p) => p.type).join()",
+      "currency,literal,integer,decimal,fraction"
+    ),
+  ])
+  func currencyStyle(_ options: String, _ use: String, _ expected: String) {
+    let source = "new Intl.NumberFormat('en', { style: 'currency', \(options) }).\(use)"
+    #expect(evaluate(source) == expected)
+  }
+
+  @Test func toLocaleStringWritesTheCurrencyStyle() {
+    let source = "(5).toLocaleString('de', { style: 'currency', currency: 'EUR' })"
+    #expect(evaluate(source) == "5,00\u{A0}€")
+  }
 }

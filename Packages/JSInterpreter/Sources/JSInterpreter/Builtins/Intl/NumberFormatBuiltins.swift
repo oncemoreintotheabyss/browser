@@ -62,8 +62,10 @@ extension JSRuntime {
     let notations = ["standard", "scientific", "engineering", "compact"]
     let notation = try stringOption(options, "notation", allowed: notations) ?? "standard"
     let maximumFractionDefault = units.style == "percent" ? 0 : 3
+    let currencyFractionDigits = units.currency.map { currencyDigits($0) } ?? 2
     let fractionDefaults =
-      units.style == "currency" && notation == "standard" ? (2, 2) : (0, maximumFractionDefault)
+      units.style == "currency" && notation == "standard"
+      ? (currencyFractionDigits, currencyFractionDigits) : (0, maximumFractionDefault)
     let digitSlots = try setNumberFormatDigitOptions(
       options, minimumFractionDefault: fractionDefaults.0,
       maximumFractionDefault: fractionDefaults.1, notation: notation)

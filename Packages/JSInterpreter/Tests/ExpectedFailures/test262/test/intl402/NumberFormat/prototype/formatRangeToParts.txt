@@ -1,5 +1,3 @@
-argument-to-Intlmathematicalvalue-throws.js sloppy
-argument-to-Intlmathematicalvalue-throws.js strict
 builtin.js sloppy
 builtin.js strict
 en-US.js sloppy
@@ -14,7 +12,5 @@ nan-arguments-throws.js sloppy
 nan-arguments-throws.js strict
 prop-desc.js sloppy
 prop-desc.js strict
-undefined-arguments-throws.js sloppy
-undefined-arguments-throws.js strict
 x-greater-than-y-not-throws.js sloppy
 x-greater-than-y-not-throws.js strict

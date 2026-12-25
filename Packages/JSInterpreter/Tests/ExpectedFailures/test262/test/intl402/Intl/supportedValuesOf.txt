@@ -6,15 +6,9 @@ collations-accepted-by-Collator.js sloppy
 collations-accepted-by-Collator.js strict
 currencies-accepted-by-DisplayNames.js sloppy
 currencies-accepted-by-DisplayNames.js strict
-currencies-accepted-by-NumberFormat.js sloppy
-currencies-accepted-by-NumberFormat.js strict
 numberingSystems-accepted-by-DateTimeFormat.js sloppy
 numberingSystems-accepted-by-DateTimeFormat.js strict
-numberingSystems-accepted-by-NumberFormat.js sloppy
-numberingSystems-accepted-by-NumberFormat.js strict
 numberingSystems-accepted-by-RelativeTimeFormat.js sloppy
 numberingSystems-accepted-by-RelativeTimeFormat.js strict
 timeZones-accepted-by-DateTimeFormat.js sloppy
 timeZones-accepted-by-DateTimeFormat.js strict
-units-accepted-by-NumberFormat.js sloppy
-units-accepted-by-NumberFormat.js strict

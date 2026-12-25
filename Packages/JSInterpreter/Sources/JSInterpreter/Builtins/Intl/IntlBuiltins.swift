@@ -11,6 +11,7 @@ extension JSRuntime {
     defineMethod(intl, "getCanonicalLocales", 1, context, Self.intlGetCanonicalLocales)
     defineMethod(intl, "supportedValuesOf", 1, context, Self.intlSupportedValuesOf)
     installLocaleBuiltins(&context, on: intl)
+    installNumberFormatBuiltins(&context, on: intl)
     installPluralRulesBuiltins(&context, on: intl)
   }
 

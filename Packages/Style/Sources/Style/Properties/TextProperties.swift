@@ -52,27 +52,35 @@ enum TextProperties {
   static let textWrapMode = PropertyDefinition.keyword(
     .textWrapMode, ValueGrammar.keywords(of: TextWrapMode.self))
 
+  /// `text-wrap-style`: `auto | balance | stable | pretty | avoid-orphans`.
+  static let textWrapStyle = PropertyDefinition.keyword(
+    .textWrapStyle, ValueGrammar.keywords(of: TextWrapStyle.self))
+
   /// `text-wrap`: `<'text-wrap-mode'> || <'text-wrap-style'>` (CSS Text 4,
-  /// section 5.5). Only the mode is kept.
-  static let textWrap = PropertyDefinition(longhands: [.physical(.textWrapMode)]) { cursor in
+  /// section 5.5). A longhand left out is set to its initial value.
+  static let textWrap = PropertyDefinition(
+    longhands: [.physical(.textWrapMode), .physical(.textWrapStyle)]
+  ) { cursor in
     var mode: SpecifiedValue?
-    var hasStyle = false
+    var wrapStyle: SpecifiedValue?
     while !cursor.isAtEnd {
       if mode == nil,
         let value = ValueGrammar.keyword(&cursor, ValueGrammar.keywords(of: TextWrapMode.self))
       {
         mode = value
-      } else if !hasStyle,
-        ValueGrammar.keyword(&cursor, ["auto", "avoid-orphans", "balance", "pretty", "stable"])
-          != nil
+      } else if wrapStyle == nil,
+        let value = ValueGrammar.keyword(&cursor, ValueGrammar.keywords(of: TextWrapStyle.self))
       {
-        hasStyle = true
+        wrapStyle = value
       } else {
         return nil
       }
     }
-    guard mode != nil || hasStyle else { return nil }
-    return [mode.map(DeclaredValue.specified) ?? .cssWide(.initial)]
+    guard mode != nil || wrapStyle != nil else { return nil }
+    return [
+      .specified(mode ?? .keyword(TextWrapMode.wrap.rawValue)),
+      .specified(wrapStyle ?? .keyword(TextWrapStyle.auto.rawValue)),
+    ]
   }
 
   /// CSS Text 4, section 4.1.

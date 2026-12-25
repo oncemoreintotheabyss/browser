@@ -58,6 +58,8 @@ public enum SpecifiedValue: Sendable, Hashable {
   case tokens([CSSComponentValue])
   /// `transform`: its functions in order; empty for `none`.
   case transform([SpecifiedTransformFunction])
+  /// `white-space-trim` other than `none`.
+  case whiteSpaceTrim(WhiteSpaceTrim)
 
   /// `font-size`: CSS Fonts 4, section 2.5.
   public enum FontSize: Sendable, Hashable {

@@ -68,6 +68,7 @@ enum ValueDescription {
     case .transform(let functions):
       functions.isEmpty
         ? "transform none" : "transform " + functions.map(transform).joined(separator: " ")
+    case .whiteSpaceTrim(let trim): "trim " + trim.keywords.joined(separator: " ")
     }
   }
 

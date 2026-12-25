@@ -1,0 +1,1 @@
+- Made a flag cover its page at every #fragment, not only at the exact address it was flagged at.

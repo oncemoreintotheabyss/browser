@@ -55,6 +55,35 @@ struct PageActionsTests {
   }
 
   @Test
+  func `a flag is for the page at any place in it, and reader mode for one address`() async throws {
+    let install = try #require(URL(string: "https://www.swift.org/#install"))
+    window.show(install)
+    await actions.toggle(.flag)
+    await actions.toggle(.readerMode)
+
+    window.show(swift)
+
+    #expect(actions.isOn(.flag))
+    #expect(!actions.isOn(.readerMode))
+  }
+
+  @Test
+  func `a flag saved for a place in a page becomes one for the page`() async throws {
+    let install = try #require(URL(string: "https://www.swift.org/#install"))
+    try await model.store.setPageAction("flag", isOn: true, forPageAt: install)
+    try await model.store.setPageAction("readerMode", isOn: true, forPageAt: install)
+    await model.load()
+    window.show(swift)
+
+    #expect(actions.isOn(.flag))
+    #expect(try await model.store.pageActions() == [swift: ["flag"], install: ["readerMode"]])
+
+    await actions.toggle(.flag)
+
+    #expect(try await model.store.pageActions() == [install: ["readerMode"]])
+  }
+
+  @Test
   func `a flag needs a page`() async {
     window.openTab()
 

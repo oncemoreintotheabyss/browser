@@ -1,0 +1,1 @@
+- Date.parse reads Y-M-D dates followed by a space and a time (1997-3-8 11:19:20) and Y/M/D dates, as other browsers do, and rejects an ISO date-time whose offset does not read.

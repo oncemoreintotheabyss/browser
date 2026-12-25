@@ -1,0 +1,1 @@
+- ShadowRealm evaluate runs its code as indirect eval code, so each call's let, const, and class declarations are its own.

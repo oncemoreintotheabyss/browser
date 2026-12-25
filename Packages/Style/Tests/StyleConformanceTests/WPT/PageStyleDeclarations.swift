@@ -148,8 +148,8 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
 
   /// Each longhand's value as `SpecifiedValueSerialization` writes it, for a declaration it
   /// can write whole: a longhand of a single token (several tokens may hold what parsing
-  /// drops, such as `safe`), or a shorthand `SpecifiedValueSerialization` writes, without
-  /// functions. Nil otherwise.
+  /// drops, such as `safe`) or of a set of keywords, which keeps them all, or a shorthand
+  /// `SpecifiedValueSerialization` writes, without functions. Nil otherwise.
   private static func serializedLonghands(
     _ longhands: [PropertyDeclaration], of declaration: CSSDeclaration, name: String
   ) -> [String]? {
@@ -157,8 +157,10 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
     guard !longhands.isEmpty, components.allSatisfy({ if case .token = $0 { true } else { false } })
     else { return nil }
     let isLonghand = longhands.count == 1 && longhands[0].property.name == name
+    let isKeywordSet = if case .specified(.keywords) = longhands[0].value { true } else { false }
     let isSerializableShorthand = SpecifiedValueSerialization.writesShorthand(name)
-    guard (isLonghand && components.count == 1) || isSerializableShorthand else { return nil }
+    guard (isLonghand && (components.count == 1 || isKeywordSet)) || isSerializableShorthand
+    else { return nil }
     let values = longhands.compactMap { SpecifiedValueSerialization.value(of: $0.value) }
     return values.count == longhands.count ? values : nil
   }

@@ -71,6 +71,7 @@ public enum SpecifiedValueSerialization {
     switch value {
     case .integer(let integer): String(integer)
     case .keyword(let keyword): keyword
+    case .keywords(let keywords): keywords.joined(separator: " ")
     case .length(let length): self.length(length)
     case .number(let number): self.number(number)
     case .whiteSpaceTrim(let trim): TextShorthandSerialization.whiteSpaceTrim(trim)

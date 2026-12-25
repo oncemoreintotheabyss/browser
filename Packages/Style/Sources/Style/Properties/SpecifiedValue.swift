@@ -38,6 +38,9 @@ public enum SpecifiedValue: Sendable, Hashable {
   case initialLetter(InitialLetter)
   case integer(Int)
   case keyword(String)
+  /// Several keywords, each once, in the order the grammar lists them: a value of
+  /// `font-variant-numeric` and the other longhands whose value is a set of keywords.
+  case keywords([String])
   case length(SpecifiedLength)
   /// Two lengths, horizontal then vertical: an elliptical corner's radii.
   case lengthPair(SpecifiedLength, SpecifiedLength)

@@ -56,4 +56,38 @@ struct FontShorthandSerializationTests {
 
     #expect(ComputedValueSerialization.value(ofShorthand: "font", in: style) == "")
   }
+
+  @Test func fontWritesSmallCapsAfterTheStyle() {
+    var style = ComputedStyle()
+    style.fontFamily = [.generic(.serif)]
+    style.fontStyle = .italic
+    style.fontVariantCaps = .smallCaps
+
+    #expect(
+      ComputedValueSerialization.value(ofShorthand: "font", in: style)
+        == "italic small-caps 16px serif")
+  }
+
+  @Test func fontOfAVariantOtherThanSmallCapsIsEmpty() {
+    var titling = ComputedStyle()
+    titling.fontVariantCaps = .titlingCaps
+    var ordinal = ComputedStyle()
+    ordinal.fontVariantNumeric = FontVariantNumeric(ordinal: true)
+
+    #expect(ComputedValueSerialization.value(ofShorthand: "font", in: titling) == "")
+    #expect(ComputedValueSerialization.value(ofShorthand: "font", in: ordinal) == "")
+  }
+
+  @Test func theVariantLonghandsWriteTheirKeywordsInGrammarOrder() {
+    var style = ComputedStyle()
+    style.fontVariantLigatures = FontVariantLigatures(common: false, contextual: true)
+    style.fontVariantEastAsian = FontVariantEastAsian(width: .fullWidth, ruby: true)
+
+    #expect(
+      ComputedValueSerialization.value(of: .fontVariantLigatures, in: style)
+        == "no-common-ligatures contextual")
+    #expect(
+      ComputedValueSerialization.value(of: .fontVariantEastAsian, in: style) == "full-width ruby")
+    #expect(ComputedValueSerialization.value(of: .fontVariantNumeric, in: style) == "normal")
+  }
 }

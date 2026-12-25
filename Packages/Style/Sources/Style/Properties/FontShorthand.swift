@@ -7,14 +7,18 @@ import StyleOutput
 /// <'font-family'># | <system-font-family-name>`.
 ///
 /// Every longhand it sets is first reset to its initial value, then given
-/// what the value names. `font-variant` is matched and dropped, since
-/// `StyleOutput` has no such property. A system font name sets the
-/// `system-ui` family and initial values for the rest: there are no
-/// platform font preferences to read yet.
+/// what the value names, `small-caps` setting `font-variant-caps`. A system
+/// font name sets the `system-ui` family and initial values for the rest:
+/// there are no platform font preferences to read yet.
 enum FontShorthand {
   static let longhands: [StyleProperty] = [
-    .fontStyle, .fontWeight, .fontStretch, .fontSize, .lineHeight, .fontFamily,
+    .fontStyle, .fontVariantCaps, .fontWeight, .fontStretch, .fontSize, .lineHeight,
+    .fontFamily, .fontVariantEastAsian, .fontVariantEmoji, .fontVariantLigatures,
+    .fontVariantNumeric, .fontVariantPosition,
   ]
+
+  /// The variant longhands other than `font-variant-caps`, which the shorthand only resets.
+  private static let resetOnly = Array(repeating: DeclaredValue.cssWide(.initial), count: 5)
 
   static let systemFonts: Set<String> = [
     "caption", "icon", "menu", "message-box", "small-caption", "status-bar",
@@ -27,10 +31,8 @@ enum FontShorthand {
     if let keyword = cursor.nextKeyword, systemFonts.contains(keyword) {
       _ = cursor.consume()
       guard cursor.isAtEnd else { return nil }
-      return [
-        .cssWide(.initial), .cssWide(.initial), .cssWide(.initial), .cssWide(.initial),
-        .cssWide(.initial), .specified(.fontFamily([.generic(.systemUI)])),
-      ]
+      return Array(repeating: .cssWide(.initial), count: 6)
+        + [.specified(.fontFamily([.generic(.systemUI)]))] + resetOnly
     }
     return parse(&cursor)
   }
@@ -39,7 +41,7 @@ enum FontShorthand {
     var style: SpecifiedValue?
     var weight: SpecifiedValue?
     var width: SpecifiedValue?
-    var hasVariant = false
+    var variant: SpecifiedValue?
     // Up to four optional parts before the size. `normal` fits any of
     // them, so it only counts against the limit.
     var partCount = 0
@@ -49,8 +51,8 @@ enum FontShorthand {
         continue
       } else if style == nil, let value = cursor.attempt(FontProperties.style) {
         style = value
-      } else if !hasVariant, cursor.consumeKeyword("small-caps") {
-        hasVariant = true
+      } else if variant == nil, cursor.consumeKeyword("small-caps") {
+        variant = .keyword("small-caps")
       } else if weight == nil, let value = cursor.attempt(FontProperties.weight) {
         weight = value
       } else if width == nil, let value = cursor.attempt(cssLevel3Width) {
@@ -66,9 +68,10 @@ enum FontShorthand {
       lineHeight = value
     }
     guard let families = FontProperties.familyList(&cursor), cursor.isAtEnd else { return nil }
-    return [style, weight, width, size, lineHeight, .fontFamily(families)].map {
+    let values = [style, variant, weight, width, size, lineHeight, .fontFamily(families)].map {
       $0.map(DeclaredValue.specified) ?? .cssWide(.initial)
     }
+    return values + resetOnly
   }
 
   /// `<font-width-css3>`: the keywords of `font-width`, not percentages.

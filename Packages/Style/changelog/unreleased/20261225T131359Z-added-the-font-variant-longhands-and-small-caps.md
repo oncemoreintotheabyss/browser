@@ -1,0 +1,1 @@
+- Added the font-variant longhands, and small-caps in the font shorthand.

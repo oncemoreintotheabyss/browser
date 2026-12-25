@@ -4,9 +4,11 @@
 ///
 /// A file whose subtests would pass only because Style lacks its property waits for the
 /// property, and the `-valid` files of most folders wait for specified values to serialize
-/// (#2789).
+/// (#2789). The files of `css/css-fonts` are in `fontFiles`.
 enum PropertyParsingPages {
-  static let files: [String] = [
+  static let files = fontFiles + otherFiles
+
+  private static let otherFiles: [String] = [
     "css/css-align/parsing/align-content-computed.html",
     "css/css-align/parsing/align-content-invalid.html",
     "css/css-align/parsing/align-items-computed.html",
@@ -109,21 +111,6 @@ enum PropertyParsingPages {
     "css/css-flexbox/parsing/order-invalid.html",
     "css/css-flexbox/parsing/order-valid.html",
     "css/css-flexbox/parsing/webkit-aliases.html",
-    "css/css-fonts/parsing/font-computed.html",
-    "css/css-fonts/parsing/font-family-computed.html",
-    "css/css-fonts/parsing/font-family-invalid.html",
-    "css/css-fonts/parsing/font-feature-settings-computed.html",
-    "css/css-fonts/parsing/font-feature-settings-invalid.html",
-    "css/css-fonts/parsing/font-invalid.html",
-    "css/css-fonts/parsing/font-size-computed.html",
-    "css/css-fonts/parsing/font-size-invalid.html",
-    "css/css-fonts/parsing/font-stretch-alias.html",
-    "css/css-fonts/parsing/font-style-computed.html",
-    "css/css-fonts/parsing/font-style-invalid.html",
-    "css/css-fonts/parsing/font-weight-computed.html",
-    "css/css-fonts/parsing/font-weight-invalid.html",
-    "css/css-fonts/parsing/font-width-computed.html",
-    "css/css-fonts/parsing/font-width-invalid.html",
     "css/css-inline/parsing/line-height-computed.html",
     "css/css-inline/parsing/line-height-invalid.html",
     "css/css-inline/parsing/vertical-align-computed.html",

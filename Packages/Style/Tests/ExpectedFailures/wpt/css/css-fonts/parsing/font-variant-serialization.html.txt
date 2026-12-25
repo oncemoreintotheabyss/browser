@@ -1,0 +1,1 @@
+checking serialized value of font-variant

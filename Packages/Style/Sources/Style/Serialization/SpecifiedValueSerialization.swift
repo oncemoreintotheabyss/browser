@@ -17,7 +17,7 @@ public enum SpecifiedValueSerialization {
   }
 
   /// A shorthand from its longhands' serialized values, by longhand name, as CSSOM's
-  /// `getPropertyValue()` gives it: `flex`, `flex-flow`, `font-variant`, `text-wrap`,
+  /// `getPropertyValue()` gives it: `flex`, `flex-flow`, `font`, `font-variant`, `text-wrap`,
   /// `white-space`, the shorthands of four sides
   /// (`margin`, `padding`, `inset`, `border-width`, `border-style`, `border-color`), and those
   /// of two values (`gap`, `overflow`, `place-*`, `margin-block`, and the other flow-relative
@@ -34,6 +34,9 @@ public enum SpecifiedValueSerialization {
     switch name {
     case "flex": return values.joined(separator: " ")
     case "flex-flow": return flexFlow(direction: values[0], wrap: values[1])
+    case "font":
+      return FontShorthandSerialization.shorthandValue(
+        longhands: Dictionary(uniqueKeysWithValues: zip(names, values)))
     case "font-variant": return fontVariant(values)
     case "text-wrap", "white-space":
       return TextShorthandSerialization.shorthandValue(of: name, keywords: values)
@@ -52,6 +55,7 @@ public enum SpecifiedValueSerialization {
     switch name {
     case "flex": ["flex-grow", "flex-shrink", "flex-basis"]
     case "flex-flow": ["flex-direction", "flex-wrap"]
+    case "font": FontShorthand.longhands.map(\.rawValue)
     case "font-variant": FontVariantShorthand.longhands.map(\.rawValue)
     case "text-wrap": ["text-wrap-mode", "text-wrap-style"]
     case "white-space": ["white-space-collapse", "text-wrap-mode", "white-space-trim"]

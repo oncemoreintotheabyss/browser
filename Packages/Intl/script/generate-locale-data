@@ -16,6 +16,18 @@
 #   appear in a tag.
 # - plural-rules.txt: plurals.json and ordinals.json, "type locale category
 #   condition", the condition without its samples (empty for "other").
+# - calendar-preferences.txt: calendarPreferenceData.json, "region calendar...",
+#   most preferred first, by the BCP 47 names ECMA-402 uses.
+# - hour-cycles.txt: timeData.json, "region hourCycle..." (or "locale
+#   hourCycle..." for a language in a region), the preferred one first.
+# - week-data.txt: weekData.json, "firstday region day" and "weekend region
+#   start end", each day a number from 1 (Monday) to 7 (Sunday).
+# - script-directions.txt: scriptMetadata.json, "script rtl" or "script ltr",
+#   leaving out the scripts whose direction is unknown.
+# - time-zones.txt: the BCP 47 time zone data, "region zone", by each zone's
+#   IANA name, for the zones that are in a region.
+# - numbering-systems.txt: each locale's numbers.json, "locale default
+#   native", inherited from its parent where it does not say.
 #
 # Every subtag is written in lowercase, with "-" between subtags. The files
 # are committed; run this only to move to another CLDR version.
@@ -83,6 +95,111 @@ def plural_lines(type, file)
   end
 end
 
+def supplemental(name) = fetch("cldr-core/supplemental/#{name}.json").dig('supplemental', name)
+
+# CLDR's calendar names that BCP 47 spells otherwise: "gregorian" is "gregory".
+def bcp47_calendar_names
+  calendars = fetch('cldr-bcp47/bcp47/calendar.json').dig('keyword', 'u', 'ca')
+  calendars.each_with_object({}) do |(name, value), names|
+    next unless value.is_a?(Hash)
+
+    value.fetch('_alias', '').split.reject { calendars.key?(it) }.each { names[it] = name }
+  end
+end
+
+# "ae gregory islamic-umalqura islamic islamic-civil islamic-tbla"
+def calendar_lines
+  names = bcp47_calendar_names
+  supplemental('calendarPreferenceData').map do |region, calendars|
+    "#{subtags(region)} #{calendars.map { names.fetch(it, it) }.uniq.join(' ')}"
+  end
+end
+
+HOUR_CYCLES = { 'h' => 'h12', 'hb' => 'h12', 'hB' => 'h12', 'H' => 'h23', 'K' => 'h11', 'k' => 'h24' }.freeze
+
+# "us h12 h23": the preferred hour cycle, then the others allowed.
+def hour_cycle_lines
+  supplemental('timeData').map do |region, data|
+    symbols = [data['_preferred']] + data.fetch('_allowed', '').split
+    "#{subtags(region)} #{symbols.compact.map { HOUR_CYCLES.fetch(it) }.uniq.join(' ')}"
+  end
+end
+
+WEEKDAYS = { 'mon' => 1, 'tue' => 2, 'wed' => 3, 'thu' => 4, 'fri' => 5, 'sat' => 6, 'sun' => 7 }.freeze
+
+# "firstday us 7" and "weekend us 6 7". Regions with an "-alt-" variant are
+# left out.
+def week_lines
+  week = supplemental('weekData')
+  first_days = week['firstDay'].reject { |region, _| region.include?('-') }
+  first_days.map { |region, day| "firstday #{subtags(region)} #{WEEKDAYS.fetch(day)}" } + weekend_lines(week)
+end
+
+# A region's weekend start and end, each the world's where it does not say.
+def weekend_lines(week)
+  starts = week['weekendStart']
+  ends = week['weekendEnd']
+  (starts.keys | ends.keys).map do |region|
+    days = [starts.fetch(region, starts['001']), ends.fetch(region, ends['001'])]
+    "weekend #{subtags(region)} #{days.map { WEEKDAYS.fetch(it) }.join(' ')}"
+  end
+end
+
+# "arab rtl"
+def script_direction_lines
+  directions = { 'YES' => 'rtl', 'NO' => 'ltr' }
+  fetch('cldr-core/scriptMetadata.json').fetch('scriptMetadata').filter_map do |script, data|
+    direction = directions[data['rtl']]
+    "#{script.downcase} #{direction}" if direction
+  end
+end
+
+# "us America/New_York": a zone's region is the start of its BCP 47 name
+# unless the data names another. Zones without a "/" in their name (UTC,
+# EST5EDT) and Etc/ zones are in no region.
+def time_zone_lines
+  zones = fetch('cldr-bcp47/bcp47/timezone.json').dig('keyword', 'u', 'tz')
+  zones.filter_map do |name, data|
+    zone = iana_name(data)
+    "#{subtags(data['_region'] || name[0, 2])} #{zone}" if zone&.include?('/') && !zone.start_with?('Etc/')
+  end
+end
+
+# A zone's IANA name, or nil for a deprecated one or a field of the key.
+def iana_name(data)
+  return unless data.is_a?(Hash) && data['_alias'] && !data['_deprecated']
+
+  data['_iana'] || data['_alias'].split.first
+end
+
+# The numbers.json fields of each available locale.
+def numbering_systems_by_locale
+  locales = fetch('cldr-core/availableLocales.json').dig('availableLocales', 'full')
+  locales.to_h do |locale|
+    numbers = fetch("cldr-numbers-full/main/#{locale}/numbers.json").dig('main', locale, 'numbers')
+    [locale, { default: numbers['defaultNumberingSystem'], native: numbers.dig('otherNumberingSystems', 'native') }]
+  end
+end
+
+# A field of a locale, or of its nearest parent prefix that has it.
+def inherited(systems, locale, field)
+  parts = locale.split('-')
+  parts.size.downto(1).each do |count|
+    value = systems.dig(parts.first(count).join('-'), field)
+    return value if value
+  end
+  'latn'
+end
+
+# "ar latn arab"
+def numbering_system_lines
+  systems = numbering_systems_by_locale
+  systems.keys.map do |locale|
+    list = [inherited(systems, locale, :default), inherited(systems, locale, :native)].uniq
+    "#{subtags(locale)} #{list.join(' ')}"
+  end
+end
+
 aliases = fetch('cldr-core/supplemental/aliases.json').dig('supplemental', 'metadata', 'alias')
 {
   'language-aliases.txt'    => 'languageAlias',
@@ -101,3 +218,10 @@ write('extension-value-aliases.txt', 'BCP 47 data', extension_value_aliases)
 
 write('plural-rules.txt', 'plurals.json and ordinals.json',
       plural_lines('cardinal', 'plurals.json') + plural_lines('ordinal', 'ordinals.json'))
+
+write('calendar-preferences.txt', 'calendarPreferenceData.json', calendar_lines)
+write('hour-cycles.txt', 'timeData.json', hour_cycle_lines)
+write('week-data.txt', 'weekData.json', week_lines)
+write('script-directions.txt', 'scriptMetadata.json', script_direction_lines)
+write('time-zones.txt', 'the BCP 47 time zone data', time_zone_lines)
+write('numbering-systems.txt', 'numbers.json', numbering_system_lines)

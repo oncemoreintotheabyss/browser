@@ -8,7 +8,7 @@ This file adds what is specific to this package.
 The SwiftUI views and view models of the browser's own interface: the window, its drawers (macOS) or tab bar (iOS), the address bar, the navigation buttons, the loading indicator, the menu bar commands, and the place where an engine's content goes.
 A window holds any number of tabs, and each tab is rendered by the engine chosen for it.
 It knows engines only through `EngineInterface` and must never depend on `WebKitEngine` or any other engine package.
-It decides when history, bookmarks, the session, and settings change (recording visits, saving the session, the settings view) and shows them (suggestions, the Bookmarks menu, the bookmarks and history windows or sheet); `BrowserData` stores them.
+It decides when history, bookmarks, the session, and settings change (recording visits, saving the session, the settings view) and shows them (suggestions, the Page menu, the bookmarks and history windows or sheet); `BrowserData` stores them.
 It holds no app entry point (that is `Apps/Browser`) and does not choose a store: the app hands one in.
 
 ## Contract

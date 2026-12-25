@@ -23,7 +23,7 @@ Exposed:
 - `SignInPrompts`, with `SignInRequest` and `SignInAnswer`: the proxy sign-ins waiting for the user.
   The app makes one, passes it to `BrowserModel(engines:store:homeURLOverride:sessionSaveDelay:signIns:)`, and has the engines' proxy credential provider call `ask(_:)`.
 - `AboutWindow()`: the About window scene, macOS only, which `BrowserCommands` opens from the app menu.
-- `BookmarksWindow(model:)`, `LikesWindow(model:)`, and `HistoryWindow(model:)`: the bookmarks, likes, and history window scenes, macOS only, which Show Bookmarks, Show Likes, and Show History open.
+- `BookmarksWindow(model:)`, `LikesWindow(model:)`, `ReadLaterWindow(model:)`, and `HistoryWindow(model:)`: a window scene for each list, macOS only, which Show Bookmarks, Show Likes, Show Read Later, and Show History open.
 
 Everything else is internal.
 

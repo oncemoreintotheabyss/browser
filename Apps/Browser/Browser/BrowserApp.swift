@@ -43,6 +43,7 @@ struct BrowserApp: App {
       AboutWindow()
       BookmarksWindow(model: model)
       LikesWindow(model: model)
+      ReadLaterWindow(model: model)
       HistoryWindow(model: model)
       DownloadsWindow(model: model)
     #endif

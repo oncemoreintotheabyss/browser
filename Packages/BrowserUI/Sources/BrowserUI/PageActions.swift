@@ -19,8 +19,8 @@ struct PageActions {
   /// Whether `action` can be switched: one kept for the page needs a page.
   func isAvailable(_ action: PageAction) -> Bool {
     switch action {
-    case .bookmark, .favorite, .flag, .readerMode: pageURL != nil
-    case .readLater, .saveOffline: true
+    case .bookmark, .favorite, .flag, .readLater, .readerMode: pageURL != nil
+    case .saveOffline: true
     }
   }
 
@@ -30,8 +30,9 @@ struct PageActions {
     case .favorite: pageURL.map(model.likes.contains) ?? false
     case .flag, .readerMode:
       pageURL.map { model.pageActions.isOn(action, forPageAt: $0) } ?? false
-    // Not built yet: each only switches, for as long as the window is open.
-    case .readLater, .saveOffline: window.drawers.isOn(action)
+    case .readLater: pageURL.map(model.readLater.contains) ?? false
+    // Not built yet: it only switches, for as long as the window is open.
+    case .saveOffline: window.drawers.isOn(action)
     }
   }
 
@@ -46,7 +47,8 @@ struct PageActions {
         window.selectedTab?.coverAgain()
       }
       await model.pageActions.toggle(action, forPageAt: pageURL)
-    case .readLater, .saveOffline: window.drawers.toggle(action)
+    case .readLater: await toggle(in: model.readLater)
+    case .saveOffline: window.drawers.toggle(action)
     }
   }
 

@@ -1,0 +1,1 @@
+- Added Read Later: the action keeps the page until it is taken out, and Page > Show Read Later lists the pages, newest first.

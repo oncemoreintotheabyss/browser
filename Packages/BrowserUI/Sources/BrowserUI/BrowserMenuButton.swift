@@ -1,18 +1,22 @@
 import SwiftUI
 
-/// A menu at the end of the tab bar for bookmarks, likes, history,
-/// downloads, and, on iOS, where there is no settings window, the settings.
-/// On macOS all but the settings are windows of their own; elsewhere they
-/// are sheets.
+/// A menu at the end of the tab bar for bookmarks, likes, pages to read
+/// later, history, downloads, and, on iOS, where there is no settings
+/// window, the settings. On macOS all but the settings are windows of their
+/// own; elsewhere they are sheets.
 struct BrowserMenuButton: View {
   let viewModel: BrowserWindowViewModel
 
   @Environment(\.openWindow) private var openWindow
 
   var body: some View {
-    Menu("Bookmarks, Likes, History, Downloads, and Settings", systemImage: "ellipsis.circle") {
+    Menu(
+      "Bookmarks, Likes, Read Later, History, Downloads, and Settings",
+      systemImage: "ellipsis.circle"
+    ) {
       Button("Bookmarks", systemImage: "bookmark", action: showBookmarks)
       Button("Likes", systemImage: "heart", action: showLikes)
+      Button("Read Later", systemImage: "bell", action: showReadLater)
       Button("History", systemImage: "clock", action: showHistory)
       Button("Downloads", systemImage: "arrow.down.circle", action: showDownloads)
       #if os(iOS)
@@ -54,6 +58,14 @@ struct BrowserMenuButton: View {
       openWindow(id: LikesWindow.sceneID)
     #else
       viewModel.presentedSheet = .likes
+    #endif
+  }
+
+  private func showReadLater() {
+    #if os(macOS)
+      openWindow(id: ReadLaterWindow.sceneID)
+    #else
+      viewModel.presentedSheet = .readLater
     #endif
   }
 }

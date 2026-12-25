@@ -2,10 +2,10 @@ import SwiftUI
 
 /// Something to do with the current page, in the actions drawer and the Page
 /// menu. Each is on or off; its symbol fills in when it is on.
-/// ``PageActions`` does them: Bookmark bookmarks the page, Like keeps it
-/// with the likes, Flag covers it (``PageCoverView``), and what the others do
-/// is still to come, so for now they only switch. The raw value names the
-/// action in what is saved, so it never changes.
+/// ``PageActions`` does them: Bookmark bookmarks the page, Like and Read
+/// Later keep it in lists of their own, Flag covers it (``PageCoverView``),
+/// and what the others do is still to come, so for now they only switch. The
+/// raw value names the action in what is saved, so it never changes.
 enum PageAction: String, CaseIterable, Identifiable, Sendable {
   case bookmark
   case favorite

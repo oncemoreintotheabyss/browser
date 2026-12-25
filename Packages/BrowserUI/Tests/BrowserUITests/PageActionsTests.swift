@@ -132,24 +132,42 @@ struct PageActionsTests {
   }
 
   @Test
-  func `a like is still there at the next launch`() async {
-    await actions.toggle(.favorite)
+  func `a page to read later stays when it is opened, until it is taken out`() async {
+    await actions.toggle(.readLater)
+
+    window.show(swift)
+    #expect(!actions.isOn(.readLater))
+
+    window.show(URL(string: "https://example.com/")!)
+    #expect(actions.isOn(.readLater))
+    #expect(!actions.isOn(.favorite))
+
+    await actions.toggle(.readLater)
+
+    #expect(!actions.isOn(.readLater))
+    #expect(model.readLater.pages.isEmpty)
+  }
+
+  @Test(arguments: [PageAction.favorite, .readLater])
+  func `a kept page is still there at the next launch`(action: PageAction) async {
+    await actions.toggle(action)
 
     let nextLaunch = BrowserModel(
       engines: [FakeEngine()], store: model.store, homeURLOverride: model.homeURL)
     await nextLaunch.load()
 
-    #expect(PageActions(window: nextLaunch.openWindow(), model: nextLaunch).isOn(.favorite))
+    #expect(PageActions(window: nextLaunch.openWindow(), model: nextLaunch).isOn(action))
   }
 
-  @Test
-  func `a like needs a page`() async {
+  @Test(arguments: [PageAction.favorite, .readLater])
+  func `keeping a page needs a page`(action: PageAction) async {
     window.openTab()
 
-    #expect(!actions.isAvailable(.favorite))
+    #expect(!actions.isAvailable(action))
 
-    await actions.toggle(.favorite)
+    await actions.toggle(action)
 
     #expect(model.likes.pages.isEmpty)
+    #expect(model.readLater.pages.isEmpty)
   }
 }

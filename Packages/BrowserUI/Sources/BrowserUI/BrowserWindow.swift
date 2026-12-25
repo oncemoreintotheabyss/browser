@@ -148,6 +148,7 @@ public struct BrowserWindow: View {
     case .downloads: DownloadsSheet(list: model.downloads)
     case .history: LibrarySheet(model: model, window: viewModel, section: .history)
     case .likes: LibrarySheet(model: model, window: viewModel, section: .likes)
+    case .readLater: LibrarySheet(model: model, window: viewModel, section: .readLater)
     case .settings: SettingsSheet(model: model)
     }
   }

@@ -58,7 +58,7 @@ Its fields are split at ASCII spaces, so the script stops if a symbol or pattern
 - `DecimalValue(parsing:)` reads a finite number as Number::toString writes it, sign and negative zero kept.
   `formatNumericToString(_:_:)` is FormatNumericToString under a `NumberDigitOptions` (the slots SetNumberFormatDigitOptions fills; the JavaScript side reads the options): its `formatted` digits have no sign, its `rounded` value keeps it.
 - `partitionNumberPattern(_:_:)` is PartitionNumberPattern: an `IntlMathematicalValue` (a `DecimalValue`, an infinity, or not-a-number) under `NumberFormatOptions` (data locale without extensions, numbering system, `NumberStyle`, `NumberSignDisplay`, `NumberGrouping`, and digit options) gives `NumberFormatPart`s whose `type` raw values are `formatToParts`'s.
-  `LocaleNumberFormat.of(locale:numberingSystem:)` gives a locale's data, falling back by truncation to `und`, and to the locale's `latn` data for a numbering system it has none for.
+  `LocaleNumberFormat.of(locale:numberingSystem:)` gives a locale's data, falling back by truncation to `und` (through the locale with its likely script first, where that script is not its language's: `zh-TW` through `zh-Hant`), and to the locale's `latn` data for a numbering system it has none for.
 - `NumberStyle.currency` carries `CurrencyFormatOptions`: the uppercase code, `CurrencyDisplay`, and `CurrencySign`, each enum's raw values the option's.
   The digit options are the caller's: `currencyDigits(_:)` gives the defaults SetNumberFormatDigitOptions takes.
   Its parts have the type `currency` for the code, symbol, or name.

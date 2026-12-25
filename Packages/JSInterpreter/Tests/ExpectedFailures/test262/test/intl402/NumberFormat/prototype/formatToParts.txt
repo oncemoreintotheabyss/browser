@@ -20,10 +20,6 @@ notation-compact-zh-TW.js sloppy
 notation-compact-zh-TW.js strict
 percent-en-US.js sloppy
 percent-en-US.js strict
-signDisplay-negative-zh-TW.js sloppy
-signDisplay-negative-zh-TW.js strict
-signDisplay-zh-TW.js sloppy
-signDisplay-zh-TW.js strict
 unit-de-DE.js sloppy
 unit-de-DE.js strict
 unit-en-US.js sloppy

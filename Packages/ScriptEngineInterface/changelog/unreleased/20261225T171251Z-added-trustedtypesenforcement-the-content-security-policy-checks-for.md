@@ -1,0 +1,1 @@
+- Added TrustedTypesEnforcement, the Content Security Policy checks for Trusted Types, as an optional DocumentHost seam.

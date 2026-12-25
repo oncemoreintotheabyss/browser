@@ -98,6 +98,10 @@ public final class DocumentHost {
   /// fallback base URL, and `base` elements are not read.
   public let baseURLs: (any DocumentBaseURLs)?
 
+  /// Answers the document's Content Security Policy checks for Trusted Types. Without it,
+  /// nothing requires trusted types and every policy may be created.
+  public let trustedTypes: (any TrustedTypesEnforcement)?
+
   public init(
     tree: DocumentTree = DocumentTree(),
     document: NodeID? = nil,
@@ -118,7 +122,8 @@ public final class DocumentHost {
     frames: (any FrameLoading)? = nil,
     scripts: (any ScriptElementLoading)? = nil,
     images: (any ImageDecoding)? = nil,
-    baseURLs: (any DocumentBaseURLs)? = nil
+    baseURLs: (any DocumentBaseURLs)? = nil,
+    trustedTypes: (any TrustedTypesEnforcement)? = nil
   ) {
     self.tree = tree
     self.document = document
@@ -140,6 +145,7 @@ public final class DocumentHost {
     self.scripts = scripts
     self.images = images
     self.baseURLs = baseURLs
+    self.trustedTypes = trustedTypes
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

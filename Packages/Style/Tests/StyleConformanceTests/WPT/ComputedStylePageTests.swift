@@ -163,8 +163,8 @@ struct ComputedStylePageTests {
         fetchedFolders: ConformanceRatchet.fetchedFolders))
     let cases = SelectorsPageTests.cases(results, counted: counted)
     if CSS3SelectorsTests.isVerbose {
-      for result in cases where result.outcome.isFailure {
-        print("\(path): \(result.id): \(result.outcome)")
+      for subtest in results.subtests where subtest.status != .pass {
+        print("\(path): \(subtest.name): \(subtest.message ?? "")")
       }
     }
     try row.check([path: cases.map { (name: $0.id, failed: $0.outcome.isFailure) }])

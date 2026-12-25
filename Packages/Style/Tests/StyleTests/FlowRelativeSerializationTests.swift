@@ -55,6 +55,20 @@ struct FlowRelativeSerializationTests {
         == "2px 0px")
   }
 
+  @Test func currentColorResolvesToTheColor() {
+    var style = ComputedStyle()
+    style.color = AbsoluteColor(red: 0, green: 1, blue: 0, alpha: 1)
+    style.borderTopColor = .currentColor
+    style.borderBottomColor = .absolute(AbsoluteColor(red: 0, green: 1, blue: 0, alpha: 1))
+
+    #expect(
+      ComputedValueSerialization.value(ofFlowRelative: "border-block-start-color", in: style)
+        == "rgb(0, 255, 0)")
+    #expect(
+      ComputedValueSerialization.value(ofFlowRelative: "border-block-color", in: style)
+        == "rgb(0, 255, 0)")
+  }
+
   @Test func physicalPairsHaveNoFlowRelativeValue() {
     #expect(ComputedValueSerialization.value(ofFlowRelative: "gap", in: ComputedStyle()) == nil)
   }

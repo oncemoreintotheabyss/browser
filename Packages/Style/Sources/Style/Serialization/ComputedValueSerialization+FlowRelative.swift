@@ -9,7 +9,7 @@ extension ComputedValueSerialization {
   public static func value(ofFlowRelative name: String, in style: ComputedStyle) -> String? {
     if let logical = LogicalProperty(name: name) {
       let physical = logical.physical(writingMode: style.writingMode, direction: style.direction)
-      return value(of: physical, in: style)
+      return resolvedValue(of: physical, in: style)
     }
     guard let longhands = ShorthandLonghandNames.pair(of: name) else { return nil }
     let values = longhands.compactMap { value(ofFlowRelative: $0, in: style) }

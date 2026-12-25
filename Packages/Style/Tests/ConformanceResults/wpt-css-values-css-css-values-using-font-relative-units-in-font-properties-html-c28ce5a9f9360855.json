@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 6,
+  "expectedFailures" : 5,
   "name" : "wpt css-values",
   "package" : "Style",
-  "passing" : 3,
+  "passing" : 4,
   "path" : "css/css-values/using-font-relative-units-in-font-properties.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

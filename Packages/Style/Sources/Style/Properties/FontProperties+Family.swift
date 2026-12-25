@@ -57,14 +57,15 @@ extension FontProperties {
       if let generic = GenericFontFamily(rawValue: lowercased) { return .some(.generic(generic)) }
       if unsupportedGenerics.contains(lowercased) { return .some(nil) }
     }
-    for word in words {
-      let keyword = word.lowercased()
-      if CSSWideKeyword(rawValue: keyword) != nil || keyword == "default"
-        || GenericFontFamily(rawValue: keyword) != nil || unsupportedGenerics.contains(keyword)
-      {
-        return nil
-      }
-    }
+    if words.contains(where: isReservedInFamilyName) { return nil }
     return .some(.named(words.joined(separator: " ")))
+  }
+
+  /// Whether a word cannot be part of an unquoted family name: a CSS-wide
+  /// keyword, `default`, or a generic family.
+  static func isReservedInFamilyName(_ word: String) -> Bool {
+    let keyword = word.lowercased()
+    return CSSWideKeyword(rawValue: keyword) != nil || keyword == "default"
+      || GenericFontFamily(rawValue: keyword) != nil || unsupportedGenerics.contains(keyword)
   }
 }

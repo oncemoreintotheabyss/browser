@@ -39,6 +39,7 @@ Exposed:
 - `InteractionState` (hovered, active, and focused elements, `isFocusVisible`, and the target) and its `elementStates(in:)`, the `states` to style with.
   `RuleSet.usesState(_:)`: whether any rule depends on a state, so an embedder can skip restyling when none does.
 - `ComputedValueSerialization`: computed values as CSS text, per property, and the properties that differ from their initial values.
+  `resolvedValue(of:in:)` is a longhand's value as `getComputedStyle()` gives it: `currentcolor` as the used color and a `line-height` number as its used length.
   `value(ofFlowRelative:in:)` resolves a flow-relative longhand through the physical one it maps to under the style's writing mode and direction, and a flow-relative pair shorthand (`margin-block`, `border-inline-color`) from its two longhands.
   A color is `rgb()` when it was written in a legacy syntax and `color(srgb …)` otherwise (`AbsoluteColor.isLegacy`); a color of a space beyond sRGB (`lab()`, `color(display-p3 …)`) is gamut mapped while parsing and written as `rgb()`.
 - `MathFunctionSerialization.specifiedValue(of:)`: a math function as a specified value, its calculation tree simplified (absolute lengths in pixels, what one unit can compute computed, a sum's terms of one unit added and sorted) and serialized as CSS Values 4, sections 10.10.1 and 10.13, say; nil when it is not a valid math function.
@@ -79,7 +80,7 @@ Declarations and stylesheets are covered by hand-written fixtures: `Tests/Fixtur
 
 The expected failures are listed per upstream file in `Tests/ExpectedFailures/wpt/css/selectors/old-tests/<file>.txt`, by case name.
 A case that fails without being listed fails the test, and so does a listed case that passes; `CONFORMANCE_RATCHET=tighten script/test` drops cases that now pass.
-`STYLE_WPT_VERBOSE=1` prints why each case fails.
+`STYLE_WPT_VERBOSE=1` prints why each case fails, and the message of each failing subtest of a testharness page.
 The remaining failures are `::first-line` and `::first-letter`, interaction (`:hover`, `:focus`, `:target` through `test_driver`), DOM mutation, and the CSSOM.
 
 **The `:lang()` files of `css/selectors/i18n` run the same way.** `SelectorsLangTests` parses each `css3-selectors-lang-*.html` with `DocumentParser`, styles it, and runs its script with `TestScriptEvaluator`, which reads an element's `offsetWidth` from its computed style: 0 when it makes no box, its border-box width when `width`, padding, and borders are pixel lengths, and a failure when it would need layout.

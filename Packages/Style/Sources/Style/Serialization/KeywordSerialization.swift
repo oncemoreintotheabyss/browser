@@ -15,13 +15,15 @@ enum KeywordSerialization {
     case .direction: style.direction.rawValue
     case .display: style.display.keyword ?? "\(style.display)"
     case .float: style.float.rawValue
-    case .fontFamily: style.fontFamily.map(family).joined(separator: ", ")
+    case .fontFamily: style.fontFamily.map(FontFamilySerialization.family).joined(separator: ", ")
     case .fontFeatureSettings: featureSettings(style.fontFeatureSettings)
     case .fontSize: ComputedValueSerialization.pixels(style.fontSize)
     case .fontStretch: ComputedValueSerialization.number(style.fontStretch) + "%"
     case .fontStyle: fontStyle(style.fontStyle)
     case .fontWeight: ComputedValueSerialization.number(style.fontWeight)
-    case .letterSpacing: ComputedValueSerialization.pixels(style.letterSpacing)
+    case .letterSpacing:
+      // `normal` computes to zero (CSS Text 4, section 8.2), which engines give as `normal`.
+      style.letterSpacing == 0 ? "normal" : ComputedValueSerialization.pixels(style.letterSpacing)
     case .lineBreak: style.lineBreak.rawValue
     case .lineHeight: lineHeight(style.lineHeight)
     case .listStylePosition: style.listStylePosition.rawValue
@@ -115,13 +117,6 @@ enum KeywordSerialization {
     }
   }
 
-  private static func family(_ family: FontFamily) -> String {
-    switch family {
-    case .generic(let generic): generic.rawValue
-    case .named(let name): "\"\(name)\""
-    }
-  }
-
   /// `normal`, or each tag quoted with its value, the value left out when
   /// it is 1: `"liga" 0, "ss01"`. Tags hold no quotes or backslashes to
   /// escape but the ones written, which are escaped.
@@ -138,6 +133,8 @@ enum KeywordSerialization {
     switch style {
     case .italic: "italic"
     case .normal: "normal"
+    // An oblique of no angle is `normal`, as engines give it and WPT expects.
+    case .oblique(0): "normal"
     case .oblique(let degrees): "oblique \(ComputedValueSerialization.number(degrees))deg"
     }
   }

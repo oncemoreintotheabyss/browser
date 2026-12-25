@@ -132,7 +132,10 @@ struct DateFallbackParser {
     guard let value = number() else { return false }
     let digitCount = position - start
     if skip(":") { return readTime(hour: value) }
-    if skip("/") { return readSlashedDate(month: value) }
+    if skip("/") {
+      if digitCount >= 3 || value > 31 { return readSlashedDate(year: value, digitCount) }
+      return readSlashedDate(month: value)
+    }
     if digitCount >= 4, year == nil, month == nil, skip("-") {
       return readDashedDate(year: value)
     }
@@ -172,6 +175,17 @@ struct DateFallbackParser {
     day = date
     year = position - yearStart <= 2 ? Self.twoDigitYear(yearValue) : yearValue
     return (1...12).contains(value)
+  }
+
+  /// `Y/M/D`, the year already read: one past 31 or of three digits or
+  /// more cannot be a month.
+  private mutating func readSlashedDate(year value: Double, _ digitCount: Int) -> Bool {
+    guard month == nil, year == nil, let monthValue = number(), skip("/"), let date = number()
+    else { return false }
+    year = digitCount <= 2 ? Self.twoDigitYear(value) : value
+    month = monthValue - 1
+    day = date
+    return (1...12).contains(monthValue) && (1...31).contains(date)
   }
 
   /// `Y-M-D` with a month and day of one or two digits, the year already

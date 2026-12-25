@@ -107,6 +107,8 @@ import Testing
     ("Date.parse('2024-07-15 00:00-04')", "1721016000000"),
     ("Date.parse('2024-07-15T0:00')", "NaN"),
     ("Date.parse('2024-13-15 00:00')", "NaN"),
+    ("Date.parse('2024/07/15') === Date.parse('7/15/2024')", "true"),
+    ("Date.parse('99/1/99') + Date.parse('13/13/13')", "NaN"),
     ("var d = new Date(2024, 0, 31); d.setMonth(1); d.getDate()", "2"),
     ("var d = new Date(2024, 2, 10); d.setHours(2, 30); d.getHours()", "3"),
     ("new Date(0).getYear()", "69"),

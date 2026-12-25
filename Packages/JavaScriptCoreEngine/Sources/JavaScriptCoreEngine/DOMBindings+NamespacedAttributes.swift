@@ -46,7 +46,7 @@ extension DOMBindings {
 
   /// Lets the frames, images, media, and links that watch an attribute in no namespace know
   /// that `name` changed on `element`, as `setAttribute()` and `removeAttribute()` do.
-  private func attributeChanged(_ name: String, of element: NodeID, isRemoval: Bool = false) {
+  func attributeChanged(_ name: String, of element: NodeID, isRemoval: Bool = false) {
     frameAttributeChanged(name, of: element, isRemoval: isRemoval)
     imageAttributeChanged(name, of: element)
     if !isRemoval { mediaAttributeChanged(name, of: element) }

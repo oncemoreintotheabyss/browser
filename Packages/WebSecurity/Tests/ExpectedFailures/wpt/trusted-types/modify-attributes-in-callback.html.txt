@@ -1,1 +1,2 @@
-(harness)
+Ensure setAttributeNode throws InUseAttributeError when callback assigns attributes.
+Ensure setAttributeNodeNS throws InUseAttributeError when callback assigns attributes.

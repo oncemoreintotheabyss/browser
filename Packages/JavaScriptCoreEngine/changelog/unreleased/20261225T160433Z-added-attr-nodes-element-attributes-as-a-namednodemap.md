@@ -1,0 +1,1 @@
+- Added Attr nodes, Element.attributes as a NamedNodeMap, the Element …AttributeNode… methods, and Document.createAttribute() and createAttributeNS().

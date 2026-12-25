@@ -23,6 +23,12 @@ enum TimeValue {
     modulo(year, 4) == 0 && (modulo(year, 100) != 0 || modulo(year, 400) == 0)
   }
 
+  /// The number of days in a month of a year, the month counted from 1.
+  static func daysInMonth(_ year: Double, _ month: Double) -> Double {
+    if month == 2 { return isLeapYear(year) ? 29 : 28 }
+    return [4, 6, 9, 11].contains(month) ? 30 : 31
+  }
+
   /// DayFromYear ( y ).
   static func dayFromYear(_ year: Double) -> Double {
     365 * (year - 1970) + ((year - 1969) / 4).rounded(.down)

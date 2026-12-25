@@ -117,18 +117,25 @@ struct DateFallbackParser {
       offset = sign * (hours * TimeValue.msPerHour + minutes * TimeValue.msPerMinute)
       return true
     }
+    if position - start >= 4, year == nil, month == nil, skip("-") {
+      return readDashedDate(year: sign * value)
+    }
     guard isNegative, year == nil else { return false }
     year = -value
     return true
   }
 
-  /// A time (`hh:mm`, `:ss`, `.sss`), a slashed date, a day, or a year.
+  /// A time (`hh:mm`, `:ss`, `.sss`), a slashed or dashed date, a day, or a
+  /// year.
   private mutating func readNumber() -> Bool {
     let start = position
     guard let value = number() else { return false }
     let digitCount = position - start
     if skip(":") { return readTime(hour: value) }
     if skip("/") { return readSlashedDate(month: value) }
+    if digitCount >= 4, year == nil, month == nil, skip("-") {
+      return readDashedDate(year: value)
+    }
     if day == nil && digitCount <= 2 && value >= 1 && value <= 31 {
       day = value
     } else if year == nil {
@@ -165,6 +172,22 @@ struct DateFallbackParser {
     day = date
     year = position - yearStart <= 2 ? Self.twoDigitYear(yearValue) : yearValue
     return (1...12).contains(value)
+  }
+
+  /// `Y-M-D` with a month and day of one or two digits, the year already
+  /// read: the Date Time String Format's date as browsers also read it
+  /// before a time separated by a space (`1997-3-8 1:1:1`). A day past the
+  /// month's end is rejected, as the format's own parser rejects it.
+  private mutating func readDashedDate(year value: Double) -> Bool {
+    let monthStart = position
+    guard let monthValue = number(), position - monthStart <= 2, skip("-") else { return false }
+    let dayStart = position
+    guard let date = number(), position - dayStart <= 2 else { return false }
+    year = value
+    month = monthValue - 1
+    day = date
+    guard (1...12).contains(monthValue) else { return false }
+    return date >= 1 && date <= TimeValue.daysInMonth(value, monthValue)
   }
 
   /// Years written with two digits: 00 to 49 are 2000 to 2049, 50 to 99

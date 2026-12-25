@@ -28,7 +28,8 @@ struct DateTimeStringParser {
       guard let month = digits(2), (1...12).contains(month) else { return nil }
       fields[1] = month - 1
       if skip("-") {
-        guard let date = digits(2), date >= 1, date <= daysInMonth(year, month) else { return nil }
+        guard let date = digits(2), date >= 1, date <= TimeValue.daysInMonth(year, month)
+        else { return nil }
         fields[2] = date
       }
     }
@@ -36,7 +37,11 @@ struct DateTimeStringParser {
     var offset: Double? = 0
     if skip("T") {
       guard parseTime(&fields) else { return nil }
+      let offsetStart = position
       offset = parseOffset()
+      // An offset that does not read (`-07`) is no offset, and leaves its
+      // text unread.
+      if offset == nil { position = offsetStart }
       if offset == nil && position < bytes.count { return nil }
     }
     return position == bytes.count ? Result(fields: fields, offset: offset) : nil
@@ -120,10 +125,5 @@ struct DateTimeStringParser {
   private func digitValue(_ byte: UInt8) -> Double? {
     (UInt8(ascii: "0")...UInt8(ascii: "9")).contains(byte)
       ? Double(byte - UInt8(ascii: "0")) : nil
-  }
-
-  private func daysInMonth(_ year: Double, _ month: Double) -> Double {
-    if month == 2 { return TimeValue.isLeapYear(year) ? 29 : 28 }
-    return [4, 6, 9, 11].contains(month) ? 30 : 31
   }
 }

@@ -1,0 +1,4 @@
+e.style['justify-items'] = "flow-end" should set the property value
+e.style['justify-items'] = "flow-start" should set the property value
+e.style['justify-items'] = "safe flow-start" should set the property value
+e.style['justify-items'] = "unsafe flow-end" should set the property value

@@ -85,6 +85,7 @@ public enum SpecifiedValueSerialization {
 
   private static func value(of value: SpecifiedValue) -> String? {
     switch value {
+    case .display(let display): display.keyword
     case .integer(let integer): String(integer)
     case .keyword(let keyword): keyword
     case .keywords(let keywords): keywords.joined(separator: " ")

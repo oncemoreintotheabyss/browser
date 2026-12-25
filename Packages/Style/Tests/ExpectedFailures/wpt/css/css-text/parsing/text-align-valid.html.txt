@@ -1,0 +1,1 @@
+e.style['text-align'] = "justify-all" should set the property value

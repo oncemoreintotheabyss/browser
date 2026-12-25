@@ -5,15 +5,15 @@
   "expectedFailures" : 0,
   "name" : "wpt css-position",
   "package" : "Style",
-  "passing" : 0,
+  "passing" : 50,
   "path" : "css/css-position/parsing/inset-valid.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported: most need rendering or the CSSOM" : 50
+
   },
-  "skipped" : 50,
+  "skipped" : 0,
   "spec" : "css-position-3",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 50,
   "upstreamTotal" : 50
 }

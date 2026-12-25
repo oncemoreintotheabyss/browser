@@ -114,9 +114,9 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
   private func parse(_ declaration: CSSDeclaration, value authored: String) -> [StyleDeclaration] {
     let longhands = DeclarationParser.parse(declaration)
     let name = declaration.name.hasPrefix("--") ? declaration.name : declaration.name.lowercased()
-    let serializedFont = FontSpecifiedSerialization.longhandValues(
+    let serializedComponents = ComponentSpecifiedSerialization.longhandValues(
       of: name, value: declaration.value)
-    if let serialized = serializedFont
+    if let serialized = serializedComponents
       ?? Self.serializedLonghands(
         longhands, of: declaration, name: name)
     {
@@ -163,7 +163,7 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
 
   /// Each longhand's value as `SpecifiedValueSerialization` writes it, for a declaration it
   /// can write whole: a longhand of a single token (several tokens may hold what parsing
-  /// drops, such as `safe`) or of a set of keywords, which keeps them all, or a shorthand
+  /// drops, such as `safe`) or of a set of keywords or a `display`, which keep them all, or a shorthand
   /// `SpecifiedValueSerialization` writes, without functions. Nil otherwise.
   private static func serializedLonghands(
     _ longhands: [PropertyDeclaration], of declaration: CSSDeclaration, name: String
@@ -172,7 +172,11 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
     guard !longhands.isEmpty, components.allSatisfy({ if case .token = $0 { true } else { false } })
     else { return nil }
     let isLonghand = longhands.count == 1 && longhands[0].property.name == name
-    let isKeywordSet = if case .specified(.keywords) = longhands[0].value { true } else { false }
+    let isKeywordSet =
+      switch longhands[0].value {
+      case .specified(.display), .specified(.keywords): true
+      default: false
+      }
     let isSerializableShorthand = SpecifiedValueSerialization.writesShorthand(name)
     guard (isLonghand && (components.count == 1 || isKeywordSet)) || isSerializableShorthand
     else { return nil }

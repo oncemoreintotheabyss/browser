@@ -5,15 +5,15 @@
   "expectedFailures" : 0,
   "name" : "wpt css-align",
   "package" : "Style",
-  "passing" : 0,
+  "passing" : 6,
   "path" : "css/css-align/parsing/column-gap-valid.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported: most need rendering or the CSSOM" : 6
+
   },
-  "skipped" : 6,
+  "skipped" : 0,
   "spec" : "css-align-3",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 6,
   "upstreamTotal" : 6
 }

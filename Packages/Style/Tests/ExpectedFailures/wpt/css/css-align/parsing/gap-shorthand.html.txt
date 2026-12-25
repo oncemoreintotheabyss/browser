@@ -1,2 +1,0 @@
-e.style['gap'] = "normal calc(20% + 10px)" should set column-gap
-e.style['gap'] = "normal calc(20% + 10px)" should set row-gap

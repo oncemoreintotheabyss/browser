@@ -33,6 +33,13 @@ struct SpecifiedValueSerializationTests {
     #expect(serialized("flex-basis: 7%") == ["7%"])
   }
 
+  @Test func displayIsItsShortestSpelling() {
+    #expect(serialized("display: flow") == ["block"])
+    #expect(serialized("display: inline flow-root") == ["inline-block"])
+    #expect(serialized("display: list-item block flow-root") == ["flow-root list-item"])
+    #expect(serialized("display: flow list-item inline") == ["inline list-item"])
+  }
+
   @Test func cssWideKeywordsAreThemselves() {
     #expect(serialized("flex-grow: INHERIT") == ["inherit"])
   }

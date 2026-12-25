@@ -9,7 +9,8 @@ extension SwiftPage {
     viewSize = size
     displayScale = scale
     let changed = Viewport(
-      size: Size(width: size.width / zoom, height: size.height / zoom), scale: scale * zoom)
+      size: Size(width: size.width / zoom, height: size.height / zoom), scale: scale * zoom,
+      zoom: zoom, topInset: topInset)
     guard changed != viewport else { return }
     viewport = changed
     renderAgainIfNeeded()
@@ -36,8 +37,8 @@ extension SwiftPage {
   /// what is shown or a render is already under way (whose end calls this
   /// again).
   private func renderAgainIfNeeded() {
-    guard let document, let target = viewport, renderer.shownViewport != target,
-      !renderer.isRendering
+    guard let document, let target = viewport, !renderer.isRendering,
+      !isShown(document, for: target)
     else { return }
     renderer.isRendering = true
     // Counts documents, and late stylesheets too, so a render of what has since changed is
@@ -50,5 +51,16 @@ extension SwiftPage {
       guard renderer.preparationCount == preparationCount else { return renderAgainIfNeeded() }
       show(page, for: target)
     }
+  }
+
+  /// Whether what is on screen is what `document` looks like in `target`.
+  /// Only a text file depends on the title bar, so a web page is not
+  /// rendered again for it.
+  private func isShown(_ document: PreparedDocument, for target: Viewport) -> Bool {
+    guard var shown = renderer.shownViewport else { return false }
+    if !document.loaded.isTextFile {
+      shown.topInset = target.topInset
+    }
+    return shown == target
   }
 }

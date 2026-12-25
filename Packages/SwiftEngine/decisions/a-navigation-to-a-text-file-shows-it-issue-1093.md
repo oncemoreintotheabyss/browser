@@ -2,4 +2,7 @@
 
 An attachment `Content-Disposition` is still a download, whatever the type, since it is checked before parsing; a download link still saves whatever it names.
 Everything else that is not HTML or a decodable image is a download.
-Long lines are not wrapped: the `pre` has the user agent sheet's `white-space: pre`, where Chromium and Firefox wrap them (#1263).
+Long lines wrap, as in Chromium and Firefox (#1263).
+`TextFilePlace` pads the document's `body` so the text starts below the title bar and off the sides, and still scrolls under the title bar (#3107).
+The padding is a style sheet added at render time, not part of the document: DocumentLoader knows nothing of windows, and the title bar's height can change while the file is showing.
+Rejected: starting the page scrolled up by that much, which needs a scroll position above the document's top.

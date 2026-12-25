@@ -33,8 +33,13 @@ final class SwiftPage: Page {
   /// Kept, and nothing more: this engine plays no sound or video yet.
   var isMediaSuspended = false
 
-  /// Kept, and not used yet (issue 3107).
-  var topInset = 0.0
+  /// Moves a text file's text, and no other document's (`TextFilePlace`).
+  var topInset = 0.0 {
+    didSet {
+      guard let viewSize else { return }
+      viewportDidChange(to: viewSize, scale: displayScale)
+    }
+  }
   private var storedZoom = 1.0
 
   /// The page is laid out for the view's size divided by the zoom, drawn

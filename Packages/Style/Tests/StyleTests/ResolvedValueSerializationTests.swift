@@ -14,6 +14,14 @@ struct ResolvedValueSerializationTests {
         == "rgb(0, 255, 0)")
   }
 
+  @Test func aLineHeightNumberIsItsUsedLength() {
+    var style = ComputedStyle()
+    style.fontSize = 40
+    style.lineHeight = .number(2)
+
+    #expect(ComputedValueSerialization.resolvedValue(of: .lineHeight, in: style) == "80px")
+  }
+
   @Test func otherValuesAreComputed() {
     #expect(ComputedValueSerialization.resolvedValue(of: .display, in: ComputedStyle()) == "inline")
   }

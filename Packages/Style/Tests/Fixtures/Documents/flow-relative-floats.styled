@@ -1,0 +1,21 @@
+html
+  display: block;
+  head
+    display: none;
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    div
+      clear: right;
+      display: block;
+      float: left;
+    "\n"
+    div
+      clear: left;
+      direction: rtl;
+      display: block;
+      float: right;
+    "\n"

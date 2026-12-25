@@ -5,7 +5,31 @@ extension StyleComputer {
   func adjust(_ style: inout ComputedStyle, cascaded: [StyleProperty: DeclaredValue]) {
     adjustBorderWidths(&style, cascaded: cascaded)
     adjustOverflow(&style)
+    adjustFlowRelativeFloats(&style, cascaded: cascaded)
     adjustDisplay(&style)
+  }
+
+  /// `float` and `clear`'s `inline-start` and `inline-end` (CSS Logical Properties 1,
+  /// section 2.1) are `left` or `right` by the element's own `direction`, known once every
+  /// property is computed. `StyleOutput` has only the physical sides.
+  private func adjustFlowRelativeFloats(
+    _ style: inout ComputedStyle,
+    cascaded: [StyleProperty: DeclaredValue]
+  ) {
+    let isLeftToRight = style.direction == .leftToRight
+    func physical(_ property: StyleProperty) -> String? {
+      switch cascaded[property] {
+      case .specified(.keyword("inline-start"))?: isLeftToRight ? "left" : "right"
+      case .specified(.keyword("inline-end"))?: isLeftToRight ? "right" : "left"
+      default: nil
+      }
+    }
+    if let side = physical(.float), let value = FloatSide(rawValue: side) {
+      style.update(\.float, to: value)
+    }
+    if let side = physical(.clear), let value = Clear(rawValue: side) {
+      style.update(\.clear, to: value)
+    }
   }
 
   /// A border width is `medium` until something sets it, and 0 when its

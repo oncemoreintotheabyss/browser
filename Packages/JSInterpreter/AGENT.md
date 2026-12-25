@@ -57,7 +57,7 @@ What exists:
   The await dictionary proposal's `allKeyed` and `allSettledKeyed` share `all`'s and `allSettled`'s record and element functions, with the keys in a slot of the record.
 - `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
 - `Intl` in `Builtins/Intl/`, on the Intl package's algorithms: the namespace with @@toStringTag, CanonicalizeLocaleList, and `getCanonicalLocales`.
-  `Intl.Locale` with its options, every accessor of the prototype (`firstDayOfWeek` and `variants` included), `maximize`, `minimize`, and `toString`; not yet the info methods (`getCalendars`, `getWeekInfo`, and their relatives).
+  `Intl.Locale` with its options, every accessor of the prototype (`firstDayOfWeek` and `variants` included), `maximize`, `minimize`, and `toString`, and the Intl Locale Info methods (`getCalendars`, `getCollations`, `getHourCycles`, `getNumberingSystems`, `getTimeZones`, `getTextInfo`, `getWeekInfo`) over the Intl package's `LocaleInfo`.
   A Locale keeps only its canonical tag in a slot; its other slots are read from the tag's keywords.
 - `eval` as indirect eval (#867), through JSBytecode's `compileIndirectEval`: a construct the compiler does not support yet throws an `Error`, never a SyntaxError.
 - Direct eval: a `directEval` instruction whose callee is the realm's %eval% compiles its argument with JSBytecode's `compileDirectEval` against the instruction's site, and runs it as an arrow function made at the call would, with the caller's `this`, `new.target`, home object, and innermost environment.

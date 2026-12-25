@@ -10,6 +10,7 @@ extension JSRuntime {
     context.realm.intrinsics[.intlLocalePrototype] = prototype
     defineConstructor("Locale", 1, prototype: prototype, context, on: intl, Self.localeConstructor)
     installLocaleAccessors(prototype, context)
+    installLocaleInfoMethods(prototype, context)
     defineMethod(prototype, "maximize", 0, context, Self.localeMaximize)
     defineMethod(prototype, "minimize", 0, context, Self.localeMinimize)
     defineMethod(prototype, "toString", 0, context, Self.localeToString)

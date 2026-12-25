@@ -117,7 +117,19 @@ enum BackgroundGrammar {
   /// The longest run of up to four parts that is a position wins, since a
   /// position may be followed by other values of the layer.
   static func position(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
-    for count in stride(from: 4, through: 1, by: -1) {
+    position(&cursor, partCounts: [4, 3, 2, 1])
+  }
+
+  /// `<position>` (CSS Values 4, section 9.1), which a gradient's `at` takes: a
+  /// `<bg-position>` without the three-part form.
+  static func gradientPosition(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
+    position(&cursor, partCounts: [4, 2, 1])
+  }
+
+  private static func position(_ cursor: inout ValueCursor, partCounts: [Int])
+    -> BackgroundLayerValue?
+  {
+    for count in partCounts {
       var trial = cursor
       var parts: [PositionPart] = []
       while parts.count < count, let part = trial.attempt(PositionPart.parse) {

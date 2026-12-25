@@ -159,13 +159,13 @@ enum GradientGrammar {
   /// `at <position>`, or nil when there is no `at`.
   private static func at(_ cursor: inout ValueCursor) -> SpecifiedPosition? {
     guard cursor.consumeKeyword("at"),
-      case .position(let horizontal, let vertical)? = BackgroundGrammar.position(&cursor)
+      case .position(let horizontal, let vertical)? = BackgroundGrammar.gradientPosition(&cursor)
     else { return nil }
     return SpecifiedPosition(horizontal: horizontal, vertical: vertical)
   }
 
-  /// `<color-stop-list>`: at least two stops, each `<color>
-  /// <length-percentage>{0,2}`, with optional hints between them.
+  /// `<color-stop-list>`: one or more stops (CSS Images 4, section 3.5; one is a solid color),
+  /// each `<color> <length-percentage>{0,2}`, with optional hints between them.
   private static func colorStops(_ cursor: inout ValueCursor) -> [SpecifiedColorStop]? {
     var stops: [SpecifiedColorStop] = []
     while true {
@@ -184,7 +184,7 @@ enum GradientGrammar {
       }
       guard cursor.consumeComma() else { break }
     }
-    return stops.count >= 2 ? stops : nil
+    return stops
   }
 
   /// An interpolation hint: a lone `<length-percentage>` followed by a
@@ -215,7 +215,7 @@ enum GradientGrammar {
       }
       guard cursor.consumeComma() else { break }
     }
-    return stops.count >= 2 ? stops : nil
+    return stops
   }
 
   private static func angularHint(_ cursor: inout ValueCursor) -> Bool? {

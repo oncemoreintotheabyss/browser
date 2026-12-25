@@ -7,7 +7,7 @@
   .d { background-image: linear-gradient(to left, red, 30%, blue); }
   .e { background-image: repeating-linear-gradient(0.25turn, red 0 10px, blue 10px 20px); }
   .f { background-image: radial-gradient(red, blue); }
-  .g { background-image: radial-gradient(circle 20px at left 10px top, red, blue); }
+  .g { background-image: radial-gradient(circle 20px at left 10px top 5%, red, blue); }
   .h { background-image: radial-gradient(10px 50%, red, blue); }
   .i { background-image: radial-gradient(circle 50%, red, blue); }
   .j { background-image: conic-gradient(from 90deg at 25% 75%, red, blue 50%, green 270deg); }
@@ -21,10 +21,10 @@
 <div class="d" title="linear-gradient(270deg, red, blue): the hint is dropped"></div>
 <div class="e" title="repeating-linear-gradient(90deg, red 0px, red 10px, blue 10px, blue 20px)"></div>
 <div class="f" title="radial-gradient(ellipse farthest-corner at 50% 50%, red, blue)"></div>
-<div class="g" title="radial-gradient(circle 20px at 10px 0%, red, blue)"></div>
+<div class="g" title="radial-gradient(circle 20px at 10px 5%, red, blue)"></div>
 <div class="h" title="radial-gradient(ellipse 10px 50% at 50% 50%, red, blue)"></div>
 <div class="i" title="none: a circle's radius cannot be a percentage"></div>
 <div class="j" title="conic-gradient(from 90deg at 25% 75%, red, blue 180deg, green 270deg)"></div>
-<div class="k" title="none: one stop is not enough"></div>
+<div class="k" title="linear-gradient(red): one stop is a solid color, in CSS Images 4"></div>
 <div class="l" title="a gradient, with red as the color"></div>
 <div class="m" title="radial-gradient(ellipse 20px 30px at 50% 50%, red, blue 10px)"></div>

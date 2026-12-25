@@ -44,16 +44,16 @@ extension JSRuntime {
     return .string(runtime.heap.makeString(text))
   }
 
-  /// Number.prototype.toLocaleString ( ): without ECMA-402, the same as
-  /// `toString()`.
+  /// Number.prototype.toLocaleString ( [ locales [ , options ] ] ), as
+  /// ECMA-402 replaces it: through Intl.NumberFormat.
   ///
-  /// ECMA-262 section 21.1.3.4: <https://tc39.es/ecma262/#sec-number.prototype.tolocalestring>
+  /// ECMA-402 section 21.1.1: <https://tc39.es/ecma402/#sup-number.prototype.tolocalestring>
   static func numberPrototypeToLocaleString(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow)
     -> JSValue
   {
     let number = try runtime.thisNumberValue(call.this, "Number.prototype.toLocaleString")
-    return .string(runtime.heap.makeString(JSNumerics.numberToString(number)))
+    return try runtime.localeString(of: .number(number), call)
   }
 
   /// Number.prototype.toPrecision ( precision ).

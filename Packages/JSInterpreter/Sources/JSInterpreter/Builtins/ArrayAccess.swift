@@ -117,7 +117,10 @@ extension JSRuntime {
     return runtime.stringValue(units)
   }
 
-  /// Array.prototype.toLocaleString ( [ reserved1 [ , reserved2 ] ] ).
+  /// Array.prototype.toLocaleString ( [ locales [ , options ] ] ), as
+  /// ECMA-402 replaces it: each element's `toLocaleString` gets both.
+  ///
+  /// ECMA-402 section 21.3.1: <https://tc39.es/ecma402/#sup-array.prototype.tolocalestring>
   static func arrayToLocaleString(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
     -> JSValue
   {
@@ -131,7 +134,9 @@ extension JSRuntime {
       let element = try runtime.element(object, index)
       guard !element.isNullish else { continue }
       let method = try runtime.getValue(element, runtime.heap.propertyKey("toLocaleString"))
-      units += try runtime.stringUnits(runtime.callFunction(method, this: element, arguments: []))
+      let localesAndOptions = [runtime.argument(call, 0), runtime.argument(call, 1)]
+      units += try runtime.stringUnits(
+        runtime.callFunction(method, this: element, arguments: localesAndOptions))
     }
     return runtime.stringValue(units)
   }

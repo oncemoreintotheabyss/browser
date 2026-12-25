@@ -1,4 +1,0 @@
-returns-same-results-as-NumberFormat.js sloppy
-returns-same-results-as-NumberFormat.js strict
-throws-same-exceptions-as-NumberFormat.js sloppy
-throws-same-exceptions-as-NumberFormat.js strict

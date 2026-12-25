@@ -1,2 +1,0 @@
-invoke-element-tolocalestring.js sloppy
-invoke-element-tolocalestring.js strict

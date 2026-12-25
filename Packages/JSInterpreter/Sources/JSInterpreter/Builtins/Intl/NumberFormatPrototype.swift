@@ -35,6 +35,16 @@ extension JSRuntime {
     return .string(runtime.heap.makeString(parts.map(\.value).joined()))
   }
 
+  /// A Number's or a BigInt's `toLocaleString`: the value formatted by a
+  /// NumberFormat made with the call's locales and options.
+  ///
+  /// ECMA-402 section 21.1.1: <https://tc39.es/ecma402/#sup-number.prototype.tolocalestring>
+  mutating func localeString(of value: JSValue, _ call: HostCall) throws(JSThrow) -> JSValue {
+    let record = try initializeNumberFormat(locales: argument(call, 0), options: argument(call, 1))
+    let parts = partitionNumberPattern(try toIntlMathematicalValue(value), record.formatOptions)
+    return .string(heap.makeString(parts.map(\.value).joined()))
+  }
+
   /// Intl.NumberFormat.prototype.formatToParts ( value ).
   ///
   /// ECMA-402 section 16.3.4: <https://tc39.es/ecma402/#sec-intl.numberformat.prototype.formattoparts>

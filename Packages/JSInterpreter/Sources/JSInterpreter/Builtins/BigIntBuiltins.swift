@@ -60,15 +60,18 @@ extension JSRuntime {
     return .bigInt(runtime.heap.makeBigInt(result))
   }
 
-  /// BigInt.prototype.toLocaleString ( ): without ECMA-402, the same as
-  /// `toString()`.
+  /// BigInt.prototype.toLocaleString ( [ locales [ , options ] ] ), as
+  /// ECMA-402 replaces it: through Intl.NumberFormat.
   ///
-  /// ECMA-262 section 21.2.3.2: <https://tc39.es/ecma262/#sec-bigint.prototype.tolocalestring>
+  /// ECMA-402 section 21.2.1: <https://tc39.es/ecma402/#sup-bigint.prototype.tolocalestring>
   static func bigIntToLocaleString(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
     -> JSValue
   {
     let value = try runtime.thisBigIntValue(call.this, "BigInt.prototype.toLocaleString")
-    return .string(runtime.heap.makeString(bigIntToString(value)))
+    let scope = runtime.heap.openRootScope()
+    defer { runtime.heap.closeRootScope(scope) }
+    let bigInt = runtime.heap.root(.bigInt(runtime.heap.makeBigInt(value)))
+    return try runtime.localeString(of: runtime.heap[bigInt], call)
   }
 
   /// BigInt.prototype.toString ( [ radix ] ).

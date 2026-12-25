@@ -101,7 +101,9 @@ extension JSRuntime {
     return runtime.stringValue(units)
   }
 
-  /// %TypedArray%.prototype.toLocaleString ( [ reserved1 [ , reserved2 ] ] ).
+  /// %TypedArray%.prototype.toLocaleString ( [ locales [ , options ] ] ),
+  /// with ECMA-402's Array.prototype.toLocaleString's steps: each element's
+  /// `toLocaleString` gets both.
   ///
   /// ECMA-262 section 23.2.3.32: <https://tc39.es/ecma262/#sec-%typedarray%.prototype.tolocalestring>
   static func typedArrayToLocaleString(_ runtime: inout JSRuntime, _ call: HostCall)
@@ -116,7 +118,9 @@ extension JSRuntime {
       let element = runtime.typedArrayElement(typedArray, index)
       guard !element.isNullish else { continue }
       let method = try runtime.getValue(element, runtime.heap.propertyKey("toLocaleString"))
-      units += try runtime.stringUnits(runtime.callFunction(method, this: element, arguments: []))
+      let localesAndOptions = [runtime.argument(call, 0), runtime.argument(call, 1)]
+      units += try runtime.stringUnits(
+        runtime.callFunction(method, this: element, arguments: localesAndOptions))
     }
     return runtime.stringValue(units)
   }

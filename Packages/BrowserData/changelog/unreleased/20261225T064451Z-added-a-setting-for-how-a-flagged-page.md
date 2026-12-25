@@ -1,0 +1,1 @@
+- Added a setting for how a flagged page is hidden: blurred, pixelated, or opaque.

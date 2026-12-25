@@ -4,6 +4,7 @@ public import Foundation
 public struct BrowserSettings: Codable, Equatable, Sendable {
   private enum CodingKeys: String, CodingKey {
     case drawers
+    case flaggedPageCover
     case homeURL
     case restoresLastSession
     case searchProvider
@@ -22,21 +23,27 @@ public struct BrowserSettings: Codable, Equatable, Sendable {
   /// What the browser window's drawers offer and how they are drawn.
   public var drawers: DrawerSettings
 
+  /// How a flagged page is hidden.
+  public var flaggedPageCover: FlaggedPageCover
+
   /// - Parameters:
   ///   - homeURL: Defaults to `https://example.com/`.
   ///   - searchProvider: Defaults to ``SearchProvider/duckDuckGo``.
   ///   - restoresLastSession: Defaults to `true`.
   ///   - drawers: Defaults to everything shown, in color.
+  ///   - flaggedPageCover: Defaults to ``FlaggedPageCover/blur``.
   public init(
     homeURL: URL? = URL(string: "https://example.com/"),
     searchProvider: SearchProvider = .duckDuckGo,
     restoresLastSession: Bool = true,
-    drawers: DrawerSettings = DrawerSettings()
+    drawers: DrawerSettings = DrawerSettings(),
+    flaggedPageCover: FlaggedPageCover = .blur
   ) {
     self.homeURL = homeURL
     self.searchProvider = searchProvider
     self.restoresLastSession = restoresLastSession
     self.drawers = drawers
+    self.flaggedPageCover = flaggedPageCover
   }
 
   /// Reads settings saved by any version: a setting missing from what was
@@ -55,6 +62,9 @@ public struct BrowserSettings: Codable, Equatable, Sendable {
       ?? defaults.restoresLastSession
     drawers =
       try container.decodeIfPresent(DrawerSettings.self, forKey: .drawers) ?? defaults.drawers
+    flaggedPageCover =
+      try container.decodeIfPresent(FlaggedPageCover.self, forKey: .flaggedPageCover)
+      ?? defaults.flaggedPageCover
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -63,5 +73,6 @@ public struct BrowserSettings: Codable, Equatable, Sendable {
     try container.encode(searchProvider, forKey: .searchProvider)
     try container.encode(restoresLastSession, forKey: .restoresLastSession)
     try container.encode(drawers, forKey: .drawers)
+    try container.encode(flaggedPageCover, forKey: .flaggedPageCover)
   }
 }

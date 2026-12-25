@@ -48,12 +48,28 @@ struct WPTRow: Sendable {
       .union(ComputedStylePageTests.files(in: "css/css-contain"))
   }
 
+  /// The property files of `css/css-display`, which check what Style parses and computes.
+  /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
+  static let displayParsing = WPTRow(
+    name: "wpt css-display", directory: "css/css-display/parsing", spec: "css-display-3"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-display/parsing")
+  }
+
   /// The property files of `css/css-flexbox`, which check what Style parses and computes.
   /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
   static let flexboxParsing = WPTRow(
     name: "wpt css-flexbox", directory: "css/css-flexbox/parsing", spec: "css-flexbox-1"
   ) {
     ComputedStylePageTests.files(in: "css/css-flexbox/parsing")
+  }
+
+  /// The property files of `css/css-align`, which check what Style parses and computes.
+  /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
+  static let alignParsing = WPTRow(
+    name: "wpt css-align", directory: "css/css-align/parsing", spec: "css-align-3"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-align/parsing")
   }
 
   /// The property files of `css/css-box`, which check what Style parses and computes.
@@ -70,6 +86,22 @@ struct WPTRow: Sendable {
     name: "wpt css-sizing", directory: "css/css-sizing/parsing", spec: "css-sizing-3"
   ) {
     ComputedStylePageTests.files(in: "css/css-sizing/parsing")
+  }
+
+  /// The property files of `css/css-overflow`, which check what Style parses and computes.
+  /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
+  static let overflowParsing = WPTRow(
+    name: "wpt css-overflow", directory: "css/css-overflow/parsing", spec: "css-overflow-3"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-overflow/parsing")
+  }
+
+  /// The property files of `css/css-position`, which check what Style parses and computes.
+  /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
+  static let positionParsing = WPTRow(
+    name: "wpt css-position", directory: "css/css-position/parsing", spec: "css-position-3"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-position/parsing")
   }
 
   static let selectors = WPTRow(
@@ -123,11 +155,15 @@ struct WPTRow: Sendable {
   }
 
   static let all: [WPTRow] = [
+    alignParsing,
     boxParsing,
     cascade,
     color,
     contain,
+    displayParsing,
     flexboxParsing,
+    overflowParsing,
+    positionParsing,
     selectors,
     selectorsInvalidation,
     selectorsLang,

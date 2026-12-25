@@ -1,0 +1,3 @@
+e.style['justify-self'] = "legacy center" should not set the property value
+e.style['justify-self'] = "legacy left" should not set the property value
+e.style['justify-self'] = "legacy" should not set the property value

@@ -19,21 +19,50 @@ struct TabsDrawer: View {
           .padding(.horizontal, 4)
           .padding(.vertical, 6)
       }
-      ScrollView {
-        VStack(spacing: drawers.tabsLayout.spacing) {
-          ForEach(window.tabs) { tab in
-            cell(for: tab, layout: drawers.tabsLayout)
+      ScrollViewReader { scroller in
+        tabs
+          .onAppear { showSelectedTab(with: scroller) }
+          .onChange(of: window.selectedTab?.id) {
+            withAnimation(.spring(duration: 0.2)) { showSelectedTab(with: scroller) }
           }
-          .reorderable()
-        }
-        .reorderContainer(for: BrowserTabViewModel.self, move: move)
-        .padding(8)
+          .onChange(of: drawers.tabsLayout) {
+            // In a task, so that it comes after the tabs have moved.
+            Task { showSelectedTab(with: scroller) }
+          }
       }
-      .scrollIndicators(.never)
     }
     .onChange(of: layouts, initial: true) {
       drawers.keepLayout(in: layouts)
     }
+  }
+
+  private var tabs: some View {
+    let layout = window.drawers.tabsLayout
+    return ScrollView {
+      VStack(spacing: layout.spacing) {
+        ForEach(window.tabs) { tab in
+          cell(for: tab, layout: layout)
+        }
+        .reorderable()
+      }
+      .reorderContainer(for: BrowserTabViewModel.self, move: move)
+      .padding(.horizontal, 8)
+    }
+    .scrollIndicators(.never)
+    // Margins rather than padding, since a tab scrolled to stays inside
+    // them. The bottom one is clear of the drawer's toggle, which floats
+    // over that corner.
+    .contentMargins(.top, 8, for: .scrollContent)
+    .contentMargins(
+      .bottom, WindowDrawers.toggleSize + WindowDrawers.margin + 8, for: .scrollContent)
+  }
+
+  /// Scrolls as little as shows the whole of the selected tab, which is not
+  /// at all when it is in view.
+  private func showSelectedTab(with scroller: ScrollViewProxy) {
+    guard let id = window.selectedTab?.id else { return }
+
+    scroller.scrollTo(id)
   }
 
   /// Moves the tab that was dragged to where it was dropped.

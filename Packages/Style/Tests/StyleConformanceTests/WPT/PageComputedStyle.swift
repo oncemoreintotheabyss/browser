@@ -35,10 +35,7 @@ struct PageComputedStyle: ComputedStyleReading {
       return ComputedValueSerialization.value(ofShorthand: property, in: style)
         ?? ComputedValueSerialization.value(ofFlowRelative: property, in: style) ?? ""
     }
-    let value = ComputedValueSerialization.value(of: name, in: style)
-    // The resolved value of a color property is its used value (CSSOM, section 9).
-    guard value == "currentcolor" else { return value }
-    return ComputedValueSerialization.value(of: .color, in: style)
+    return ComputedValueSerialization.resolvedValue(of: name, in: style)
   }
 
   private func style(of element: NodeID, pseudoElement: String?, in dom: DOMTree)

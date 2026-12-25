@@ -1,0 +1,5 @@
+Property grid-column-gap value '40%'
+Property grid-column-gap value 'calc(10px + 0.5em)'
+Property grid-column-gap value 'calc(10px - 0.5em)'
+Property grid-column-gap value 'calc(50% + 60px)'
+Property grid-column-gap value 'normal'

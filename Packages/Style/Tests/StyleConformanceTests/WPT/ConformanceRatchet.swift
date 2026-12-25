@@ -18,11 +18,15 @@ enum ConformanceRatchet {
   /// shared cache. Keep it the same as the bootstrap's list.
   static let fetchedFolders = [
     "common",
+    "css/css-align/parsing",
+    "css/css-box/parsing",
     "css/css-cascade",
     "css/css-color",
     "css/css-contain",
-    "css/css-box/parsing",
+    "css/css-display/parsing",
     "css/css-flexbox/parsing",
+    "css/css-overflow/parsing",
+    "css/css-position/parsing",
     "css/css-sizing/parsing",
     "css/css-values",
     "css/selectors",

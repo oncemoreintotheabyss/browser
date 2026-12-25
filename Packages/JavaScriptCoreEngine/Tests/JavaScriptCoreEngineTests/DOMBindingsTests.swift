@@ -19,6 +19,7 @@ final class DocumentPage {
     forms: (any FormEntryEncoding)? = nil,
     mimeTypes: (any MIMETypeParsing)? = nil, encodings: (any TextEncodings)? = PageEncodings(),
     base64: (any Base64Encoding)? = nil, cookieStore: (any CookieStoreAccess)? = nil,
+    documentCookies: (any DocumentCookieAccess)? = nil,
     styleDeclarations: (any StyleDeclarationParsing)? = nil,
     frames: (any FrameLoading)? = nil, url: String = "about:blank",
     scripts: (any ScriptElementLoading)? = nil, images: (any ImageDecoding)? = nil
@@ -31,7 +32,8 @@ final class DocumentPage {
       computedStyle: AttributeComputedStyle(), timers: timers, headerRules: headerRules,
       urls: urls, urlPatterns: urlPatterns, fetcher: fetcher, forms: forms, mimeTypes: mimeTypes,
       encodings: encodings, base64: base64, cookieStore: cookieStore,
-      styleDeclarations: styleDeclarations, frames: frames, scripts: scripts, images: images)
+      documentCookies: documentCookies, styleDeclarations: styleDeclarations, frames: frames,
+      scripts: scripts, images: images)
     realm = JavaScriptCoreEngine().makeWindowRealm(
       console: { [unowned self] in self.messages.append($0.text) }, document: host)
   }

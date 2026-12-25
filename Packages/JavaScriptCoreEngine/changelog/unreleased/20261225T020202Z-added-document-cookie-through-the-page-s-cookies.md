@@ -1,0 +1,1 @@
+- Added document.cookie, through the page's cookies.

@@ -21,7 +21,9 @@ enum KeywordSerialization {
     case .fontStretch: ComputedValueSerialization.number(style.fontStretch) + "%"
     case .fontStyle: fontStyle(style.fontStyle)
     case .fontWeight: ComputedValueSerialization.number(style.fontWeight)
-    case .letterSpacing: ComputedValueSerialization.pixels(style.letterSpacing)
+    case .letterSpacing:
+      // `normal` computes to zero (CSS Text 4, section 8.2), which engines give as `normal`.
+      style.letterSpacing == 0 ? "normal" : ComputedValueSerialization.pixels(style.letterSpacing)
     case .lineBreak: style.lineBreak.rawValue
     case .lineHeight: lineHeight(style.lineHeight)
     case .listStylePosition: style.listStylePosition.rawValue

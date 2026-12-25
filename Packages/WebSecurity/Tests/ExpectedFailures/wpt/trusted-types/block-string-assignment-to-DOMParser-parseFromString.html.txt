@@ -1,5 +1,3 @@
 'document.innerText = null' assigned via default policy does not throw
-'document.innerText = null' throws
 'document.innerText = string' assigned via default policy (successful HTML transformation).
-`document.innerText = string` throws.
 document.innerText assigned via policy (successful HTML transformation).

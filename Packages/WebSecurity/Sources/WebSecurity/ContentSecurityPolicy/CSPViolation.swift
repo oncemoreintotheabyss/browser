@@ -13,6 +13,11 @@ public struct CSPViolation: Sendable, Hashable {
     case inline
     case eval
     case wasmEval
+    /// A Trusted Types policy whose creation `trusted-types` does not allow.
+    case trustedTypesPolicy
+    /// A string given to an injection sink that `require-trusted-types-for` needs a trusted
+    /// type for.
+    case trustedTypesSink
     case url(WebURL)
   }
 

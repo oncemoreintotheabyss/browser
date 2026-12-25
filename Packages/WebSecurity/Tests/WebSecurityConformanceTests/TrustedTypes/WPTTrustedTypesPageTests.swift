@@ -6,12 +6,14 @@ import WPTTestharness
 
 /// Web-platform-tests' `trusted-types` files, run whole as a browser would: through
 /// `WPTTestharness`, in JavaScriptCore with its Trusted Types bindings, judged by upstream's
-/// `testharness.js`.
+/// `testharness.js`, the bindings enforcing this package's Trusted Types checks over the
+/// page's Content Security Policies (`PageTrustedTypes`): its `<meta>` elements' and its
+/// `.headers` file's.
 ///
-/// Nothing is served, so a page's response headers and a test server's handlers are missing,
-/// and the page does not enforce the Content Security Policy it declares: those subtests fail
-/// and are on the expected-failure lists. A subtest the page does not register is skipped, and
-/// the harness's own case is added when it did not complete cleanly.
+/// Nothing is served, so a test server's handlers, `.sub` substitutions in headers, and
+/// reports are missing: those subtests fail and are on the expected-failure lists. A subtest
+/// the page does not register is skipped, and the harness's own case is added when it did
+/// not complete cleanly.
 @Suite struct WPTTrustedTypesPageTests {
   static let directory = "trusted-types"
 
@@ -40,9 +42,11 @@ import WPTTestharness
     let suiteFolder = WPTNotRunYetTests.suiteFolder
     let origin = path.contains(".https.") ? TestharnessPage.secureOrigin : TestharnessPage.origin
     let page = TestharnessPage(path: path, root: suiteFolder, origin: origin)
+    let headers = suiteFolder.appending(path: path + ".headers")
     let results = try page.run(
       engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
-      computedStyle: NoPageComputedStyle(), urls: PageURLs())
+      computedStyle: NoPageComputedStyle(), urls: PageURLs(),
+      trustedTypes: PageTrustedTypes(headersFile: headers))
     let file = WPTTestFile(
       path: path, suiteFolder: suiteFolder, fetchedFolders: WPTNotRunYetTests.fetchedFolders)
     let counted = try WPTSubtestCounter().count(file)

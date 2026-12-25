@@ -1,8 +1,0 @@
-setAttributeNode runs Trusted Types check before inuse checks
-setAttributeNode runs Trusted Types check before same attribute early return
-setAttributeNodeNS runs Trusted Types check before inuse checks
-setAttributeNodeNS runs Trusted Types check before same attribute early return
-setNamedItem runs Trusted Types check before inuse checks
-setNamedItem runs Trusted Types check before same attribute early return
-setNamedItemNS runs Trusted Types check before inuse checks
-setNamedItemNS runs Trusted Types check before same attribute early return

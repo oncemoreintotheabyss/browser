@@ -1,2 +1,0 @@
-Default Trusted Types policy in a sandboxed page with allow-scripts.
-window.trustedTypes.createPolicy() in a sandboxed page with allow-scripts.

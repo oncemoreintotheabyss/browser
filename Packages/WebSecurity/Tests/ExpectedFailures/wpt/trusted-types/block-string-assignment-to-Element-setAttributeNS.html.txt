@@ -1,1 +1,0 @@
-Blocking non-TrustedScriptURL assignment to <svg:script xlink:href=...> works

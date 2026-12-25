@@ -1,4 +1,0 @@
-Getting response, then response
-Getting response, then responseXML
-Getting responseXML, then response
-Getting responseXML, then responseXML

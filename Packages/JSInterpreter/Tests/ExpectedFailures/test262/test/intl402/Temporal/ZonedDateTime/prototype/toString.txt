@@ -14,5 +14,3 @@ options-combinations.js sloppy
 options-combinations.js strict
 options-undefined.js sloppy
 options-undefined.js strict
-timezone.js sloppy
-timezone.js strict

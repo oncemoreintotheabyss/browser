@@ -35,6 +35,33 @@ struct ComponentSpecifiedSerializationTests {
     #expect(serialized("box-shadow: NONE") == ["none"])
   }
 
+  @Test func countersLeftWithoutAValueGetTheirDefault() {
+    #expect(serialized("counter-increment: first -1 second") == ["first -1 second 1"])
+    #expect(
+      serialized("counter-reset: chapter reversed(chapter)") == ["chapter 0 reversed(chapter)"])
+    #expect(serialized("counter-set: none") == ["none"])
+  }
+
+  @Test func backgroundPositionsAreHorizontalThenVertical() {
+    #expect(serialized("background-position: top 17px right 18px") == ["right 18px top 17px"])
+    #expect(serialized("background-position: bottom") == ["center bottom"])
+    #expect(serialized("background-position: left") == ["left center"])
+    #expect(serialized("background-position: center right 7%") == ["right 7% center"])
+    #expect(serialized("background-position: 5% top, 0 1px") == ["5% top, 0px 1px"])
+  }
+
+  @Test func backgroundSizesWriteAutoOnceItIsImplied() {
+    #expect(serialized("background-size: 1px") == ["1px auto"])
+    #expect(serialized("background-size: auto auto, cover") == ["auto, cover"])
+    #expect(serialized("background-size: auto 4%") == ["auto 4%"])
+  }
+
+  @Test func backgroundRepeatsAreTheirShortestForm() {
+    #expect(serialized("background-repeat: round round") == ["round"])
+    #expect(serialized("background-repeat: repeat no-repeat") == ["repeat-x"])
+    #expect(serialized("background-repeat: space repeat, repeat-y") == ["space repeat, repeat-y"])
+  }
+
   @Test func aValueWithAFunctionThisCannotWriteHasNoSerialization() {
     #expect(serialized("width: fit-content(10%)") == nil)
   }

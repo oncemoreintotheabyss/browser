@@ -24,7 +24,7 @@ public enum ComponentSpecifiedSerialization {
       DeclarationParser.parseValue(value, as: definition) != nil
     else { return nil }
     let components = value.filter { !$0.isWhitespace }
-    if let layered = layeredValue(of: name, components) { return [layered] }
+    if let whole = wholeValue(of: name, components) { return [whole] }
     if let names = ShorthandLonghandNames.sides(of: name) ?? ShorthandLonghandNames.pair(of: name) {
       return sideValues(names, components)
     }
@@ -32,9 +32,16 @@ public enum ComponentSpecifiedSerialization {
     return longhandComponent(components[0], of: name).map { [$0] }
   }
 
-  private static func layeredValue(of name: String, _ components: [CSSComponentValue]) -> String? {
+  /// A longhand whose value is a list, written whole.
+  private static func wholeValue(of name: String, _ components: [CSSComponentValue]) -> String? {
     switch name {
+    case "background-position", "background-repeat", "background-size":
+      BackgroundSpecifiedSerialization.value(of: name, components)
     case "box-shadow", "text-shadow": ShadowSpecifiedSerialization.value(of: components)
+    case "counter-increment":
+      CounterSpecifiedSerialization.value(of: components, defaultValue: 1)
+    case "counter-reset", "counter-set":
+      CounterSpecifiedSerialization.value(of: components, defaultValue: 0)
     default: nil
     }
   }

@@ -1,2 +1,0 @@
-e.style['counter-set'] = "chapter" should set the property value
-e.style['counter-set'] = "first -1 second third 99" should set the property value

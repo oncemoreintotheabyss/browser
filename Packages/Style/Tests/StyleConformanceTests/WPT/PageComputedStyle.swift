@@ -26,11 +26,14 @@ struct PageComputedStyle: ComputedStyleReading {
     // Styling the page is slow: only for a property there is a value of.
     let isShorthand =
       ComputedValueSerialization.value(ofShorthand: property, in: .initial) != nil
-    guard name != nil || isShorthand,
+    let isFlowRelative =
+      ComputedValueSerialization.value(ofFlowRelative: property, in: .initial) != nil
+    guard name != nil || isShorthand || isFlowRelative,
       let style = style(of: element, pseudoElement: pseudoElement, in: tree.dom)
     else { return "" }
     guard let name else {
-      return ComputedValueSerialization.value(ofShorthand: property, in: style) ?? ""
+      return ComputedValueSerialization.value(ofShorthand: property, in: style)
+        ?? ComputedValueSerialization.value(ofFlowRelative: property, in: style) ?? ""
     }
     let value = ComputedValueSerialization.value(of: name, in: style)
     // The resolved value of a color property is its used value (CSSOM, section 9).

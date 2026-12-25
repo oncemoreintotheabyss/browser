@@ -39,6 +39,7 @@ Exposed:
 - `InteractionState` (hovered, active, and focused elements, `isFocusVisible`, and the target) and its `elementStates(in:)`, the `states` to style with.
   `RuleSet.usesState(_:)`: whether any rule depends on a state, so an embedder can skip restyling when none does.
 - `ComputedValueSerialization`: computed values as CSS text, per property, and the properties that differ from their initial values.
+  `value(ofFlowRelative:in:)` resolves a flow-relative longhand through the physical one it maps to under the style's writing mode and direction.
   A color is `rgb()` when it was written in a legacy syntax and `color(srgb …)` otherwise (`AbsoluteColor.isLegacy`); a color of a space beyond sRGB (`lab()`, `color(display-p3 …)`) is gamut mapped while parsing and written as `rgb()`.
 - `MathFunctionSerialization.specifiedValue(of:)`: a math function as a specified value, its calculation tree simplified (absolute lengths in pixels, what one unit can compute computed, a sum's terms of one unit added and sorted) and serialized as CSS Values 4, sections 10.10.1 and 10.13, say; nil when it is not a valid math function.
 - `TransformListSerialization.specifiedValue(of:)`: a `transform` value as a specified value, each 2D function by its canonical name with its arguments separated by `", "`, math functions written by `MathFunctionSerialization`; nil when it is not a valid `transform`.

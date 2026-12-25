@@ -135,9 +135,14 @@ extension JSRuntime {
     }
     let made = try runtime.typedArrayCreateSameType(typedArray, length: length)
     for index in 0..<length {
-      let value =
+      var value =
         Double(index) == actual
         ? replacement : runtime.typedArrayElement(typedArray, index)
+      // An element the coercions shrank the array past reads as
+      // undefined, which Set converts: NaN, or a TypeError for BigInts.
+      if value.isUndefined {
+        value = try runtime.toElementValue(value, for: made)
+      }
       runtime.heap.setTypedArrayElement(made, at: Double(index), value: value)
     }
     return .object(made)

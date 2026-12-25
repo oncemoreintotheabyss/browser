@@ -1,2 +1,0 @@
-revoked-get-function-realm-typeerror.js sloppy
-revoked-get-function-realm-typeerror.js strict

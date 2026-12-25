@@ -5,7 +5,7 @@
   "expectedFailures" : 2,
   "name" : "test262 staging",
   "package" : "JSInterpreter",
-  "passing" : 41,
+  "passing" : 43,
   "path" : "test/staging/sm/Proxy",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

@@ -1,0 +1,1 @@
+- display accepts ruby, the ruby internal types, and run-in, with ruby's outside type defaulting to inline.

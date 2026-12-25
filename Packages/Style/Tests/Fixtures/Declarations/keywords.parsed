@@ -21,7 +21,15 @@ display: none
 display: grid list-item
   invalid
 display: ruby
+  display: ruby
+display: ruby block
+  display: block ruby
+display: ruby list-item
   invalid
+display: ruby-text-container
+  display: ruby-text-container
+display: list-item run-in flow-root
+  display: run-in flow-root list-item
 display: block block
   invalid
 DISPLAY: BLOCK

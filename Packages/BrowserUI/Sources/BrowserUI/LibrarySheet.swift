@@ -1,14 +1,15 @@
 import Foundation
 import SwiftUI
 
-/// The sheet with the bookmarks, the likes, and the history, one at a time,
-/// switched by a picker above the list. Opening a page from it shows the
-/// page and closes the sheet.
+/// The sheet with the bookmarks, the likes, the pages to read later, and the
+/// history, one at a time, switched by a picker above the list. Opening a
+/// page from it shows the page and closes the sheet.
 struct LibrarySheet: View {
   /// The lists the sheet can show, in the picker's order.
   enum Section: String, CaseIterable, Identifiable {
     case bookmarks = "Bookmarks"
     case likes = "Likes"
+    case readLater = "Read Later"
     case history = "History"
 
     var id: Self {
@@ -30,6 +31,7 @@ struct LibrarySheet: View {
         case .bookmarks: BookmarkList(library: model.bookmarks, open: open)
         case .history: HistoryList(store: model.store, open: open)
         case .likes: KeptPageList.likes(in: model, open: open)
+        case .readLater: KeptPageList.readLater(in: model, open: open)
         }
       }
       .safeAreaInset(edge: .top) {
@@ -40,7 +42,10 @@ struct LibrarySheet: View {
         }
         .pickerStyle(.segmented)
         .labelsHidden()
-        .fixedSize()
+        // As wide as there is room for, since four names do not all fit at
+        // their full width on a narrow iPhone.
+        .frame(maxWidth: 480)
+        .padding(.horizontal)
         .padding(.top, 8)
       }
       .toolbar {

@@ -11,6 +11,9 @@ struct KeptPageList: View {
   /// What the pages are called together, such as "Likes".
   let name: String
   let symbol: String
+
+  /// What the list says when it has no pages.
+  let emptyTitle: String
   let open: (URL) -> Void
 
   @State private var searchText = ""
@@ -28,7 +31,7 @@ struct KeptPageList: View {
     }
     .overlay {
       if library.pages.isEmpty {
-        ContentUnavailableView("No \(name)", systemImage: symbol)
+        ContentUnavailableView(emptyTitle, systemImage: symbol)
       } else if pages.isEmpty {
         ContentUnavailableView.search(text: searchText)
       }
@@ -66,6 +69,15 @@ struct KeptPageList: View {
 extension KeptPageList {
   /// The likes.
   static func likes(in model: BrowserModel, open: @escaping (URL) -> Void) -> Self {
-    Self(library: model.likes, name: "Likes", symbol: "heart", open: open)
+    Self(
+      library: model.likes, name: "Likes", symbol: PageAction.favorite.symbol,
+      emptyTitle: "No Likes", open: open)
+  }
+
+  /// The pages to read later. Opening one leaves it in the list.
+  static func readLater(in model: BrowserModel, open: @escaping (URL) -> Void) -> Self {
+    Self(
+      library: model.readLater, name: "Read Later", symbol: PageAction.readLater.symbol,
+      emptyTitle: "Nothing to Read Later", open: open)
   }
 }

@@ -12,6 +12,9 @@ enum BrowserSheet: String, Identifiable {
   /// The likes, to search, open, rename, and delete.
   case likes
 
+  /// The pages to read later, to search, open, rename, and delete.
+  case readLater
+
   /// The settings, where there is no settings window (iOS).
   case settings
 

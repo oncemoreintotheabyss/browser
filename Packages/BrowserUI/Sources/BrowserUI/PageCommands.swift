@@ -13,6 +13,8 @@ struct PageCommands: Commands {
     CommandMenu("Page") {
       Toggle("Like", isOn: isOn(.favorite))
         .disabled(actions?.isAvailable(.favorite) != true)
+      Toggle("Read Later", isOn: isOn(.readLater))
+        .disabled(actions?.isAvailable(.readLater) != true)
       Toggle("Bookmark This Page", isOn: isOn(.bookmark))
         .keyboardShortcut("d", modifiers: .command)
         .disabled(actions?.isAvailable(.bookmark) != true)
@@ -24,6 +26,8 @@ struct PageCommands: Commands {
         .keyboardShortcut("b", modifiers: [.command, .option])
         .disabled(!BrowserCommands.canShowLibrary(over: window))
       Button("Show Likes", action: showLikes)
+        .disabled(!BrowserCommands.canShowLibrary(over: window))
+      Button("Show Read Later", action: showReadLater)
         .disabled(!BrowserCommands.canShowLibrary(over: window))
       Menu("Bookmarks") {
         BookmarkMenuItems(nodes: model.bookmarks.tree, open: open)
@@ -58,6 +62,14 @@ struct PageCommands: Commands {
       openWindow(id: LikesWindow.sceneID)
     #else
       window?.presentedSheet = .likes
+    #endif
+  }
+
+  private func showReadLater() {
+    #if os(macOS)
+      openWindow(id: ReadLaterWindow.sceneID)
+    #else
+      window?.presentedSheet = .readLater
     #endif
   }
 

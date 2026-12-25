@@ -24,6 +24,10 @@ public final class BrowserModel {
   /// The pages liked, kept up to date for the Like action and the likes list.
   let likes: KeptPageLibrary
 
+  /// The pages to read later, kept up to date for the Read Later action and
+  /// its list. A page stays until it is taken out.
+  let readLater: KeptPageLibrary
+
   /// The page actions nothing else records, such as Flag, for every page.
   let pageActions: PageActionLibrary
 
@@ -90,6 +94,7 @@ public final class BrowserModel {
     self.signIns = signIns
     bookmarks = BookmarkLibrary(store: store)
     likes = KeptPageLibrary(type: .like, store: store)
+    readLater = KeptPageLibrary(type: .readLater, store: store)
     pageActions = PageActionLibrary(store: store)
     siteIcons = SiteIcons(store: store)
     downloads = DownloadList(store: store)
@@ -106,8 +111,8 @@ public final class BrowserModel {
     homeURLOverride ?? settings.homeURL
   }
 
-  /// Reads the settings, the bookmarks, the likes, the page actions, and the
-  /// session to restore, once.
+  /// Reads the settings, the bookmarks of every type, the page actions, and
+  /// the session to restore, once.
   /// Every caller waits for the same read. A store that cannot be read
   /// leaves the defaults in place.
   func load() async {
@@ -125,6 +130,7 @@ public final class BrowserModel {
     }
     await bookmarks.refresh()
     await likes.refresh()
+    await readLater.refresh()
     await pageActions.load()
     await downloads.load()
     isLoaded = true

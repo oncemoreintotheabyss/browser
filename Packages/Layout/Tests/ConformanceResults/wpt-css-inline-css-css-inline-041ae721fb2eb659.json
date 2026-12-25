@@ -9,9 +9,9 @@
   "path" : "css/css-inline",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: most are reftests, which need rendering" : 869
+    "not run yet: most are reftests, which need rendering" : 708
   },
-  "skipped" : 869,
+  "skipped" : 708,
   "spec" : "css-inline-3",
   "standings" : {
     "tentative" : {
@@ -22,5 +22,5 @@
   },
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 869
+  "upstreamTotal" : 708
 }

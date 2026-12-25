@@ -102,6 +102,7 @@ struct ComponentSpecifiedSerializationTests {
 
   @Test func objectPositionIsAPosition() {
     #expect(serialized("object-position: bottom 10% right 20%") == ["right 20% bottom 10%"])
+    #expect(serialized("object-position: top 20px x-end 10px") == ["x-end 10px top 20px"])
   }
 
   @Test func borderRadiusSpreadsEachListOverTheCorners() {

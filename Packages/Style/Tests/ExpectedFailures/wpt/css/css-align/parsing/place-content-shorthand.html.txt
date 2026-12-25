@@ -1,0 +1,8 @@
+e.style['place-content'] = "first baseline" should not set unrelated longhands
+e.style['place-content'] = "first baseline" should set align-content
+e.style['place-content'] = "first baseline" should set justify-content
+e.style['place-content'] = "last baseline flex-start" should not set unrelated longhands
+e.style['place-content'] = "last baseline flex-start" should set align-content
+e.style['place-content'] = "last baseline flex-start" should set justify-content
+e.style['place-content'] = "space-evenly unsafe end" should set align-content
+e.style['place-content'] = "space-evenly unsafe end" should set justify-content

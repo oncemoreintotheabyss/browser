@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<!-- A font element's size attribute maps to font-size by the rules for parsing a legacy font size (HTML Standard, rendering, "Phrasing content"). Each title says what it must compute to, inside a body at 16px. -->
+<title>Font size attributes</title>
+<p>
+  <font size="1" title="x-small, 12px">a</font>
+  <font size="2" title="small, 14.2222px">b</font>
+  <font size=" 4" title="large, 19.2px">c</font>
+  <font size="+1" title="large, 19.2px">d</font>
+  <font size="-2" title="x-small, 12px">e</font>
+  <font size="+9" title="xxx-large, 48px">f</font>
+  <font size="0" title="x-small, 12px">g</font>
+  <font size="6x" title="xx-large, 32px">h</font>
+  <font size="x" title="no hint, 16px">i</font>
+  <font size="" title="no hint, 16px">j</font>
+  <font size="5" style="font-size: 9px" title="9px (the style attribute wins)">k</font>
+  <span size="7">not a font element: no hint</span>
+</p>

@@ -57,6 +57,15 @@
 #   field a numeric value with a phrase of its own ("-1") or a direction and
 #   plural category ("past-one"), keeping only the lines a lookup that walks
 #   the locale's prefixes and then "und" needs.
+# - unit-patterns.txt: each locale's units.json, "locale width unit field
+#   pattern", for ECMA-402's sanctioned single units and CLDR's units that
+#   are one per another of them, the field a plural category or "per", and
+#   the unit "per" with the field "compound" for the compound unit pattern,
+#   keeping only the lines a lookup needs.
+# - compact-patterns.txt: each locale's numbers.json, "locale kind field
+#   pattern", the kind a numbering system and style ("latn-short") and the
+#   field a power of ten and plural category ("1000-one"), keeping only the
+#   lines a lookup needs.
 # - currency-digits.txt: ISO 4217's list one, "code minorUnits", for each
 #   code with a number of minor units.
 #
@@ -210,9 +219,19 @@ def iana_name(data)
 end
 
 # The numbers.json data of each available locale.
-def numbers_by_locale
+FETCH_THREADS = 16
+
+# A hash of each available locale to the block's pair for it, run on
+# several threads at a time, since each fetches a file per locale.
+def available_locales_to_h(&)
   locales = fetch('cldr-core/availableLocales.json').dig('availableLocales', 'full')
-  locales.to_h do |locale|
+  locales.each_slice(FETCH_THREADS).flat_map do |slice|
+    slice.map { |locale| Thread.new { yield locale } }.map(&:value)
+  end.to_h
+end
+
+def numbers_by_locale
+  available_locales_to_h do |locale|
     [locale, fetch("cldr-numbers-full/main/#{locale}/numbers.json").dig('main', locale, 'numbers')]
   end
 end
@@ -388,8 +407,7 @@ end
 
 # Each available locale's currencies.json, keyed by its subtags.
 def currencies_by_locale
-  locales = fetch('cldr-core/availableLocales.json').dig('availableLocales', 'full')
-  locales.to_h do |locale|
+  available_locales_to_h do |locale|
     currencies = fetch("cldr-numbers-full/main/#{locale}/currencies.json")
     [subtags(locale), currencies.dig('main', locale, 'numbers', 'currencies')]
   end
@@ -469,8 +487,7 @@ LIST_PATTERN_FIELDS = %w[start middle end 2].freeze
 
 # Each available locale's listPatterns.json, keyed by its subtags.
 def list_patterns_by_locale
-  locales = fetch('cldr-core/availableLocales.json').dig('availableLocales', 'full')
-  locales.to_h do |locale|
+  available_locales_to_h do |locale|
     patterns = fetch("cldr-misc-full/main/#{locale}/listPatterns.json")
     [subtags(locale), patterns.dig('main', locale, 'listPatterns')]
   end
@@ -505,8 +522,7 @@ RELATIVE_TIME_KINDS = RELATIVE_TIME_UNITS.flat_map { [it, "#{it}-short", "#{it}-
 # Each available locale's dateFields.json fields of the relative time units,
 # keyed by its subtags.
 def date_fields_by_locale
-  locales = fetch('cldr-core/availableLocales.json').dig('availableLocales', 'full')
-  locales.to_h do |locale|
+  available_locales_to_h do |locale|
     fields = fetch("cldr-dates-full/main/#{locale}/dateFields.json").dig('main', locale, 'dates', 'fields')
     [subtags(locale), fields.slice(*RELATIVE_TIME_KINDS)]
   end
@@ -540,6 +556,106 @@ def relative_time_lines(fields)
     end
   end
   lines.map { |key, value| "#{key} #{value}" }
+end
+
+# ECMA-402's sanctioned single units, Table 2, each a CLDR unit's name less
+# its category ("length-kilometer").
+SANCTIONED_UNITS = %w[
+  acre bit byte celsius centimeter day degree fahrenheit fluid-ounce foot gallon gigabit gigabyte gram hectare
+  hour inch kilobit kilobyte kilogram kilometer liter megabit megabyte meter microsecond mile mile-scandinavian
+  milliliter millimeter millisecond minute month nanosecond ounce percent petabyte pound second stone terabit
+  terabyte week yard year
+].freeze
+UNIT_WIDTHS = %w[long short narrow].freeze
+
+# A CLDR unit's name as ECMA-402 writes it, when it is a sanctioned single
+# unit or one per another, such as "kilometer-per-hour"; else nil.
+def sanctioned_unit(key)
+  name = key.split('-', 2).last
+  numerator, denominator = name.split('-per-', 2)
+  return name if SANCTIONED_UNITS.include?(numerator) && (denominator.nil? || SANCTIONED_UNITS.include?(denominator))
+
+  nil
+end
+
+# Each available locale's units.json, keyed by its subtags.
+def units_by_locale
+  available_locales_to_h do |locale|
+    [subtags(locale), fetch("cldr-units-full/main/#{locale}/units.json").dig('main', locale, 'units')]
+  end
+end
+
+# A unit's patterns as "field pattern": "one {0} meter" for each plural
+# category, each falling back to "other", and "per {0}/m" for the pattern
+# that puts a quantity per one of the unit.
+def unit_fields(entry)
+  counts = (['other'] + CURRENCY_COUNTS).filter_map do |count|
+    pattern = entry["unitPattern-count-#{count}"]
+    [count, pattern] if pattern
+  end
+  entry['perUnitPattern'] ? counts + [['per', entry['perUnitPattern']]] : counts
+end
+
+# "en short meter other {0} m", "en short meter per {0}/m", or "en short per
+# compound {0}/{1}", keeping only the lines a lookup needs; a plural
+# category it does not find takes "other".
+def unit_pattern_lines(units)
+  lines = {}
+  by_depth(units.keys).each do |locale|
+    UNIT_WIDTHS.each { |width| keep_unit_width(lines, locale, width, units[locale].fetch(width)) }
+  end
+  lines.map { |key, value| "#{key} #{value}" }
+end
+
+# Adds a locale's lines for one width of its units that a lookup would not
+# already find.
+def keep_unit_width(lines, locale, width, entries)
+  compound = entries.dig('per', 'compoundUnitPattern')
+  keep_unit_line(lines, locale, "#{width} per", 'compound', compound) if compound
+  entries.each do |key, entry|
+    unit = sanctioned_unit(key)
+    next unless unit
+
+    unit_fields(entry).each { |field, pattern| keep_unit_line(lines, locale, "#{width} #{unit}", field, pattern) }
+  end
+end
+
+def keep_unit_line(lines, locale, kind, field, pattern)
+  abort "A unit pattern of #{locale} has a line break: #{pattern}" if pattern.include?("\n")
+  found = kept_value(lines, locale, kind, field)
+  found ||= kept_value(lines, locale, kind, 'other') if CURRENCY_COUNTS.include?(field)
+  lines["#{locale} #{kind} #{field}"] = pattern unless found == pattern
+end
+
+# "en latn-short 1000-one 0K": each compact decimal pattern of a numbering
+# system and style, by the power of ten it starts at and a plural category,
+# keeping only the lines a lookup needs; a plural category it does not find
+# takes "other". Variants ("-alt-") are left out.
+def compact_pattern_lines(numbers)
+  lines = {}
+  numbers_by_subtags = numbers.transform_keys { subtags(it) }
+  by_depth(numbers_by_subtags.keys).each do |locale|
+    numbers_by_subtags[locale].each do |key, formats|
+      system = key[/\AdecimalFormats-numberSystem-(.+)\z/, 1]
+      keep_compact_patterns(lines, locale, system, formats) if system
+    end
+  end
+  lines.map { |key, value| "#{key} #{value}" }
+end
+
+# Adds a locale's lines for the compact patterns of a numbering system that
+# a lookup would not already find.
+def keep_compact_patterns(lines, locale, system, formats)
+  %w[short long].each do |style|
+    formats.dig(style, 'decimalFormat').each do |key, pattern|
+      power, count = key.match(/\A(\d+)-count-([a-z]+)\z/)&.captures
+      next unless power
+
+      kind = "#{system}-#{style}"
+      found = kept_value(lines, locale, kind, "#{power}-#{count}") || kept_value(lines, locale, kind, "#{power}-other")
+      lines["#{locale} #{kind} #{power}-#{count}"] = pattern unless found == pattern
+    end
+  end
 end
 
 aliases = fetch('cldr-core/supplemental/aliases.json').dig('supplemental', 'metadata', 'alias')
@@ -578,6 +694,8 @@ write('currency-symbols.txt', 'currencies.json', currency_field_lines(currencies
 write('currency-names.txt', 'currencies.json', currency_field_lines(currencies, CURRENCY_NAME_FIELDS))
 write('list-patterns.txt', 'listPatterns.json', list_pattern_lines(list_patterns_by_locale))
 write('relative-time-patterns.txt', 'dateFields.json', relative_time_lines(date_fields_by_locale))
+write('unit-patterns.txt', 'units.json', unit_pattern_lines(units_by_locale))
+write('compact-patterns.txt', 'numbers.json', compact_pattern_lines(numbers))
 
 currency_list = REXML::Document.new(fetch_body(ISO_4217_URL))
 published = currency_list.root.attributes['Pblshd']

@@ -1,23 +1,2 @@
  middle white space (double space) 2 (Cascading)
  middle white space (double space) 2 (Computed Style)
-!important (with space)
-!important (with space) (Cascading)
-!important (with space) (Computed Style)
-!important 2
-!important 2 (Cascading)
-!important 2 (Computed Style)
-can overwrite with no value
-can overwrite with no value (Cascading)
-can overwrite with no value (Computed Style)
-can overwrite with space value
-can overwrite with space value (Cascading)
-can overwrite with space value (Computed Style)
-no char variable
-no char variable (Cascading)
-no char variable (Computed Style)
-white space value (double space)
-white space value (double space) (Cascading)
-white space value (double space) (Computed Style)
-white space value (single space)
-white space value (single space) (Cascading)
-white space value (single space) (Computed Style)

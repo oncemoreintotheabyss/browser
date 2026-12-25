@@ -1,0 +1,1 @@
+- A var() fallback that is one {}-block stands for the block's contents.

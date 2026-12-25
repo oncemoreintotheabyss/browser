@@ -153,3 +153,7 @@ margin: 1px var(--side)
   margin-left: unparsed(margin)
 margin-top: calc(var(--a) + 1px)
   margin-top: unparsed(margin-top)
+color: var(--brand, { red })
+  color: unparsed(color)
+color: var(--brand, {red} blue)
+  invalid

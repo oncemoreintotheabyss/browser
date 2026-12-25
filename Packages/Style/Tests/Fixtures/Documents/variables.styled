@@ -1,0 +1,37 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n#braces { color: var(--missing, {rgb(1, 2, 3)}); }\n#spaced { color: var(--missing, { rgb(4, 5, 6) } ); }\n#family { font-family: var(--missing, {Arial, sans-serif}); }\n#plain { margin-left: var(--missing, 7px); }\n#custom { --blank: ; --: reserved; }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div#braces
+      color: rgb(1, 2, 3);
+      display: block;
+    "\n"
+    div#spaced
+      color: rgb(4, 5, 6);
+      display: block;
+    "\n"
+    div#family
+      display: block;
+      font-family: Arial, sans-serif;
+    "\n"
+    div#plain
+      display: block;
+      margin-left: 7px;
+    "\n"
+    div#custom
+      display: block;
+    "\n\n\n"

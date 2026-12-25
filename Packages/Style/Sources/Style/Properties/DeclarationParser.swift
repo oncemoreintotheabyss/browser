@@ -12,7 +12,8 @@ public enum DeclarationParser {
   /// declaration is invalid. The `!important` flag is the caller's to keep.
   public static func parse(_ declaration: CSSDeclaration) -> [PropertyDeclaration] {
     if declaration.name.hasPrefix("--") {
-      return [customProperty(declaration)]
+      // `--` alone is reserved, not a custom property name (CSS Variables 1, section 2).
+      return declaration.name == "--" ? [] : [customProperty(declaration)]
     }
     let name = declaration.name.lowercased()
     if name == "all" {
@@ -23,6 +24,7 @@ public enum DeclarationParser {
     if let keyword = CSSWideKeyword(declaration.value) {
       values = Array(repeating: .cssWide(keyword), count: definition.longhands.count)
     } else if containsVariableReference(declaration.value) {
+      guard !hasPartlyWrappedFallback(declaration.value) else { return [] }
       values = definition.longhands.map {
         .unparsed(UnparsedValue(declaredName: name, longhand: $0, values: declaration.value))
       }
@@ -91,6 +93,31 @@ public enum DeclarationParser {
   }
 
   /// Whether `var()` appears anywhere in the value, nested or not.
+  /// Whether a `var()` in `values` has a fallback with a `{}`-block beside other values, which
+  /// makes the declaration invalid: a fallback may be `{}`-wrapped only whole (CSS Values 5,
+  /// section 8.2).
+  static func hasPartlyWrappedFallback(_ values: [CSSComponentValue]) -> Bool {
+    values.contains { value in
+      switch value {
+      case .block(let block): hasPartlyWrappedFallback(block.value)
+      case .function(let function):
+        isPartlyWrapped(function) || hasPartlyWrappedFallback(function.value)
+      case .token: false
+      }
+    }
+  }
+
+  private static func isPartlyWrapped(_ function: CSSFunction) -> Bool {
+    guard function.name.lowercased() == "var",
+      let comma = function.value.firstIndex(where: { $0.tokenKind == .comma })
+    else { return false }
+    let fallback = function.value[(comma + 1)...].filter { !$0.isWhitespace }
+    let hasBraces = fallback.contains {
+      if case .block(let block) = $0, block.kind == .curlyBracket { true } else { false }
+    }
+    return hasBraces && fallback.count > 1
+  }
+
   static func containsVariableReference(_ values: [CSSComponentValue]) -> Bool {
     values.contains { value in
       switch value {

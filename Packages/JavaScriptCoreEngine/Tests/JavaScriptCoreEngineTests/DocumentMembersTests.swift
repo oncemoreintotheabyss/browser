@@ -17,6 +17,8 @@ import Testing
         "https://example.org:8443/dir/page.html https://example.org:8443/dir/page.html "
           + "https://example.org:8443/dir/page.html",
         "example.org true",
+        "SecurityError",
+        "example.org",
         "true 2 first second",
         "1 picture",
         "2 anchor region",

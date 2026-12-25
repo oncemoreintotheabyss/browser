@@ -79,6 +79,15 @@
     // The origin's effective domain, serialized, or "" for an opaque origin.
     // https://html.spec.whatwg.org/multipage/browsers.html#dom-document-domain
     get domain() { return native.effectiveDomain(node(this)); }
+    // A document with no browsing context, or an opaque origin, throws; otherwise nothing
+    // changes, as in an origin-keyed agent cluster, which every agent cluster here is.
+    // The registrable domain suffix check, which needs the public suffix list, is not made.
+    set domain(value) {
+      String(value);
+      if (this !== globalThis.document || native.effectiveDomain(node(this)) === "") {
+        throw bindings.makeDOMException("SecurityError", "This document cannot set its domain");
+      }
+    }
     // https://html.spec.whatwg.org/multipage/dom.html#dom-document-images
     get images() { return htmlElements(this, (handle) => native.localName(handle) === "img"); }
     // https://html.spec.whatwg.org/multipage/dom.html#dom-document-forms

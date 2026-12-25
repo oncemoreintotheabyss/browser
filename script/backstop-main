@@ -15,8 +15,8 @@
 # Sets the commit status "local-main" of the commit it tested. On success it
 # moves refs/backstop/last-green there; on failure it opens an issue, or
 # comments on the open one, since fixing main comes before anything else.
-# Does nothing when main has not moved. Shares two slots with script/ci-local,
-# so at most two builds run at once, and only one backstop. Run by hand:
+# Does nothing when main has not moved. Shares three slots with script/ci-local,
+# so at most three builds run at once, and only one backstop. Run by hand:
 # nothing runs on a schedule on the laptop.
 
 require_relative 'lib/local_run'

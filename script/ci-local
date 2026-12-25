@@ -15,8 +15,8 @@
 # passed or failed.
 #
 # HEAD must be committed and pushed, so the status lands on the commit the
-# pull request tests. Shares two slots with script/backstop-main, so at most
-# two builds run at once.
+# pull request tests. Shares three slots with script/backstop-main, so at
+# most three builds run at once.
 
 require_relative 'lib/local_run'
 

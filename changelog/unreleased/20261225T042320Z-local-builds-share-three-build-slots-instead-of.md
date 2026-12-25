@@ -1,0 +1,1 @@
+- Local builds share three build slots instead of two, so three can build at once.

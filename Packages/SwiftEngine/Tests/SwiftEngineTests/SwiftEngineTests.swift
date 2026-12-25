@@ -12,6 +12,7 @@ import Testing
   @Test func describesItself() {
     #expect(engine.identifier == "io.github.oncemoreintotheabyss.SwiftEngine")
     #expect(engine.name == "Swift")
+    #expect(engine.symbolName == nil)
   }
 
   @Test func makesIndependentPages() async throws {

@@ -15,6 +15,13 @@ struct WebKitEngineTests {
   }
 
   @Test
+  func `the engine's symbol is two stacked layers`() {
+    let engine: any Engine = WebKitEngine()
+
+    #expect(engine.symbolName == "square.2.layers.3d.fill")
+  }
+
+  @Test
   func `the engine's identifier is fixed, because saved tabs refer to it`() {
     let engine: any Engine = WebKitEngine()
 

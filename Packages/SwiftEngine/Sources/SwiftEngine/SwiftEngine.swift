@@ -7,6 +7,7 @@ public struct SwiftEngine: Engine {
   /// Stored by the app with every saved tab: never change it.
   public let identifier = "io.github.oncemoreintotheabyss.SwiftEngine"
   public let name = "Swift"
+  public let symbolName: String? = nil
 
   /// How `http` and `https` addresses are fetched: by default the Fetch
   /// standard's fetch over Network.framework, which App Transport Security

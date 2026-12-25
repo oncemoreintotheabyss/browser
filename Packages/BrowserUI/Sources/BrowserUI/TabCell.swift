@@ -77,7 +77,7 @@ struct TabCell: View {
         .truncationMode(.tail)
       Spacer(minLength: 0)
       if showsEngineName {
-        EngineMark(engineName: tab.engineName)
+        EngineMark(engine: tab.engine)
       }
     }
     .padding(.horizontal, 8)

@@ -5,6 +5,7 @@ import EngineInterface
 struct RecordingEngine: Engine {
   let identifier = "test.EngineInterface.RecordingEngine"
   let name = "Recording"
+  var symbolName: String?
 
   func makePage() -> any Page {
     RecordingPage()

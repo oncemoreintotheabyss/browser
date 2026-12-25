@@ -1,0 +1,1 @@
+- Changed a tab's engine mark to show the symbol the engine names, instead of one picked for an engine called WebKit.

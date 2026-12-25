@@ -21,6 +21,13 @@ struct EngineTests {
   }
 
   @Test
+  func `an engine may have a symbol, or only its name`() {
+    let engines: [any Engine] = [RecordingEngine(symbolName: "record.circle"), RecordingEngine()]
+
+    #expect(engines.map(\.symbolName) == ["record.circle", nil])
+  }
+
+  @Test
   func `each page an engine makes is independent`() throws {
     let engine: any Engine = RecordingEngine()
     let first = engine.makePage()

@@ -14,6 +14,10 @@ public protocol Engine: Sendable {
   /// The engine's name as shown to the person choosing it, for example "WebKit".
   var name: String { get }
 
+  /// The SF Symbol that stands for the engine where its name is too long, on
+  /// a tab for example, or nil when it has none and its name is shown there.
+  var symbolName: String? { get }
+
   /// Makes a new, empty page. Every call returns an independent page with its
   /// own navigation history.
   @MainActor

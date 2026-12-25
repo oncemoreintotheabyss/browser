@@ -5,6 +5,7 @@ public struct WebKitEngine: Engine {
   /// Stored by the app with every saved tab: never change it.
   public let identifier = "io.github.oncemoreintotheabyss.WebKitEngine"
   public let name = "WebKit"
+  public let symbolName: String? = "square.2.layers.3d.fill"
 
   public init() {}
 

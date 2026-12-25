@@ -114,6 +114,8 @@ test-option-useGrouping-extended.js sloppy
 test-option-useGrouping-extended.js strict
 test-option-useGrouping.js sloppy
 test-option-useGrouping.js strict
+this-value-ignored.js sloppy
+this-value-ignored.js strict
 throws-for-currency-style-without-currency-option.js sloppy
 throws-for-currency-style-without-currency-option.js strict
 throws-for-maximumFractionDigits-over-limit.js sloppy

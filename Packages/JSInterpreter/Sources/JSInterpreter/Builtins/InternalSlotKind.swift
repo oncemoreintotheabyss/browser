@@ -66,6 +66,8 @@ enum InternalSlotKind: UInt8 {
   /// An Intl.Locale: [[Locale]], its language tag in canonical form, in
   /// `values[0]`; the other slots are read from the tag's keywords.
   case intlLocale
+  /// An Intl.PluralRules: its slots as `PluralRulesRecord` stores them.
+  case intlPluralRules
   /// [[IsRawJSON]] of an object JSON.rawJSON made: no values.
   case isRawJSON
   /// An Iterator Helper: `IteratorHelperRecord.values`.

@@ -1,0 +1,28 @@
+place-content: center
+  align-content: center
+  justify-content: center
+place-content: start space-between
+  align-content: start
+  justify-content: space-between
+place-content: left
+  invalid
+place-content: center center center
+  invalid
+place-items: center
+  align-items: center
+  justify-items: center
+place-items: baseline end
+  align-items: baseline
+  justify-items: end
+place-items: auto
+  invalid
+place-items: center auto
+  invalid
+place-self: auto
+  align-self: auto
+  justify-self: auto
+place-self: end self-start
+  align-self: end
+  justify-self: self-start
+place-self: center 10px
+  invalid

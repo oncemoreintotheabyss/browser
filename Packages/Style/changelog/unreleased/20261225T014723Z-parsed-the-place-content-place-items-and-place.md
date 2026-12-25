@@ -1,0 +1,1 @@
+- Parsed the place-content, place-items, and place-self shorthands.

@@ -1,0 +1,11 @@
+place-content: center;
+place-content: start space-between;
+place-content: left;
+place-content: center center center;
+place-items: center;
+place-items: baseline end;
+place-items: auto;
+place-items: center auto;
+place-self: auto;
+place-self: end self-start;
+place-self: center 10px;

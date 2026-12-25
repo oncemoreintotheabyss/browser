@@ -9,9 +9,9 @@
   "path" : "css/css-backgrounds",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: a reftest outside the folders the ratchet runs, or scripted" : 4017
+    "not run yet: a reftest outside the folders the ratchet runs, or scripted" : 3334
   },
-  "skipped" : 4017,
+  "skipped" : 3334,
   "spec" : "css-backgrounds-3",
   "standings" : {
     "tentative" : {
@@ -22,5 +22,5 @@
   },
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 4017
+  "upstreamTotal" : 3334
 }

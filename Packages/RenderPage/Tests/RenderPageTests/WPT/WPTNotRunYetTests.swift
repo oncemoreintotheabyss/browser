@@ -28,6 +28,11 @@ import WPTSubtests
     "css/filter-effects": ("wpt filter-effects", "filter-effects-1"),
   ]
 
+  /// The folders of property files Style runs and reports in its rows of the same names.
+  static let styleFolders = [
+    "css/css-backgrounds/parsing/"
+  ]
+
   @Test func findsTheTestFiles() throws {
     let cases = try WPTDirectoryCases(directory: directory("css/CSS2")).cases()
 
@@ -39,7 +44,11 @@ import WPTSubtests
     let reported = try #require(Self.directories[path])
     let row = ReportRow(
       name: reported.name, area: .css, suite: "wpt", path: path, spec: reported.spec)
-    let notRun = WPTDirectoryCases(directory: directory(path), excluding: try Self.reftestsRun())
+    let styleFiles = try directory(path).testFiles().map(\.path).filter { file in
+      Self.styleFolders.contains { file.hasPrefix($0) }
+    }
+    let notRun = WPTDirectoryCases(
+      directory: directory(path), excluding: try Self.reftestsRun().union(styleFiles))
     try await Ratchet(row: row).run(notRun) { _ in
       .skip(.other("not run yet: a reftest outside the folders the ratchet runs, or scripted"))
     }

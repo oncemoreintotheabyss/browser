@@ -1,0 +1,1 @@
+- Leave css-backgrounds/parsing, which Style reports, out of the not-run-yet css-backgrounds row.

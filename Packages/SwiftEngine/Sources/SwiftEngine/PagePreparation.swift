@@ -119,13 +119,15 @@ struct PagePreparation: Sendable {
   @concurrent
   func render(_ document: PreparedDocument, for viewport: Viewport) async -> RenderedPage {
     let textMeasurer = textMeasurer
+    let place = TextFilePlace.stylesheet(for: document.loaded, in: viewport)
+    let stylesheets = document.stylesheets + (place.map { [$0] } ?? [])
     return await DeepStackThread.run {
       TimingLog.measure(
         "Style, layout, and paint of \(document.loaded.url.serialized) at \(viewport.size.width) wide"
       ) {
         RenderedPage(
           document: document.loaded,
-          authorStylesheets: document.stylesheets,
+          authorStylesheets: stylesheets,
           images: document.images,
           policy: document.policy,
           viewport: viewport.size,

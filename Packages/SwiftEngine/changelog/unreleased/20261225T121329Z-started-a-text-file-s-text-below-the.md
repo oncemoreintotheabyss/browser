@@ -1,0 +1,1 @@
+- Started a text file's text below the window's title bar, with margins at the sides; it still scrolls under the title bar.

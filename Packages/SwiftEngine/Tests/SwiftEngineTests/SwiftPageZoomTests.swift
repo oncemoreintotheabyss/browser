@@ -19,7 +19,7 @@ import Typesetting
 
     page.zoom = 2
 
-    #expect(page.viewport == Viewport(size: Size(width: 400, height: 300), scale: 4))
+    #expect(page.viewport == Viewport(size: Size(width: 400, height: 300), scale: 4, zoom: 2))
   }
 
   @Test func aZoomOutsideTheRangeIsLimited() {

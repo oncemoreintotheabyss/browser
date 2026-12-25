@@ -23,11 +23,11 @@ These run:
 
 How many pass is on [the conformance site's JavaScript page](https://oncemoreintotheabyss.github.io/spec/javascript/).
 
-The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). The built-ins run leaves out two RegExp folders that sweep every code point and take minutes in a debug build. Temporal runs in the ISO 8601 calendar, with named time zones from Foundation; `intl402`, where its other calendars are tested, runs, and fails nearly everywhere until Intl exists.
+The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). The built-ins run leaves out two RegExp folders that sweep every code point and take minutes in a debug build. Temporal runs in the ISO 8601 calendar, with named time zones from Foundation; `intl402`, where its other calendars are tested, runs, and fails nearly everywhere until the rest of Intl exists: so far there is the `Intl` object with `getCanonicalLocales`, on the Intl package's language tags and CLDR's alias data.
 
 ## What does not work yet
 
-- **The rest of the standard library.** Atomics' `wait`, `waitAsync`, and `notify`, Temporal's calendars other than ISO 8601 and the transitions of named time zones, and Intl. FinalizationRegistry callbacks run only when the embedder calls `runFinalizationCleanup()`, a seam for the event loop.
+- **The rest of the standard library.** Atomics' `wait`, `waitAsync`, and `notify`, Temporal's calendars other than ISO 8601 and the transitions of named time zones, and Intl's constructors. FinalizationRegistry callbacks run only when the embedder calls `runFinalizationCleanup()`, a seam for the event loop.
 - **Pages.** The engine is not connected to the DOM. `WebIDL` parses the web platform's interface definitions (1,173 interfaces) for a binding generator that does not exist yet, and `EventLoop` models the HTML event loop with a seam for the interpreter that is not wired yet.
 - **Speed.** About 54 ns per iteration of a simple loop and 195 ns per call in a release build. Call setup and closure creation are the known costs. There is no JIT. The interpreter has to be fast on its own, since iOS does not allow third-party JITs today, but nothing in the design rules one out.
 

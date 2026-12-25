@@ -1,0 +1,1 @@
+- Added the currency style to PartitionNumberPattern, with CLDR's currency patterns, symbols, and names and ISO 4217's minor units.

@@ -10,10 +10,15 @@ module LocalRun
   # GitHub keeps this much of a commit status's description.
   DESCRIPTION_LIMIT = 140
 
-  # How many local runs may build at once (#1812, #3000).
-  SLOTS = 3
+  # How many local runs may build at once when this Mac does not say in
+  # LOCAL_RUN_SLOTS (#1812, #3002).
+  DEFAULT_SLOTS = 2
 
   module_function
+
+  # How many local runs may build at once on this Mac: LOCAL_RUN_SLOTS, for a
+  # Mac that can take more than a laptop, or DEFAULT_SLOTS.
+  def slots(environment: ENV) = Integer(environment.fetch('LOCAL_RUN_SLOTS', DEFAULT_SLOTS))
 
   # The packages and the apps the changes since `base` affect in the checkout
   # at `directory`, as CI picks them (script/affected-packages); all of them
@@ -74,11 +79,11 @@ module LocalRun
   end
 
   # Runs the block holding one of the slots that keep these scripts' builds
-  # from crowding this Mac: at most SLOTS of them at a time. The block gets
+  # from crowding this Mac: at most `slots` of them at a time. The block gets
   # the slot's number.
   def exclusively(directory:, &)
     common = capture('git', 'rev-parse', '--path-format=absolute', '--git-common-dir', directory:).chomp
-    paths = Array.new(SLOTS) { File.join(common, "local-run-#{it}.lock") }
+    paths = Array.new(slots) { File.join(common, "local-run-#{it}.lock") }
     within_slot(paths, &)
   end
 

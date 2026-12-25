@@ -7,6 +7,7 @@
   const node = (object) => bindings.handle(object);
   const wrap = bindings.wrap;
   const htmlNamespace = "http://www.w3.org/1999/xhtml";
+  const svgNamespace = "http://www.w3.org/2000/svg";
 
   // The first child of `parent` that is an HTML element named `localName`.
   function htmlChild(parent, localName) {
@@ -122,6 +123,33 @@
     createTextNode(data) { return wrap(native.createTextNode(node(this), String(data))); }
     createComment(data) { return wrap(native.createComment(node(this), String(data))); }
     createDocumentFragment() { return wrap(native.createDocumentFragment(node(this))); }
+    // https://dom.spec.whatwg.org/#dom-document-createprocessinginstruction
+    createProcessingInstruction(target, data) {
+      if (arguments.length < 2) throw new TypeError("createProcessingInstruction needs 2 arguments");
+      return wrap(native.createProcessingInstruction(node(this), String(target), String(data)));
+    }
+    // https://dom.spec.whatwg.org/#dom-document-createcdatasection
+    createCDATASection(data) {
+      if (arguments.length < 1) throw new TypeError("createCDATASection needs 1 argument");
+      return wrap(native.createCDATASection(node(this), String(data)));
+    }
+    // https://dom.spec.whatwg.org/#dom-document-importnode
+    importNode(importedNode, subtree = false) {
+      return wrap(native.importNode(node(this), node(importedNode), Boolean(subtree)));
+    }
+    // https://dom.spec.whatwg.org/#dom-document-adoptnode
+    adoptNode(adoptedNode) {
+      return wrap(native.adoptNode(node(this), node(adoptedNode)));
+    }
+    getElementsByTagNameNS(namespace, localName) {
+      return bindings.elementsByTagNameNS(this, namespace, localName);
+    }
+    // The root element when it is an SVG `svg` element.
+    // https://svgwg.org/svg2-draft/struct.html#__svg__Document__rootElement
+    get rootElement() {
+      const root = this.documentElement;
+      return root !== null && root.namespaceURI === svgNamespace && root.localName === "svg" ? root : null;
+    }
   }
   bindings.mixin(Document, bindings.ParentNode);
 

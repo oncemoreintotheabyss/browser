@@ -140,15 +140,25 @@
     return decode(current.received, finalCharset(current) ?? "utf-8");
   }
 
-  // An HTML document from the response; XML needs a parser the page does not have.
+  // https://mimesniff.spec.whatwg.org/#xml-mime-type
+  const isXMLEssence = (essence) =>
+    essence.endsWith("+xml") || essence === "text/xml" || essence === "application/xml";
+
+  // A document from the response: an HTML document for `responseType` "document" only, and an
+  // XML document, null when it is not well-formed. Neither runs its scripts. The text is decoded
+  // as the Encoding Standard's "decode" does, a byte order mark first and then the final
+  // charset, without the HTML prescan or the XML declaration's encoding.
   // https://xhr.spec.whatwg.org/#document-response
   function documentResponse(current) {
-    if (current.received === null) return null;
+    if (current.response === null || current.received === null) return null;
     const essence = finalMIMEType(current).essence;
-    if (essence !== "text/html") return null;
-    if (current.responseType === "") return null;
+    const isHTML = essence === "text/html";
+    if (!isHTML && !isXMLEssence(essence)) return null;
+    if (isHTML && current.responseType === "") return null;
     const text = decode(current.received, finalCharset(current) ?? "utf-8");
-    return bindings.wrap(native.parseHTMLDocument(text));
+    const urls = current.response.urlList;
+    const url = urls.length === 0 ? "about:blank" : urls[urls.length - 1];
+    return bindings.wrap(native.parseResponseDocument(text, isHTML, essence, url));
   }
 
   // https://xhr.spec.whatwg.org/#json-response

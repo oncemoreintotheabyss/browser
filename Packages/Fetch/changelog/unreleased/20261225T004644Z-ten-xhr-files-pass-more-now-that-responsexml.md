@@ -1,0 +1,1 @@
+- Ten xhr files pass more now that responseXML parses XML responses.

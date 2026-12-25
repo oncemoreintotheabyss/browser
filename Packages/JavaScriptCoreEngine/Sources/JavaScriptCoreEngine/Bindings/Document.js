@@ -38,7 +38,9 @@
       const title = this.getElementsByTagName("title")[0];
       return title === undefined ? "" : title.textContent.replace(/[\t\n\f\r ]+/g, " ").trim();
     }
-    get defaultView() { return globalThis; }
+    // The window, for the window's document; a document with no browsing context has none.
+    // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-document-defaultview
+    get defaultView() { return this === globalThis.document ? globalThis : null; }
     // https://dom.spec.whatwg.org/#dom-document-url
     get URL() { return native.nodeURL(node(this)); }
     get documentURI() { return native.nodeURL(node(this)); }

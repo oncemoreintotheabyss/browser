@@ -1,2 +1,0 @@
-XMLHttpRequest: status/statusText - various responses 7 (GET 402)
-XMLHttpRequest: status/statusText - various responses 9 (CHICKEN 402)

@@ -82,7 +82,7 @@ import WPTSubtests
     let directory = path.split(separator: "/").first.map(String.init) ?? path
     let row = ReportRow(
       name: "wpt \(directory)", area: .networking, suite: "wpt", path: path,
-      spec: Ratchet.spec(ofDirectory: directory))
+      spec: Ratchet.spec(ofDirectory: directory), standing: CaseStanding(webPlatformTestPath: path))
     try await ConformanceRunner.Ratchet(row: row, folders: Ratchet.folders)
       .run(WPTSubtestCases(file: file)) { _ in .skip(.other("not ported")) }
   }

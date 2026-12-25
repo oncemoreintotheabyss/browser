@@ -12,6 +12,13 @@
     "not ported" : 1
   },
   "skipped" : 1,
+  "standings" : {
+    "tentative" : {
+      "passing" : 0,
+      "total" : 0,
+      "upstreamTotal" : 1
+    }
+  },
   "suite" : "wpt",
   "total" : 0,
   "upstreamTotal" : 1

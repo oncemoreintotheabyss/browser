@@ -13,6 +13,13 @@
   },
   "skipped" : 0,
   "spec" : "CSP3",
+  "standings" : {
+    "tentative" : {
+      "passing" : 46,
+      "total" : 46,
+      "upstreamTotal" : 46
+    }
+  },
   "suite" : "wpt",
   "total" : 46,
   "upstreamTotal" : 46

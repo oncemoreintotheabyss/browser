@@ -41,7 +41,10 @@ struct Ratchet {
 
   /// Checks cases already made, such as a hand-ported file's padded ones.
   func check(_ results: [CaseResult], sourceLocation: SourceLocation = #_sourceLocation) throws {
-    let row = ReportRow(name: name, area: .networking, suite: suite, path: path, spec: spec)
+    // A tentative web-platform-tests file is left out of the site's Standard percentage.
+    let standing = suite == "wpt" ? CaseStanding(webPlatformTestPath: path) : nil
+    let row = ReportRow(
+      name: name, area: .networking, suite: suite, path: path, spec: spec, standing: standing)
     try ConformanceRunner.Ratchet(row: row, folders: Self.folders)
       .check(results, sourceLocation: sourceLocation)
   }

@@ -36,24 +36,44 @@
 # - numbering-system-digits.txt: numberingSystems.json, "name digits", for
 #   the numbering systems with a digit for each of 0 to 9.
 # - currencies.txt: the BCP 47 currency data, one ISO 4217 code per line.
+# - currency-formats.txt: each locale's numbers.json, "locale system
+#   standardPattern accountingPattern insertBetween" for each numbering
+#   system it has currency formats for, leaving out the lines the same as
+#   those of the locale less its last subtag.
+# - currency-unit-patterns.txt: each locale's numbers.json, "locale system
+#   count pattern", the pattern that puts a number beside a currency's name.
+# - currency-symbols.txt and currency-names.txt: each locale's
+#   currencies.json, "locale code field value", the field "symbol" or
+#   "narrow" in the first, and "name" or a plural category in the second.
+#   These three keep only the lines a lookup needs: one that walks the
+#   locale's prefixes and then "und", and falls back as currency_fallback
+#   and currency_unit_pattern_lines say.
+# - currency-digits.txt: ISO 4217's list one, "code minorUnits", for each
+#   code with a number of minor units.
 #
 # Every subtag is written in lowercase, with "-" between subtags. The files
 # are committed; run this only to move to another CLDR version.
 
 require 'json'
 require 'net/http'
+require 'rexml/document'
 require 'uri'
 
 CLDR_VERSION = '49.1.0'
 BASE_URL = "https://raw.githubusercontent.com/unicode-org/cldr-json/#{CLDR_VERSION}/cldr-json".freeze
+# ISO 4217's list of current currencies and funds, which its maintenance
+# agency publishes unversioned; the generated file names its date.
+ISO_4217_URL = 'https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml'
 RESOURCES = File.expand_path('../Sources/Intl/Resources', __dir__)
 BCP47_FILES = %w[calendar collation currency measure number segmentation timezone transform variant].freeze
 
-def fetch(path)
-  response = Net::HTTP.get_response(URI("#{BASE_URL}/#{path}"))
-  abort "Could not fetch #{path}: #{response.code}" unless response.is_a?(Net::HTTPSuccess)
-  JSON.parse(response.body)
+def fetch_body(url)
+  response = Net::HTTP.get_response(URI(url))
+  abort "Could not fetch #{url}: #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+  response.body.force_encoding('UTF-8')
 end
+
+def fetch(path) = JSON.parse(fetch_body("#{BASE_URL}/#{path}"))
 
 def subtags(text) = text.downcase.tr('_', '-')
 
@@ -272,6 +292,170 @@ def currency_lines
   end
 end
 
+# "JPY 0": each ISO 4217 code with a number of minor units, the digits after
+# the decimal separator that ECMA-402's CurrencyDigits gives it. A code the
+# list repeats, once per country, has the same minor units each time.
+def currency_digit_lines(document)
+  document.get_elements('//CcyNtry').filter_map do |entry|
+    code = entry.elements['Ccy']&.text
+    digits = entry.elements['CcyMnrUnts']&.text
+    "#{code} #{digits}" if code && digits&.match?(/\A\d+\z/)
+  end.uniq
+end
+
+# The locale and each prefix of it, then "und", as a lookup walks them.
+def fallback_chain(locale)
+  parts = locale.split('-')
+  chain = parts.size.downto(1).map { parts.first(it).join('-') }
+  locale == 'und' ? chain : chain + ['und']
+end
+
+# The value a lookup of "<locale> <key> <field>" finds among the lines kept
+# so far, walking the locale's fallback chain, or nil.
+def kept_value(lines, locale, key, field)
+  fallback_chain(locale).each do |each_locale|
+    value = lines["#{each_locale} #{key} #{field}"]
+    return value if value
+  end
+  nil
+end
+
+# Locales in the order their lines are decided: "und", then each locale
+# after the shorter ones it falls back to.
+def by_depth(locales) = locales.sort_by { [it == 'und' ? 0 : it.count('-') + 1, it] }
+
+CURRENCY_COUNTS = %w[zero one two few many].freeze
+
+# What a lookup of a currency's field gives a locale whose lines do not
+# have it: the code for its symbol and name, the symbol for its narrow
+# symbol, the name for its plural "other" name, and that for its other
+# plural names.
+def currency_fallback(lines, locale, code, field)
+  case field
+  when 'symbol', 'name' then code
+  when 'narrow' then currency_lookup(lines, locale, code, 'symbol')
+  when 'other' then currency_lookup(lines, locale, code, 'name')
+  else currency_lookup(lines, locale, code, 'other')
+  end
+end
+
+def currency_lookup(lines, locale, code, field)
+  kept_value(lines, locale, code, field) || currency_fallback(lines, locale, code, field)
+end
+
+# A locale's own value of each field of a currency, with CLDR's fallbacks.
+def currency_values(entry, code)
+  symbol = entry['symbol'] || code
+  name = entry['displayName'] || code
+  other = entry['displayName-count-other'] || name
+  values = { 'symbol' => symbol, 'narrow' => entry['symbol-alt-narrow'] || symbol, 'name' => name, 'other' => other }
+  CURRENCY_COUNTS.each { values[it] = entry["displayName-count-#{it}"] || other }
+  values
+end
+
+CURRENCY_SYMBOL_FIELDS = %w[symbol narrow].freeze
+CURRENCY_NAME_FIELDS = (%w[name other] + CURRENCY_COUNTS).freeze
+
+# "en USD symbol $" or "en USD one US dollar": the fields of each currency
+# (symbols or names), keeping only the lines a lookup needs to find each
+# locale's own values. Each field comes after those it falls back to.
+def currency_field_lines(currencies, fields)
+  codes = currencies.values.flat_map(&:keys).uniq
+  lines = {}
+  by_depth(currencies.keys).each do |locale|
+    codes.each { keep_currency_fields(lines, locale, it, currencies[locale].fetch(it, {}), fields) }
+  end
+  lines.map { |key, value| "#{key} #{value}" }
+end
+
+# Adds a locale's lines for a currency's fields that a lookup would not
+# already find.
+def keep_currency_fields(lines, locale, code, entry, fields)
+  currency_values(entry, code).slice(*fields).each do |field, value|
+    abort "A currency field of #{locale} #{code} has a line break: #{value}" if value.include?("\n")
+    lines["#{locale} #{code} #{field}"] = value unless currency_lookup(lines, locale, code, field) == value
+  end
+end
+
+# Each available locale's currencies.json, keyed by its subtags.
+def currencies_by_locale
+  locales = fetch('cldr-core/availableLocales.json').dig('availableLocales', 'full')
+  locales.to_h do |locale|
+    currencies = fetch("cldr-numbers-full/main/#{locale}/currencies.json")
+    [subtags(locale), currencies.dig('main', locale, 'numbers', 'currencies')]
+  end
+end
+
+CURRENCY_MATCH = '[[:^S:]&[:^Z:]]'
+SURROUNDING_MATCH = '[:digit:]'
+
+# The text put between a currency symbol and a digit, checking that the
+# currency spacing matches what Intl's code assumes: a symbol that ends (or
+# starts) with a character that is not a symbol or a separator, beside a digit.
+def insert_between(spacing, system)
+  sides = [spacing['beforeCurrency'], spacing['afterCurrency']]
+  matches = sides.all? { it['currencyMatch'] == CURRENCY_MATCH && it['surroundingMatch'] == SURROUNDING_MATCH }
+  same = sides.map { it['insertBetween'] }.uniq.size == 1
+  abort "The currency spacing of #{system} is not the one Intl handles: #{spacing}" unless matches && same
+  sides.first['insertBetween']
+end
+
+# The fields of a locale's currency formats in a numbering system: the
+# standard and accounting patterns and the currency spacing's text.
+def currency_format_fields(formats, system)
+  fields = [formats['standard'], formats['accounting'], insert_between(formats['currencySpacing'], system)]
+  abort "A currency format field of #{system} has a space: #{fields}" if fields.any? { it.include?(' ') }
+  fields.join(' ')
+end
+
+# Each "locale system" of the data and its currency format fields.
+def currency_formats(numbers)
+  numbers.each_with_object({}) do |(locale, data), formats|
+    data.each do |key, value|
+      system = key[/\AcurrencyFormats-numberSystem-(.+)\z/, 1]
+      formats["#{subtags(locale)} #{system}"] = currency_format_fields(value, system) if system
+    end
+  end
+end
+
+# "en latn ¤#,##0.00 ¤#,##0.00;(¤#,##0.00)  ", leaving out each line that is
+# the same as its truncated parent's, which a lookup falls back to.
+def currency_format_lines(numbers)
+  formats = currency_formats(numbers)
+  formats.filter_map do |key, fields|
+    locale, system = key.split
+    next "#{key} #{fields}" if locale == 'und'
+
+    "#{key} #{fields}" unless formats["#{truncated_parent(locale)} #{system}"] == fields
+  end
+end
+
+# "ar latn few {0} {1}": the pattern that puts a number and a currency's
+# plural name together, for currencyDisplay "name", keeping only the lines a
+# lookup needs; a count it does not find takes "other", and "other" takes
+# "{0} {1}".
+def currency_unit_pattern_lines(numbers)
+  lines = {}
+  numbers_by_subtags = numbers.transform_keys { subtags(it) }
+  by_depth(numbers_by_subtags.keys).each do |locale|
+    numbers_by_subtags[locale].each do |key, formats|
+      system = key[/\AcurrencyFormats-numberSystem-(.+)\z/, 1]
+      keep_unit_patterns(lines, locale, system, formats) if system
+    end
+  end
+  lines.map { |key, value| "#{key} #{value}" }
+end
+
+# Adds a locale's lines for the unit patterns of a numbering system that a
+# lookup would not already find.
+def keep_unit_patterns(lines, locale, system, formats)
+  (['other'] + CURRENCY_COUNTS).each do |count|
+    pattern = formats["unitPattern-count-#{count}"] || formats['unitPattern-count-other'] || '{0} {1}'
+    found = kept_value(lines, locale, system, count) || kept_value(lines, locale, system, 'other') || '{0} {1}'
+    lines["#{locale} #{system} #{count}"] = pattern unless found == pattern
+  end
+end
+
 aliases = fetch('cldr-core/supplemental/aliases.json').dig('supplemental', 'metadata', 'alias')
 {
   'language-aliases.txt'    => 'languageAlias',
@@ -301,3 +485,14 @@ write('numbering-systems.txt', 'numbers.json', numbering_system_lines(numbers))
 write('number-formats.txt', 'numbers.json', number_format_lines(numbers))
 write('numbering-system-digits.txt', 'numberingSystems.json', numbering_system_digit_lines)
 write('currencies.txt', 'the BCP 47 currency data', currency_lines)
+write('currency-formats.txt', 'numbers.json', currency_format_lines(numbers))
+write('currency-unit-patterns.txt', 'numbers.json', currency_unit_pattern_lines(numbers))
+currencies = currencies_by_locale
+write('currency-symbols.txt', 'currencies.json', currency_field_lines(currencies, CURRENCY_SYMBOL_FIELDS))
+write('currency-names.txt', 'currencies.json', currency_field_lines(currencies, CURRENCY_NAME_FIELDS))
+
+currency_list = REXML::Document.new(fetch_body(ISO_4217_URL))
+published = currency_list.root.attributes['Pblshd']
+File.write(File.join(RESOURCES, 'currency-digits.txt'),
+           "# Generated by script/generate-locale-data from ISO 4217's list one, published #{published}. " \
+           "Do not edit.\n#{currency_digit_lines(currency_list).sort.join("\n")}\n")

@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 2,
+  "expectedFailures" : 0,
   "name" : "test262 staging",
   "package" : "JSInterpreter",
-  "passing" : 11,
+  "passing" : 13,
   "path" : "test/staging/sm/fields",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

@@ -1,0 +1,1 @@
+- Fixed this for a parenthesized optional chain as a callee, names of anonymous functions in class fields with computed keys, and var initializers inside with resolving their binding first.

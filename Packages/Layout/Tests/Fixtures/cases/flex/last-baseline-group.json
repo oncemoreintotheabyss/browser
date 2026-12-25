@@ -1,0 +1,32 @@
+{
+  "description": "align-self: last baseline in rows of empty items, whose last baselines are synthesized at their bottom border edges. Items align so their last baselines meet, and the one furthest from its cross-end margin edge to its baseline sits flush with the line's cross end: in a 100-tall row a 20-tall item goes to 75, 5 above the bottom margin of a 40-tall one at 55. In an auto-height row the line is the largest distance above a last baseline (40) and below one (5), 45 tall: a 20-tall item with a top margin of 10 goes to 20.",
+  "source": "own",
+  "viewport": {
+    "width": 400,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "align-items": "last baseline", "display": "flex", "height": 100 },
+          "children": [
+            { "node": 3, "style": { "display": "block", "height": 20, "width": 50 } },
+            { "node": 4, "style": { "display": "block", "height": 40, "margin-bottom": 5, "width": 50 } }
+          ]
+        },
+        {
+          "node": 5,
+          "style": { "align-items": "last baseline", "display": "flex" },
+          "children": [
+            { "node": 6, "style": { "display": "block", "height": 20, "margin-top": 10, "width": 50 } },
+            { "node": 7, "style": { "display": "block", "height": 40, "margin-bottom": 5, "width": 50 } }
+          ]
+        }
+      ]
+    }
+  }
+}

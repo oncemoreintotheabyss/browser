@@ -1,2 +1,0 @@
-globalthis-config-only-properties.js sloppy
-globalthis-config-only-properties.js strict

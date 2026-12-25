@@ -15,6 +15,12 @@ import Testing
         + "!Object.getOwnPropertyDescriptor(globalThis, name).configurable).join()')",
       "NaN,Infinity,undefined"
     ),
+    (
+      "(realm => realm.evaluate('const a = 1; a') + realm.evaluate('const a = 2; a'))"
+        + "(new ShadowRealm())",
+      "3"
+    ),
+    ("(realm => realm.evaluate('var b = 4') ?? realm.evaluate('b'))(new ShadowRealm())", "4"),
   ])
   func shadowRealm(_ source: String, _ expected: String) {
     let result = evaluate("try { String(\(source)) } catch (error) { error.name }")

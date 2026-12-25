@@ -32,8 +32,9 @@ extension JSRuntime {
 
   /// Parses and compiles eval code. A syntax error is a SyntaxError; a
   /// construct the compiler does not support yet is an Error, so that it is
-  /// never taken for one.
-  private static func compileIndirectEval(
+  /// never taken for one. ShadowRealm's evaluate compiles its code this way
+  /// too.
+  static func compileIndirectEval(
     _ source: String,
     _ fail: (ErrorKind, String) throws(JSThrow) -> Never
   ) throws(JSThrow) -> CodeBlock {

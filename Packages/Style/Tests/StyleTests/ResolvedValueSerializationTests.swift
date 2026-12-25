@@ -22,6 +22,15 @@ struct ResolvedValueSerializationTests {
     #expect(ComputedValueSerialization.resolvedValue(of: .lineHeight, in: style) == "80px")
   }
 
+  @Test func aLegacyNameAliasHasItsLonghandsValue() {
+    var style = ComputedStyle()
+    style.rowGap = .lengthPercentage(.length(pixels: 10))
+
+    #expect(ComputedValueSerialization.value(ofShorthand: "grid-row-gap", in: style) == "10px")
+    #expect(ComputedValueSerialization.value(ofShorthand: "-webkit-order", in: style) == "0")
+    #expect(ComputedValueSerialization.value(ofShorthand: "row-gap", in: style) == nil)
+  }
+
   @Test func otherValuesAreComputed() {
     #expect(ComputedValueSerialization.resolvedValue(of: .display, in: ComputedStyle()) == "inline")
   }

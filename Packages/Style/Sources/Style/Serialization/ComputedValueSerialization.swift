@@ -56,13 +56,25 @@ public enum ComputedValueSerialization {
   /// `grid-column`, `grid-area`, `flex`, `flex-flow`, `margin`, `padding`, `inset`, `gap`,
   /// `grid-gap`, `overflow`, `place-content`, `place-items`, `place-self`, `white-space`,
   /// `text-wrap`, `text-decoration`, and `font`, and `word-wrap` and `font-width`, the names `StyleProperty`
-  /// has under another name. Nil for any other name.
+  /// has under another name, and the other legacy name aliases of one longhand
+  /// (`grid-row-gap`, `-webkit-align-items`). Nil for any other name.
   public static func value(ofShorthand name: String, in style: ComputedStyle) -> String? {
     GridSerialization.shorthandValue(of: name, in: style)
       ?? FlexSerialization.shorthandValue(of: name, in: style)
       ?? BoxShorthandSerialization.shorthandValue(of: name, in: style)
       ?? TextShorthandSerialization.shorthandValue(of: name, in: style)
       ?? FontShorthandSerialization.shorthandValue(of: name, in: style)
+      ?? aliasValue(of: name, in: style)
+  }
+
+  /// The value of the longhand a legacy name alias stands for: a name whose definition sets
+  /// one physical longhand of another name.
+  private static func aliasValue(of name: String, in style: ComputedStyle) -> String? {
+    guard let definition = PropertyRegistry.definition(named: name),
+      definition.longhands.count == 1, case .physical(let property) = definition.longhands[0],
+      property.rawValue != name
+    else { return nil }
+    return resolvedValue(of: property, in: style)
   }
 
   /// Every property whose value differs from its initial value, in

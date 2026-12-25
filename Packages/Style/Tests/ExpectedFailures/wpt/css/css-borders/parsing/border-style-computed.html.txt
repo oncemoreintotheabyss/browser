@@ -1,4 +1,0 @@
-Property border-style value 'hidden dotted dashed'
-Property border-style value 'inset outset'
-Property border-style value 'none'
-Property border-style value 'solid double groove ridge'

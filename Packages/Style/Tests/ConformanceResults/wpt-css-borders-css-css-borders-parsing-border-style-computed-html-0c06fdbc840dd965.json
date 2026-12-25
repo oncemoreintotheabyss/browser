@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 4,
+  "expectedFailures" : 0,
   "name" : "wpt css-borders",
   "package" : "Style",
-  "passing" : 4,
+  "passing" : 8,
   "path" : "css/css-borders/parsing/border-style-computed.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

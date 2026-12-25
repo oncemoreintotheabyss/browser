@@ -1,0 +1,1 @@
+- Drawers come back as each window left them, and a new window starts with them as they were last left.

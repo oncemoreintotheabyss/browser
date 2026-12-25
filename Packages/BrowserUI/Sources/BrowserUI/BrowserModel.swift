@@ -127,7 +127,8 @@ public final class BrowserModel {
   }
 
   /// Makes the state for a window that is opening: the next saved window
-  /// to restore, if any is left, otherwise one tab at the home page.
+  /// to restore, if any is left, otherwise one tab at the home page. A new
+  /// window's drawers start as the last ones were left.
   func openWindow() -> BrowserWindowViewModel {
     let window = BrowserWindowViewModel(
       engines: engines,
@@ -137,6 +138,9 @@ public final class BrowserModel {
       downloads: downloads,
       pageActions: pageActions
     )
+    if let lastUsed = settings.drawers.lastUsed {
+      window.drawers.restore(lastUsed)
+    }
     if let url = urlForNextWindow {
       window.openTab(loading: url)
       urlForNextWindow = nil
@@ -145,8 +149,19 @@ public final class BrowserModel {
     } else {
       window.restore(windowsToRestore.removeFirst())
     }
+    // Only now, so that restoring a window is not taken for changing it.
+    window.drawers.changed = { [weak self] in self?.rememberDrawers($0) }
     windows.append(window)
     return window
+  }
+
+  /// Keeps how a window's drawers were left, for the next new window.
+  private func rememberDrawers(_ drawers: SavedDrawers) {
+    guard drawers != settings.drawers.lastUsed else { return }
+
+    var newSettings = settings
+    newSettings.drawers.lastUsed = drawers
+    updateSettings(newSettings)
   }
 
   /// How many more windows the first window to open should open, so that

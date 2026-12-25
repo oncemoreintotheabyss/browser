@@ -4,7 +4,8 @@ import Observation
 
 /// The drawers of one browser window: which are open, which side each is on,
 /// how the tabs drawer lays its tabs out, and which of the page actions
-/// still to be built are on. Kept for as long as the window is open, not between launches.
+/// still to be built are on. All but the actions are kept between launches,
+/// as ``saved``.
 @MainActor
 @Observable
 final class WindowDrawers {
@@ -14,14 +15,47 @@ final class WindowDrawers {
   /// How far a toggle and the address capsule sit from the window's edges.
   static let margin: CGFloat = 12
 
-  var tabsLayout = TabsLayout.iconAndTitle
+  var tabsLayout = TabsLayout.iconAndTitle {
+    didSet { changed?(saved) }
+  }
 
   /// Whether the drawers have swapped sides: tabs on the right.
-  private(set) var isFlipped = false
+  private(set) var isFlipped = false {
+    didSet { changed?(saved) }
+  }
 
-  private var isTabsDrawerOpen = true
-  private var isActionsDrawerOpen = true
+  private var isTabsDrawerOpen = true {
+    didSet { changed?(saved) }
+  }
+
+  private var isActionsDrawerOpen = true {
+    didSet { changed?(saved) }
+  }
+
   private var actionsOn: Set<PageAction> = []
+
+  /// Called with how the drawers are left each time that changes, for a new
+  /// window to start the same way.
+  @ObservationIgnored var changed: ((SavedDrawers) -> Void)?
+
+  /// How the drawers are left, as it is saved.
+  var saved: SavedDrawers {
+    SavedDrawers(
+      isTabsDrawerOpen: isTabsDrawerOpen,
+      isActionsDrawerOpen: isActionsDrawerOpen,
+      isFlipped: isFlipped,
+      tabsLayout: tabsLayout.rawValue
+    )
+  }
+
+  /// Puts the drawers back as they were left. A layout that no longer
+  /// exists leaves the one in use.
+  func restore(_ saved: SavedDrawers) {
+    isTabsDrawerOpen = saved.isTabsDrawerOpen
+    isActionsDrawerOpen = saved.isActionsDrawerOpen
+    isFlipped = saved.isFlipped
+    tabsLayout = TabsLayout(rawValue: saved.tabsLayout) ?? tabsLayout
+  }
 
   /// The drawer on the page's left: tabs, unless flipped.
   var leadingDrawer: Drawer {

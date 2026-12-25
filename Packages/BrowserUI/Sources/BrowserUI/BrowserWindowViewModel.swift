@@ -76,16 +76,21 @@ final class BrowserWindowViewModel: Identifiable {
     self.recordsHistory = recordsHistory
   }
 
-  /// What a saved session keeps of this window: its tabs in order and which
-  /// one is selected.
+  /// What a saved session keeps of this window: its tabs in order, which
+  /// one is selected, and how its drawers are left.
   var savedWindow: SavedWindow {
-    SavedWindow(tabs: tabs.map(\.savedTab), selectedTabIndex: selectedTabIndex)
+    SavedWindow(
+      tabs: tabs.map(\.savedTab), selectedTabIndex: selectedTabIndex, drawers: drawers.saved)
   }
 
   /// Opens the tabs of a saved window after any this window has, each with
   /// the engine it had (or the first engine, when that one is gone), loading
-  /// the address it was showing, and selects the tab that was selected.
+  /// the address it was showing, selects the tab that was selected, and puts
+  /// the drawers back as they were left.
   func restore(_ savedWindow: SavedWindow) {
+    if let savedDrawers = savedWindow.drawers {
+      drawers.restore(savedDrawers)
+    }
     let restoredTabs = savedWindow.tabs.compactMap(makeTab(restoring:))
     guard !restoredTabs.isEmpty else { return }
 

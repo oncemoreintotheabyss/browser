@@ -1,0 +1,10 @@
+setHTML with benign context.
+setHTML with script context.
+setHTML with script with prefix context.
+setHTML with svg:script context.
+setHTML with svg:script with prefix context.
+setHTMLUnsafe with benign context.
+setHTMLUnsafe with script context.
+setHTMLUnsafe with script with prefix context.
+setHTMLUnsafe with svg:script context.
+setHTMLUnsafe with svg:script with prefix context.

@@ -1,0 +1,40 @@
+(harness)
+Document.parseHTMLUnsafe: TrustedHTML with a sanitizer config is reported and allowed
+Document.parseHTMLUnsafe: TrustedHTML with an empty sanitizer config is not reported
+Document.parseHTMLUnsafe: string with a sanitizer config is reported twice and allowed
+Element.appendHTMLUnsafe: TrustedHTML with a sanitizer config is reported and allowed
+Element.appendHTMLUnsafe: TrustedHTML with an empty sanitizer config is not reported
+Element.appendHTMLUnsafe: TrustedHTML with runScripts true is reported and allowed
+Element.appendHTMLUnsafe: string with a sanitizer config is reported twice and allowed
+Element.prependHTMLUnsafe: TrustedHTML with a sanitizer config is reported and allowed
+Element.prependHTMLUnsafe: TrustedHTML with an empty sanitizer config is not reported
+Element.prependHTMLUnsafe: TrustedHTML with runScripts true is reported and allowed
+Element.prependHTMLUnsafe: string with a sanitizer config is reported twice and allowed
+Element.setHTMLUnsafe: TrustedHTML with a sanitizer config is reported and allowed
+Element.setHTMLUnsafe: TrustedHTML with an empty sanitizer config is not reported
+Element.setHTMLUnsafe: TrustedHTML with runScripts true is reported and allowed
+Element.setHTMLUnsafe: string with a sanitizer config is reported twice and allowed
+Node.afterHTMLUnsafe: TrustedHTML with a sanitizer config is reported and allowed
+Node.afterHTMLUnsafe: TrustedHTML with an empty sanitizer config is not reported
+Node.afterHTMLUnsafe: TrustedHTML with runScripts true is reported and allowed
+Node.afterHTMLUnsafe: string with a sanitizer config is reported twice and allowed
+Node.beforeHTMLUnsafe: TrustedHTML with a sanitizer config is reported and allowed
+Node.beforeHTMLUnsafe: TrustedHTML with an empty sanitizer config is not reported
+Node.beforeHTMLUnsafe: TrustedHTML with runScripts true is reported and allowed
+Node.beforeHTMLUnsafe: string with a sanitizer config is reported twice and allowed
+Node.replaceWithHTMLUnsafe: TrustedHTML with a sanitizer config is reported and allowed
+Node.replaceWithHTMLUnsafe: TrustedHTML with an empty sanitizer config is not reported
+Node.replaceWithHTMLUnsafe: TrustedHTML with runScripts true is reported and allowed
+Node.replaceWithHTMLUnsafe: string with a sanitizer config is reported twice and allowed
+ShadowRoot.appendHTMLUnsafe: TrustedHTML with a sanitizer config is reported and allowed
+ShadowRoot.appendHTMLUnsafe: TrustedHTML with an empty sanitizer config is not reported
+ShadowRoot.appendHTMLUnsafe: TrustedHTML with runScripts true is reported and allowed
+ShadowRoot.appendHTMLUnsafe: string with a sanitizer config is reported twice and allowed
+ShadowRoot.prependHTMLUnsafe: TrustedHTML with a sanitizer config is reported and allowed
+ShadowRoot.prependHTMLUnsafe: TrustedHTML with an empty sanitizer config is not reported
+ShadowRoot.prependHTMLUnsafe: TrustedHTML with runScripts true is reported and allowed
+ShadowRoot.prependHTMLUnsafe: string with a sanitizer config is reported twice and allowed
+ShadowRoot.setHTMLUnsafe: TrustedHTML with a sanitizer config is reported and allowed
+ShadowRoot.setHTMLUnsafe: TrustedHTML with an empty sanitizer config is not reported
+ShadowRoot.setHTMLUnsafe: TrustedHTML with runScripts true is reported and allowed
+ShadowRoot.setHTMLUnsafe: string with a sanitizer config is reported twice and allowed

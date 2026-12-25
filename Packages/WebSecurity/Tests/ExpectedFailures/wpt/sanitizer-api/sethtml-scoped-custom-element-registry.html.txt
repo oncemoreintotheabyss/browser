@@ -1,0 +1,9 @@
+setHTML constructs nested custom elements with the scoped registry
+setHTML on a shadow root uses the shadow root's registry, not the host's
+setHTML uses the target's scoped custom element registry
+setHTML with replaceWithChildrenElements preserves the scoped custom element registry for children
+setHTMLUnsafe constructs nested custom elements with the scoped registry
+setHTMLUnsafe on a shadow root uses the shadow root's registry, not the host's
+setHTMLUnsafe uses the target's scoped custom element registry
+setHTMLUnsafe with a sanitizer uses the target's scoped custom element registry
+setHTMLUnsafe with replaceWithChildrenElements preserves the scoped custom element registry for children

@@ -8,7 +8,8 @@ import WPTSubtests
 /// measures its whole suite: every file less the ones `PortedFiles` reports and the generated
 /// files `SecurityFeaturesConformanceTests` and `CSPGeneratedConformanceTests` run, and the
 /// embedded-enforcement files `EmbeddedEnforcementConformanceTests` runs, and the trusted-types
-/// pages `WPTTrustedTypesPageTests` runs.
+/// pages `WPTTrustedTypesPageTests` runs, and the sanitizer-api pages `WPTSanitizerPageTests`
+/// runs.
 @Suite struct WPTNotRunYetTests {
   static let directories = [
     "content-security-policy",
@@ -54,6 +55,7 @@ import WPTSubtests
       .union(CSPGeneratedConformanceTests.paths)
       .union(EmbeddedEnforcementConformanceTests.paths)
       .union(WPTTrustedTypesPageTests.paths)
+      .union(WPTSanitizerPageTests.paths)
     return directories.flatMap { directory in
       let files = try? WPTTestDirectory(
         path: directory, suiteFolder: suiteFolder, fetchedFolders: fetchedFolders

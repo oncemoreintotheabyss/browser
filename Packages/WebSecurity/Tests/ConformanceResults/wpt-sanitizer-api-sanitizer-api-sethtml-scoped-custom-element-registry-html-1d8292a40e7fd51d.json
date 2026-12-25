@@ -2,18 +2,18 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 9,
   "name" : "wpt sanitizer-api",
   "package" : "WebSecurity",
   "passing" : 0,
   "path" : "sanitizer-api/sethtml-scoped-custom-element-registry.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 9
+
   },
-  "skipped" : 9,
+  "skipped" : 0,
   "spec" : "sanitizer-api",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 9,
   "upstreamTotal" : 9
 }

@@ -1,0 +1,1 @@
+- Ran web-platform-tests' sanitizer-api pages with the Sanitizer class configured by SanitizerConfig.

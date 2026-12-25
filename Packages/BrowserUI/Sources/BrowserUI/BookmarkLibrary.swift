@@ -45,11 +45,7 @@ final class BookmarkLibrary {
     let text = text.trimmingCharacters(in: .whitespaces)
     guard !text.isEmpty else { return [] }
 
-    return allItems.filter { item in
-      guard let url = item.url else { return false }
-      return item.title.localizedStandardContains(text)
-        || url.absoluteString.localizedStandardContains(text)
-    }
+    return allItems.filter { $0.isPage(matching: text) }
   }
 
   /// Every item, each folder followed by what is in it.
@@ -65,7 +61,7 @@ final class BookmarkLibrary {
   func addBookmark(url: URL, title: String) async {
     guard !contains(url) else { return }
 
-    let title = title.isEmpty ? (url.host() ?? url.absoluteString) : title
+    let title = BookmarkItem.title(for: url, titled: title)
     _ = try? await store.addBookmark(url: url, title: title)
     await refresh()
   }

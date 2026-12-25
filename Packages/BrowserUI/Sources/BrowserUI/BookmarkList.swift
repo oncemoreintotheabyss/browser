@@ -9,8 +9,7 @@ struct BookmarkList: View {
   let open: (URL) -> Void
 
   @State private var searchText = ""
-  @State private var itemBeingRenamed: BookmarkItem?
-  @State private var newTitle = ""
+  @State private var renaming = RenameAlert.Renaming()
 
   var body: some View {
     Group {
@@ -37,11 +36,7 @@ struct BookmarkList: View {
         Task { await library.addFolder(title: "New Folder", in: nil) }
       }
     }
-    .alert("Rename", isPresented: isRenaming) {
-      TextField("Name", text: $newTitle)
-      Button("Rename", action: rename)
-      Button("Cancel", role: .cancel) {}
-    }
+    .modifier(RenameAlert(renaming: $renaming, rename: library.rename))
   }
 
   private func row(for item: BookmarkItem) -> some View {
@@ -56,27 +51,9 @@ struct BookmarkList: View {
     .buttonStyle(.plain)
     .contextMenu {
       BookmarkItemMenu(item: item, library: library) {
-        newTitle = item.title
-        itemBeingRenamed = item
+        renaming.start(item)
       }
     }
-  }
-
-  private var isRenaming: Binding<Bool> {
-    Binding {
-      itemBeingRenamed != nil
-    } set: { isPresented in
-      if !isPresented {
-        itemBeingRenamed = nil
-      }
-    }
-  }
-
-  private func rename() {
-    guard let item = itemBeingRenamed else { return }
-
-    let title = newTitle
-    Task { await library.rename(id: item.id, to: title) }
   }
 }
 

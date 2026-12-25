@@ -19,17 +19,18 @@ extension BrowserTabViewModel {
   private func isCovered(_ url: URL?) -> Bool {
     guard let url, let pageActions else { return false }
 
-    return pageActions.isOn(.flag, forPageAt: url) && url != uncoveredURL
+    return pageActions.isOn(.flag, forPageAt: url) && url.withoutFragment != uncoveredURL
   }
 
-  /// Uncovers the page until the tab leaves it. The page stays flagged.
+  /// Uncovers the page until the tab leaves it: going to another place in
+  /// the page is not leaving it. The page stays flagged.
   func showCoveredPage() {
-    guard let url = pageURL else { return }
+    guard let url = pageURL?.withoutFragment else { return }
 
     uncoveredURL = url
     coverWatcher?.cancel()
     coverWatcher = Task { [weak self] in
-      let urls = Observations { [weak self] in self?.page.currentURL }
+      let urls = Observations { [weak self] in self?.page.currentURL?.withoutFragment }
       for await current in urls where current != url { break }
       guard !Task.isCancelled else { return }
 

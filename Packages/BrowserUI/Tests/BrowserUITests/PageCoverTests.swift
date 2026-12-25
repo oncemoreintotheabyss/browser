@@ -81,6 +81,36 @@ struct PageCoverTests {
   }
 
   @Test
+  func `a flagged page is covered at any place in it`() async throws {
+    let comments = try #require(URL(string: "#comments", relativeTo: home)?.absoluteURL)
+    await actions.toggle(.flag)
+
+    window.show(comments)
+    #expect(tab.isCovered)
+
+    await actions.toggle(.flag)
+    #expect(!tab.isCovered)
+
+    window.show(home)
+    #expect(!tab.isCovered)
+  }
+
+  @Test
+  func `a shown page stays uncovered when the tab goes to another place in it`() async throws {
+    let comments = try #require(URL(string: "#comments", relativeTo: home)?.absoluteURL)
+    await actions.toggle(.flag)
+    tab.showCoveredPage()
+
+    window.show(comments)
+    #expect(!(await eventually(timeout: .milliseconds(100)) { tab.isCovered }))
+
+    window.show(swift)
+    #expect(await eventually { tab.uncoveredURL == nil })
+    window.show(comments)
+    #expect(tab.isCovered)
+  }
+
+  @Test
   func `flagging a page again covers it, though it was shown before`() async {
     await actions.toggle(.flag)
     tab.showCoveredPage()

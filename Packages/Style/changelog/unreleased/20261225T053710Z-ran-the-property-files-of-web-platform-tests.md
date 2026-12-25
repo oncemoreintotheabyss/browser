@@ -1,0 +1,1 @@
+- Ran the property files of web-platform-tests' css-fonts, css-inline, css-lists, css-text, and css-ui parsing folders.

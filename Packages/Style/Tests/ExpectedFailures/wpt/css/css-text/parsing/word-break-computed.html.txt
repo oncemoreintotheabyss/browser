@@ -1,0 +1,2 @@
+Property word-break value 'auto-phrase'
+Property word-break value 'break-word'

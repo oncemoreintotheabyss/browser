@@ -1,0 +1,4 @@
+Property font-weight value 'calc(-100)'
+Property font-weight value 'calc(0)'
+Property font-weight value 'calc(100 + (sign(20cqw - 10px) * 5))'
+Property font-weight value 'calc(600 + 700)'

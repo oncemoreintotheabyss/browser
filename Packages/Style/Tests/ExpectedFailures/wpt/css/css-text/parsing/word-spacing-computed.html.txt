@@ -1,0 +1,4 @@
+Property word-spacing value '-5%'
+Property word-spacing value '110%'
+Property word-spacing value 'calc(10% - 20%)'
+Property word-spacing value 'calc(10px - (5% + 10%)'

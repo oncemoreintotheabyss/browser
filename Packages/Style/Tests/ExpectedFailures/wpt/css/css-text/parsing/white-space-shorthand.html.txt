@@ -1,0 +1,74 @@
+Property white-space value 'break-spaces wrap'
+Property white-space value 'break-spaces'
+Property white-space value 'collapse nowrap'
+Property white-space value 'collapse wrap discard-after discard-before'
+Property white-space value 'collapse wrap discard-before discard-after discard-inner'
+Property white-space value 'collapse wrap discard-before'
+Property white-space value 'collapse wrap'
+Property white-space value 'collapse'
+Property white-space value 'discard-after discard-before'
+Property white-space value 'discard-after discard-inner discard-before preserve nowrap'
+Property white-space value 'discard-after discard-inner discard-before'
+Property white-space value 'discard-after nowrap'
+Property white-space value 'discard-after'
+Property white-space value 'discard-before collapse wrap'
+Property white-space value 'discard-before discard-after discard-inner'
+Property white-space value 'discard-before preserve'
+Property white-space value 'discard-before'
+Property white-space value 'discard-inner discard-after discard-before'
+Property white-space value 'discard-inner discard-before discard-after collapse wrap'
+Property white-space value 'discard-inner nowrap preserve'
+Property white-space value 'discard-inner preserve nowrap'
+Property white-space value 'discard-inner'
+Property white-space value 'nowrap collapse'
+Property white-space value 'nowrap discard-after'
+Property white-space value 'nowrap preserve'
+Property white-space value 'nowrap preserve-breaks'
+Property white-space value 'nowrap'
+Property white-space value 'preserve discard-before'
+Property white-space value 'preserve nowrap discard-inner discard-before discard-after'
+Property white-space value 'preserve nowrap discard-inner'
+Property white-space value 'preserve nowrap'
+Property white-space value 'preserve wrap'
+Property white-space value 'preserve'
+Property white-space value 'preserve-breaks nowrap'
+Property white-space value 'preserve-breaks wrap'
+Property white-space value 'preserve-breaks'
+Property white-space value 'wrap break-spaces'
+Property white-space value 'wrap collapse discard-before'
+Property white-space value 'wrap collapse'
+Property white-space value 'wrap preserve'
+Property white-space value 'wrap preserve-breaks'
+Property white-space value 'wrap'
+e.style['white-space'] = "break-spaces wrap" should set the property value
+e.style['white-space'] = "collapse nowrap" should set the property value
+e.style['white-space'] = "collapse wrap discard-after discard-before" should set the property value
+e.style['white-space'] = "collapse wrap discard-before discard-after discard-inner" should set the property value
+e.style['white-space'] = "collapse wrap discard-before" should set the property value
+e.style['white-space'] = "collapse wrap" should set the property value
+e.style['white-space'] = "collapse" should set the property value
+e.style['white-space'] = "discard-after discard-before" should set the property value
+e.style['white-space'] = "discard-after discard-inner discard-before preserve nowrap" should set the property value
+e.style['white-space'] = "discard-after discard-inner discard-before" should set the property value
+e.style['white-space'] = "discard-after nowrap" should set the property value
+e.style['white-space'] = "discard-before collapse wrap" should set the property value
+e.style['white-space'] = "discard-before preserve" should set the property value
+e.style['white-space'] = "discard-inner discard-after discard-before" should set the property value
+e.style['white-space'] = "discard-inner discard-before discard-after collapse wrap" should set the property value
+e.style['white-space'] = "discard-inner nowrap preserve" should set the property value
+e.style['white-space'] = "discard-inner preserve nowrap" should set the property value
+e.style['white-space'] = "nowrap collapse" should set the property value
+e.style['white-space'] = "nowrap preserve" should set the property value
+e.style['white-space'] = "nowrap preserve-breaks" should set the property value
+e.style['white-space'] = "preserve nowrap discard-inner discard-before discard-after" should set the property value
+e.style['white-space'] = "preserve nowrap" should set the property value
+e.style['white-space'] = "preserve wrap" should set the property value
+e.style['white-space'] = "preserve" should set the property value
+e.style['white-space'] = "preserve-breaks wrap" should set the property value
+e.style['white-space'] = "preserve-breaks" should set the property value
+e.style['white-space'] = "wrap break-spaces" should set the property value
+e.style['white-space'] = "wrap collapse discard-before" should set the property value
+e.style['white-space'] = "wrap collapse" should set the property value
+e.style['white-space'] = "wrap preserve" should set the property value
+e.style['white-space'] = "wrap preserve-breaks" should set the property value
+e.style['white-space'] = "wrap" should set the property value

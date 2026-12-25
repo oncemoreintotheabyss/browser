@@ -1,0 +1,6 @@
+Property list-style-type value 'symbols("string")'
+Property list-style-type value 'symbols(alphabetic "first" "second")'
+Property list-style-type value 'symbols(cyclic "string")'
+Property list-style-type value 'symbols(cyclic "○" "●")'
+Property list-style-type value 'symbols(fixed "1")'
+Property list-style-type value 'symbols(numeric "first" "second")'

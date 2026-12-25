@@ -98,6 +98,49 @@ struct WPTRow: Sendable {
     ComputedStylePageTests.files(in: "css/css-sizing/parsing")
   }
 
+  /// The property files of `css/css-fonts`, which check what Style parses and computes.
+  /// The rest of the directory is `Typesetting`'s row of the same name, which leaves this
+  /// folder out.
+  static let fontsParsing = WPTRow(
+    name: "wpt css-fonts", directory: "css/css-fonts/parsing", spec: "css-fonts-4"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-fonts/parsing")
+  }
+
+  /// The property files of `css/css-inline`, which check what Style parses and computes.
+  /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
+  static let inlineParsing = WPTRow(
+    name: "wpt css-inline", directory: "css/css-inline/parsing", spec: "css-inline-3"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-inline/parsing")
+  }
+
+  /// The property files of `css/css-lists`, which check what Style parses and computes.
+  /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
+  static let listsParsing = WPTRow(
+    name: "wpt css-lists", directory: "css/css-lists/parsing", spec: "css-lists-3"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-lists/parsing")
+  }
+
+  /// The property files of `css/css-text`, which check what Style parses and computes.
+  /// The rest of the directory is `Typesetting`'s row of the same name, which leaves this
+  /// folder out.
+  static let textParsing = WPTRow(
+    name: "wpt css-text", directory: "css/css-text/parsing", spec: "css-text-3"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-text/parsing")
+  }
+
+  /// The property files of `css/css-ui`, which check what Style parses and computes.
+  /// The rest of the directory is `RenderPage`'s row of the same name, which leaves this folder
+  /// out.
+  static let uiParsing = WPTRow(
+    name: "wpt css-ui", directory: "css/css-ui/parsing", spec: "css-ui-4"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-ui/parsing")
+  }
+
   /// The property files of `css/css-overflow`, which check what Style parses and computes.
   /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
   static let overflowParsing = WPTRow(
@@ -173,6 +216,9 @@ struct WPTRow: Sendable {
     contain,
     displayParsing,
     flexboxParsing,
+    fontsParsing,
+    inlineParsing,
+    listsParsing,
     overflowParsing,
     positionParsing,
     selectors,
@@ -180,6 +226,8 @@ struct WPTRow: Sendable {
     selectorsLang,
     selectorsPages,
     sizingParsing,
+    textParsing,
+    uiParsing,
     values,
   ]
 

@@ -1,0 +1,1 @@
+e.style['hyphenate-limit-lines'] = "-1" should not set the property value

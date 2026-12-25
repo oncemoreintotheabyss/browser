@@ -1,0 +1,1 @@
+- Added each locale's CLDR number symbols and decimal and percent patterns, and PartitionNumberPattern for Intl.NumberFormat's decimal and percent styles.

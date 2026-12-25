@@ -69,6 +69,11 @@ public struct DecimalValue: Hashable, Sendable {
     DecimalValue(isNegative: negative, digits: digits, exponent: exponent)
   }
 
+  /// The value times `10^power`, as a percent is the number times 100.
+  func scaled(byPowerOfTen power: Int) -> DecimalValue {
+    DecimalValue(isNegative: isNegative, digits: digits, exponent: exponent + power)
+  }
+
   /// The digits of the integer `self / 10^magnitude`, for a value that is
   /// a multiple of `10^magnitude`; `0` for zero.
   func integerDigits(atMagnitude magnitude: Int) -> String {

@@ -28,6 +28,11 @@
 #   IANA name, for the zones that are in a region.
 # - numbering-systems.txt: each locale's numbers.json, "locale default
 #   native", inherited from its parent where it does not say.
+# - number-formats.txt: each locale's numbers.json, "locale system
+#   minimumGroupingDigits decimal group percent plus minus exponential
+#   infinity nan approximately decimalPattern percentPattern" for each
+#   numbering system it has symbols for, leaving out the lines the same as
+#   those of the locale less its last subtag ("und" for a language alone).
 # - numbering-system-digits.txt: numberingSystems.json, "name digits", for
 #   the numbering systems with a digit for each of 0 to 9.
 # - currencies.txt: the BCP 47 currency data, one ISO 4217 code per line.
@@ -175,12 +180,18 @@ def iana_name(data)
   data['_iana'] || data['_alias'].split.first
 end
 
-# The numbers.json fields of each available locale.
-def numbering_systems_by_locale
+# The numbers.json data of each available locale.
+def numbers_by_locale
   locales = fetch('cldr-core/availableLocales.json').dig('availableLocales', 'full')
   locales.to_h do |locale|
-    numbers = fetch("cldr-numbers-full/main/#{locale}/numbers.json").dig('main', locale, 'numbers')
-    [locale, { default: numbers['defaultNumberingSystem'], native: numbers.dig('otherNumberingSystems', 'native') }]
+    [locale, fetch("cldr-numbers-full/main/#{locale}/numbers.json").dig('main', locale, 'numbers')]
+  end
+end
+
+# Each locale's default and native numbering systems.
+def numbering_systems_by_locale(numbers)
+  numbers.transform_values do |data|
+    { default: data['defaultNumberingSystem'], native: data.dig('otherNumberingSystems', 'native') }
   end
 end
 
@@ -195,11 +206,54 @@ def inherited(systems, locale, field)
 end
 
 # "ar latn arab"
-def numbering_system_lines
-  systems = numbering_systems_by_locale
+def numbering_system_lines(numbers)
+  systems = numbering_systems_by_locale(numbers)
   systems.keys.map do |locale|
     list = [inherited(systems, locale, :default), inherited(systems, locale, :native)].uniq
     "#{subtags(locale)} #{list.join(' ')}"
+  end
+end
+
+NUMBER_SYMBOLS = %w[decimal group percentSign plusSign minusSign exponential infinity nan approximatelySign].freeze
+
+# The fields of a locale's numbering system after its name: minimum grouping
+# digits, the symbols in NUMBER_SYMBOLS' order, and the standard decimal and
+# percent patterns.
+def number_format_fields(data, system)
+  symbols = data.fetch("symbols-numberSystem-#{system}")
+  fields = [data['minimumGroupingDigits']] + NUMBER_SYMBOLS.map { symbols.fetch(it) } +
+           [data.dig("decimalFormats-numberSystem-#{system}", 'standard'),
+            data.dig("percentFormats-numberSystem-#{system}", 'standard')]
+  abort "A number format field of #{system} has a space: #{fields}" if fields.any? { it.include?(' ') }
+  fields.join(' ')
+end
+
+# Each "locale system" of the data and its fields.
+def number_formats(numbers)
+  numbers.each_with_object({}) do |(locale, data), formats|
+    data.each_key do |key|
+      system = key[/\Asymbols-numberSystem-(.+)\z/, 1]
+      formats["#{subtags(locale)} #{system}"] = number_format_fields(data, system) if system
+    end
+  end
+end
+
+# The locale a locale's data falls back to by dropping its last subtag, and
+# "und" for a language alone.
+def truncated_parent(locale)
+  parts = locale.split('-')
+  parts.size > 1 ? parts[0...-1].join('-') : 'und'
+end
+
+# "en latn 1 . , % + - E ∞ NaN ~ #,##0.### #,##0%", leaving out each line
+# that is the same as its truncated parent's, which a lookup falls back to.
+def number_format_lines(numbers)
+  formats = number_formats(numbers)
+  formats.filter_map do |key, fields|
+    locale, system = key.split
+    next "#{key} #{fields}" if locale == 'und'
+
+    "#{key} #{fields}" unless formats["#{truncated_parent(locale)} #{system}"] == fields
   end
 end
 
@@ -242,6 +296,8 @@ write('hour-cycles.txt', 'timeData.json', hour_cycle_lines)
 write('week-data.txt', 'weekData.json', week_lines)
 write('script-directions.txt', 'scriptMetadata.json', script_direction_lines)
 write('time-zones.txt', 'the BCP 47 time zone data', time_zone_lines)
-write('numbering-systems.txt', 'numbers.json', numbering_system_lines)
+numbers = numbers_by_locale
+write('numbering-systems.txt', 'numbers.json', numbering_system_lines(numbers))
+write('number-formats.txt', 'numbers.json', number_format_lines(numbers))
 write('numbering-system-digits.txt', 'numberingSystems.json', numbering_system_digit_lines)
 write('currencies.txt', 'the BCP 47 currency data', currency_lines)

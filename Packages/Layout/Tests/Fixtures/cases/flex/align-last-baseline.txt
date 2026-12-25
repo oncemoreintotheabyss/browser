@@ -1,0 +1,6 @@
+viewport 400x600
+block node=0 (0,0) 400x170
+  block node=1 (0,0) 400x100
+    block node=2 (0,80) 50x20
+  block node=3 (0,100) 120x70 margin=[0 280 0 0] padding=[10 10 10 10]
+    block node=4 (10,150) 20x10

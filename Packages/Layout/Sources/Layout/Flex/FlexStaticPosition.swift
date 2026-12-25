@@ -74,7 +74,7 @@ struct FlexStaticPosition {
     switch value {
     case .center: return .center
     case .flexEnd: return .end
-    case .end, .selfEnd: return isWrapReverse ? .start : .end
+    case .end, .lastBaseline, .selfEnd: return isWrapReverse ? .start : .end
     case .start, .selfStart: return isWrapReverse ? .end : .start
     default: return .start
     }

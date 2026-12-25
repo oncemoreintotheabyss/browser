@@ -1,0 +1,1 @@
+- TestharnessPage.run passes a TrustedTypesEnforcement through to the page's host.

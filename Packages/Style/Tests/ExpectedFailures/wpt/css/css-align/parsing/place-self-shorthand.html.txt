@@ -1,7 +1,6 @@
 e.style['place-self'] = "first baseline" should not set unrelated longhands
 e.style['place-self'] = "first baseline" should set align-self
 e.style['place-self'] = "first baseline" should set justify-self
-e.style['place-self'] = "last baseline flex-start" should set align-self
 e.style['place-self'] = "safe normal unsafe normal" should not set unrelated longhands
 e.style['place-self'] = "safe normal unsafe normal" should set align-self
 e.style['place-self'] = "safe normal unsafe normal" should set justify-self

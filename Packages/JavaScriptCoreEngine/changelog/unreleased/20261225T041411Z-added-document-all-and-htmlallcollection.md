@@ -1,0 +1,1 @@
+- Added document.all and HTMLAllCollection.

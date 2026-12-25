@@ -102,6 +102,7 @@ final class DOMBindings {
     "HTMLScriptElement",
     "HTMLTemplateElement",
     "Document",
+    "HTMLAllCollection",
     "DOMImplementation",
     "NodeIterator",
     "DOMParser",

@@ -1,2 +1,0 @@
-default-options-object-prototype.js sloppy
-default-options-object-prototype.js strict

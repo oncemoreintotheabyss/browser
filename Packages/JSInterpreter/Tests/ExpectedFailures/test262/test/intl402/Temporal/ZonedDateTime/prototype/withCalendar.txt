@@ -2,8 +2,6 @@ basic.js sloppy
 basic.js strict
 calendar-case-insensitive.js sloppy
 calendar-case-insensitive.js strict
-calendar-intl-objects.js sloppy
-calendar-intl-objects.js strict
 calendar-time-string.js sloppy
 calendar-time-string.js strict
 canonicalize-calendar.js sloppy

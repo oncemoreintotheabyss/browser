@@ -1,12 +1,4 @@
-calendars-accepted-by-DateTimeFormat.js sloppy
-calendars-accepted-by-DateTimeFormat.js strict
 calendars-accepted-by-DisplayNames.js sloppy
 calendars-accepted-by-DisplayNames.js strict
 currencies-accepted-by-DisplayNames.js sloppy
 currencies-accepted-by-DisplayNames.js strict
-numberingSystems-accepted-by-DateTimeFormat.js sloppy
-numberingSystems-accepted-by-DateTimeFormat.js strict
-numberingSystems-accepted-by-RelativeTimeFormat.js sloppy
-numberingSystems-accepted-by-RelativeTimeFormat.js strict
-timeZones-accepted-by-DateTimeFormat.js sloppy
-timeZones-accepted-by-DateTimeFormat.js strict

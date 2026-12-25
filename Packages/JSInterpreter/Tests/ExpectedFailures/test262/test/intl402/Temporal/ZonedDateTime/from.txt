@@ -4,8 +4,6 @@ argument-valid.js sloppy
 argument-valid.js strict
 basic-hebrew.js sloppy
 basic-hebrew.js strict
-calendar-intl-objects.js sloppy
-calendar-intl-objects.js strict
 calendar-invalid-era.js sloppy
 calendar-invalid-era.js strict
 calendar-not-supporting-eras.js sloppy

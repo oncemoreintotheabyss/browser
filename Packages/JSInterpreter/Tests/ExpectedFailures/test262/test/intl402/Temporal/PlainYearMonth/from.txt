@@ -2,8 +2,6 @@ argument-object.js sloppy
 argument-object.js strict
 basic-hebrew.js sloppy
 basic-hebrew.js strict
-calendar-intl-objects.js sloppy
-calendar-intl-objects.js strict
 calendar-not-supporting-eras.js sloppy
 calendar-not-supporting-eras.js strict
 calendarresolvefields-error-ordering-chinese.js sloppy

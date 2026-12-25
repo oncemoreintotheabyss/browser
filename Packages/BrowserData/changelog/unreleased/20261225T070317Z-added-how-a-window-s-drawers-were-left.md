@@ -1,0 +1,1 @@
+- Added how a window's drawers were left, to the saved session and the settings (`SavedDrawers`).

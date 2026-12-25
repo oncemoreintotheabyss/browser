@@ -10,6 +10,7 @@ public struct DrawerSettings: Codable, Equatable, Sendable {
     case dimsOtherTabs
     case hiddenPageActions
     case hiddenTabLayouts
+    case lastUsed
     case otherThumbnails
     case selectedActionColoring
     case unselectedActionColoring
@@ -36,6 +37,11 @@ public struct DrawerSettings: Codable, Equatable, Sendable {
   /// The color of actions that are on.
   public var selectedActionColoring: ActionColoring
 
+  /// How the drawers were last left in any window, for a new window to
+  /// start with, or `nil` until they have been changed. Not a choice made
+  /// in Settings.
+  public var lastUsed: SavedDrawers?
+
   /// Everything shown, in color, with the other tabs dimmed.
   public init(
     hiddenTabLayouts: Set<String> = [],
@@ -44,7 +50,8 @@ public struct DrawerSettings: Codable, Equatable, Sendable {
     dimsOtherTabs: Bool = true,
     hiddenPageActions: Set<String> = [],
     unselectedActionColoring: ActionColoring = .color,
-    selectedActionColoring: ActionColoring = .color
+    selectedActionColoring: ActionColoring = .color,
+    lastUsed: SavedDrawers? = nil
   ) {
     self.hiddenTabLayouts = hiddenTabLayouts
     self.currentThumbnails = currentThumbnails
@@ -53,6 +60,7 @@ public struct DrawerSettings: Codable, Equatable, Sendable {
     self.hiddenPageActions = hiddenPageActions
     self.unselectedActionColoring = unselectedActionColoring
     self.selectedActionColoring = selectedActionColoring
+    self.lastUsed = lastUsed
   }
 
   /// Reads settings saved by any version: a setting missing from what was
@@ -80,5 +88,6 @@ public struct DrawerSettings: Codable, Equatable, Sendable {
     selectedActionColoring =
       try container.decodeIfPresent(ActionColoring.self, forKey: .selectedActionColoring)
       ?? defaults.selectedActionColoring
+    lastUsed = try container.decodeIfPresent(SavedDrawers.self, forKey: .lastUsed)
   }
 }

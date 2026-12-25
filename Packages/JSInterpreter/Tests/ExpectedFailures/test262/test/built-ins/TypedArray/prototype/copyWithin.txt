@@ -1,2 +1,0 @@
-coerced-target-start-end-shrink.js sloppy
-coerced-target-start-end-shrink.js strict

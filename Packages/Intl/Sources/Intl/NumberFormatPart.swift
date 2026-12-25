@@ -13,8 +13,12 @@ public struct NumberFormatPart: Hashable, Sendable {
 /// The kinds of piece a formatted number has, each raw value the `type`
 /// `formatToParts` writes.
 public enum NumberFormatPartType: String, Hashable, Sendable {
+  case compact
   case currency
   case decimal
+  case exponentInteger
+  case exponentMinusSign
+  case exponentSeparator
   case fraction
   case group
   case infinity
@@ -24,4 +28,5 @@ public enum NumberFormatPartType: String, Hashable, Sendable {
   case nan
   case percentSign
   case plusSign
+  case unit
 }

@@ -1,0 +1,1 @@
+- Added the unit style and the scientific, engineering, and compact notations to PartitionNumberPattern, over CLDR's unit and compact decimal patterns.

@@ -1,0 +1,8 @@
+document.write with html assigned via policy (successful transformation).
+document.write(String, String)
+document.write(TrustedHTML, String)
+document.write(TrustedHTML, TrustedHTML)
+document.writeln with html assigned via policy (successful transformation).
+document.writeln(String, String)
+document.writeln(TrustedHTML, String)
+document.writeln(TrustedHTML, TrustedHTML)

@@ -1,0 +1,6 @@
+document.write() with String arguments only.
+document.write() with TrustedHTML arguments only.
+document.write() with TrustedHTML for all but one argument.
+document.writeln() with String arguments only.
+document.writeln() with TrustedHTML arguments only.
+document.writeln() with TrustedHTML for all but one argument.

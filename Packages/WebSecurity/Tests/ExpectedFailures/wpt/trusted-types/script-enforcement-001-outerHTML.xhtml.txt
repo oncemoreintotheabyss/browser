@@ -1,0 +1,2 @@
+(harness)
+Script source set via TrustedHTML sink Element.outerHTML drops trustworthiness.

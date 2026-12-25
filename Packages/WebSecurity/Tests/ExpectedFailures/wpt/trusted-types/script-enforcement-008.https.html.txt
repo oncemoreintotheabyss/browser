@@ -1,0 +1,6 @@
+(harness)
+Untrusted HTMLScriptElement of importmap type uses the source text returned by the default policy for inline CSP check.
+Untrusted HTMLScriptElement of module type uses the source text returned by the default policy for inline CSP check.
+Untrusted HTMLScriptElement of two importmap types use the source text returned by the default policy for inline CSP check.
+Untrusted HTMLScriptElement with classic type uses the source text returned by the default policy for inline CSP check.
+script-src CSP directive is properly set.

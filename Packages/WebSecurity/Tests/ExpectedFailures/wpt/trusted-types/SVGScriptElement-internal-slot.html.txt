@@ -1,0 +1,1 @@
+Test TT application when manipulating <script> elements during loading.

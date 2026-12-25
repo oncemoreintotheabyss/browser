@@ -1,0 +1,2 @@
+(harness)
+Location of trusted-types violations.

@@ -1,0 +1,5 @@
+`range.createContextualFragment(null)` assigned via default policy does not throw.
+`range.createContextualFragment(null)` throws.
+`range.createContextualFragment(string)` assigned via default policy (successful HTML transformation).
+`range.createContextualFragment(string)` throws.
+range.createContextualFragment assigned via policy (successful HTML transformation).

@@ -1,0 +1,3 @@
+(harness)
+No violation reported for TrustedHTML.
+Violation report for plain string.

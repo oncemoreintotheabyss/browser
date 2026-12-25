@@ -1,0 +1,14 @@
+`Script.prototype.setAttribute.SrC = string` throws.
+`script.src = setAttributeNode(embed.src)` with string works.
+a.rel accepts a Trusted Type
+a.rel accepts null
+a.rel accepts strings
+div.onclick accepts only TrustedScript
+div.onclick accepts string and null after default policy was created.
+div.onclick's mutationobservers receive the default policy's value.
+iframe.srcdoc accepts only TrustedHTML
+iframe.srcdoc accepts string and null after default policy was created.
+iframe.srcdoc's mutationobservers receive the default policy's value.
+script.src accepts only TrustedScriptURL
+script.src accepts string and null after default policy was created.
+script.src's mutationobservers receive the default policy's value.

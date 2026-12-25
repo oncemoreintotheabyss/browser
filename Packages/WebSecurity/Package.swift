@@ -28,6 +28,13 @@ let package = Package(
     .package(path: "../MIMESniffing"),
     // Tests only: counts the subtests of the files not run yet.
     .package(path: "../WPTSubtests"),
+    // Tests only: runs the trusted-types pages whole, in JavaScriptCore, judged by upstream's
+    // testharness.js.
+    .package(path: "../DocumentParser"),
+    .package(path: "../DOM"),
+    .package(path: "../JavaScriptCoreEngine"),
+    .package(path: "../ScriptEngineInterface"),
+    .package(path: "../WPTTestharness"),
   ],
   targets: [
     .target(
@@ -49,8 +56,9 @@ let package = Package(
     .testTarget(
       name: "WebSecurityConformanceTests",
       dependencies: [
-        "ConformanceRunner", "HTMLParser", "JSParser", "MIMESniffing", "WebSecurity", "WebURL",
-        "WPTSubtests",
+        "ConformanceRunner", "DocumentParser", "DOM", "HTMLParser", "JavaScriptCoreEngine",
+        "JSParser", "MIMESniffing", "ScriptEngineInterface", "WebSecurity", "WebURL",
+        "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

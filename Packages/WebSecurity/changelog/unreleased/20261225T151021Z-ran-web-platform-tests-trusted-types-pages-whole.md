@@ -1,0 +1,1 @@
+- Ran web-platform-tests' trusted-types pages whole through WPTTestharness, in JavaScriptCore with its Trusted Types bindings.

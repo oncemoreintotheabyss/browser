@@ -1,0 +1,7 @@
+(harness)
+Mixing enforce and report-only policies with trusted-types directives
+Mixing enforce and report-only policies with trusted-types directives (duplicate policy)
+Multiple non-violated enforce trusted-types directives.
+Multiple report-only trusted-types directives.
+One violated enforce trusted-types directive followed by multiple report-only directives.
+One violated report-only trusted-types directive followed by multiple enforce directives.

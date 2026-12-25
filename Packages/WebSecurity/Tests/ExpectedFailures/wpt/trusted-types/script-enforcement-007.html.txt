@@ -1,0 +1,5 @@
+(harness)
+Untrusted SVGScriptElement of importmap type uses the source text returned by the default policy.
+Untrusted SVGScriptElement of module type uses the source text returned by the default policy.
+Untrusted SVGScriptElement of two importmap type use the source text returned by the default policy.
+Untrusted SVGScriptElement with classic type uses the source text returned by the default policy.

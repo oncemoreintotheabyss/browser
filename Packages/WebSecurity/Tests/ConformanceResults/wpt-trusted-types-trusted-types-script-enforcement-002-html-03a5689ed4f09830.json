@@ -1,19 +1,19 @@
 {
   "area" : "Networking",
   "errata" : 0,
-  "errors" : 0,
-  "expectedFailures" : 0,
+  "errors" : 34,
+  "expectedFailures" : 34,
   "name" : "wpt trusted-types",
   "package" : "WebSecurity",
   "passing" : 0,
   "path" : "trusted-types/script-enforcement-002.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 33
+
   },
-  "skipped" : 33,
+  "skipped" : 0,
   "spec" : "trusted-types",
   "suite" : "wpt",
-  "total" : 0,
-  "upstreamTotal" : 33
+  "total" : 34,
+  "upstreamTotal" : 34
 }

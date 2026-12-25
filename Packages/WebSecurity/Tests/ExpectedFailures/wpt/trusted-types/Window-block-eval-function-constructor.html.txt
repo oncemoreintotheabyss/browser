@@ -1,0 +1,6 @@
+Blocked AsyncFunction constructor in Window.
+Blocked AsyncGeneratorFunction constructor in Window.
+Blocked Function constructor in Window.
+Blocked GeneratorFunction constructor in Window.
+Blocked eval in Window.
+Blocked indirect eval in Window.

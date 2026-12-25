@@ -1,0 +1,2 @@
+a.rel accepts null
+a.rel accepts strings

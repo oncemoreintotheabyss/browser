@@ -1,0 +1,9 @@
+(harness)
+No violation reported for trusted input (innerText).
+No violation reported for trusted input (src).
+No violation reported for trusted input (text).
+No violation reported for trusted input (textContent).
+Violation report for plain string (innerText)
+Violation report for plain string (src)
+Violation report for plain string (text)
+Violation report for plain string (textContent)

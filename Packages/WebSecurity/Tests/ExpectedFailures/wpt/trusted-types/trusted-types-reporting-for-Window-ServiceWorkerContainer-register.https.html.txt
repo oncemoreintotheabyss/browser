@@ -1,0 +1,3 @@
+(harness)
+No violation reported for ServiceWorkerContainer register with TrustedScriptURL.
+Violation report for ServiceWorkerContainer register with plain string.

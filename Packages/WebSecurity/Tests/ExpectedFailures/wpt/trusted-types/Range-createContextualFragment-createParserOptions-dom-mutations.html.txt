@@ -1,0 +1,4 @@
+createContextualFragment with createParserOptions({runScripts: false}) and html/body wrapper updates live childNodes on adoption
+createContextualFragment with createParserOptions({runScripts: false}) notifies MutationObserver on adoption
+createContextualFragment with createParserOptions({runScripts: false}) notifies Ranges on adoption
+createContextualFragment with createParserOptions({runScripts: false}) updates live childNodes on adoption

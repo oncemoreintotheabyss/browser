@@ -1,0 +1,5 @@
+(harness)
+Empty HTMLScriptElement is executed if the default policy makes it non-empty.
+Empty SVGScriptElement is executed if the default policy makes it non-empty.
+Non-empty HTMLScriptElement is not executed if the default policy makes it empty.
+Non-empty SVGScriptElement is not executed if the default policy makes it empty.

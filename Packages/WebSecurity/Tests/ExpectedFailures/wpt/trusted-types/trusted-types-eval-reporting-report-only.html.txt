@@ -1,0 +1,4 @@
+(harness)
+Trusted Type violation report: default policy runs in report-only mode.
+Trusted Type violation report: evaluating a Trusted Script.
+Trusted Type violation report: evaluating a string.

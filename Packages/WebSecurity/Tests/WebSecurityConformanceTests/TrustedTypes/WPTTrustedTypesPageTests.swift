@@ -1,0 +1,72 @@
+import ConformanceRunner
+import JavaScriptCoreEngine
+import Testing
+import WPTSubtests
+import WPTTestharness
+
+/// Web-platform-tests' `trusted-types` files, run whole as a browser would: through
+/// `WPTTestharness`, in JavaScriptCore with its Trusted Types bindings, judged by upstream's
+/// `testharness.js`.
+///
+/// Nothing is served, so a page's response headers and a test server's handlers are missing,
+/// and the page does not enforce the Content Security Policy it declares: those subtests fail
+/// and are on the expected-failure lists. A subtest the page does not register is skipped, and
+/// the harness's own case is added when it did not complete cleanly.
+@Suite struct WPTTrustedTypesPageTests {
+  static let directory = "trusted-types"
+
+  /// Every test file in the directory, one argument each.
+  static let files: [String] = {
+    let files = try? WPTTestDirectory(
+      path: directory, suiteFolder: WPTNotRunYetTests.suiteFolder,
+      fetchedFolders: WPTNotRunYetTests.fetchedFolders
+    ).testFiles()
+    return (files ?? []).map(\.path)
+  }()
+
+  /// The files run here, which `WPTNotRunYetTests` leaves out.
+  static var paths: Set<String> { Set(files) }
+
+  /// Why a subtest has no outcome.
+  static let notRegistered = SkipReason.other("not registered by the page")
+
+  @Test func findsTheTestFiles() {
+    #expect(Self.files.count > 200)
+  }
+
+  @MainActor
+  @Test(arguments: files)
+  func file(path: String) throws {
+    let suiteFolder = WPTNotRunYetTests.suiteFolder
+    let origin = path.contains(".https.") ? TestharnessPage.secureOrigin : TestharnessPage.origin
+    let page = TestharnessPage(path: path, root: suiteFolder, origin: origin)
+    let results = try page.run(
+      engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
+      computedStyle: NoPageComputedStyle(), urls: PageURLs())
+    let file = WPTTestFile(
+      path: path, suiteFolder: suiteFolder, fetchedFolders: WPTNotRunYetTests.fetchedFolders)
+    let counted = try WPTSubtestCounter().count(file)
+    let run = results.caseResults.filter(\.outcome.isRun)
+    let notRegistered = counted.names.dropFirst(results.subtests.count).map {
+      CaseResult(id: $0.isEmpty ? "(unnamed)" : $0, outcome: .skip(Self.notRegistered))
+    }
+    let row = ReportRow(
+      name: "wpt \(Self.directory)", area: .networking, suite: "wpt", path: path,
+      spec: Ratchet.spec(ofDirectory: Self.directory),
+      standing: CaseStanding(webPlatformTestPath: path))
+    try ConformanceRunner.Ratchet(row: row, folders: Ratchet.folders)
+      .check(Self.numbered(run + notRegistered))
+  }
+
+  /// The cases named on one line, a repeated name numbered, `name (2)`, `name (3)`, as
+  /// `WPTSubtestCases` numbers them, so each has an ID of its own on a line of its own.
+  static func numbered(_ cases: [CaseResult]) -> [CaseResult] {
+    var seen: [String: Int] = [:]
+    return cases.map { result in
+      let id = CaseID.oneLine(result.id)
+      seen[id, default: 0] += 1
+      let count = seen[id, default: 1]
+      return CaseResult(id: count == 1 ? id : "\(id) (\(count))", outcome: result.outcome)
+    }
+  }
+}

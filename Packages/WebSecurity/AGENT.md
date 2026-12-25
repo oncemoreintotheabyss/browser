@@ -109,7 +109,8 @@ The document owns its `CSPList` (the policy container's), adds `<meta>` policies
 ## Seams
 
 - The script directives' "potentially report hash" (`'report-sha256'` and friends) needs the response body and the Reporting API: not done.
-- Trusted Types (`'trusted-types-eval'`, `require-trusted-types-for`, `trusted-types`) is not done; string compilation is checked without it.
+- Trusted Types' CSP directives (`'trusted-types-eval'`, `require-trusted-types-for`, `trusted-types`) are not done; string compilation is checked without them.
+  The Trusted Types API itself lives in JavaScriptCoreEngine's bindings.
 - `connect-src` for WebTransport with a hash list (`'unsafe-webtransport-hashes'`) is not done: `CSPRequest` has no mode.
 - `sandbox` is parsed and kept; turning it into HTML's sandboxing flags and the worker initialization check are the document layer's.
 - Permissions Policy: workers and worklets (an open spec issue), and `document.domain` ("same origin-domain" is "same origin" here) are not done.
@@ -146,7 +147,9 @@ The ratchet runs on ConformanceRunner (`Support/Ratchet.swift`, whose `Ratchet` 
 `CONFORMANCE_RATCHET=tighten script/test` drops the cases that pass, and `CONFORMANCE_RATCHET=record` rewrites the lists; check that the diff only removes lines.
 Results are reported as "structured-field-tests" and as one row per web-platform-tests directory: "wpt content-security-policy", "wpt mixed-content", "wpt permissions-policy", "wpt secure-contexts", "wpt upgrade-insecure-requests", and "wpt x-frame-options".
 The ported cases are checked and count under the upstream files they came from (`PortedFiles`), keeping the fixtures' names and padded with skips up to each file's counted subtests (`WPTPortedFile.padded`), and every subtest of every other test file of the six directories is skipped (`WPTNotRunYetTests`), so each row measures its whole suite.
-"wpt document-policy", "wpt hsts", "wpt https-upgrades", "wpt sanitizer-api", and "wpt trusted-types" are counted the same way, with nothing run yet (#928).
+"wpt document-policy", "wpt hsts", "wpt https-upgrades", and "wpt sanitizer-api" are counted the same way, with nothing run yet (#928).
+"wpt trusted-types" runs every page of `trusted-types/` whole through WPTTestharness, in JavaScriptCore with its Trusted Types bindings (`WPTTrustedTypesPageTests`), its subtests matched to upstream's by name.
+Nothing is served and no selector engine is given, so the subtests that need response headers, a test server, workers, `querySelector`, or the page's Content Security Policy enforced are expected failures.
 Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTNotRunYetTests.fetchedFolders`), so a count never depends on folders another package put in the shared suite cache.
 A file whose helper lies outside them counts as a lower bound, as if the helper were missing.
 

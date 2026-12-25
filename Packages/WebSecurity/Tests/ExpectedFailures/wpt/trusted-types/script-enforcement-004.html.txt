@@ -1,0 +1,32 @@
+(harness)
+Default policy when normalizing script source via Element.normalize().
+Default policy when splitting script source via Text.splitText().
+Default policy's calls when cloning a script via Node.cloneNode().
+Default policy's calls when cloning a script via Range.cloneContents().
+Default policy's calls when setting script source via CharacterData.after().
+Default policy's calls when setting script source via CharacterData.appendData().
+Default policy's calls when setting script source via CharacterData.before().
+Default policy's calls when setting script source via CharacterData.data.
+Default policy's calls when setting script source via CharacterData.deleteData().
+Default policy's calls when setting script source via CharacterData.insertData().
+Default policy's calls when setting script source via CharacterData.remove().
+Default policy's calls when setting script source via CharacterData.replaceData().
+Default policy's calls when setting script source via CharacterData.replaceWith().
+Default policy's calls when setting script source via Element.append().
+Default policy's calls when setting script source via Element.innerHTML.
+Default policy's calls when setting script source via Element.moveBefore().
+Default policy's calls when setting script source via Element.outerHTML.
+Default policy's calls when setting script source via Element.prepend().
+Default policy's calls when setting script source via Element.replaceChildren().
+Default policy's calls when setting script source via Element.setHTMLUnsafe().
+Default policy's calls when setting script source via Node.appendChild().
+Default policy's calls when setting script source via Node.insertAdjacentHTML().
+Default policy's calls when setting script source via Node.insertAdjacentText().
+Default policy's calls when setting script source via Node.insertBefore().
+Default policy's calls when setting script source via Node.nodeValue.
+Default policy's calls when setting script source via Node.removeChild().
+Default policy's calls when setting script source via Node.replaceChild().
+Default policy's calls when setting script source via Range.deleteContents().
+Default policy's calls when setting script source via SVGScriptElement.textContent.
+Default policy's calls when setting source via Range.insertNode().
+Verify when the default policy is called for script set source via Node.textContent.

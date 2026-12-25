@@ -1,0 +1,35 @@
+(harness)
+Cloning a script via Node.cloneNode() drops trustworthiness.
+Cloning a script via Range.cloneContents() drops trustworthiness.
+Normalizing script source via Element.normalize() keeps trustworthiness.
+Script source set Node.textContent drops trustworthiness.
+Script source set via HTMLElement.innerText drops trustworthiness.
+Script source set via Node.nodeValue drops trustworthiness.
+Script source set via TrustedHTML sink Element.innerHTML drops trustworthiness.
+Script source set via TrustedHTML sink Element.setHTMLUnsafe() drops trustworthiness.
+Script source set via TrustedScript sink HTMLScriptElement.innerText keeps trustworthiness.
+Script source set via TrustedScript sink HTMLScriptElement.text keeps trustworthiness.
+Script source set via TrustedScript sink HTMLScriptElement.textContent keeps trustworthiness.
+Setting script source via CharacterData.after() drops trustworthiness.
+Setting script source via CharacterData.appendData() drops trustworthiness.
+Setting script source via CharacterData.before() drops trustworthiness.
+Setting script source via CharacterData.data drops trustworthiness.
+Setting script source via CharacterData.deleteData() drops trustworthiness.
+Setting script source via CharacterData.insertData() drops trustworthiness.
+Setting script source via CharacterData.remove() drops trustworthiness.
+Setting script source via CharacterData.replaceData() drops trustworthiness.
+Setting script source via CharacterData.replaceWith() drops trustworthiness.
+Setting script source via Element.append() drops trustworthiness.
+Setting script source via Element.moveBefore() drops trustworthiness.
+Setting script source via Element.prepend() drops trustworthiness.
+Setting script source via Element.replaceChildren() drops trustworthiness.
+Setting script source via Node.appendChild() drops trustworthiness.
+Setting script source via Node.insertAdjacentText() drops trustworthiness.
+Setting script source via Node.insertBefore() drops trustworthiness.
+Setting script source via Node.removeChild() drops trustworthiness.
+Setting script source via Node.replaceChild() drops trustworthiness.
+Setting script source via Range.deleteContents() drops trustworthiness.
+Setting script source via Range.insertNode() drops trustworthiness.
+Setting script source via TrustedHTML sink Node.insertAdjacentHTML() drops trustworthiness.
+Splitting script source via Text.splitText() keeps trustworthiness.
+The HTMLScriptElement is initially trusted.

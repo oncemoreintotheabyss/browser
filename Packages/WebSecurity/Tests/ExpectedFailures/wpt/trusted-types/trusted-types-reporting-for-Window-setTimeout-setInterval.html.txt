@@ -1,0 +1,5 @@
+(harness)
+No violation reported for setInterval with TrustedScript.
+No violation reported for setTimeout with TrustedScript.
+Violation report for setInterval with plain string.
+Violation report for setTimeout with plain string.

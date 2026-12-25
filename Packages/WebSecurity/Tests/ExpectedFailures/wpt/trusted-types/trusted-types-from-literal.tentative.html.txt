@@ -1,0 +1,1 @@
+TrustedHTML.fromLiteral: Normalization of value works.

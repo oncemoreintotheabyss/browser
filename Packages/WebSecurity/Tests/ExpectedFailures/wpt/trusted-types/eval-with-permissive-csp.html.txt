@@ -1,0 +1,5 @@
+Function constructor with plain string with Trusted Types and permissive CSP throws (no type).
+eval with TrustedScript and permissive CSP works.
+eval with plain string with Trusted Types and permissive CSP throws (no type).
+indirect eval with TrustedScript and permissive CSP works.
+indirect eval with plain string with Trusted Types and permissive CSP throws (no type).

@@ -1,0 +1,3 @@
+Block SharedWorker creation via string
+Create SharedWorker via ScriptTestUrl
+Create SharedWorker via string with default policy.

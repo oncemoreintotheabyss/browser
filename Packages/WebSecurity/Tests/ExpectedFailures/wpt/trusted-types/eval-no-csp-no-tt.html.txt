@@ -1,0 +1,2 @@
+eval of TrustedScript works.
+indirect eval of TrustedScript works.

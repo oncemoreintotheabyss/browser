@@ -1,0 +1,6 @@
+AsyncFunction constructor with string where default policy mutates value throws.
+AsyncGeneratorFunction constructor with string where default policy mutates value throws.
+Function constructor with string where default policy mutates value throws.
+GeneratorFunction constructor with string where default policy mutates value throws.
+eval of string where default policy mutates value throws.
+indirect eval of string where default policy mutates value throws.

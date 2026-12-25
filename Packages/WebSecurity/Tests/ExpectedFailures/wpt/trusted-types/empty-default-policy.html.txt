@@ -1,0 +1,5 @@
+(harness)
+Count SecurityPolicyViolation events.
+div.innerHTML default
+script.src default
+script.text default

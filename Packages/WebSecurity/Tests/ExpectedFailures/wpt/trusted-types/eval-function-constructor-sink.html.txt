@@ -1,0 +1,3 @@
+Regular Function constructor reports 'Function' sink.
+Regular eval reports 'eval' sink.
+eval with '(function anonymous()' prefix reports 'eval' sink.

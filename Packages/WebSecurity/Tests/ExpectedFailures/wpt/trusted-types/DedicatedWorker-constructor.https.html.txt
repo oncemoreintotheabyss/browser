@@ -1,0 +1,3 @@
+Block Worker creation via string
+Create Worker via ScriptTestUrl
+Create Worker via string with default policy.

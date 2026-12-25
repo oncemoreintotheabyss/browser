@@ -24,8 +24,9 @@ What exists:
 - CompareStrings for Intl.Collator (`Collator`), over Foundation's locale-aware comparison, with the collator's locale data.
 - CreatePartsFromList for Intl.ListFormat (`ListFormat`), over CLDR's list patterns.
 - PartitionRelativeTimePattern for Intl.RelativeTimeFormat (`RelativeTimeFormat`), over CLDR's relative time patterns, PartitionNumberPattern, and the plural rules.
+- Intl.DateTimeFormat's pattern and FormatDateTimePattern (`DateTimeFormat`), over Foundation's date formats.
 
-Not yet: the unit style, the other notations, ranges, and the other formatters.
+Not yet: the unit style, the other notations, ranges, DisplayNames, DurationFormat, and Segmenter.
 
 ## Data
 
@@ -75,6 +76,9 @@ Its fields are split at ASCII spaces, so the script stops if a symbol or pattern
   Its patterns fall back as `LocaleFallback` does, to CLDR root's.
 - `RelativeTimeFormat(locale:numberingSystem:style:numeric:)` takes a data locale without extensions, a numbering system, a `RelativeTimeFormatStyle`, and a `RelativeTimeFormatNumeric`; `parts(of:written:unit:)` is PartitionRelativeTimePattern for a finite value, given as a `DecimalValue` (negative zero for the past) and as Number::toString writes it, with a `RelativeTimeUnit` (`RelativeTimeUnit(singularOrPlural:)` is SingularRelativeTimeUnit).
   Its `RelativeTimeFormatPart`s have `NumberFormatPartType`s, and the unit on each piece of the number.
+- `DateTimeFormat(_:)` takes `DateTimeFormatOptions` (data locale without extensions, calendar and numbering system by BCP 47 name, an IANA time zone or an offset such as `+05:30`, an hour cycle or nil for the locale's, the `DateTimeComponents` asked for, and the `DateTimeStyle`s).
+  `pattern` is the UTS 35 pattern chosen, `resolvedComponents` and `resolvedHourCycle` what it shows, and `parts(ofEpochMilliseconds:)` is FormatDateTimePattern for a time value already clipped, giving `DateTimeFormatPart`s whose `type` raw values are `formatToParts`'s.
+  `DateTimeFormat.localeData(locale:key:)` is [[LocaleData]] for `ca` and `hc`, and `defaultHourCycle(locale:)` the locale's own.
 
 ## Conformance
 

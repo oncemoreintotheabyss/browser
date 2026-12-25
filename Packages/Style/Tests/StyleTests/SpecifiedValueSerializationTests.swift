@@ -60,6 +60,30 @@ struct SpecifiedValueSerializationTests {
     #expect(flexFlow("row-reverse", "wrap") == "row-reverse wrap")
   }
 
+  @Test func marginLeavesOutTheSidesThatCopyAnother() {
+    let longhands = [
+      "margin-top": "1px", "margin-right": "2px", "margin-bottom": "3px", "margin-left": "2px",
+    ]
+
+    #expect(
+      SpecifiedValueSerialization.shorthandValue(of: "margin", longhands: longhands)
+        == "1px 2px 3px")
+  }
+
+  @Test func gapOfTwoEqualGapsIsOneValue() {
+    let longhands = ["row-gap": "10px", "column-gap": "10px"]
+
+    #expect(SpecifiedValueSerialization.shorthandValue(of: "gap", longhands: longhands) == "10px")
+  }
+
+  @Test func marginBlockIsStartThenEnd() {
+    let longhands = ["margin-block-start": "1px", "margin-block-end": "auto"]
+
+    #expect(
+      SpecifiedValueSerialization.shorthandValue(of: "margin-block", longhands: longhands)
+        == "1px auto")
+  }
+
   @Test func aShorthandWithALonghandMissingHasNoValue() {
     #expect(
       SpecifiedValueSerialization.shorthandValue(of: "flex", longhands: ["flex-grow": "2"]) == nil)

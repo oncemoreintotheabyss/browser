@@ -1,5 +1,0 @@
-(harness)
-`Window.setInterval(null)` throws.
-`Window.setInterval(string)` throws.
-`Window.setTimeout(null)` throws.
-`Window.setTimeout(string)` throws.

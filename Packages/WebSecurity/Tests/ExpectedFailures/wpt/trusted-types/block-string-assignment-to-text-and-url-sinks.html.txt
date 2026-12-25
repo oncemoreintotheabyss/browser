@@ -1,7 +1,1 @@
-Setting HTMLDivElement.innerHTML to a plain string
-Setting HTMLScriptElement.innerHTML to a plain string
 Setting HTMLScriptElement.innerText to a plain string
-Setting HTMLScriptElement.src to a plain string
-Setting HTMLScriptElement.text to a plain string
-Setting HTMLScriptElement.textContent to a plain string
-Setting SVGScriptElement.innerHTML to a plain string

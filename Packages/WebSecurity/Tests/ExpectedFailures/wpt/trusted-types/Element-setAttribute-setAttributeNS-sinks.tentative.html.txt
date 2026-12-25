@@ -1,7 +1,0 @@
-HTMLIFrameElement.setAttribute('srcdoc', plain_string)
-HTMLIFrameElement.setAttributeNS(null, 'srcdoc', plain_string)
-HTMLScriptElement.setAttribute('src', plain_string)
-HTMLScriptElement.setAttributeNS(null, 'src', plain_string)
-SVGScriptElement.setAttribute('href', plain_string)
-SVGScriptElement.setAttributeNS(NSURI_XLINK, 'href', plain_string)
-SVGScriptElement.setAttributeNS(null, 'href', plain_string)

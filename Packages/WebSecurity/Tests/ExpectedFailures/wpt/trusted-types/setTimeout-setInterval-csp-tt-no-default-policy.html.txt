@@ -1,2 +1,0 @@
-setInterval of string throws.
-setTimeout of string throws.

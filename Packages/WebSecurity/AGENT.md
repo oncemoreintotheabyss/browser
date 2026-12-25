@@ -110,7 +110,7 @@ The document owns its `CSPList` (the policy container's), adds `<meta>` policies
 
 - The script directives' "potentially report hash" (`'report-sha256'` and friends) needs the response body and the Reporting API: not done.
 - Trusted Types' CSP checks (#2678) are `CSPList`'s: whether `trusted-types` blocks creating a policy, whether `require-trusted-types-for` needs trusted types for a sink group, and the violation a sink type mismatch makes.
-  Nothing calls them yet: the Trusted Types API lives in JavaScriptCoreEngine's bindings, which do not enforce them (#2681).
+  The Trusted Types API lives in JavaScriptCoreEngine's bindings, which ask the page for these checks through ScriptEngineInterface's `TrustedTypesEnforcement` (#2681); the trusted-types ratchet answers with them.
   `'trusted-types-eval'` is not done; string compilation is checked without Trusted Types.
 - `connect-src` for WebTransport with a hash list (`'unsafe-webtransport-hashes'`) is not done: `CSPRequest` has no mode.
 - `sandbox` is parsed and kept; turning it into HTML's sandboxing flags and the worker initialization check are the document layer's.
@@ -150,7 +150,8 @@ Results are reported as "structured-field-tests" and as one row per web-platform
 The ported cases are checked and count under the upstream files they came from (`PortedFiles`), keeping the fixtures' names and padded with skips up to each file's counted subtests (`WPTPortedFile.padded`), and every subtest of every other test file of the six directories is skipped (`WPTNotRunYetTests`), so each row measures its whole suite.
 "wpt document-policy", "wpt hsts", "wpt https-upgrades", and "wpt sanitizer-api" are counted the same way, with nothing run yet (#928).
 "wpt trusted-types" runs every page of `trusted-types/` whole through WPTTestharness, in JavaScriptCore with its Trusted Types bindings (`WPTTrustedTypesPageTests`), its subtests matched to upstream's by name.
-Nothing is served and no selector engine is given, so the subtests that need response headers, a test server, workers, `querySelector`, or the page's Content Security Policy enforced are expected failures.
+The bindings enforce this package's Trusted Types checks over the page's Content Security Policies (`PageTrustedTypes`, through ScriptEngineInterface's `TrustedTypesEnforcement`): those of its `<meta>` elements, read at each check, and of its `.headers` file.
+Nothing is served and no selector engine is given, so the subtests that need a test server, `.sub` substitutions, reports, workers, `eval()` checks, or `querySelector` are expected failures.
 Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTNotRunYetTests.fetchedFolders`), so a count never depends on folders another package put in the shared suite cache.
 A file whose helper lies outside them counts as a lower bound, as if the helper were missing.
 

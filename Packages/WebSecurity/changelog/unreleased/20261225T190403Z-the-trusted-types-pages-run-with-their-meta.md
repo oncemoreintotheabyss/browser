@@ -1,0 +1,1 @@
+- The trusted-types pages run with their meta and header Content Security Policies enforced through the Trusted Types checks.

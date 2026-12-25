@@ -6,7 +6,7 @@ import WPTSubtests
 /// runs yet, each reported whole as not run yet in one record, so that each module's row
 /// measures its whole directory. Most are reftests, which RenderPage's ratchet will run.
 ///
-/// Not here: the `parsing` folders of `css/css-box` and `css/css-sizing`, which Style reports;
+/// Not here: the `parsing` folders Style reports (`styleFolders`);
 /// `css/css-contain`, which Style's "wpt css-contain" row reports whole;
 /// `css/css-flexbox`, which `FlexboxConformanceTests` and `WPTNotRunYetTests` report; and
 /// `css/css-grid` (#878); and `css/css-zoom`, whose one test is a crash test, which WPTSubtests
@@ -36,7 +36,11 @@ import WPTSubtests
 
   /// The folders of property files Style runs and reports in its rows of the same names.
   static let styleFolders = [
+    "css/css-align/parsing/",
     "css/css-box/parsing/",
+    "css/css-display/parsing/",
+    "css/css-overflow/parsing/",
+    "css/css-position/parsing/",
     "css/css-sizing/parsing/",
   ]
 

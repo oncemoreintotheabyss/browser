@@ -9,9 +9,9 @@
   "path" : "css/css-position",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: most are reftests, which need rendering" : 1721
+    "not run yet: most are reftests, which need rendering" : 1555
   },
-  "skipped" : 1721,
+  "skipped" : 1555,
   "spec" : "css-position-3",
   "standings" : {
     "tentative" : {
@@ -22,5 +22,5 @@
   },
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 1721
+  "upstreamTotal" : 1555
 }

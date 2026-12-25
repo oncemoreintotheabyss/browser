@@ -1,2 +1,0 @@
-builtin.js sloppy
-builtin.js strict

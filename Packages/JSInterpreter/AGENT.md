@@ -56,6 +56,7 @@ What exists:
 - `Promise` with its constructor, `all`, `allSettled`, `any`, `race`, `reject`, `resolve`, `try`, `withResolvers`, @@species, and the prototype's `catch`, `finally`, and `then`, with capabilities, resolving functions, and reaction and thenable jobs on the runtime's job queue.
   The await dictionary proposal's `allKeyed` and `allSettledKeyed` share `all`'s and `allSettled`'s record and element functions, with the keys in a slot of the record.
 - `isNaN`, `isFinite`, `globalThis`, `NaN`, `Infinity`, `undefined`, and the host's `print`.
+- `Intl` in `Builtins/Intl/`, on the Intl package's algorithms: the namespace with @@toStringTag, CanonicalizeLocaleList, and `getCanonicalLocales`.
 - `eval` as indirect eval (#867), through JSBytecode's `compileIndirectEval`: a construct the compiler does not support yet throws an `Error`, never a SyntaxError.
 - Direct eval: a `directEval` instruction whose callee is the realm's %eval% compiles its argument with JSBytecode's `compileDirectEval` against the instruction's site, and runs it as an arrow function made at the call would, with the caller's `this`, `new.target`, home object, and innermost environment.
   Sloppy direct eval's `var`s and functions in a function go in an eval variables object (no prototype) in a slot of the function's variable environment, made by `evalVariables` and filled by `declareEvalVariable`; references are asked of it as of a `with` object.
@@ -89,7 +90,7 @@ What exists:
 - `output` is where `print` writes.
   `stepLimit` stops a runaway script with an uncatchable throw; `maximumCallDepth` and `maximumNestedRuns` turn deep recursion into a RangeError.
 
-Consumed: `Packages/Infra/` (the scalar value string check and convert, for `isWellFormed` and `toWellFormed`, and the JSON text parser and QuoteJSONString, for `JSON.parse`, `JSON.rawJSON`, and `JSON.stringify`), `Packages/JSBytecode/`, `Packages/JSHeap/`, `Packages/JSNumerics/`, and `Packages/JSParser/`, by relative path.
+Consumed: `Packages/Infra/` (the scalar value string check and convert, for `isWellFormed` and `toWellFormed`, and the JSON text parser and QuoteJSONString, for `JSON.parse`, `JSON.rawJSON`, and `JSON.stringify`), `Packages/Intl/` (language tags and ECMA-402's other algorithms, for `Intl`), `Packages/JSBytecode/`, `Packages/JSHeap/`, `Packages/JSNumerics/`, and `Packages/JSParser/`, by relative path.
 
 ## Conformance
 

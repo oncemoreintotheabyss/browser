@@ -4,8 +4,6 @@ locales-valid.js sloppy
 locales-valid.js strict
 newtarget-undefined.js sloppy
 newtarget-undefined.js strict
-options-getoptionsobject.js sloppy
-options-getoptionsobject.js strict
 options-invalid.js sloppy
 options-invalid.js strict
 options-localeMatcher-invalid.js sloppy

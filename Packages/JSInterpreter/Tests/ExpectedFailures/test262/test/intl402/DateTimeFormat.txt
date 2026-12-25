@@ -34,14 +34,10 @@ constructor-options-fractionalSecondDigits-invalid.js sloppy
 constructor-options-fractionalSecondDigits-invalid.js strict
 constructor-options-fractionalSecondDigits-valid.js sloppy
 constructor-options-fractionalSecondDigits-valid.js strict
-constructor-options-invalid-explicit-components.js sloppy
-constructor-options-invalid-explicit-components.js strict
 constructor-options-numberingSystem-invalid.js sloppy
 constructor-options-numberingSystem-invalid.js strict
 constructor-options-order.js sloppy
 constructor-options-order.js strict
-constructor-options-style-conflict.js sloppy
-constructor-options-style-conflict.js strict
 constructor-options-throwing-getters.js sloppy
 constructor-options-throwing-getters.js strict
 constructor-options-timeStyle-invalid.js sloppy
@@ -102,8 +98,6 @@ test-option-hour12.js sloppy
 test-option-hour12.js strict
 test-option-localeMatcher.js sloppy
 test-option-localeMatcher.js strict
-this-value-ignored.js sloppy
-this-value-ignored.js strict
 timezone-case-insensitive.js sloppy
 timezone-case-insensitive.js strict
 timezone-invalid.js sloppy

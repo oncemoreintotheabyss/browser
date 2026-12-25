@@ -1,0 +1,1 @@
+- Added the Intl object with Intl.getCanonicalLocales.

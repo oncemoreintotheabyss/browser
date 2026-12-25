@@ -29,6 +29,9 @@ final class SwiftPage: Page {
   /// The site icon, set through `loadIcon(of:)` in `SwiftPage+Icon`.
   var icon: PageIcon?
   @ObservationIgnored var downloadsFolder = URL.downloadsDirectory
+
+  /// Kept, and nothing more: this engine plays no sound or video yet.
+  var isMediaSuspended = false
   private var storedZoom = 1.0
 
   /// The page is laid out for the view's size divided by the zoom, drawn

@@ -37,6 +37,10 @@ final class WebKitPage: Page {
     }
   }
 
+  var isMediaSuspended = false {
+    didSet { applyMediaSuspension() }
+  }
+
   var downloadsFolder: URL {
     get { downloads.folder }
     set { downloads.folder = newValue }
@@ -168,6 +172,16 @@ final class WebKitPage: Page {
   func appliedZoom() async -> String? {
     try? await webPage.callJavaScript(
       "return document.documentElement.style.zoom;", contentWorld: .defaultClient) as? String
+  }
+
+  /// Has WebKit hold or release the page's media as ``isMediaSuspended``
+  /// says when it is asked, so that the last of several changes holds.
+  private func applyMediaSuspension() {
+    Task { [weak self, webPage] in
+      guard let self else { return }
+
+      await webPage.setAllMediaPlaybackSuspended(isMediaSuspended)
+    }
   }
 
   /// Follows every navigation of `webPage`, whoever started it, and reports

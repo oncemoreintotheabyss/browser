@@ -52,6 +52,13 @@ public protocol Page: AnyObject, Observable {
   /// changed. The app sets it; engines limit it to ``PageZoom/range``.
   var zoom: Double { get set }
 
+  /// Whether the page's sound and video are held: what is playing pauses,
+  /// and nothing starts, whoever asks, until this is `false` again. Then
+  /// what was paused plays on, and what was refused waits to be asked
+  /// again. Kept across navigations. The app sets it, for a page that must
+  /// not be heard; it starts `false`.
+  var isMediaSuspended: Bool { get set }
+
   /// The folder downloads are saved in. The app sets it; until then it is
   /// the user's Downloads folder.
   var downloadsFolder: URL { get set }

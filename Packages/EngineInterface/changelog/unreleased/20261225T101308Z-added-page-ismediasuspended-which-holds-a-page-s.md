@@ -1,0 +1,1 @@
+- Added Page.isMediaSuspended, which holds a page's sound and video.

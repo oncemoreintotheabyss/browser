@@ -28,6 +28,9 @@
 #   IANA name, for the zones that are in a region.
 # - numbering-systems.txt: each locale's numbers.json, "locale default
 #   native", inherited from its parent where it does not say.
+# - numbering-system-digits.txt: numberingSystems.json, "name digits", for
+#   the numbering systems with a digit for each of 0 to 9.
+# - currencies.txt: the BCP 47 currency data, one ISO 4217 code per line.
 #
 # Every subtag is written in lowercase, with "-" between subtags. The files
 # are committed; run this only to move to another CLDR version.
@@ -200,6 +203,21 @@ def numbering_system_lines
   end
 end
 
+# "arab ٠١٢٣٤٥٦٧٨٩": the numbering systems that write digits one for one.
+def numbering_system_digit_lines
+  supplemental('numberingSystems').filter_map do |name, system|
+    "#{name} #{system['_digits']}" if system['_type'] == 'numeric'
+  end
+end
+
+# "USD": the ISO 4217 codes the BCP 47 data has, without deprecated ones.
+def currency_lines
+  currencies = fetch('cldr-bcp47/bcp47/currency.json').dig('keyword', 'u', 'cu')
+  currencies.filter_map do |code, data|
+    code.upcase if data.is_a?(Hash) && !data['_deprecated'] && code.match?(/\A[a-z]{3}\z/)
+  end
+end
+
 aliases = fetch('cldr-core/supplemental/aliases.json').dig('supplemental', 'metadata', 'alias')
 {
   'language-aliases.txt'    => 'languageAlias',
@@ -225,3 +243,5 @@ write('week-data.txt', 'weekData.json', week_lines)
 write('script-directions.txt', 'scriptMetadata.json', script_direction_lines)
 write('time-zones.txt', 'the BCP 47 time zone data', time_zone_lines)
 write('numbering-systems.txt', 'numbers.json', numbering_system_lines)
+write('numbering-system-digits.txt', 'numberingSystems.json', numbering_system_digit_lines)
+write('currencies.txt', 'the BCP 47 currency data', currency_lines)

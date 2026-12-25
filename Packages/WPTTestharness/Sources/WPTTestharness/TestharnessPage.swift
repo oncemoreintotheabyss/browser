@@ -101,7 +101,8 @@ public struct TestharnessPage: Sendable {
   }
 
   /// Runs the page to the harness's completion, or until nothing is left to run, with its
-  /// `fetch()` going to `fetcher`, and its `cookieStore`, when given, to `cookieStore`. An
+  /// `fetch()` going to `fetcher`, its `cookieStore`, when given, to `cookieStore`, and its
+  /// `document.cookie`, when given, to `documentCookies`, which answers at once. An
   /// answer runs as soon as it comes: the virtual clock does not move while a fetch or a
   /// cookie call is waiting for one, except to fire a timer due within a few milliseconds.
   /// `referrerPolicy` is the policy the page's response's `Referrer-Policy` header gives its
@@ -120,6 +121,7 @@ public struct TestharnessPage: Sendable {
     encodings: (any TextEncodings)? = nil,
     base64: (any Base64Encoding)? = nil,
     cookieStore: (any CookieStoreAccess)? = nil,
+    documentCookies: (any DocumentCookieAccess)? = nil,
     styleDeclarations: (any StyleDeclarationParsing)? = nil,
     images: (any ImageDecoding)? = nil,
     referrerPolicy: String = "",
@@ -135,7 +137,8 @@ public struct TestharnessPage: Sendable {
       selectors: selectors, computedStyle: computedStyle, timers: timers,
       headerRules: headerRules, urls: urls, urlPatterns: urlPatterns, fetcher: fetches,
       forms: forms, mimeTypes: mimeTypes, encodings: encodings, base64: base64,
-      cookieStore: cookies, styleDeclarations: styleDeclarations, frames: frames,
+      cookieStore: cookies, documentCookies: documentCookies,
+      styleDeclarations: styleDeclarations, frames: frames,
       scripts: PageScriptElements(page: self, timers: timers, fetches: fetches), images: images)
     let run = PageRun(url: url, engine: engine, host: host)
     let offset = PageClockOffset()

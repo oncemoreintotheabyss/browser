@@ -1,0 +1,9 @@
+background-image: cross-fade(red 1%, cross-fade(red 2%, green));
+background-image: cross-fade(50% url(a.png), 50% linear-gradient(red, blue));
+background-image: cross-fade(-1% red, green);
+background-image: cross-fade(101% red, green);
+background-image: cross-fade(1px red, green);
+background-image: cross-fade(auto blue, 50% red);
+background-image: cross-fade(calc(1% + 1px) red, green);
+background-image: cross-fade(red 1% 2%, green);
+background-image: cross-fade(red green);

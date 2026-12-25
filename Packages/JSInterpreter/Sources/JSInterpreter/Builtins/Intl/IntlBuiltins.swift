@@ -10,6 +10,7 @@ extension JSRuntime {
     defineToStringTag(intl, "Intl")
     defineMethod(intl, "getCanonicalLocales", 1, context, Self.intlGetCanonicalLocales)
     installLocaleBuiltins(&context, on: intl)
+    installPluralRulesBuiltins(&context, on: intl)
   }
 
   /// Intl.getCanonicalLocales ( locales ), ECMA-402 section 8.3.1.

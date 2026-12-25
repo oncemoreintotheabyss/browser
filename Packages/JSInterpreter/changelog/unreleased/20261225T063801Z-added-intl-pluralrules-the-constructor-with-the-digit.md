@@ -1,0 +1,1 @@
+- Added Intl.PluralRules: the constructor with the digit options, select, selectRange, resolvedOptions, and supportedLocalesOf.

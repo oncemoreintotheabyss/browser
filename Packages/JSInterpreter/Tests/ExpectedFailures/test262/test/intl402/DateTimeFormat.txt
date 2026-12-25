@@ -98,6 +98,8 @@ test-option-hour12.js sloppy
 test-option-hour12.js strict
 test-option-localeMatcher.js sloppy
 test-option-localeMatcher.js strict
+this-value-ignored.js sloppy
+this-value-ignored.js strict
 timezone-case-insensitive.js sloppy
 timezone-case-insensitive.js strict
 timezone-invalid.js sloppy

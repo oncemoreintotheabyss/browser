@@ -110,8 +110,9 @@ struct FlexPlacement {
     case .center: return marginStart + free / 2
     case .flexEnd: return marginStart + free
     // `start` and `end` follow the writing mode, whose start on the cross
-    // axis is the cross start unless `wrap-reverse` swaps them.
-    // `last baseline` takes its fallback, `safe end` (CSS Box Alignment 3, section 9.1).
+    // axis is the cross start unless `wrap-reverse` swaps them. `last
+    // baseline` takes its fallback, `safe end` (CSS Box Alignment 3,
+    // section 4.2).
     case .end, .lastBaseline, .selfEnd: return marginStart + (isWrapReverse ? 0 : free)
     case .start, .selfStart: return marginStart + (isWrapReverse ? free : 0)
     default: return marginStart

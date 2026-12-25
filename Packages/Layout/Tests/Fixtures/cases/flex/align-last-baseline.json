@@ -1,5 +1,5 @@
 {
-  "description": "align-self: last baseline, until flex items share last baselines, takes its fallback alignment, safe end (CSS Box Alignment 3, section 9.1): a 20-tall item in a 100-tall row goes to 80, and an absolutely positioned child's static position is at the bottom of the content box, 10 + 50 - 10 = 50 down.",
+  "description": "align-self: last baseline, until flex items share last baselines, takes its fallback alignment, safe end (CSS Box Alignment 3, section 4.2): a 20-tall item in a 100-tall row goes to 80, and an absolutely positioned child's static position is at the bottom of the content box, 10 + 50 - 10 = 50 down.",
   "source": "own",
   "viewport": {
     "width": 400,

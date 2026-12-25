@@ -35,6 +35,7 @@ final class WebKitPage: Page {
     set {
       storedZoom = PageZoom.limited(newValue)
       applyZoom()
+      placeTextFile()
     }
   }
 
@@ -42,8 +43,11 @@ final class WebKitPage: Page {
     didSet { applyMediaSuspension() }
   }
 
-  /// Kept, and not used yet (issue 3106).
-  var topInset = 0.0
+  /// Applied to a text file's document as soon as it takes over, so that
+  /// its text does not move once seen.
+  var topInset = 0.0 {
+    didSet { placeTextFile() }
+  }
 
   var downloadsFolder: URL {
     get { downloads.folder }
@@ -61,9 +65,13 @@ final class WebKitPage: Page {
       await Self.watchNavigations(
         of: webPage,
         report: { failure in self?.lastNavigationFailure = failure },
-        committed: { self?.scrollMemory.forget() },
+        committed: {
+          self?.scrollMemory.forget()
+          self?.placeTextFile()
+        },
         finished: {
           self?.applyZoom()
+          self?.placeTextFile()
           self?.loadIcon()
         }
       )
@@ -157,9 +165,9 @@ final class WebKitPage: Page {
     }
   }
 
-  /// Runs one of `WebKitFindScript`'s scripts in the page, out of its
-  /// scripts' reach. A page that cannot run it answers `nil`.
-  func callFindScript(_ script: String, _ arguments: [String: Any]) async -> Any? {
+  /// Runs one of the engine's own scripts in the page, out of its scripts'
+  /// reach. A page that cannot run it answers `nil`.
+  func callScript(_ script: String, _ arguments: [String: Any]) async -> Any? {
     try? await webPage.callJavaScript(script, arguments: arguments, contentWorld: .defaultClient)
   }
 

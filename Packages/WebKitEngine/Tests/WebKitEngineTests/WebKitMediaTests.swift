@@ -60,12 +60,12 @@ struct WebKitMediaTests {
   }
 
   private func askToPlay() async {
-    _ = await page.callFindScript(
+    _ = await page.callScript(
       "document.querySelector('audio').play().catch(() => {});", [:])
   }
 
   private func isPaused() async -> Bool? {
-    await page.callFindScript("return document.querySelector('audio').paused;", [:]) as? Bool
+    await page.callScript("return document.querySelector('audio').paused;", [:]) as? Bool
   }
 
   /// Whether the sound is paused, or not, as `expected` within ten seconds,

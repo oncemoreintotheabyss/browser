@@ -18,7 +18,9 @@ What exists:
 - Locale info (`LocaleInfo`), for `Intl.Locale`'s `get` methods: calendars, collations, hour cycles, numbering systems, time zones, text direction, and week info.
 - The value lists of `Intl.supportedValuesOf` (`SupportedValues`) and each numbering system's digits (`NumberingSystems`).
 
-Not yet: the formatters.
+- PartitionNumberPattern for Intl.NumberFormat's decimal and percent styles in standard notation: each locale's CLDR number symbols, minimum grouping digits, and decimal and percent patterns (`LocaleNumberFormat`), patterns parsed (`NumberPattern`), and digits grouped by `useGrouping` (`NumberGrouping`).
+
+Not yet: currency and unit styles, the other notations, ranges, and the other formatters.
 
 ## Data
 
@@ -29,6 +31,8 @@ The files are committed; run the script only to move to another CLDR version.
 `calendar-preferences.txt`, `hour-cycles.txt`, `week-data.txt`, `script-directions.txt`, `time-zones.txt`, and `numbering-systems.txt` hold the locale info, keyed by region, language-region, script, or locale; `LocaleInfoData.standard` reads them once.
 `numbering-systems.txt` takes each available locale's own `numbers.json`, so the script fetches several hundred files.
 `numbering-system-digits.txt` and `currencies.txt` hold CLDR's numeric numbering systems and ISO 4217 codes.
+`number-formats.txt` holds each locale's number symbols and standard patterns per numbering system, keeping only the lines that differ from the locale less its last subtag's; `NumberFormatData.standard` reads it once.
+Its fields are split at ASCII spaces, so the script stops if a symbol or pattern has one; CLDR's spaces inside them are no-break spaces.
 
 ## Contract
 
@@ -49,6 +53,8 @@ The files are committed; run the script only to move to another CLDR version.
   A locale without rules of its own takes its longest prefix's, and with none has only `other`.
 - `DecimalValue(parsing:)` reads a finite number as Number::toString writes it, sign and negative zero kept.
   `formatNumericToString(_:_:)` is FormatNumericToString under a `NumberDigitOptions` (the slots SetNumberFormatDigitOptions fills; the JavaScript side reads the options): its `formatted` digits have no sign, its `rounded` value keeps it.
+- `partitionNumberPattern(_:_:)` is PartitionNumberPattern: an `IntlMathematicalValue` (a `DecimalValue`, an infinity, or not-a-number) under `NumberFormatOptions` (data locale without extensions, numbering system, `NumberStyle`, `NumberSignDisplay`, `NumberGrouping`, and digit options) gives `NumberFormatPart`s whose `type` raw values are `formatToParts`'s.
+  `LocaleNumberFormat.of(locale:numberingSystem:)` gives a locale's data, falling back by truncation to `und`, and to the locale's `latn` data for a numbering system it has none for.
 
 ## Conformance
 

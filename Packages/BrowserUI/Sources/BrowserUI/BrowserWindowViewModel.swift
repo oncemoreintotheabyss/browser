@@ -234,6 +234,24 @@ final class BrowserWindowViewModel: Identifiable {
     tabs.firstIndex { $0.id == selectedTabID }
   }
 
+  /// Moves a tab to just before another, or to the end for `nil`. The
+  /// selected tab stays selected. Does nothing when either is not one of
+  /// this window's.
+  func moveTab(id: BrowserTabViewModel.ID, before nextID: BrowserTabViewModel.ID?) {
+    guard id != nextID, let index = tabs.firstIndex(where: { $0.id == id }) else { return }
+
+    var newTabs = tabs
+    let tab = newTabs.remove(at: index)
+    if let nextID {
+      guard let nextIndex = newTabs.firstIndex(where: { $0.id == nextID }) else { return }
+
+      newTabs.insert(tab, at: nextIndex)
+    } else {
+      newTabs.append(tab)
+    }
+    tabs = newTabs
+  }
+
   private func selectTab(atOffset offset: Int) {
     guard let selectedTabIndex else { return }
 

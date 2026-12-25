@@ -13,8 +13,8 @@ enum GridSerialization {
     case .gridRowStart: line(style.gridRowStart)
     case .gridTemplateColumns: tracks(style.gridTemplateColumns)
     case .gridTemplateRows: tracks(style.gridTemplateRows)
-    case .justifyItems: style.justifyItems.rawValue
-    case .justifySelf: style.justifySelf.rawValue
+    case .justifyItems: style.justifyItems.cssText
+    case .justifySelf: style.justifySelf.cssText
     default: nil
     }
   }

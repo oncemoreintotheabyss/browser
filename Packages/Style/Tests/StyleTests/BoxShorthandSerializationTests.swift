@@ -69,15 +69,15 @@ struct BoxShorthandSerializationTests {
 
   @Test func placeItemsOfEqualAlignmentsIsOneValue() {
     var style = ComputedStyle()
-    style.alignItems = .center
-    style.justifyItems = .center
+    style.alignItems = ItemAlignment(.center)
+    style.justifyItems = ItemAlignment(.center)
 
     #expect(ComputedValueSerialization.value(ofShorthand: "place-items", in: style) == "center")
   }
 
   @Test func placeContentIsAlignThenJustify() {
     var style = ComputedStyle()
-    style.alignContent = .center
+    style.alignContent = ContentDistribution(.center)
 
     #expect(
       ComputedValueSerialization.value(ofShorthand: "place-content", in: style)
@@ -86,9 +86,9 @@ struct BoxShorthandSerializationTests {
 
   @Test func placeSelfIsAlignThenJustify() {
     var style = ComputedStyle()
-    style.justifySelf = .end
+    style.justifySelf = ItemAlignment(.end, overflow: .safe)
 
     #expect(
-      ComputedValueSerialization.value(ofShorthand: "place-self", in: style) == "auto end")
+      ComputedValueSerialization.value(ofShorthand: "place-self", in: style) == "auto safe end")
   }
 }

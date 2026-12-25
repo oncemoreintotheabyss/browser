@@ -2,7 +2,7 @@ import StyleOutput
 
 extension StyleComputer {
   /// The grid properties: track lists with their lengths computed
-  /// (percentages kept), placements and keywords as specified.
+  /// (percentages kept), placements and `grid-auto-flow` as specified.
   func computeGrid(
     _ value: SpecifiedValue, for property: StyleProperty, in style: inout ComputedStyle
   ) {
@@ -22,10 +22,6 @@ extension StyleComputer {
     case (.gridColumnStart, .gridLine(let line)): style.update(\.gridColumnStart, to: line)
     case (.gridRowEnd, .gridLine(let line)): style.update(\.gridRowEnd, to: line)
     case (.gridRowStart, .gridLine(let line)): style.update(\.gridRowStart, to: line)
-    case (.justifyItems, .keyword(let keyword)):
-      if let value = ItemAlignment(rawValue: keyword) { style.update(\.justifyItems, to: value) }
-    case (.justifySelf, .keyword(let keyword)):
-      if let value = ItemAlignment(rawValue: keyword) { style.update(\.justifySelf, to: value) }
     default:
       break
     }

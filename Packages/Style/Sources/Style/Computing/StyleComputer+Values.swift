@@ -38,12 +38,13 @@ extension StyleComputer {
       computeLineCount(value, for: property, in: &style)
     case .letterSpacing, .tabSize, .wordSpacing:
       computeTextSpacing(value, for: property, in: &style)
-    case .alignContent, .alignItems, .alignSelf, .columnGap, .flexBasis, .flexDirection,
-      .flexGrow, .flexShrink, .flexWrap, .justifyContent, .order, .rowGap:
+    case .alignContent, .alignItems, .alignSelf, .justifyContent, .justifyItems, .justifySelf:
+      computeAlignment(value, for: property, in: &style)
+    case .columnGap, .flexBasis, .flexDirection, .flexGrow, .flexShrink, .flexWrap, .order,
+      .rowGap:
       computeFlex(value, for: property, in: &style)
     case .gridAutoColumns, .gridAutoFlow, .gridAutoRows, .gridColumnEnd, .gridColumnStart,
-      .gridRowEnd, .gridRowStart, .gridTemplateColumns, .gridTemplateRows, .justifyItems,
-      .justifySelf:
+      .gridRowEnd, .gridRowStart, .gridTemplateColumns, .gridTemplateRows:
       computeGrid(value, for: property, in: &style)
     default:
       computeKeyword(value, for: property, in: &style)

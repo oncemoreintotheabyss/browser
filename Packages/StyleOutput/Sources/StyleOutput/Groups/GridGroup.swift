@@ -106,7 +106,8 @@ extension ComputedStyle {
     set { grid.value.gridTemplateRows = newValue }
   }
 
-  /// `justify-items`. Initial value: `normal` (`legacy` is not covered).
+  /// `justify-items`. Initial value: `legacy` (computed as `normal` on the
+  /// root and where the parent's is not `legacy`).
   public var justifyItems: ItemAlignment {
     get { grid.value.justifyItems }
     set { grid.value.justifyItems = newValue }

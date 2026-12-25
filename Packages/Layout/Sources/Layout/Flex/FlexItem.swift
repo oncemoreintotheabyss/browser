@@ -79,9 +79,11 @@ struct FlexItem {
   }
 
   /// `align-self`, with `auto` the container's `align-items` and `normal`
-  /// as `stretch` (CSS Box Alignment 3, section 6.1).
-  func alignment(container: ComputedStyle) -> ItemAlignment {
-    let own = box.style.alignSelf == .auto ? container.alignItems : box.style.alignSelf
-    return own == .normal ? .stretch : own
+  /// as `stretch` (CSS Box Alignment 3, section 6.1). `safe` and `unsafe`
+  /// are not applied yet.
+  func alignment(container: ComputedStyle) -> ItemAlignmentKeyword {
+    let own = box.style.alignSelf.keyword
+    let resolved = own == .auto ? container.alignItems.keyword : own
+    return resolved == .normal ? .stretch : resolved
   }
 }

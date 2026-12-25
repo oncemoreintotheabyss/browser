@@ -9,7 +9,7 @@
       "children": [
         {
           "node": 2,
-          "style": { "align-content": "flex-start", "column-gap": 5, "display": "flex", "flex-direction": "column", "flex-wrap": "wrap", "float": "left", "height": 35 },
+          "style": { "align-content": "flow-start", "column-gap": 5, "display": "flex", "flex-direction": "column", "flex-wrap": "wrap", "float": "left", "height": 35 },
           "children": [
             { "node": 3, "style": { "display": "block", "flex-grow": 0, "flex-shrink": 0, "height": 20, "width": 10 } },
             { "node": 4, "style": { "display": "block", "flex-grow": 0, "flex-shrink": 0, "height": 10, "width": 50 } },

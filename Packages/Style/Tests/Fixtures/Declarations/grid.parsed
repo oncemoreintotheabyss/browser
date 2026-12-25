@@ -76,12 +76,12 @@ grid-area: 1 / 2 / 3 / 4 / 5
 justify-items: center
   justify-items: center
 justify-items: legacy left
-  justify-items: normal
+  justify-items: legacy left
 justify-items: auto
   invalid
 justify-self: auto
   justify-self: auto
 justify-self: right
-  justify-self: end
+  justify-self: right
 justify-self: safe end
-  justify-self: end
+  justify-self: safe end

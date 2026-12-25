@@ -19,7 +19,7 @@ struct ContentPlacement {
   var offsets: (start: Double, between: Double) {
     guard count > 0 else { return (0, 0) }
     let items = Double(count)
-    switch value {
+    switch value.keyword {
     case .center: return (free / 2, 0)
     case .spaceBetween:
       guard count > 1, free > 0 else { return (0, 0) }
@@ -34,16 +34,18 @@ struct ContentPlacement {
     }
   }
 
-  /// Whether a position keyword is at the axis's end: `flex-end`; `end`
-  /// (and `start`) by the writing direction, which a reversed flex
-  /// direction or `wrap-reverse` turns against the axis; and `left` and
-  /// `right` on a horizontal main axis by which side its main start is on,
-  /// on a vertical inline one by whether its main start is line-left, and
-  /// as `start` otherwise.
+  /// Whether a position keyword is at the axis's end: `flow-end` (and
+  /// `flex-end`, which computes to it); `end` (and `start`, and `last
+  /// baseline`, whose fallback is `safe end`) by the writing direction,
+  /// which a reversed flex direction or `wrap-reverse` turns against the
+  /// axis; and `left` and `right` on a horizontal main axis by which side
+  /// its main start is on, on a vertical inline one by whether its main
+  /// start is line-left, and as `start` otherwise. `safe` and `unsafe` are
+  /// not applied yet.
   static func isFlexEnd(_ value: ContentDistribution, reversed: Bool, axes: FlexAxes) -> Bool {
-    switch value {
-    case .flexEnd: true
-    case .end: !reversed
+    switch value.keyword {
+    case .flowEnd: true
+    case .end, .lastBaseline: !reversed
     case .start: reversed
     case .left: isLeftAtMainEnd(axes) ?? reversed
     case .right: isLeftAtMainEnd(axes).map { !$0 } ?? reversed

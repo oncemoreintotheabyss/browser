@@ -34,23 +34,23 @@ import Testing
         .minmax(minimum: .auto, maximum: .length(.percentage(percent: 30))),
       ])
     #expect(style.gridTemplateRows == [.fitContent(.length(pixels: 50)), .breadth(.maxContent)])
-    #expect(style.justifyItems == .center)
-    #expect(style.justifySelf == .end)
+    #expect(style.justifyItems == .legacy(.right))
+    #expect(style.justifySelf == ItemAlignment(.end, overflow: .safe))
   }
 
   @Test func decodesFlexProperties() throws {
     let style = try style()
 
-    #expect(style.alignContent == .spaceBetween)
-    #expect(style.alignItems == .center)
-    #expect(style.alignSelf == .flexEnd)
+    #expect(style.alignContent == ContentDistribution(.spaceBetween))
+    #expect(style.alignItems == ItemAlignment(.center))
+    #expect(style.alignSelf == ItemAlignment(.flowEnd, overflow: .unsafe))
     #expect(style.columnGap == .lengthPercentage(.length(pixels: 12)))
     #expect(style.flexBasis == .content)
     #expect(style.flexDirection == .columnReverse)
     #expect(style.flexGrow == 2)
     #expect(style.flexShrink == 0.5)
     #expect(style.flexWrap == .wrap)
-    #expect(style.justifyContent == .spaceEvenly)
+    #expect(style.justifyContent == ContentDistribution(.spaceEvenly))
     #expect(style.order == -1)
     #expect(style.rowGap == .lengthPercentage(.percentage(percent: 5)))
   }

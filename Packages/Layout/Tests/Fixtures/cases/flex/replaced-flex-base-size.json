@@ -9,7 +9,7 @@
       "children": [
         {
           "node": 2,
-          "style": { "align-items": "flex-start", "display": "flex", "width": 300 },
+          "style": { "align-items": "flow-start", "display": "flex", "width": 300 },
           "children": [
             { "node": 3, "style": { "display": "inline", "max-width": 100, "min-width": 0 }, "replaced": { "image": 1, "naturalWidth": 300, "naturalHeight": 10 } },
             {

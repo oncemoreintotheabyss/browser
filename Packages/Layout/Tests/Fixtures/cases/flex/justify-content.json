@@ -82,7 +82,7 @@
           "node": 13,
           "style": {
             "display": "flex",
-            "justify-content": "flex-end"
+            "justify-content": "flow-end"
           },
           "children": [
             {

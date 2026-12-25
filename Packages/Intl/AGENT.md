@@ -16,6 +16,7 @@ What exists:
 - FormatNumericToString with its digit options and rounding modes, for `Intl.PluralRules` and later `Intl.NumberFormat`.
 - Locale negotiation (`AvailableLocales`): BestAvailableLocale, LookupMatcher (which BestFitMatcher is too), ResolveLocale, and LookupSupportedLocales, over Foundation's available locales with the host's current locale as DefaultLocale.
 - Locale info (`LocaleInfo`), for `Intl.Locale`'s `get` methods: calendars, collations, hour cycles, numbering systems, time zones, text direction, and week info.
+- The value lists of `Intl.supportedValuesOf` (`SupportedValues`) and each numbering system's digits (`NumberingSystems`).
 
 Not yet: the formatters.
 
@@ -27,6 +28,7 @@ The files are committed; run the script only to move to another CLDR version.
 `plural-rules.txt` holds each locale's plural rules, `type locale category condition`, without CLDR's samples; `PluralRuleData.standard` reads it once and stops on a condition it cannot parse.
 `calendar-preferences.txt`, `hour-cycles.txt`, `week-data.txt`, `script-directions.txt`, `time-zones.txt`, and `numbering-systems.txt` hold the locale info, keyed by region, language-region, script, or locale; `LocaleInfoData.standard` reads them once.
 `numbering-systems.txt` takes each available locale's own `numbers.json`, so the script fetches several hundred files.
+`numbering-system-digits.txt` and `currencies.txt` hold CLDR's numeric numbering systems and ISO 4217 codes.
 
 ## Contract
 
@@ -41,6 +43,8 @@ The files are committed; run the script only to move to another CLDR version.
 - `LanguageIdentifier.addingLikelySubtags` and `removingLikelySubtags` are UTS 35's Add Likely Subtags and Remove Likely Subtags (favoring the region), keeping the variants; an identifier with no likely subtags comes back unchanged.
 - `LocaleInfo`'s functions take a canonical tag: `calendars(of:)`, `collations(of:)`, `hourCycles(of:)`, `numberingSystems(of:)`, `timeZones(of:)` (nil without a region subtag), `textDirection(of:)` (nil where unknown), and `weekInfo(of:)` (a `WeekInfo`, days 1 for Monday to 7 for Sunday).
   The tag's `ca`, `co`, `hc`, `nu`, and `fw` keywords replace the data, and its `rg` and `sd` keywords choose the region as RegionPreference says.
+- `SupportedValues` lists `calendars`, `collations`, `currencies`, `numberingSystems`, and `units`, each sorted; time zones are JSInterpreter's, from Temporal's.
+  `NumberingSystems.digits(of:)` gives a numbering system's ten digits, from `numbering-system-digits.txt`, or nil for an algorithmic one.
 - `PluralOperands(formatted:)` reads the digits of a number as FormatNumericToString writes it; `PluralRules.select(locale:type:operands:)` is PluralRuleSelect, `categories(locale:type:)` lists a locale's categories in ECMA-402's order, and `locales` is Intl.PluralRules's available locales.
   A locale without rules of its own takes its longest prefix's, and with none has only `other`.
 - `DecimalValue(parsing:)` reads a finite number as Number::toString writes it, sign and negative zero kept.

@@ -1,0 +1,1 @@
+- Added the value lists of Intl.supportedValuesOf and each numbering system's digits.

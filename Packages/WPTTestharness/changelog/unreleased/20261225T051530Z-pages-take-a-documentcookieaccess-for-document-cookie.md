@@ -1,0 +1,1 @@
+- Pages take a DocumentCookieAccess for document.cookie.

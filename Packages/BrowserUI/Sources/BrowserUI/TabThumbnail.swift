@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The top of a tab's page, cropped to `aspectRatio`, with its site's icon
 /// in a corner when badged, and its engine in the opposite one when asked.
-/// The icon stands in until the first snapshot. A flagged page is blurred.
+/// The icon stands in until the first snapshot. A flagged page is hidden.
 /// The selected tab has an accent border.
 struct TabThumbnail: View {
   let tab: BrowserTabViewModel

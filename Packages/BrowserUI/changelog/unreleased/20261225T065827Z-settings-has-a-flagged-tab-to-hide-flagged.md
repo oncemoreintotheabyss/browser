@@ -1,0 +1,1 @@
+- Settings has a Flagged tab, to hide flagged pages with a blur, large pixels, or a plain background.

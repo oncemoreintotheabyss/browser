@@ -5,6 +5,7 @@ While a page is covered, the engine's view is not in the window, so nothing of i
 The one exception is before its picture is taken, when the view is behind the opaque cover, invisible and disabled: the Swift engine draws a page only once its view has a size.
 Show lasts until the tab leaves the page (`uncoveredURL`), survives a reload, and is never saved; another tab on the same page stays covered.
 The tab's thumbnail is covered too, and stays so after the tab leaves the page until the next page's snapshot replaces it (`snapshotURL`).
-The blur is a share of the picture's width, so a thumbnail hides as much as the whole page's cover.
+Settings can have the picture pixelated or leave a plain background instead (`FlaggedPageCover`); the window's cover and the thumbnails follow it at once.
+The blur is a share of the picture's width, and a pixelated picture is 16 squares across at any size, so a thumbnail hides as much as the whole page's cover.
 A flag is for one exact address, as a bookmark is, so the same page with a `#fragment` after it is not covered.
 Rejected: SwiftUI's `blur` on the live page, which leaves it there to be clicked and read aloud.

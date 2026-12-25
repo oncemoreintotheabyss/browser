@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// What a tab shows in place of a page someone flagged: a picture of it too
-/// blurred to read, and the choice to see it or to unflag it.
+/// What a tab shows in place of a page someone flagged: as much of it as
+/// ``CoveredPagePicture`` lets through, and the choice to see it or to
+/// unflag it.
 struct PageCoverView: View {
   let tab: BrowserTabViewModel
   let unflag: () -> Void

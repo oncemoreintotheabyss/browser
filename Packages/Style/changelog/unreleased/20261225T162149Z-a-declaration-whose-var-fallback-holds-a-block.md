@@ -1,0 +1,1 @@
+- A declaration whose var() fallback holds a {}-block beside other values is invalid.

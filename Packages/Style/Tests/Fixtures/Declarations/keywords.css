@@ -60,3 +60,5 @@ content: url(a.png);
 color: var(--brand);
 margin: 1px var(--side);
 margin-top: calc(var(--a) + 1px);
+color: var(--brand, { red });
+color: var(--brand, {red} blue);

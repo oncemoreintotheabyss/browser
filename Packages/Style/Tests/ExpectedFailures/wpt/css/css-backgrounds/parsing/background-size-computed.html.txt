@@ -1,0 +1,8 @@
+Property background-size value 'auto auto'
+Property background-size value 'auto'
+Property background-size value 'auto' multiple base values
+Property background-size value 'auto, 100%' multiple base values
+Property background-size value 'auto, auto' multiple base values
+Property background-size value 'auto, auto, auto' multiple base values
+Property background-size value 'calc(10px + 0.5em) calc(10px - 0.5em)'
+Property background-size value 'calc(10px - 0.5em) calc(10px + 0.5em)'

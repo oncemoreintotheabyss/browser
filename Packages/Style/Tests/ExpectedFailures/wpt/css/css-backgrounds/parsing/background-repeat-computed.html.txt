@@ -1,0 +1,11 @@
+Property background-repeat value 'no-repeat'
+Property background-repeat value 'repeat repeat'
+Property background-repeat value 'repeat'
+Property background-repeat value 'repeat-x'
+Property background-repeat value 'repeat-x' multiple base values
+Property background-repeat value 'repeat-x, repeat-y' multiple base values
+Property background-repeat value 'repeat-x, repeat-y, repeat'
+Property background-repeat value 'repeat-x, repeat-y, repeat' multiple base values
+Property background-repeat value 'repeat-y'
+Property background-repeat value 'round'
+Property background-repeat value 'space'

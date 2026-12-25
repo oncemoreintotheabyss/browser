@@ -6,8 +6,8 @@ import WPTSubtests
 import WPTTestharness
 
 /// The web-platform-tests files of `css-cascade`, `css-color`, `css-contain`, `css-values`, and
-/// the `parsing` folders of `css-align`, `css-box`, `css-display`, `css-flexbox`, `css-overflow`,
-/// `css-position`, and `css-sizing` that check the cascade and computed values through
+/// the `parsing` folders of `css-align`, `css-backgrounds`, `css-box`, `css-display`,
+/// `css-flexbox`, `css-overflow`, `css-position`, and `css-sizing` that check the cascade and computed values through
 /// `getComputedStyle()`,
 /// run whole as a browser would, the way `SelectorsPageTests` runs `css/selectors` pages:
 /// through `WPTTestharness` in JavaScriptCore, with `Selectors` and this package's

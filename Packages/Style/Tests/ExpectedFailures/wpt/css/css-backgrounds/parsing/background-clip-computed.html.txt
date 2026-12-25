@@ -1,0 +1,5 @@
+Property background-clip value 'border-area text'
+Property background-clip value 'border-area'
+Property background-clip value 'border-box, padding-box, content-box, border-area'
+Property background-clip value 'text border-area'
+Property background-clip value 'text'

@@ -13,6 +13,8 @@ import Testing
     ("Reflect.ownKeys({ b: 1, 1: 2, [Symbol.iterator]: 3 }).length", "3"),
     ("var r = {}; Reflect.set({ set x(v) { this.v = v } }, 'x', 4, r); r.v", "4"),
     ("Reflect.setPrototypeOf(Object.preventExtensions({}), {})", "false"),
+    ("Reflect.setPrototypeOf(Object.prototype, Object.create(null))", "false"),
+    ("Reflect.setPrototypeOf(Object.prototype, null)", "true"),
     ("Object.prototype.toString.call(Reflect)", "[object Reflect]"),
     ("try { Reflect.get(1, 'a') } catch (e) { e instanceof TypeError }", "true"),
   ])

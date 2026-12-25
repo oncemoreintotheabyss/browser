@@ -1,0 +1,1 @@
+- Ran web-platform-tests fetch/origin/assorted.window.js as a page.

@@ -215,6 +215,7 @@ struct WPTFetchClassesTests {
     "fetch/nosniff/script.html",
     "fetch/orb/tentative/compressed-image-sniffing.sub.html",
     "fetch/orb/tentative/img-mime-types-coverage.tentative.sub.html",
+    "fetch/origin/assorted.window.js",
     "fetch/range/blob.any.js",
     "fetch/range/data.any.js",
     "fetch/redirects/data.window.js",

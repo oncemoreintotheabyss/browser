@@ -141,6 +141,14 @@ struct WPTRow: Sendable {
     ComputedStylePageTests.files(in: "css/css-ui/parsing")
   }
 
+  /// The property files of `css/css-logical`, which check what Style parses and computes.
+  /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
+  static let logicalParsing = WPTRow(
+    name: "wpt css-logical", directory: "css/css-logical/parsing", spec: "css-logical-1"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-logical/parsing")
+  }
+
   /// The property files of `css/css-overflow`, which check what Style parses and computes.
   /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
   static let overflowParsing = WPTRow(
@@ -219,6 +227,7 @@ struct WPTRow: Sendable {
     fontsParsing,
     inlineParsing,
     listsParsing,
+    logicalParsing,
     overflowParsing,
     positionParsing,
     selectors,

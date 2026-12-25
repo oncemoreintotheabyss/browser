@@ -1,0 +1,4 @@
+Property block-size value '20%'
+Property block-size value 'auto'
+Property block-size value 'max-content'
+Property block-size value 'min-content'

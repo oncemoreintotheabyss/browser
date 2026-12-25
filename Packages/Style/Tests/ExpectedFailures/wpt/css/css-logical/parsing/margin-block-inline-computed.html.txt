@@ -1,0 +1,3 @@
+Property margin-block-end value '10%'
+Property margin-block-start value 'calc(10% + 40px)'
+Property margin-inline-end value 'calc(10% + 40px)'

@@ -1,0 +1,5 @@
+Property padding-block-end value '10%'
+Property padding-block-end value 'calc(10% - 40px)'
+Property padding-block-start value 'calc(10% + 40px)'
+Property padding-inline-end value 'calc(10% + 40px)'
+Property padding-inline-start value 'calc(10% - 40px)'

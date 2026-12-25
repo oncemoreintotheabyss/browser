@@ -25,6 +25,13 @@ struct FontShorthandSerializationTests {
         == "italic 700 condensed 16px / 20px serif")
   }
 
+  @Test func fontWidthIsTheNameOfFontStretch() {
+    var style = ComputedStyle()
+    style.fontStretch = 75
+
+    #expect(ComputedValueSerialization.value(ofShorthand: "font-width", in: style) == "75%")
+  }
+
   @Test func fontOfAWidthWithNoKeywordIsEmpty() {
     var style = ComputedStyle()
     style.fontStretch = 80

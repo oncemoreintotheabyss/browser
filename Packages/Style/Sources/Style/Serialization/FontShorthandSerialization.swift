@@ -5,8 +5,12 @@ import StyleOutput
 /// then the size, the line height after a slash unless it is `normal`, and the families.
 enum FontShorthandSerialization {
   /// The shorthand's value, or nil for any other name. Empty when the width has no keyword,
-  /// which the shorthand cannot set.
+  /// which the shorthand cannot set. `font-width` is the longhand `font-stretch` is the
+  /// legacy name of (section 2.3.1), which `StyleProperty` has only by its old name.
   static func shorthandValue(of name: String, in style: ComputedStyle) -> String? {
+    if name == "font-width" {
+      return ComputedValueSerialization.value(of: .fontStretch, in: style)
+    }
     guard name == "font" else { return nil }
     var parts: [String] = []
     if style.fontStyle != .normal {

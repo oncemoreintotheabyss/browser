@@ -1,0 +1,1 @@
+- Parsed, computed, and serialized white-space-trim and text-wrap-style, through white-space and text-wrap too, and wrote both shorthands from their specified longhands.

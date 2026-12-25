@@ -5,7 +5,8 @@ import DocumentParser
 /// bindings need from outside the DOM to do it: selectors, computed style, timers, the
 /// page's Fetch, the parsers and encodings of URLs, URL patterns, forms, and MIME types,
 /// the text encodings, base64, the page's cookies, its style declarations, the documents
-/// of its iframes, the scripts its scripts insert, and its image decoder.
+/// of its iframes, the scripts its scripts insert, its image decoder, and its documents' base
+/// URLs.
 ///
 /// The page's ``DocumentTree`` is a value with one owner. While scripts can run, that owner
 /// is the host, so that a binding called from a script reaches the same tree the page has.
@@ -93,6 +94,10 @@ public final class DocumentHost {
   /// but a network error, and has no natural size.
   public let images: (any ImageDecoding)?
 
+  /// Answers a document's base URL. Without it, the engine resolves against the document's
+  /// fallback base URL, and `base` elements are not read.
+  public let baseURLs: (any DocumentBaseURLs)?
+
   public init(
     tree: DocumentTree = DocumentTree(),
     document: NodeID? = nil,
@@ -112,7 +117,8 @@ public final class DocumentHost {
     styleDeclarations: (any StyleDeclarationParsing)? = nil,
     frames: (any FrameLoading)? = nil,
     scripts: (any ScriptElementLoading)? = nil,
-    images: (any ImageDecoding)? = nil
+    images: (any ImageDecoding)? = nil,
+    baseURLs: (any DocumentBaseURLs)? = nil
   ) {
     self.tree = tree
     self.document = document
@@ -133,6 +139,7 @@ public final class DocumentHost {
     self.frames = frames
     self.scripts = scripts
     self.images = images
+    self.baseURLs = baseURLs
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

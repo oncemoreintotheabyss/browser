@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-style-attr",
+  "package" : "Style",
+  "passing" : 0,
+  "path" : "css/css-style-attr",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not run yet: most are reftests, which need rendering, or check the CSSOM" : 16
+  },
+  "skipped" : 16,
+  "spec" : "css-style-attr",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 16
+}

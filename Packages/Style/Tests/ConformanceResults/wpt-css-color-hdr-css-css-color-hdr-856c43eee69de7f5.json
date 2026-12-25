@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-color-hdr",
+  "package" : "Style",
+  "passing" : 0,
+  "path" : "css/css-color-hdr",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not run yet: most are reftests, which need rendering, or check the CSSOM" : 116
+  },
+  "skipped" : 116,
+  "spec" : "css-color-hdr-1",
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 116
+}

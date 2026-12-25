@@ -1,0 +1,26 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt mediaqueries",
+  "package" : "Style",
+  "passing" : 0,
+  "path" : "css/mediaqueries",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not run yet: most are reftests, which need rendering, or check the CSSOM" : 518
+  },
+  "skipped" : 518,
+  "spec" : "mediaqueries-5",
+  "standings" : {
+    "tentative" : {
+      "passing" : 0,
+      "total" : 0,
+      "upstreamTotal" : 109
+    }
+  },
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 518
+}

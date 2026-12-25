@@ -30,6 +30,11 @@ cd "$(dirname "$0")/.."
 # same commit as the other packages, so the shared cache holds one copy.
 ../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/selectors css/css-cascade css/css-values css/css-color css/css-contain css/css-align/parsing css/css-backgrounds/parsing css/css-box/parsing css/css-display/parsing css/css-flexbox/parsing css/css-fonts/parsing css/css-inline/parsing css/css-lists/parsing css/css-logical/parsing css/css-overflow/parsing css/css-position/parsing css/css-sizing/parsing css/css-text/parsing css/css-ui/parsing css/support common html/resources interfaces resources
 
+# The modules beside the cascade whose work is parsing, cascading, and
+# computing values, fetched whole and counted as not run yet
+# (WPTModulesNotRunYetTests).
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 css/css-variables css/css-conditional css/mediaqueries css/css-nesting css/css-properties-values-api css/css-mixins css/css-color-adjust css/css-forced-color-adjust css/css-color-hdr css/css-style-attr css/css-env css/css-namespaces
+
 # css-parsing-tests: its color_*.json files test the <color> grammar, which
 # is Style's. The same commit as CSSParser, so the shared cache holds one copy.
 ../../script/fetch-suite css-parsing-tests https://github.com/CourtBouillon/css-parsing-tests 203ce36bffd617db7f118c551e32794561fb273d

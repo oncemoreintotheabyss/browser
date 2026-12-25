@@ -1,0 +1,1 @@
+- XMLHttpRequest's responseXML and document responses parse XML responses, and a document with no window has no defaultView.

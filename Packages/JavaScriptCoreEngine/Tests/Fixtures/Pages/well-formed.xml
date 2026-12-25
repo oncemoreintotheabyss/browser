@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root xmlns="urn:example"><item id="first">caf&#233;</item><script>window.ranXMLScript = true;</script></root>

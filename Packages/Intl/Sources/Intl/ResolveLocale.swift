@@ -15,14 +15,15 @@ extension AvailableLocales {
   ///
   /// `options` holds the string value of each key an option gave.
   /// `localeData(locale, key)` lists the values a locale supports for a
-  /// key, its default first; an empty list is a default of null.
+  /// key, its default first; an empty list is a default of null, and so is
+  /// a nil, which [[co]]'s lists begin with.
   ///
   /// ECMA-402 section 9.2.7: <https://tc39.es/ecma402/#sec-resolvelocale>
   public func resolveLocale(
     _ requestedLocales: [String],
     options: [String: String],
     relevantExtensionKeys: [String],
-    localeData: (_ locale: String, _ key: String) -> [String]
+    localeData: (_ locale: String, _ key: String) -> [String?]
   ) -> ResolvedLocale {
     let match = lookupMatcher(requestedLocales)
     let keywords = match.unicodeExtension?.keywords ?? []
@@ -30,7 +31,7 @@ extension AvailableLocales {
     var values: [String: String] = [:]
     for key in relevantExtensionKeys {
       let keyLocaleData = localeData(match.locale, key)
-      var value = keyLocaleData.first
+      var value = keyLocaleData.first ?? nil
       var supportedKeyword: UnicodeKeyword?
       if let entry = keywords.first(where: { $0.key == key }) {
         let requestedValue = entry.value.joined(separator: "-")

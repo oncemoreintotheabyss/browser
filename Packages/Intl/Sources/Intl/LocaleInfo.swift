@@ -12,8 +12,8 @@ public enum LocaleInfo {
     return data[RegionPreference(tag).lookupRegion(in: data)] ?? ["gregory"]
   }
 
-  /// CollationsOfLocale: the root collations, `emoji` and `eor`, since there
-  /// is no Intl.Collator with collations of its own yet.
+  /// CollationsOfLocale: the root collations, `emoji` and `eor`, the types
+  /// `Collator` supports for every locale.
   public static func collations(of tag: LanguageTag) -> [String] {
     if let restricted = tag.keywordValue("co") { return [restricted] }
     return ["emoji", "eor"]

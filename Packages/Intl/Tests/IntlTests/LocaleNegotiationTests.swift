@@ -70,6 +70,18 @@ import Testing
     #expect(resolved.dataLocale == "de")
   }
 
+  @Test(arguments: [
+    (["de"], nil),
+    (["de-u-co-phonebk"], "phonebk"),
+    (["de-u-co-pinyin"], nil),
+  ])
+  func resolveLocaleWithANullDefault(requested: [String], collation: String?) {
+    let resolved = available.resolveLocale(
+      requested, options: [:], relevantExtensionKeys: ["co"]
+    ) { _, _ in [nil, "phonebk"] }
+    #expect(resolved.values["co"] == collation)
+  }
+
   @Test func theSystemsLocalesAreCanonicalAndIncludeTheDefault() {
     let system = AvailableLocales.system
     #expect(system.tags.contains("en"))

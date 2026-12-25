@@ -1,0 +1,1 @@
+- Added Collator: CompareStrings over Foundation's collation with sensitivity, numeric, caseFirst, ignorePunctuation, and usage, and the collator's locale data.

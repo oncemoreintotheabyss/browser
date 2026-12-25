@@ -21,6 +21,8 @@ What exists:
 - PartitionNumberPattern for Intl.NumberFormat's decimal and percent styles in standard notation: each locale's CLDR number symbols, minimum grouping digits, and decimal and percent patterns (`LocaleNumberFormat`), patterns parsed (`NumberPattern`), and digits grouped by `useGrouping` (`NumberGrouping`).
 - The currency style in standard notation: ISO 4217's minor units (`currencyDigits(_:)`), each locale's standard and accounting currency patterns, currency spacing, and unit patterns (`LocaleCurrencyFormat`), and its currency symbols, narrow symbols, and names (`CurrencyNames`).
 
+- CompareStrings for Intl.Collator (`Collator`), over Foundation's locale-aware comparison, with the collator's locale data.
+
 Not yet: the unit style, the other notations, ranges, and the other formatters.
 
 ## Data
@@ -47,7 +49,7 @@ Its fields are split at ASCII spaces, so the script stops if a symbol or pattern
 - `canonicalized` is CanonicalizeUnicodeLocaleId: the language identifier's aliases (languageAlias, scriptAlias, territoryAlias with likely subtags choosing among a split region's replacements, variantAlias), a transformed extension's language and field values, and a Unicode extension's values (the BCP 47 data, and subdivisionAlias for `rg` and `sd`), then `canonicalSyntax`.
 - `AvailableLocales.system` holds Foundation's locales, canonicalized and without extensions, and `defaultLocale`; `AvailableLocales(_:defaultLocale:)` makes another set, for tests.
   `bestAvailableLocale(_:)`, `lookupMatcher(_:)` (a `LocaleMatch`), `lookupSupportedLocales(_:)`, and `resolveLocale(_:options:relevantExtensionKeys:localeData:)` (a `ResolvedLocale`) take requested locales already canonicalized by CanonicalizeLocaleList.
-  A service's locale data is a function from a locale and a key to the values it supports, default first.
+  A service's locale data is a function from a locale and a key to the values it supports, default first; nil, or an empty list, is a default of null.
 - `LanguageIdentifier.addingLikelySubtags` and `removingLikelySubtags` are UTS 35's Add Likely Subtags and Remove Likely Subtags (favoring the region), keeping the variants; an identifier with no likely subtags comes back unchanged.
 - `LocaleInfo`'s functions take a canonical tag: `calendars(of:)`, `collations(of:)`, `hourCycles(of:)`, `numberingSystems(of:)`, `timeZones(of:)` (nil without a region subtag), `textDirection(of:)` (nil where unknown), and `weekInfo(of:)` (a `WeekInfo`, days 1 for Monday to 7 for Sunday).
   The tag's `ca`, `co`, `hc`, `nu`, and `fw` keywords replace the data, and its `rg` and `sd` keywords choose the region as RegionPreference says.
@@ -63,6 +65,8 @@ Its fields are split at ASCII spaces, so the script stops if a symbol or pattern
   The digit options are the caller's: `currencyDigits(_:)` gives the defaults SetNumberFormatDigitOptions takes.
   Its parts have the type `currency` for the code, symbol, or name.
   `LocaleCurrencyFormat.of(locale:numberingSystem:)` falls back as `LocaleNumberFormat.of` does; `CurrencyNames` takes an uppercase code and falls back to the code.
+- `Collator(_:)` takes `CollatorOptions` (data locale without extensions, `CollatorUsage`, `CollatorSensitivity`, `ignorePunctuation`, `numeric`, `CollatorCaseFirst`, and a collation type or `default`), each enum's raw values the option's; `compare(_:_:)` is CompareStrings, returning -1, 0, or 1.
+  `Collator.availableLocales` is the system's; `Collator.localeData(locale:key:)` is [[SortLocaleData]] and [[SearchLocaleData]] for `co`, `kf`, and `kn`, and `ignoresPunctuationByDefault(locale:)` the locale's `ignorePunctuation` default.
 
 ## Conformance
 

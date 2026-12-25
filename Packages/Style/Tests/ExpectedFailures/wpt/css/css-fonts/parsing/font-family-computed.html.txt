@@ -1,2 +1,0 @@
-Property font-family value '"New Century Schoolbook", serif'
-Property font-family value 'Helvetica, Verdana, sans-serif'

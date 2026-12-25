@@ -1,6 +1,4 @@
 Property letter-spacing value '-5%'
-Property letter-spacing value '0px'
 Property letter-spacing value '110%'
 Property letter-spacing value 'calc(10% - 20%)'
 Property letter-spacing value 'calc(10px - (5% + 10%)'
-Property letter-spacing value 'normal'

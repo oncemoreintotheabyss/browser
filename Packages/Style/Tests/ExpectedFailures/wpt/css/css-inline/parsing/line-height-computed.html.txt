@@ -1,5 +1,3 @@
-Property line-height value '0'
-Property line-height value '2'
 Property line-height value 'calc(10 + (sign(2cqw - 10px) * 5))'
 Property line-height value 'calc(10% + (sign(2cqw - 10px) * 5%))'
 Property line-height value 'calc(10px + (sign(2cqw - 10px) * 5px))'

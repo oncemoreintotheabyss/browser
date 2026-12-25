@@ -41,6 +41,13 @@ import Testing
     #expect(format.symbols.decimal == ",")
   }
 
+  @Test func aLocaleWhoseScriptIsImpliedTakesThatScriptsData() {
+    #expect(LocaleNumberFormat.of(locale: "zh-TW", numberingSystem: "latn").symbols.nan == "非數值")
+    #expect(LocaleNumberFormat.of(locale: "zh-HK", numberingSystem: "latn").symbols.nan == "非數值")
+    #expect(LocaleNumberFormat.of(locale: "zh-CN", numberingSystem: "latn").symbols.nan == "NaN")
+    #expect(LocaleNumberFormat.of(locale: "zh", numberingSystem: "latn").symbols.nan == "NaN")
+  }
+
   @Test func anUnknownLocaleTakesTheRootData() {
     let format = LocaleNumberFormat.of(locale: "zxx", numberingSystem: "latn")
     #expect(format.symbols.group == ",")

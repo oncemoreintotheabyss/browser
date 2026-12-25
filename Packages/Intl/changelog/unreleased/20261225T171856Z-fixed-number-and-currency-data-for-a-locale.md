@@ -1,0 +1,1 @@
+- Fixed number and currency data for a locale whose script is implied by its region, such as zh-TW taking zh-Hant's.

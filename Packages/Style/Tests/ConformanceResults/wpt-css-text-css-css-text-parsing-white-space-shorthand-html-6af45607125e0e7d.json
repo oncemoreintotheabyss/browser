@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 74,
+  "expectedFailures" : 54,
   "name" : "wpt css-text",
   "package" : "Style",
-  "passing" : 22,
+  "passing" : 42,
   "path" : "css/css-text/parsing/white-space-shorthand.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

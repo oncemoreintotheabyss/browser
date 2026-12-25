@@ -1,0 +1,1 @@
+- getComputedStyle() reads white-space, text-wrap, word-wrap, and font.

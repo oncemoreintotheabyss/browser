@@ -1,0 +1,1 @@
+- Added the font-variant longhands: font-variant-caps, -east-asian, -emoji, -ligatures, -numeric, and -position.

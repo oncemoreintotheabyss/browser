@@ -1,0 +1,1 @@
+- Added the Trusted Types CSP checks: trusted-types for creating a policy, and require-trusted-types-for for a sink.

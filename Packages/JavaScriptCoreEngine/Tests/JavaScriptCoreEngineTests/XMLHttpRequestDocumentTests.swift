@@ -1,3 +1,4 @@
+import DOM
 import ScriptEngineInterface
 import Testing
 
@@ -25,6 +26,16 @@ import Testing
         "application/xml https://example.org/dir/well-formed.xml UTF-8 ",
         "undefined",
       ])
+  }
+
+  @Test func aResponseDocumentHasTheOriginOfTheDocumentThatAsked() throws {
+    let page = page(answering: "well-formed.xml", type: "application/xml")
+    page.host.tree.dom.setOrigin(
+      .tuple("https://example.org"), of: try #require(page.host.document))
+
+    try page.run("xhr-response-origin.js")
+
+    #expect(page.messages == ["example.org https://example.org/dir/well-formed.xml complete"])
   }
 
   @Test func anXMLResponseThatIsNotWellFormedHasNoDocument() throws {

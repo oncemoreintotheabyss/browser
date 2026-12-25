@@ -19,6 +19,13 @@
     return null;
   }
 
+  // The document's HTML elements, in tree order, that `test` accepts, as an HTMLCollection.
+  function htmlElements(document, test) {
+    const elements = native.getElementsByTagName(node(document), "*").filter((handle) =>
+      native.namespaceURI(handle) === htmlNamespace && test(handle));
+    return bindings.htmlCollection(elements);
+  }
+
   class Document extends bindings.interfaces.Node {
     // A new empty XML document of type application/xml; its origin is left unset, as a
     // DOMImplementation document's is (#2929).
@@ -65,6 +72,23 @@
     // https://html.spec.whatwg.org/multipage/dom.html#dom-document-currentscript
     get currentScript() { return wrap(native.currentScript(node(this))); }
     get compatMode() { return native.isQuirksMode(node(this)) ? "BackCompat" : "CSS1Compat"; }
+    // The current document readiness. The page does not tell the bindings how its parsing
+    // goes, so every document keeps the initial "complete".
+    // https://html.spec.whatwg.org/multipage/dom.html#dom-document-readystate
+    get readyState() { return "complete"; }
+    // The origin's effective domain, serialized, or "" for an opaque origin.
+    // https://html.spec.whatwg.org/multipage/browsers.html#dom-document-domain
+    get domain() { return native.effectiveDomain(node(this)); }
+    // https://html.spec.whatwg.org/multipage/dom.html#dom-document-images
+    get images() { return htmlElements(this, (handle) => native.localName(handle) === "img"); }
+    // https://html.spec.whatwg.org/multipage/dom.html#dom-document-forms
+    get forms() { return htmlElements(this, (handle) => native.localName(handle) === "form"); }
+    // The `a` and `area` elements with an `href`.
+    // https://html.spec.whatwg.org/multipage/dom.html#dom-document-links
+    get links() {
+      return htmlElements(this, (handle) => ["a", "area"].includes(native.localName(handle)) &&
+        native.getAttribute(handle, "href") !== null);
+    }
 
     getElementById(id) { return wrap(native.getElementById(node(this), String(id))); }
     getElementsByTagName(name) {

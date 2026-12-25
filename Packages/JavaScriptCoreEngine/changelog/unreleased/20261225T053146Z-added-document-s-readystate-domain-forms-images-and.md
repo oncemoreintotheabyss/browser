@@ -1,0 +1,1 @@
+- Added Document's readyState, domain, forms, images, and links, and Node's baseURI; an XMLHttpRequest response document takes the asking document's origin.

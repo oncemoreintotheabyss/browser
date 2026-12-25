@@ -8,8 +8,9 @@
 # from. Only the folders ported from are fetched. css/css-flexbox's
 # check-layout pages run under a ratchet (FlexboxConformanceTests), with
 # the stylesheets of css/support they link to. The box, flow, and
-# fragmentation modules' directories are fetched whole and counted as not
-# run yet (WPTModulesNotRunYetTests).
+# fragmentation modules' directories, and those of the paged media,
+# anchor positioning, shapes, and ruby modules, are fetched whole and counted
+# as not run yet (WPTModulesNotRunYetTests).
 set -e
 cd "$(dirname "$0")/.."
 
@@ -21,4 +22,6 @@ cd "$(dirname "$0")/.."
   css/css-text/white-space css/css-lists css/css-flexbox css/support common resources \
   css/css-align css/css-box css/css-break css/css-content css/css-display css/css-gaps \
   css/css-inline css/css-logical css/css-multicol css/css-overflow css/css-position \
-  css/css-pseudo css/css-sizing css/css-tables css/css-viewport css/css-writing-modes
+  css/css-pseudo css/css-sizing css/css-tables css/css-viewport css/css-writing-modes \
+  css/css-anchor-position css/css-page css/printing css/css-shapes \
+  css/css-exclusions css/css-ruby css/css-rhythm

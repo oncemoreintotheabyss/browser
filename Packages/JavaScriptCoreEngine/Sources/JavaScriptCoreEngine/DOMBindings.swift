@@ -65,6 +65,9 @@ final class DOMBindings {
   private var nodes: [NodeID] = []
   private var handles: [NodeID: Int] = [:]
 
+  /// The handles of the `Attr` nodes the scripts have met.
+  let attributeHandles = AttributeHandles()
+
   /// The binding scripts, in the order they run: an interface comes after the one it
   /// inherits from and the mixins it includes.
   static let scripts = [
@@ -103,6 +106,7 @@ final class DOMBindings {
     "HTMLTemplateElement",
     "Document",
     "HTMLAllCollection",
+    "Attr",
     "DOMImplementation",
     "NodeIterator",
     "DOMParser",
@@ -169,6 +173,7 @@ final class DOMBindings {
     installNodeComparisonFunctions()
     installElementFunctions()
     installNamespacedAttributeFunctions()
+    installAttributeNodeFunctions()
     installQueryFunctions()
     installMutationFunctions()
     installScriptFunctions()
@@ -269,6 +274,8 @@ final class DOMBindings {
 
   private func value(of result: NativeResult) -> JSValue {
     switch result {
+    case .attribute(let attribute):
+      attribute.map { JSValue(int32: Int32(attributeHandles.handle(for: $0)), in: context) } ?? null
     case .boolean(let boolean): JSValue(bool: boolean, in: context)
     case .node(let node): node.map { JSValue(int32: Int32(handle(for: $0)), in: context) } ?? null
     case .nodes(let nodes): JSValue(object: nodes.map { handle(for: $0) }, in: context)

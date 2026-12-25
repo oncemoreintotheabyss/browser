@@ -10,7 +10,9 @@ A realm is a `JSContext` with `window`, `self`, and `frames` naming its global o
 With a document, the global is a `Window`, an `EventTarget` (#2035; see its decision).
 
 The DOM bindings (#420): `Node`, `Element`, `HTMLElement`, `Document`, `DocumentType`, `DocumentFragment`, the `CharacterData` nodes, `NodeList`, `HTMLCollection`, `DOMTokenList` (as `classList`, over the `class` attribute), `DOMException`, the window's `document`, `parent`, `top`, `opener`, its named elements, and `getComputedStyle()`, over the page's tree in its `DocumentHost`.
-`Element`'s `getAttributeNS()`, `setAttributeNS()`, `removeAttributeNS()`, and `hasAttributeNS()` (#2576) are the DOM's own, an empty namespace being null; there are no `Attr` nodes or `NamedNodeMap` yet.
+`Element`'s `getAttributeNS()`, `setAttributeNS()`, `removeAttributeNS()`, and `hasAttributeNS()` (#2576) are the DOM's own, an empty namespace being null.
+`Attr` nodes, `Element.attributes` as a `NamedNodeMap`, `Element`'s `…AttributeNode…` methods, and `Document`'s `createAttribute()` and `createAttributeNS()` (#3098) are the DOM's own (`Attr.js`).
+An `Attr` is not a `NodeID`, so it crosses as a handle of its own (`AttributeHandles`), and `Attr` answers `Node`'s tree members itself.
 A document's `URL`, `documentURI`, `characterSet` (with `charset` and `inputEncoding`), `contentType`, and `doctype`, and a doctype's `publicId` and `systemId` (#2580), are what the DOM keeps for them.
 A document's `readyState` is always "complete", since the page does not tell the bindings how its parsing goes; `domain` is its origin's effective domain, and setting it changes nothing (see Decisions); `forms`, `images`, and `links` are snapshot collections; and a node's `baseURI` is its node document's base URL, which the bindings resolve URLs against everywhere.
 An `XMLHttpRequest` response document takes the origin of the window's document.
@@ -45,7 +47,7 @@ Names are not looked for beyond the document's own iframes, and `download` is ig
 `URL.createObjectURL()` and `revokeObjectURL()` (#2076) keep a blob URL store in the realm, its URLs in the document's origin; `Request` and `XMLHttpRequest`'s `open()` resolve a `blob:` URL against it as they parse it, and the request carries the blob's bytes and type to the page's fetcher as its `blobURLEntry`.
 `URLPattern` when the host has `URLPatternCompiling` (#1277): each one keeps the page's compiled pattern, which gives its getters and matches for `test()` and `exec()`; the bindings convert the IDL's overloads and union and build the `URLPatternResult`.
 The proposed `URLPattern.compareComponent()` and `generate()` (#1977), which the page's patterns answer, as Chromium has them.
-`Node`'s `compareDocumentPosition()`, `isEqualNode()`, `lookupPrefix()`, `lookupNamespaceURI()`, and `isDefaultNamespace()`, with the `DOCUMENT_POSITION_*` constants (#2577), are the DOM's own; they take no `Attr` yet (#2576).
+`Node`'s `compareDocumentPosition()`, `isEqualNode()`, `lookupPrefix()`, `lookupNamespaceURI()`, and `isDefaultNamespace()`, with the `DOCUMENT_POSITION_*` constants (#2577), are the DOM's own; they take no `Attr` yet: passing one is a `TypeError` (#3147).
 `NodeFilter`, `NodeIterator`, and `document.createNodeIterator()` (#1877); an iterator is not moved when a node it points at is removed.
 Trusted Types (#2680): `window.trustedTypes`, a `TrustedTypePolicyFactory` with `createPolicy()`, the default policy, `isHTML()`, `isScript()`, `isScriptURL()`, `emptyHTML`, `emptyScript`, `getAttributeType()`, and `getPropertyType()`, and `TrustedHTML`, `TrustedScript`, and `TrustedScriptURL` with the proposed `fromLiteral()`.
 The page passes no Content Security Policy to the bindings, so every policy name is allowed and no sink requires a trusted type yet (#2681).

@@ -14,6 +14,12 @@ struct NativeArguments {
     return bindings.node(for: values[index])
   }
 
+  /// An `Attr` node, from the handle its wrapper holds.
+  func attribute(_ index: Int) -> AttributeNodeID? {
+    guard index < values.count else { return nil }
+    return bindings.attributeHandles.attribute(for: values[index])
+  }
+
   func string(_ index: Int) -> String {
     guard index < values.count else { return "undefined" }
     return values[index].toString() ?? ""
@@ -59,6 +65,8 @@ struct NativeArguments {
 
 /// What a native function returns, turned into a JavaScript value in one place.
 enum NativeResult {
+  /// An `Attr` node, as its handle; nil is `null`.
+  case attribute(AttributeNodeID?)
   case boolean(Bool)
   case node(NodeID?)
   case nodes([NodeID])

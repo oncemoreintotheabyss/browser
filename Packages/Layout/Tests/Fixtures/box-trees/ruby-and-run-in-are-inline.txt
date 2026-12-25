@@ -1,0 +1,8 @@
+block node=0
+  inline node=1
+    inline node=2
+      text node=3 "漢"
+    inline node=4
+      text node=5 "kan"
+  inline node=6
+    text node=7 "Run-in heading."

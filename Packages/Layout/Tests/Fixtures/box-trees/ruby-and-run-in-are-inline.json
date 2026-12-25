@@ -1,0 +1,34 @@
+{
+  "description": "Ruby and run-in have no layout of their own yet: a ruby container and its base and annotation are inline boxes of flow layout, so the annotation sits after its base on the line, and a run-in is an inline box, as one that does not run into a block is.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "ruby" },
+          "children": [
+            {
+              "node": 3,
+              "style": { "display": "ruby-base" },
+              "children": [{ "node": 4, "text": "漢" }]
+            },
+            {
+              "node": 5,
+              "style": { "display": "ruby-text" },
+              "children": [{ "node": 6, "text": "kan" }]
+            }
+          ]
+        },
+        {
+          "node": 7,
+          "style": { "display": "run-in" },
+          "children": [{ "node": 8, "text": "Run-in heading." }]
+        }
+      ]
+    }
+  }
+}

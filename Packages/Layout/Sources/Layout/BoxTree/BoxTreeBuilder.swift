@@ -58,10 +58,12 @@ struct BoxTreeBuilder {
 
   /// The boxes a styled node generates with `style` in place of its
   /// computed style.
-  func boxes(for node: StyledNodeID, style: ComputedStyle) -> [Box] {
+  func boxes(for node: StyledNodeID, style computedStyle: ComputedStyle) -> [Box] {
     if let text = tree.text(of: node) {
-      return [Box(kind: .text(text), node: node, style: style)]
+      return [Box(kind: .text(text), node: node, style: computedStyle)]
     }
+    var style = computedStyle
+    style.display = computedStyle.display.laidOut
     if let content = tree.replacedContent(of: node) {
       return replacedBoxes(for: node, style: style, content: content)
     }
@@ -109,7 +111,7 @@ struct BoxTreeBuilder {
     switch style.display {
     case .none, .contents:
       return []
-    case .box(.inline, _, _):
+    case .box(.inline, _, _), .box(.runIn, _, _):
       var box = Box(kind: .atomicInline, node: node, style: style)
       box.replaced = content
       if box.isOutOfFlow { box.kind = .block }
@@ -128,8 +130,8 @@ struct BoxTreeBuilder {
   /// and the parts of a table as blocks.
   private func kind(for display: Display) -> Box.Kind {
     switch display {
-    case .box(.inline, .flow, _): .inline
-    case .box(.inline, _, _): .atomicInline
+    case .box(.inline, .flow, _), .box(.runIn, .flow, _): .inline
+    case .box(.inline, _, _), .box(.runIn, _, _): .atomicInline
     case .box(.block, _, _), .contents, .layoutInternal, .none: .block
     }
   }

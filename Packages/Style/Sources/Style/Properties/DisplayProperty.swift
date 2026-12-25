@@ -1,10 +1,7 @@
 import StyleOutput
 
-/// `display`: CSS Display 3, section 2.
-///
-/// `ruby`, the ruby internal types, and `run-in` are not supported, so a
-/// declaration using them is invalid here and the element keeps whatever
-/// the cascade gives it otherwise.
+/// `display`: CSS Display 3, section 2, with `ruby`, the ruby internal types, and `run-in`,
+/// which Layout does not lay out as such yet.
 enum DisplayProperty {
   static let definition = PropertyDefinition.longhand(.display) { cursor in
     parse(&cursor).map(SpecifiedValue.display)
@@ -35,8 +32,8 @@ enum DisplayProperty {
   }
 
   /// `[ <display-outside> || <display-inside> ] | <display-listitem>`. An
-  /// omitted outside type is `block` and an omitted inside type `flow`
-  /// (section 2.1 and 2.2).
+  /// omitted outside type is `block`, or `inline` for `ruby`, and an omitted
+  /// inside type `flow` (section 2.1 and 2.2).
   private static func multipleKeywords(_ keywords: [String]) -> Display? {
     var outside: DisplayOutside?
     var inside: DisplayInside?
@@ -54,6 +51,8 @@ enum DisplayProperty {
     }
     let resolvedInside = inside ?? .flow
     if isListItem, resolvedInside != .flow, resolvedInside != .flowRoot { return nil }
-    return .box(outside: outside ?? .block, inside: resolvedInside, isListItem: isListItem)
+    let defaultOutside: DisplayOutside = resolvedInside == .ruby ? .inline : .block
+    return .box(
+      outside: outside ?? defaultOutside, inside: resolvedInside, isListItem: isListItem)
   }
 }

@@ -12,7 +12,16 @@ enum SQLiteSchema {
     icons,
     zoomLevels,
     pageActions,
+    bookmarkTypes,
   ]
+
+  /// Each bookmark's type and when it was added. The bookmarks from before
+  /// become plain ones with no date. Likes and pages to read later are in no
+  /// folder, and their `position` means nothing.
+  private static let bookmarkTypes = """
+    ALTER TABLE bookmark_items ADD COLUMN type TEXT NOT NULL DEFAULT 'bookmark';
+    ALTER TABLE bookmark_items ADD COLUMN added_at REAL;
+    """
 
   /// Page actions, one row per page and action that is on.
   private static let pageActions = """

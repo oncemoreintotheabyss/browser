@@ -9,8 +9,16 @@ extension InMemoryBrowserDataStore: BookmarkStore {
     (bookmarkOrder[folderID] ?? []).compactMap { bookmarkItemsByID[$0] }
   }
 
-  public func bookmarks(for url: URL) -> [BookmarkItem] {
-    bookmarkItemsByID.values.filter { $0.url == url }
+  public func bookmarks(of type: BookmarkType) -> [BookmarkItem] {
+    let ofType = bookmarkItemsByID.values.filter { !$0.isFolder && $0.type == type }
+    return ofType.sorted {
+      let (first, second) = ($0.addedAt ?? .distantPast, $1.addedAt ?? .distantPast)
+      return first == second ? $0.id.uuidString < $1.id.uuidString : first > second
+    }
+  }
+
+  public func bookmarks(for url: URL, type: BookmarkType) -> [BookmarkItem] {
+    bookmarks(of: type).filter { $0.url == url }
   }
 
   public func bookmarks(matching text: String, limit: Int) -> [BookmarkItem] {
@@ -18,7 +26,7 @@ extension InMemoryBrowserDataStore: BookmarkStore {
     guard !matchText.isEmpty else { return [] }
 
     let matching = bookmarkItemsByID.values.filter { item in
-      guard let url = item.url else { return false }
+      guard let url = item.url, item.type == .bookmark else { return false }
       return matchText.isFound(in: item.title) || matchText.isFound(in: url.absoluteString)
     }
     let byTitle = matching.sorted {
@@ -31,36 +39,52 @@ extension InMemoryBrowserDataStore: BookmarkStore {
   public func addBookmark(url: URL, title: String, in folderID: BookmarkItem.ID?, at index: Int?)
     throws -> BookmarkItem
   {
-    try add(
-      BookmarkItem(id: UUID(), kind: .bookmark(url), title: title, folderID: folderID), at: index)
+    let item = BookmarkItem(
+      id: UUID(), kind: .bookmark(url), title: title, folderID: folderID, addedAt: .now)
+    return try add(item, at: index)
+  }
+
+  @discardableResult
+  public func addBookmark(url: URL, title: String, type: BookmarkType, addedAt: Date)
+    throws -> BookmarkItem
+  {
+    let item = BookmarkItem(
+      id: UUID(), kind: .bookmark(url), type: type, title: title, folderID: nil, addedAt: addedAt)
+    if type == .bookmark { return try add(item, at: nil) }
+    if let existing = bookmarks(for: url, type: type).first { return existing }
+
+    bookmarkItemsByID[item.id] = item
+    return item
   }
 
   @discardableResult
   public func addBookmarkFolder(title: String, in folderID: BookmarkItem.ID?, at index: Int?)
     throws -> BookmarkItem
   {
-    try add(BookmarkItem(id: UUID(), kind: .folder, title: title, folderID: folderID), at: index)
+    let item = BookmarkItem(
+      id: UUID(), kind: .folder, title: title, folderID: folderID, addedAt: .now)
+    return try add(item, at: index)
   }
 
   public func moveBookmarkItem(id: BookmarkItem.ID, to folderID: BookmarkItem.ID?, at index: Int?)
     throws
   {
     let item = try existingBookmarkItem(id: id)
+    guard item.type == .bookmark else { throw BrowserDataError.notKeptInFolders(id) }
+
     try checkFolder(folderID)
     if item.isFolder, try isFolder(folderID, inside: id) {
       throw BrowserDataError.folderMovedIntoItself(id)
     }
 
     bookmarkOrder[item.folderID]?.removeAll { $0 == id }
-    let moved = BookmarkItem(id: id, kind: item.kind, title: item.title, folderID: folderID)
-    bookmarkItemsByID[id] = moved
+    bookmarkItemsByID[id]?.folderID = folderID
     insert(id, into: folderID, at: index)
   }
 
   public func renameBookmarkItem(id: BookmarkItem.ID, to title: String) throws {
-    let item = try existingBookmarkItem(id: id)
-    bookmarkItemsByID[id] = BookmarkItem(
-      id: id, kind: item.kind, title: title, folderID: item.folderID)
+    _ = try existingBookmarkItem(id: id)
+    bookmarkItemsByID[id]?.title = title
   }
 
   public func deleteBookmarkItem(id: BookmarkItem.ID) throws {

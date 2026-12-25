@@ -117,7 +117,7 @@ struct BookmarkStoreTests {
       try await store.deleteBookmarkItem(id: folder.id)
 
       #expect(try await store.bookmarkTree().map(\.item.title) == ["Example"])
-      #expect(try await store.bookmarks(for: Examples.swift).isEmpty)
+      #expect(try await store.bookmarks(for: Examples.swift, type: .bookmark).isEmpty)
     }
   }
 
@@ -130,7 +130,7 @@ struct BookmarkStoreTests {
       let top = try await store.addBookmark(url: Examples.swift, title: "Swift")
       try await store.addBookmark(url: Examples.github, title: "Code")
 
-      let forURL = try await store.bookmarks(for: Examples.swift)
+      let forURL = try await store.bookmarks(for: Examples.swift, type: .bookmark)
       let matching = try await store.bookmarks(matching: "SWIFT", limit: 10)
 
       #expect(Set(forURL) == [nested, top])

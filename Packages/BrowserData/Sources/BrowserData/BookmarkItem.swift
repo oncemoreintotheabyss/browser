@@ -15,16 +15,33 @@ public struct BookmarkItem: Hashable, Identifiable, Sendable {
 
   public let kind: Kind
 
-  public let title: String
+  /// Why the page was kept. Always `.bookmark` for a folder, since only those
+  /// go in folders.
+  public let type: BookmarkType
+
+  public internal(set) var title: String
 
   /// The folder the item is in, or `nil` at the top level.
-  public let folderID: UUID?
+  public internal(set) var folderID: UUID?
 
-  public init(id: UUID, kind: Kind, title: String, folderID: UUID?) {
+  /// When the item was added, or `nil` when it is from before that was
+  /// recorded.
+  public let addedAt: Date?
+
+  public init(
+    id: UUID,
+    kind: Kind,
+    type: BookmarkType = .bookmark,
+    title: String,
+    folderID: UUID?,
+    addedAt: Date? = nil
+  ) {
     self.id = id
     self.kind = kind
+    self.type = type
     self.title = title
     self.folderID = folderID
+    self.addedAt = addedAt
   }
 
   /// The bookmarked page, or `nil` for a folder.

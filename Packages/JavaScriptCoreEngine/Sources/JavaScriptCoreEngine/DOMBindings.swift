@@ -194,6 +194,7 @@ final class DOMBindings {
     installCookieStoreFunctions()
     installDocumentCookieFunctions()
     installDocumentPropertyFunctions()
+    installDocumentNodeFunctions()
     installDOMImplementationFunctions()
     for name in Self.scripts {
       runBindingScript(named: name)

@@ -1,0 +1,1 @@
+- Added Document's importNode(), adoptNode(), createProcessingInstruction(), createCDATASection(), and rootElement, and getElementsByTagNameNS() on documents and elements.

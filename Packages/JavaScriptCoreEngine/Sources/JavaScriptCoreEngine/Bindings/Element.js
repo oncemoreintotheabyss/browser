@@ -18,6 +18,14 @@
     return string === "" ? null : string;
   }
 
+  // The descendants of `root` with `localName` in `namespace`, either "*" for any, for
+  // Document's and Element's getElementsByTagNameNS().
+  // https://dom.spec.whatwg.org/#concept-getelementsbytagnamens
+  bindings.elementsByTagNameNS = function (root, namespace, localName) {
+    const handles = native.getElementsByTagNameNS(node(root), namespaceOrNull(namespace), String(localName));
+    return bindings.htmlCollection(handles);
+  };
+
   class Element extends bindings.interfaces.Node {
     constructor() { bindings.illegalConstructor(); }
 
@@ -67,6 +75,9 @@
     closest(selectors) { return wrap(native.closest(node(this), String(selectors))); }
     getElementsByTagName(name) {
       return bindings.htmlCollection(native.getElementsByTagName(node(this), String(name)));
+    }
+    getElementsByTagNameNS(namespace, localName) {
+      return bindings.elementsByTagNameNS(this, namespace, localName);
     }
     getElementsByClassName(names) {
       return bindings.htmlCollection(native.getElementsByClassName(node(this), String(names)));

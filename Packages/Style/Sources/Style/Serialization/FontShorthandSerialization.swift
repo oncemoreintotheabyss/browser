@@ -13,9 +13,8 @@ enum FontShorthandSerialization {
     }
     guard name == "font" else { return nil }
     var parts: [String] = []
-    if style.fontStyle != .normal {
-      parts.append(ComputedValueSerialization.value(of: .fontStyle, in: style))
-    }
+    let fontStyle = ComputedValueSerialization.value(of: .fontStyle, in: style)
+    if fontStyle != "normal" { parts.append(fontStyle) }
     if style.fontWeight != 400 {
       parts.append(ComputedValueSerialization.value(of: .fontWeight, in: style))
     }

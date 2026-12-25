@@ -133,6 +133,8 @@ enum KeywordSerialization {
     switch style {
     case .italic: "italic"
     case .normal: "normal"
+    // An oblique of no angle is `normal`, as engines give it and WPT expects.
+    case .oblique(0): "normal"
     case .oblique(let degrees): "oblique \(ComputedValueSerialization.number(degrees))deg"
     }
   }

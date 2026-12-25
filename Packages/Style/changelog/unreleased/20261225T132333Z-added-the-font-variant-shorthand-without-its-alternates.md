@@ -1,0 +1,1 @@
+- Added the font-variant shorthand, without its alternates.

@@ -117,6 +117,37 @@ struct SpecifiedValueSerializationTests {
         == "1px auto")
   }
 
+  @Test func fontVariantWritesItsLonghandsThatAreNotNormalInGrammarOrder() {
+    #expect(
+      serialized("font-variant: sub ruby small-caps slashed-zero no-contextual")
+        == ["no-contextual", "small-caps", "slashed-zero", "ruby", "sub", "normal"])
+    let longhands = Dictionary(
+      uniqueKeysWithValues: zip(
+        [
+          "font-variant-ligatures", "font-variant-caps", "font-variant-numeric",
+          "font-variant-east-asian", "font-variant-position", "font-variant-emoji",
+        ],
+        ["no-contextual", "small-caps", "slashed-zero", "ruby", "sub", "normal"]))
+
+    #expect(
+      SpecifiedValueSerialization.shorthandValue(of: "font-variant", longhands: longhands)
+        == "no-contextual small-caps slashed-zero ruby sub")
+  }
+
+  @Test func fontVariantOfNoneBesideAnotherValueIsEmpty() {
+    var longhands = [
+      "font-variant-ligatures": "none", "font-variant-caps": "normal",
+      "font-variant-numeric": "normal", "font-variant-east-asian": "normal",
+      "font-variant-position": "normal", "font-variant-emoji": "normal",
+    ]
+    #expect(
+      SpecifiedValueSerialization.shorthandValue(of: "font-variant", longhands: longhands)
+        == "none")
+    longhands["font-variant-caps"] = "small-caps"
+    #expect(
+      SpecifiedValueSerialization.shorthandValue(of: "font-variant", longhands: longhands) == "")
+  }
+
   @Test func aShorthandWithALonghandMissingHasNoValue() {
     #expect(
       SpecifiedValueSerialization.shorthandValue(of: "flex", longhands: ["flex-grow": "2"]) == nil)

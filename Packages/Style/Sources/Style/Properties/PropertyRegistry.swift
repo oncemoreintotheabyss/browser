@@ -123,6 +123,7 @@ enum PropertyRegistry {
     "font-size": FontProperties.fontSize,
     "font-stretch": FontProperties.fontWidth,
     "font-style": FontProperties.fontStyle,
+    "font-variant": FontVariantShorthand.definition,
     "font-variant-caps": FontVariantProperties.caps,
     "font-variant-east-asian": FontVariantProperties.eastAsian,
     "font-variant-emoji": FontVariantProperties.emoji,

@@ -227,3 +227,23 @@ font-variant-position: super
   font-variant-position: super
 font-variant-emoji: unicode
   font-variant-emoji: unicode
+font-variant: none
+  font-variant-ligatures: none
+  font-variant-caps: normal
+  font-variant-numeric: normal
+  font-variant-east-asian: normal
+  font-variant-position: normal
+  font-variant-emoji: normal
+font-variant: text sub jis04 tabular-nums small-caps contextual
+  font-variant-ligatures: keywords contextual
+  font-variant-caps: small-caps
+  font-variant-numeric: keywords tabular-nums
+  font-variant-east-asian: keywords jis04
+  font-variant-position: sub
+  font-variant-emoji: text
+font-variant: normal small-caps
+  invalid
+font-variant: sub super
+  invalid
+font-variant: stylistic(flowing)
+  invalid

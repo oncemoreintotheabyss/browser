@@ -63,3 +63,8 @@ font-variant-east-asian: ruby jis04;
 font-variant-east-asian: normal ruby;
 font-variant-position: super;
 font-variant-emoji: unicode;
+font-variant: none;
+font-variant: text sub jis04 tabular-nums small-caps contextual;
+font-variant: normal small-caps;
+font-variant: sub super;
+font-variant: stylistic(flowing);

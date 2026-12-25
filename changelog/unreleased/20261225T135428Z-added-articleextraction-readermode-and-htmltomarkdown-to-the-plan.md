@@ -1,0 +1,1 @@
+- Added ArticleExtraction, ReaderMode, and HTMLToMarkdown to the plan's App track.

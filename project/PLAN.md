@@ -138,6 +138,9 @@ This file has ✅⚠️❌ statuses, not spec conformance numbers.
 | BrowserData                | History, bookmarks, session restore, settings                            | ⚠️  |
 | ProxyCredentials           | Answering a proxy's sign-in                                              | ✅  |
 | SwiftEngine                | Our engine behind EngineInterface                                        | ⚠️  |
+| ArticleExtraction          | A page's HTML in, its article out                                        | ❌  |
+| ReaderMode                 | An article as a page of its own                                          | ❌  |
+| HTMLToMarkdown             | HTML as Markdown, for the article files Archive keeps                    | ❌  |
 
 | #   | Milestone                               | Demo                                                     |     |
 | --- | --------------------------------------- | -------------------------------------------------------- | --- |
@@ -399,7 +402,6 @@ Each would be its own package, so any of them can be picked up independently, an
 | LaTeX to HTML/PDF                  | Rendering LaTeX documents or fragments                               | MathML, HTML to PDF                       |
 | Markdown to HTML                   | Rendering `.md` files and URLs as pages                              | HTMLParser output types                   |
 | HTML to PDF                        | Print and save-as-PDF, paged layout                                  | Layout (pagination), Paint                |
-| Reader mode                        | Extracting the article from a page and restyling it                  | DOM, Style                                |
 | Built-in ad blocker                | Blocking requests and hiding elements from filter lists              | Fetch, Selectors                          |
 | Tracker and cookie-banner blocking | Same machinery as the ad blocker, different lists                    | Ad blocker, Cookies                       |
 | Page archiving                     | Saving a page as a single self-contained file                        | Fetch, DocumentLoader                     |

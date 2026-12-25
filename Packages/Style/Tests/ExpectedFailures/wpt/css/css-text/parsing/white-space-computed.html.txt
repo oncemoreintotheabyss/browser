@@ -1,6 +1,0 @@
-Property white-space value 'break-spaces'
-Property white-space value 'normal'
-Property white-space value 'nowrap'
-Property white-space value 'pre'
-Property white-space value 'pre-line'
-Property white-space value 'pre-wrap'

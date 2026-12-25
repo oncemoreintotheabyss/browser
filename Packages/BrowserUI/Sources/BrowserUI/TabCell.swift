@@ -155,8 +155,8 @@ struct TabCell: View {
       : EdgeInsets(top: 6, leading: 6, bottom: 0, trailing: 0)
   }
 
-  /// How this tab's snapshot is drawn, as Settings says for the selected
-  /// tab or the others.
+  /// How this tab's snapshot and site icon are drawn, as Settings says for
+  /// the selected tab or the others.
   private var style: ThumbnailStyle {
     isSelected ? settings.currentThumbnails : settings.otherThumbnails
   }
@@ -169,5 +169,6 @@ struct TabCell: View {
   private func icon(size: CGFloat) -> some View {
     SiteIconView(url: tab.pageURL, hasFailed: tab.navigationFailure != nil, size: size)
       .clipShape(.rect(cornerRadius: size / 5))
+      .grayscale(style == .grayscale ? 1 : 0)
   }
 }

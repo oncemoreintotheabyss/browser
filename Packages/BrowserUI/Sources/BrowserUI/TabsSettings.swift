@@ -2,7 +2,7 @@
   import BrowserData
   import SwiftUI
 
-  /// Which layouts the tabs drawer offers, and how its snapshots are drawn.
+  /// Which layouts the tabs drawer offers, and how its tabs are drawn.
   struct TabsSettings: View {
     let model: BrowserModel
 
@@ -17,7 +17,7 @@
             .disabled(drawers.isLastShown(layout))
           }
         }
-        Section("Thumbnails") {
+        Section("Appearance") {
           stylePicker("Current", keyPath: \.currentThumbnails)
           stylePicker("Others", keyPath: \.otherThumbnails)
           Toggle("Dimmed", isOn: binding(\.dimsOtherTabs))

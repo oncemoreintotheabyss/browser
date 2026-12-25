@@ -29,6 +29,7 @@ struct TabThumbnail: View {
         } else {
           icon(size: 32)
             .frame(maxHeight: .infinity)
+            .grayscale(grayscale)
         }
       }
       .clipShape(.rect(cornerRadius: 8))

@@ -1,11 +1,4 @@
-Test document URL properties after redirect
 Test document URL properties of document with <base> after redirect
-baseURI
-domain
-forms should be an object
-images should be an object
 lastModified set to related HTTP header if provided
 lastModified set to time of response if no HTTP header provided
-links should be an object
-readyState
 styleSheets should be an object

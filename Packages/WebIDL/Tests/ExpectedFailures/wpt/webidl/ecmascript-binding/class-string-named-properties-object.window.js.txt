@@ -1,0 +1,2 @@
+@@toStringTag exists with the appropriate descriptor
+Object.prototype.toString

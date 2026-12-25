@@ -1,0 +1,3 @@
+@@toStringTag has correct value from prototype
+Default iterator objects for an interface have the same prototype
+Object.prototype.toString returns correct value

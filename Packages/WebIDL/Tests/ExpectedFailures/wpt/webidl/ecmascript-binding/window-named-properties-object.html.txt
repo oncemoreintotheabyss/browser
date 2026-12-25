@@ -1,0 +1,10 @@
+[[DefineOwnProperty]]
+[[Delete]]
+[[GetOwnProperty]]
+[[GetOwnProperty]] (named property visibility algorithm)
+[[Get]]
+[[HasProperty]]
+[[OwnPropertyKeys]]
+[[PreventExtensions]] and [[IsExtensible]]
+[[SetPrototypeOf]] and [[GetPrototypeOf]]
+[[Set]] (direct)

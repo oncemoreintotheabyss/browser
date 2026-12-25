@@ -1,0 +1,5 @@
+DOMException instance does not have an own stack property
+Error.prototype.stack getter works on DOMException instances
+Error.prototype.stack is an accessor property with correct attributes
+Error.prototype.stack setter ignores Error.prototype itself
+Error.prototype.stack setter installs own data property on DOMException instances

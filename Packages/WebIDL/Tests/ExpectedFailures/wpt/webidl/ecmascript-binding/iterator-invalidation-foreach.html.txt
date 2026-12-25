@@ -1,0 +1,3 @@
+Elements added during iteration with forEach will be reached
+Removing elements already iterated over during forEach will cause iterator to skip an element
+forEach will not iterate over elements removed during iteration

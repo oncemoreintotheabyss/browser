@@ -1,0 +1,3 @@
+Test [[DefineOwnProperty]] with indexed property setter support.
+Test [[DefineOwnProperty]] with named property setter support.
+Test [[DefineOwnProperty]] with no named property setter support.

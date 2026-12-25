@@ -2,18 +2,18 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 2,
   "name" : "wpt webidl",
   "package" : "WebIDL",
   "passing" : 0,
   "path" : "webidl/ecmascript-binding/default-toJSON-cross-realm.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "needs Web IDL bindings in a script engine" : 2
+
   },
-  "skipped" : 2,
+  "skipped" : 0,
   "spec" : "webidl",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 2,
   "upstreamTotal" : 2
 }

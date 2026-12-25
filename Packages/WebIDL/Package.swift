@@ -19,6 +19,13 @@ let package = Package(
     .package(path: "../ConformanceRunner"),
     // Tests only: counts the subtests of web-platform-tests' webidl files.
     .package(path: "../WPTSubtests"),
+    // Tests only: runs the webidl pages whole, in JavaScriptCore, judged by upstream's
+    // testharness.js.
+    .package(path: "../DOM"),
+    .package(path: "../DocumentParser"),
+    .package(path: "../JavaScriptCoreEngine"),
+    .package(path: "../ScriptEngineInterface"),
+    .package(path: "../WPTTestharness"),
   ],
   targets: [
     .target(
@@ -30,6 +37,17 @@ let package = Package(
     .testTarget(
       name: "WebIDLTests",
       dependencies: ["ConformanceRunner", "WebIDL", "WPTSubtests"],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    // The page ratchets, and what only they depend on.
+    .testTarget(
+      name: "WebIDLConformanceTests",
+      dependencies: [
+        "ConformanceRunner", "DocumentParser", "DOM", "JavaScriptCoreEngine",
+        "ScriptEngineInterface", "WPTSubtests", "WPTTestharness",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

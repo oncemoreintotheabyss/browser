@@ -1,0 +1,6 @@
+(harness)
+Global object's getter throws when called on incompatible object
+Global object's getter throws when called on incompatible object (document.all)
+Global object's operation throws when called on incompatible object
+Global object's operation throws when called on incompatible object (document.all)
+Global object's setter throws when called on incompatible object

@@ -1,0 +1,3 @@
+Cross-realm getter throws when called on incompatible object
+Cross-realm operation throws when called on incompatible object
+Cross-realm setter throws when called on incompatible object

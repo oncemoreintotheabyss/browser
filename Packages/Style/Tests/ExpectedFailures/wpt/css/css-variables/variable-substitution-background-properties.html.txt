@@ -1,0 +1,2 @@
+background-attachment
+background-repeat

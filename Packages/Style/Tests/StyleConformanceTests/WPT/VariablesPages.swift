@@ -1,0 +1,45 @@
+/// The files of `css/css-variables` that `ComputedStylePageTests` runs: the testharness files
+/// that check custom properties and `var()` through `getComputedStyle()` and `element.style`,
+/// and pass some of what they check.
+/// The animation and transition files wait for animations, and the files none of whose subtests
+/// pass wait for what they need.
+enum VariablesPages {
+  static let files: [String] = [
+    "css/css-variables/css-variable-change-style-001.html",
+    "css/css-variables/css-variable-change-style-002.html",
+    "css/css-variables/custom-properties-inherit.html",
+    "css/css-variables/missing-closing-nested-fallback.html",
+    "css/css-variables/revert-rule-to-var.html",
+    "css/css-variables/url-token-serialization.html",
+    "css/css-variables/var-ident-function.html",
+    "css/css-variables/var-parsing.html",
+    "css/css-variables/variable-created-document.html",
+    "css/css-variables/variable-created-element.html",
+    "css/css-variables/variable-css-wide-keywords.html",
+    "css/css-variables/variable-cssText.html",
+    "css/css-variables/variable-cycles.html",
+    "css/css-variables/variable-definition-cascading.html",
+    "css/css-variables/variable-definition-keywords.html",
+    "css/css-variables/variable-definition.html",
+    "css/css-variables/variable-exponential-blowup.html",
+    "css/css-variables/variable-invalidation.html",
+    "css/css-variables/variable-presentation-attribute.html",
+    "css/css-variables/variable-pseudo-element.html",
+    "css/css-variables/variable-recalc-with-initial.html",
+    "css/css-variables/variable-reference-cssom.html",
+    "css/css-variables/variable-reference-name-substitution-attr-taint.html",
+    "css/css-variables/variable-reference-name-substitution.html",
+    "css/css-variables/variable-reference-shorthands-cssom.html",
+    "css/css-variables/variable-reference-shorthands.html",
+    "css/css-variables/variable-reference-variable.html",
+    "css/css-variables/variable-reference.html",
+    "css/css-variables/variable-resolution-during-prioritary-properties.html",
+    "css/css-variables/variable-substitution-background-properties.html",
+    "css/css-variables/variable-substitution-basic.html",
+    "css/css-variables/variable-substitution-replaced-size.html",
+    "css/css-variables/variable-substitution-shadow-properties.html",
+    "css/css-variables/variable-substitution-shorthands.html",
+    "css/css-variables/variable-substitution-variable-declaration.html",
+    "css/css-variables/variables-substitute-guaranteed-invalid.html",
+  ]
+}

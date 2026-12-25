@@ -1,0 +1,34 @@
+Testing 'alignment-baseline'.
+Testing 'baseline-shift'.
+Testing 'clip' on '#test4'.
+Testing 'clip-rule'.
+Testing 'color-interpolation-filters'.
+Testing 'cursor'.
+Testing 'dominant-baseline'.
+Testing 'fill'.
+Testing 'fill-opacity'.
+Testing 'fill-rule'.
+Testing 'filter'.
+Testing 'flood-color'.
+Testing 'flood-opacity'.
+Testing 'font-family'.
+Testing 'font-size-adjust'.
+Testing 'glyph-orientation-vertical'.
+Testing 'kerning'.
+Testing 'lighting-color'.
+Testing 'pointer-events'.
+Testing 'stop-color'.
+Testing 'stop-opacity'.
+Testing 'stroke'.
+Testing 'stroke-dasharray'.
+Testing 'stroke-dashoffset'.
+Testing 'stroke-linecap'.
+Testing 'stroke-linejoin'.
+Testing 'stroke-miterlimit'.
+Testing 'stroke-opacity'.
+Testing 'stroke-width' on '#box1'.
+Testing 'stroke-width' on '#box2'.
+Testing 'stroke-width' on '#box3'.
+Testing 'stroke-width'.
+Testing 'text-anchor'.
+Testing 'writing-mode'.

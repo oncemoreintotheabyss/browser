@@ -1,0 +1,5 @@
+attr()-tainted name argument does not invalidate values that are not URLs
+attr()-tainted name argument substitutes normally into a custom property
+attr()-tainted name argument taints a registered <url> property
+attr()-tainted name argument taints the fallback
+untainted substituted name argument does not taint the value

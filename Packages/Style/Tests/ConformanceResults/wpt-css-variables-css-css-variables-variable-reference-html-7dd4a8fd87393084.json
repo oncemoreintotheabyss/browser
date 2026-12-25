@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 2,
+  "name" : "wpt css-variables",
+  "package" : "Style",
+  "passing" : 16,
+  "path" : "css/css-variables/variable-reference.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "css-variables-1",
+  "suite" : "wpt",
+  "total" : 18,
+  "upstreamTotal" : 18
+}

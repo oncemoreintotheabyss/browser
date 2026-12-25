@@ -1,0 +1,4 @@
+target8 transition-duration
+target9 border-left-color
+target9 border-left-style
+target9 border-left-width

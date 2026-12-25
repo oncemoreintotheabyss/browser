@@ -17,6 +17,7 @@ enum BuiltinClosure: Hashable {
   case asyncFunctionAwaitRejected
   case asyncGeneratorAwaitReturnFulfilled
   case asyncGeneratorAwaitReturnRejected
+  case collatorCompareFunction
   case disposableStackAdoptCallback
   case dynamicImportFulfilled
   case dynamicImportLoaded
@@ -53,6 +54,7 @@ enum BuiltinClosure: Hashable {
     case .asyncFunctionAwaitRejected: JSRuntime.asyncFunctionAwaitRejected
     case .asyncGeneratorAwaitReturnFulfilled: JSRuntime.asyncGeneratorAwaitReturnFulfilled
     case .asyncGeneratorAwaitReturnRejected: JSRuntime.asyncGeneratorAwaitReturnRejected
+    case .collatorCompareFunction: JSRuntime.collatorCompareFunction
     case .disposableStackAdoptCallback: JSRuntime.disposableStackAdoptCallback
     case .dynamicImportFulfilled: JSRuntime.dynamicImportFulfilled
     case .dynamicImportLoaded: JSRuntime.dynamicImportLoaded

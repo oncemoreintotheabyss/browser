@@ -1,2 +1,0 @@
-collations-supported-by-collator.js sloppy
-collations-supported-by-collator.js strict

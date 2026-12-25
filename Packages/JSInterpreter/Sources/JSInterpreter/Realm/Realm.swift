@@ -59,6 +59,8 @@ enum Intrinsic: Hashable {
   case finalizationRegistryPrototype
   case functionConstructor
   case generatorFunctionPrototype
+  case intlCollatorPrototype
+  case intlListFormatPrototype
   case intlLocalePrototype
   case intlNumberFormatPrototype
   case intlPluralRulesPrototype

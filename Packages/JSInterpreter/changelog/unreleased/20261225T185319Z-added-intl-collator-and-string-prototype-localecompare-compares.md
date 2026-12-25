@@ -1,0 +1,1 @@
+- Added Intl.Collator, and String.prototype.localeCompare compares through it.

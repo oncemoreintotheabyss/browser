@@ -63,6 +63,12 @@ enum InternalSlotKind: UInt8 {
   case finalizationRegistry
   /// A generator: its suspended frame, `GeneratorSlot` naming each value.
   case generator
+  /// An Intl.Collator: its slots as `CollatorRecord` stores them, then
+  /// [[BoundCompare]].
+  case intlCollator
+  /// An Intl.ListFormat: [[Locale]], the data locale, [[Type]], and
+  /// [[Style]], as strings.
+  case intlListFormat
   /// An Intl.Locale: [[Locale]], its language tag in canonical form, in
   /// `values[0]`; the other slots are read from the tag's keywords.
   case intlLocale

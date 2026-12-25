@@ -1,0 +1,1 @@
+- Added the currency style to Intl.NumberFormat: symbols, codes, names, accounting, and ISO 4217's fraction digits.

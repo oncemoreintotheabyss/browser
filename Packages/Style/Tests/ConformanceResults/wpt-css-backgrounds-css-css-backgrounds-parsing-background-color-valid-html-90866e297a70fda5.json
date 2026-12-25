@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 3,
+  "expectedFailures" : 0,
   "name" : "wpt css-backgrounds",
   "package" : "Style",
-  "passing" : 6,
+  "passing" : 9,
   "path" : "css/css-backgrounds/parsing/background-color-valid.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

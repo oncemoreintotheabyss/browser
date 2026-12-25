@@ -1,2 +1,0 @@
-e.style['inset-block'] = "calc(10px - 0.5em) -20%" should set the property value
-e.style['inset-inline'] = "auto calc(10px + 0.5em)" should set the property value

@@ -1,0 +1,1 @@
+- Specified values of display, colors, shadows, and the sides of box shorthands serialize for element.style, and the -valid files of the property parsing folders run.

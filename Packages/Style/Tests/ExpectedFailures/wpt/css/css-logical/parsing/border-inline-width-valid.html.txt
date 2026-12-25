@@ -1,1 +1,0 @@
-e.style['border-inline-width'] = "medium calc(10px + 0.5em)" should set the property value

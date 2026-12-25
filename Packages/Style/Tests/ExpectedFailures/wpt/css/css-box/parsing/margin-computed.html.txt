@@ -1,4 +1,1 @@
-Property margin value '10px 20px 30px 40px'
-Property margin value '10px'
 Property margin value '30%'
-Property margin value 'calc(0.5em + 10px)'

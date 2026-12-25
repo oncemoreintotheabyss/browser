@@ -1,0 +1,1 @@
+- Flag and Reader Mode are remembered for each page, not each window.

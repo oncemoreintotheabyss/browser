@@ -3,8 +3,8 @@ import Foundation
 import Observation
 
 /// The drawers of one browser window: which are open, which side each is on,
-/// how the tabs drawer lays its tabs out, and which page actions are on.
-/// Kept for as long as the window is open, not between launches.
+/// how the tabs drawer lays its tabs out, and which of the page actions
+/// still to be built are on. Kept for as long as the window is open, not between launches.
 @MainActor
 @Observable
 final class WindowDrawers {

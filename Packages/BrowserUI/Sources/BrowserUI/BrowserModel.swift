@@ -21,6 +21,9 @@ public final class BrowserModel {
   /// The bookmarks, kept up to date for menus and lists.
   let bookmarks: BookmarkLibrary
 
+  /// The page actions nothing else records, such as Flag, for every page.
+  let pageActions: PageActionLibrary
+
   /// Site icons for tabs, bookmarks, and history, shared by every window.
   let siteIcons: SiteIcons
 
@@ -83,6 +86,7 @@ public final class BrowserModel {
     self.sessionSaveDelay = sessionSaveDelay
     self.signIns = signIns
     bookmarks = BookmarkLibrary(store: store)
+    pageActions = PageActionLibrary(store: store)
     siteIcons = SiteIcons(store: store)
     downloads = DownloadList(store: store)
   }
@@ -98,7 +102,8 @@ public final class BrowserModel {
     homeURLOverride ?? settings.homeURL
   }
 
-  /// Reads the settings, the bookmarks, and the session to restore, once.
+  /// Reads the settings, the bookmarks, the page actions, and the session to
+  /// restore, once.
   /// Every caller waits for the same read. A store that cannot be read
   /// leaves the defaults in place.
   func load() async {
@@ -115,6 +120,7 @@ public final class BrowserModel {
       windowsToRestore = session?.windows.filter { !$0.tabs.isEmpty } ?? []
     }
     await bookmarks.refresh()
+    await pageActions.load()
     await downloads.load()
     isLoaded = true
     watchSession()

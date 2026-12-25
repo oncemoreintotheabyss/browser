@@ -27,4 +27,16 @@ import Testing
       ]
     )
   }
+
+  @Test func anExceptionsNameAndMessageAreOnlyOnItsPrototype() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("dom-exception-objects.js")
+
+    #expect(
+      page.messages == [
+        "0 true true true [object DOMException] NotFoundError: gone 8",
+        "Error null TypeError",
+      ]
+    )
+  }
 }

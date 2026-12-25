@@ -1,0 +1,1 @@
+- Fixed DOMException to keep its name and message off the instance, not inherit from Error on the class side, and give the class string DOMException.

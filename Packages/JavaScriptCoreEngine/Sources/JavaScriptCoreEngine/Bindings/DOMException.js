@@ -28,20 +28,36 @@
     DataCloneError: 25
   };
 
-  class DOMException extends Error {
-    #name;
-    #message;
+  // Each exception's name and message, which only the prototype's getters read.
+  const states = new WeakMap();
 
-    constructor(message = "", name = "Error") {
-      super(String(message));
-      this.#message = String(message);
-      this.#name = String(name);
+  function state(object) {
+    const found = states.get(object);
+    if (found === undefined) throw new TypeError("Illegal invocation");
+    return found;
+  }
+
+  // An Error object, so that it has a stack, whose prototype is new.target's; the interface
+  // object itself does not inherit from Error, only its prototype object does.
+  // https://webidl.spec.whatwg.org/#es-DOMException-specialness
+  class DOMException {
+    constructor(message = undefined, name = undefined) {
+      const exception = Reflect.construct(Error, [], new.target);
+      states.set(exception, {
+        message: message === undefined ? "" : `${message}`,
+        name: name === undefined ? "Error" : `${name}`,
+      });
+      return exception;
     }
 
-    get name() { return this.#name; }
-    get message() { return this.#message; }
-    get code() { return legacyCodes[this.#name] ?? 0; }
+    get name() { return state(this).name; }
+    get message() { return state(this).message; }
+    get code() { return legacyCodes[state(this).name] ?? 0; }
   }
+  Object.setPrototypeOf(DOMException.prototype, Error.prototype);
+  Object.defineProperty(DOMException.prototype, Symbol.toStringTag, {
+    value: "DOMException", configurable: true
+  });
 
   // The legacy code constants, in code order: some codes have no error name, and some names
   // are not the error's.
@@ -127,6 +143,9 @@
   for (const attribute of ["quota", "requested"]) {
     Object.defineProperty(QuotaExceededError.prototype, attribute, { enumerable: true });
   }
+  Object.defineProperty(QuotaExceededError.prototype, Symbol.toStringTag, {
+    value: "QuotaExceededError", configurable: true
+  });
 
   bindings.makeDOMException = (name, message) => new DOMException(message, name);
   bindings.makeQuotaExceededError = (message, quota, requested) =>

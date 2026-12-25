@@ -1,4 +1,0 @@
-new DOMException("bar", "NotSupportedError"): inherited-ness
-new DOMException("foo"): inherited-ness
-new DOMException(): inherited-ness
-new DOMException(undefined): inherited-ness

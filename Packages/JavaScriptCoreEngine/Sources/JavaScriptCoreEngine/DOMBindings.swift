@@ -108,6 +108,7 @@ final class DOMBindings {
     "Document",
     "HTMLAllCollection",
     "Attr",
+    "NodeAttributeArguments",
     "DOMImplementation",
     "NodeIterator",
     "DOMParser",

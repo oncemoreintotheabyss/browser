@@ -15,4 +15,19 @@ import Testing
         "http://www.w3.org/1999/xhtml http://www.w3.org/2000/svg s null true true",
       ])
   }
+
+  @Test func nodeMethodsTakeAttributeNodes() throws {
+    let page = DocumentPage("bindings.html")
+
+    try page.run("attribute-node-comparison.js")
+
+    #expect(
+      page.messages == [
+        "36 34 20 10 2 4 true true 0 32",
+        "http://www.w3.org/2000/svg x true null",
+        "true false false false false",
+        "HierarchyRequestError HierarchyRequestError HierarchyRequestError NotFoundError"
+          + " NotFoundError NotFoundError HierarchyRequestError TypeError",
+      ])
+  }
 }

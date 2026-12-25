@@ -1,0 +1,1 @@
+- Node's methods take an Attr: compareDocumentPosition(), isEqualNode(), the namespace lookups, contains(), and a HierarchyRequestError for inserting one.

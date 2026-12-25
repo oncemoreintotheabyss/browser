@@ -1,0 +1,1 @@
+- Added Intl.DateTimeFormat, and Date's toLocaleString, toLocaleDateString, and toLocaleTimeString format through it.

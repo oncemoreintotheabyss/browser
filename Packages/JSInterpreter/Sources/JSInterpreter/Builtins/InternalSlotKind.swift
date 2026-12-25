@@ -66,6 +66,9 @@ enum InternalSlotKind: UInt8 {
   /// An Intl.Collator: its slots as `CollatorRecord` stores them, then
   /// [[BoundCompare]].
   case intlCollator
+  /// An Intl.DateTimeFormat: its slots as `DateTimeFormatRecord` stores
+  /// them, then [[BoundFormat]].
+  case intlDateTimeFormat
   /// An Intl.ListFormat: [[Locale]], the data locale, [[Type]], and
   /// [[Style]], as strings.
   case intlListFormat
@@ -77,6 +80,9 @@ enum InternalSlotKind: UInt8 {
   case intlNumberFormat
   /// An Intl.PluralRules: its slots as `PluralRulesRecord` stores them.
   case intlPluralRules
+  /// An Intl.RelativeTimeFormat: [[Locale]], the data locale,
+  /// [[NumberingSystem]], [[Style]], and [[Numeric]], as strings.
+  case intlRelativeTimeFormat
   /// [[IsRawJSON]] of an object JSON.rawJSON made: no values.
   case isRawJSON
   /// An Iterator Helper: `IteratorHelperRecord.values`.

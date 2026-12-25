@@ -51,6 +51,10 @@ public enum Display: Sendable, Hashable {
 public enum DisplayOutside: String, Sendable, Hashable, Codable, CaseIterable {
   case block
   case inline
+
+  /// `run-in`: an inline box that may merge into the block that follows (CSS Display 4,
+  /// section 4). Nothing merges run-ins yet.
+  case runIn = "run-in"
 }
 
 /// The inner display type: the formatting context the box makes for its
@@ -62,13 +66,22 @@ public enum DisplayInside: String, Sendable, Hashable, Codable, CaseIterable {
   case flow
   case flowRoot = "flow-root"
   case grid
+
+  /// A ruby container ([CSS Ruby 1](https://drafts.csswg.org/css-ruby-1/)). Nothing lays out
+  /// ruby yet.
+  case ruby
+
   case table
 }
 
-/// The layout-internal display types.
+/// The layout-internal display types: the parts of a table and of ruby.
 ///
 /// [CSS Display 4, section 2.4](https://drafts.csswg.org/css-display-4/#layout-specific-display)
 public enum DisplayInternal: String, Sendable, Hashable, Codable, CaseIterable {
+  case rubyBase = "ruby-base"
+  case rubyBaseContainer = "ruby-base-container"
+  case rubyText = "ruby-text"
+  case rubyTextContainer = "ruby-text-container"
   case tableCaption = "table-caption"
   case tableCell = "table-cell"
   case tableColumn = "table-column"

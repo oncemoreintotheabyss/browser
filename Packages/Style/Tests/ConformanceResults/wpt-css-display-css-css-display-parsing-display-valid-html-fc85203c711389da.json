@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 34,
+  "expectedFailures" : 0,
   "name" : "wpt css-display",
   "package" : "Style",
-  "passing" : 74,
+  "passing" : 108,
   "path" : "css/css-display/parsing/display-valid.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 2,
+  "expectedFailures" : 0,
   "name" : "test262 intl402",
   "package" : "JSInterpreter",
-  "passing" : 0,
+  "passing" : 2,
   "path" : "test/intl402/RelativeTimeFormat/prototype/constructor",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

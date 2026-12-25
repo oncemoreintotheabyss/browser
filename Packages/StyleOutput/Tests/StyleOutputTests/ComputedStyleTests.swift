@@ -99,7 +99,16 @@ import Testing
       #expect(entry.display.keyword == entry.keyword)
     }
     #expect(Display.keywords.map(\.keyword) == Display.keywords.map(\.keyword).sorted())
-    #expect(Display(keyword: "run-in") == nil)
+    #expect(Display(keyword: "flow") == nil)
     #expect(Display.box(outside: .block, inside: .flex, isListItem: true).keyword == nil)
+  }
+
+  @Test func rubyAndRunInHaveTheirShortestSpellings() {
+    #expect(Display(keyword: "ruby") == .box(outside: .inline, inside: .ruby, isListItem: false))
+    #expect(Display(keyword: "run-in") == .box(outside: .runIn, inside: .flow, isListItem: false))
+    #expect(
+      Display(keyword: "run-in flow-root list-item")
+        == .box(outside: .runIn, inside: .flowRoot, isListItem: true))
+    #expect(Display(keyword: "ruby-text-container") == .layoutInternal(.rubyTextContainer))
   }
 }

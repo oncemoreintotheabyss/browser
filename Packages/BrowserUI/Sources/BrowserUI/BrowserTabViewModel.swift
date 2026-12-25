@@ -35,6 +35,9 @@ final class BrowserTabViewModel: Identifiable {
   var uncoveredURL: URL?
   @ObservationIgnored var coverWatcher: Task<Void, Never>?
 
+  /// Keeps the page silent while it is covered.
+  @ObservationIgnored var mediaWatcher: Task<Void, Never>?
+
   /// What has been typed into the address bar and not yet submitted.
   /// `nil` when the address bar is showing the page's own URL. Suggestions
   /// follow it.
@@ -158,6 +161,7 @@ final class BrowserTabViewModel: Identifiable {
     iconWatcher?.cancel()
     zoomWatcher?.cancel()
     coverWatcher?.cancel()
+    mediaWatcher?.cancel()
     suggestionUpdate?.cancel()
   }
 

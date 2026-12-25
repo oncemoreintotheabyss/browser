@@ -124,7 +124,9 @@ final class BrowserWindowViewModel: Identifiable {
       zoomStore: store,
       restoredURL: restoredURL
     )
-    tab.pageActions = pageActions
+    if let pageActions {
+      tab.coverPages(flaggedIn: pageActions)
+    }
     return tab
   }
 

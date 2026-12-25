@@ -44,4 +44,28 @@ extension BrowserTabViewModel {
     coverWatcher = nil
     uncoveredURL = nil
   }
+
+  /// Covers the pages flagged in `pageActions`, and keeps each silent while
+  /// it is covered, whichever engine's page it is.
+  func coverPages(flaggedIn pageActions: PageActionLibrary) {
+    self.pageActions = pageActions
+    mediaWatcher?.cancel()
+    mediaWatcher = Task { [weak self] in
+      let changes = Observations { [weak self] in
+        self.map { $0.page.isMediaSuspended != $0.shouldBeSilent }
+      }
+      for await case true? in changes {
+        guard let self else { return }
+
+        page.isMediaSuspended = shouldBeSilent
+      }
+    }
+  }
+
+  /// Whether the page is one that is covered, going by its own address, not
+  /// ``pageURL``: behind the error of a navigation that failed, the page
+  /// from before it is still there.
+  private var shouldBeSilent: Bool {
+    isCovered(page.currentURL)
+  }
 }

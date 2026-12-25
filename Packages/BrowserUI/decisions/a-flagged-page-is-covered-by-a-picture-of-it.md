@@ -10,4 +10,6 @@ The blur is a share of the picture's width, and a pixelated picture is 16 square
 A flag is for the page at any place in it, so its address is kept without its `#fragment`, though a bookmark is for one exact address: showing a page someone asked not to see is the worse mistake.
 The cost is on a site that puts which page it is after the `#`, where flagging one page flags them all.
 Going to another place in a shown page is not leaving it, so it stays shown.
+A covered page's sound and video are suspended (`Page.isMediaSuspended`), going by the engine's page rather than what the tab shows, since a flagged page is still there behind the error of a navigation that failed.
+Web Audio can still be heard in WebKit (issue 3086).
 Rejected: SwiftUI's `blur` on the live page, which leaves it there to be clicked and read aloud.

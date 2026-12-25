@@ -11,6 +11,7 @@ extension FlexLayout {
     for index in items.indices {
       layOut(&items[index], crossSize: axes.isMainHorizontal ? nil : items[index].crossSize)
       items[index].baseline = baseline(of: items[index])
+      items[index].lastBaseline = lastBaseline(of: items[index])
     }
     var sizes = lines.map { crossSize(of: $0, items) }
     if let crossSpace {

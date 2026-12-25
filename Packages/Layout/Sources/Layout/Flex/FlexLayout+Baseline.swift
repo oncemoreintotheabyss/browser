@@ -10,6 +10,11 @@ import StyleOutput
 /// cross-start edge of the line. If the item does not have a baseline in
 /// the necessary axis, then one is synthesized from the flex item's border
 /// box."
+///
+/// `last baseline` is the same from the other side (CSS Box Alignment 3,
+/// section 4.2): items align by their last baselines, and the one furthest
+/// from its cross-end margin edge to its last baseline is flush against
+/// the line's cross end.
 extension FlexLayout {
   /// The distance from an item's cross-start margin edge to its baseline,
   /// or nil when it does not take part in baseline alignment: its
@@ -21,16 +26,39 @@ extension FlexLayout {
       let fragment = item.fragment
     else { return nil }
     let borderCross = item.crossSize + item.crossEdges(axes)
-    let fromBorderTopOrLeft = ownBaseline(of: item, fragment) ?? synthesizedBaseline(borderCross)
+    let fromBorderTopOrLeft =
+      ownBaseline(of: item, fragment.firstBaseline) ?? synthesizedBaseline(borderCross)
     let fromBorderStart =
       axes.isCrossReversed ? borderCross - fromBorderTopOrLeft : fromBorderTopOrLeft
     return marginStart + fromBorderStart
+  }
+
+  /// The distance from an item's cross-end margin edge to its last
+  /// baseline, or nil when it does not take part in last-baseline
+  /// alignment.
+  func lastBaseline(of item: FlexItem) -> Double? {
+    guard item.alignment(container: container.style) == .lastBaseline,
+      let marginEnd = item.crossMargins.end, item.crossMargins.start != nil,
+      let fragment = item.fragment
+    else { return nil }
+    let borderCross = item.crossSize + item.crossEdges(axes)
+    let fromBorderTopOrLeft =
+      ownBaseline(of: item, fragment.lastBaseline) ?? synthesizedBaseline(borderCross)
+    let fromBorderEnd =
+      axes.isCrossReversed ? fromBorderTopOrLeft : borderCross - fromBorderTopOrLeft
+    return marginEnd + fromBorderEnd
   }
 
   /// The largest distance from a cross-start margin edge to a baseline
   /// among the items on a line that take part in baseline alignment.
   func lineBaseline(_ line: FlexLine, _ items: [FlexItem]) -> Double? {
     line.items.compactMap { items[$0].baseline }.max()
+  }
+
+  /// The largest distance from a cross-end margin edge to a last baseline
+  /// among the items on a line that take part in last-baseline alignment.
+  func lineLastBaseline(_ line: FlexLine, _ items: [FlexItem]) -> Double? {
+    line.items.compactMap { items[$0].lastBaseline }.max()
   }
 
   /// A line's cross size from its items (section 9.4, step 8): "Collect
@@ -41,22 +69,28 @@ extension FlexLayout {
   /// of the distances between each item's baseline and its hypothetical
   /// outer cross-end edge, and sum these two values. Among all the items
   /// not collected by the previous step, find the largest outer
-  /// hypothetical cross size."
+  /// hypothetical cross size." Items aligned by their last baselines are a
+  /// second such group, measured from the cross end.
   func crossSize(of line: FlexLine, _ items: [FlexItem]) -> Double {
     var largestOuter = 0.0
-    var aboveBaseline = 0.0
-    var belowBaseline = 0.0
+    var first = (beforeBaseline: 0.0, afterBaseline: 0.0)
+    var last = (beforeBaseline: 0.0, afterBaseline: 0.0)
     for index in line.items {
       let item = items[index]
       let outer = item.outerCross(axes)
-      guard let baseline = item.baseline, isInlineAxisAlongMain(item) else {
+      if let baseline = item.baseline, isInlineAxisAlongMain(item) {
+        first.beforeBaseline = max(first.beforeBaseline, baseline)
+        first.afterBaseline = max(first.afterBaseline, outer - baseline)
+      } else if let baseline = item.lastBaseline, isInlineAxisAlongMain(item) {
+        last.afterBaseline = max(last.afterBaseline, baseline)
+        last.beforeBaseline = max(last.beforeBaseline, outer - baseline)
+      } else {
         largestOuter = max(largestOuter, outer)
-        continue
       }
-      aboveBaseline = max(aboveBaseline, baseline)
-      belowBaseline = max(belowBaseline, outer - baseline)
     }
-    return max(largestOuter, aboveBaseline + belowBaseline)
+    let firstGroup = first.beforeBaseline + first.afterBaseline
+    let lastGroup = last.beforeBaseline + last.afterBaseline
+    return max(largestOuter, firstGroup, lastGroup)
   }
 
   /// Whether an item's inline axis is the container's main axis: only a
@@ -65,14 +99,15 @@ extension FlexLayout {
     (item.box.style.writingMode == .horizontalTopToBottom) == axes.isMainHorizontal
   }
 
-  /// An item's own first baseline across the line, down from its top
-  /// border edge: its first line box's, when the cross axis is vertical
-  /// and the item is written horizontally. A box with layout containment
-  /// "is treated as having no baseline" (CSS Containment 2, section 3.3).
-  private func ownBaseline(of item: FlexItem, _ fragment: BoxFragment) -> Double? {
+  /// An item's own baseline across the line, `baseline` down from its top
+  /// border edge: its first or last line box's, when the cross axis is
+  /// vertical and the item is written horizontally. A box with layout
+  /// containment "is treated as having no baseline" (CSS Containment 2,
+  /// section 3.3).
+  private func ownBaseline(of item: FlexItem, _ baseline: Double?) -> Double? {
     guard axes.isMainHorizontal, isInlineAxisAlongMain(item), !item.box.style.containsLayout
     else { return nil }
-    return fragment.firstBaseline
+    return baseline
   }
 
   /// A baseline synthesized from the border box, from its top or left

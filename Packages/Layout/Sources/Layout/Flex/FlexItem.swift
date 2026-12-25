@@ -31,6 +31,9 @@ struct FlexItem {
   /// The distance from the cross-start margin edge to the baseline, for an
   /// item that takes part in baseline alignment, once it is laid out.
   var baseline: Double?
+  /// The distance from the cross-end margin edge to the last baseline, for
+  /// an item that takes part in last-baseline alignment, once it is laid out.
+  var lastBaseline: Double?
 
   /// The laid-out item, its border box at the origin until it is placed.
   var fragment: BoxFragment?

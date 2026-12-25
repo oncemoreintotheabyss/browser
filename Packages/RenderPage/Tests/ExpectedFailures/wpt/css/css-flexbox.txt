@@ -189,7 +189,6 @@ flexbox-align-self-baseline-compatability.html
 flexbox-align-self-baseline-horiz-001a.xhtml
 flexbox-align-self-baseline-horiz-001b.xhtml
 flexbox-align-self-baseline-horiz-006.xhtml
-flexbox-align-self-baseline-horiz-007.xhtml
 flexbox-align-self-baseline-horiz-008.xhtml
 flexbox-align-self-horiz-001-block.xhtml
 flexbox-align-self-horiz-001-table.xhtml

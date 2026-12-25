@@ -1,0 +1,1 @@
+- Flex items with align-self: last baseline align by their last baselines, and count toward their line's cross size from the cross end.

@@ -1,0 +1,1 @@
+- Added Intl.Locale's info methods: getCalendars, getCollations, getHourCycles, getNumberingSystems, getTimeZones, getTextInfo, and getWeekInfo.

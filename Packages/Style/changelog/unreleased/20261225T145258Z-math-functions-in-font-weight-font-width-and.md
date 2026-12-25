@@ -1,0 +1,1 @@
+- Math functions in font-weight, font-width, and an oblique angle are clamped to the grammar's range instead of rejected.

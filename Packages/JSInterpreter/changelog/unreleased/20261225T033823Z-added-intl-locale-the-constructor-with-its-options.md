@@ -1,0 +1,1 @@
+- Added Intl.Locale: the constructor with its options, the prototype's accessors, maximize, minimize, and toString.

@@ -1,2 +1,0 @@
-Locale-object.js sloppy
-Locale-object.js strict

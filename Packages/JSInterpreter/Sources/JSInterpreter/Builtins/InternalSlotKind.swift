@@ -63,6 +63,9 @@ enum InternalSlotKind: UInt8 {
   case finalizationRegistry
   /// A generator: its suspended frame, `GeneratorSlot` naming each value.
   case generator
+  /// An Intl.Locale: [[Locale]], its language tag in canonical form, in
+  /// `values[0]`; the other slots are read from the tag's keywords.
+  case intlLocale
   /// [[IsRawJSON]] of an object JSON.rawJSON made: no values.
   case isRawJSON
   /// An Iterator Helper: `IteratorHelperRecord.values`.

@@ -1,0 +1,1 @@
+- Added reordering tabs by dragging them within the tabs drawer.

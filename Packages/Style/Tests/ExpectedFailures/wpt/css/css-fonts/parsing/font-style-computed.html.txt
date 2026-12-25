@@ -1,4 +1,2 @@
-Property font-style value 'oblique calc(-100deg)'
-Property font-style value 'oblique calc(100deg)'
 Property font-style value 'oblique calc(30deg + (sign(20cqw - 10px) * 5deg))'
 Property font-style value 'oblique'

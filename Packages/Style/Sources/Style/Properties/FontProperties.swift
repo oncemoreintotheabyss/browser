@@ -53,10 +53,11 @@ enum FontProperties {
     case "oblique":
       _ = cursor.consume()
       var angle = cursor
+      let isMathFunction = Self.isMathFunction(angle.next)
       guard let degrees = angle.consumeAngle() else { return .fontStyle(.oblique(degrees: 14)) }
-      guard (-90...90).contains(degrees) else { return nil }
+      guard isMathFunction || (-90...90).contains(degrees) else { return nil }
       cursor = angle
-      return .fontStyle(.oblique(degrees: degrees))
+      return .fontStyle(.oblique(degrees: min(max(degrees, -90), 90)))
     default:
       return nil
     }
@@ -76,10 +77,16 @@ enum FontProperties {
       _ = cursor.consume()
       return .fontWeight(weight)
     }
-    guard let number = cursor.attempt({ $0.consumeNumber() }), (1...1000).contains(number) else {
-      return nil
-    }
-    return .fontWeight(.number(number))
+    let isMathFunction = Self.isMathFunction(cursor.next)
+    guard let number = cursor.attempt({ $0.consumeNumber() }) else { return nil }
+    if isMathFunction { return .fontWeight(.number(min(max(number, 1), 1000))) }
+    return (1...1000).contains(number) ? .fontWeight(.number(number)) : nil
+  }
+
+  /// Whether `value` is a function, which a numeric grammar only takes as a math function. Its
+  /// result may be out of the grammar's range, and is clamped (CSS Values 4, section 10.12).
+  static func isMathFunction(_ value: CSSComponentValue?) -> Bool {
+    if case .function = value { true } else { false }
   }
 
   /// The keywords of `font-width` and their percentages, section 2.3.
@@ -101,10 +108,10 @@ enum FontProperties {
       _ = cursor.consume()
       return .number(percent)
     }
-    guard let percent = cursor.attempt({ $0.consumePercentage() }), percent >= 0 else {
-      return nil
-    }
-    return .number(percent)
+    let isMathFunction = Self.isMathFunction(cursor.next)
+    guard let percent = cursor.attempt({ $0.consumePercentage() }) else { return nil }
+    if isMathFunction { return .number(max(percent, 0)) }
+    return percent >= 0 ? .number(percent) : nil
   }
 
   /// `normal | <number [0,∞]> | <length-percentage [0,∞]>`.

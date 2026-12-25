@@ -1,0 +1,1 @@
+- Added the specified values of font and the font longhands for element.style: keywords kept, math functions simplified, families and feature settings in canonical form.

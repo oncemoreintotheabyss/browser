@@ -34,51 +34,8 @@ enum FontShorthand {
       return Array(repeating: .cssWide(.initial), count: 6)
         + [.specified(.fontFamily([.generic(.systemUI)]))] + resetOnly
     }
-    return parse(&cursor)
-  }
-
-  private static func parse(_ cursor: inout ValueCursor) -> [DeclaredValue]? {
-    var style: SpecifiedValue?
-    var weight: SpecifiedValue?
-    var width: SpecifiedValue?
-    var variant: SpecifiedValue?
-    // Up to four optional parts before the size. `normal` fits any of
-    // them, so it only counts against the limit.
-    var partCount = 0
-    while partCount < 4 {
-      partCount += 1
-      if cursor.consumeKeyword("normal") {
-        continue
-      } else if style == nil, let value = cursor.attempt(FontProperties.style) {
-        style = value
-      } else if variant == nil, cursor.consumeKeyword("small-caps") {
-        variant = .keyword("small-caps")
-      } else if weight == nil, let value = cursor.attempt(FontProperties.weight) {
-        weight = value
-      } else if width == nil, let value = cursor.attempt(cssLevel3Width) {
-        width = value
-      } else {
-        break
-      }
-    }
-    guard let size = cursor.attempt(FontProperties.size) else { return nil }
-    var lineHeight: SpecifiedValue?
-    if cursor.consumeDelimiter("/") {
-      guard let value = cursor.attempt(FontProperties.lineHeightValue) else { return nil }
-      lineHeight = value
-    }
-    guard let families = FontProperties.familyList(&cursor), cursor.isAtEnd else { return nil }
-    let values = [style, variant, weight, width, size, lineHeight, .fontFamily(families)].map {
-      $0.map(DeclaredValue.specified) ?? .cssWide(.initial)
-    }
+    guard let parts = FontShorthandParts.parse(&cursor) else { return nil }
+    let values = parts.values.map { $0.map(DeclaredValue.specified) ?? .cssWide(.initial) }
     return values + resetOnly
-  }
-
-  /// `<font-width-css3>`: the keywords of `font-width`, not percentages.
-  private static func cssLevel3Width(_ cursor: inout ValueCursor) -> SpecifiedValue? {
-    guard let keyword = cursor.nextKeyword, let percent = FontProperties.widthKeywords[keyword]
-    else { return nil }
-    _ = cursor.consume()
-    return .number(percent)
   }
 }

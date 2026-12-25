@@ -135,7 +135,7 @@ enum KeywordSerialization {
   /// `normal`, or each tag quoted with its value, the value left out when
   /// it is 1: `"liga" 0, "ss01"`. Tags hold no quotes or backslashes to
   /// escape but the ones written, which are escaped.
-  private static func featureSettings(_ settings: [FontFeatureSetting]) -> String {
+  static func featureSettings(_ settings: [FontFeatureSetting]) -> String {
     guard !settings.isEmpty else { return "normal" }
     return settings.map { setting in
       let escaped = setting.tag.replacing("\\", with: "\\\\").replacing("\"", with: "\\\"")

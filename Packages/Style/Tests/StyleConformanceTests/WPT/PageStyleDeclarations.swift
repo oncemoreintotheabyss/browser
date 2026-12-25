@@ -7,7 +7,8 @@ import Style
 /// this package's `DeclarationParser`.
 ///
 /// Style has no serializer of most specified values, so a declaration's value is kept as it
-/// was written, trimmed, unless it is one math function or a `transform`: `getPropertyValue()`
+/// was written, trimmed, unless it is one math function, a `transform`, or a font property
+/// `FontSpecifiedSerialization` writes: `getPropertyValue()`
 /// gives what a script set, which is right only where that is already the canonical
 /// serialization. A longhand set by a shorthand keeps the
 /// shorthand's text, and the block serializes it back as the shorthand while all of its
@@ -107,7 +108,12 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
   private func parse(_ declaration: CSSDeclaration, value authored: String) -> [StyleDeclaration] {
     let longhands = DeclarationParser.parse(declaration)
     let name = declaration.name.hasPrefix("--") ? declaration.name : declaration.name.lowercased()
-    if let serialized = Self.serializedLonghands(longhands, of: declaration, name: name) {
+    let serializedFont = FontSpecifiedSerialization.longhandValues(
+      of: name, value: declaration.value)
+    if let serialized = serializedFont
+      ?? Self.serializedLonghands(
+        longhands, of: declaration, name: name)
+    {
       return zip(longhands, serialized).map {
         StyleDeclaration(
           property: $0.property.name, value: $1, isImportant: declaration.isImportant)

@@ -48,6 +48,8 @@ font-style: oblique 20deg
   font-style: oblique 20deg
 font-style: oblique 100deg
   invalid
+font-style: oblique calc(100deg)
+  font-style: oblique 90deg
 font-style: left
   invalid
 font-weight: bold
@@ -60,6 +62,8 @@ font-weight: 0
   invalid
 font-weight: 1001
   invalid
+font-weight: calc(-100)
+  font-weight: 1
 font-weight: bolder
   font-weight: bolder
 font-weight: lighter
@@ -70,6 +74,8 @@ font-width: 80%
   font-stretch: number 80
 font-stretch: -10%
   invalid
+font-stretch: calc(-10%)
+  font-stretch: number 0
 line-height: normal
   line-height: normal
 line-height: 1.5

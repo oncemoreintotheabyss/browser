@@ -1,0 +1,25 @@
+html
+  display: block;
+  head
+    display: none;
+    style
+      display: none;
+      "\n  .a { font-size: 40px; column-gap: calc(10px - 0.5em); row-gap: calc(10px + 0.5em); }\n  .b { font-size: 40px; gap: calc(-0.5em + 10px) 20%; }\n"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    div.a
+      column-gap: 0px;
+      display: block;
+      font-size: 40px;
+      row-gap: 30px;
+    "\n"
+    div.b
+      column-gap: 20%;
+      display: block;
+      font-size: 40px;
+      row-gap: 0px;

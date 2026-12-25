@@ -1,0 +1,1 @@
+- Added a sanitizing parameter to TestharnessPage.run, which configures a page's Sanitizer objects.

@@ -78,7 +78,8 @@ public struct TestharnessPage: Sendable {
     base64: (any Base64Encoding)? = nil,
     styleDeclarations: (any StyleDeclarationParsing)? = nil,
     baseURLs: (any DocumentBaseURLs)? = nil,
-    trustedTypes: (any TrustedTypesEnforcement)? = nil
+    trustedTypes: (any TrustedTypesEnforcement)? = nil,
+    sanitizing: (any HTMLSanitizing)? = nil
   ) throws -> TestharnessResults {
     let html = try html()
     let scripts = try PageScriptFiles(page: self).sources(for: html)
@@ -90,7 +91,7 @@ public struct TestharnessPage: Sendable {
       mimeTypes: mimeTypes, encodings: encodings, base64: base64,
       styleDeclarations: styleDeclarations, frames: frames,
       scripts: PageScriptElements(page: self, timers: timers), baseURLs: baseURLs,
-      trustedTypes: trustedTypes)
+      trustedTypes: trustedTypes, sanitizing: sanitizing)
     let run = PageRun(url: url, engine: engine, host: host)
     // Weak: the run keeps the host, which keeps the timers, and a cycle would keep the realm
     // and its JavaScript heap after the run (#2878).
@@ -113,6 +114,7 @@ public struct TestharnessPage: Sendable {
   /// the page's own requests. `images`, when given, decodes what its `img` elements fetch.
   /// `baseURLs`, when given, answers the document base URL its URLs resolve against.
   /// `trustedTypes`, when given, answers its Content Security Policy checks for Trusted Types.
+  /// `sanitizing`, when given, configures its `Sanitizer` objects.
   @MainActor
   public func run(
     engine: any PageScriptEngine,
@@ -131,6 +133,7 @@ public struct TestharnessPage: Sendable {
     images: (any ImageDecoding)? = nil,
     baseURLs: (any DocumentBaseURLs)? = nil,
     trustedTypes: (any TrustedTypesEnforcement)? = nil,
+    sanitizing: (any HTMLSanitizing)? = nil,
     referrerPolicy: String = "",
     fetcher: any ResourceFetching
   ) async throws -> TestharnessResults {
@@ -147,7 +150,7 @@ public struct TestharnessPage: Sendable {
       cookieStore: cookies, documentCookies: documentCookies,
       styleDeclarations: styleDeclarations, frames: frames,
       scripts: PageScriptElements(page: self, timers: timers, fetches: fetches), images: images,
-      baseURLs: baseURLs, trustedTypes: trustedTypes)
+      baseURLs: baseURLs, trustedTypes: trustedTypes, sanitizing: sanitizing)
     let run = PageRun(url: url, engine: engine, host: host)
     let offset = PageClockOffset()
     // Weak: the run keeps the host, which keeps the timers and the fetches, which keep the

@@ -26,6 +26,15 @@ final class BrowserTabViewModel: Identifiable {
   /// one has been taken. Taken by `BrowserTabViewModel+Snapshot`.
   var snapshot: CGImage?
 
+  /// The page ``snapshot`` was taken of.
+  var snapshotURL: URL?
+
+  /// Which pages are flagged, and the flagged page this tab shows anyway,
+  /// until it leaves it. Used in `BrowserTabViewModel+Cover`.
+  @ObservationIgnored var pageActions: PageActionLibrary?
+  var uncoveredURL: URL?
+  @ObservationIgnored var coverWatcher: Task<Void, Never>?
+
   /// What has been typed into the address bar and not yet submitted.
   /// `nil` when the address bar is showing the page's own URL. Suggestions
   /// follow it.
@@ -148,6 +157,7 @@ final class BrowserTabViewModel: Identifiable {
     historyWatcher?.cancel()
     iconWatcher?.cancel()
     zoomWatcher?.cancel()
+    coverWatcher?.cancel()
     suggestionUpdate?.cancel()
   }
 

@@ -116,7 +116,8 @@ public struct BrowserWindow: View {
     if let tab = viewModel.selectedTab {
       BrowserTab(
         viewModel: tab,
-        engineChoices: viewModel.offersEngineChoice ? viewModel.engines : []
+        engineChoices: viewModel.offersEngineChoice ? viewModel.engines : [],
+        unflag: { Task { await PageActions(window: viewModel, model: model).toggle(.flag) } }
       )
       .id(tab.id)
     } else {

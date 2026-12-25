@@ -1,0 +1,1 @@
+- Flagging a page hides it behind a blurred cover, now and on later visits, until Show or Unflag. Flag is in the Page menu too.

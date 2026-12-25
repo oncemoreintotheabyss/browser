@@ -9,6 +9,9 @@ struct BrowserTab: View {
   /// The engines the tab can switch between. Empty when there is no choice.
   let engineChoices: [any Engine]
 
+  /// Takes the flag off the page, from its cover.
+  let unflag: () -> Void
+
   var body: some View {
     content
       // A click on the page ends editing the address, and still reaches the
@@ -41,10 +44,13 @@ struct BrowserTab: View {
       .navigationTitle(viewModel.title)
   }
 
-  /// The page, or the reason there is no page to show.
+  /// The page, the cover over a flagged one, or the reason there is no page
+  /// to show.
   @ViewBuilder private var content: some View {
     if let failure = viewModel.navigationFailure {
       NavigationFailureView(failure: failure, retry: viewModel.retryFailedNavigation)
+    } else if viewModel.isCovered {
+      PageCoverView(tab: viewModel, unflag: unflag)
     } else {
       viewModel.content
         #if os(macOS)

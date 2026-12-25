@@ -1,0 +1,46 @@
+import Foundation
+import Observation
+
+/// The cover over a flagged page: hidden from whoever flagged it until they
+/// ask to see it, in this tab, for as long as the tab stays on it.
+extension BrowserTabViewModel {
+  /// Whether the page is flagged and has not been asked for.
+  var isCovered: Bool {
+    isCovered(pageURL)
+  }
+
+  /// Whether ``snapshot`` is of such a page. It can be when the page is
+  /// not, for the moment between the tab leaving a flagged page and the
+  /// next page's snapshot.
+  var isSnapshotCovered: Bool {
+    isCovered(snapshotURL)
+  }
+
+  private func isCovered(_ url: URL?) -> Bool {
+    guard let url, let pageActions else { return false }
+
+    return pageActions.isOn(.flag, forPageAt: url) && url != uncoveredURL
+  }
+
+  /// Uncovers the page until the tab leaves it. The page stays flagged.
+  func showCoveredPage() {
+    guard let url = pageURL else { return }
+
+    uncoveredURL = url
+    coverWatcher?.cancel()
+    coverWatcher = Task { [weak self] in
+      let urls = Observations { [weak self] in self?.page.currentURL }
+      for await current in urls where current != url { break }
+      guard !Task.isCancelled else { return }
+
+      self?.uncoveredURL = nil
+    }
+  }
+
+  /// Covers the page again if it is flagged, as when it is flagged anew.
+  func coverAgain() {
+    coverWatcher?.cancel()
+    coverWatcher = nil
+    uncoveredURL = nil
+  }
+}

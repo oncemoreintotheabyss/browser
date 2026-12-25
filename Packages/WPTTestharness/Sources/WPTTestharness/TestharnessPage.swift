@@ -76,7 +76,8 @@ public struct TestharnessPage: Sendable {
     mimeTypes: (any MIMETypeParsing)? = nil,
     encodings: (any TextEncodings)? = nil,
     base64: (any Base64Encoding)? = nil,
-    styleDeclarations: (any StyleDeclarationParsing)? = nil
+    styleDeclarations: (any StyleDeclarationParsing)? = nil,
+    baseURLs: (any DocumentBaseURLs)? = nil
   ) throws -> TestharnessResults {
     let html = try html()
     let scripts = try PageScriptFiles(page: self).sources(for: html)
@@ -87,7 +88,7 @@ public struct TestharnessPage: Sendable {
       headerRules: headerRules, urls: urls, urlPatterns: urlPatterns, forms: forms,
       mimeTypes: mimeTypes, encodings: encodings, base64: base64,
       styleDeclarations: styleDeclarations, frames: frames,
-      scripts: PageScriptElements(page: self, timers: timers))
+      scripts: PageScriptElements(page: self, timers: timers), baseURLs: baseURLs)
     let run = PageRun(url: url, engine: engine, host: host)
     // Weak: the run keeps the host, which keeps the timers, and a cycle would keep the realm
     // and its JavaScript heap after the run (#2878).
@@ -108,6 +109,7 @@ public struct TestharnessPage: Sendable {
   /// `referrerPolicy` is the policy the page's response's `Referrer-Policy` header gives its
   /// policy container, which its srcdoc documents inherit (#2413); the fetcher applies it to
   /// the page's own requests. `images`, when given, decodes what its `img` elements fetch.
+  /// `baseURLs`, when given, answers the document base URL its URLs resolve against.
   @MainActor
   public func run(
     engine: any PageScriptEngine,
@@ -124,6 +126,7 @@ public struct TestharnessPage: Sendable {
     documentCookies: (any DocumentCookieAccess)? = nil,
     styleDeclarations: (any StyleDeclarationParsing)? = nil,
     images: (any ImageDecoding)? = nil,
+    baseURLs: (any DocumentBaseURLs)? = nil,
     referrerPolicy: String = "",
     fetcher: any ResourceFetching
   ) async throws -> TestharnessResults {
@@ -139,7 +142,8 @@ public struct TestharnessPage: Sendable {
       forms: forms, mimeTypes: mimeTypes, encodings: encodings, base64: base64,
       cookieStore: cookies, documentCookies: documentCookies,
       styleDeclarations: styleDeclarations, frames: frames,
-      scripts: PageScriptElements(page: self, timers: timers, fetches: fetches), images: images)
+      scripts: PageScriptElements(page: self, timers: timers, fetches: fetches), images: images,
+      baseURLs: baseURLs)
     let run = PageRun(url: url, engine: engine, host: host)
     let offset = PageClockOffset()
     // Weak: the run keeps the host, which keeps the timers and the fetches, which keep the

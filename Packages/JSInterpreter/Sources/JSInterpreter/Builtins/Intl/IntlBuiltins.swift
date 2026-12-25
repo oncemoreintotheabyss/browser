@@ -9,6 +9,7 @@ extension JSRuntime {
     defineBuiltinProperty(context.realm.globalObject, heap.propertyKey("Intl"), .object(intl))
     defineToStringTag(intl, "Intl")
     defineMethod(intl, "getCanonicalLocales", 1, context, Self.intlGetCanonicalLocales)
+    installLocaleBuiltins(&context, on: intl)
   }
 
   /// Intl.getCanonicalLocales ( locales ), ECMA-402 section 8.3.1.
@@ -25,7 +26,7 @@ extension JSRuntime {
   mutating func canonicalizeLocaleList(_ locales: JSValue) throws(JSThrow) -> [String] {
     if locales.isUndefined { return [] }
     let object =
-      locales.isString
+      locales.isString || hasSlots(locales, .intlLocale)
       ? try makeArray([locales], prototype: currentRealm.arrayPrototype) : try toObject(locales)
     _ = heap.root(.object(object))
     let length = try lengthOfArrayLike(object)
@@ -38,7 +39,7 @@ extension JSRuntime {
       guard value.isString || value.isObject else {
         throw makeError(.typeError, "a locale must be a string or an object")
       }
-      let tag = heap.repairedSwiftString(of: try toString(value))
+      let tag = try localeTagOrString(value)
       guard let parsed = LanguageTag(parsing: tag) else {
         throw makeError(.rangeError, "\(tag) is not a structurally valid language tag")
       }

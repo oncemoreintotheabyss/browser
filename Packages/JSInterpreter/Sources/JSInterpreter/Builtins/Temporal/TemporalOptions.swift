@@ -27,11 +27,22 @@ extension JSRuntime {
   mutating func temporalStringOption(_ options: JSObject?, _ name: String, allowed: [String])
     throws(JSThrow) -> String?
   {
+    try stringOption(options, name, allowed: allowed)
+  }
+
+  /// GetOption ( options, property, string, values, undefined ): nil when
+  /// absent, a RangeError for a string outside `allowed` when there is a
+  /// list. Temporal's options and ECMA-402's share it.
+  ///
+  /// ECMA-402 section 9.2.12: <https://tc39.es/ecma402/#sec-getoption>
+  mutating func stringOption(_ options: JSObject?, _ name: String, allowed: [String]? = nil)
+    throws(JSThrow) -> String?
+  {
     guard let options else { return nil }
     let value = try get(options, heap.propertyKey(name), receiver: .object(options))
     if value.isUndefined { return nil }
     let string = heap.repairedSwiftString(of: try toString(value))
-    guard allowed.contains(string) else {
+    if let allowed, !allowed.contains(string) {
       throw makeError(.rangeError, "\(string) is not a valid value for \(name)")
     }
     return string

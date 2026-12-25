@@ -1,0 +1,1 @@
+- Counted the paged media, anchor positioning, shapes, exclusions, ruby, rhythm, and printing web-platform-tests directories as not run yet.

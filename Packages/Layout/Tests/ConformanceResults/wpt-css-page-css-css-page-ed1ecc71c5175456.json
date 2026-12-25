@@ -1,0 +1,26 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-page",
+  "package" : "Layout",
+  "passing" : 0,
+  "path" : "css/css-page",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not run yet: most are reftests, which need rendering" : 353
+  },
+  "skipped" : 353,
+  "spec" : "css-page-3",
+  "standings" : {
+    "tentative" : {
+      "passing" : 0,
+      "total" : 0,
+      "upstreamTotal" : 17
+    }
+  },
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 353
+}

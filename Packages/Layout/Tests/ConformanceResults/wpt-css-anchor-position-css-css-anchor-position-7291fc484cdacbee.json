@@ -1,0 +1,26 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-anchor-position",
+  "package" : "Layout",
+  "passing" : 0,
+  "path" : "css/css-anchor-position",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+    "not run yet: most are reftests, which need rendering" : 13442
+  },
+  "skipped" : 13442,
+  "spec" : "css-anchor-position-1",
+  "standings" : {
+    "tentative" : {
+      "passing" : 0,
+      "total" : 0,
+      "upstreamTotal" : 29
+    }
+  },
+  "suite" : "wpt",
+  "total" : 0,
+  "upstreamTotal" : 13442
+}

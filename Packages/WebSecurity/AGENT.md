@@ -60,6 +60,13 @@ Permissions Policy ([spec](https://w3c.github.io/webappsec-permissions-policy/),
   `PermissionsPolicyDeclaredOrigin.of(documentOrigin:isDocumentOriginSandboxed:sandbox:hasSrcdoc:src:)` (7.2's declared origin).
 - `PermissionsPolicy.Container.potentialViolations(declaredOrigin:allowAttribute:srcAttribute:)` (9.12), returning `PermissionsPolicyPotentialViolation`s (`feature`, `disposition`, `endpoint`, `allowAttribute`, `srcAttribute`; 9.14) to report.
 
+HTML sanitization's configuration ([HTML](https://html.spec.whatwg.org/#html-sanitization), read on 2026-12-25; the Sanitizer API moved there from WICG):
+
+- `SanitizerConfig`, a canonical configuration: `init?(configuring:permissiveDefaults:)` ("configure", nil where the constructor throws), the `Sanitizer` methods as mutating methods returning whether they changed it (`allowElement`, `removeElement`, `replaceElementWithChildren`, `allowAttribute`, `removeAttribute`, `allowProcessingInstruction`, `removeProcessingInstruction`, `setComments`, `setDataAttributes`, `setJavascriptURLs`, `removeUnsafe`), `sortedForGet`, and `forParsing(_:safe:)` ("get a sanitizer config from options" once the options have given a configuration).
+- What the HTML parser asks it (#3189): `action(forElement:namespace:)`, a `SanitizerAction`; `allowsAttribute(localName:namespace:value:elementLocalName:elementNamespace:)`; `allowsComments`; `allowsProcessingInstruction(target:)`.
+- `SanitizerConfigInput`, the dictionary a script gives after Web IDL conversion (with `SanitizerElementInput` and `SanitizerNameInput`), and `SanitizerConfigInput.builtInSafeDefault`, the "default" preset; `SanitizerName` and `SanitizerElement`, the canonical items.
+  The tree walk is the parser's, not this package's (see `decisions/`).
+
 Consumed: `WebURL` (URLs and origins, which Fetch also passes around), `Infra` (its code point classes, ASCII whitespace and case, strictly split, code unit prefix and suffix, and the JSON serializer for CSP reports), `JSNumerics` (Number::toString, for the numbers in those reports), Foundation, CryptoKit (hash sources), and the system SQLite (`SQLite3`).
 
 ## Integration

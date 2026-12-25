@@ -1,0 +1,1 @@
+- Added the Sanitizer API's configuration: SanitizerConfig, its canonicalization, validity, the Sanitizer methods, get(), remove unsafe, the built-in safe default, and the questions the HTML parser asks it.

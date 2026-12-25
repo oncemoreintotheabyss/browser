@@ -28,6 +28,12 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
     for declaration in parser.parseDeclarationList() {
       let value = Self.valueText(of: declaration, in: text)
       for parsed in parse(declaration, value: value) {
+        // A later declaration of a property replaces an earlier one, unless only the earlier
+        // one is important, as the cascade would order them.
+        let keepsEarlier = result.contains {
+          $0.property == parsed.property && $0.isImportant && !parsed.isImportant
+        }
+        if keepsEarlier { continue }
         result.removeAll { $0.property == parsed.property }
         result.append(parsed)
       }
@@ -119,8 +125,11 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
           property: $0.property.name, value: $1, isImportant: declaration.isImportant)
       }
     }
+    // An empty custom property is written as one space, as `StyledDocument` writes it.
+    let isEmptyCustomProperty = name.hasPrefix("--") && authored.isEmpty
     let value =
-      Self.transformText(of: declaration) ?? Self.mathFunctionText(of: declaration) ?? authored
+      Self.transformText(of: declaration) ?? Self.mathFunctionText(of: declaration)
+      ?? (isEmptyCustomProperty ? " " : authored)
     let result = longhands.map {
       StyleDeclaration(
         property: $0.property.name, value: value, isImportant: declaration.isImportant)

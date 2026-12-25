@@ -1,0 +1,4 @@
+e.style['hyphenate-limit-chars'] = "5 2 2" should set the property value
+e.style['hyphenate-limit-chars'] = "auto 2 2" should set the property value
+e.style['hyphenate-limit-chars'] = "auto auto auto" should set the property value
+e.style['hyphenate-limit-chars'] = "auto auto" should set the property value

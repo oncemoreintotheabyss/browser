@@ -1,0 +1,2 @@
+e.style['clear'] = "inline-end" should set the property value
+e.style['clear'] = "inline-start" should set the property value

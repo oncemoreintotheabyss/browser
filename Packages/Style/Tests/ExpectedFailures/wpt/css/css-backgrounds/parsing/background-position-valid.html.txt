@@ -1,0 +1,8 @@
+e.style['background-position'] = "bottom 16% left" should set the property value
+e.style['background-position'] = "bottom center" should set the property value
+e.style['background-position'] = "bottom right 19%" should set the property value
+e.style['background-position'] = "center left" should set the property value
+e.style['background-position'] = "center right 7%" should set the property value
+e.style['background-position'] = "top 15px center" should set the property value
+e.style['background-position'] = "top 17px right 18px" should set the property value
+e.style['background-position'] = "top left" should set the property value

@@ -1,0 +1,6 @@
+e.style['list-style-type'] = "symbols(alphabetic \"first\" \"second\")" should set the property value
+e.style['list-style-type'] = "symbols(cyclic \"string\")" should set the property value
+e.style['list-style-type'] = "symbols(cyclic \"○\" \"●\")" should set the property value
+e.style['list-style-type'] = "symbols(fixed \"1\")" should set the property value
+e.style['list-style-type'] = "symbols(numeric \"first\" \"second\")" should set the property value
+e.style['list-style-type'] = "symbols(symbolic \"string\")" should set the property value

@@ -3,10 +3,10 @@
 /// row of its own (`WPTRow`), which adds up with Layout's row of the same name.
 ///
 /// A file whose subtests would pass only because Style lacks its property waits for the
-/// property, and the `-valid` files of most folders wait for specified values to serialize
-/// (#2789). The files of `css/css-fonts` are in `fontFiles`.
+/// property. The files of `css/css-fonts` are in `fontFiles`, and the other `-valid` files in
+/// `validFiles`.
 enum PropertyParsingPages {
-  static let files = fontFiles + otherFiles
+  static let files = fontFiles + otherFiles + validFiles
 
   private static let otherFiles: [String] = [
     "css/css-align/parsing/align-content-computed.html",

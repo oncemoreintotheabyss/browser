@@ -1,0 +1,2 @@
+e.style['background-size'] = "1px" should set the property value
+e.style['background-size'] = "auto auto" should set the property value

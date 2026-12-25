@@ -1,0 +1,1 @@
+e.style['background-repeat'] = "round round" should set the property value

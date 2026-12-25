@@ -41,9 +41,11 @@ enum KeywordSerialization {
     case .textDecorationThickness: decorationThickness(style.textDecorationThickness)
     case .textUnderlineOffset: underlineOffset(style.textUnderlineOffset)
     case .textWrapMode: style.textWrapMode.rawValue
+    case .textWrapStyle: style.textWrapStyle.rawValue
     case .verticalAlign: verticalAlign(style.verticalAlign)
     case .visibility: style.visibility.rawValue
     case .whiteSpaceCollapse: style.whiteSpaceCollapse.rawValue
+    case .whiteSpaceTrim: TextShorthandSerialization.whiteSpaceTrim(style.whiteSpaceTrim)
     case .wordBreak: style.wordBreak.rawValue
     case .wordSpacing: ComputedValueSerialization.pixels(style.wordSpacing)
     case .writingMode: style.writingMode.rawValue

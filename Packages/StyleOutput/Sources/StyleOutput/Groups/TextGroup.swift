@@ -18,6 +18,7 @@ struct TextGroup: Hashable, Sendable {
   var textCombineUpright = TextCombineUpright.none
   var textShadow: [Shadow] = []
   var textWrapMode = TextWrapMode.wrap
+  var textWrapStyle = TextWrapStyle.auto
   var visibility = Visibility.visible
   var whiteSpaceCollapse = WhiteSpaceCollapse.collapse
   var widows = 2
@@ -47,6 +48,7 @@ struct TextGroup: Hashable, Sendable {
       of: .textCombineUpright, default: textCombineUpright)
     textShadow = try container.value(of: .textShadow, default: textShadow)
     textWrapMode = try container.value(of: .textWrapMode, default: textWrapMode)
+    textWrapStyle = try container.value(of: .textWrapStyle, default: textWrapStyle)
     visibility = try container.value(of: .visibility, default: visibility)
     whiteSpaceCollapse = try container.value(of: .whiteSpaceCollapse, default: whiteSpaceCollapse)
     widows = try container.value(of: .widows, default: widows)
@@ -80,6 +82,7 @@ struct TextGroup: Hashable, Sendable {
       textCombineUpright, as: .textCombineUpright, unless: initial.textCombineUpright)
     try container.encode(textShadow, as: .textShadow, unless: initial.textShadow)
     try container.encode(textWrapMode, as: .textWrapMode, unless: initial.textWrapMode)
+    try container.encode(textWrapStyle, as: .textWrapStyle, unless: initial.textWrapStyle)
     try container.encode(visibility, as: .visibility, unless: initial.visibility)
     try container.encode(
       whiteSpaceCollapse,
@@ -197,6 +200,13 @@ extension ComputedStyle {
   public var textWrapMode: TextWrapMode {
     get { text.value.textWrapMode }
     set { text.value.textWrapMode = newValue }
+  }
+
+  /// `text-wrap-style`, the other half of `text-wrap`. Initial value: `auto`. Nothing
+  /// balances lines yet.
+  public var textWrapStyle: TextWrapStyle {
+    get { text.value.textWrapStyle }
+    set { text.value.textWrapStyle = newValue }
   }
 
   /// `visibility`. Initial value: `visible`.

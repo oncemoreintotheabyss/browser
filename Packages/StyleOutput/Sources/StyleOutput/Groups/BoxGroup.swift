@@ -19,6 +19,7 @@ struct BoxGroup: Hashable, Sendable {
   var scale = Scale.none
   var transform: [TransformFunction] = []
   var verticalAlign = VerticalAlign.baseline
+  var whiteSpaceTrim = WhiteSpaceTrim.none
   var zIndex = ZIndex.auto
 
   init() {}
@@ -42,6 +43,7 @@ struct BoxGroup: Hashable, Sendable {
     scale = try container.value(of: .scale, default: scale)
     transform = try container.value(of: .transform, default: transform)
     verticalAlign = try container.value(of: .verticalAlign, default: verticalAlign)
+    whiteSpaceTrim = try container.value(of: .whiteSpaceTrim, default: whiteSpaceTrim)
     zIndex = try container.value(of: .zIndex, default: zIndex)
   }
 
@@ -66,6 +68,7 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(scale, as: .scale, unless: initial.scale)
     try container.encode(transform, as: .transform, unless: initial.transform)
     try container.encode(verticalAlign, as: .verticalAlign, unless: initial.verticalAlign)
+    try container.encode(whiteSpaceTrim, as: .whiteSpaceTrim, unless: initial.whiteSpaceTrim)
     try container.encode(zIndex, as: .zIndex, unless: initial.zIndex)
   }
 }
@@ -183,6 +186,13 @@ extension ComputedStyle {
   public var verticalAlign: VerticalAlign {
     get { box.value.verticalAlign }
     set { box.value.verticalAlign = newValue }
+  }
+
+  /// `white-space-trim`, the third longhand of `white-space`. Initial value: `none`. Nothing
+  /// trims white space yet.
+  public var whiteSpaceTrim: WhiteSpaceTrim {
+    get { box.value.whiteSpaceTrim }
+    set { box.value.whiteSpaceTrim = newValue }
   }
 
   /// `z-index`. Initial value: `auto`.

@@ -13,6 +13,8 @@ extension StyleComputer {
     switch (property, value) {
     case (.contain, .contain(let containment)):
       style.update(\.contain, to: containment)
+    case (.whiteSpaceTrim, .whiteSpaceTrim(let trim)):
+      style.update(\.whiteSpaceTrim, to: trim)
     case (.display, .display(let display)):
       style.update(\.display, to: display)
     case (.listStyleType, .listStyleType(let type)):
@@ -76,9 +78,11 @@ extension StyleComputer {
     case .position: set(\.position, keyword, &style)
     case .textAlign: style.update(\.textAlign, to: textAlign(keyword))
     case .textWrapMode: set(\.textWrapMode, keyword, &style)
+    case .textWrapStyle: set(\.textWrapStyle, keyword, &style)
     case .verticalAlign: style.update(\.verticalAlign, to: Self.verticalAlign(keyword))
     case .visibility: set(\.visibility, keyword, &style)
     case .whiteSpaceCollapse: set(\.whiteSpaceCollapse, keyword, &style)
+    case .whiteSpaceTrim: style.update(\.whiteSpaceTrim, to: .none)
     case .wordBreak: set(\.wordBreak, keyword, &style)
     case .writingMode: set(\.writingMode, keyword, &style)
     case .zIndex: style.update(\.zIndex, to: .auto)

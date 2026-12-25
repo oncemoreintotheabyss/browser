@@ -1,0 +1,1 @@
+- Added white-space-trim and text-wrap-style to ComputedStyle and StyleProperty, as WhiteSpaceTrim and TextWrapStyle.

@@ -4,8 +4,8 @@ import StyleOutput
 ///
 /// `normal | pre | pre-wrap | pre-line | <'white-space-collapse'> ||
 /// <'text-wrap-mode'> || <'white-space-trim'>`, with the special keywords
-/// mapped by the section's table. `white-space-trim` is matched and
-/// dropped, since `StyleOutput` has no such property.
+/// mapped by the section's table and setting `white-space-trim` to `none`.
+/// A longhand left out is set to its initial value.
 enum WhiteSpaceShorthand {
   /// The section's table: each special keyword's `white-space-collapse`
   /// and `text-wrap-mode`.
@@ -17,15 +17,20 @@ enum WhiteSpaceShorthand {
   ]
 
   static let definition = PropertyDefinition(
-    longhands: [.physical(.whiteSpaceCollapse), .physical(.textWrapMode)]
+    longhands: [
+      .physical(.whiteSpaceCollapse), .physical(.textWrapMode), .physical(.whiteSpaceTrim),
+    ]
   ) { cursor in
     if let keyword = cursor.nextKeyword, let pair = specialKeywords[keyword] {
       _ = cursor.consume()
-      return [.specified(.keyword(pair.collapse)), .specified(.keyword(pair.wrap))]
+      return [
+        .specified(.keyword(pair.collapse)), .specified(.keyword(pair.wrap)),
+        .specified(.keyword("none")),
+      ]
     }
     var collapse: SpecifiedValue?
     var wrap: SpecifiedValue?
-    var trims = Set<String>()
+    var trim = WhiteSpaceTrim.none
     while !cursor.isAtEnd {
       if collapse == nil,
         let value = ValueGrammar.keyword(
@@ -36,17 +41,17 @@ enum WhiteSpaceShorthand {
         let value = ValueGrammar.keyword(&cursor, ValueGrammar.keywords(of: TextWrapMode.self))
       {
         wrap = value
-      } else if let trim = cursor.nextKeyword,
-        ["discard-after", "discard-before", "discard-inner"].contains(trim),
-        !trims.contains(trim)
-      {
-        _ = cursor.consume()
-        trims.insert(trim)
+      } else if WhiteSpaceTrimProperty.consumeKeyword(&cursor, into: &trim) {
+        continue
       } else {
         return nil
       }
     }
-    guard collapse != nil || wrap != nil || !trims.isEmpty else { return nil }
-    return [collapse, wrap].map { $0.map(DeclaredValue.specified) ?? .cssWide(.initial) }
+    guard collapse != nil || wrap != nil || !trim.isNone else { return nil }
+    return [
+      .specified(collapse ?? .keyword(WhiteSpaceCollapse.collapse.rawValue)),
+      .specified(wrap ?? .keyword(TextWrapMode.wrap.rawValue)),
+      .specified(WhiteSpaceTrimProperty.value(of: trim)),
+    ]
   }
 }

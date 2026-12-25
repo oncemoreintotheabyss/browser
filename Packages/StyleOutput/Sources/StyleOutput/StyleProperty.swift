@@ -116,6 +116,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case textShadow = "text-shadow"
   case textUnderlineOffset = "text-underline-offset"
   case textWrapMode = "text-wrap-mode"
+  case textWrapStyle = "text-wrap-style"
   case top
   case transform
   case transitionDelay = "transition-delay"
@@ -124,6 +125,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case verticalAlign = "vertical-align"
   case visibility
   case whiteSpaceCollapse = "white-space-collapse"
+  case whiteSpaceTrim = "white-space-trim"
   case widows
   case width
   case wordBreak = "word-break"
@@ -160,6 +162,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .textCombineUpright,
       .textShadow,
       .textWrapMode,
+      .textWrapStyle,
       .visibility,
       .whiteSpaceCollapse,
       .widows,
@@ -214,6 +217,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .transform,
       .transitionDelay, .transitionDuration, .transitionTimingFunction,
       .verticalAlign,
+      .whiteSpaceTrim,
       .width,
       .zIndex:
       false

@@ -180,32 +180,42 @@ background: 12
 white-space: pre
   white-space-collapse: preserve
   text-wrap-mode: nowrap
+  white-space-trim: none
 white-space: pre-wrap
   white-space-collapse: preserve
   text-wrap-mode: wrap
+  white-space-trim: none
 white-space: pre-line
   white-space-collapse: preserve-breaks
   text-wrap-mode: wrap
+  white-space-trim: none
 white-space: normal
   white-space-collapse: collapse
   text-wrap-mode: wrap
+  white-space-trim: none
 white-space: nowrap
-  white-space-collapse: initial
+  white-space-collapse: collapse
   text-wrap-mode: nowrap
+  white-space-trim: none
 white-space: preserve nowrap
   white-space-collapse: preserve
   text-wrap-mode: nowrap
+  white-space-trim: none
 white-space: break-spaces
   white-space-collapse: break-spaces
-  text-wrap-mode: initial
+  text-wrap-mode: wrap
+  white-space-trim: none
 white-space: pre pre
   invalid
 text-wrap: nowrap
   text-wrap-mode: nowrap
+  text-wrap-style: auto
 text-wrap: balance
-  text-wrap-mode: initial
+  text-wrap-mode: wrap
+  text-wrap-style: balance
 text-wrap: wrap pretty
   text-wrap-mode: wrap
+  text-wrap-style: pretty
 all: initial
   align-content: initial
   align-items: initial
@@ -317,6 +327,7 @@ all: initial
   text-shadow: initial
   text-underline-offset: initial
   text-wrap-mode: initial
+  text-wrap-style: initial
   top: initial
   transform: initial
   transition-delay: initial
@@ -325,6 +336,7 @@ all: initial
   vertical-align: initial
   visibility: initial
   white-space-collapse: initial
+  white-space-trim: initial
   widows: initial
   width: initial
   word-break: initial

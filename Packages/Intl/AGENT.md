@@ -22,6 +22,7 @@ What exists:
 - The currency style in standard notation: ISO 4217's minor units (`currencyDigits(_:)`), each locale's standard and accounting currency patterns, currency spacing, and unit patterns (`LocaleCurrencyFormat`), and its currency symbols, narrow symbols, and names (`CurrencyNames`).
 
 - CompareStrings for Intl.Collator (`Collator`), over Foundation's locale-aware comparison, with the collator's locale data.
+- CreatePartsFromList for Intl.ListFormat (`ListFormat`), over CLDR's list patterns.
 
 Not yet: the unit style, the other notations, ranges, and the other formatters.
 
@@ -38,6 +39,7 @@ The files are committed; run the script only to move to another CLDR version.
 Its fields are split at ASCII spaces, so the script stops if a symbol or pattern has one; CLDR's spaces inside them are no-break spaces.
 `currency-formats.txt` holds the currency patterns the same way.
 `currency-symbols.txt`, `currency-names.txt`, and `currency-unit-patterns.txt` hold one field per line, its value the rest of the line, spaces and all, keeping only the lines the lookup needs.
+`list-patterns.txt` holds each locale's list patterns the same way, keyed by the type and style (`or-short`) and the field (`start`, `middle`, `end`, `2`); `ListPatternData.standard` reads it once.
 `currency-digits.txt` comes from ISO 4217's list one, which is not versioned; its header names the list's date.
 
 ## Contract
@@ -67,6 +69,8 @@ Its fields are split at ASCII spaces, so the script stops if a symbol or pattern
   `LocaleCurrencyFormat.of(locale:numberingSystem:)` falls back as `LocaleNumberFormat.of` does; `CurrencyNames` takes an uppercase code and falls back to the code.
 - `Collator(_:)` takes `CollatorOptions` (data locale without extensions, `CollatorUsage`, `CollatorSensitivity`, `ignorePunctuation`, `numeric`, `CollatorCaseFirst`, and a collation type or `default`), each enum's raw values the option's; `compare(_:_:)` is CompareStrings, returning -1, 0, or 1.
   `Collator.availableLocales` is the system's; `Collator.localeData(locale:key:)` is [[SortLocaleData]] and [[SearchLocaleData]] for `co`, `kf`, and `kn`, and `ignoresPunctuationByDefault(locale:)` the locale's `ignorePunctuation` default.
+- `ListFormat(locale:type:style:)` takes a data locale without extensions, a `ListFormatType`, and a `ListFormatStyle`, each enum's raw values the option's; `parts(of:)` is CreatePartsFromList, giving `ListFormatPart`s whose `type` raw values are `formatToParts`'s.
+  Its patterns fall back as `LocaleFallback` does, to CLDR root's.
 
 ## Conformance
 

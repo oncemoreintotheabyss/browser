@@ -48,6 +48,10 @@
 #   These three keep only the lines a lookup needs: one that walks the
 #   locale's prefixes and then "und", and falls back as currency_fallback
 #   and currency_unit_pattern_lines say.
+# - list-patterns.txt: each locale's listPatterns.json, "locale kind field
+#   pattern", the kind a type and style such as "or-short" and the field
+#   "start", "middle", "end", or "2", keeping only the lines a lookup that
+#   walks the locale's prefixes and then "und" needs.
 # - currency-digits.txt: ISO 4217's list one, "code minorUnits", for each
 #   code with a number of minor units.
 #
@@ -456,6 +460,40 @@ def keep_unit_patterns(lines, locale, system, formats)
   end
 end
 
+LIST_PATTERN_FIELDS = %w[start middle end 2].freeze
+
+# Each available locale's listPatterns.json, keyed by its subtags.
+def list_patterns_by_locale
+  locales = fetch('cldr-core/availableLocales.json').dig('availableLocales', 'full')
+  locales.to_h do |locale|
+    patterns = fetch("cldr-misc-full/main/#{locale}/listPatterns.json")
+    [subtags(locale), patterns.dig('main', locale, 'listPatterns')]
+  end
+end
+
+# "en standard-short end {0}, & {1}": each list pattern of each type and
+# style ("standard", "or", or "unit", with "-short" or "-narrow" for those
+# styles), keeping only the lines a lookup needs.
+def list_pattern_lines(patterns)
+  lines = {}
+  by_depth(patterns.keys).each do |locale|
+    patterns[locale].each do |key, fields|
+      keep_list_patterns(lines, locale, key.delete_prefix('listPattern-type-'), fields)
+    end
+  end
+  lines.map { |key, value| "#{key} #{value}" }
+end
+
+# Adds a locale's lines for the patterns of a list kind that a lookup would
+# not already find.
+def keep_list_patterns(lines, locale, kind, fields)
+  LIST_PATTERN_FIELDS.each do |field|
+    pattern = fields.fetch(field)
+    abort "A list pattern of #{locale} has a line break: #{pattern}" if pattern.include?("\n")
+    lines["#{locale} #{kind} #{field}"] = pattern unless kept_value(lines, locale, kind, field) == pattern
+  end
+end
+
 aliases = fetch('cldr-core/supplemental/aliases.json').dig('supplemental', 'metadata', 'alias')
 {
   'language-aliases.txt'    => 'languageAlias',
@@ -490,6 +528,7 @@ write('currency-unit-patterns.txt', 'numbers.json', currency_unit_pattern_lines(
 currencies = currencies_by_locale
 write('currency-symbols.txt', 'currencies.json', currency_field_lines(currencies, CURRENCY_SYMBOL_FIELDS))
 write('currency-names.txt', 'currencies.json', currency_field_lines(currencies, CURRENCY_NAME_FIELDS))
+write('list-patterns.txt', 'listPatterns.json', list_pattern_lines(list_patterns_by_locale))
 
 currency_list = REXML::Document.new(fetch_body(ISO_4217_URL))
 published = currency_list.root.attributes['Pblshd']

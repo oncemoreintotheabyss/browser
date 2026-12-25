@@ -1,0 +1,1 @@
+- Added ListFormat: CreatePartsFromList over CLDR's list patterns, generated into list-patterns.txt.

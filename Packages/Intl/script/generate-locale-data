@@ -52,6 +52,11 @@
 #   pattern", the kind a type and style such as "or-short" and the field
 #   "start", "middle", "end", or "2", keeping only the lines a lookup that
 #   walks the locale's prefixes and then "und" needs.
+# - relative-time-patterns.txt: each locale's dateFields.json, "locale kind
+#   field pattern", the kind a unit and style such as "day-short", and the
+#   field a numeric value with a phrase of its own ("-1") or a direction and
+#   plural category ("past-one"), keeping only the lines a lookup that walks
+#   the locale's prefixes and then "und" needs.
 # - currency-digits.txt: ISO 4217's list one, "code minorUnits", for each
 #   code with a number of minor units.
 #
@@ -494,6 +499,49 @@ def keep_list_patterns(lines, locale, kind, fields)
   end
 end
 
+RELATIVE_TIME_UNITS = %w[second minute hour day week month quarter year].freeze
+RELATIVE_TIME_KINDS = RELATIVE_TIME_UNITS.flat_map { [it, "#{it}-short", "#{it}-narrow"] }.freeze
+
+# Each available locale's dateFields.json fields of the relative time units,
+# keyed by its subtags.
+def date_fields_by_locale
+  locales = fetch('cldr-core/availableLocales.json').dig('availableLocales', 'full')
+  locales.to_h do |locale|
+    fields = fetch("cldr-dates-full/main/#{locale}/dateFields.json").dig('main', locale, 'dates', 'fields')
+    [subtags(locale), fields.slice(*RELATIVE_TIME_KINDS)]
+  end
+end
+
+# A unit's patterns as "field pattern": "-1 yesterday" for each numeric
+# value with a phrase of its own, and "future-one in {0} day" for each plural
+# category of the future and the past.
+def relative_time_fields(entry)
+  phrases = entry.filter_map do |key, value|
+    offset = key[/\Arelative-type-(-?\d+)\z/, 1]
+    [offset, value] if offset
+  end
+  patterns = %w[future past].flat_map do |direction|
+    entry.fetch("relativeTime-type-#{direction}").map do |key, value|
+      ["#{direction}-#{key.delete_prefix('relativeTimePattern-count-')}", value]
+    end
+  end
+  phrases + patterns
+end
+
+# "en day-short future-one in {0} day" or "en day -1 yesterday", keeping
+# only the lines a lookup needs.
+def relative_time_lines(fields)
+  lines = {}
+  by_depth(fields.keys).each do |locale|
+    fields[locale].each do |kind, entry|
+      relative_time_fields(entry).each do |field, pattern|
+        lines["#{locale} #{kind} #{field}"] = pattern unless kept_value(lines, locale, kind, field) == pattern
+      end
+    end
+  end
+  lines.map { |key, value| "#{key} #{value}" }
+end
+
 aliases = fetch('cldr-core/supplemental/aliases.json').dig('supplemental', 'metadata', 'alias')
 {
   'language-aliases.txt'    => 'languageAlias',
@@ -529,6 +577,7 @@ currencies = currencies_by_locale
 write('currency-symbols.txt', 'currencies.json', currency_field_lines(currencies, CURRENCY_SYMBOL_FIELDS))
 write('currency-names.txt', 'currencies.json', currency_field_lines(currencies, CURRENCY_NAME_FIELDS))
 write('list-patterns.txt', 'listPatterns.json', list_pattern_lines(list_patterns_by_locale))
+write('relative-time-patterns.txt', 'dateFields.json', relative_time_lines(date_fields_by_locale))
 
 currency_list = REXML::Document.new(fetch_body(ISO_4217_URL))
 published = currency_list.root.attributes['Pblshd']

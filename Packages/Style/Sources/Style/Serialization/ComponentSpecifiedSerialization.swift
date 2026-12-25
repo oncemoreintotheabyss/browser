@@ -54,6 +54,7 @@ public enum ComponentSpecifiedSerialization {
       CounterSpecifiedSerialization.value(of: components, defaultValue: 0)
     case "object-position": BackgroundSpecifiedSerialization.value(of: name, components)
     case "text-decoration-line": TextDecorationSpecifiedSerialization.line(components)
+    case "vertical-align": VerticalAlignSpecifiedSerialization.value(of: components)
     default: nil
     }
   }

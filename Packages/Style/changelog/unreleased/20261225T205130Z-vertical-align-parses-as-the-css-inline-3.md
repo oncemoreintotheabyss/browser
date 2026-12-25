@@ -1,0 +1,1 @@
+- vertical-align parses as the CSS Inline 3 shorthand (a baseline source, an alignment, and a shift) and element.style writes it canonically; its value maps onto CSS 2's until the longhands are in StyleOutput.

@@ -118,6 +118,14 @@ struct ComponentSpecifiedSerializationTests {
         ]) == "1px 1px 1px 2% / 1px 2%")
   }
 
+  @Test func verticalAlignIsSourceThenAlignmentThenShift() {
+    #expect(serialized("vertical-align: 0") == ["baseline"])
+    #expect(serialized("vertical-align: 0px baseline") == ["baseline"])
+    #expect(serialized("vertical-align: last baseline sub") == ["last sub"])
+    #expect(serialized("vertical-align: text-top FIRST 10%") == ["first text-top 10%"])
+    #expect(serialized("vertical-align: calc(20% - 10px)") == ["calc(20% - 10px)"])
+  }
+
   @Test func aValueWithAFunctionThisCannotWriteHasNoSerialization() {
     #expect(serialized("width: fit-content(10%)") == nil)
   }

@@ -44,13 +44,9 @@ enum BoxProperties {
   static let position = PropertyDefinition.keyword(
     .position, ValueGrammar.keywords(of: Position.self))
 
-  /// CSS 2, section 10.8.1: a keyword, a `<percentage>`, or a `<length>`.
-  static let verticalAlign = PropertyDefinition.longhand(.verticalAlign) { cursor in
-    ValueGrammar.keyword(
-      &cursor,
-      ["baseline", "bottom", "middle", "sub", "super", "text-bottom", "text-top", "top"]
-    ) ?? ValueGrammar.lengthPercentage(&cursor)
-  }
+  /// CSS Inline 3, section 4.2, as `VerticalAlignGrammar` reads it.
+  static let verticalAlign = PropertyDefinition.longhand(
+    .verticalAlign, VerticalAlignGrammar.value)
 
   /// CSS Display 3, section 4.
   static let visibility = PropertyDefinition.keyword(

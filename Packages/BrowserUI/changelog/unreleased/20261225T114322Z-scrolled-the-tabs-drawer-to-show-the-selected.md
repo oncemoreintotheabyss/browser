@@ -1,0 +1,1 @@
+- Scrolled the tabs drawer to show the selected tab, as when switching with the keyboard.

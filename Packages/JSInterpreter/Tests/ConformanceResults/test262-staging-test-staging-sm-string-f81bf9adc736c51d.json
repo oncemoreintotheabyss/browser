@@ -2,7 +2,7 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 2,
+  "expectedFailures" : 0,
   "name" : "test262 staging",
   "package" : "JSInterpreter",
   "passing" : 94,

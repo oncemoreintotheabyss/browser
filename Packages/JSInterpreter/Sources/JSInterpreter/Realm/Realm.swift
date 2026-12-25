@@ -61,11 +61,15 @@ enum Intrinsic: Hashable {
   case generatorFunctionPrototype
   case intlCollatorPrototype
   case intlDateTimeFormatPrototype
+  case intlDisplayNamesPrototype
   case intlListFormatPrototype
   case intlLocalePrototype
   case intlNumberFormatPrototype
   case intlPluralRulesPrototype
   case intlRelativeTimeFormatPrototype
+  case intlSegmentIteratorPrototype
+  case intlSegmenterPrototype
+  case intlSegmentsPrototype
   case iteratorHelperPrototype
   case mapIteratorPrototype
   case mapPrototype

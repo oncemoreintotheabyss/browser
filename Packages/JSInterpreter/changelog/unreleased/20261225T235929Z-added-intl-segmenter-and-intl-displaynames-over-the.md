@@ -1,0 +1,1 @@
+- Added Intl.Segmenter and Intl.DisplayNames over the Intl package.

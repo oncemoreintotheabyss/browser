@@ -63,6 +63,8 @@ What exists:
   It formats Temporal objects too, each kind by its own format worked out from the components the options asked for (`DateTimeFormatTemporalKind`), a plain object's wall-clock time written in UTC, and Temporal's `toLocaleString` methods go through it (`TemporalLocaleStrings.swift`).
   `formatRange` is #2728, and the legacy constructor and time zone edge cases are #3183.
   `Intl.ListFormat` with every option of the constructor, `format`, `formatToParts`, `resolvedOptions`, and `supportedLocalesOf`, over the Intl package's `ListFormat`.
+  `Intl.Segmenter` with `segment`, its Segments objects (`containing` and the Segment Iterator), `resolvedOptions`, and `supportedLocalesOf`, over the Intl package's `Segmenter`; a Segments object finds every segment once, when it is made, and keeps them in its slots.
+  `Intl.DisplayNames` with every option of the constructor, `of`, `resolvedOptions`, and `supportedLocalesOf`, over the Intl package's `DisplayNames`.
   `Intl.RelativeTimeFormat` with every option of the constructor, `format`, `formatToParts`, `resolvedOptions`, and `supportedLocalesOf`, over the Intl package's `RelativeTimeFormat`.
   `Intl.PluralRules` with SetNumberFormatDigitOptions (`NumberFormatDigitOptions.swift`, for NumberFormat to share), `select`, `selectRange`, `resolvedOptions`, and `supportedLocalesOf`, over the Intl package's plural rules and FormatNumericToString.
   `Intl.NumberFormat` with every option of the constructor, `format` (its bound function), `formatToParts`, `resolvedOptions`, and `supportedLocalesOf`, over the Intl package's PartitionNumberPattern, and Number's and BigInt's `toLocaleString` through it; Array's and TypedArray's `toLocaleString` pass their locales and options to each element's.

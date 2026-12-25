@@ -69,6 +69,18 @@ import Testing
     #expect(evaluate(source) == expected)
   }
 
+  @Test(arguments: [
+    ("{ style: 'unit', unit: 'kilometer-per-hour' }", "format(50)", "50 km/h"),
+    ("{ style: 'unit', unit: 'megabyte', unitDisplay: 'long' }", "format(2)", "2 megabytes"),
+    ("{ notation: 'compact' }", "format(1234)", "1.2K"),
+    ("{ notation: 'compact', compactDisplay: 'long' }", "format(5e6)", "5 million"),
+    ("{ notation: 'scientific' }", "format(12345)", "1.235E4"),
+    ("{ notation: 'engineering' }", "format(12345)", "12.345E3"),
+  ])
+  func unitStyleAndNotations(_ options: String, _ use: String, _ expected: String) {
+    #expect(evaluate("new Intl.NumberFormat('en', \(options)).\(use)") == expected)
+  }
+
   @Test func toLocaleStringWritesTheCurrencyStyle() {
     let source = "(5).toLocaleString('de', { style: 'currency', currency: 'EUR' })"
     #expect(evaluate(source) == "5,00\u{A0}€")

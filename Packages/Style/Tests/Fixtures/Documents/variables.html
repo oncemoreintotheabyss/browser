@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html>
 <head>
-<!-- var() fallbacks: CSS Values 5, section 8.2. A fallback that is one {}-block, with white space around it, stands for the block's contents, so that it can hold a comma. Each element's title says what its computed values must be. -->
+<!-- Custom properties and var(): CSS Variables 1, section 2, and CSS Values 5, section 8.2. A fallback that is one {}-block, with white space around it, stands for the block's contents, so that it can hold a comma. `--` alone is reserved and not a custom property. Each element's title says what its computed values must be. -->
 <style>
 #braces { color: var(--missing, {rgb(1, 2, 3)}); }
 #spaced { color: var(--missing, { rgb(4, 5, 6) } ); }
 #family { font-family: var(--missing, {Arial, sans-serif}); }
 #plain { margin-left: var(--missing, 7px); }
+#custom { --blank: ; --: reserved; }
 </style>
 </head>
 <body>
@@ -14,5 +15,6 @@
 <div id="spaced" title="color rgb(4, 5, 6)"></div>
 <div id="family" title="font-family Arial, sans-serif"></div>
 <div id="plain" title="margin-left 7px"></div>
+<div id="custom" title="--blank empty, which reads as one space; no -- property"></div>
 </body>
 </html>

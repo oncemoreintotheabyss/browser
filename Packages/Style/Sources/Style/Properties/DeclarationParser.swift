@@ -12,7 +12,8 @@ public enum DeclarationParser {
   /// declaration is invalid. The `!important` flag is the caller's to keep.
   public static func parse(_ declaration: CSSDeclaration) -> [PropertyDeclaration] {
     if declaration.name.hasPrefix("--") {
-      return [customProperty(declaration)]
+      // `--` alone is reserved, not a custom property name (CSS Variables 1, section 2).
+      return declaration.name == "--" ? [] : [customProperty(declaration)]
     }
     let name = declaration.name.lowercased()
     if name == "all" {

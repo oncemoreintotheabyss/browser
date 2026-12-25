@@ -23,6 +23,15 @@ struct CustomPropertyValueTests {
   }
 
   @Test
+  func anEmptyPropertyReadsAsASpaceAndDoubleDashIsNoProperty() throws {
+    let (dom, styled) = try DocumentFixtureTests.style("Documents/variables.html")
+    let custom = try #require(
+      styled.nodes.first { dom.attribute(localName: "id", namespace: nil, of: $0) == "custom" })
+    #expect(styled.customPropertyValue("--blank", of: custom) == " ")
+    #expect(styled.customPropertyValue("--", of: custom) == nil)
+  }
+
+  @Test
   func anElementInheritsAndOverridesCustomProperties() throws {
     let (dom, styled) = try DocumentFixtureTests.style("Documents/cascade.html")
     let inherited = try #require(

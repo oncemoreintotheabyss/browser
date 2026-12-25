@@ -1,0 +1,1 @@
+- An empty custom property reads as one space, and -- alone is no custom property.

@@ -1,0 +1,1 @@
+- Added Segmenter, Intl.Segmenter's grapheme, word, and sentence segmentation.

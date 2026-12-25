@@ -1,0 +1,1 @@
+- Added baseURLs to TestharnessPage's runs, for the document base URLs the engine resolves URLs against.

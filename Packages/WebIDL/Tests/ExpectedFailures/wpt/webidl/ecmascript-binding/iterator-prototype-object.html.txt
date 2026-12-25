@@ -1,0 +1,4 @@
+Has %IteratorPrototype% as prototype
+Is specific to an interface
+next() exists and is writable, enumerable, and configurable
+next() throws TypeError when called on ineligible receiver

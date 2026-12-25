@@ -1,0 +1,1 @@
+- Ran web-platform-tests' webidl pages in JavaScriptCore with its DOM bindings, in a WebIDLConformanceTests target.

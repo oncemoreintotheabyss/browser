@@ -1,0 +1,1 @@
+APIs without [AllowShared] do not accept SharedArrayBuffer-backed views with pre-existing wrapper

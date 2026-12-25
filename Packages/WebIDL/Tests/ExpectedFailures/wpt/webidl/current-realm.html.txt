@@ -1,0 +1,32 @@
+FontFace's load()
+NamedNodeMap getNamedItem
+NamedNodeMap getNamedItemNS
+NamedNodeMap item
+Request
+Response
+cloneContents
+cloneRange
+createAttribute
+createAttributeNS
+createComment
+createDocument
+createDocumentFragment
+createDocumentType
+createElement
+createElementNS
+createEvent
+createHTMLDocument
+createImageData
+createNodeIterator
+createProcessingInstruction
+createRange
+createTextNode
+createTreeWalker
+extractContents
+getContext 2d
+getElementsByClassName
+getElementsByTagName
+getElementsByTagNameNS
+getImageData
+querySelectorAll
+splitText

@@ -26,7 +26,7 @@ Each validation rule in `Sources/WebIDL/Validation/` quotes the sentence of the 
 - `Lexer` and `Token` are public for tools that want the tokens.
 
 It consumes nothing from other packages.
-Its tests use `WPTSubtests` to count web-platform-tests' subtests.
+Its tests use `WPTSubtests` to count web-platform-tests' subtests, and its conformance tests (`WebIDLConformanceTests`) run pages through `WPTTestharness` in `JavaScriptCoreEngine` (test-only dependencies).
 
 ## Conformance
 
@@ -38,8 +38,9 @@ Its tests use `WPTSubtests` to count web-platform-tests' subtests.
   `WPTInterfacesValidationTests` merges and validates all of them together, as a browser would see them; every error found is listed, one per line, in `Validate/wpt/interfaces.txt` (kept apart with `keepingLists(under:)`, and not reported, since only the errors are known).
   Errors rather than files are listed so that one known error in `html.idl` cannot hide a new one.
 - web-platform-tests' `webidl/`, at the same commit: the ECMAScript binding rules (exceptions, conversions, legacy extended attributes).
-  Its tests need generated bindings (#444) and a script engine, so `WPTWebIDLNotRunYetTests` skips every subtest `WPTSubtestCases` finds, in the "wpt webidl" row.
-  Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTWebIDLNotRunYetTests.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
+  `WPTWebIDLPageTests` runs every page whole through `WPTTestharness`, in JavaScriptCore with its hand-written DOM bindings, judged by upstream's `testharness.js`, in the "wpt webidl" row (#950); the generated bindings (#444) will be measured the same way.
+  Nothing is served and the page has no URL parser, selector engine, or style, so subtests that need them, and cross-realm and worklet pages, are expected failures; a subtest the page does not register is skipped.
+  Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTWebIDLPageTests.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
   `common/` and `resources/` are fetched so the counter can load their helpers.
 - [webidl2.js](https://github.com/w3c/webidl2.js) (MIT licensed) at `f4ceaded`, its `test/syntax` and `test/invalid` folders.
   `WebIDL2CorpusTests` checks that each file in `test/syntax/idl` parses (`webidl2.js/test/syntax/idl.txt` lists the ones that do not), and that parsing and validating each file in `test/invalid/idl` gives an error on the line webidl2.js's baseline names (`webidl2.js/test/invalid/idl.txt` would list the ones that do not).

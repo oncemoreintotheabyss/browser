@@ -1,0 +1,5 @@
+Must be a function according to typeof
+Must have an own length property with value zero and the correct descriptors
+Must have an own name property equal to the interface name and with the correct descriptors
+Must have the correct [[Prototype]]
+instanceof must throw but only when we don't bail out early

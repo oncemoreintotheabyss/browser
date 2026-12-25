@@ -1,0 +1,14 @@
+Object attribute setter called with undefined should behave in the same way as no arguments
+Object attribute setter should treat no arguments as undefined
+String attribute setter called with string should just work
+String attribute setter called with undefined should behave in the same way as no arguments
+String attribute setter should throw if this value is invalid
+String attribute setter should treat no arguments as undefined
+[LegacyLenientSetter] setter called with undefined should behave in the same way as no arguments
+[LegacyLenientSetter] setter should treat no arguments as undefined
+[LegacyLenientThis] setter should not throw even if this value is invalid, regardless of the arguments count
+[PutForward] setter called with undefined should behave in the same way as no arguments
+[PutForward] setter should treat no arguments as undefined
+[Replaceable] setter called with other value should just work
+[Replaceable] setter called with undefined should behave in the same way as no arguments
+[Replaceable] setter should treat no arguments as undefined

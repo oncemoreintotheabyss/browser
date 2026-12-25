@@ -1,0 +1,11 @@
+Does not throw when setter of [PutForwards] attribute returns false
+Exception propagation from getter of [PutForwards] attribute
+Exception propagation from setter of [PutForwards] target attribute
+Overriding getter of [PutForwards] attribute
+Overriding setter of [PutForwards] target attribute
+Overriding target of [PutForwards] attribute
+Setting a.relList to noreferrer is reflected in rel
+Setting area.relList to noreferrer is reflected in rel
+Setting form.relList to noreferrer is reflected in rel
+Setting link.relList to stylesheet is reflected in rel
+TypeError when getter of [PutForwards] attribute returns non-object

@@ -1,0 +1,2 @@
+Direct [[Set]] preserves [[Enumerable]]: false property attribute
+Prototype chain [[Set]] creates property on receiver

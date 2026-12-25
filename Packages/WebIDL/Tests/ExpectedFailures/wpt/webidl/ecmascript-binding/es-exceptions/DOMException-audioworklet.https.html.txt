@@ -1,0 +1,6 @@
+(harness)
+A DOMException can be posted to AudioWorkletGlobalScope
+A DOMException created in AudioWorkletGlobalScope can be posted to the window
+A QuotaExceededError can be posted to AudioWorkletGlobalScope
+A QuotaExceededError created in AudioWorkletGlobalScope can be posted to the window
+DOMException and QuotaExceededError are exposed in AudioWorkletGlobalScope

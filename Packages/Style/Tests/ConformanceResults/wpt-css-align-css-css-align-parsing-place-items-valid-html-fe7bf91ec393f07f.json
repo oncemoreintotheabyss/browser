@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 5,
+  "expectedFailures" : 0,
   "name" : "wpt css-align",
   "package" : "Style",
-  "passing" : 19,
+  "passing" : 24,
   "path" : "css/css-align/parsing/place-items-valid.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

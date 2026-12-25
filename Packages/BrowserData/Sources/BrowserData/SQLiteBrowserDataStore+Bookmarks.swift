@@ -1,27 +1,45 @@
 public import Foundation
 
 extension SQLiteBrowserDataStore: BookmarkStore {
-  private static let itemColumns = "id, folder_id, url, title"
+  private static let itemColumns = "id, folder_id, url, title, type, added_at"
 
   public func bookmarkTree() throws -> [BookmarkNode] {
     let items = try connection.query(
-      "SELECT \(Self.itemColumns) FROM bookmark_items ORDER BY position"
+      "SELECT \(Self.itemColumns) FROM bookmark_items WHERE type = ? ORDER BY position",
+      [Self.value(.bookmark)]
     )
     return BookmarkNode.tree(of: items.compactMap(bookmarkItem(from:)))
   }
 
   public func bookmarkItems(in folderID: BookmarkItem.ID?) throws -> [BookmarkItem] {
     try connection.query(
-      "SELECT \(Self.itemColumns) FROM bookmark_items WHERE folder_id IS ? ORDER BY position",
-      [Self.value(folderID)]
+      """
+      SELECT \(Self.itemColumns) FROM bookmark_items
+      WHERE folder_id IS ? AND type = ? ORDER BY position
+      """,
+      [Self.value(folderID), Self.value(.bookmark)]
     )
     .compactMap(bookmarkItem(from:))
   }
 
-  public func bookmarks(for url: URL) throws -> [BookmarkItem] {
+  public func bookmarks(of type: BookmarkType) throws -> [BookmarkItem] {
     try connection.query(
-      "SELECT \(Self.itemColumns) FROM bookmark_items WHERE url = ?",
-      [SQLiteValue(url)]
+      """
+      SELECT \(Self.itemColumns) FROM bookmark_items
+      WHERE url IS NOT NULL AND type = ? ORDER BY added_at DESC, id
+      """,
+      [Self.value(type)]
+    )
+    .compactMap(bookmarkItem(from:))
+  }
+
+  public func bookmarks(for url: URL, type: BookmarkType) throws -> [BookmarkItem] {
+    try connection.query(
+      """
+      SELECT \(Self.itemColumns) FROM bookmark_items
+      WHERE url = ? AND type = ? ORDER BY added_at DESC, id
+      """,
+      [SQLiteValue(url), Self.value(type)]
     )
     .compactMap(bookmarkItem(from:))
   }
@@ -34,10 +52,11 @@ extension SQLiteBrowserDataStore: BookmarkStore {
     return try connection.query(
       #"""
       SELECT \#(Self.itemColumns) FROM bookmark_items
-      WHERE url IS NOT NULL AND (title LIKE ? ESCAPE '\' OR url LIKE ? ESCAPE '\')
+      WHERE url IS NOT NULL AND type = ?
+        AND (title LIKE ? ESCAPE '\' OR url LIKE ? ESCAPE '\')
       ORDER BY lower(title), id LIMIT ?
       """#,
-      [pattern, pattern, SQLiteValue(limit)]
+      [Self.value(.bookmark), pattern, pattern, SQLiteValue(limit)]
     )
     .compactMap(bookmarkItem(from:))
   }
@@ -46,15 +65,31 @@ extension SQLiteBrowserDataStore: BookmarkStore {
   public func addBookmark(url: URL, title: String, in folderID: BookmarkItem.ID?, at index: Int?)
     throws -> BookmarkItem
   {
-    try add(
-      BookmarkItem(id: UUID(), kind: .bookmark(url), title: title, folderID: folderID), at: index)
+    let item = BookmarkItem(
+      id: UUID(), kind: .bookmark(url), title: title, folderID: folderID, addedAt: .now)
+    return try add(item, at: index)
+  }
+
+  @discardableResult
+  public func addBookmark(url: URL, title: String, type: BookmarkType, addedAt: Date)
+    throws -> BookmarkItem
+  {
+    let item = BookmarkItem(
+      id: UUID(), kind: .bookmark(url), type: type, title: title, folderID: nil, addedAt: addedAt)
+    if type == .bookmark { return try add(item, at: nil) }
+    if let existing = try bookmarks(for: url, type: type).first { return existing }
+
+    try insertRow(of: item)
+    return try existingBookmarkItem(id: item.id)
   }
 
   @discardableResult
   public func addBookmarkFolder(title: String, in folderID: BookmarkItem.ID?, at index: Int?)
     throws -> BookmarkItem
   {
-    try add(BookmarkItem(id: UUID(), kind: .folder, title: title, folderID: folderID), at: index)
+    let item = BookmarkItem(
+      id: UUID(), kind: .folder, title: title, folderID: folderID, addedAt: .now)
+    return try add(item, at: index)
   }
 
   public func moveBookmarkItem(id: BookmarkItem.ID, to folderID: BookmarkItem.ID?, at index: Int?)
@@ -62,6 +97,8 @@ extension SQLiteBrowserDataStore: BookmarkStore {
   {
     try connection.transaction {
       let item = try existingBookmarkItem(id: id)
+      guard item.type == .bookmark else { throw BrowserDataError.notKeptInFolders(id) }
+
       try checkFolder(folderID)
       if item.isFolder, try isFolder(folderID, inside: id) {
         throw BrowserDataError.folderMovedIntoItself(id)
@@ -95,19 +132,32 @@ extension SQLiteBrowserDataStore: BookmarkStore {
     id.map { .text($0.uuidString) } ?? .null
   }
 
+  private static func value(_ type: BookmarkType) -> SQLiteValue {
+    .text(type.rawValue)
+  }
+
+  /// Adds an item to the tree, and returns it as read back, so that its date
+  /// is as exact as the database keeps it.
   private func add(_ item: BookmarkItem, at index: Int?) throws -> BookmarkItem {
     try connection.transaction {
       try checkFolder(item.folderID)
-      try connection.execute(
-        "INSERT INTO bookmark_items (id, folder_id, url, title, position) VALUES (?, ?, ?, ?, 0)",
-        [
-          Self.value(item.id), Self.value(item.folderID), item.url.map(SQLiteValue.init) ?? .null,
-          .text(item.title),
-        ]
-      )
+      try insertRow(of: item)
       try insert(item.id, into: item.folderID, at: index)
-      return item
+      return try existingBookmarkItem(id: item.id)
     }
+  }
+
+  private func insertRow(of item: BookmarkItem) throws {
+    try connection.execute(
+      """
+      INSERT INTO bookmark_items (id, folder_id, url, title, type, added_at, position)
+      VALUES (?, ?, ?, ?, ?, ?, 0)
+      """,
+      [
+        Self.value(item.id), Self.value(item.folderID), item.url.map(SQLiteValue.init) ?? .null,
+        .text(item.title), Self.value(item.type), item.addedAt.map(SQLiteValue.init) ?? .null,
+      ]
+    )
   }
 
   /// Puts an item, already in the folder, at `index` among its other items.
@@ -121,8 +171,8 @@ extension SQLiteBrowserDataStore: BookmarkStore {
 
   private func orderedIDs(in folderID: BookmarkItem.ID?) throws -> [BookmarkItem.ID] {
     try connection.query(
-      "SELECT id FROM bookmark_items WHERE folder_id IS ? ORDER BY position",
-      [Self.value(folderID)]
+      "SELECT id FROM bookmark_items WHERE folder_id IS ? AND type = ? ORDER BY position",
+      [Self.value(folderID), Self.value(.bookmark)]
     )
     .compactMap { UUID(uuidString: $0.text(at: 0)) }
   }
@@ -169,10 +219,14 @@ extension SQLiteBrowserDataStore: BookmarkStore {
   }
 
   private func bookmarkItem(from row: SQLiteRow) -> BookmarkItem? {
-    guard let id = UUID(uuidString: row.text(at: 0)) else { return nil }
+    guard let id = UUID(uuidString: row.text(at: 0)),
+      let type = BookmarkType(rawValue: row.text(at: 4))
+    else { return nil }
 
     let folderID = row.optionalText(at: 1).flatMap(UUID.init(uuidString:))
     let kind = row.url(at: 2).map(BookmarkItem.Kind.bookmark) ?? .folder
-    return BookmarkItem(id: id, kind: kind, title: row.text(at: 3), folderID: folderID)
+    let addedAt = row.values[5] == .null ? nil : row.date(at: 5)
+    return BookmarkItem(
+      id: id, kind: kind, type: type, title: row.text(at: 3), folderID: folderID, addedAt: addedAt)
   }
 }

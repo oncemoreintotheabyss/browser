@@ -10,4 +10,8 @@ public enum BrowserDataError: Error, Equatable, Sendable {
 
   /// A folder cannot be moved into itself or into a folder inside it.
   case folderMovedIntoItself(UUID)
+
+  /// The item with this identifier is a like or a page to read later, which
+  /// have no folder or place to move to.
+  case notKeptInFolders(UUID)
 }

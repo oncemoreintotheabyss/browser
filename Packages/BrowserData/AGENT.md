@@ -13,11 +13,11 @@ It does not decide when to record or save anything; that is the UI's job.
 
 Exposed:
 
-- Models: `DownloadRecord`, `HistoryVisit`, `VisitedPage`, `BookmarkItem` (with `Kind`: `folder` or `bookmark(URL)`), `BookmarkNode`, `SavedSession`, `SavedWindow`, `SavedTab`, `SavedDrawers`, `BrowserSettings` (with `drawers`, a `DrawerSettings` using `ThumbnailStyle` and `ActionColoring`, and a `FlaggedPageCover`), `SearchProvider` (with `builtIn`: DuckDuckGo, Bing, Brave Search).
+- Models: `DownloadRecord`, `HistoryVisit`, `VisitedPage`, `BookmarkItem` (with `Kind`: `folder` or `bookmark(URL)`, and `BookmarkType`: a plain bookmark, a like, or a page to read later), `BookmarkNode`, `SavedSession`, `SavedWindow`, `SavedTab`, `SavedDrawers`, `BrowserSettings` (with `drawers`, a `DrawerSettings` using `ThumbnailStyle` and `ActionColoring`, and a `FlaggedPageCover`), `SearchProvider` (with `builtIn`: DuckDuckGo, Bing, Brave Search).
 - Store protocols: `HistoryStore`, `BookmarkStore`, `IconStore`, `SessionStore`, `SettingsStore`, `ZoomStore`, `DownloadStore`, `PageActionStore`, and `BrowserDataStore`, which is all of them.
   Every method is `async throws` and every store is `Sendable`, so a store is usable from any actor.
 - Stores: `SQLiteBrowserDataStore(url:)`, the real one, one database file; `InMemoryBrowserDataStore()`, which behaves the same and forgets everything when released, for other packages' tests.
-- Errors: `BrowserDataError` for requests that do not fit what is stored (a missing bookmark item, a bookmark used as a folder, a folder moved into itself); `SQLiteError` for the database.
+- Errors: `BrowserDataError` for requests that do not fit what is stored (a missing bookmark item, a bookmark used as a folder, a folder moved into itself, a like put in a folder); `SQLiteError` for the database.
 
 Consumed: Foundation and the SDK's `SQLite3` module.
 Nothing else.

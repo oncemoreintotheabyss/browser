@@ -1,0 +1,1 @@
+- Added likes and pages to read later to the store as types of bookmark, and the date each bookmark was added.

@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 11,
+  "expectedFailures" : 10,
   "name" : "wpt css-align",
   "package" : "Style",
-  "passing" : 7,
+  "passing" : 8,
   "path" : "css/css-align/parsing/place-self-shorthand.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

@@ -1,0 +1,1 @@
+- Added last baseline to ItemAlignment.

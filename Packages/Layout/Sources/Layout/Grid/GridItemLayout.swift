@@ -113,7 +113,7 @@ struct GridItemLayout {
     let margin = start ?? 0
     switch alignment {
     case .center: return margin + used / 2
-    case .end, .flexEnd, .selfEnd: return margin + used
+    case .end, .flexEnd, .lastBaseline, .selfEnd: return margin + used
     default: return margin
     }
   }

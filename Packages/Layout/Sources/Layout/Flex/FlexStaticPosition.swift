@@ -68,14 +68,16 @@ struct FlexStaticPosition {
   /// Across, from the cross start: `align-self`, `auto` taking the
   /// container's `align-items`. `start` and `end` follow the writing mode,
   /// whose start is the cross start unless `wrap-reverse` swaps them.
+  /// The baselines take their fallbacks, `safe start` and `safe end` (CSS
+  /// Box Alignment 3, section 4.2).
   private var crossAlignment: StaticAlignment {
     let isWrapReverse = container.flexWrap == .wrapReverse
     let value = child.alignSelf == .auto ? container.alignItems : child.alignSelf
     switch value {
     case .center: return .center
     case .flexEnd: return .end
-    case .end, .selfEnd: return isWrapReverse ? .start : .end
-    case .start, .selfStart: return isWrapReverse ? .end : .start
+    case .end, .lastBaseline, .selfEnd: return isWrapReverse ? .start : .end
+    case .baseline, .start, .selfStart: return isWrapReverse ? .end : .start
     default: return .start
     }
   }

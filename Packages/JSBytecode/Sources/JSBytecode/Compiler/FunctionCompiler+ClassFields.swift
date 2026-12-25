@@ -5,6 +5,11 @@ import JSParser
 extension FunctionCompiler {
   /// A field's initializer, as a method returning the value, closed over
   /// here. Returns the register holding it.
+  ///
+  /// An anonymous function under a computed key is named by the key
+  /// (NamedEvaluation with the field's name): the initializer is named by
+  /// the key when it is made, and names the function by its own name, which
+  /// no script can reach.
   mutating func compileFieldInitializer(
     _ element: JSNodeID,
     _ value: JSNodeID,
@@ -12,11 +17,19 @@ extension FunctionCompiler {
     _ flags: JSClassElementFlags
   ) throws(JSCompileError) -> Register {
     let fixedKey = flags.contains(.computed) ? nil : staticKey(tree[element].fieldKey)
-    return try compileElementFunction(element) { compiler throws(JSCompileError) in
+    let namesByKey = fixedKey == nil && isAnonymousFunction(value)
+    let initializer = try compileElementFunction(element) { compiler throws(JSCompileError) in
       let result = compiler.allocate()
       try compiler.compileValue(value, named: fixedKey, into: result)
+      if namesByKey {
+        let name = compiler.allocate()
+        compiler.emit(.getProperty(name, Register(0), compiler.name(Array("name".utf16))))
+        compiler.emit(.setFunctionName(result, name))
+      }
       compiler.emit(.return(result))
     }
+    if namesByKey { emit(.setFunctionName(initializer, key)) }
+    return initializer
   }
 
   /// A static block, as a method.

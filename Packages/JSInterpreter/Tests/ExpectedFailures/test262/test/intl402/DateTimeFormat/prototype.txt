@@ -2,7 +2,5 @@ builtin.js sloppy
 builtin.js strict
 prop-desc.js sloppy
 prop-desc.js strict
-this-value-datetimeformat-prototype.js sloppy
-this-value-datetimeformat-prototype.js strict
 this-value-not-datetimeformat.js sloppy
 this-value-not-datetimeformat.js strict

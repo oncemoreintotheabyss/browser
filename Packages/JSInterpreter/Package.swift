@@ -18,6 +18,7 @@ let package = Package(
     // Tests only: the conformance ratchets.
     .package(path: "../ConformanceRunner"),
     .package(path: "../Infra"),
+    .package(path: "../Intl"),
     .package(path: "../JSBytecode"),
     .package(path: "../JSHeap"),
     .package(path: "../JSNumerics"),
@@ -29,7 +30,9 @@ let package = Package(
   targets: [
     .target(
       name: "JSInterpreter",
-      dependencies: ["Infra", "JSBytecode", "JSHeap", "JSNumerics", "JSParser", "JSRegExp"],
+      dependencies: [
+        "Infra", "Intl", "JSBytecode", "JSHeap", "JSNumerics", "JSParser", "JSRegExp",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

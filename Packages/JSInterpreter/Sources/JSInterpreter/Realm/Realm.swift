@@ -175,6 +175,7 @@ extension JSRuntime {
     installAsyncDisposableStackBuiltins(&context)
     installTemporalBuiltins(&context)
     installShadowRealmBuiltins(&context)
+    installIntlBuiltins(&context)
   }
 
   /// Adds a host function to the table and returns its number.

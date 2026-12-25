@@ -1,6 +1,4 @@
 returns-same-results-as-DateTimeFormat.js sloppy
 returns-same-results-as-DateTimeFormat.js strict
-taint-Intl-DateTimeFormat.js sloppy
-taint-Intl-DateTimeFormat.js strict
 throws-same-exceptions-as-DateTimeFormat.js sloppy
 throws-same-exceptions-as-DateTimeFormat.js strict

@@ -8,8 +8,6 @@ instance-extensible.js sloppy
 instance-extensible.js strict
 length.js sloppy
 length.js strict
-locales-invalid-throws.js sloppy
-locales-invalid-throws.js strict
 locales-length-poison-throws.js sloppy
 locales-length-poison-throws.js strict
 locales-length-tolength-throws.js sloppy
@@ -26,8 +24,6 @@ options-fallback-toString-abrupt-throws.js sloppy
 options-fallback-toString-abrupt-throws.js strict
 options-fallback-valid.js sloppy
 options-fallback-valid.js strict
-options-getoptionsobject.js sloppy
-options-getoptionsobject.js strict
 options-languagedisplay-abrupt-throws.js sloppy
 options-languagedisplay-abrupt-throws.js strict
 options-languagedisplay-invalid-throws.js sloppy
@@ -44,8 +40,6 @@ options-localeMatcher-toString-abrupt-throws.js sloppy
 options-localeMatcher-toString-abrupt-throws.js strict
 options-localeMatcher-valid.js sloppy
 options-localeMatcher-valid.js strict
-options-null-throws.js sloppy
-options-null-throws.js strict
 options-random-properties-unchecked.js sloppy
 options-random-properties-unchecked.js strict
 options-style-abrupt-throws.js sloppy
@@ -70,5 +64,3 @@ proto-from-ctor-realm.js sloppy
 proto-from-ctor-realm.js strict
 proto.js sloppy
 proto.js strict
-undefined-newtarget-throws.js sloppy
-undefined-newtarget-throws.js strict

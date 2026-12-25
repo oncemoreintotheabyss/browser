@@ -6,13 +6,15 @@ extension JSRuntime {
   /// Runs `body` on every value `iterable` produces (GetIterator, then
   /// IteratorStepValue until done). When `body` throws, the iterator is
   /// closed (IteratorClose with a throw completion) and the error rethrown.
+  /// With `method`, the @@iterator method already read is the one called.
   mutating func forEachValue(
     of iterable: JSValue,
+    method: JSValue? = nil,
     _ body: (inout JSRuntime, JSValue) throws(JSThrow) -> Void
   ) throws(JSThrow) {
     let scope = heap.openRootScope()
     defer { heap.closeRootScope(scope) }
-    let (iterator, next) = try iteratorAndNext(of: iterable)
+    let (iterator, next) = try iteratorAndNext(of: iterable, method: method)
     _ = heap.root(iterator)
     _ = heap.root(next)
     let current = heap.root(.undefined)

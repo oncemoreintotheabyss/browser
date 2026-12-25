@@ -23,6 +23,10 @@ import Testing
 
   @Test(arguments: [
     ("Array.from('ab').join() + Array.from({ length: 2 }, (_, i) => i * 2).join()", "a,b0,2"),
+    (
+      "var n = 0; Array.from({ get [Symbol.iterator]() { n++; return [][Symbol.iterator]; } }); n",
+      "1"
+    ),
     ("Array.of(7).length + Array(3).length", "4"),
     ("[1, [2, [3, [4]]]].flat(Infinity).join()", "1,2,3,4"),
     ("[1, 2].flatMap((x) => [x, x * 10]).join()", "1,10,2,20"),

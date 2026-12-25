@@ -13,6 +13,13 @@
   },
   "skipped" : 0,
   "spec" : "sri-2",
+  "standings" : {
+    "tentative" : {
+      "passing" : 42,
+      "total" : 42,
+      "upstreamTotal" : 42
+    }
+  },
   "suite" : "wpt",
   "total" : 42,
   "upstreamTotal" : 42

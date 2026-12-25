@@ -13,6 +13,13 @@
   },
   "skipped" : 10,
   "spec" : "clear-site-data",
+  "standings" : {
+    "tentative" : {
+      "passing" : 0,
+      "total" : 0,
+      "upstreamTotal" : 10
+    }
+  },
   "suite" : "wpt",
   "total" : 0,
   "upstreamTotal" : 10

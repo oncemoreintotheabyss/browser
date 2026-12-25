@@ -75,9 +75,11 @@ struct Ratchet {
     let directory = path.split(separator: "/").first.map(String.init) ?? path
     // The url/ files run here add up with WebURL's in the URL area.
     let area: ReportRow.Area = directory == "url" ? .url : .networking
+    // A tentative web-platform-tests file is left out of the site's Standard percentage.
+    let standing = components[0] == "wpt" ? CaseStanding(webPlatformTestPath: path) : nil
     return ReportRow(
       name: "\(components[0]) \(directory)", area: area, suite: components[0], path: path,
-      spec: Self.spec(ofDirectory: directory))
+      spec: Self.spec(ofDirectory: directory), standing: standing)
   }
 
   /// The upstream file's errata by case ID, from `Tests/UpstreamErrata/`, at the file's path

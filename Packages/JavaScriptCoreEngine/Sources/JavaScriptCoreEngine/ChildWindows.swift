@@ -163,7 +163,7 @@ final class ChildWindows {
     let document = tree.parseDocument("")
     tree.dom.setURL("about:blank", of: document)
     tree.dom.setOrigin(host.tree.dom.origin(of: creator), of: document)
-    tree.dom.setAboutBaseURL(DOMBindings.baseURL(of: creator, in: host.tree.dom), of: document)
+    tree.dom.setAboutBaseURL(DOMBindings.baseURL(of: creator, in: host), of: document)
     let childHost = Self.childHost(of: host, tree: tree, document: document)
     // Its policy container is a clone of its creator's.
     childHost.referrerPolicy = host.referrerPolicy
@@ -199,6 +199,6 @@ final class ChildWindows {
       mimeTypes: host.mimeTypes, encodings: host.encodings, base64: host.base64,
       cookieStore: host.cookieStore, documentCookies: host.documentCookies,
       styleDeclarations: host.styleDeclarations,
-      frames: host.frames, scripts: host.scripts, images: host.images)
+      frames: host.frames, scripts: host.scripts, images: host.images, baseURLs: host.baseURLs)
   }
 }

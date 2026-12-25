@@ -86,7 +86,7 @@ extension DOMBindings {
   private func scriptSourceURL(of element: NodeID) -> String? {
     let dom = host.tree.dom
     guard let src = dom.attribute("src", of: element), let urls = host.urls else { return nil }
-    let base = Self.baseURL(of: dom.nodeDocument(of: element), in: dom)
+    let base = Self.baseURL(of: element, in: host)
     return urls.parse(src, base: base)?.href
   }
 

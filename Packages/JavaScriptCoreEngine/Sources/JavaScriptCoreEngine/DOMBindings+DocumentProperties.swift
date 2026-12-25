@@ -25,8 +25,7 @@ extension DOMBindings {
     }
     // The base URL of the node's node document, as `baseURL(of:in:)` gives it.
     define("nodeBaseURL") { [unowned self] arguments in
-      let dom = self.host.tree.dom
-      return .string(arguments.node(0).map { Self.baseURL(of: dom.nodeDocument(of: $0), in: dom) })
+      .string(arguments.node(0).map { Self.baseURL(of: $0, in: self.host) })
     }
     define("effectiveDomain") { [unowned self] arguments in
       .string(arguments.node(0).map(self.effectiveDomain) ?? "")

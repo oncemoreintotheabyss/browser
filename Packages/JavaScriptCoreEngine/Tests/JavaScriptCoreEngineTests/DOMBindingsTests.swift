@@ -22,7 +22,8 @@ final class DocumentPage {
     documentCookies: (any DocumentCookieAccess)? = nil,
     styleDeclarations: (any StyleDeclarationParsing)? = nil,
     frames: (any FrameLoading)? = nil, url: String = "about:blank",
-    scripts: (any ScriptElementLoading)? = nil, images: (any ImageDecoding)? = nil
+    scripts: (any ScriptElementLoading)? = nil, images: (any ImageDecoding)? = nil,
+    baseURLs: (any DocumentBaseURLs)? = nil
   ) {
     var tree = DocumentTree()
     let document = tree.parseDocument(Fixture.page(page))
@@ -33,7 +34,7 @@ final class DocumentPage {
       urls: urls, urlPatterns: urlPatterns, fetcher: fetcher, forms: forms, mimeTypes: mimeTypes,
       encodings: encodings, base64: base64, cookieStore: cookieStore,
       documentCookies: documentCookies, styleDeclarations: styleDeclarations, frames: frames,
-      scripts: scripts, images: images)
+      scripts: scripts, images: images, baseURLs: baseURLs)
     realm = JavaScriptCoreEngine().makeWindowRealm(
       console: { [unowned self] in self.messages.append($0.text) }, document: host)
   }

@@ -15,7 +15,7 @@ extension DOMBindings {
     define("documentReferrer") { [unowned self] _ in .string(self.host.referrer) }
     define("documentBaseURL") { [unowned self] _ in
       guard let document = self.host.document else { return .string("about:blank") }
-      return .string(Self.baseURL(of: document, in: self.host.tree.dom))
+      return .string(Self.baseURL(of: document, in: self.host))
     }
     // The URL as `[href, origin, "credentials" or ""]`, or nothing when parsing fails.
     define("parseURL") { [unowned self] arguments in
@@ -44,12 +44,22 @@ extension DOMBindings {
     }
   }
 
-  /// The URL that `document`'s relative URLs resolve against: its about base URL, which it
-  /// took from its creator, when it is about:blank or about:srcdoc and has one, and its URL
-  /// otherwise. `base` elements are not read.
+  /// The URL that the relative URLs of `node`'s node document, in `host`'s tree, resolve
+  /// against: the document base URL, as the page's ``DocumentBaseURLs`` answers it, or the
+  /// fallback base URL for a host without them.
+  ///
+  /// https://html.spec.whatwg.org/multipage/urls-and-fetching.html#document-base-url
+  static func baseURL(of node: NodeID, in host: DocumentHost) -> String {
+    let dom = host.tree.dom
+    if let baseURLs = host.baseURLs { return baseURLs.baseURL(of: node, in: dom) }
+    return fallbackBaseURL(of: dom.nodeDocument(of: node), in: dom)
+  }
+
+  /// The fallback base URL of `document`: its about base URL, which it took from its creator,
+  /// when it is about:blank or about:srcdoc and has one, and its URL otherwise.
   ///
   /// https://html.spec.whatwg.org/multipage/urls-and-fetching.html#fallback-base-url
-  static func baseURL(of document: NodeID, in dom: DOMTree) -> String {
+  private static func fallbackBaseURL(of document: NodeID, in dom: DOMTree) -> String {
     let url = dom.url(of: document)
     guard url == "about:blank" || url == "about:srcdoc" else { return url }
     return dom.aboutBaseURL(of: document) ?? url

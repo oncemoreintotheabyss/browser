@@ -1,0 +1,1 @@
+- Resolved URLs against the page's document base URL, so base elements count, when the host gives DocumentBaseURLs.

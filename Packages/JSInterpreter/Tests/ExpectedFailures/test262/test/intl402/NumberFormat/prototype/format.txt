@@ -54,8 +54,6 @@ unit-zh-TW.js sloppy
 unit-zh-TW.js strict
 units.js sloppy
 units.js strict
-useGrouping-en-IN.js sloppy
-useGrouping-en-IN.js strict
 useGrouping-extended-en-IN.js sloppy
 useGrouping-extended-en-IN.js strict
 useGrouping-extended-en-US.js sloppy

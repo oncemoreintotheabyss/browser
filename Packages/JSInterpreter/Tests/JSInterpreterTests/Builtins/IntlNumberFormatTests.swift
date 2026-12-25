@@ -43,6 +43,7 @@ import Testing
     ),
     ("Intl.NumberFormat.supportedLocalesOf(['en', 'xx']).join()", "en"),
     ("(1234.5).toLocaleString('en')", "1,234.5"),
+    ("(100000).toLocaleString('en-IN')", "1,00,000"),
     ("/^50\\s%$/.test((0.5).toLocaleString('fr', { style: 'percent' }))", "true"),
     ("(12345n).toLocaleString('de')", "12.345"),
   ])

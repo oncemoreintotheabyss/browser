@@ -4,9 +4,10 @@ import JSHeap
 /// Intl.NumberFormat (ECMA-402 section 16), over the Intl package's
 /// PartitionNumberPattern.
 extension JSRuntime {
-  /// [[AvailableLocales]]: the same locales as Intl.PluralRules', since
-  /// every locale has number formats by falling back to CLDR's root.
-  static var numberFormatLocales: AvailableLocales { pluralRulesLocales }
+  /// [[AvailableLocales]]: the host's locales, regions included (`en-IN`
+  /// groups digits its own way), since every locale has number formats by
+  /// falling back to CLDR's root.
+  static var numberFormatLocales: AvailableLocales { .system }
 
   mutating func installNumberFormatBuiltins(_ context: inout RealmContext, on intl: JSObject) {
     let prototype = heap.makeObject(prototype: context.realm.objectPrototype)

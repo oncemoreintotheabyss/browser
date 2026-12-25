@@ -49,6 +49,23 @@ extension FunctionCompiler {
     bind(toEnd, to: here)
   }
 
+  /// A parenthesized optional chain as a callee, `(a?.b)()`: the chain's
+  /// reference keeps its base as `this`, and a short-circuit leaves both
+  /// the function and `this` undefined.
+  mutating func compileChainCallee(_ expression: JSNodeID, into first: Register)
+    throws(JSCompileError)
+  {
+    chainExits.append([])
+    try compileCallee(expression, into: first)
+    let exits = chainExits.removeLast()
+    guard !exits.isEmpty else { return }
+    let toEnd = emitJump { .jump($0) }
+    bind(exits, to: here)
+    emit(.loadUndefined(first))
+    emit(.loadUndefined(first.advanced(by: 1)))
+    bind(toEnd, to: here)
+  }
+
   mutating func compileCall(_ node: JSNodeID, into destination: Register) throws(JSCompileError) {
     guard case .callExpression(let callee, let arguments, let isOptional) = tree[node].kind else {
       return
@@ -93,6 +110,10 @@ extension FunctionCompiler {
   {
     var inner = callee
     while case .parenthesizedExpression(let expression) = tree[inner].kind { inner = expression }
+    if case .chainExpression(let expression) = tree[inner].kind {
+      try compileChainCallee(expression, into: first)
+      return
+    }
     guard
       case .memberExpression(let object, let property, let isComputed, let isOptional) =
         tree[inner].kind

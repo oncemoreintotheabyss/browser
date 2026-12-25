@@ -39,7 +39,13 @@
     return string === "" ? null : string;
   }
 
+  // A `DOMString?` argument: null and undefined are null.
+  const stringOrNull = (value) => value === null || value === undefined ? null : String(value);
+
   const emptyList = () => bindings.nodeList([]);
+
+  // The handle of an Attr, or undefined for anything else, for Node's methods that take one.
+  bindings.attributeHandle = (object) => handles.get(object);
 
   class Attr extends bindings.interfaces.Node {
     constructor() { bindings.illegalConstructor(); }
@@ -77,9 +83,18 @@
     getRootNode() { attribute(this); return this; }
     contains(other) { attribute(this); return other === this; }
     isEqualNode(other) {
-      attribute(this);
-      return other instanceof Attr && other.namespaceURI === this.namespaceURI &&
-        other.localName === this.localName && other.value === this.value;
+      const handle = attribute(this);
+      const otherHandle = handles.get(other);
+      return otherHandle === undefined ? false : native.attributeIsEqualNode(handle, otherHandle);
+    }
+    lookupPrefix(namespace) {
+      return native.attributeLookupPrefix(attribute(this), stringOrNull(namespace));
+    }
+    lookupNamespaceURI(prefix) {
+      return native.attributeLookupNamespaceURI(attribute(this), stringOrNull(prefix));
+    }
+    isDefaultNamespace(namespace) {
+      return native.attributeIsDefaultNamespace(attribute(this), stringOrNull(namespace));
     }
     cloneNode() {
       const document = this.ownerDocument;

@@ -2,7 +2,8 @@ import CSSParser
 import Infra
 
 /// `background-position`, `background-size`, and `background-repeat` values, already valid, as
-/// CSSOM writes their specified values, one layer after another, as browsers write them.
+/// CSSOM writes their specified values, one layer after another, as browsers write them;
+/// `object-position` as a position of one layer.
 enum BackgroundSpecifiedSerialization {
   /// The value of the longhand `name`, the value without white space, or nil for another
   /// property or when a part has no serialization here.
@@ -13,7 +14,7 @@ enum BackgroundSpecifiedSerialization {
       guard parts.count == layer.count, !parts.isEmpty else { return nil }
       let text: String? =
         switch name {
-        case "background-position": position(parts)
+        case "background-position", "object-position": position(parts)
         case "background-repeat": repeatStyle(parts)
         case "background-size": size(parts)
         default: nil

@@ -75,6 +75,48 @@ struct ComponentSpecifiedSerializationTests {
     #expect(serialized("place-content: safe flex-start") == ["safe flex-start", "safe flex-start"])
   }
 
+  @Test func textDecorationLinesAreInTheGrammarsOrder() {
+    #expect(
+      serialized("text-decoration-line: blink overline UNDERLINE")
+        == ["underline overline blink"])
+  }
+
+  @Test func textDecorationSetsEachLonghandFromItsPart() {
+    #expect(
+      serialized("text-decoration: overline green from-font")
+        == ["overline", "from-font", "solid", "green"])
+    #expect(serialized("text-decoration: dotted") == ["none", "auto", "dotted", "currentcolor"])
+    let longhands = [
+      "text-decoration-line": "overline", "text-decoration-thickness": "from-font",
+      "text-decoration-style": "solid", "text-decoration-color": "green",
+    ]
+
+    #expect(
+      SpecifiedValueSerialization.shorthandValue(of: "text-decoration", longhands: longhands)
+        == "overline from-font green")
+  }
+
+  @Test func colorSchemeWritesOnlyLast() {
+    #expect(serialized("color-scheme: only LIGHT purple") == ["light purple only"])
+  }
+
+  @Test func objectPositionIsAPosition() {
+    #expect(serialized("object-position: bottom 10% right 20%") == ["right 20% bottom 10%"])
+  }
+
+  @Test func borderRadiusSpreadsEachListOverTheCorners() {
+    #expect(
+      serialized("border-radius: 10px 20px / 15px")
+        == ["10px 15px", "20px 15px", "10px 15px", "20px 15px"])
+    #expect(
+      SpecifiedValueSerialization.shorthandValue(
+        of: "border-radius",
+        longhands: [
+          "border-top-left-radius": "1px", "border-top-right-radius": "1px 2%",
+          "border-bottom-right-radius": "1px", "border-bottom-left-radius": "2% 2%",
+        ]) == "1px 1px 1px 2% / 1px 2%")
+  }
+
   @Test func aValueWithAFunctionThisCannotWriteHasNoSerialization() {
     #expect(serialized("width: fit-content(10%)") == nil)
   }

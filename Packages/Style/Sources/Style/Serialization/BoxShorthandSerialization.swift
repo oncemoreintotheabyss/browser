@@ -1,6 +1,7 @@
 import StyleOutput
 
-/// The shorthands of four sides (`margin`, `padding`, `inset`) and of two axes (`gap`,
+/// The shorthands of four sides (`margin`, `padding`, `inset`, `border-color`, `border-style`,
+/// `border-width`, each side's resolved value) and of two axes (`gap`,
 /// `grid-gap`, `overflow`, `place-content`, `place-items`, `place-self`) from their
 /// longhands, in the shortest form that sets every longhand, as `getComputedStyle()`
 /// resolves them (CSSOM, section 9).
@@ -8,7 +9,8 @@ enum BoxShorthandSerialization {
   /// The shorthand's value, or nil for any other name.
   static func shorthandValue(of name: String, in style: ComputedStyle) -> String? {
     if let sides = sides(of: name) {
-      return shortestSides(sides.map { ComputedValueSerialization.value(of: $0, in: style) })
+      return shortestSides(
+        sides.map { ComputedValueSerialization.resolvedValue(of: $0, in: style) })
     }
     guard let pair = pair(of: name) else { return nil }
     let first = ComputedValueSerialization.value(of: pair.first, in: style)
@@ -19,6 +21,12 @@ enum BoxShorthandSerialization {
   /// The longhands of a shorthand of four sides, top, right, bottom, left.
   private static func sides(of name: String) -> [StyleProperty]? {
     switch name {
+    case "border-color":
+      [.borderTopColor, .borderRightColor, .borderBottomColor, .borderLeftColor]
+    case "border-style":
+      [.borderTopStyle, .borderRightStyle, .borderBottomStyle, .borderLeftStyle]
+    case "border-width":
+      [.borderTopWidth, .borderRightWidth, .borderBottomWidth, .borderLeftWidth]
     case "inset": [.top, .right, .bottom, .left]
     case "margin": [.marginTop, .marginRight, .marginBottom, .marginLeft]
     case "padding": [.paddingTop, .paddingRight, .paddingBottom, .paddingLeft]

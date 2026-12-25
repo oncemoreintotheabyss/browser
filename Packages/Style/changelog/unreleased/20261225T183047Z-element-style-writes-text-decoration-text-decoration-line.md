@@ -1,0 +1,1 @@
+- element.style writes text-decoration, text-decoration-line, border-radius, color-scheme, and object-position in their canonical forms, and getComputedStyle() writes the border-color, border-style, and border-width shorthands.

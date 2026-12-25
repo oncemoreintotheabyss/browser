@@ -17,8 +17,8 @@ public enum SpecifiedValueSerialization {
   }
 
   /// A shorthand from its longhands' serialized values, by longhand name, as CSSOM's
-  /// `getPropertyValue()` gives it: `flex`, `flex-flow`, `font`, `font-variant`, `text-wrap`,
-  /// `white-space`, the shorthands of four sides
+  /// `getPropertyValue()` gives it: `border-radius`, `flex`, `flex-flow`, `font`,
+  /// `font-variant`, `text-decoration`, `text-wrap`, `white-space`, the shorthands of four sides
   /// (`margin`, `padding`, `inset`, `border-width`, `border-style`, `border-color`), and those
   /// of two values (`gap`, `overflow`, `place-*`, `margin-block`, and the other flow-relative
   /// pairs). Nil for another shorthand, when a longhand is missing, or when the longhands mix a
@@ -32,12 +32,16 @@ public enum SpecifiedValueSerialization {
       return values.allSatisfy { $0 == first } ? first : nil
     }
     switch name {
+    case "border-radius": return BorderRadiusSpecifiedSerialization.shorthandValue(values)
     case "flex": return values.joined(separator: " ")
     case "flex-flow": return flexFlow(direction: values[0], wrap: values[1])
     case "font":
       return FontShorthandSerialization.shorthandValue(
         longhands: Dictionary(uniqueKeysWithValues: zip(names, values)))
     case "font-variant": return fontVariant(values)
+    case "text-decoration":
+      return TextDecorationSpecifiedSerialization.shorthandValue(
+        line: values[0], thickness: values[1], style: values[2], color: values[3])
     case "text-wrap", "white-space":
       return TextShorthandSerialization.shorthandValue(of: name, keywords: values)
     default: break
@@ -53,10 +57,16 @@ public enum SpecifiedValueSerialization {
 
   private static func longhandNames(of name: String) -> [String]? {
     switch name {
+    case "border-radius": BorderRadiusProperties.corners.map(\.rawValue)
     case "flex": ["flex-grow", "flex-shrink", "flex-basis"]
     case "flex-flow": ["flex-direction", "flex-wrap"]
     case "font": FontShorthand.longhands.map(\.rawValue)
     case "font-variant": FontVariantShorthand.longhands.map(\.rawValue)
+    case "text-decoration":
+      [
+        "text-decoration-line", "text-decoration-thickness", "text-decoration-style",
+        "text-decoration-color",
+      ]
     case "text-wrap": ["text-wrap-mode", "text-wrap-style"]
     case "white-space": ["white-space-collapse", "text-wrap-mode", "white-space-trim"]
     default: ShorthandLonghandNames.sides(of: name) ?? ShorthandLonghandNames.pair(of: name)

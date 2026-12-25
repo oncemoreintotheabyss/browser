@@ -86,17 +86,31 @@ extension JSRuntime {
 
   /// The result of [[Construct]] for a derived constructor: an object it
   /// returned, else `this`, which `super()` must have bound (10.2.2 steps
-  /// 10 to 12).
+  /// 11 to 14). The caller's context is running again by then, so the
+  /// errors are the caller's realm's.
   mutating func derivedConstructorResult(_ result: JSValue, this: JSValue) throws(JSThrow)
     -> JSValue
   {
     if result.isObject { return result }
     if !result.isUndefined {
-      throw makeError(.typeError, "Derived constructors may only return an object or undefined")
+      let message = "Derived constructors may only return an object or undefined"
+      throw JSThrow(.object(makeErrorObject(.typeError, message, realm: callerRealm)))
     }
     if this.isEmpty {
-      throw makeError(.referenceError, "Must call super constructor in a derived class")
+      let message = "Must call super constructor in a derived class"
+      throw JSThrow(.object(makeErrorObject(.referenceError, message, realm: callerRealm)))
     }
     return this
+  }
+
+  /// The realm of the code that called the running frame: the realm that
+  /// is current once the frame is removed.
+  var callerRealm: Realm {
+    let callerFrameCount = frames.count - 1
+    if let builtin = builtinCalls.last, builtin.frameCount == callerFrameCount {
+      return realms[Int(builtin.realm)]
+    }
+    guard callerFrameCount > 0 else { return realms[0] }
+    return realms[Int(codes[frames[callerFrameCount - 1].codeID].realm)]
   }
 }

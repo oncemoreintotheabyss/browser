@@ -1,0 +1,1 @@
+- Added which page actions are on for each page (`PageActionStore`).

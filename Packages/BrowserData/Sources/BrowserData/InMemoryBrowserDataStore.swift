@@ -41,6 +41,9 @@ public actor InMemoryBrowserDataStore: BrowserDataStore {
   /// Zoom levels by `SiteKey`.
   var zoomLevels: [String: Double] = [:]
 
+  /// The page actions that are on, by page.
+  var actionsByPage: [URL: Set<String>] = [:]
+
   /// Ended downloads, newest first.
   var downloadRecords: [DownloadRecord] = []
 

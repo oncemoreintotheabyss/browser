@@ -1,6 +1,5 @@
 /// PartitionNumberPattern ( numberFormat, x ): a number written as the
-/// pieces of the locale's pattern for its style and sign, for the standard
-/// notation.
+/// pieces of the locale's pattern for its style, notation, and sign.
 ///
 /// ECMA-402 section 16.5.4: <https://tc39.es/ecma402/#sec-partitionnumberpattern>
 public func partitionNumberPattern(_ value: IntlMathematicalValue, _ options: NumberFormatOptions)
@@ -11,18 +10,18 @@ public func partitionNumberPattern(_ value: IntlMathematicalValue, _ options: Nu
   let currency = CurrencyWriter(options: options)
   let pattern = NumberPattern(parsing: patternText(options, format, currency))
   var rounded = value
-  var formatted: String?
+  var notated: NotatedNumber?
   var number: [NumberFormatPart]
   switch value {
   case .nan: number = [NumberFormatPart(type: .nan, value: format.symbols.nan)]
   case .infinity: number = [NumberFormatPart(type: .infinity, value: format.symbols.infinity)]
   case .finite(let decimal):
     let scaled = options.style == .percent ? decimal.scaled(byPowerOfTen: 2) : decimal
-    let result = formatNumericToString(scaled, options.digitOptions)
-    rounded = .finite(result.rounded)
-    formatted = result.formatted
+    let written = NotatedNumber(scaled, options)
+    rounded = .finite(written.result.rounded)
+    notated = written
     let writer = NumberDigitsWriter(format: format, pattern: pattern, options: options)
-    number = writer.parts(of: result.formatted)
+    number = written.parts(digits: writer.parts(of: written.result.formatted), writer: writer)
   }
   let affixes =
     switch options.signDisplay.sign(of: rounded) {
@@ -34,8 +33,11 @@ public func partitionNumberPattern(_ value: IntlMathematicalValue, _ options: Nu
   let parts = AffixedNumber(
     prefix: affixParts(affixes.prefix, symbols), number: number,
     suffix: affixParts(affixes.suffix, symbols))
-  guard let currency else { return parts.joined }
-  return currency.parts(of: parts, formatted: formatted)
+  if let currency { return currency.parts(of: parts, formatted: notated?.pluralText) }
+  if let unit = UnitWriter(options: options) {
+    return unit.parts(of: parts.joined, pluralText: notated?.pluralText)
+  }
+  return parts.joined
 }
 
 /// The pattern a style writes numbers by: its standard pattern, or for the
@@ -113,7 +115,7 @@ struct NumberDigitsWriter {
 
   /// ASCII digits written in the numbering system's digits, when it has a
   /// digit for each of 0 to 9.
-  private func transliterated(_ digits: String) -> String {
+  func transliterated(_ digits: String) -> String {
     guard let systemDigits = NumberingSystems.digits(of: options.numberingSystem) else {
       return digits
     }

@@ -8,10 +8,12 @@ public struct NumberFormatOptions: Hashable, Sendable {
   public var signDisplay: NumberSignDisplay
   public var grouping: NumberGrouping
   public var digitOptions: NumberDigitOptions
+  public var notation: NumberNotation
 
   public init(
     locale: String, numberingSystem: String, style: NumberStyle, signDisplay: NumberSignDisplay,
-    grouping: NumberGrouping, digitOptions: NumberDigitOptions
+    grouping: NumberGrouping, digitOptions: NumberDigitOptions,
+    notation: NumberNotation = .standard
   ) {
     self.locale = locale
     self.numberingSystem = numberingSystem
@@ -19,6 +21,7 @@ public struct NumberFormatOptions: Hashable, Sendable {
     self.signDisplay = signDisplay
     self.grouping = grouping
     self.digitOptions = digitOptions
+    self.notation = notation
   }
 }
 
@@ -29,4 +32,6 @@ public enum NumberStyle: Hashable, Sendable {
   case currency(CurrencyFormatOptions)
   case decimal
   case percent
+  /// A measure in a unit, with the unit's slots.
+  case unit(UnitFormatOptions)
 }

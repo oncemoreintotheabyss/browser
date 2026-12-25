@@ -24,6 +24,8 @@ What exists:
 
 - CompareStrings for Intl.Collator (`Collator`), over Foundation's locale-aware comparison, with the collator's locale data.
 - CreatePartsFromList for Intl.ListFormat (`ListFormat`), over CLDR's list patterns.
+- Intl.Segmenter's grapheme, word, and sentence segmentation (`Segmenter`), over Swift's grapheme breaking and Core Foundation's string tokenizer.
+- Intl.DisplayNames' names (`DisplayNames`) of languages, regions, scripts, and calendars, over Foundation's, and of currencies, over CLDR's; and CanonicalCodeForDisplayNames.
 - PartitionRelativeTimePattern for Intl.RelativeTimeFormat (`RelativeTimeFormat`), over CLDR's relative time patterns, PartitionNumberPattern, and the plural rules.
 - Intl.DateTimeFormat's pattern and FormatDateTimePattern (`DateTimeFormat`), over Foundation's date formats.
 
@@ -82,6 +84,8 @@ The script fetches each locale's files on several threads at a time.
   `Collator.availableLocales` is the system's; `Collator.localeData(locale:key:)` is [[SortLocaleData]] and [[SearchLocaleData]] for `co`, `kf`, and `kn`, and `ignoresPunctuationByDefault(locale:)` the locale's `ignorePunctuation` default.
 - `ListFormat(locale:type:style:)` takes a data locale without extensions, a `ListFormatType`, and a `ListFormatStyle`, each enum's raw values the option's; `parts(of:)` is CreatePartsFromList, giving `ListFormatPart`s whose `type` raw values are `formatToParts`'s.
   Its patterns fall back as `LocaleFallback` does, to CLDR root's.
+- `Segmenter(locale:granularity:)` takes a data locale without extensions and a `SegmenterGranularity`; `segments(of:)` takes a string's UTF-16 code units and gives every `Segment` in order, by UTF-16 offsets, with `isWordLike` for words.
+- `DisplayNames(locale:style:type:languageDisplay:)` takes a data locale without extensions and the options' enums; `name(of:)` takes a code `DisplayNames.canonicalCode(_:type:)` gave (nil where ECMA-402 throws a RangeError) and gives its name, or nil where there is none, for the JavaScript side's `fallback`.
 - `RelativeTimeFormat(locale:numberingSystem:style:numeric:)` takes a data locale without extensions, a numbering system, a `RelativeTimeFormatStyle`, and a `RelativeTimeFormatNumeric`; `parts(of:written:unit:)` is PartitionRelativeTimePattern for a finite value, given as a `DecimalValue` (negative zero for the past) and as Number::toString writes it, with a `RelativeTimeUnit` (`RelativeTimeUnit(singularOrPlural:)` is SingularRelativeTimeUnit).
   Its `RelativeTimeFormatPart`s have `NumberFormatPartType`s, and the unit on each piece of the number.
 - `DateTimeFormat(_:)` takes `DateTimeFormatOptions` (data locale without extensions, calendar and numbering system by BCP 47 name, an IANA time zone or an offset such as `+05:30`, an hour cycle or nil for the locale's, the `DateTimeComponents` asked for, and the `DateTimeStyle`s).

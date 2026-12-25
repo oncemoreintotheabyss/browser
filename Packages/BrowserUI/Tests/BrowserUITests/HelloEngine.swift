@@ -6,6 +6,7 @@ import EngineInterface
 struct HelloEngine: Engine {
   let identifier = "test.BrowserUI.HelloEngine"
   let name = "Hello"
+  let symbolName: String? = nil
 
   func makePage() -> any Page {
     HelloPage()

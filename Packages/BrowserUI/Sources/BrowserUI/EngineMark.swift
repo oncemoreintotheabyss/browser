@@ -1,20 +1,21 @@
+import EngineInterface
 import SwiftUI
 
-/// The engine that renders a tab: a symbol as large as a site icon for
-/// WebKit, else the engine's name.
+/// The engine that renders a tab: its symbol, as large as a site icon, when
+/// it has one, else its name.
 struct EngineMark: View {
-  let engineName: String
+  let engine: any Engine
 
   var body: some View {
-    if engineName == "WebKit" {
-      Image(systemName: "square.2.layers.3d.fill")
+    if let symbolName = engine.symbolName {
+      Image(systemName: symbolName)
         .resizable()
         .scaledToFit()
         .foregroundStyle(.secondary)
         .frame(width: 16, height: 16)
-        .help(engineName)
+        .help(engine.name)
     } else {
-      Text(engineName)
+      Text(engine.name)
         .font(.caption2)
         .foregroundStyle(.secondary)
         .lineLimit(1)

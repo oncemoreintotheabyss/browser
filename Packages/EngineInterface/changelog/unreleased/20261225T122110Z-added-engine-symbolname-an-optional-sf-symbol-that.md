@@ -1,0 +1,1 @@
+- Added `Engine.symbolName`, an optional SF Symbol that stands for an engine where its name is too long.

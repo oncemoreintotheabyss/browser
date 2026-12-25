@@ -42,7 +42,7 @@ struct TabThumbnail: View {
       }
       .overlay(alignment: .bottomTrailing) {
         if showsEngineName {
-          badge(EngineMark(engineName: tab.engineName))
+          badge(EngineMark(engine: tab.engine))
         }
       }
       .overlay {

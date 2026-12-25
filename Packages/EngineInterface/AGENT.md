@@ -13,10 +13,11 @@ It grows only when the app needs something from an engine that it cannot get tod
 
 Exposed:
 
-- `Engine`: a `Sendable` value with an `identifier`, a `name`, and `makePage()`.
+- `Engine`: a `Sendable` value with an `identifier`, a `name`, an optional `symbolName`, and `makePage()`.
   The app holds several and picks one per tab.
   The identifier is a reverse-DNS-style string that never changes once an engine ships; the app matches and stores engines by it.
   The name is for display only.
+  The symbol name is an SF Symbol shown in place of the name where space is short.
 - `Page`: a `@MainActor`, observable object made by an engine.
   State: `currentURL`, `title`, `isLoading`, `estimatedProgress`, `canGoBack`, `canGoForward`, `lastNavigationFailure`, `icon`.
   Downloads: `downloadsFolder` and `downloadStarted`, both set by the app.

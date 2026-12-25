@@ -98,10 +98,35 @@ extension JSRuntime {
           continue
         }
         let text = String(decoding: segment.units, as: UTF16.self)
-        result += Array((upper ? text.uppercased() : text.lowercased()).utf16)
+        result += Array((upper ? text.uppercased() : Self.lowercased(text)).utf16)
       }
       return runtime.stringValue(result)
     }
+  }
+
+  /// The default lowercase of well-formed text, with SpecialCasing's
+  /// Final_Sigma: a capital sigma after a cased letter, and not before one
+  /// (case-ignorable characters aside), becomes a final sigma.
+  ///
+  /// Unicode section 3.13, Table 3-17: <https://www.unicode.org/versions/latest/core-spec/chapter-3/#G54277>
+  static func lowercased(_ text: String) -> String {
+    let scalars = Array(text.unicodeScalars)
+    guard scalars.contains("\u{03A3}") else { return text.lowercased() }
+    var result = ""
+    var start = 0
+    for index in scalars.indices where scalars[index] == "\u{03A3}" {
+      result += String(String.UnicodeScalarView(scalars[start..<index])).lowercased()
+      result += isFinalSigma(scalars, at: index) ? "\u{03C2}" : "\u{03C3}"
+      start = index + 1
+    }
+    return result + String(String.UnicodeScalarView(scalars[start...])).lowercased()
+  }
+
+  /// Whether the sigma at `index` meets the Final_Sigma condition.
+  static func isFinalSigma(_ scalars: [Unicode.Scalar], at index: Int) -> Bool {
+    let before = scalars[..<index].reversed().first { !$0.properties.isCaseIgnorable }
+    let after = scalars[(index + 1)...].first { !$0.properties.isCaseIgnorable }
+    return before?.properties.isCased == true && after?.properties.isCased != true
   }
 
   /// The string split into runs of well-formed UTF-16 and single lone

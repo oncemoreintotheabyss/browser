@@ -1,0 +1,1 @@
+- Fixed toLowerCase to map a final capital sigma to ς.

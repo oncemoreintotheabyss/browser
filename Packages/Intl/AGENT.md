@@ -19,8 +19,9 @@ What exists:
 - The value lists of `Intl.supportedValuesOf` (`SupportedValues`) and each numbering system's digits (`NumberingSystems`).
 
 - PartitionNumberPattern for Intl.NumberFormat's decimal and percent styles in standard notation: each locale's CLDR number symbols, minimum grouping digits, and decimal and percent patterns (`LocaleNumberFormat`), patterns parsed (`NumberPattern`), and digits grouped by `useGrouping` (`NumberGrouping`).
+- The currency style in standard notation: ISO 4217's minor units (`currencyDigits(_:)`), each locale's standard and accounting currency patterns, currency spacing, and unit patterns (`LocaleCurrencyFormat`), and its currency symbols, narrow symbols, and names (`CurrencyNames`).
 
-Not yet: currency and unit styles, the other notations, ranges, and the other formatters.
+Not yet: the unit style, the other notations, ranges, and the other formatters.
 
 ## Data
 
@@ -33,6 +34,9 @@ The files are committed; run the script only to move to another CLDR version.
 `numbering-system-digits.txt` and `currencies.txt` hold CLDR's numeric numbering systems and ISO 4217 codes.
 `number-formats.txt` holds each locale's number symbols and standard patterns per numbering system, keeping only the lines that differ from the locale less its last subtag's; `NumberFormatData.standard` reads it once.
 Its fields are split at ASCII spaces, so the script stops if a symbol or pattern has one; CLDR's spaces inside them are no-break spaces.
+`currency-formats.txt` holds the currency patterns the same way.
+`currency-symbols.txt`, `currency-names.txt`, and `currency-unit-patterns.txt` hold one field per line, its value the rest of the line, spaces and all, keeping only the lines the lookup needs.
+`currency-digits.txt` comes from ISO 4217's list one, which is not versioned; its header names the list's date.
 
 ## Contract
 
@@ -55,6 +59,10 @@ Its fields are split at ASCII spaces, so the script stops if a symbol or pattern
   `formatNumericToString(_:_:)` is FormatNumericToString under a `NumberDigitOptions` (the slots SetNumberFormatDigitOptions fills; the JavaScript side reads the options): its `formatted` digits have no sign, its `rounded` value keeps it.
 - `partitionNumberPattern(_:_:)` is PartitionNumberPattern: an `IntlMathematicalValue` (a `DecimalValue`, an infinity, or not-a-number) under `NumberFormatOptions` (data locale without extensions, numbering system, `NumberStyle`, `NumberSignDisplay`, `NumberGrouping`, and digit options) gives `NumberFormatPart`s whose `type` raw values are `formatToParts`'s.
   `LocaleNumberFormat.of(locale:numberingSystem:)` gives a locale's data, falling back by truncation to `und`, and to the locale's `latn` data for a numbering system it has none for.
+- `NumberStyle.currency` carries `CurrencyFormatOptions`: the uppercase code, `CurrencyDisplay`, and `CurrencySign`, each enum's raw values the option's.
+  The digit options are the caller's: `currencyDigits(_:)` gives the defaults SetNumberFormatDigitOptions takes.
+  Its parts have the type `currency` for the code, symbol, or name.
+  `LocaleCurrencyFormat.of(locale:numberingSystem:)` falls back as `LocaleNumberFormat.of` does; `CurrencyNames` takes an uppercase code and falls back to the code.
 
 ## Conformance
 

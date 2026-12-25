@@ -6,14 +6,25 @@ enum LocaleDataResource {
   /// The data lines of a resource, each split at spaces. Comment lines start
   /// with `#`.
   static func records(named name: String) -> [[String]] {
+    lines(named: name).map { $0.split(separator: " ").map(String.init) }
+  }
+
+  /// The data lines of a resource, each split at its first spaces into at
+  /// most `fieldCount` fields, so that the last field keeps its spaces.
+  static func records(named name: String, fieldCount: Int) -> [[String]] {
+    lines(named: name).map { line in
+      line.split(separator: " ", maxSplits: fieldCount - 1).map(String.init)
+    }
+  }
+
+  /// The lines of a resource that are not comments.
+  private static func lines(named name: String) -> [Substring] {
     guard let url = Bundle.module.url(forResource: name, withExtension: "txt"),
       let text = try? String(contentsOf: url, encoding: .utf8)
     else {
       preconditionFailure("Intl's resource \(name).txt is missing from its bundle.")
     }
-    return text.split(separator: "\n").compactMap { line in
-      line.hasPrefix("#") ? nil : line.split(separator: " ").map(String.init)
-    }
+    return text.split(separator: "\n").filter { !$0.hasPrefix("#") }
   }
 
   /// A resource of `from to` lines as a dictionary.

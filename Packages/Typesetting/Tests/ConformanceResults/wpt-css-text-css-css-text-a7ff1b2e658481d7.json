@@ -9,9 +9,9 @@
   "path" : "css/css-text",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: most are reftests, which need rendering" : 5088
+    "not run yet: most are reftests, which need rendering" : 4178
   },
-  "skipped" : 5088,
+  "skipped" : 4178,
   "spec" : "css-text-3",
   "standings" : {
     "tentative" : {
@@ -22,5 +22,5 @@
   },
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 5088
+  "upstreamTotal" : 4178
 }

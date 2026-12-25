@@ -23,14 +23,24 @@ import WPTSubtests
     "resources",
   ]
 
+  /// The folders of property files Style runs and reports in its rows of the same names.
+  static let styleFolders = [
+    "css/css-fonts/parsing/",
+    "css/css-text/parsing/",
+  ]
+
   @Test(arguments: directories.keys.sorted())
   func reportsTheDirectoryNotRunYet(path: String) async throws {
     let row = try #require(Self.directories[path])
     let directory = WPTTestDirectory(
       path: path, suiteFolder: PackageFolders(containing: #filePath).suites.appending(path: "wpt"),
       fetchedFolders: Self.fetchedFolders)
+    let styleFiles = try directory.testFiles().map(\.path).filter { file in
+      Self.styleFolders.contains { file.hasPrefix($0) }
+    }
     let report = ReportRow(name: row.name, area: .css, suite: "wpt", path: path, spec: row.spec)
-    try await Ratchet(row: report).run(WPTDirectoryCases(directory: directory)) { _ in
+    let notRun = WPTDirectoryCases(directory: directory, excluding: Set(styleFiles))
+    try await Ratchet(row: report).run(notRun) { _ in
       .skip(.other("not run yet: most are reftests, which need rendering"))
     }
   }

@@ -1,0 +1,1 @@
+- Kept a page where it was scrolled when its tab is selected again.

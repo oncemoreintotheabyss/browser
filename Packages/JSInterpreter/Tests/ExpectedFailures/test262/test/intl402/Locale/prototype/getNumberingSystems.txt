@@ -1,4 +1,0 @@
-lookup-locale-by-prefix.js sloppy
-lookup-locale-by-prefix.js strict
-unsupported-defaults-to-latn.js sloppy
-unsupported-defaults-to-latn.js strict

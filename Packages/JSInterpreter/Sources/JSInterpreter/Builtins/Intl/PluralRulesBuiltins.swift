@@ -184,9 +184,6 @@ extension JSRuntime {
   mutating func resolvedPluralRulesOptions(_ record: PluralRulesRecord, categories: JSObject)
     -> [(String, JSValue)]
   {
-    let digits = record.digitSlots.digits
-    let fraction = record.digitSlots.hasFractionDigits
-    let significant = record.digitSlots.hasSignificantDigits
     var options: [(String, JSValue)] = [
       ("locale", .string(heap.makeString(record.locale))),
       ("type", .string(heap.makeString(record.type.rawValue))),
@@ -195,22 +192,9 @@ extension JSRuntime {
     if record.notation == "compact" {
       options.append(("compactDisplay", .string(heap.makeString(record.compactDisplay))))
     }
-    options.append(("minimumIntegerDigits", .number(Double(digits.minimumIntegerDigits))))
-    if fraction {
-      options.append(("minimumFractionDigits", .number(Double(digits.minimumFractionDigits))))
-      options.append(("maximumFractionDigits", .number(Double(digits.maximumFractionDigits))))
-    }
-    if significant {
-      options.append(("minimumSignificantDigits", .number(Double(digits.minimumSignificantDigits))))
-      options.append(("maximumSignificantDigits", .number(Double(digits.maximumSignificantDigits))))
-    }
+    options += resolvedDigitOptions(record.digitSlots)
     options.append(("pluralCategories", .object(categories)))
-    options.append(("roundingIncrement", .number(Double(digits.roundingIncrement))))
-    options.append(("roundingMode", .string(heap.makeString(digits.roundingMode.rawValue))))
-    options.append(
-      ("roundingPriority", .string(heap.makeString(record.digitSlots.roundingPriority))))
-    options.append(
-      ("trailingZeroDisplay", .string(heap.makeString(digits.trailingZeroDisplay.rawValue))))
+    options += resolvedRoundingOptions(record.digitSlots)
     return options
   }
 }

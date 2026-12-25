@@ -23,6 +23,7 @@ enum BuiltinClosure: Hashable {
   case dynamicImportRejected
   case moduleAsyncFulfilled
   case moduleAsyncRejected
+  case numberFormatFunction
   case promiseAllResolveElement
   case promiseAllSettledRejectElement
   case promiseAllSettledResolveElement
@@ -58,6 +59,7 @@ enum BuiltinClosure: Hashable {
     case .dynamicImportRejected: JSRuntime.dynamicImportRejected
     case .moduleAsyncFulfilled: JSRuntime.moduleAsyncFulfilled
     case .moduleAsyncRejected: JSRuntime.moduleAsyncRejected
+    case .numberFormatFunction: JSRuntime.numberFormatFunction
     case .promiseAllResolveElement: JSRuntime.promiseAllResolveElement
     case .promiseAllSettledRejectElement: JSRuntime.promiseAllSettledRejectElement
     case .promiseAllSettledResolveElement: JSRuntime.promiseAllSettledResolveElement

@@ -14,6 +14,8 @@
 #   of each key, "singleton key alias value". Only values that are
 #   well-formed subtags are kept: an alias such as "Etc/GMT" could never
 #   appear in a tag.
+# - plural-rules.txt: plurals.json and ordinals.json, "type locale category
+#   condition", the condition without its samples (empty for "other").
 #
 # Every subtag is written in lowercase, with "-" between subtags. The files
 # are committed; run this only to move to another CLDR version.
@@ -70,6 +72,17 @@ def extension_value_aliases
   end.uniq
 end
 
+# "cardinal en one i = 1 and v = 0": each category's condition of a locale.
+def plural_lines(type, file)
+  fetch("cldr-core/supplemental/#{file}").dig('supplemental', "plurals-type-#{type}").flat_map do |locale, rules|
+    rules.map do |name, rule|
+      category = name.delete_prefix('pluralRule-count-')
+      condition = rule.split('@').first.strip
+      "#{type} #{subtags(locale)} #{category} #{condition}".strip
+    end
+  end
+end
+
 aliases = fetch('cldr-core/supplemental/aliases.json').dig('supplemental', 'metadata', 'alias')
 {
   'language-aliases.txt'    => 'languageAlias',
@@ -85,3 +98,6 @@ likely = fetch('cldr-core/supplemental/likelySubtags.json').dig('supplemental', 
 write('likely-subtags.txt', 'likelySubtags.json', likely.map { |from, to| "#{subtags(from)} #{subtags(to)}" })
 
 write('extension-value-aliases.txt', 'BCP 47 data', extension_value_aliases)
+
+write('plural-rules.txt', 'plurals.json and ordinals.json',
+      plural_lines('cardinal', 'plurals.json') + plural_lines('ordinal', 'ordinals.json'))

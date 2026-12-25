@@ -11,6 +11,7 @@ JSInterpreter depends on this package and makes the `Intl` objects; this package
 What exists:
 
 - `LanguageTag`: a Unicode BCP 47 locale identifier, parsed by UTS 35's `unicode_locale_id` grammar with ECMA-402's IsStructurallyValidLanguageTag, and its canonical form (CanonicalizeUnicodeLocaleId), with aliases replaced from CLDR's data as UTS 35's Annex C says.
+- CLDR's cardinal and ordinal plural rules and PluralRuleSelect, for `Intl.PluralRules`.
 - Adding and removing likely subtags, for `Intl.Locale`'s `maximize` and `minimize`.
 
 Not yet: locale negotiation and the formatters.
@@ -20,6 +21,7 @@ Not yet: locale negotiation and the formatters.
 `script/generate-locale-data` writes `Sources/Intl/Resources/` from CLDR's JSON release, pinned in the script: the alias rules, likely subtags, and the BCP 47 data's aliases of extension values, one rule per line in lowercase.
 The files are committed; run the script only to move to another CLDR version.
 `AliasData.standard` reads them once.
+`plural-rules.txt` holds each locale's plural rules, `type locale category condition`, without CLDR's samples; `PluralRuleData.standard` reads it once and stops on a condition it cannot parse.
 
 ## Contract
 
@@ -29,6 +31,8 @@ The files are committed; run the script only to move to another CLDR version.
 - `canonicalSyntax` puts variants, attributes, keywords, and fields in order, drops repeated attributes and keys, and leaves out a keyword's value of `true`.
 - `canonicalized` is CanonicalizeUnicodeLocaleId: the language identifier's aliases (languageAlias, scriptAlias, territoryAlias with likely subtags choosing among a split region's replacements, variantAlias), a transformed extension's language and field values, and a Unicode extension's values (the BCP 47 data, and subdivisionAlias for `rg` and `sd`), then `canonicalSyntax`.
 - `LanguageIdentifier.addingLikelySubtags` and `removingLikelySubtags` are UTS 35's Add Likely Subtags and Remove Likely Subtags (favoring the region), keeping the variants; an identifier with no likely subtags comes back unchanged.
+- `PluralOperands(formatted:)` reads the digits of a number as FormatNumericToString writes it; `PluralRules.select(locale:type:operands:)` is PluralRuleSelect, `categories(locale:type:)` lists a locale's categories in ECMA-402's order, and `locales` is Intl.PluralRules's available locales.
+  A locale without rules of its own takes its longest prefix's, and with none has only `other`.
 
 ## Conformance
 

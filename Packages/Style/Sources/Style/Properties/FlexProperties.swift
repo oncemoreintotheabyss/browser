@@ -89,12 +89,6 @@ enum FlexProperties {
     if cursor.consumeKeyword("last") {
       return cursor.consumeKeyword("baseline") ? .keyword("last baseline") : nil
     }
-    // `[ first | last ]? && baseline` lets the baseline come first.
-    if cursor.consumeKeyword("baseline") {
-      if cursor.consumeKeyword("last") { return .keyword("last baseline") }
-      _ = cursor.consumeKeyword("first")
-      return .keyword("baseline")
-    }
     var keywords: Set<String> = [
       "baseline", "normal", "stretch",
     ]

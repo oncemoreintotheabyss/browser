@@ -15,7 +15,7 @@ enum KeywordSerialization {
     case .direction: style.direction.rawValue
     case .display: style.display.keyword ?? "\(style.display)"
     case .float: style.float.rawValue
-    case .fontFamily: style.fontFamily.map(family).joined(separator: ", ")
+    case .fontFamily: style.fontFamily.map(FontFamilySerialization.family).joined(separator: ", ")
     case .fontFeatureSettings: featureSettings(style.fontFeatureSettings)
     case .fontSize: ComputedValueSerialization.pixels(style.fontSize)
     case .fontStretch: ComputedValueSerialization.number(style.fontStretch) + "%"
@@ -112,13 +112,6 @@ enum KeywordSerialization {
     switch offset {
     case .auto: "auto"
     case .length(let pixels): ComputedValueSerialization.pixels(pixels)
-    }
-  }
-
-  private static func family(_ family: FontFamily) -> String {
-    switch family {
-    case .generic(let generic): generic.rawValue
-    case .named(let name): "\"\(name)\""
     }
   }
 

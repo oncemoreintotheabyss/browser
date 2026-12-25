@@ -1,0 +1,1 @@
+- Added locale negotiation: BestAvailableLocale, LookupMatcher, ResolveLocale, and LookupSupportedLocales over Foundation's available locales.

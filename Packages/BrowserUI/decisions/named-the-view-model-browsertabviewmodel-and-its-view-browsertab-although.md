@@ -1,1 +1,0 @@
-# Named the view model `BrowserTabViewModel` and its view `BrowserTab` although there is only one tab: per-tab engine choice means the unit that owns a page is the tab, and the window will later hold several

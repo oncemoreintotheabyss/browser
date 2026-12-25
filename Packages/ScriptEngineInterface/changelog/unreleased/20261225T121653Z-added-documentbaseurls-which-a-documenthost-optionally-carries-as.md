@@ -1,0 +1,1 @@
+- Added DocumentBaseURLs, which a DocumentHost optionally carries as baseURLs, for the page to answer a document's base URL.

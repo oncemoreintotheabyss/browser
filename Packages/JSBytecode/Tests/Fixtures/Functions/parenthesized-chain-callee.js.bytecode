@@ -1,0 +1,27 @@
+script "" [usesThis] length 0 parameters 0 registers 6
+  0 nop
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 loadNull(r4)
+  4 initializeGlobalLexical(n0, r4)
+  5 getGlobal(r5, n0)
+  6 jumpIfNullish(r5, @9)
+  7 getProperty(r4, r5, n1)
+  8 jump(@11)
+  9 loadUndefined(r4)
+  10 loadUndefined(r5)
+  11 call(r3, r4, 0)
+  12 getGlobal(r5, n0)
+  13 jumpIfNullish(r5, @16)
+  14 getProperty(r4, r5, n1)
+  15 jump(@18)
+  16 loadUndefined(r4)
+  17 loadUndefined(r5)
+  18 jumpIfNullish(r4, @21)
+  19 call(r3, r4, 0)
+  20 jump(@22)
+  21 loadUndefined(r3)
+  22 return(r3)
+  n0 = a
+  n1 = b
+  global let n0

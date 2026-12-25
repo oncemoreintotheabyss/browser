@@ -1,0 +1,43 @@
+script "" [usesThis] length 0 parameters 0 registers 11
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 loadConstant(r4, c0)
+  4 initializeGlobalLexical(n0, r4)
+  5 loadEmpty(r7)
+  6 createClass(r6, f0, r2)
+  7 getGlobal(r8, n0)
+  8 toPropertyKey(r8, r8)
+  9 createClosure(r9, f1, r2)
+  10 setFunctionName(r9, r8)
+  11 setHomeObject(r9, r7)
+  12 newArray(r10)
+  13 appendElement(r10, r8)
+  14 appendElement(r10, r9)
+  15 setClassFields(r6, r10)
+  16 move(r5, r6)
+  17 move(r4, r6)
+  18 initializeGlobalLexical(n1, r4)
+  19 return(r3)
+  c0 = "arrow"
+  n0 = key
+  n1 = C
+  global let n0, let n1
+  f0:
+    classConstructor "C" [strict, constructor] length 0 parameters 0 registers 5
+      0 initializeFields
+      1 loadUndefined(r2)
+      2 return(r2)
+  f1:
+    method "" [strict] length 0 parameters 0 registers 5
+      0 loadClosureEnvironment(r2)
+      1 createClosure(r3, f0, r2)
+      2 getProperty(r4, r0, n0)
+      3 setFunctionName(r3, r4)
+      4 return(r3)
+      n0 = name
+      f0:
+        arrow "" [strict] length 0 parameters 0 registers 4
+          0 nop
+          1 loadUndefined(r3)
+          2 return(r3)

@@ -1,8 +1,4 @@
 constructor-binding.js sloppy
 constructor-binding.js strict
-function-name-computed-01.js sloppy
-function-name-computed-01.js strict
-function-name-computed-02.js sloppy
-function-name-computed-02.js strict
 function-toString-builtin-name.js sloppy
 function-toString-builtin-name.js strict

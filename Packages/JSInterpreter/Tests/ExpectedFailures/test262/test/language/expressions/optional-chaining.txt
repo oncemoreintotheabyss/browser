@@ -1,2 +1,0 @@
-optional-call-preserves-this.js sloppy
-optional-call-preserves-this.js strict

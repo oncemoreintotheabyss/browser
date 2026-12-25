@@ -115,7 +115,7 @@ Add folders one at a time, watching the run's length.
 `script/bootstrap` fetches each whole.
 Each is one record, WPTSubtests' `WPTDirectoryCases` over the directory less the reftests the ratchet reports: every other reftest is one skipped case, and every testharness.js file its subtests as the counter finds them.
 A folder added to the ratchet leaves the directory's record by itself.
-The `parsing` folders Style runs and reports in rows of the same names (`styleFolders`: `css/css-backgrounds/parsing` and `css/css-ui/parsing`) are left out too.
+The `parsing` folders Style runs and reports in rows of the same names (`styleFolders`: the `parsing` folders of `css-backgrounds`, `css-borders`, `css-images`, `css-text-decor`, and `css-ui`) are left out too.
 
 ## Decisions
 

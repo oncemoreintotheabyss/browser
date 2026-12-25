@@ -1,0 +1,2 @@
+internalUsage.js sloppy
+internalUsage.js strict

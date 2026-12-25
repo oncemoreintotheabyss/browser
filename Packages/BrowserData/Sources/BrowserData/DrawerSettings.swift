@@ -19,10 +19,10 @@ public struct DrawerSettings: Codable, Equatable, Sendable {
   /// The tab layouts the tabs drawer does not offer.
   public var hiddenTabLayouts: Set<String>
 
-  /// How the selected tab's snapshot is drawn.
+  /// How the selected tab's snapshot and site icon are drawn.
   public var currentThumbnails: ThumbnailStyle
 
-  /// How the other tabs' snapshots are drawn.
+  /// How the other tabs' snapshots and site icons are drawn.
   public var otherThumbnails: ThumbnailStyle
 
   /// Whether tabs other than the selected one are dimmed.

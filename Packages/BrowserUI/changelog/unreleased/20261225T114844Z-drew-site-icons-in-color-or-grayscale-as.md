@@ -1,0 +1,1 @@
+- Drew site icons in color or grayscale as Settings says, in every tab layout, not only page snapshots.

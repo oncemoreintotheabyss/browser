@@ -10,8 +10,8 @@ module LocalRun
   # GitHub keeps this much of a commit status's description.
   DESCRIPTION_LIMIT = 140
 
-  # How many local runs may build at once (#1812).
-  SLOTS = 2
+  # How many local runs may build at once (#1812, #3000).
+  SLOTS = 3
 
   module_function
 

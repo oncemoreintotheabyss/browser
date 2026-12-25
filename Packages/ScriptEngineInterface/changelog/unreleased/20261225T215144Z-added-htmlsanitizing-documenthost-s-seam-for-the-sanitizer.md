@@ -1,0 +1,1 @@
+- Added HTMLSanitizing, DocumentHost's seam for the Sanitizer class: a page configures sanitizers from Web IDL dictionaries and keeps each Sanitizer's configuration.

@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 44,
+  "name" : "wpt css-grid",
+  "package" : "Style",
+  "passing" : 16,
+  "path" : "css/css-grid/parsing/grid-area-valid.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "css-grid-2",
+  "suite" : "wpt",
+  "total" : 60,
+  "upstreamTotal" : 60
+}

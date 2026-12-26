@@ -6,7 +6,7 @@
 /// property. The files of `css/css-fonts` are in `fontFiles`, and the other `-valid` files in
 /// `validFiles`.
 enum PropertyParsingPages {
-  static let files = fontFiles + otherFiles + validFiles + otherModuleFiles
+  static let files = fontFiles + gridFiles + otherFiles + validFiles + otherModuleFiles
 
   private static let otherFiles: [String] = [
     "css/css-align/parsing/align-content-computed.html",

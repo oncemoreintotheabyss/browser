@@ -34,6 +34,7 @@ enum ConformanceRatchet {
     "css/css-flexbox/parsing",
     "css/css-fonts/parsing",
     "css/css-forced-color-adjust",
+    "css/css-grid/parsing",
     "css/css-images/parsing",
     "css/css-inline/parsing",
     "css/css-lists/parsing",

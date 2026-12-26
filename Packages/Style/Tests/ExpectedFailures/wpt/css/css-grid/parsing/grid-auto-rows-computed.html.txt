@@ -1,0 +1,3 @@
+Property grid-auto-rows value 'calc(10px - 0.5em)'
+Property grid-auto-rows value 'fit-content(calc(10px - 0.5em))'
+Property grid-auto-rows value 'minmax(calc(10px - 0.5em), max-content)'

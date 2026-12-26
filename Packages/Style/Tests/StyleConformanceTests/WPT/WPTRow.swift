@@ -235,6 +235,7 @@ struct WPTRow: Sendable {
     displayParsing,
     flexboxParsing,
     fontsParsing,
+    gridParsing,
     imagesParsing,
     inlineParsing,
     listsParsing,

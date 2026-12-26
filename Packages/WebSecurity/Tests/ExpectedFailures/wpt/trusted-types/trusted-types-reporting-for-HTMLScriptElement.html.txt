@@ -1,1 +1,0 @@
-Violation report for plain string (innerText)

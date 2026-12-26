@@ -1,1 +1,0 @@
-Require trusted types for 'script' block create script.

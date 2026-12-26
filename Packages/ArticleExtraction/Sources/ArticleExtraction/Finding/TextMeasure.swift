@@ -18,15 +18,21 @@ struct TextMeasure {
   }
 
   /// Adds a run of text, which ends where a paragraph or another block does.
-  mutating func add(_ run: TextRun) {
+  mutating func add(_ run: TextRun, sentenceLength: Int) {
     total += run.length
     linked += run.linked
-    guard run.length >= Self.sentenceLength, run.linked * 2 < run.length else { return }
+    guard run.length >= sentenceLength, run.linked * 2 < run.length else { return }
     running += run.length - run.linked
     longestRun = max(longestRun, run.length)
   }
 
+  /// The length of paragraph that every article has at least one of, and few home pages do.
+  static let paragraphLength = 140
+
   /// The length from which a run of text is taken for a sentence: menus, buttons, dates, and
   /// headings are mostly shorter. `decisions/how-the-article-is-found.md` says where it is from.
   static let sentenceLength = 40
+
+  /// The same for a page of short lines, such as a poem.
+  static let lineLength = 10
 }

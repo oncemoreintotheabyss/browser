@@ -1,0 +1,1 @@
+- Added bylines from the page's own text, for pages whose metadata names no author.

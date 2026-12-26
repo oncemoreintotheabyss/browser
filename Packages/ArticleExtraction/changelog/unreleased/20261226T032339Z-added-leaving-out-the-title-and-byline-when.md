@@ -1,0 +1,1 @@
+- Added leaving out the title and byline when the article's text repeats them.

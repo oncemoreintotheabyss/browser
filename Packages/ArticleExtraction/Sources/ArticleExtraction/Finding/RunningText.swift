@@ -11,9 +11,12 @@ struct RunningText {
   /// Whether `node` is a block whose text was counted.
   func isCounted(_ node: NodeID) -> Bool { measures[node] != nil }
 
-  /// Measures the blocks in `body`, leaving out what is never the article.
-  init(of body: NodeID, in dom: DOMTree) {
-    var walk = Walk(blocks: [Block(node: body)])
+  /// Measures the blocks in `body`, leaving out what is never the article. A run of text
+  /// counts as running text from `sentenceLength` characters.
+  init(
+    of body: NodeID, in dom: DOMTree, sentenceLength: Int = TextMeasure.sentenceLength
+  ) {
+    var walk = Walk(sentenceLength: sentenceLength, blocks: [Block(node: body)])
     // An explicit stack rather than recursion: markup can nest deeper than the call stack.
     var steps = dom.children(of: body).reversed().map(Step.enter)
     while let step = steps.popLast() {
@@ -39,6 +42,7 @@ struct RunningText {
   }
 
   private struct Walk {
+    let sentenceLength: Int
     var blocks: [Block]
     var linkDepth = 0
 
@@ -49,7 +53,9 @@ struct RunningText {
           dom.textContent(of: node) ?? "", isLinked: linkDepth > 0)
         return []
       }
-      guard dom.kind(of: node) == .element, !dom.isNeverArticle(node) else { return [] }
+      guard dom.kind(of: node) == .element, !dom.isNeverArticle(node),
+        !dom.isFallback(node)
+      else { return [] }
       let children = dom.children(of: node).reversed().map(Step.enter)
       if dom.localName(of: node) == "br" {
         blocks[blocks.count - 1].run.addLineBreak()
@@ -75,7 +81,7 @@ struct RunningText {
 
     private mutating func endRun() {
       let last = blocks.count - 1
-      blocks[last].measure.add(blocks[last].run)
+      blocks[last].measure.add(blocks[last].run, sentenceLength: sentenceLength)
       blocks[last].run = TextRun()
     }
   }

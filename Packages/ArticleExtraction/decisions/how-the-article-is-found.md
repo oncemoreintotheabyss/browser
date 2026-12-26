@@ -8,7 +8,9 @@ The article is where the running text is.
    Several like that are a list of articles, and the search starts from the body.
 4. From there it goes down to the child with the most running text, for as long as that child holds nearly all of it.
 5. The siblings that carry the text on are kept, in order: paragraphs, elements with the same name and class as the found part, and the heading right before one of those.
-6. The page has no article when what was found has no whole paragraph, or too little text.
+6. When what was found has no whole paragraph, or too little text, the search is made once more, counting lines from 10 characters: a poem, or a photo story with a line under each picture.
+   That takes 1500 characters, and at most a tenth of the text in links.
+   Otherwise the page has no article.
 
 It works on lengths and shares, not on a page's class names, which say how it looks more often than what it is.
 
@@ -31,7 +33,6 @@ A character of Chinese, Japanese, or Korean counts as two.
 
 - A home page or a category page with a real paragraph about itself still gives an article.
 - The smallest test pages, with one sentence or less, give none.
-- A page with little text of its own and many comments gives the comments.
 
 Rejected: the part whose text most outweighs the other text in it.
 It lost fewer paragraphs, but kept a menu or a list of stories on one page in five.

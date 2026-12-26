@@ -1,0 +1,1 @@
+- Added leaving out what is not the article: navigation, forms, share and subscribe boxes, related stories, comments, and advertisements.

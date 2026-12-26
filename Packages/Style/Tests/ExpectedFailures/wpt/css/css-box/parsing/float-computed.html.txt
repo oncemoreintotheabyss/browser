@@ -1,2 +1,0 @@
-Property float value 'inline-end'
-Property float value 'inline-start'

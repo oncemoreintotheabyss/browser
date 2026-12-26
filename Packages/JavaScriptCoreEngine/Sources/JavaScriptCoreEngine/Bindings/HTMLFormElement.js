@@ -33,8 +33,64 @@
     bindings.constructEntryList(form, submitter === form ? null : submitter);
   };
 
+  // https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#reflecting-content-attributes-in-idl-attributes
+  function reflectString(prototype, property, attribute) {
+    Object.defineProperty(prototype, property, {
+      get() { return native.getAttribute(node(this), attribute) ?? ""; },
+      set(value) { native.setAttribute(node(this), attribute, String(value)); },
+      enumerable: true,
+      configurable: true
+    });
+  }
+
+  // An enumerated attribute's keyword, ASCII case-insensitively, or its default for a missing
+  // or invalid value.
+  function reflectEnumerated(prototype, property, attribute, keywords) {
+    Object.defineProperty(prototype, property, {
+      get() {
+        const value = (native.getAttribute(node(this), attribute) ?? "").replace(/[A-Z]/g,
+          (letter) => letter.toLowerCase());
+        return keywords.includes(value) ? value : keywords[0];
+      },
+      set(value) { native.setAttribute(node(this), attribute, String(value)); },
+      enumerable: true,
+      configurable: true
+    });
+  }
+
+  // https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-enctype
+  const encodingTypes = ["application/x-www-form-urlencoded", "multipart/form-data", "text/plain"];
+  const controlsCollections = new WeakMap();
+
   class HTMLFormElement extends bindings.interfaces.HTMLElement {
     constructor() { bindings.illegalConstructor(); }
+
+    // The document's URL when the attribute is missing or empty, else a reflected URL.
+    // https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#dom-fs-action
+    get action() {
+      const form = node(this);
+      const value = native.getAttribute(form, "action") ?? "";
+      if (value === "") return native.nodeURL(native.nodeDocument(form));
+      return native.parseURL(value, native.nodeBaseURL(form))[0] ?? value;
+    }
+    set action(value) { native.setAttribute(node(this), "action", bindings.usvString(value)); }
+
+    get noValidate() { return native.hasAttribute(node(this), "novalidate"); }
+    set noValidate(value) {
+      if (value) native.setAttribute(node(this), "novalidate", "");
+      else native.removeAttribute(node(this), "novalidate");
+    }
+
+    // https://html.spec.whatwg.org/multipage/forms.html#dom-form-elements
+    get elements() {
+      if (!controlsCollections.has(this)) {
+        controlsCollections.set(this, bindings.formControlsCollection(node(this)));
+      }
+      return controlsCollections.get(this);
+    }
+
+    // https://html.spec.whatwg.org/multipage/forms.html#dom-form-length
+    get length() { return bindings.formControls(node(this)).length; }
 
     // https://html.spec.whatwg.org/multipage/forms.html#dom-form-submit
     submit() {
@@ -62,6 +118,14 @@
     value: "HTMLFormElement", configurable: true
   });
 
+  reflectString(HTMLFormElement.prototype, "acceptCharset", "accept-charset");
+  reflectEnumerated(HTMLFormElement.prototype, "autocomplete", "autocomplete", ["on", "off"]);
+  reflectEnumerated(HTMLFormElement.prototype, "enctype", "enctype", encodingTypes);
+  reflectEnumerated(HTMLFormElement.prototype, "encoding", "enctype", encodingTypes);
+  reflectEnumerated(HTMLFormElement.prototype, "method", "method", ["get", "post", "dialog"]);
+  reflectString(HTMLFormElement.prototype, "name", "name");
+  reflectString(HTMLFormElement.prototype, "rel", "rel");
+  reflectString(HTMLFormElement.prototype, "target", "target");
   bindings.defineTokenList(HTMLFormElement.prototype, "relList", "rel");
   bindings.expose("HTMLFormElement", HTMLFormElement);
 })

@@ -14,7 +14,9 @@
     native.children(node(object)).filter((handle) => native.nodeType(handle) === 1);
 
   class ParentNode {
-    get children() { return bindings.htmlCollection(elementChildren(this)); }
+    get children() {
+      return bindings.sameObject(this, "children", () => bindings.treeHTMLCollection(() => elementChildren(this)));
+    }
     get firstElementChild() { return wrap(elementChildren(this)[0]); }
     get lastElementChild() { return wrap(elementChildren(this).at(-1)); }
     get childElementCount() { return elementChildren(this).length; }

@@ -22,8 +22,24 @@
   // Document's and Element's getElementsByTagNameNS().
   // https://dom.spec.whatwg.org/#concept-getelementsbytagnamens
   bindings.elementsByTagNameNS = function (root, namespace, localName) {
-    const handles = native.getElementsByTagNameNS(node(root), namespaceOrNull(namespace), String(localName));
-    return bindings.htmlCollection(handles);
+    const handle = node(root);
+    const namespaceName = namespaceOrNull(namespace);
+    const name = String(localName);
+    return bindings.treeHTMLCollection(() => native.getElementsByTagNameNS(handle, namespaceName, name));
+  };
+
+  // https://dom.spec.whatwg.org/#concept-getelementsbytagname
+  bindings.elementsByTagName = function (root, qualifiedName) {
+    const handle = node(root);
+    const name = String(qualifiedName);
+    return bindings.treeHTMLCollection(() => native.getElementsByTagName(handle, name));
+  };
+
+  // https://dom.spec.whatwg.org/#concept-getelementsbyclassname
+  bindings.elementsByClassName = function (root, classNames) {
+    const handle = node(root);
+    const names = String(classNames);
+    return bindings.treeHTMLCollection(() => native.getElementsByClassName(handle, names));
   };
 
   class Element extends bindings.interfaces.Node {
@@ -67,15 +83,11 @@
     matches(selectors) { return native.matches(node(this), String(selectors)); }
     webkitMatchesSelector(selectors) { return this.matches(selectors); }
     closest(selectors) { return wrap(native.closest(node(this), String(selectors))); }
-    getElementsByTagName(name) {
-      return bindings.htmlCollection(native.getElementsByTagName(node(this), String(name)));
-    }
+    getElementsByTagName(name) { return bindings.elementsByTagName(this, name); }
     getElementsByTagNameNS(namespace, localName) {
       return bindings.elementsByTagNameNS(this, namespace, localName);
     }
-    getElementsByClassName(names) {
-      return bindings.htmlCollection(native.getElementsByClassName(node(this), String(names)));
-    }
+    getElementsByClassName(names) { return bindings.elementsByClassName(this, names); }
 
     get innerHTML() { return native.innerHTML(node(this)); }
     set innerHTML(value) { native.setInnerHTML(node(this), value === null ? "" : String(value)); }

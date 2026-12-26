@@ -28,6 +28,7 @@ Those windows' documents load in the order their requests went out, whichever an
 A `srcdoc` document's relative URLs resolve against the page's URL, not its parent's.
 Each document's host has the referrer policy of its policy container (#2411): a frame's from its response's `Referrer-Policy` header, a srcdoc document's its parent's, and the last valid `<meta name="referrer">` the parser has reached before each script replacing it (`DocumentReferrerPolicy`, `DocumentScripts`); the page's own header policy is the one its caller passes to `run(referrerPolicy:)` (#2413).
 A frame's document's `referrer` is the one its navigation's request went out with, as the fetcher answers it (#2414); a srcdoc document's is empty.
+That request has the navigation's referrer policy, which a hyperlink sets (#3372).
 The `script` elements a script inserts and the iframes' navigations name their document as their request's client.
 
 A `script` element a script inserts (`PageScriptElements`, #2369) is prepared by `PageScripts`' `InsertedScript`: an inline one runs at once; an external one is fetched through the run's fetcher with destination "script" and its `crossorigin`, `integrity`, and `referrerpolicy` (`ScriptRequest`), or read from the checkout as an iframe's `src` is, then runs and fires `load` as a task; a network error, a status that is not ok, or an empty or unparsable `src` fires `error`.

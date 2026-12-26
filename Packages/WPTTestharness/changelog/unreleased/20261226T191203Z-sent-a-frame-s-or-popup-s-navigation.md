@@ -1,0 +1,1 @@
+- Sent a frame's or popup's navigation request with the referrer policy its FrameNavigation carries.

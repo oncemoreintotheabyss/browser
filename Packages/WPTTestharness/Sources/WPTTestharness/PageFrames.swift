@@ -50,11 +50,13 @@ final class PageFrames: FrameLoading {
 
   /// Fetches the document as a navigation does: destination "iframe" for an iframe's, or
   /// "document" for an auxiliary window's, from the document that navigates. A network error
-  /// loads an empty document, as a browser's error page would. The document's referrer policy
-  /// is its response's `Referrer-Policy`, and its referrer the one its request went out with.
+  /// loads an empty document, as a browser's error page would. The request's referrer policy
+  /// is the navigation's, which a hyperlink sets. The document's referrer policy is its
+  /// response's `Referrer-Policy`, and its referrer the one its request went out with.
   private func fetch(_ url: String, through fetches: PageFetches, navigation: FrameNavigation) {
     let request = ResourceRequest(
-      url: url, mode: "navigate", credentials: "include", destination: navigation.destination,
+      url: url, mode: "navigate", credentials: "include",
+      referrerPolicy: navigation.referrerPolicy, destination: navigation.destination,
       client: navigation.client)
     // An auxiliary window's document loads in the order the windows were opened, so a page
     // that counts its popups' messages sees the same order on every run.

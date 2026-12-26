@@ -29,18 +29,27 @@ public final class FrameNavigation {
   /// https://fetch.spec.whatwg.org/#concept-request-destination
   public let destination: String
 
+  /// The referrer policy of the navigation's request, a Referrer Policy token: what a
+  /// hyperlink's `noreferrer` or `referrerpolicy` attribute sets. Empty when nothing set one,
+  /// so the request takes its client's.
+  ///
+  /// https://html.spec.whatwg.org/multipage/links.html#following-hyperlinks-2
+  public let referrerPolicy: String
+
   public init(
     makeWindow: @escaping @MainActor () -> FrameWindow?,
     finish: @escaping @MainActor () -> Void,
     sandboxesOrigin: Bool = false,
     client: ResourceClient? = nil,
-    destination: String = "iframe"
+    destination: String = "iframe",
+    referrerPolicy: String = ""
   ) {
     windowMaker = makeWindow
     finisher = finish
     self.sandboxesOrigin = sandboxesOrigin
     self.client = client
     self.destination = destination
+    self.referrerPolicy = referrerPolicy
   }
 
   /// The new window the document goes in, which replaces the iframe's current one, or nil

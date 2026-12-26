@@ -37,6 +37,7 @@ Exposed, all plain data or `@MainActor` protocols:
   A navigation the engine abandoned since gives no window, and its `finish()` does nothing.
   A navigation's `sandboxesOrigin` says the iframe's `sandbox` attribute lacks `allow-same-origin`, so the page gives the document a new opaque origin.
   Its `client` is the iframe's document, as the client of the navigation's request and the document a srcdoc document inherits its referrer policy from.
+  Its `referrerPolicy` (#3372) is the request's own, which a hyperlink's `noreferrer` or `referrerpolicy` sets; empty, the request takes its client's.
 - `ScriptElementLoading`, which a `DocumentHost` optionally carries as `scripts` (for the `script` elements a script inserts, #2363): when a `script` element that has not already started becomes connected, the engine hands the page a `ScriptElementPreparation`, with the element and its `src` parsed against the document's base URL.
   The page decides from the element's attributes whether it runs, runs an inline script at once or fetches an external one, runs it through the preparation's `run(_:)` in the element's realm, and fires `load` or `error` through it as a task.
   Scripts the parser inserts, and those `innerHTML` and `DOMParser` make, are already started, so the engine never hands them over.

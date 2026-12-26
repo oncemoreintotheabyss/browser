@@ -36,6 +36,15 @@ import Testing
     #expect(navigation.client == client)
   }
 
+  @Test func aNavigationsReferrerPolicyIsEmptyUnlessItsHyperlinkSetsOne() {
+    let plain = FrameNavigation(makeWindow: { nil }, finish: {})
+    let link = FrameNavigation(
+      makeWindow: { nil }, finish: {}, destination: "document", referrerPolicy: "no-referrer")
+
+    #expect(plain.referrerPolicy.isEmpty)
+    #expect(link.referrerPolicy == "no-referrer")
+  }
+
   @Test func aSourceIsAURLOrSrcdocMarkup() {
     #expect(FrameSource.url("https://example.org/") != FrameSource.srcdoc("https://example.org/"))
   }

@@ -14,7 +14,7 @@ For each part, the first of these that has text is taken:
 The order comes from reading what Mozilla's test pages state beside what is expected of them.
 JSON-LD describes the article itself, while Open Graph and Twitter's cards are often a line to catch the eye on another site.
 
-JSON-LD counts only when its context is schema.org and its type is `Article` or one under it, as https://schema.org/Article lists them (read December 2026).
+JSON-LD counts only when its context is schema.org and its type is `Article` or one under it, as [schema.org](https://schema.org/Article) lists them (read December 2026).
 
 ## The less obvious parts
 

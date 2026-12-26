@@ -1,0 +1,1 @@
+- background-clip carries border-area, text, and border-area text (BackgroundClip).

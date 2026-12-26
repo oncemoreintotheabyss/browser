@@ -260,7 +260,7 @@ import Testing
     let style = try style()
 
     #expect(style.backgroundAttachment == [.fixed, .local])
-    #expect(style.backgroundClip == [.paddingBox, .contentBox])
+    #expect(style.backgroundClip == [.paddingBox, .borderAreaText])
     #expect(
       style.backgroundImage == [
         .url(ImageReference(url: "dots.png", baseURL: "https://example.test/style.css")), .none,

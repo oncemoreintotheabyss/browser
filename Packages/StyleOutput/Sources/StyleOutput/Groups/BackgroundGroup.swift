@@ -8,7 +8,7 @@
 /// to match it, as the specification says.
 struct BackgroundGroup: Hashable, Sendable {
   var attachment = [BackgroundAttachment.scroll]
-  var clip = [BackgroundBox.borderBox]
+  var clip = [BackgroundClip.borderBox]
   var color = StyleColor.transparent
   var image = [BackgroundImage.none]
   var origin = [BackgroundBox.paddingBox]
@@ -53,7 +53,7 @@ extension ComputedStyle {
   }
 
   /// `background-clip`, per layer. Initial value: `border-box`.
-  public var backgroundClip: [BackgroundBox] {
+  public var backgroundClip: [BackgroundClip] {
     get { background.value.clip }
     set { background.value.clip = newValue }
   }

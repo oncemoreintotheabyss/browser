@@ -44,9 +44,11 @@ struct BoxDecorations {
     commands += shadows.filter { !$0.isInset }.map { boxShadow($0, box: borderBox) }
     let boxes = BackgroundBoxes(placed: placed, snapping: snapping)
     if paintsBackground {
-      let colorBox = boxes.rectangle(of: style.backgroundClip.last ?? .borderBox)
       let background = style.backgroundColor.resolved(currentColor: style.color)
-      if background.alpha > 0, colorBox.size.width > 0, colorBox.size.height > 0 {
+      if background.alpha > 0,
+        let colorBox = boxes.rectangle(of: style.backgroundClip.last ?? .borderBox),
+        colorBox.size.width > 0, colorBox.size.height > 0
+      {
         // Rounded only when clipped to the border box: the inner corners of
         // a padding or content box are not worked out yet.
         commands.append(

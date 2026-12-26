@@ -144,6 +144,7 @@ enum ValueDescription {
     switch value {
     case .attachment(let attachment): attachment.rawValue
     case .box(let box): box.rawValue
+    case .clip(let clip): clip.rawValue
     case .gradient(let gradient): "\(gradient)"
     case .image(.none): "none"
     case .image(.url(let reference)): "url(\(reference.url))"

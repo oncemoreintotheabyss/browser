@@ -8,6 +8,8 @@ import StyleOutput
 public enum BackgroundLayerValue: Sendable, Hashable {
   case attachment(BackgroundAttachment)
   case box(BackgroundBox)
+  /// A `background-clip`, which may also be `border-area` or `text`.
+  case clip(BackgroundClip)
   /// A gradient, whose lengths are computed later.
   case gradient(SpecifiedGradient)
   /// `none` or an image by URL.

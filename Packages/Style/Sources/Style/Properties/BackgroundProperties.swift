@@ -7,7 +7,7 @@ import StyleOutput
 enum BackgroundProperties {
   static let backgroundAttachment = layers(.backgroundAttachment, BackgroundGrammar.attachment)
   static let backgroundColor = PropertyDefinition.longhand(.backgroundColor, ValueGrammar.color)
-  static let backgroundClip = layers(.backgroundClip, BackgroundGrammar.box)
+  static let backgroundClip = layers(.backgroundClip, BackgroundGrammar.clip)
   static let backgroundImage = layers(.backgroundImage, BackgroundGrammar.image)
   static let backgroundOrigin = layers(.backgroundOrigin, BackgroundGrammar.box)
   static let backgroundPositionX = layers(.backgroundPositionX, BackgroundGrammar.positionX)

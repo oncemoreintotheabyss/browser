@@ -1,5 +1,0 @@
-border-area border-box
-border-area padding-box
-border-area text sets background-clip
-border-area text sets background-origin to border-box
-text border-area serializes as border-area text

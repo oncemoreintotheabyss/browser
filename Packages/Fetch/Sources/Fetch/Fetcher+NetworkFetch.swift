@@ -9,7 +9,7 @@ extension Fetcher {
     do {
       response =
         request.mode == .webSocket
-        ? try await Self.obtainWebSocketConnection(request)
+        ? try await network.openWebSocket(request)
         : try await network.send(request)
     } catch let error as NetworkError {
       return .networkError(error)

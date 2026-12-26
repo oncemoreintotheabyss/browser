@@ -1,7 +1,7 @@
 # A WebSocket's handshake and framing are Network.framework's
 
 (#3275): `WebSocketChannel` opens an `NWConnection` with `NWProtocolWebSocket`, which writes the opening handshake, checks `Sec-WebSocket-Accept`, and frames messages.
-The request still goes through `Fetcher.fetch` in the WebSocket mode, so main fetch's checks and HTTP-network-or-cache fetch's headers are the ones every request gets; only HTTP-network fetch differs, opening the connection itself instead of asking the `HTTPNetwork`.
+The request still goes through `Fetcher.fetch` in the WebSocket mode, so main fetch's checks and HTTP-network-or-cache fetch's headers are the ones every request gets; only HTTP-network fetch differs, asking the `HTTPNetwork` to open a connection (`openWebSocket(_:)`) instead of to send the request.
 Its header list is handed to Network.framework as additional header fields, beside the `Host`, `Upgrade`, `Connection`, and `Sec-WebSocket-*` fields Network.framework writes.
 
 Rejected: the handshake over our own HTTP/1.1 client and RFC 6455 framing of our own.

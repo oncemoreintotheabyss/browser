@@ -131,26 +131,21 @@ extension JSRuntime {
   }
 
   /// Calls each live FinalizationRegistry's cleanup callback once for every
-  /// held value whose target a collection found dead: the job
-  /// HostEnqueueFinalizationRegistryCleanupJob schedules. The embedder calls
-  /// it when it runs such jobs, such as between tasks; an exception in a
-  /// callback is reported through `output` and does not stop the others.
+  /// held value whose target a collection found dead, for a host with no
+  /// task queue of its own (a shell): every job of
+  /// `takeFinalizationCleanupJobs()` at once. An exception in a callback is
+  /// reported through `output` and does not stop the others.
   ///
   /// ECMA-262 section 9.13: <https://tc39.es/ecma262/#sec-host-cleanup-finalization-registry>
   public mutating func runFinalizationCleanup() {
-    registryLoop: for reference in finalizationRegistries {
-      guard let registry = heap.target(of: reference)?.object,
-        let slots = heap.internalSlots(of: registry), !slots.finalized.isEmpty
-      else { continue registryLoop }
-      let scope = heap.openRootScope()
-      defer { heap.closeRootScope(scope) }
-      _ = heap.root(.object(registry))
-      let heldValues = slots.finalized
-      for value in heldValues { _ = heap.root(value) }
-      heap.withInternalSlots(of: registry) { $0.finalized = [] }
-      for value in heldValues {
+    for job in takeFinalizationCleanupJobs() {
+      defer { heap.releasePersistentRoot(job.root) }
+      guard let registry = heap.value(of: job.root).object else { continue }
+      var isFinished = false
+      while !isFinished {
         do {
-          _ = try callFunction(slots.values[0], this: .undefined, arguments: [value])
+          try cleanUpFinalizationRegistry(registry)
+          isFinished = true
         } catch {
           output("Uncaught in a FinalizationRegistry cleanup callback: \(display(error.value))")
         }

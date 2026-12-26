@@ -13,6 +13,13 @@
   },
   "skipped" : 41,
   "spec" : "css-flexbox-1",
+  "standings" : {
+    "tentative" : {
+      "passing" : 1,
+      "total" : 6,
+      "upstreamTotal" : 6
+    }
+  },
   "suite" : "wpt",
   "total" : 194,
   "upstreamTotal" : 235

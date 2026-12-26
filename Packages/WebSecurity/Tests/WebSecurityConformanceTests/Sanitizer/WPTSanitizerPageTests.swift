@@ -10,7 +10,9 @@ import WPTTestharness
 /// (`PageSanitizing`).
 ///
 /// `setHTML()` and `parseHTML()` parse with the configuration `PageSanitizing` gives the
-/// parser (`ParserSanitizerConfiguration`). A subtest the page does not register is skipped,
+/// parser (`ParserSanitizerConfiguration`). Its `fetch()` is answered from the checkout as
+/// wptserve would (`CheckoutFetcher`), so the tree-construction pages read their `.sub.dat`
+/// cases. A subtest the page does not register is skipped,
 /// and the harness's own case is added when it did not complete cleanly.
 @Suite struct WPTSanitizerPageTests {
   static let directory = "sanitizer-api"
@@ -36,15 +38,17 @@ import WPTTestharness
 
   @MainActor
   @Test(arguments: files)
-  func file(path: String) throws {
+  func file(path: String) async throws {
     let suiteFolder = WPTNotRunYetTests.suiteFolder
     let origin = path.contains(".https.") ? TestharnessPage.secureOrigin : TestharnessPage.origin
     let page = TestharnessPage(path: path, root: suiteFolder, origin: origin)
     let headers = suiteFolder.appending(path: path + ".headers")
-    let results = try page.run(
+    let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
-      computedStyle: NoPageComputedStyle(), urls: PageURLs(),
-      trustedTypes: PageTrustedTypes(headersFile: headers), sanitizing: PageSanitizing())
+      computedStyle: NoPageComputedStyle(), headerRules: PermissiveHeaderRules(),
+      urls: PageURLs(), encodings: PageEncodings(),
+      trustedTypes: PageTrustedTypes(headersFile: headers), sanitizing: PageSanitizing(),
+      fetcher: CheckoutFetcher(page: page))
     let file = WPTTestFile(
       path: path, suiteFolder: suiteFolder, fetchedFolders: WPTNotRunYetTests.fetchedFolders)
     let counted = try WPTSubtestCounter().count(file)

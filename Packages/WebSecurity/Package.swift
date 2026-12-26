@@ -38,6 +38,8 @@ let package = Package(
     // Tests only: the selectors the sanitizer-api pages query their documents with.
     .package(path: "../Selectors"),
     .package(path: "../Style"),
+    // Tests only: decodes the .sub.dat files the sanitizer-api pages fetch.
+    .package(path: "../TextEncoding"),
   ],
   targets: [
     .target(
@@ -60,8 +62,8 @@ let package = Package(
       name: "WebSecurityConformanceTests",
       dependencies: [
         "ConformanceRunner", "DocumentParser", "DOM", "HTMLParser", "Infra", "JavaScriptCoreEngine",
-        "JSParser", "MIMESniffing", "ScriptEngineInterface", "Selectors", "Style", "WebSecurity",
-        "WebURL", "WPTSubtests", "WPTTestharness",
+        "JSParser", "MIMESniffing", "ScriptEngineInterface", "Selectors", "Style", "TextEncoding",
+        "WebSecurity", "WebURL", "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

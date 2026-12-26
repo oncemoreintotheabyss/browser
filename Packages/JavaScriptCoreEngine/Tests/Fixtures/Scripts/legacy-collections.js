@@ -38,3 +38,8 @@ console.log(
   errorName(() => Object.defineProperty(named, "first", { value: 1 })),
   errorName(() => Object.preventExtensions(children)),
   errorName(() => { delete children[0]; }), children[0] === list.firstChild);
+
+const classes = list.firstChild.classList;
+console.log(
+  errorName(() => Object.preventExtensions(classes)), errorName(() => { delete classes[0]; }),
+  errorName(() => { delete classes[5]; }), classes[0]);

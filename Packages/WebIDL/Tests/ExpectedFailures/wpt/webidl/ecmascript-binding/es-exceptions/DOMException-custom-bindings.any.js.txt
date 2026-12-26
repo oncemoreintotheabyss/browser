@@ -1,3 +1,0 @@
-Object.prototype.toString behavior is like other interfaces
-does not inherit from Error: class-side
-message property descriptor

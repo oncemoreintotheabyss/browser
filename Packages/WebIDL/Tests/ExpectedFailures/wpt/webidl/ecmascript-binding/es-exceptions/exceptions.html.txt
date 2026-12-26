@@ -1,4 +1,0 @@
-In iframe: Object.prototype.toString.call(exception) === "[object DOMException]"
-In iframe: exception.hasOwnProperty("message")
-Object.prototype.toString.call(exception) === "[object DOMException]"
-exception.hasOwnProperty("message")

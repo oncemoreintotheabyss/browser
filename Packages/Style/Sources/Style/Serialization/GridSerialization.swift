@@ -5,7 +5,10 @@ enum GridSerialization {
   static func value(of property: StyleProperty, in style: ComputedStyle) -> String? {
     switch property {
     case .gridAutoColumns: tracks(style.gridAutoColumns)
-    case .gridAutoFlow: style.gridAutoFlow.rawValue
+    case .gridAutoFlow:
+      autoFlow(
+        isColumn: [.column, .columnDense].contains(style.gridAutoFlow),
+        isDense: [.columnDense, .rowDense].contains(style.gridAutoFlow))
     case .gridAutoRows: tracks(style.gridAutoRows)
     case .gridColumnEnd: line(style.gridColumnEnd)
     case .gridColumnStart: line(style.gridColumnStart)
@@ -59,6 +62,16 @@ enum GridSerialization {
     case .minContent: "min-content"
     case .maxContent: "max-content"
     case .auto: "auto"
+    }
+  }
+
+  /// `grid-auto-flow`: the direction, then `dense`, with `row` left out beside `dense`.
+  static func autoFlow(isColumn: Bool, isDense: Bool) -> String {
+    switch (isColumn, isDense) {
+    case (true, true): "column dense"
+    case (true, false): "column"
+    case (false, true): "dense"
+    case (false, false): "row"
     }
   }
 

@@ -54,6 +54,7 @@ public enum ComponentSpecifiedSerialization {
       BackgroundSpecifiedSerialization.value(of: name, components)
     case "box-shadow", "text-shadow": ShadowSpecifiedSerialization.value(of: components)
     case "color-scheme": colorScheme(components)
+    case "grid-auto-flow": gridAutoFlow(components)
     case "counter-increment":
       CounterSpecifiedSerialization.value(of: components, defaultValue: 1)
     case "counter-reset", "counter-set":
@@ -80,6 +81,17 @@ public enum ComponentSpecifiedSerialization {
       }
     }
     return (schemes + (isOnly ? ["only"] : [])).joined(separator: " ")
+  }
+
+  /// `grid-auto-flow`: the direction, then `dense`, with `row` left out beside `dense`, as
+  /// browsers write it.
+  private static func gridAutoFlow(_ components: [CSSComponentValue]) -> String? {
+    let keywords = components.compactMap { component -> String? in
+      guard case .identifier(let name) = component.tokenKind else { return nil }
+      return name.asciiLowercased()
+    }
+    return GridSerialization.autoFlow(
+      isColumn: keywords.contains("column"), isDense: keywords.contains("dense"))
   }
 
   /// Each side's value, from the components written: one for every side, or, for four sides,

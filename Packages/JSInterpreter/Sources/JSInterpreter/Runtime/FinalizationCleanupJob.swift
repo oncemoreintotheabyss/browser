@@ -54,7 +54,7 @@ extension JSRuntime {
       let scope = heap.openRootScope()
       defer { heap.closeRootScope(scope) }
       _ = heap.root(heldValue)
-      heap.withInternalSlots(of: registry) { $0.finalized.removeFirst() }
+      _ = heap.withInternalSlots(of: registry) { $0.finalized.removeFirst() }
       _ = try callFunction(slots.values[0], this: .undefined, arguments: [heldValue])
     }
   }

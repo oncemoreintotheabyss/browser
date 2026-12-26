@@ -113,7 +113,9 @@ extension JSRuntime {
     return keyValue(try toPropertyKey(key))
   }
 
-  /// `object.name = value`, through the instruction's inline cache.
+  /// `object.name = value`, through the instruction's inline cache: an own
+  /// writable data property, or at a site that adds the property
+  /// (`this.x = x` in a constructor), what adding it did.
   @inline(__always)
   mutating func setProperty(
     _ base: JSValue,
@@ -122,14 +124,35 @@ extension JSRuntime {
     _ state: ExecutionState
   ) throws(JSThrow) {
     let cache = state.cacheBase + state.next - 1
-    if let object = base.object, let cached = caches[cache]?.property, cached.isWritable,
-      heap.setCachedValue(value, of: object, cached)
-    {
-      return
+    if let object = base.object, let cached = caches[cache] {
+      switch cached {
+      case .property(let property):
+        if property.isWritable, heap.setCachedValue(value, of: object, property) { return }
+      case .addition(let addition):
+        if heap.addCachedProperty(value, to: object, addition) { return }
+      }
     }
+    try setPropertyUncached(base, name, value, cache: cache, state)
+  }
+
+  /// PutValue for `object.name = value` on a cache miss, then the entry for
+  /// the next write: what adding the property did, if this write added it
+  /// with nothing on the prototype chain in the way, or else where the
+  /// object keeps it.
+  private mutating func setPropertyUncached(
+    _ base: JSValue,
+    _ name: NameIndex,
+    _ value: JSValue,
+    cache: Int,
+    _ state: ExecutionState
+  ) throws(JSThrow) {
     let key = key(name, state)
+    let addition = base.object.flatMap { heap.cacheableAddition($0, key) }
     try putValue(base, key, value, isStrict: isStrict(state))
-    if let object = base.object, let cached = heap.cacheableProperty(object, key), cached.isWritable
+    if let addition {
+      caches[cache] = .addition(addition)
+    } else if let object = base.object, let cached = heap.cacheableProperty(object, key),
+      cached.isWritable
     {
       caches[cache] = .property(cached)
     }

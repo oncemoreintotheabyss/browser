@@ -1,0 +1,1 @@
+- Property writes that add a property (this.x = x in a constructor) cache what the addition did and skip the prototype walk: constructing objects field by field is about twice as fast.

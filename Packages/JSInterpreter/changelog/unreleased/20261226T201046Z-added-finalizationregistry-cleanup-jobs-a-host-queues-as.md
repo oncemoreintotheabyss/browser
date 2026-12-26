@@ -1,0 +1,1 @@
+- Added FinalizationRegistry cleanup jobs a host queues as tasks, and rejectionReason(of:) for unhandled rejection events.

@@ -86,6 +86,11 @@
     get innerHTML() { return native.innerHTML(node(this)); }
     set innerHTML(value) { native.setInnerHTML(node(this), value === null ? "" : String(value)); }
     get outerHTML() { return native.outerHTML(node(this)); }
+    // https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-outerhtml
+    set outerHTML(value) {
+      const markup = value === null ? "" : String(value);
+      bindings.replaceWithMarkup(this, (context) => adjacentFragment(context, markup));
+    }
 
     // With no layout, no element has a box, so its client area is 0 by 0, except an `img`,
     // whose rendered size the image bindings give (`bindings.renderedSize`).
@@ -144,6 +149,22 @@
     while (copy.firstChild !== null) fragment.appendChild(copy.firstChild);
     return fragment;
   }
+
+  // The outerHTML setter's steps after its markup is known: `element` replaced by the
+  // fragment `parse(context)` gives, the context being its parent, or a new body element when
+  // that is a fragment. With no parent it does nothing, and a document parent throws.
+  // https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-outerhtml
+  bindings.replaceWithMarkup = function (element, parse) {
+    const parent = element.parentNode;
+    if (parent === null) return;
+    if (parent.nodeType === 9) {
+      throw bindings.makeDOMException("NoModificationAllowedError", "The element's parent is a document");
+    }
+    const context = parent.nodeType === 11
+      ? element.ownerDocument.createElementNS("http://www.w3.org/1999/xhtml", "body")
+      : parent;
+    parent.replaceChild(parse(context), element);
+  };
   bindings.mixin(Element, bindings.ParentNode);
   bindings.mixin(Element, bindings.ChildNode);
   bindings.mixin(Element, bindings.NonDocumentTypeChildNode);

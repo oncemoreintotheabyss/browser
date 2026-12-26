@@ -1,0 +1,1 @@
+- Grid shorthands write fit-content(calc()) and other sums of units as calc() on their longhands, and cssText writes the grid longhands back as grid or grid-template.

@@ -47,6 +47,10 @@ import Testing
         "TrustedHTMLParserOptions Element insertAdjacentHTML false undefined",
         "TrustedHTMLParserOptions Element insertAdjacentHTML false undefined",
         "<i>8</i><b>7</b> <i>9</i>",
+        "TrustedHTMLParserOptions Element outerHTML false undefined",
+        "<u>10</u><b>7</b>",
+        "TrustedHTMLParserOptions Element outerHTML false undefined",
+        "NoModificationAllowedError",
       ])
     #expect(scripts.preparations.count == 1)
   }

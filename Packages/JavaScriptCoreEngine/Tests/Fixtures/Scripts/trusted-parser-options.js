@@ -43,3 +43,7 @@ legacy.innerHTML = "<s>6</s><b>7</b>";
 legacy.insertAdjacentHTML("afterbegin", "<s>8</s><i>8</i>");
 legacy.insertAdjacentHTML("afterend", "<s>9</s><i>9</i>");
 console.log(legacy.innerHTML, legacy.nextSibling.outerHTML);
+
+legacy.firstChild.outerHTML = "<s>10</s><u>10</u>";
+console.log(legacy.innerHTML);
+console.log(errorName(() => { document.documentElement.outerHTML = "<p>x</p>"; }));

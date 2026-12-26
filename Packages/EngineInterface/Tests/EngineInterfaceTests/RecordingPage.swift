@@ -81,6 +81,11 @@ final class RecordingPage: Page {
 
   func goForward() {}
 
+  /// A document with only the title, once something has loaded.
+  func markup() async -> String? {
+    currentURL == nil ? nil : "<html><head><title>\(title)</title></head><body></body></html>"
+  }
+
   /// A blank picture of the asked-for size, once something has loaded.
   func snapshot(of region: CGRect, width: Double) async -> CGImage? {
     guard currentURL != nil, region.width > 0,

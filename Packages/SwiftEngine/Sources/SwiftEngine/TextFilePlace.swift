@@ -28,6 +28,6 @@ extension LoadedDocument {
   /// Whether this is the document DocumentLoader makes for a text file,
   /// one `pre` holding the text, rather than a page's own.
   var isTextFile: Bool {
-    !mimeType.isHTML && !mimeType.isXML
+    !mimeType.isHTML && !mimeType.isXML && !mimeType.isImage
   }
 }

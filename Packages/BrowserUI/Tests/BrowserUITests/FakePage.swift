@@ -99,6 +99,11 @@ final class FakePage: Page {
     return context?.makeImage()
   }
 
+  /// What the page gives as its HTML, as the test sets it.
+  @ObservationIgnored var html: String?
+
+  func markup() async -> String? { html }
+
   func reload() {
     reloadCount += 1
     startLoading()

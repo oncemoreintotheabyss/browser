@@ -2,6 +2,7 @@ import Foundation
 
 /// The HTML files in `Tests/Fixtures/`.
 enum Fixture: String {
+  case changedByScript = "changed-by-script"
   case find
   case first
   case icons
@@ -12,6 +13,7 @@ enum Fixture: String {
 
   var title: String {
     switch self {
+    case .changedByScript: "Changed by script fixture"
     case .find: "Find fixture"
     case .first: "First fixture"
     case .icons: "Icons fixture"

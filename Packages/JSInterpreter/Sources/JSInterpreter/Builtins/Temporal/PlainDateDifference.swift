@@ -30,16 +30,23 @@ extension JSRuntime {
   private mutating func differencePlainDate(_ date: ISODate, _ call: HostCall, isSince: Bool)
     throws(JSThrow) -> JSObject
   {
-    let other = try toTemporalDate(argument(call, 0), options: .undefined)
+    let otherDate = try toTemporalDate(argument(call, 0), options: .undefined)
+    guard otherDate.calendar == calendarID(of: call.this) else {
+      throw makeError(.rangeError, "The dates are in different calendars")
+    }
+    let other = otherDate.date
     let options = try temporalOptions(argument(call, 1))
     let settings = try differenceSettings(
       options, isSince: isSince, units: .year ... .day, fallbackSmallest: .day,
       defaultLargest: .day)
     if date == other { return try makeDuration(DurationRecord()) }
-    var duration = InternalDuration(date: date.until(other, largestUnit: settings.largestUnit))
+    let calendar = otherDate.calendar
+    var duration = InternalDuration(
+      date: date.until(other, largestUnit: settings.largestUnit, calendar: calendar))
     if settings.smallestUnit != .day || settings.increment != 1 {
       let destination = Int128(other.epochDays) * TemporalUnit.day.nanoseconds
-      let rounding = RelativeRounding(origin: date, destination: destination, settings: settings)
+      var rounding = RelativeRounding(origin: date, destination: destination, settings: settings)
+      rounding.calendar = calendar
       guard let rounded = rounding.round(duration) else {
         throw makeError(.rangeError, "The rounded duration is out of range")
       }

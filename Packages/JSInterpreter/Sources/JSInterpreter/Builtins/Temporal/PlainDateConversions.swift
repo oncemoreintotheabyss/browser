@@ -10,7 +10,7 @@ extension JSRuntime {
   {
     let date = try runtime.toTemporalDate(
       runtime.argument(call, 0), options: runtime.argument(call, 1))
-    return .object(try runtime.makePlainDate(date))
+    return .object(try runtime.makePlainDate(date.date, calendar: date.calendar))
   }
 
   /// Temporal.PlainDate.compare ( one, two ).
@@ -19,8 +19,8 @@ extension JSRuntime {
   static func plainDateCompare(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
     -> JSValue
   {
-    let one = try runtime.toTemporalDate(runtime.argument(call, 0), options: .undefined)
-    let two = try runtime.toTemporalDate(runtime.argument(call, 1), options: .undefined)
+    let one = try runtime.toTemporalDate(runtime.argument(call, 0), options: .undefined).date
+    let two = try runtime.toTemporalDate(runtime.argument(call, 1), options: .undefined).date
     return .number(one < two ? -1 : one > two ? 1 : 0)
   }
 
@@ -30,18 +30,21 @@ extension JSRuntime {
   /// string's.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-totemporaldate>
-  mutating func toTemporalDate(_ item: JSValue, options: JSValue) throws(JSThrow) -> ISODate {
+  mutating func toTemporalDate(_ item: JSValue, options: JSValue) throws(JSThrow)
+    -> CalendarISODate
+  {
     let temporalDate =
       plainDate(of: item) ?? plainDateTime(of: item)?.date ?? zonedDateTime(of: item)?.dateTime.date
     if let date = temporalDate {
       _ = try overflowOption(temporalOptions(options))
-      return date
+      return CalendarISODate(date: date, calendar: calendarID(of: item))
     }
     if let object = item.object {
-      _ = try calendarWithISODefault(object)
-      let fields = try calendarFields(object, isPartial: false)
+      let calendar = try calendarWithISODefault(object)
+      let fields = try calendarFields(object, calendar: calendar, isPartial: false)
       let isConstrained = try overflowOption(temporalOptions(options))
-      return try isoDate(from: fields, isConstrained: isConstrained)
+      let date = try calendarDate(from: fields, calendar: calendar, isConstrained: isConstrained)
+      return CalendarISODate(date: date, calendar: calendar)
     }
     guard let string = item.string else {
       throw makeError(.typeError, "\(display(item)) is not a PlainDate or a string")
@@ -50,11 +53,11 @@ extension JSRuntime {
     guard let parsed = ISODateTimeParse.parse(text, as: .dateTime) else {
       throw makeError(.rangeError, "\(text) is not an ISO 8601 date string")
     }
-    _ = try canonicalizeCalendar(parsed.calendar ?? "iso8601")
+    let calendar = try canonicalizeCalendar(parsed.calendar ?? "iso8601")
     _ = try overflowOption(temporalOptions(options))
     guard parsed.date.isWithinLimits else {
       throw makeError(.rangeError, "The date is out of range")
     }
-    return parsed.date
+    return CalendarISODate(date: parsed.date, calendar: calendar)
   }
 }

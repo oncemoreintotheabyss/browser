@@ -1,9 +1,12 @@
+import Intl
 import JSHeap
 
 /// A Calendar Fields Record for a date, each field nil when unset.
 ///
 /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-calendar-fields-records>
 struct CalendarFields {
+  var era: String?
+  var eraYear: Double?
   var year: Double?
   var month: Double?
   var monthCode: String?
@@ -23,22 +26,44 @@ struct CalendarFields {
     if let time { self.time = time.values.map { Double($0) } }
   }
 
+  /// ISODateToFields in a calendar other than ISO 8601's: the year, month
+  /// code, and day, and the time's fields when there is one.
+  init(_ date: ISODate, calendar: String, time: TimeRecord? = nil) {
+    guard calendar != "iso8601" else {
+      self.init(date, time: time)
+      return
+    }
+    self.init()
+    let calendarDate = date.calendarDate(calendar)
+    year = Double(calendarDate.year)
+    monthCode = calendarDate.monthCode
+    day = Double(calendarDate.day)
+    if let time { self.time = time.values.map { Double($0) } }
+  }
+
   init() {}
 
   /// The time fields, those unset 0.
   var timeValues: [Double] { time.map { $0 ?? 0 } }
 
-  /// CalendarMergeFields in the ISO 8601 calendar: the fields `partial`
-  /// sets replace these, a month or month code replacing both.
+  /// CalendarMergeFields: the fields `partial` sets replace these, a month
+  /// or month code replacing both, and in a calendar with eras an era,
+  /// era year, or year replacing all three.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-calendarmergefields>
-  func merging(_ partial: CalendarFields) -> CalendarFields {
+  func merging(_ partial: CalendarFields, calendar: String = "iso8601") -> CalendarFields {
     var merged = self
     if partial.month != nil || partial.monthCode != nil {
       merged.month = partial.month
       merged.monthCode = partial.monthCode
     }
-    merged.year = partial.year ?? year
+    let replacesYear = partial.era != nil || partial.eraYear != nil || partial.year != nil
+    if replacesYear, CalendarSystem(calendar)?.supportsEras == true {
+      merged.era = partial.era
+      merged.eraYear = partial.eraYear
+      merged.year = partial.year
+    }
+    merged.year = partial.year ?? merged.year
     merged.day = partial.day ?? day
     merged.time = zip(partial.time, time).map { $0 ?? $1 }
     merged.offset = partial.offset ?? offset
@@ -48,19 +73,24 @@ struct CalendarFields {
 
 extension JSRuntime {
   /// PrepareCalendarFields for the date fields `dateNames` (by default
-  /// day, month, monthCode, and year), and with `includesTime` the
-  /// time's, and `zoneNames` (offset, timeZone), all read in alphabetical
-  /// order; with `isPartial`, a TypeError when there is none, and with
-  /// `requiresTimeZone`, one when there is no time zone.
+  /// day, month, monthCode, and year, with era and eraYear where the
+  /// calendar has eras and the year is asked for), and with
+  /// `includesTime` the time's, and `zoneNames` (offset, timeZone), all
+  /// read in alphabetical order; with `isPartial`, a TypeError when there
+  /// is none, and with `requiresTimeZone`, one when there is no time zone.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-preparecalendarfields>
   mutating func calendarFields(
-    _ item: JSObject, dateNames: [String] = ["day", "month", "monthCode", "year"],
+    _ item: JSObject, calendar: String = "iso8601",
+    dateNames: [String] = ["day", "month", "monthCode", "year"],
     includesTime: Bool = false, zoneNames: [String] = [], requiresTimeZone: Bool = false,
     isPartial: Bool
   ) throws(JSThrow) -> CalendarFields {
     var fields = CalendarFields()
     var names = dateNames + zoneNames
+    if dateNames.contains("year"), CalendarSystem(calendar)?.supportsEras == true {
+      names += ["era", "eraYear"]
+    }
     if includesTime { names += TimeRecord.fieldNames }
     var isEmpty = true
     for name in names.sorted() {
@@ -74,6 +104,8 @@ extension JSRuntime {
       isEmpty = false
       switch name {
       case "day": fields.day = try toPositiveIntegerWithTruncation(value)
+      case "era": fields.era = heap.repairedSwiftString(of: try toString(value))
+      case "eraYear": fields.eraYear = try toIntegerWithTruncation(value)
       case "month": fields.month = try toPositiveIntegerWithTruncation(value)
       case "monthCode": fields.monthCode = try toMonthCode(value)
       case "year": fields.year = try toIntegerWithTruncation(value)

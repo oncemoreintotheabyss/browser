@@ -56,13 +56,7 @@ extension JSRuntime {
       fields.append(
         index >= 3 && value.isUndefined ? 0 : try runtime.toIntegerWithTruncation(value))
     }
-    let calendar = runtime.argument(call, 9)
-    if !calendar.isUndefined {
-      guard let string = calendar.string else {
-        throw runtime.makeError(.typeError, "The calendar must be a string")
-      }
-      _ = try runtime.canonicalizeCalendar(runtime.heap.repairedSwiftString(of: string))
-    }
+    let calendar = try runtime.requireCalendarArgument(runtime.argument(call, 9))
     let date = ISODate(
       year: clampedInteger(fields[0]), month: clampedInteger(fields[1]),
       day: clampedInteger(fields[2]))
@@ -74,16 +68,17 @@ extension JSRuntime {
       $0[.temporalPlainDateTimePrototype]
     }
     let dateTime = ISODateTime(date: date, time: TimeRecord(values: timeFields.map { Int($0) }))
-    return .object(try runtime.makePlainDateTime(dateTime, prototype: prototype))
+    return .object(
+      try runtime.makePlainDateTime(dateTime, calendar: calendar, prototype: prototype))
   }
 
   /// CreateTemporalDateTime: a RangeError unless the date-time is within
   /// the limits.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-createtemporaldatetime>
-  mutating func makePlainDateTime(_ dateTime: ISODateTime, prototype: JSObject? = nil)
-    throws(JSThrow) -> JSObject
-  {
+  mutating func makePlainDateTime(
+    _ dateTime: ISODateTime, calendar: String = "iso8601", prototype: JSObject? = nil
+  ) throws(JSThrow) -> JSObject {
     guard dateTime.isWithinLimits else {
       throw makeError(.rangeError, "The date-time is out of range")
     }
@@ -91,7 +86,8 @@ extension JSRuntime {
     let values = [date.year, date.month, date.day] + dateTime.time.values
     return makeObject(
       prototype: prototype ?? currentRealm[.temporalPlainDateTimePrototype],
-      slots: .temporalPlainDateTime, values: values.map { .number(Double($0)) })
+      slots: .temporalPlainDateTime,
+      values: values.map { .number(Double($0)) } + [stringValue(calendar.utf16)])
   }
 
   /// RequireInternalSlot(dateTime, [[InitializedTemporalDateTime]]): its
@@ -116,6 +112,6 @@ extension JSRuntime {
     let fields = slots.values.map { Int($0.number ?? 0) }
     return ISODateTime(
       date: ISODate(year: fields[0], month: fields[1], day: fields[2]),
-      time: TimeRecord(values: Array(fields[3...])))
+      time: TimeRecord(values: Array(fields[3..<9])))
   }
 }

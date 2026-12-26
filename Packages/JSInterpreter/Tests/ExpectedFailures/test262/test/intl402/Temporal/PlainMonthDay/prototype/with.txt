@@ -1,4 +1,0 @@
-fields-missing-properties.js sloppy
-fields-missing-properties.js strict
-non-iso-calendar-fields.js sloppy
-non-iso-calendar-fields.js strict

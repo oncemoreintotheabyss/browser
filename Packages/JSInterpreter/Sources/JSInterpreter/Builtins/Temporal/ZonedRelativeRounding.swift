@@ -5,7 +5,8 @@ extension RelativeRounding {
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-nudgetozonedtime>
   func nudgeToZonedTime(_ duration: InternalDuration, sign: Int) -> DurationNudge? {
-    guard let start = origin.adding(duration.date, isConstrained: true) else { return nil }
+    guard let start = origin.adding(duration.date, isConstrained: true, calendar: calendar)
+    else { return nil }
     let end = ISODate(epochDays: start.epochDays + sign)
     guard let startNanoseconds = epochNanoseconds(start),
       let endNanoseconds = epochNanoseconds(end)

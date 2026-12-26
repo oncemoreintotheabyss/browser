@@ -35,10 +35,11 @@ extension JSRuntime {
     let duration = try toTemporalDuration(argument(call, 0))
     let dateDuration = (isSubtraction ? duration.negated : duration).dateDuration
     let isConstrained = try overflowOption(temporalOptions(argument(call, 1)))
-    guard let result = date.adding(dateDuration, isConstrained: isConstrained) else {
-      throw makeError(.rangeError, "The resulting date is out of range or invalid")
-    }
-    return try makePlainDate(result)
+    let calendar = calendarID(of: call.this)
+    guard
+      let result = date.adding(dateDuration, isConstrained: isConstrained, calendar: calendar)
+    else { throw makeError(.rangeError, "The resulting date is out of range or invalid") }
+    return try makePlainDate(result, calendar: calendar)
   }
 
   /// Temporal.PlainDate.prototype.with ( temporalDateLike [ , options ] ).
@@ -52,12 +53,14 @@ extension JSRuntime {
     guard try runtime.isPartialTemporalObject(item), let object = item.object else {
       throw runtime.makeError(.typeError, "with needs an object of date fields")
     }
-    let partial = try runtime.calendarFields(object, isPartial: true)
-    let fields = CalendarFields(date).merging(partial)
+    let calendar = runtime.calendarID(of: call.this)
+    let partial = try runtime.calendarFields(object, calendar: calendar, isPartial: true)
+    let fields = CalendarFields(date, calendar: calendar).merging(partial, calendar: calendar)
     let isConstrained = try runtime.overflowOption(
       runtime.temporalOptions(runtime.argument(call, 1)))
-    let result = try runtime.isoDate(from: fields, isConstrained: isConstrained)
-    return .object(try runtime.makePlainDate(result))
+    let result = try runtime.calendarDate(
+      from: fields, calendar: calendar, isConstrained: isConstrained)
+    return .object(try runtime.makePlainDate(result, calendar: calendar))
   }
 
   /// Temporal.PlainDate.prototype.withCalendar ( calendarLike ).
@@ -67,8 +70,8 @@ extension JSRuntime {
     throws(JSThrow) -> JSValue
   {
     let date = try runtime.thisPlainDate(call, "withCalendar")
-    _ = try runtime.toTemporalCalendarIdentifier(runtime.argument(call, 0))
-    return .object(try runtime.makePlainDate(date))
+    let calendar = try runtime.toTemporalCalendarIdentifier(runtime.argument(call, 0))
+    return .object(try runtime.makePlainDate(date, calendar: calendar))
   }
 
   /// Temporal.PlainDate.prototype.toPlainYearMonth ( ).
@@ -78,8 +81,11 @@ extension JSRuntime {
     throws(JSThrow) -> JSValue
   {
     let date = try runtime.thisPlainDate(call, "toPlainYearMonth")
-    let result = try runtime.isoYearMonth(from: CalendarFields(date), isConstrained: true)
-    return .object(try runtime.makePlainYearMonth(result))
+    let calendar = runtime.calendarID(of: call.this)
+    let fields = CalendarFields(yearMonthOf: date, calendar: calendar)
+    let result = try runtime.calendarYearMonth(
+      from: fields, calendar: calendar, isConstrained: true)
+    return .object(try runtime.makePlainYearMonth(result, calendar: calendar))
   }
 
   /// Temporal.PlainDate.prototype.toPlainMonthDay ( ).
@@ -89,8 +95,10 @@ extension JSRuntime {
     throws(JSThrow) -> JSValue
   {
     let date = try runtime.thisPlainDate(call, "toPlainMonthDay")
-    let result = try runtime.isoMonthDay(from: CalendarFields(date), isConstrained: true)
-    return .object(try runtime.makePlainMonthDay(result))
+    let calendar = runtime.calendarID(of: call.this)
+    let fields = CalendarFields(monthDayOf: date, calendar: calendar)
+    let result = try runtime.calendarMonthDay(from: fields, calendar: calendar, isConstrained: true)
+    return .object(try runtime.makePlainMonthDay(result, calendar: calendar))
   }
 
   /// Temporal.PlainDate.prototype.equals ( other ).
@@ -101,6 +109,6 @@ extension JSRuntime {
   {
     let date = try runtime.thisPlainDate(call, "equals")
     let other = try runtime.toTemporalDate(runtime.argument(call, 0), options: .undefined)
-    return .boolean(date == other)
+    return .boolean(date == other.date && runtime.calendarID(of: call.this) == other.calendar)
   }
 }

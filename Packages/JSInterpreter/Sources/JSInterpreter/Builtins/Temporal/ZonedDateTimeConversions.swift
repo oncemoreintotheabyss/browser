@@ -63,10 +63,10 @@ extension JSRuntime {
   private mutating func zonedDateTime(fromFields object: JSObject, options: JSValue)
     throws(JSThrow) -> ZonedDateTime
   {
-    _ = try calendarWithISODefault(object)
+    let calendar = try calendarWithISODefault(object)
     let fields = try calendarFields(
-      object, includesTime: true, zoneNames: ["offset", "timeZone"], requiresTimeZone: true,
-      isPartial: false)
+      object, calendar: calendar, includesTime: true, zoneNames: ["offset", "timeZone"],
+      requiresTimeZone: true, isPartial: false)
     guard let timeZone = fields.timeZone else {
       throw makeError(.typeError, "timeZone is required")
     }
@@ -75,10 +75,10 @@ extension JSRuntime {
     resolution.disambiguation = try disambiguationOption(resolved)
     resolution.offsetOption = try offsetOption(resolved, fallback: .reject)
     let isConstrained = try overflowOption(resolved)
-    let dateTime = try isoDateTime(from: fields, isConstrained: isConstrained)
+    let dateTime = try isoDateTime(from: fields, calendar: calendar, isConstrained: isConstrained)
     let nanoseconds = try interpretISODateTimeOffset(
       dateTime.date, dateTime.time, in: timeZone, resolution)
-    return ZonedDateTime(epochNanoseconds: nanoseconds, timeZone: timeZone)
+    return ZonedDateTime(epochNanoseconds: nanoseconds, timeZone: timeZone, calendar: calendar)
   }
 
   /// ToTemporalZonedDateTime for a string, which must name a time zone.
@@ -91,7 +91,7 @@ extension JSRuntime {
     guard let timeZone = TemporalTimeZone(identifier: annotation) else {
       throw makeError(.rangeError, "\(annotation) is not an available time zone")
     }
-    _ = try canonicalizeCalendar(parsed.calendar ?? "iso8601")
+    let calendar = try canonicalizeCalendar(parsed.calendar ?? "iso8601")
     var resolution = OffsetResolution(
       behaviour: parsed.hasUTCDesignator ? .exact : Self.offsetBehaviour(parsed.offset?.text))
     resolution.matchesMinutes = !(parsed.offset.map(Self.hasSubMinutePrecision) ?? false)
@@ -101,7 +101,7 @@ extension JSRuntime {
     _ = try overflowOption(resolved)
     let nanoseconds = try interpretISODateTimeOffset(
       parsed.date, parsed.time, in: timeZone, resolution)
-    return ZonedDateTime(epochNanoseconds: nanoseconds, timeZone: timeZone)
+    return ZonedDateTime(epochNanoseconds: nanoseconds, timeZone: timeZone, calendar: calendar)
   }
 
   /// The offset behaviour of an offset string, or of none.

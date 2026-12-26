@@ -42,11 +42,13 @@ extension ISOStringScanner {
   }
 
   /// The record of `date` with the time zone annotation and annotations
-  /// that end the string, or nil.
+  /// that end the string, or nil; nil too for a calendar other than ISO
+  /// 8601's, which needs a full date.
   private mutating func annotated(_ date: ISODate) -> ISODateTimeParse? {
     var result = ISODateTimeParse(date: date)
     result.timeZone = timeZoneAnnotation()
     guard let calendar = calendarAnnotation(), isAtEnd else { return nil }
+    if let calendar, calendar.lowercased() != "iso8601" { return nil }
     result.calendar = calendar
     return result
   }

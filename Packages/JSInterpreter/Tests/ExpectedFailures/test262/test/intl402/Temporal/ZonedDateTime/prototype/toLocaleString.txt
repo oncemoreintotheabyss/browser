@@ -1,6 +1,4 @@
 calendar-mismatch.js sloppy
 calendar-mismatch.js strict
-dateStyle.js sloppy
-dateStyle.js strict
 default-includes-time-and-time-zone-name.js sloppy
 default-includes-time-and-time-zone-name.js strict

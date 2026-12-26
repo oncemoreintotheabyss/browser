@@ -1,3 +1,5 @@
+import Intl
+
 /// A Date Duration Record: years, months, weeks, and days, of one sign.
 ///
 /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-date-duration-records>
@@ -47,7 +49,20 @@ extension ISODate {
   /// or a result outside the limits.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-calendardateadd>
-  func adding(_ duration: DateDuration, isConstrained: Bool) -> ISODate? {
+  func adding(_ duration: DateDuration, isConstrained: Bool, calendar: String = "iso8601")
+    -> ISODate?
+  {
+    if let system = CalendarSystem(calendar) {
+      let calendarDuration = CalendarDuration(
+        years: duration.years, months: duration.months, weeks: duration.weeks,
+        days: duration.days)
+      guard
+        let epochDays = system.adding(
+          calendarDuration, to: epochDays, overflow: isConstrained ? .constrain : .reject)
+      else { return nil }
+      let result = ISODate(epochDays: epochDays)
+      return result.isWithinLimits ? result : nil
+    }
     let yearMonth = ISODate(year: year + duration.years, balancingMonth: month + duration.months)
     guard
       let regulated = ISODate.regulated(
@@ -62,8 +77,23 @@ extension ISODate {
   /// `largestUnit`.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-calendardateuntil>
-  func until(_ other: ISODate, largestUnit: TemporalUnit) -> DateDuration {
+  func until(_ other: ISODate, largestUnit: TemporalUnit, calendar: String = "iso8601")
+    -> DateDuration
+  {
     if other == self { return DateDuration() }
+    if let system = CalendarSystem(calendar) {
+      let unit: CalendarDurationUnit =
+        switch largestUnit {
+        case .year: .year
+        case .month: .month
+        case .week: .week
+        default: .day
+        }
+      let difference = system.difference(from: epochDays, to: other.epochDays, largestUnit: unit)
+      return DateDuration(
+        years: difference.years, months: difference.months, weeks: difference.weeks,
+        days: difference.days)
+    }
     let sign = other > self ? 1 : -1
     var years = 0
     var months = 0

@@ -1,14 +1,15 @@
+import Intl
 import JSHeap
 
-/// Calendar identifiers. Without ECMA-402 the ISO 8601 calendar is the
-/// only one available.
+/// Calendar identifiers: the ISO 8601 calendar, and those of the Intl era
+/// and monthCode proposal, which the Intl package reckons in.
 extension JSRuntime {
   /// ToTemporalCalendarIdentifier: the calendar of a Temporal object
   /// that has one, or the calendar a string names.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-totemporalcalendaridentifier>
   mutating func toTemporalCalendarIdentifier(_ value: JSValue) throws(JSThrow) -> String {
-    if hasCalendar(value) { return "iso8601" }
+    if hasCalendar(value) { return calendarID(of: value) }
     guard let string = value.string else {
       throw makeError(.typeError, "\(display(value)) is not a calendar")
     }
@@ -25,7 +26,7 @@ extension JSRuntime {
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-gettemporalcalendaridentifierwithisodefault>
   mutating func calendarWithISODefault(_ item: JSObject) throws(JSThrow) -> String {
-    if hasCalendar(.object(item)) { return "iso8601" }
+    if hasCalendar(.object(item)) { return calendarID(of: .object(item)) }
     let calendar = try get(item, heap.propertyKey("calendar"), receiver: .object(item))
     if calendar.isUndefined { return "iso8601" }
     return try toTemporalCalendarIdentifier(calendar)
@@ -40,17 +41,27 @@ extension JSRuntime {
     return kinds.contains { hasSlots(value, $0) }
   }
 
+  /// The [[Calendar]] of a Temporal object that has one, its last slot.
+  func calendarID(of value: JSValue) -> String {
+    guard let object = value.object, let slots = heap.internalSlots(of: object),
+      let calendar = slots.values.last?.string
+    else { return "iso8601" }
+    return heap.repairedSwiftString(of: calendar)
+  }
+
   /// CanonicalizeCalendar: the available calendar `identifier` names in
-  /// any case, or a RangeError.
+  /// any case, an alias replaced by the name it stands for, or a
+  /// RangeError.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-canonicalizecalendar>
   mutating func canonicalizeCalendar(_ identifier: String) throws(JSThrow) -> String {
     let lowercased = String(
       decoding: identifier.utf8.map { $0 >= 0x41 && $0 <= 0x5A ? $0 + 0x20 : $0 }, as: UTF8.self)
-    guard lowercased == "iso8601" else {
+    let canonical = CalendarSystem.aliases[lowercased] ?? lowercased
+    guard canonical == "iso8601" || CalendarSystem(canonical) != nil else {
       throw makeError(.rangeError, "\(identifier) is not a supported calendar")
     }
-    return lowercased
+    return canonical
   }
 
   /// ParseTemporalCalendarString: the calendar annotation of an ISO

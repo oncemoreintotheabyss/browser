@@ -52,9 +52,10 @@ extension JSRuntime {
     var start = zoned.epochNanoseconds
     if duration.date != DateDuration() {
       let dateTime = zoned.dateTime
-      guard let date = dateTime.date.adding(duration.date, isConstrained: isConstrained) else {
-        throw makeError(.rangeError, "The resulting date is out of range or invalid")
-      }
+      guard
+        let date = dateTime.date.adding(
+          duration.date, isConstrained: isConstrained, calendar: zoned.calendar)
+      else { throw makeError(.rangeError, "The resulting date is out of range or invalid") }
       let intermediate = ISODateTime(date: date, time: dateTime.time)
       guard intermediate.isWithinLimits else {
         throw makeError(.rangeError, "The resulting date-time is out of range")

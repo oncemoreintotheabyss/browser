@@ -44,7 +44,7 @@ extension JSRuntime {
     }
     let month = try runtime.toIntegerWithTruncation(runtime.argument(call, 0))
     let day = try runtime.toIntegerWithTruncation(runtime.argument(call, 1))
-    try runtime.requireCalendarArgument(runtime.argument(call, 2))
+    let calendar = try runtime.requireCalendarArgument(runtime.argument(call, 2))
     let referenceYear = runtime.argument(call, 3)
     let year =
       referenceYear.isUndefined ? 1972 : try runtime.toIntegerWithTruncation(referenceYear)
@@ -54,21 +54,22 @@ extension JSRuntime {
     let prototype = try runtime.prototype(from: call.newTarget) {
       $0[.temporalPlainMonthDayPrototype]
     }
-    return .object(try runtime.makePlainMonthDay(date, prototype: prototype))
+    return .object(try runtime.makePlainMonthDay(date, calendar: calendar, prototype: prototype))
   }
 
   /// CreateTemporalMonthDay: a RangeError unless the date is within the
   /// limits.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-createtemporalmonthday>
-  mutating func makePlainMonthDay(_ date: ISODate, prototype: JSObject? = nil) throws(JSThrow)
-    -> JSObject
-  {
+  mutating func makePlainMonthDay(
+    _ date: ISODate, calendar: String = "iso8601", prototype: JSObject? = nil
+  ) throws(JSThrow) -> JSObject {
     guard date.isWithinLimits else { throw makeError(.rangeError, "The date is out of range") }
     return makeObject(
       prototype: prototype ?? currentRealm[.temporalPlainMonthDayPrototype],
       slots: .temporalPlainMonthDay,
-      values: [date.year, date.month, date.day].map { .number(Double($0)) })
+      values: [date.year, date.month, date.day].map { .number(Double($0)) }
+        + [stringValue(calendar.utf16)])
   }
 
   /// RequireInternalSlot(monthDay, [[InitializedTemporalMonthDay]]): its

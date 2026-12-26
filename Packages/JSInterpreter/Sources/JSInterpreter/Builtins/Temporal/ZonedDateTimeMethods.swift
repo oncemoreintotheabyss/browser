@@ -20,11 +20,11 @@ extension JSRuntime {
     defineMethod(prototype, "toLocaleString", 0, context, Self.zonedDateTimeToLocaleString)
     defineMethod(prototype, "toPlainDate", 0, context) { runtime, call throws(JSThrow) in
       let zoned = try runtime.thisZonedDateTime(call, "toPlainDate")
-      return .object(try runtime.makePlainDate(zoned.dateTime.date))
+      return .object(try runtime.makePlainDate(zoned.dateTime.date, calendar: zoned.calendar))
     }
     defineMethod(prototype, "toPlainDateTime", 0, context) { runtime, call throws(JSThrow) in
       let zoned = try runtime.thisZonedDateTime(call, "toPlainDateTime")
-      return .object(try runtime.makePlainDateTime(zoned.dateTime))
+      return .object(try runtime.makePlainDateTime(zoned.dateTime, calendar: zoned.calendar))
     }
     defineMethod(prototype, "toPlainTime", 0, context) { runtime, call throws(JSThrow) in
       let zoned = try runtime.thisZonedDateTime(call, "toPlainTime")
@@ -69,8 +69,8 @@ extension JSRuntime {
   static func zonedDateTimeWithCalendar(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
-    let zoned = try runtime.thisZonedDateTime(call, "withCalendar")
-    _ = try runtime.toTemporalCalendarIdentifier(runtime.argument(call, 0))
+    var zoned = try runtime.thisZonedDateTime(call, "withCalendar")
+    zoned.calendar = try runtime.toTemporalCalendarIdentifier(runtime.argument(call, 0))
     return .object(try runtime.makeZonedDateTime(zoned))
   }
 }

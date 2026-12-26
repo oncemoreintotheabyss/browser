@@ -26,7 +26,9 @@ extension JSRuntime {
     let options = try runtime.temporalOptions(runtime.argument(call, 1))
     let disambiguation = try runtime.disambiguationOption(options)
     let nanoseconds = try runtime.epochNanoseconds(timeZone, dateTime, disambiguation)
-    let zoned = ZonedDateTime(epochNanoseconds: nanoseconds, timeZone: timeZone)
+    let zoned = ZonedDateTime(
+      epochNanoseconds: nanoseconds, timeZone: timeZone, calendar: runtime.calendarID(of: call.this)
+    )
     return .object(try runtime.makeZonedDateTime(zoned))
   }
 
@@ -63,7 +65,9 @@ extension JSRuntime {
       }
       nanoseconds = try runtime.epochNanoseconds(timeZone, dateTime, .compatible)
     }
-    let zoned = ZonedDateTime(epochNanoseconds: nanoseconds, timeZone: timeZone)
+    let zoned = ZonedDateTime(
+      epochNanoseconds: nanoseconds, timeZone: timeZone, calendar: runtime.calendarID(of: call.this)
+    )
     return .object(try runtime.makeZonedDateTime(zoned))
   }
 }

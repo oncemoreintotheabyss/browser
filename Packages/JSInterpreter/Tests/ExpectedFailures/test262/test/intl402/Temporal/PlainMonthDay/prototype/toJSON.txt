@@ -1,4 +1,0 @@
-calendarname.js sloppy
-calendarname.js strict
-year-format.js sloppy
-year-format.js strict

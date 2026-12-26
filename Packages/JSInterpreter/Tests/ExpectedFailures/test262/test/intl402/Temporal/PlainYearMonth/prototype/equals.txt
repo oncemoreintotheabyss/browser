@@ -1,6 +1,0 @@
-canonicalize-calendar.js sloppy
-canonicalize-calendar.js strict
-compare-calendar.js sloppy
-compare-calendar.js strict
-infinity-throws-rangeerror.js sloppy
-infinity-throws-rangeerror.js strict

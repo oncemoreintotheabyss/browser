@@ -26,7 +26,8 @@ extension JSRuntime {
       throw runtime.makeError(.rangeError, "The rounded date-time is out of range")
     }
     let text = rounded.string(
-      digits: precision.digits, showsSeconds: showsSeconds, showCalendar: showCalendar ?? "auto")
+      digits: precision.digits, showsSeconds: showsSeconds, showCalendar: showCalendar ?? "auto",
+      calendar: runtime.calendarID(of: call.this))
     return runtime.stringValue(text.utf16)
   }
 
@@ -37,7 +38,8 @@ extension JSRuntime {
     throws(JSThrow) -> JSValue
   {
     let dateTime = try runtime.thisPlainDateTime(call, "toJSON")
-    return runtime.stringValue(dateTime.string(digits: nil).utf16)
+    let text = dateTime.string(digits: nil, calendar: runtime.calendarID(of: call.this))
+    return runtime.stringValue(text.utf16)
   }
 
   /// Temporal.PlainDateTime.prototype.toLocaleString ( [ locales [ ,
@@ -58,7 +60,8 @@ extension JSRuntime {
     throws(JSThrow) -> JSValue
   {
     let dateTime = try runtime.thisPlainDateTime(call, "toPlainDate")
-    return .object(try runtime.makePlainDate(dateTime.date))
+    let calendar = runtime.calendarID(of: call.this)
+    return .object(try runtime.makePlainDate(dateTime.date, calendar: calendar))
   }
 
   /// Temporal.PlainDateTime.prototype.toPlainTime ( ).
@@ -79,7 +82,9 @@ extension JSRuntime {
   {
     let date = try runtime.thisPlainDate(call, "toPlainDateTime")
     let time = try runtime.timeOrMidnight(runtime.argument(call, 0))
-    return .object(try runtime.makePlainDateTime(ISODateTime(date: date, time: time)))
+    let calendar = runtime.calendarID(of: call.this)
+    return .object(
+      try runtime.makePlainDateTime(ISODateTime(date: date, time: time), calendar: calendar))
   }
 
   /// ToTimeRecordOrMidnight.

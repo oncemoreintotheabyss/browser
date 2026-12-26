@@ -31,6 +31,9 @@ extension JSRuntime {
     throws(JSThrow) -> JSObject
   {
     let other = try toTemporalZonedDateTime(argument(call, 0), options: .undefined)
+    guard other.calendar == zoned.calendar else {
+      throw makeError(.rangeError, "The ZonedDateTimes are in different calendars")
+    }
     let options = try temporalOptions(argument(call, 1))
     let settings = try differenceSettings(
       options, isSince: isSince, units: .year ... .nanosecond, fallbackSmallest: .nanosecond,
@@ -68,7 +71,8 @@ extension JSRuntime {
     let start = zoned.dateTime
     let rounding = RelativeRounding(
       origin: start.date, originTime: start.time.nanosecondsSinceMidnight,
-      destination: destination, settings: settings, timeZone: zoned.timeZone)
+      destination: destination, settings: settings, timeZone: zoned.timeZone,
+      calendar: zoned.calendar)
     guard let rounded = rounding.round(duration) else {
       throw makeError(.rangeError, "The rounded duration is out of range")
     }
@@ -91,7 +95,8 @@ extension JSRuntime {
       largestUnit: unit, smallestUnit: unit, increment: 1, mode: .trunc)
     let rounding = RelativeRounding(
       origin: start.date, originTime: start.time.nanosecondsSinceMidnight,
-      destination: destination, settings: settings, timeZone: zoned.timeZone)
+      destination: destination, settings: settings, timeZone: zoned.timeZone,
+      calendar: zoned.calendar)
     guard let total = rounding.total(duration) else {
       throw makeError(.rangeError, "The duration is out of range")
     }
@@ -121,7 +126,8 @@ extension JSRuntime {
       let intermediateNanoseconds = try epochNanoseconds(zoned.timeZone, intermediate, .compatible)
       let time = destination - intermediateNanoseconds
       if time.signum() != Int128(-sign) {
-        let dateDifference = start.date.until(date, largestUnit: min(largestUnit, .day))
+        let dateDifference = start.date.until(
+          date, largestUnit: min(largestUnit, .day), calendar: zoned.calendar)
         return InternalDuration(date: dateDifference, time: time)
       }
       correction += 1

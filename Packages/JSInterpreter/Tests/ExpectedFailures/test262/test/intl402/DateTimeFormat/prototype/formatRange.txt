@@ -1,10 +1,2 @@
-temporal-objects-format-with-era.js sloppy
-temporal-objects-format-with-era.js strict
 temporal-objects-no-time-clip.js sloppy
 temporal-objects-no-time-clip.js strict
-temporal-objects-resolved-time-zone.js sloppy
-temporal-objects-resolved-time-zone.js strict
-temporal-plainmonthday-formatting-timezonename.js sloppy
-temporal-plainmonthday-formatting-timezonename.js strict
-temporal-plainyearmonth-formatting-timezonename.js sloppy
-temporal-plainyearmonth-formatting-timezonename.js strict

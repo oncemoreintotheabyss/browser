@@ -1,2 +1,0 @@
-canonicalize-calendar.js sloppy
-canonicalize-calendar.js strict

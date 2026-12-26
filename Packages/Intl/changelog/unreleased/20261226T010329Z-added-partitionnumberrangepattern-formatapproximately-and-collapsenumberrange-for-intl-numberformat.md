@@ -1,0 +1,1 @@
+- Added PartitionNumberRangePattern, FormatApproximately, and CollapseNumberRange for Intl.NumberFormat's ranges, over CLDR's range patterns.

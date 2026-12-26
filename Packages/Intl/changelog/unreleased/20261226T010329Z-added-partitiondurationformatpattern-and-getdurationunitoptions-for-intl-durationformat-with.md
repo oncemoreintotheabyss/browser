@@ -1,0 +1,1 @@
+- Added PartitionDurationFormatPattern and GetDurationUnitOptions for Intl.DurationFormat, with CLDR's clock patterns and exact fractions of a second.

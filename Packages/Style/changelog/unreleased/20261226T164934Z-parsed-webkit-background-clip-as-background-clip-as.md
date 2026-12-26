@@ -1,0 +1,1 @@
+- Parsed -webkit-background-clip as background-clip, as the Compatibility Standard says.

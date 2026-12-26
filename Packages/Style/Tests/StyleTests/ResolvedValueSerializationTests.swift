@@ -31,6 +31,14 @@ struct ResolvedValueSerializationTests {
     #expect(ComputedValueSerialization.value(ofShorthand: "row-gap", in: style) == nil)
   }
 
+  @Test func webkitBackgroundClipIsBackgroundClip() {
+    var style = ComputedStyle()
+    style.backgroundClip = [.text]
+
+    #expect(
+      ComputedValueSerialization.value(ofShorthand: "-webkit-background-clip", in: style) == "text")
+  }
+
   @Test func otherValuesAreComputed() {
     #expect(ComputedValueSerialization.resolvedValue(of: .display, in: ComputedStyle()) == "inline")
   }

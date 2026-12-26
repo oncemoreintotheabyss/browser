@@ -4,7 +4,7 @@ import Foundation
 /// ECMA-402's Table 6 of range pattern fields.
 ///
 /// ECMA-402 section 11.5.8: <https://tc39.es/ecma402/#sec-partitiondatetimerangepattern>
-enum DateTimeRangeField: CaseIterable {
+enum DateTimeRangeField: Int, CaseIterable, Comparable {
   case era
   case year
   case month
@@ -15,6 +15,16 @@ enum DateTimeRangeField: CaseIterable {
   case minute
   case second
   case fractionalSecond
+
+  /// The fields of the time of day.
+  static let timeFields: [DateTimeRangeField] = [
+    .amPm, .dayPeriod, .hour, .minute, .second, .fractionalSecond,
+  ]
+
+  /// Larger fields come first.
+  static func < (lhs: DateTimeRangeField, rhs: DateTimeRangeField) -> Bool {
+    lhs.rawValue < rhs.rawValue
+  }
 
   /// The field a CLDR interval format's greatest difference names, such as
   /// `M` for the month.

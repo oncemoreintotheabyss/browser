@@ -33,6 +33,9 @@ struct IntervalSkeleton {
       .joined()
   }
 
+  /// Whether the skeleton has no fields, and so matches nothing.
+  var isEmpty: Bool { fields.isEmpty }
+
   /// The time's fields alone, where there are a date's too; else a
   /// skeleton that matches nothing.
   var timeOnly: IntervalSkeleton {
@@ -79,6 +82,24 @@ extension DateTimePattern.Piece {
     case "H", "k": return "H"
     case "z", "Z", "O", "v", "V", "X", "x": return "v"
     default: return letter
+    }
+  }
+
+  /// The range field a field shows, or nil for a literal or a field that
+  /// is none of them, such as a time zone's name.
+  var rangeField: DateTimeRangeField? {
+    switch fieldKind {
+    case "G": .era
+    case "y": .year
+    case "M": .month
+    case "d", "E": .day
+    case "a": .amPm
+    case "B": .dayPeriod
+    case "h", "H": .hour
+    case "m": .minute
+    case "s": .second
+    case "S": .fractionalSecond
+    default: nil
     }
   }
 

@@ -53,8 +53,8 @@ import Testing
       fromEpochMilliseconds: Self.january3, to: Self.january3 + 2 * Self.day)
     #expect(
       parts == [
-        DateTimeRangePart(type: .month, value: "Jan", source: .startRange),
-        DateTimeRangePart(type: .literal, value: " ", source: .startRange),
+        DateTimeRangePart(type: .month, value: "Jan", source: .shared),
+        DateTimeRangePart(type: .literal, value: " ", source: .shared),
         DateTimeRangePart(type: .day, value: "3", source: .startRange),
         DateTimeRangePart(type: .literal, value: Self.separator, source: .shared),
         DateTimeRangePart(type: .day, value: "5", source: .endRange),
@@ -81,6 +81,22 @@ import Testing
     #expect(
       Self.text(format, ten, ten + Self.day)
         == "1/3/2019, 10:00\u{202F}AM\(Self.separator)1/4/2019, 10:00\u{202F}AM")
+  }
+
+  @Test func timesWithSecondsShareTheDateAroundTheFallback() {
+    let format = Self.format(
+      DateTimeComponents(
+        year: "numeric", month: "numeric", day: "numeric", hour: "numeric",
+        minute: "numeric", second: "numeric"))
+    let ten = Self.january3 + 10 * 3_600_000
+    #expect(
+      Self.text(format, ten, ten + 3_600_000)
+        == "1/3/2019, 10:00:00\u{202F}AM\(Self.separator)11:00:00\u{202F}AM")
+  }
+
+  @Test func fieldsSmallerThanThePatternShowsAreNotCompared() {
+    let format = Self.format(DateTimeComponents(minute: "numeric", second: "numeric"))
+    #expect(Self.text(format, Self.january3 + 123_234, Self.january3 + 123_567) == "02:03")
   }
 
   @Test func aDayPeriodDifferenceTakesTheHoursPattern() {

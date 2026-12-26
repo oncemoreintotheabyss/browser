@@ -4,7 +4,9 @@ extension DateTimeFormat {
   /// PartitionDateTimeRangePattern ( dateTimeFormat, x, y ) for two time
   /// values already clipped: the range pattern for the largest field the
   /// two differ in, or the one date where they differ in no field the
-  /// pattern shows.
+  /// pattern shows. Fields smaller than the smallest shown are not
+  /// compared, as ICU does, where ECMA-402 compares the milliseconds of a
+  /// pattern without them.
   ///
   /// ECMA-402 section 11.5.8: <https://tc39.es/ecma402/#sec-partitiondatetimerangepattern>
   public func rangeParts(fromEpochMilliseconds start: Double, to end: Double)
@@ -19,6 +21,7 @@ extension DateTimeFormat {
     var fieldsEqual = true
     var checkMoreFields = true
     for field in DateTimeRangeField.allCases {
+      if let smallest = patterns.smallestShown, field > smallest { break }
       let rangePattern = patterns.byField[field]
       if selected != nil && rangePattern == nil { checkMoreFields = false }
       guard fieldsEqual && checkMoreFields else { continue }

@@ -151,8 +151,10 @@ extension JSRuntime {
       hasExtras
       ? try extraArguments(code, base: base, argumentCount: argumentCount)
       : (rest: JSValue.undefined, arguments: JSValue.undefined)
+    // Registers pushed for this frame are undefined already.
     let firstCleared = base + 2 + min(argumentCount, code.parameterCount)
-    for position in firstCleared..<(base + code.registerCount) {
+    let endCleared = min(base + code.registerCount, restoreHeight)
+    for position in firstCleared..<max(firstCleared, endCleared) {
       heap[register: position] = .undefined
     }
     if let rest = code.block.restRegister { heap[register: base + Int(rest.index)] = extras.rest }

@@ -314,7 +314,6 @@ gap-collapse.html
 gap-percentage-wrap.html
 grandchild-span-height.html
 grid-flex-item-001.html
-grid-flex-item-002.html
 grid-flex-item-003.html
 grid-flex-item-004.html
 grid-flex-item-006.html

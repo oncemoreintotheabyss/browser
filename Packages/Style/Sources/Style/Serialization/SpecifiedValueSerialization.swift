@@ -46,6 +46,8 @@ public enum SpecifiedValueSerialization {
     case "font-variant": return fontVariant(values)
     case "grid-area", "grid-column", "grid-row":
       return GridLineSpecifiedSerialization.shorthandValue(values)
+    case "grid": return GridShorthandSpecifiedSerialization.shorthandValue(values)
+    case "grid-template": return GridTemplateSpecifiedSerialization.shorthandValue(values)
     case "text-decoration":
       return TextDecorationSpecifiedSerialization.shorthandValue(
         line: values[0], thickness: values[1], style: values[2], color: values[3])
@@ -78,6 +80,8 @@ public enum SpecifiedValueSerialization {
     case "font-variant": FontVariantShorthand.longhands.map(\.rawValue)
     case "grid-area", "grid-column", "grid-row":
       GridLineSpecifiedSerialization.longhandNames(of: name)
+    case "grid": GridShorthandSpecifiedSerialization.longhandNames
+    case "grid-template": GridTemplateSpecifiedSerialization.longhandNames
     case "text-decoration":
       [
         "text-decoration-line", "text-decoration-thickness", "text-decoration-style",
@@ -119,6 +123,7 @@ public enum SpecifiedValueSerialization {
     case .gridLine(let line): GridSerialization.line(line)
     case .gridTemplateAreas(let areas): GridSerialization.areas(areas)
     case .gridTrackList(let components): GridTrackListSpecifiedSerialization.value(components)
+    case .gridTracks(let sizes): GridTrackListSpecifiedSerialization.value(sizes.map { .size($0) })
     case .integer(let integer): String(integer)
     case .keyword(let keyword): keyword
     case .keywords(let keywords): keywords.joined(separator: " ")

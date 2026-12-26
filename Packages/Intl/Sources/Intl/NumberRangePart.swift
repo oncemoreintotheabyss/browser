@@ -3,24 +3,16 @@
 public struct NumberRangePart: Hashable, Sendable {
   public let type: NumberFormatPartType
   public let value: String
-  public let source: NumberRangeSource
+  public let source: RangeSource
 
-  public init(type: NumberFormatPartType, value: String, source: NumberRangeSource) {
+  public init(type: NumberFormatPartType, value: String, source: RangeSource) {
     self.type = type
     self.value = value
     self.source = source
   }
 
   /// A number's piece, from one end of the range or from both.
-  init(_ part: NumberFormatPart, source: NumberRangeSource) {
+  init(_ part: NumberFormatPart, source: RangeSource) {
     self.init(type: part.type, value: part.value, source: source)
   }
-}
-
-/// Which number of a range a piece writes, each raw value the `source`
-/// `formatRangeToParts` writes.
-public enum NumberRangeSource: String, Hashable, Sendable {
-  case endRange
-  case shared
-  case startRange
 }

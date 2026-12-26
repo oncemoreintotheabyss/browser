@@ -72,6 +72,11 @@
 # - duration-patterns.txt: each locale's units.json, "locale hm ms", the
 #   patterns that write hours and minutes and minutes and seconds as a
 #   clock, such as "h:mm m:ss", keeping only the lines a lookup needs.
+# - interval-formats.txt: each locale's ca-gregorian.json, "locale skeleton
+#   field pattern", the pattern of two dates or times by the skeleton and
+#   the greatest difference, such as "en yMMMd d MMM d – d, y", and the
+#   fallback as "en fallback - {0} – {1}", keeping only the lines a lookup
+#   needs.
 # - currency-digits.txt: ISO 4217's list one, "code minorUnits", for each
 #   code with a number of minor units.
 #
@@ -712,6 +717,36 @@ def duration_pattern_fields(locale, units)
   fields.join(' ')
 end
 
+# Each available locale's Gregorian calendar data, keyed by its subtags.
+def gregorian_by_locale
+  available_locales_to_h do |locale|
+    data = fetch("cldr-dates-full/main/#{locale}/ca-gregorian.json")
+    [subtags(locale), data.dig('main', locale, 'dates', 'calendars', 'gregorian')]
+  end
+end
+
+# "en yMMMd d MMM d – d, y" for each interval format by its skeleton and
+# greatest difference, and "en fallback - {0} – {1}", keeping only the lines
+# a lookup needs. Variants ("-alt-") are left out.
+def interval_format_lines(calendars)
+  lines = {}
+  by_depth(calendars.keys).each do |locale|
+    formats = calendars[locale].dig('dateTimeFormats', 'intervalFormats')
+    keep_interval_line(lines, locale, 'fallback -', formats.fetch('intervalFormatFallback'))
+    formats.each do |skeleton, fields|
+      next unless fields.is_a?(Hash) && skeleton.match?(/\A[A-Za-z]+\z/)
+
+      fields.each { |field, pattern| keep_interval_line(lines, locale, "#{skeleton} #{field}", pattern) }
+    end
+  end
+  lines.map { |key, value| "#{key} #{value}" }
+end
+
+def keep_interval_line(lines, locale, key, pattern)
+  abort "An interval format of #{locale} has a line break: #{pattern}" if pattern.include?("\n")
+  keep_locale_value(lines, locale, key, pattern)
+end
+
 aliases = fetch('cldr-core/supplemental/aliases.json').dig('supplemental', 'metadata', 'alias')
 {
   'language-aliases.txt'    => 'languageAlias',
@@ -753,6 +788,7 @@ write('unit-patterns.txt', 'units.json', unit_pattern_lines(units))
 write('duration-patterns.txt', 'units.json', duration_pattern_lines(units))
 write('compact-patterns.txt', 'numbers.json', compact_pattern_lines(numbers))
 write('range-patterns.txt', 'numbers.json', range_pattern_lines(numbers))
+write('interval-formats.txt', 'ca-gregorian.json', interval_format_lines(gregorian_by_locale))
 
 currency_list = REXML::Document.new(fetch_body(ISO_4217_URL))
 published = currency_list.root.attributes['Pblshd']

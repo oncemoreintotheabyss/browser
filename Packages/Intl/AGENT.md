@@ -29,9 +29,9 @@ What exists:
 - Intl.Segmenter's grapheme, word, and sentence segmentation (`Segmenter`), over Swift's grapheme breaking and Core Foundation's string tokenizer.
 - Intl.DisplayNames' names (`DisplayNames`) of languages, regions, scripts, and calendars, over Foundation's, and of currencies, over CLDR's; and CanonicalCodeForDisplayNames.
 - PartitionRelativeTimePattern for Intl.RelativeTimeFormat (`RelativeTimeFormat`), over CLDR's relative time patterns, PartitionNumberPattern, and the plural rules.
-- Intl.DateTimeFormat's pattern and FormatDateTimePattern (`DateTimeFormat`), over Foundation's date formats.
+- Intl.DateTimeFormat's pattern and FormatDateTimePattern (`DateTimeFormat`), over Foundation's date formats, and PartitionDateTimeRangePattern (`DateTimeFormatRange`, `DateTimeRangePatterns`, `IntervalSkeleton`), over CLDR's Gregorian interval formats.
 
-Not yet: Intl.DateTimeFormat's ranges, CLDR's compact currency patterns, and calendars other than the Gregorian.
+Not yet: CLDR's compact currency patterns, and calendars other than the Gregorian.
 
 ## Data
 
@@ -51,6 +51,7 @@ Its fields are split at ASCII spaces, so the script stops if a symbol or pattern
 `unit-patterns.txt` holds each locale's unit patterns the same way, keyed by the width and unit (`short meter`) and the field: a plural category, `per` for the pattern of a quantity per one of the unit, or, for the unit `per`, `compound`.
 `compact-patterns.txt` holds each locale's compact decimal patterns the same way, keyed by the numbering system and style (`latn-short`) and the field, a power of ten and plural category (`1000-one`).
 `range-patterns.txt` holds each locale's range pattern per numbering system, `locale system pattern`, the pattern the rest of the line; `duration-patterns.txt` holds each locale's clock patterns, `locale hm ms`; both keep only the lines a lookup needs.
+`interval-formats.txt` holds each locale's Gregorian interval formats, `locale skeleton field pattern`, the field the greatest difference's letter, and the fallback as `locale fallback - pattern`, keeping only the lines a lookup needs; `IntervalFormatData` merges a locale's fallback chain.
 The script fetches each locale's files on several threads at a time.
 `currency-digits.txt` comes from ISO 4217's list one, which is not versioned; its header names the list's date.
 
@@ -83,7 +84,7 @@ The script fetches each locale's files on several threads at a time.
 - `NumberFormatOptions.notation` is a `NumberNotation`, `.standard` by default; `.compact` carries `CompactDisplay`.
   The digit options are the caller's: SetNumberFormatDigitOptions' compact defaults are the JavaScript side's.
   Scientific and engineering parts end in `exponentSeparator`, `exponentMinusSign`, and `exponentInteger`; compact parts have the type `compact` for the abbreviation.
-- `partitionNumberRangePattern(_:_:_:)` is PartitionNumberRangePattern: nil where either value is not a number (ECMA-402's RangeError), else `NumberRangePart`s with a `NumberRangeSource`, an approximately sign (type `approximatelySign`) where both ends write the same.
+- `partitionNumberRangePattern(_:_:_:)` is PartitionNumberRangePattern: nil where either value is not a number (ECMA-402's RangeError), else `NumberRangePart`s with a `RangeSource`, an approximately sign (type `approximatelySign`) where both ends write the same.
 - `DurationFormat(_:)` takes `DurationFormatOptions` (data locale without extensions, numbering system, `DurationFormatStyle`, each `DurationUnit`'s `DurationUnitOptions`, and `fractionalDigits`); `parts(of:)` takes `DurationFields` (ECMA-402's Duration Record) of integers as `DecimalValue`s and gives `DurationFormatPart`s, each with its singular unit, nil for a separator.
   The JavaScript side reads the options; `DurationUnit.style(given:baseStyle:previous:)` and `options(style:display:previous:twoDigitHours:)` are GetDurationUnitOptions around the reading of the display option, the second nil where ECMA-402 throws a RangeError, and `ClockPattern.of(locale:)` gives `twoDigitHours`.
 - `Collator(_:)` takes `CollatorOptions` (data locale without extensions, `CollatorUsage`, `CollatorSensitivity`, `ignorePunctuation`, `numeric`, `CollatorCaseFirst`, and a collation type or `default`), each enum's raw values the option's; `compare(_:_:)` is CompareStrings, returning -1, 0, or 1.
@@ -96,6 +97,7 @@ The script fetches each locale's files on several threads at a time.
   Its `RelativeTimeFormatPart`s have `NumberFormatPartType`s, and the unit on each piece of the number.
 - `DateTimeFormat(_:)` takes `DateTimeFormatOptions` (data locale without extensions, calendar and numbering system by BCP 47 name, an IANA time zone or an offset such as `+05:30`, an hour cycle or nil for the locale's, the `DateTimeComponents` asked for, and the `DateTimeStyle`s).
   `pattern` is the UTS 35 pattern chosen, `resolvedComponents` and `resolvedHourCycle` what it shows, and `parts(ofEpochMilliseconds:)` is FormatDateTimePattern for a time value already clipped, giving `DateTimeFormatPart`s whose `type` raw values are `formatToParts`'s.
+  `rangeParts(fromEpochMilliseconds:to:)` is PartitionDateTimeRangePattern for two time values already clipped, giving `DateTimeRangePart`s with a `RangeSource`.
   `DateTimeFormat.localeData(locale:key:)` is [[LocaleData]] for `ca` and `hc`, and `defaultHourCycle(locale:)` the locale's own.
 
 ## Conformance

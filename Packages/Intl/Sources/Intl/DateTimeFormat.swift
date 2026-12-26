@@ -58,9 +58,15 @@ public struct DateTimeFormat: Sendable {
   /// ECMA-402 section 11.5.5: <https://tc39.es/ecma402/#sec-formatdatetimepattern>
   public func parts(ofEpochMilliseconds milliseconds: Double) -> [DateTimeFormatPart] {
     let date = Date(timeIntervalSince1970: milliseconds / 1000)
-    let formatter = makeFormatter()
+    return parts(of: parsedPattern.pieces, at: date, formatter: makeFormatter())
+  }
+
+  /// Pieces of a pattern written at a date by a formatter of the format's.
+  func parts(of pieces: [DateTimePattern.Piece], at date: Date, formatter: DateFormatter)
+    -> [DateTimeFormatPart]
+  {
     var parts: [DateTimeFormatPart] = []
-    for piece in parsedPattern.pieces {
+    for piece in pieces {
       switch piece {
       case .literal(let text):
         parts.append(DateTimeFormatPart(type: .literal, value: text))

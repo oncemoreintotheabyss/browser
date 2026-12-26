@@ -1,0 +1,1 @@
+- Added PartitionDateTimeRangePattern for Intl.DateTimeFormat's ranges, over CLDR's Gregorian interval formats.

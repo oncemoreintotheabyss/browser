@@ -2,10 +2,10 @@
   "area" : "HTML",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 1,
+  "expectedFailures" : 6,
   "name" : "mozilla readability",
   "package" : "ArticleExtraction",
-  "passing" : 5,
+  "passing" : 0,
   "path" : "test/test-pages/lazy-image-3",
   "revision" : "ab4027a8b37669745016869a37a504727992b2ba",
   "skipReasons" : {

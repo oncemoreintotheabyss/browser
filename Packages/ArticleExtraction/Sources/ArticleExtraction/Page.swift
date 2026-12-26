@@ -16,25 +16,34 @@ struct Page {
     tree.dom.setURL(url.serialized, of: document)
   }
 
-  /// The `lang` of the document element.
-  var language: String? {
-    root.flatMap { tree.dom.attribute("lang", of: $0) }?.nonEmptyText
-  }
-
-  /// The `dir` of the body, or else of the document element.
-  var direction: Article.Direction? {
-    let elements = [body, root].compactMap(\.self)
-    return elements.lazy
-      .compactMap { tree.dom.attribute("dir", of: $0) }
-      .compactMap { Article.Direction(rawValue: $0.asciiLowercased()) }
-      .first
-  }
-
-  private var root: NodeID? {
-    tree.dom.children(of: document).first { tree.dom.kind(of: $0) == .element }
-  }
-
-  private var body: NodeID? {
+  var body: NodeID? {
     tree.dom.elements(withTagName: "body", in: document).first
+  }
+
+  /// The language that the page gives `node`: the nearest `lang`.
+  ///
+  /// https://html.spec.whatwg.org/multipage/dom.html#language
+  func language(of node: NodeID) -> String? {
+    nearestValue(of: "lang", at: node) { $0.nonEmptyText }
+  }
+
+  /// The writing direction that the page gives `node`: the nearest `dir` that is one.
+  func direction(of node: NodeID) -> Article.Direction? {
+    nearestValue(of: "dir", at: node) { Article.Direction(rawValue: $0.asciiLowercased()) }
+  }
+
+  /// `nodes` as HTML, in order; the body as what is in it.
+  func html(of nodes: [NodeID]) -> String {
+    nodes.map { $0 == body ? tree.serializeHTMLFragment(of: $0) : tree.serializeHTML(of: $0) }
+      .joined()
+  }
+
+  private func nearestValue<Value>(
+    of attribute: String, at node: NodeID, reading: (String) -> Value?
+  ) -> Value? {
+    ([node] + tree.dom.ancestors(of: node)).lazy
+      .compactMap { tree.dom.attribute(attribute, of: $0) }
+      .compactMap(reading)
+      .first
   }
 }

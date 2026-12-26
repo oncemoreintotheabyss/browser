@@ -1,0 +1,41 @@
+import ArticleExtraction
+import Testing
+
+@Suite struct ArticleFindingTests {
+  @Test(arguments: ["article-element", "main-role", "no-landmark", "small-article-beside-the-text"])
+  func findsThePartWithTheText(page: String) throws {
+    let article = try #require(try FixturePage("Finding/\(page)").article)
+    #expect(article.content.contains("id=\"story\""))
+    #expect(article.content.contains("counted what was lost"))
+    #expect(!article.content.contains("Example News"))
+    #expect(!article.content.contains("Weather"))
+    #expect(!article.content.contains("boots"))
+    #expect(!article.content.contains("teaser"))
+  }
+
+  @Test func keepsTheElementsOfASplitArticleTogether() throws {
+    let content = try #require(try FixturePage("Finding/split-with-same-class").article?.content)
+    #expect(content.hasPrefix("<div class=\"part\">\n<p>The river rose"))
+    #expect(content.ranges(of: "class=\"part\"").count == 2)
+    #expect(!content.contains("Boots"))
+  }
+
+  @Test func keepsAParagraphThatStandsBeforeTheRest() throws {
+    let content = try #require(
+      try FixturePage("Finding/paragraph-before-the-rest").article?.content)
+    #expect(content.hasPrefix("<h2>In short</h2><p id=\"first\">"))
+    #expect(content.contains("id=\"rest\""))
+  }
+
+  @Test func countsIdeographsAsMoreThanLetters() throws {
+    let article = try #require(try FixturePage("Finding/japanese").article)
+    #expect(article.content.contains("町長"))
+    #expect(!article.content.contains("天気"))
+    #expect(article.language == "ja")
+  }
+
+  @Test(arguments: ["empty", "home-page", "home-page-of-articles", "login-form", "search-results"])
+  func findsNothingWhereThereIsNoArticle(page: String) throws {
+    #expect(try FixturePage("Finding/\(page)").article == nil)
+  }
+}

@@ -38,10 +38,10 @@ struct TabCell: View {
         }
       }
       .onHover { isHovering = $0 }
-      // A fresh snapshot each time the page finishes loading, while the
-      // layout shows them.
-      .task(id: [tab.isLoading, layout.showsSnapshots]) {
-        guard layout.showsSnapshots, !tab.isLoading else { return }
+      // A fresh snapshot each time the page or its article finishes loading,
+      // and as one takes the other's place, while the layout shows them.
+      .task(id: layout.showsSnapshots ? tab.snapshotSubject : nil) {
+        guard layout.showsSnapshots, tab.snapshotSubject != nil else { return }
         await tab.refreshSnapshot()
       }
   }

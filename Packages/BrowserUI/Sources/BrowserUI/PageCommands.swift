@@ -19,6 +19,8 @@ struct PageCommands: Commands {
         .keyboardShortcut("d", modifiers: .command)
         .disabled(actions?.isAvailable(.bookmark) != true)
       Divider()
+      Toggle("Reader Mode", isOn: isOn(.readerMode))
+        .disabled(actions?.isAvailable(.readerMode) != true)
       Toggle("Flag", isOn: isOn(.flag))
         .disabled(actions?.isAvailable(.flag) != true)
       Divider()

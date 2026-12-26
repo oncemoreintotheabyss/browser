@@ -23,10 +23,16 @@ extension BrowserTabViewModel {
   }
 
   private func setZoom(_ zoom: Double) {
-    page.zoom = zoom
+    drawPage(at: zoom)
     guard let zoomStore, savesZoom, let url = page.currentURL else { return }
 
     Task { try? await zoomStore.saveZoom(zoom, forPageAt: url) }
+  }
+
+  /// Its article follows the page's zoom.
+  private func drawPage(at zoom: Double) {
+    page.zoom = zoom
+    reader.article?.zoom = zoom
   }
 
   /// Follows the host of the page's address, whichever engine's page it
@@ -42,7 +48,7 @@ extension BrowserTabViewModel {
 
         lastHost = host
         let zoom = (try? await zoomStore.zoom(forPageAt: url)) ?? 1
-        self?.page.zoom = zoom
+        self?.drawPage(at: zoom)
       }
     }
   }

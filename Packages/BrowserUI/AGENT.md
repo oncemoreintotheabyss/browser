@@ -27,7 +27,7 @@ Exposed:
 
 Everything else is internal.
 
-Consumed: `Engine` and `Page` from `EngineInterface`; the store protocols, models, and `SearchProvider` from `BrowserData` (the tests use its `InMemoryBrowserDataStore`).
+Consumed: `Engine` and `Page` from `EngineInterface`; the store protocols, models, and `SearchProvider` from `BrowserData` (the tests use its `InMemoryBrowserDataStore`); `ReaderPage` from `ReaderMode`, which makes an article of a page's HTML.
 
 Layout rules: one view per file, one view model per file, one model per file.
 

@@ -1,7 +1,7 @@
 import EngineInterface
 import SwiftUI
 
-/// One tab: the engine's content view, under a bar of navigation controls
+/// One tab: its page, or the page's article, under a bar of navigation controls
 /// on iOS, and the find bar while it shows.
 struct BrowserTab: View {
   let viewModel: BrowserTabViewModel
@@ -17,6 +17,11 @@ struct BrowserTab: View {
       // A click on the page ends editing the address, and still reaches the
       // page.
       .simultaneousGesture(TapGesture().onEnded(viewModel.leaveAddressBar))
+      .overlay {
+        if viewModel.reader.isNoticeShown {
+          NoArticleNotice()
+        }
+      }
       // On macOS the suggestions open above the address capsule instead.
       #if os(iOS)
         .overlay(alignment: .top) {
@@ -45,7 +50,7 @@ struct BrowserTab: View {
         .onGeometryChange(for: Double.self) { geometry in
           geometry.safeAreaInsets.top
         } action: { inset in
-          viewModel.page.topInset = inset
+          viewModel.setTopInset(inset)
         }
       #endif
       .navigationTitle(viewModel.title)
@@ -59,7 +64,7 @@ struct BrowserTab: View {
     } else if viewModel.isCovered {
       PageCoverView(tab: viewModel, unflag: unflag)
     } else {
-      viewModel.content
+      TabPageView(tab: viewModel)
         #if os(macOS)
           // Runs up under the clear title bar, which shows the page through
           // it as it is, with no fade or blur.

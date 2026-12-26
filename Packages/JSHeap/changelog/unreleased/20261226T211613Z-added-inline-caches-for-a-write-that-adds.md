@@ -1,0 +1,1 @@
+- Added inline caches for a write that adds a property: cacheableAddition and addCachedProperty.

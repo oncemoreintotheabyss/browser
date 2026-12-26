@@ -99,7 +99,7 @@ extension JSHeap {
     if property.isAccessor { setSlot(entry.slot + 1, of: object, to: property.setter) }
   }
 
-  private mutating func setSlot(_ slot: Int, of object: JSObject, to value: JSValue) {
+  mutating func setSlot(_ slot: Int, of object: JSObject, to value: JSValue) {
     writeBarrier(object, storing: value)
     if slot < ObjectRow.inlineSlotCount {
       objects[object.index].slots[slot] = value
@@ -108,7 +108,7 @@ extension JSHeap {
     }
   }
 
-  private mutating func reserveSlots(_ count: Int, of object: JSObject) {
+  mutating func reserveSlots(_ count: Int, of object: JSObject) {
     let needed = count - ObjectRow.inlineSlotCount
     guard needed > 0 else { return }
     let overflow = objects[object.index].overflow

@@ -1,0 +1,3 @@
+Property grid-auto-flow value 'dense row'
+Property grid-auto-flow value 'dense'
+Property grid-auto-flow value 'row dense'

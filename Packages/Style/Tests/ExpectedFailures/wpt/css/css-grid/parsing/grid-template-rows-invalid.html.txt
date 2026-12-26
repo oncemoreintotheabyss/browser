@@ -1,0 +1,2 @@
+e.style['grid-template-rows'] = "[auto] 1px" should not set the property value
+e.style['grid-template-rows'] = "[one] 10px [two] [three]" should not set the property value

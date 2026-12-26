@@ -24,6 +24,15 @@ extension WPTRow {
     ComputedStylePageTests.files(in: "css/css-content/parsing")
   }
 
+  /// The property files of `css/css-grid`, which check what Style parses and computes.
+  /// The rest of the directory waits for `Layout`'s row of the same name (#878), which is to
+  /// leave this folder out.
+  static let gridParsing = WPTRow(
+    name: "wpt css-grid", directory: "css/css-grid/parsing", spec: "css-grid-2"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-grid/parsing")
+  }
+
   /// The property and gradient files of `css/css-images`, which check what Style parses and
   /// computes. The rest of the directory is `RenderPage`'s row of the same name, which leaves
   /// this folder out.

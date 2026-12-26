@@ -1,0 +1,7 @@
+e.style['grid-template-columns'] = "[] 150px [] 1fr []" should set the property value
+e.style['grid-template-columns'] = "[one] repeat(2, minmax(10px, auto)) [two] 30px [three] repeat(auto-fill, 10px) 40px [four five] repeat(2, minmax(10px, auto)) [six]" should set the property value
+e.style['grid-template-columns'] = "repeat(1, [] 10px [])" should set the property value
+e.style['grid-template-columns'] = "repeat(auto-fill, 10px)" should set the property value
+e.style['grid-template-columns'] = "repeat(auto-fill, minmax(30px, 5fr) [two])" should set the property value
+e.style['grid-template-columns'] = "repeat(auto-fit, [one] 20%)" should set the property value
+e.style['grid-template-columns'] = "repeat(auto-fit, [three] minmax(max-content, 6em) [four])" should set the property value

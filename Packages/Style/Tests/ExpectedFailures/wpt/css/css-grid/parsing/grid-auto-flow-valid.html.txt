@@ -1,0 +1,4 @@
+e.style['grid-auto-flow'] = "dense column" should set the property value
+e.style['grid-auto-flow'] = "dense row" should set the property value
+e.style['grid-auto-flow'] = "dense" should set the property value
+e.style['grid-auto-flow'] = "row dense" should set the property value

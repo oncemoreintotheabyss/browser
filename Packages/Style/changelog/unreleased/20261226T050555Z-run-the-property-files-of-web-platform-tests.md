@@ -1,0 +1,1 @@
+- Run the property files of web-platform-tests' css/css-grid/parsing under the ratchet, as the wpt css-grid row.

@@ -26,6 +26,8 @@
 #   leaving out the scripts whose direction is unknown.
 # - time-zones.txt: the BCP 47 time zone data, "region zone", by each zone's
 #   IANA name, for the zones that are in a region.
+# - time-zone-identifiers.txt: the BCP 47 time zone data, "primary link...",
+#   each zone's primary IANA identifier and the names that are Links to it.
 # - numbering-systems.txt: each locale's numbers.json, "locale default
 #   native", inherited from its parent where it does not say.
 # - number-formats.txt: each locale's numbers.json, "locale system
@@ -221,6 +223,35 @@ def time_zone_lines
     "#{subtags(data['_region'] || name[0, 2])} #{zone}" if zone&.include?('/') && !zone.start_with?('Etc/')
   end
 end
+
+# CLDR's time zones whose IANA names IANA's 2024b release made Links to a
+# zone in a region, by the BCP 47 name of that zone.
+POSIX_ZONE_LINKS = { 'cst6cdt' => 'uschi', 'est5edt' => 'usnyc', 'mst7mdt' => 'usden', 'pst8pdt' => 'uslax' }.freeze
+
+# "Asia/Kolkata Asia/Calcutta": each time zone's primary identifier, then
+# the other IANA names that are Links to it, as ECMA-402's
+# AvailableNamedTimeZoneIdentifiers takes them. The zones of Etc/UTC and
+# Etc/GMT are one, UTC; Etc/Unknown is no IANA name.
+def time_zone_identifier_lines
+  zones = fetch('cldr-bcp47/bcp47/timezone.json').dig('keyword', 'u', 'tz')
+  time_zone_groups(zones).map do |key, list|
+    primary = key == 'utc' ? 'UTC' : iana_name(zones.fetch(key))
+    names = list.flat_map { it['_alias'].split }
+    ([primary] + (names - [primary]).sort).join(' ')
+  end
+end
+
+# The BCP 47 zones' data grouped by the BCP 47 name of the zone each is
+# one with.
+def time_zone_groups(zones)
+  groups = Hash.new { |hash, key| hash[key] = [] }
+  zones.each do |name, data|
+    groups[time_zone_group(name)] << data if iana_name(data) && name != 'unk'
+  end
+  groups
+end
+
+def time_zone_group(name) = %w[gmt utc].include?(name) ? 'utc' : POSIX_ZONE_LINKS.fetch(name, name)
 
 # A zone's IANA name, or nil for a deprecated one or a field of the key.
 def iana_name(data)
@@ -771,6 +802,7 @@ write('hour-cycles.txt', 'timeData.json', hour_cycle_lines)
 write('week-data.txt', 'weekData.json', week_lines)
 write('script-directions.txt', 'scriptMetadata.json', script_direction_lines)
 write('time-zones.txt', 'the BCP 47 time zone data', time_zone_lines)
+write('time-zone-identifiers.txt', 'the BCP 47 time zone data', time_zone_identifier_lines)
 numbers = numbers_by_locale
 write('numbering-systems.txt', 'numbers.json', numbering_system_lines(numbers))
 write('number-formats.txt', 'numbers.json', number_format_lines(numbers))

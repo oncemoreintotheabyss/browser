@@ -234,19 +234,24 @@ POSIX_ZONE_LINKS = { 'cst6cdt' => 'uschi', 'est5edt' => 'usnyc', 'mst7mdt' => 'u
 # Etc/GMT are one, UTC; Etc/Unknown is no IANA name.
 def time_zone_identifier_lines
   zones = fetch('cldr-bcp47/bcp47/timezone.json').dig('keyword', 'u', 'tz')
-  groups = Hash.new { |hash, key| hash[key] = [] }
-  zones.each do |name, data|
-    next unless iana_name(data) && name != 'unk'
-
-    key = %w[gmt utc].include?(name) ? 'utc' : POSIX_ZONE_LINKS.fetch(name, name)
-    groups[key] << data
-  end
-  groups.map do |key, list|
+  time_zone_groups(zones).map do |key, list|
     primary = key == 'utc' ? 'UTC' : iana_name(zones.fetch(key))
     names = list.flat_map { it['_alias'].split }
     ([primary] + (names - [primary]).sort).join(' ')
   end
 end
+
+# The BCP 47 zones' data grouped by the BCP 47 name of the zone each is
+# one with.
+def time_zone_groups(zones)
+  groups = Hash.new { |hash, key| hash[key] = [] }
+  zones.each do |name, data|
+    groups[time_zone_group(name)] << data if iana_name(data) && name != 'unk'
+  end
+  groups
+end
+
+def time_zone_group(name) = %w[gmt utc].include?(name) ? 'utc' : POSIX_ZONE_LINKS.fetch(name, name)
 
 # A zone's IANA name, or nil for a deprecated one or a field of the key.
 def iana_name(data)

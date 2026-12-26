@@ -1,2 +1,0 @@
-createContextualFragment on XML document does not call createParserOptions or throw TypeError in report-only mode and reports violation when createHTML is missing
-createContextualFragment on XML document executes createHTML, does not call createParserOptions, and does not report violation when default policy provides both

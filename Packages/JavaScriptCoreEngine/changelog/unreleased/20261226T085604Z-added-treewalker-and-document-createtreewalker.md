@@ -1,0 +1,1 @@
+- Added TreeWalker and document.createTreeWalker().

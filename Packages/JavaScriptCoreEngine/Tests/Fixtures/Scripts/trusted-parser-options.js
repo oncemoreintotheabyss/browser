@@ -48,3 +48,7 @@ console.log(legacy.innerHTML, legacy.nextSibling.outerHTML);
 legacy.firstChild.outerHTML = "<s>10</s><u>10</u>";
 console.log(legacy.innerHTML);
 console.log(errorName(() => { document.documentElement.outerHTML = "<p>x</p>"; }));
+
+const contextual = document.createRange();
+contextual.selectNodeContents(legacy);
+console.log(contextual.createContextualFragment("<s>11</s><i>11</i>").childNodes.length);

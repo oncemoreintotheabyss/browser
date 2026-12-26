@@ -1,0 +1,1 @@
+- Made createContextualFragment() a Trusted Types sink that asks the default policy for parser options.

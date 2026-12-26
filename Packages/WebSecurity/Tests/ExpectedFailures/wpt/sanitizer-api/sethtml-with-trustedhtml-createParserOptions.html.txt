@@ -1,8 +1,3 @@
-Element.createContextualFragment: exception in default createParserOptions rethrows when TrustedHTML is passed
-Element.createContextualFragment: sending TrustedHTML applies sanitizer in default policy createParserOptions
-Element.createContextualFragment: sending TrustedHTML does not call default policy createHTML
-Element: createContextualFragment with TrustedHTML and createParserOptions(runScripts=false) does not run scripts
-Element: createContextualFragment with TrustedHTML runs scripts by default
 ShadowRoot.appendHTMLUnsafe: TrustedHTML runs scripts when caller requests runScripts and default policy allows it
 ShadowRoot.appendHTMLUnsafe: caller-provided TrustedHTMLParserOptions sanitizer is applied with TrustedHTML while default policy is bypassed
 ShadowRoot.appendHTMLUnsafe: caller-provided sanitizer dictionary is applied with TrustedHTML when default policy passes it through
@@ -42,4 +37,3 @@ ShadowRoot.setHTMLUnsafe: default policy createParserOptions sanitizer overrides
 ShadowRoot.setHTMLUnsafe: exception in default createParserOptions rethrows when TrustedHTML is passed
 ShadowRoot.setHTMLUnsafe: sending TrustedHTML applies sanitizer in default policy createParserOptions
 ShadowRoot.setHTMLUnsafe: sending TrustedHTML does not call default policy createHTML
-createContextualFragment on XML document does not call createParserOptions or throw TypeError when TrustedHTML is passed

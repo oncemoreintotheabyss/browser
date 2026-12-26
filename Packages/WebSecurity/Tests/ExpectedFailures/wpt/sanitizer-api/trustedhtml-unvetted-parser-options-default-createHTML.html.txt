@@ -1,5 +1,3 @@
-Document.parseHTMLUnsafe: string with runScripts true and an empty sanitizer config is converted by createHTML
-Document.parseHTMLUnsafe: string with runScripts true is converted by createHTML
 Range.createContextualFragment: string is converted by createHTML, as its runScripts is not author-supplied
 ShadowRoot.appendHTMLUnsafe: TrustedHTML with a Sanitizer throws
 ShadowRoot.appendHTMLUnsafe: TrustedHTML with a sanitizer config and runScripts false throws

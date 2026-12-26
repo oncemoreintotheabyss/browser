@@ -39,7 +39,7 @@ import Testing
       page.messages == [
         "true 0",
         "<b>2</b><script>3</script>",
-        "TypeError TypeError TypeError TypeError TypeError",
+        "TypeError TypeError TypeError TypeError TypeError none",
         "TrustedHTMLParserOptions Element appendHTMLUnsafe true object",
         "<b>2</b><script>3</script><i>4</i>",
         "TrustedHTMLParserOptions Node afterHTMLUnsafe false undefined",

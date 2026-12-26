@@ -1,0 +1,1 @@
+- Document.parseHTMLUnsafe() no longer asks Trusted Types to vet a runScripts its options do not have.

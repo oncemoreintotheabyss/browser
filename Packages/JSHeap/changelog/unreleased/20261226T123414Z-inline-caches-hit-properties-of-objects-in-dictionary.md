@@ -1,0 +1,1 @@
+- Inline caches hit properties of objects in dictionary mode, such as the global object, reading a cell's row no longer copies it, and a function can be made with its length and name at once.

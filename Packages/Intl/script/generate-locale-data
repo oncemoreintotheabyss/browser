@@ -66,6 +66,12 @@
 #   pattern", the kind a numbering system and style ("latn-short") and the
 #   field a power of ten and plural category ("1000-one"), keeping only the
 #   lines a lookup needs.
+# - range-patterns.txt: each locale's numbers.json, "locale system pattern",
+#   the pattern of miscPatterns that puts two numbers in a range, such as
+#   "{0}–{1}", keeping only the lines a lookup needs.
+# - duration-patterns.txt: each locale's units.json, "locale hm ms", the
+#   patterns that write hours and minutes and minutes and seconds as a
+#   clock, such as "h:mm m:ss", keeping only the lines a lookup needs.
 # - currency-digits.txt: ISO 4217's list one, "code minorUnits", for each
 #   code with a number of minor units.
 #
@@ -658,6 +664,54 @@ def keep_compact_patterns(lines, locale, system, formats)
   end
 end
 
+# The value a lookup of "<locale> <key>" finds among the lines kept so far,
+# walking the locale's fallback chain, or nil.
+def kept_locale_value(lines, locale, key)
+  fallback_chain(locale).each do |each_locale|
+    value = lines["#{each_locale} #{key}"]
+    return value if value
+  end
+  nil
+end
+
+# "en latn {0}–{1}": each numbering system's pattern for a range of
+# numbers, keeping only the lines a lookup needs.
+def range_pattern_lines(numbers)
+  lines = {}
+  numbers_by_subtags = numbers.transform_keys { subtags(it) }
+  by_depth(numbers_by_subtags.keys).each do |locale|
+    numbers_by_subtags[locale].each do |key, patterns|
+      system = key[/\AmiscPatterns-numberSystem-(.+)\z/, 1]
+      keep_locale_value(lines, locale, system, patterns.fetch('range')) if system
+    end
+  end
+  lines.map { |key, value| "#{key} #{value}" }
+end
+
+# Adds a locale's line for a key unless a lookup would already find its
+# value.
+def keep_locale_value(lines, locale, key, value)
+  lines["#{locale} #{key}"] = value unless kept_locale_value(lines, locale, key) == value
+end
+
+# "en h:mm m:ss": each locale's clock patterns for hours and minutes and for
+# minutes and seconds, keeping only the lines a lookup needs.
+def duration_pattern_lines(units)
+  lines = {}
+  by_depth(units.keys).each do |locale|
+    keep_locale_value(lines, locale, 'clock', duration_pattern_fields(locale, units[locale]))
+  end
+  lines.map { |key, value| "#{key.delete_suffix(' clock')} #{value}" }
+end
+
+# "h:mm m:ss": a locale's clock patterns, which have no spaces.
+def duration_pattern_fields(locale, units)
+  fields = %w[hm ms].map { units.dig("durationUnit-type-#{it}", 'durationUnitPattern') }
+  abort "A clock pattern of #{locale} is missing or has a space: #{fields}" unless fields.all? { it&.match?(/\A\S+\z/) }
+
+  fields.join(' ')
+end
+
 aliases = fetch('cldr-core/supplemental/aliases.json').dig('supplemental', 'metadata', 'alias')
 {
   'language-aliases.txt'    => 'languageAlias',
@@ -694,8 +748,11 @@ write('currency-symbols.txt', 'currencies.json', currency_field_lines(currencies
 write('currency-names.txt', 'currencies.json', currency_field_lines(currencies, CURRENCY_NAME_FIELDS))
 write('list-patterns.txt', 'listPatterns.json', list_pattern_lines(list_patterns_by_locale))
 write('relative-time-patterns.txt', 'dateFields.json', relative_time_lines(date_fields_by_locale))
-write('unit-patterns.txt', 'units.json', unit_pattern_lines(units_by_locale))
+units = units_by_locale
+write('unit-patterns.txt', 'units.json', unit_pattern_lines(units))
+write('duration-patterns.txt', 'units.json', duration_pattern_lines(units))
 write('compact-patterns.txt', 'numbers.json', compact_pattern_lines(numbers))
+write('range-patterns.txt', 'numbers.json', range_pattern_lines(numbers))
 
 currency_list = REXML::Document.new(fetch_body(ISO_4217_URL))
 published = currency_list.root.attributes['Pblshd']

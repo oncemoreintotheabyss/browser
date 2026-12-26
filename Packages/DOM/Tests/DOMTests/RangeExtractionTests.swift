@@ -56,4 +56,42 @@ import Testing
     }
     #expect(tree.firstChild(of: document) == nodes.document.doctype)
   }
+
+  @Test mutating func deletesPartOfOneTextNode() throws {
+    var deleted = range(nodes.three, 1, nodes.three, 4)
+
+    try tree.deleteContents(of: &deleted)
+
+    #expect(tree.data(of: nodes.three) == "te")
+    #expect(deleted == range(nodes.three, 1, nodes.three, 1))
+  }
+
+  @Test mutating func deletesTheContainedNodesAndThePartsOfTheEnds() throws {
+    var deleted = range(nodes.two, 1, nodes.four, 2)
+
+    try tree.deleteContents(of: &deleted)
+
+    #expect(tree.childrenMarkup(of: nodes.body) == "<p>one<em>t</em></p><p>ur</p>")
+    #expect(deleted == range(nodes.body, 1, nodes.body, 1))
+  }
+
+  @Test mutating func deletesWholeChildrenBetweenTextEnds() throws {
+    var deleted = range(nodes.one, 1, nodes.three, 2)
+
+    try tree.deleteContents(of: &deleted)
+
+    #expect(tree.childrenMarkup(of: nodes.first) == "oree")
+    #expect(tree.parent(of: nodes.emphasis) == nil)
+    #expect(deleted == range(nodes.first, 1, nodes.first, 1))
+  }
+
+  @Test mutating func deletesAContainedDoctype() throws {
+    let document = nodes.document.document
+    var deleted = range(document, 0, document, 1)
+
+    try tree.deleteContents(of: &deleted)
+
+    #expect(tree.firstChild(of: document) == nodes.document.documentElement)
+    #expect(deleted == range(document, 0, document, 0))
+  }
 }

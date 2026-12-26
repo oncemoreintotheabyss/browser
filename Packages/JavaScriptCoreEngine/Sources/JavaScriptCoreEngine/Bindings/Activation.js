@@ -59,7 +59,9 @@
   // which navigates when it can (an iframe's, or one `open()` opened); a top-level page stays.
   // A name chooses the document's iframe of that name, and `_blank`, or a name no iframe has,
   // a new window. `_parent` and `_top` choose the element's own window. Its `download` is not
-  // looked at.
+  // looked at. The navigation's request has the element's `referrerpolicy`, or no referrer
+  // with `noreferrer`; a new window has no opener with `noopener` or `noreferrer`, or for
+  // `_blank` without `opener`.
   // https://html.spec.whatwg.org/multipage/links.html#following-hyperlinks-2
   // https://html.spec.whatwg.org/multipage/document-sequences.html#the-rules-for-choosing-a-navigable
   function followHyperlink(element) {
@@ -68,12 +70,36 @@
     if (parsed.length === 0) return;
     const target = element.getAttribute("target") ?? "";
     const keyword = target.toLowerCase();
+    const types = linkTypes(element);
+    const referrerPolicy = types.includes("noreferrer") ? "no-referrer" : referrerPolicyOf(element);
     if (["", "_self", "_parent", "_top"].includes(keyword)) {
-      native.navigateFrame(parsed[0]);
+      native.navigateFrame(parsed[0], referrerPolicy);
       return;
     }
-    if (keyword !== "_blank" && native.navigateNamedFrame(target, parsed[0])) return;
-    native.openWindow(parsed[0]);
+    if (keyword !== "_blank" && native.navigateNamedFrame(target, parsed[0], referrerPolicy)) return;
+    native.openWindow(parsed[0], noopener(types, keyword), referrerPolicy);
+  }
+
+  // The element's link types: its `rel` attribute's tokens, ASCII lowercase.
+  // https://html.spec.whatwg.org/multipage/links.html#linkTypes
+  const linkTypes = (element) => (element.getAttribute("rel") ?? "")
+    .split(/[\t\n\f\r ]+/).filter((token) => token !== "")
+    .map((token) => token.replace(/[A-Z]/g, (letter) => letter.toLowerCase()));
+
+  // https://html.spec.whatwg.org/multipage/links.html#get-an-element's-noopener
+  const noopener = (types, keyword) => types.includes("noopener") || types.includes("noreferrer") ||
+    (!types.includes("opener") && keyword === "_blank");
+
+  // The element's `referrerpolicy` attribute's state, the empty string when it is missing or
+  // invalid.
+  // https://html.spec.whatwg.org/multipage/urls-and-fetching.html#referrer-policy-attribute
+  const policies = [
+    "no-referrer", "no-referrer-when-downgrade", "same-origin", "origin", "strict-origin",
+    "origin-when-cross-origin", "strict-origin-when-cross-origin", "unsafe-url"
+  ];
+  function referrerPolicyOf(element) {
+    const value = (element.getAttribute("referrerpolicy") ?? "").replace(/[A-Z]/g, (letter) => letter.toLowerCase());
+    return policies.includes(value) ? value : "";
   }
 
   // https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element:activation-behaviour

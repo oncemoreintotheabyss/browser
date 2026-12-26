@@ -24,6 +24,9 @@ final class AuxiliaryWindows {
   /// scripts may still call their functions.
   private var detached: [JavaScriptCoreRealm] = []
 
+  /// The windows opened with `noopener`, whose `opener` is null in every document they hold.
+  private var openerless: Set<Int> = []
+
   /// Each window's navigation in progress, by a number no other navigation has.
   private var navigations: [Int: Int] = [:]
   private var lastNavigation = 0
@@ -36,22 +39,28 @@ final class AuxiliaryWindows {
   }
 
   /// Opens a window over an about:blank document of `opener`'s, navigated to `url` unless it
-  /// is about:blank, and returns its `WindowProxy`.
+  /// is about:blank, and returns its `WindowProxy`. With `noopener`, the window's `opener` is
+  /// null; `referrerPolicy` is the navigation's request's, which a hyperlink sets, or empty.
   ///
   /// https://html.spec.whatwg.org/multipage/nav-history-apis.html#window-open-steps
-  func open(_ url: String, opener: DOMBindings) -> JSValue? {
+  func open(
+    _ url: String, opener: DOMBindings, noopener: Bool = false, referrerPolicy: String = ""
+  ) -> JSValue? {
     guard let creator = opener.host.document else { return nil }
     lastWindow += 1
     let window = lastWindow
+    if noopener { openerless.insert(window) }
     let host = ChildWindows.aboutBlankHost(of: opener.host, creator: creator)
     windows[window] = makeRealm(window, host: host, opener: opener)
-    if url != "about:blank" { navigate(window, to: url, opener: opener) }
+    if url != "about:blank" {
+      navigate(window, to: url, opener: opener, referrerPolicy: referrerPolicy)
+    }
     return proxies[window]
   }
 
   /// Navigates `window` to `url` through the opener's page, as a top-level navigation from
   /// the opener's document, abandoning any navigation it had in progress.
-  func navigate(_ window: Int, to url: String, opener: DOMBindings) {
+  func navigate(_ window: Int, to url: String, opener: DOMBindings, referrerPolicy: String = "") {
     guard windows[window] != nil, let frames = opener.host.frames else { return }
     lastNavigation += 1
     let number = lastNavigation
@@ -65,7 +74,7 @@ final class AuxiliaryWindows {
         guard let self, navigations[window] == number else { return }
         navigations[window] = nil
       },
-      client: opener.host.resourceClient, destination: "document")
+      client: opener.host.resourceClient, destination: "document", referrerPolicy: referrerPolicy)
     frames.loadFrame(.url(url), navigation: navigation)
   }
 
@@ -98,10 +107,10 @@ final class AuxiliaryWindows {
     proxies[window] = proxy
     return JavaScriptCoreRealm(
       contextGroup: contextGroup, agent: agent, console: console, document: host,
-      windowProxy: proxy, opener: opener.window,
-      navigatesFrame: { [weak self, weak opener] url in
+      windowProxy: proxy, opener: openerless.contains(window) ? nil : opener.window,
+      navigatesFrame: { [weak self, weak opener] url, referrerPolicy in
         guard let self, let opener else { return }
-        navigate(window, to: url, opener: opener)
+        navigate(window, to: url, opener: opener, referrerPolicy: referrerPolicy)
       },
       closesWindow: { [weak self] in self?.close(window) })
   }

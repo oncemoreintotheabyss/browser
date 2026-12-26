@@ -26,7 +26,7 @@ final class JavaScriptCoreRealm: ScriptRealm {
     parent: JSValue? = nil,
     windowProxy: JSValue? = nil,
     opener: JSValue? = nil,
-    navigatesFrame: (@MainActor (String) -> Void)? = nil,
+    navigatesFrame: (@MainActor (_ url: String, _ referrerPolicy: String) -> Void)? = nil,
     closesWindow: (@MainActor () -> Void)? = nil
   ) {
     let context = WindowGlobal.makeContext(sharing: contextGroup)

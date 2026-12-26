@@ -31,8 +31,9 @@ final class DOMBindings {
   let childWindows: ChildWindows
 
   /// For an iframe's window, navigates its iframe to a URL, as its parent's bindings do for a
-  /// new `src`; nil for a top-level window, which cannot navigate.
-  var navigatesFrame: (@MainActor (String) -> Void)?
+  /// new `src`, its request with a referrer policy when one is given; nil for a top-level
+  /// window, which cannot navigate.
+  var navigatesFrame: (@MainActor (_ url: String, _ referrerPolicy: String) -> Void)?
 
   /// For an auxiliary window, closes it, as its opener's bindings do; nil for any other
   /// window, which a script cannot close.

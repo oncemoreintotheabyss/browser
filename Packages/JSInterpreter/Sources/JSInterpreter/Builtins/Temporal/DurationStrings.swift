@@ -36,14 +36,18 @@ extension JSRuntime {
   }
 
   /// Temporal.Duration.prototype.toLocaleString ( [ locales [ , options ]
-  /// ] ), without ECMA-402: the same string as toJSON.
+  /// ] ), as ECMA-402 has it: the duration formatted by a new
+  /// Intl.DurationFormat of the locales and options.
   ///
   /// Temporal section 7.3.24: <https://tc39.es/proposal-temporal/#sec-temporal.duration.prototype.tolocalestring>
   static func durationToLocaleString(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
-    let record = try runtime.thisDuration(call, "toLocaleString")
-    return runtime.stringValue(record.formatted(fractionalDigits: nil).utf16)
+    let duration = try runtime.thisDuration(call, "toLocaleString")
+    let format = try runtime.durationFormatRecord(
+      runtime.argument(call, 0), runtime.argument(call, 1))
+    let parts = runtime.durationFormatParts(format, duration)
+    return .string(runtime.heap.makeString(parts.map(\.value).joined()))
   }
 
   /// ValidateTemporalUnitValue for a time unit no larger than a second,

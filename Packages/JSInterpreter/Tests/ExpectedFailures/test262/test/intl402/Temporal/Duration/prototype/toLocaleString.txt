@@ -1,2 +1,0 @@
-returns-same-results-as-DurationFormat.js sloppy
-returns-same-results-as-DurationFormat.js strict

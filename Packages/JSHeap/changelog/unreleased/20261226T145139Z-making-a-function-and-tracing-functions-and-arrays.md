@@ -1,0 +1,1 @@
+- Making a function and tracing functions and arrays no longer build a temporary array of the values they refer to.

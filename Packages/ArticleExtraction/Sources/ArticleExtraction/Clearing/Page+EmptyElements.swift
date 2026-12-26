@@ -23,9 +23,10 @@ extension Page {
     return !isTarget(node, of: targets)
   }
 
-  /// Whether `child` is whitespace that shows nothing. Between two words it does show: a
-  /// `span` can hold the space alone.
+  /// Whether `child` is whitespace that shows nothing, or a `br` that only keeps a paragraph
+  /// open for space. Between two words they do show: a `span` can hold the space alone.
   private func isSpace(_ child: NodeID, in node: NodeID) -> Bool {
+    if tree.dom.isElement(child, namedOneOf: ["br"]) { return !tree.dom.isInlineText(node) }
     guard tree.dom.kind(of: child).isText, let text = tree.dom.textContent(of: child) else {
       return false
     }

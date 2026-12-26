@@ -59,6 +59,61 @@ import Testing
     #expect(heap.cachedValue(of: other, cached) == nil)
   }
 
+  @Test func aDictionaryModeObjectHitsByItsKey() throws {
+    var heap = JSHeap()
+    let key = heap.propertyKey("x")
+    let object = heap.rootedObject()
+    let gone = heap.propertyKey("gone")
+    try heap.createDataProperty(object, gone, .number(0))
+    try heap.createDataProperty(object, key, .number(1))
+    _ = heap.delete(object, gone)
+    #expect(heap.shapeID(of: object) == nil)
+    let found = heap.cacheableProperty(object, key)
+    let cached = try #require(found)
+    #expect(cached.isWritable)
+    #expect(heap.cachedValue(of: object, cached) == .number(1))
+    let written = heap.setCachedValue(.number(2), of: object, cached)
+    #expect(written)
+    #expect(heap.value(object, key) == .number(2))
+  }
+
+  @Test func aDictionaryModeEntryMissesOnceItsPropertyChanges() throws {
+    var heap = JSHeap()
+    let key = heap.propertyKey("x")
+    let object = heap.rootedObject()
+    try heap.createDataProperty(object, key, .number(1))
+    try heap.defineOwnProperty(object, key, PropertyDescriptor(enumerable: false))
+    let found = heap.cacheableProperty(object, key)
+    let cached = try #require(found)
+    try heap.defineOwnProperty(object, key, PropertyDescriptor(writable: false))
+    #expect(heap.cachedValue(of: object, cached) == .number(1))
+    let written = heap.setCachedValue(.number(2), of: object, cached)
+    #expect(!written)
+    #expect(heap.value(object, key) == .number(1))
+    try heap.defineOwnProperty(object, key, PropertyDescriptor(getter: .undefined))
+    #expect(heap.cachedValue(of: object, cached) == nil)
+    _ = heap.delete(object, key)
+    try heap.createDataProperty(object, key, .number(3))
+    #expect(heap.cachedValue(of: object, cached) == nil)
+  }
+
+  @Test func aDictionaryModeEntryMissesAnotherObjectWithoutTheKey() throws {
+    var heap = JSHeap()
+    let key = heap.propertyKey("x")
+    let other = heap.propertyKey("y")
+    let first = heap.rootedObject()
+    let second = heap.rootedObject()
+    try heap.createDataProperty(first, key, .number(1))
+    try heap.createDataProperty(second, other, .number(2))
+    try heap.defineOwnProperty(first, key, PropertyDescriptor(enumerable: false))
+    try heap.defineOwnProperty(second, other, PropertyDescriptor(enumerable: false))
+    let found = heap.cacheableProperty(first, key)
+    let cached = try #require(found)
+    #expect(heap.cachedValue(of: second, cached) == nil)
+    let written = heap.setCachedValue(.number(3), of: second, cached)
+    #expect(!written)
+  }
+
   @Test func accessorsIndicesAndMissingKeysAreNotCacheable() throws {
     var heap = JSHeap()
     let object = heap.rootedObject()

@@ -7,7 +7,7 @@
 /// both; that keeps one key per property, so `==` on keys is key equality.
 ///
 /// ECMA-262 section 6.1.7: <https://tc39.es/ecma262/#sec-object-type>
-public struct PropertyKey: Hashable, Sendable {
+public struct PropertyKey: Hashable, Sendable, BitwiseCopyable {
   enum Storage: Hashable, Sendable {
     case index(UInt32)
     case string(JSString)

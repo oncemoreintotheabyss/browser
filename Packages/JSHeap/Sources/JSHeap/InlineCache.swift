@@ -2,23 +2,39 @@
 /// have every named property in the same slot with the same attributes.
 public struct ShapeID: Hashable, Sendable, BitwiseCopyable {
   let index: UInt32
+
+  /// The shape of a cached property of an object in dictionary mode, which
+  /// no object's `shapeID(of:)` answers.
+  static let dictionaryMode = Self(index: .max)
 }
 
-/// Where an own data property was found in an object of some shape: what an
-/// interpreter caches at a property-access site.
+/// Where an own data property was found in an object: what an interpreter
+/// caches at a property-access site.
 ///
-/// The validity rule: for any object whose `shapeID(of:)` equals `shape`,
-/// the property with the cached key is an own data property in `slot`, and
-/// is writable if `isWritable` says so. That holds because shapes are
-/// immutable and never reused; an object that loses the property, or whose
-/// property changes attributes or becomes an accessor, changes shape (to
-/// dictionary mode, whose shape is nil and never matches). It says nothing
-/// about the prototype chain, and needs to say nothing: an own property is
-/// found before any inherited one, for [[Get]] and for [[Set]] alike.
+/// The validity rule, for an object of some shape: for any object whose
+/// `shapeID(of:)` equals `shape`, the property with the cached key is an own
+/// data property in `slot`, and is writable if `isWritable` says so. That
+/// holds because shapes are immutable and never reused; an object that loses
+/// the property, or whose property changes attributes or becomes an accessor,
+/// changes shape (to dictionary mode, whose shape is nil and never matches).
+///
+/// For an object in dictionary mode, such as a global object with many
+/// properties, `shape` is `ShapeID.dictionaryMode` and `slot` the key's
+/// position in the object's dictionary, which stays the same until the
+/// dictionary compacts. A hit finds the cached key at that position in any
+/// object in dictionary mode, and checks its attributes then, so
+/// `isWritable` only says whether it was writable when cached.
+///
+/// Neither says anything about the prototype chain, and needs to say
+/// nothing: an own property is found before any inherited one, for [[Get]]
+/// and for [[Set]] alike.
 public struct CachedProperty: Hashable, Sendable, BitwiseCopyable {
   public let shape: ShapeID
   let slot: UInt32
   public let isWritable: Bool
+  /// The key of a property of an object in dictionary mode; nil for one of
+  /// an object of some shape.
+  let dictionaryKey: PropertyKey?
 }
 
 extension JSHeap {
@@ -28,49 +44,90 @@ extension JSHeap {
   }
 
   /// Where the object keeps `key`, if it is an own data property held in a
-  /// shape: the entry for an inline cache. Nil for an index, an accessor, a
-  /// missing property, an array's `length`, or an object in dictionary
-  /// mode.
+  /// shape or a dictionary: the entry for an inline cache. Nil for an index,
+  /// an accessor, a missing property, or an array's `length`.
   public func cacheableProperty(_ object: JSObject, _ key: PropertyKey) -> CachedProperty? {
-    guard key.arrayIndex == nil else { return nil }
-    let row = objects[object.index]
-    guard row.kind != .environment, !row.isDictionaryMode,
-      let entry = shapes.entry(key, in: row.shape), !entry.attributes.contains(.accessor)
+    guard key.arrayIndex == nil, objects[object.index].kind != .environment else { return nil }
+    let dictionary = objects[object.index].dictionary
+    if dictionary != SideTable<PropertyDictionary>.none {
+      return cacheableDictionaryProperty(dictionaries[dictionary], key)
+    }
+    let shape = objects[object.index].shape
+    guard let entry = shapes.entry(key, in: shape), !entry.attributes.contains(.accessor)
     else { return nil }
     return CachedProperty(
-      shape: ShapeID(index: row.shape), slot: UInt32(entry.slot),
-      isWritable: entry.attributes.contains(.writable))
+      shape: ShapeID(index: shape), slot: UInt32(entry.slot),
+      isWritable: entry.attributes.contains(.writable), dictionaryKey: nil)
   }
 
-  /// The cached property's value, or nil if the object's shape is not the
-  /// cached one (a miss).
+  private func cacheableDictionaryProperty(_ dictionary: PropertyDictionary, _ key: PropertyKey)
+    -> CachedProperty?
+  {
+    guard let position = dictionary.position(of: key),
+      let property = dictionary.property(at: position, ifKeyIs: key), !property.isAccessor
+    else { return nil }
+    return CachedProperty(
+      shape: .dictionaryMode, slot: UInt32(position),
+      isWritable: property.attributes.contains(.writable), dictionaryKey: key)
+  }
+
+  /// The cached property's value, or nil on a miss: the object's shape is
+  /// not the cached one, or for a property of an object in dictionary mode,
+  /// the object keeps no data property with the key at the cached position.
   public func cachedValue(of object: JSObject, _ property: CachedProperty) -> JSValue? {
-    let row = objects[object.index]
-    guard row.shape == property.shape.index, !row.isDictionaryMode else { return nil }
+    if let key = property.dictionaryKey {
+      return cachedDictionaryProperty(of: object, property, key)?.value
+    }
+    guard objects[object.index].shape == property.shape.index,
+      !objects[object.index].isDictionaryMode
+    else { return nil }
     let slot = Int(property.slot)
-    if slot < ObjectRow.inlineSlotCount { return row.slots[slot] }
-    return overflowSlots[row.overflow][slot - ObjectRow.inlineSlotCount]
+    if slot < ObjectRow.inlineSlotCount { return objects[object.index].slots[slot] }
+    return overflowSlots[objects[object.index].overflow][slot - ObjectRow.inlineSlotCount]
   }
 
-  /// Writes the cached property, which must be writable, and returns true;
-  /// or returns false, writing nothing, if the object's shape is not the
-  /// cached one. A hit is exactly what [[Set]] does for an own writable data
-  /// property of the receiver.
+  /// Writes the cached property, which must have been writable when cached,
+  /// and returns true; or returns false, writing nothing, on a miss, or if a
+  /// property of an object in dictionary mode is no longer writable. A hit
+  /// is exactly what [[Set]] does for an own writable data property of the
+  /// receiver.
   public mutating func setCachedValue(
     _ value: JSValue,
     of object: JSObject,
     _ property: CachedProperty
   ) -> Bool {
     precondition(property.isWritable, "Wrote a read-only cached property")
-    let row = objects[object.index]
-    guard row.shape == property.shape.index, !row.isDictionaryMode else { return false }
+    if let key = property.dictionaryKey {
+      guard let found = cachedDictionaryProperty(of: object, property, key),
+        found.attributes.contains(.writable)
+      else { return false }
+      writeBarrier(object, storing: value)
+      dictionaries[objects[object.index].dictionary].setValue(value, at: Int(property.slot))
+      return true
+    }
+    guard objects[object.index].shape == property.shape.index,
+      !objects[object.index].isDictionaryMode
+    else { return false }
     writeBarrier(object, storing: value)
     let slot = Int(property.slot)
     if slot < ObjectRow.inlineSlotCount {
       objects[object.index].slots[slot] = value
     } else {
-      overflowSlots[row.overflow][slot - ObjectRow.inlineSlotCount] = value
+      overflowSlots[objects[object.index].overflow][slot - ObjectRow.inlineSlotCount] = value
     }
     return true
+  }
+
+  /// The data property a dictionary-mode entry names, if the object is in
+  /// dictionary mode and keeps one with the key at the cached position.
+  private func cachedDictionaryProperty(
+    of object: JSObject, _ property: CachedProperty, _ key: PropertyKey
+  ) -> OwnProperty? {
+    let dictionary = objects[object.index].dictionary
+    guard dictionary != SideTable<PropertyDictionary>.none,
+      let found = dictionaries[dictionary].property(at: Int(property.slot), ifKeyIs: key),
+      !found.isAccessor
+    else { return nil }
+    return found
   }
 }

@@ -4,7 +4,6 @@ Testing 'clip' on '#test4'.
 Testing 'clip-rule'.
 Testing 'color-interpolation-filters'.
 Testing 'cursor'.
-Testing 'dominant-baseline'.
 Testing 'fill'.
 Testing 'fill-opacity'.
 Testing 'fill-rule'.

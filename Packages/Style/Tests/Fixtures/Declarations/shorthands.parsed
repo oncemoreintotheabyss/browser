@@ -230,6 +230,7 @@ all: initial
   align-content: initial
   align-items: initial
   align-self: initial
+  alignment-baseline: initial
   animation-delay: initial
   animation-duration: initial
   animation-timing-function: initial
@@ -242,6 +243,8 @@ all: initial
   background-position-y: initial
   background-repeat: initial
   background-size: initial
+  baseline-shift: initial
+  baseline-source: initial
   border-bottom-color: initial
   border-bottom-left-radius: initial
   border-bottom-right-radius: initial
@@ -271,6 +274,7 @@ all: initial
   counter-reset: initial
   counter-set: initial
   display: initial
+  dominant-baseline: initial
   flex-basis: initial
   flex-direction: initial
   flex-grow: initial
@@ -351,7 +355,6 @@ all: initial
   transition-delay: initial
   transition-duration: initial
   transition-timing-function: initial
-  vertical-align: initial
   visibility: initial
   white-space-collapse: initial
   white-space-trim: initial

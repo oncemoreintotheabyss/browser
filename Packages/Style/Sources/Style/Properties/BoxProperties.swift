@@ -45,10 +45,6 @@ enum BoxProperties {
   static let position = PropertyDefinition.keyword(
     .position, ValueGrammar.keywords(of: Position.self))
 
-  /// CSS Inline 3, section 4.2, as `VerticalAlignGrammar` reads it.
-  static let verticalAlign = PropertyDefinition.longhand(
-    .verticalAlign, VerticalAlignGrammar.value)
-
   /// CSS Display 3, section 4.
   static let visibility = PropertyDefinition.keyword(
     .visibility, ValueGrammar.keywords(of: Visibility.self))

@@ -206,10 +206,10 @@ html
       "overflow-clip"
     "\n"
     div#opacity
+      baseline-shift: 50%;
       display: block;
       font-size: 20px;
       line-height: 20px;
-      vertical-align: 10px;
       z-index: -1;
       "opacity"
     "\n"

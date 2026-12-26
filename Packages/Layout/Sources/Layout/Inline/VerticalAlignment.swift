@@ -110,40 +110,63 @@ struct VerticalAlignment {
     in parent: InlineMetrics
   ) -> AlignedItem {
     var aligned = AlignedItem(item: item, shift: 0, subtreeTop: -above, subtreeBottom: below)
-    switch style.verticalAlign {
-    case .baseline:
-      // "Align the baseline of the box with the baseline of the parent box."
-      aligned.shift = 0
+    // `baseline-shift` moves the box from where `alignment-baseline` puts it.
+    let alignment = Self.alignmentShift(
+      style.alignmentBaseline, above: above, below: below, in: parent)
+    switch style.baselineShift {
     case .bottom:
       aligned.lineRelative = .bottom
-    case .length(let pixels):
+    case .top:
+      aligned.lineRelative = .top
+    case .center:
+      // Taken as `middle`, as browsers lay it out.
+      aligned.shift = Self.middle(above: above, below: below, in: parent)
+    case .length(let length):
       // "Raise (positive value) or lower (negative value) the box by this
-      // distance."
-      aligned.shift = -pixels
-    case .middle:
-      // "Align the vertical midpoint of the box with the baseline of the
-      // parent box plus half the x-height of the parent."
-      aligned.shift = -parent.extents.xHeight / 2 + (above - below) / 2
+      // distance"; a percentage is of the element's own `line-height`.
+      let lineHeight = InlineMetrics(style: style, measurer: measurer).lineHeight
+      aligned.shift = alignment - length.resolved(against: lineHeight)
     case .sub:
       // "Lower the baseline of the box to the proper position for subscripts
       // of the parent's box." The position is WebKit's: a fifth of the
       // parent's font size, plus one pixel.
-      aligned.shift = parent.fontSize / 5 + 1
+      aligned.shift = alignment + parent.fontSize / 5 + 1
     case .super:
       // "Raise the baseline of the box to the proper position for
       // superscripts of the parent's box." WebKit's: a third of the
       // parent's font size, plus one pixel.
-      aligned.shift = -(parent.fontSize / 3 + 1)
-    case .textBottom:
-      // "Align the bottom of the box with the bottom of the parent's content
-      // area."
-      aligned.shift = parent.extents.descent - below
-    case .textTop:
-      // "Align the top of the box with the top of the parent's content area."
-      aligned.shift = -parent.extents.ascent + above
-    case .top:
-      aligned.lineRelative = .top
+      aligned.shift = alignment - (parent.fontSize / 3 + 1)
     }
     return aligned
+  }
+
+  /// Where `alignment-baseline` puts the box's baseline, below its
+  /// parent's. The baselines this layout has no font metrics for take the
+  /// CSS 2 value nearest them: `alphabetic`, `hanging`, and `mathematical`
+  /// are `baseline`, `central` is `middle`, and `ideographic` is
+  /// `text-bottom`.
+  private static func alignmentShift(
+    _ alignment: AlignmentBaseline, above: Double, below: Double, in parent: InlineMetrics
+  ) -> Double {
+    switch alignment {
+    case .alphabetic, .baseline, .hanging, .mathematical:
+      // "Align the baseline of the box with the baseline of the parent box."
+      0
+    case .central, .middle:
+      middle(above: above, below: below, in: parent)
+    case .ideographic, .textBottom:
+      // "Align the bottom of the box with the bottom of the parent's content
+      // area."
+      parent.extents.descent - below
+    case .textTop:
+      // "Align the top of the box with the top of the parent's content area."
+      -parent.extents.ascent + above
+    }
+  }
+
+  /// "Align the vertical midpoint of the box with the baseline of the
+  /// parent box plus half the x-height of the parent."
+  private static func middle(above: Double, below: Double, in parent: InlineMetrics) -> Double {
+    -parent.extents.xHeight / 2 + (above - below) / 2
   }
 }

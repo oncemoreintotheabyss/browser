@@ -23,9 +23,9 @@
                   "style": { "display": "block", "overflow-x": "hidden", "overflow-y": "hidden" },
                   "children": [
                     { "node": 8, "text": "\n    " },
-                    { "node": 9, "style": { "display": "inline-block", "height": 50, "vertical-align": "bottom", "width": 150 } },
+                    { "node": 9, "style": { "display": "inline-block", "height": 50, "baseline-shift": "bottom", "width": 150 } },
                     { "node": 10, "text": "\n    " },
-                    { "node": 11, "style": { "display": "inline-block", "height": 50, "vertical-align": "bottom", "width": 150 } },
+                    { "node": 11, "style": { "display": "inline-block", "height": 50, "baseline-shift": "bottom", "width": 150 } },
                     { "node": 12, "text": "\n  " }
                   ]
                 },

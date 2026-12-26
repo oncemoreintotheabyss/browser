@@ -76,7 +76,9 @@ import Testing
         .skew(horizontal: 10, vertical: 0),
         .matrix(TransformMatrix(m11: 1, m12: 0, m21: 0, m22: 1, m41: 5, m42: 6)),
       ])
-    #expect(style.verticalAlign == .textTop)
+    #expect(style.alignmentBaseline == .central)
+    #expect(style.baselineShift == .length(.percentage(percent: 20)))
+    #expect(style.baselineSource == .last)
     #expect(style.zIndex == .integer(3))
   }
 
@@ -143,6 +145,7 @@ import Testing
 
     #expect(style.color == AbsoluteColor(red: 0.2, green: 0.4, blue: 0.6, alpha: 1))
     #expect(style.direction == .rightToLeft)
+    #expect(style.dominantBaseline == .hanging)
     #expect(style.letterSpacing == 1.5)
     #expect(style.lineBreak == .strict)
     #expect(style.lineHeight == .number(1.5))

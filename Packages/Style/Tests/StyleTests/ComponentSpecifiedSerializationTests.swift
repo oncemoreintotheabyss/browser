@@ -125,12 +125,27 @@ struct ComponentSpecifiedSerializationTests {
         ]) == "1px 1px 1px 2% / 1px 2%")
   }
 
-  @Test func verticalAlignIsSourceThenAlignmentThenShift() {
-    #expect(serialized("vertical-align: 0") == ["baseline"])
-    #expect(serialized("vertical-align: 0px baseline") == ["baseline"])
-    #expect(serialized("vertical-align: last baseline sub") == ["last sub"])
-    #expect(serialized("vertical-align: text-top FIRST 10%") == ["first text-top 10%"])
-    #expect(serialized("vertical-align: calc(20% - 10px)") == ["calc(20% - 10px)"])
+  @Test func verticalAlignSetsSourceThenAlignmentThenShift() {
+    #expect(serialized("vertical-align: 0") == ["auto", "baseline", "0px"])
+    #expect(serialized("vertical-align: last baseline sub") == ["last", "baseline", "sub"])
+    #expect(serialized("vertical-align: text-top FIRST 10%") == ["first", "text-top", "10%"])
+    #expect(
+      serialized("vertical-align: calc(20% - 10px)") == ["auto", "baseline", "calc(20% - 10px)"])
+  }
+
+  @Test func verticalAlignLeavesOutLonghandsAtTheirInitialValues() {
+    let longhands = ["baseline-source": "auto", "alignment-baseline": "baseline"]
+    #expect(
+      SpecifiedValueSerialization.shorthandValue(
+        of: "vertical-align", longhands: longhands.merging(["baseline-shift": "0px"]) { $1 })
+        == "baseline")
+    #expect(
+      SpecifiedValueSerialization.shorthandValue(
+        of: "vertical-align",
+        longhands: [
+          "baseline-source": "last", "alignment-baseline": "middle", "baseline-shift": "1em",
+        ])
+        == "last middle 1em")
   }
 
   @Test func aValueWithAFunctionThisCannotWriteHasNoSerialization() {

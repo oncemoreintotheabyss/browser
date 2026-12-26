@@ -61,11 +61,17 @@ opacity: 50%
 opacity: 2
   opacity: number 2
 vertical-align: super
-  vertical-align: super
+  baseline-source: auto
+  alignment-baseline: baseline
+  baseline-shift: super
 vertical-align: 10%
-  vertical-align: 10%
+  baseline-source: auto
+  alignment-baseline: baseline
+  baseline-shift: 10%
 vertical-align: -2px
-  vertical-align: -2px
+  baseline-source: auto
+  alignment-baseline: baseline
+  baseline-shift: -2px
 text-align: center
   text-align: center
 text-align: match-parent

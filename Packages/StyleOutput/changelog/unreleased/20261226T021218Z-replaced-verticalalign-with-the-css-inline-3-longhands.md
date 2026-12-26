@@ -1,0 +1,1 @@
+- Replaced VerticalAlign with the CSS Inline 3 longhands alignment-baseline, baseline-shift, and baseline-source, and added dominant-baseline.

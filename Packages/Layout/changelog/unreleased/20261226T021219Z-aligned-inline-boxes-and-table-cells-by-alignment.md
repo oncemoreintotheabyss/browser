@@ -1,0 +1,1 @@
+- Aligned inline boxes and table cells by alignment-baseline and baseline-shift in place of vertical-align.

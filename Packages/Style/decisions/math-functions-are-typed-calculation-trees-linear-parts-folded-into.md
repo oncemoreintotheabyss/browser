@@ -7,7 +7,7 @@ Angles are carried in degrees and the trigonometric functions get explicit facto
 NaN, infinities, and signed zeros follow section 10.9.2 inside a tree and are censored at the top: NaN and 0⁻ become 0, and an infinite length is clamped to 33,554,428 pixels (Chromium's largest layout unit; the spec leaves the limit to the UA), an infinite `<integer>` to the range of `Int32`.
 
 A percentage inside a part that is not linear, such as `width: min(50%, 20px)` or `round(10%, 1px)`, can only be resolved at layout: the part is kept in `SpecifiedLength.calculations`, and when computed, `LengthContext.expression(of:)` turns the value into a `StyleOutput.LengthPercentage.expression` (every relative unit resolved, every part without a percentage evaluated), which Layout resolves with `resolved(against:)` wherever it resolves percentages.
-`font-size`, `line-height`, and `vertical-align`, whose percentages are resolved when computed, resolve the same expression against their own basis.
+`font-size` and `line-height`, whose percentages are resolved when computed, resolve the same expression against their own basis.
 A `<length>` that allows no percentage refuses one anywhere in a math function.
 
 Not supported, each making its declaration invalid:

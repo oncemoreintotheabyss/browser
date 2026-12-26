@@ -75,9 +75,9 @@ struct TableRows {
     let free = height - cell.borderBox.size.height
     fragment.borderBox.size.height = height
     let offset: Double =
-      switch style.verticalAlign {
-      case .middle: free / 2
-      case .bottom: free
+      switch (style.baselineShift, style.alignmentBaseline) {
+      case (.bottom, _): free
+      case (.center, _), (.length, .middle), (.length, .central): free / 2
       default: 0
       }
     guard offset > 0 else { return fragment }

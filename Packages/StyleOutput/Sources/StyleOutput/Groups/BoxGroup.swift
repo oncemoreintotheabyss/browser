@@ -1,6 +1,9 @@
 /// The properties that say what kind of box an element makes and how it is
 /// taken out of, or kept in, normal flow. None of them inherit.
 struct BoxGroup: Hashable, Sendable {
+  var alignmentBaseline = AlignmentBaseline.baseline
+  var baselineShift = BaselineShift.zero
+  var baselineSource = BaselineSource.auto
   var boxShadow: [Shadow] = []
   var boxSizing = BoxSizing.contentBox
   var clear = Clear.none
@@ -18,13 +21,15 @@ struct BoxGroup: Hashable, Sendable {
   var position = Position.static
   var scale = Scale.none
   var transform: [TransformFunction] = []
-  var verticalAlign = VerticalAlign.baseline
   var whiteSpaceTrim = WhiteSpaceTrim.none
   var zIndex = ZIndex.auto
 
   init() {}
 
   init(from container: KeyedDecodingContainer<StyleProperty>) throws {
+    alignmentBaseline = try container.value(of: .alignmentBaseline, default: alignmentBaseline)
+    baselineShift = try container.value(of: .baselineShift, default: baselineShift)
+    baselineSource = try container.value(of: .baselineSource, default: baselineSource)
     boxShadow = try container.value(of: .boxShadow, default: boxShadow)
     boxSizing = try container.value(of: .boxSizing, default: boxSizing)
     clear = try container.value(of: .clear, default: clear)
@@ -42,13 +47,16 @@ struct BoxGroup: Hashable, Sendable {
     position = try container.value(of: .position, default: position)
     scale = try container.value(of: .scale, default: scale)
     transform = try container.value(of: .transform, default: transform)
-    verticalAlign = try container.value(of: .verticalAlign, default: verticalAlign)
     whiteSpaceTrim = try container.value(of: .whiteSpaceTrim, default: whiteSpaceTrim)
     zIndex = try container.value(of: .zIndex, default: zIndex)
   }
 
   func encode(to container: inout KeyedEncodingContainer<StyleProperty>) throws {
     let initial = Self()
+    try container.encode(
+      alignmentBaseline, as: .alignmentBaseline, unless: initial.alignmentBaseline)
+    try container.encode(baselineShift, as: .baselineShift, unless: initial.baselineShift)
+    try container.encode(baselineSource, as: .baselineSource, unless: initial.baselineSource)
     try container.encode(boxShadow, as: .boxShadow, unless: initial.boxShadow)
     try container.encode(boxSizing, as: .boxSizing, unless: initial.boxSizing)
     try container.encode(clear, as: .clear, unless: initial.clear)
@@ -67,13 +75,32 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(position, as: .position, unless: initial.position)
     try container.encode(scale, as: .scale, unless: initial.scale)
     try container.encode(transform, as: .transform, unless: initial.transform)
-    try container.encode(verticalAlign, as: .verticalAlign, unless: initial.verticalAlign)
     try container.encode(whiteSpaceTrim, as: .whiteSpaceTrim, unless: initial.whiteSpaceTrim)
     try container.encode(zIndex, as: .zIndex, unless: initial.zIndex)
   }
 }
 
 extension ComputedStyle {
+  /// `alignment-baseline`, a longhand of `vertical-align`. Initial value:
+  /// `baseline`.
+  public var alignmentBaseline: AlignmentBaseline {
+    get { box.value.alignmentBaseline }
+    set { box.value.alignmentBaseline = newValue }
+  }
+
+  /// `baseline-shift`, a longhand of `vertical-align`. Initial value: `0`.
+  public var baselineShift: BaselineShift {
+    get { box.value.baselineShift }
+    set { box.value.baselineShift = newValue }
+  }
+
+  /// `baseline-source`, a longhand of `vertical-align`. Initial value:
+  /// `auto`.
+  public var baselineSource: BaselineSource {
+    get { box.value.baselineSource }
+    set { box.value.baselineSource = newValue }
+  }
+
   /// `box-shadow`, the first shadow on top. Initial value: `none`, an
   /// empty list.
   public var boxShadow: [Shadow] {
@@ -180,12 +207,6 @@ extension ComputedStyle {
   public var transform: [TransformFunction] {
     get { box.value.transform }
     set { box.value.transform = newValue }
-  }
-
-  /// `vertical-align`. Initial value: `baseline`.
-  public var verticalAlign: VerticalAlign {
-    get { box.value.verticalAlign }
-    set { box.value.verticalAlign = newValue }
   }
 
   /// `white-space-trim`, the third longhand of `white-space`. Initial value: `none`. Nothing

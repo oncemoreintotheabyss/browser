@@ -51,7 +51,7 @@
                 "display": "inline-block",
                 "width": 50,
                 "height": 10,
-                "vertical-align": "top"
+                "baseline-shift": "top"
               }
             }
           ]

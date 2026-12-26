@@ -1,0 +1,1 @@
+- Fixed a crash when reading an element's attributes after its own, and those stored before them, were removed.

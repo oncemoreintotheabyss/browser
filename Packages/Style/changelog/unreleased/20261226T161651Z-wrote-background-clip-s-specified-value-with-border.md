@@ -1,0 +1,1 @@
+- Wrote background-clip's specified value with border-area before text.

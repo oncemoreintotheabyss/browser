@@ -57,8 +57,8 @@ public enum ComponentSpecifiedSerialization {
   private static func wholeValue(of name: String, _ components: [CSSComponentValue]) -> String? {
     switch name {
     case "background-image": BackgroundImageSpecifiedSerialization.value(of: components)
-    case "background-position-x", "background-position-y", "background-repeat",
-      "background-size":
+    case "background-clip", "background-position-x", "background-position-y",
+      "background-repeat", "background-size":
       BackgroundSpecifiedSerialization.value(of: name, components)
     case "box-shadow", "text-shadow": ShadowSpecifiedSerialization.value(of: components)
     case "color-scheme": colorScheme(components)

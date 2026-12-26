@@ -90,6 +90,11 @@ struct ComponentSpecifiedSerializationTests {
     #expect(serialized("background-repeat: space repeat, repeat-y") == ["space repeat, repeat-y"])
   }
 
+  @Test func backgroundClipsPutBorderAreaBeforeText() {
+    #expect(serialized("background-clip: text border-area") == ["border-area text"])
+    #expect(serialized("background-clip: Text, Content-Box") == ["text, content-box"])
+  }
+
   @Test func alignmentKeywordsAreWrittenAsTheirShortestForm() {
     #expect(serialized("justify-items: first baseline") == ["baseline"])
     #expect(serialized("justify-items: right LEGACY") == ["legacy right"])

@@ -7,7 +7,10 @@ extension Fetcher {
   func httpNetworkFetch(_ request: Request, includeCredentials: Bool) async -> Response {
     let response: Response
     do {
-      response = try await network.send(request)
+      response =
+        request.mode == .webSocket
+        ? try await Self.obtainWebSocketConnection(request)
+        : try await network.send(request)
     } catch let error as NetworkError {
       return .networkError(error)
     } catch {

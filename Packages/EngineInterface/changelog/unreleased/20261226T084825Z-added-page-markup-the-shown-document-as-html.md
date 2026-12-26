@@ -1,0 +1,1 @@
+- Added `Page.markup()`: the shown document as HTML, the way its scripts have left it.

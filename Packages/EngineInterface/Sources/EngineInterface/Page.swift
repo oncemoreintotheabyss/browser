@@ -113,4 +113,9 @@ public protocol Page: AnyObject, Observable {
   /// content view is on screen. What lies outside the content is clear.
   /// `nil` while there is nothing to draw, or when it cannot be drawn.
   func snapshot(of region: CGRect, width: Double) async -> CGImage?
+
+  /// The document being shown, as HTML, the way the page's scripts have left
+  /// it. `nil` before anything has loaded, and for anything that is not an
+  /// HTML page: an image, a PDF, plain text, or XML other than XHTML.
+  func markup() async -> String?
 }

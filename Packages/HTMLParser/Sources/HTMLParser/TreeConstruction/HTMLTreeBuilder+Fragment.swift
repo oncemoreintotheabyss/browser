@@ -6,9 +6,13 @@ extension HTMLTreeBuilder {
   /// The events build the fragment's nodes under ``HTMLNodeID/document``, which here stands
   /// for the consumer's fragment root, not for a document. There is no event for the context
   /// element or for the `html` element the algorithm parses inside.
-  public init(fragment text: String, context: HTMLFragmentContext, isScriptingEnabled: Bool = false)
-  {
-    self.init(text, isScriptingEnabled: isScriptingEnabled)
+  public init(
+    fragment text: String,
+    context: HTMLFragmentContext,
+    isScriptingEnabled: Bool = false,
+    sanitizer: (any HTMLSanitizerConfiguration)? = nil
+  ) {
+    self.init(text, isScriptingEnabled: isScriptingEnabled, sanitizer: sanitizer)
     let contextElement = OpenElement(
       id: Self.outsideFragment,
       namespace: context.namespace,

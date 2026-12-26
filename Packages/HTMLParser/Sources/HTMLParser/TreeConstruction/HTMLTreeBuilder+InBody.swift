@@ -73,7 +73,12 @@ extension HTMLTreeBuilder {
   /// `index` on the stack of open elements does not have yet.
   mutating func addMissingAttributes(of tag: StartTag, toElementAt index: Int) {
     let element = openElements[index]
-    let missing = tag.treeAttributes.filter { attribute in
+    let allowed = sanitized(
+      tag.treeAttributes,
+      onElementNamed: element.localName,
+      namespace: element.namespace
+    )
+    let missing = allowed.filter { attribute in
       !element.attributes.contains { $0.localName == attribute.localName }
     }
     if missing.isEmpty { return }

@@ -7,12 +7,16 @@ private struct AdoptionAgencyPass {
   /// Where in the list of active formatting elements the replacement for the formatting
   /// element goes.
   var bookmark: Int
+
+  /// Elements replaced with their children whose redirection waits for the next element
+  /// that is not (the specification's pendingRedirects).
+  var pendingRedirects: [HTMLNodeID] = []
 }
 
 // https://html.spec.whatwg.org/multipage/parsing.html#adoption-agency-algorithm
 //
-// The step numbers in the comments are the specification's. The steps about the sanitizer
-// and about aborting a fragment parser are left out.
+// The step numbers in the comments are the specification's. The steps about aborting a
+// fragment parser and about nodes a script moved are left out.
 extension HTMLTreeBuilder {
   mutating func runAdoptionAgency(for subject: String) {
     // 2.
@@ -28,9 +32,9 @@ extension HTMLTreeBuilder {
     }
   }
 
-  /// Steps 4.3 to 4.10. Returns `nil` when the algorithm is over.
+  /// Steps 4.3 to 4.11. Returns `nil` when the algorithm is over.
   private mutating func startAdoptionAgencyPass(for subject: String) -> AdoptionAgencyPass? {
-    // 4.3.
+    // 4.3, 4.4.
     guard
       let listIndex = formattingIndex(afterLastMarkerOfElementNamed: subject),
       case .element(let formattingElement) = activeFormattingElements[listIndex]
@@ -38,29 +42,29 @@ extension HTMLTreeBuilder {
       processAnyOtherEndTagInBody(subject)
       return nil
     }
-    // 4.4.
+    // 4.5.
     guard let stackPosition = stackIndex(of: formattingElement.id) else {
       parseError()
       activeFormattingElements.remove(at: listIndex)
       return nil
     }
-    // 4.5.
+    // 4.6.
     guard hasElementInScope(where: { $0.id == formattingElement.id }) else {
       parseError()
       return nil
     }
-    // 4.6.
+    // 4.7.
     if currentNode?.id != formattingElement.id {
       parseError()
     }
-    // 4.7, 4.8.
+    // 4.8, 4.9.
     let lowerElements = openElements[(stackPosition + 1)...]
     guard let furthestBlock = lowerElements.first(where: \.isSpecial), stackPosition > 0 else {
       popUntilPopped(formattingElement.id)
       activeFormattingElements.remove(at: listIndex)
       return nil
     }
-    // 4.9, 4.10.
+    // 4.10, 4.11.
     return AdoptionAgencyPass(
       formattingElement: formattingElement,
       furthestBlock: furthestBlock,
@@ -69,81 +73,156 @@ extension HTMLTreeBuilder {
     )
   }
 
-  /// Steps 4.11 to 4.18. Returns the last node: the furthest block, or the topmost element
-  /// that was recreated above it.
-  private mutating func runAdoptionAgencyInnerLoop(_ pass: inout AdoptionAgencyPass) -> OpenElement
+  /// Steps 4.12 to 4.19. Returns the last node: the furthest block, or the topmost element
+  /// that was recreated above it, or `nil` when the sanitizer keeps neither.
+  private mutating func runAdoptionAgencyInnerLoop(_ pass: inout AdoptionAgencyPass)
+    -> OpenElement?
   {
-    var lastNode = pass.furthestBlock
+    // 4.12 to 4.14.
+    var lastNode: OpenElement? = pass.furthestBlock
+    let furthestBlockAction = sanitizerAction(for: pass.furthestBlock)
+    if furthestBlockAction != .keep { lastNode = nil }
+    if furthestBlockAction == .replaceWithChildren {
+      pass.pendingRedirects.append(pass.furthestBlock.id)
+    }
     var isBookmarkMoved = false
     var innerLoopCounter = 0
     guard var nodeIndex = stackIndex(of: pass.furthestBlock.id) else { return lastNode }
     while nodeIndex > 0 {
-      // 4.18.1, 4.18.2. A node removed from the stack leaves the one above it at the index
+      // 4.19.1, 4.19.2. A node removed from the stack leaves the one above it at the index
       // before its own, so stepping back one is right either way.
       innerLoopCounter += 1
       nodeIndex -= 1
       let node = openElements[nodeIndex]
-      // 4.18.3.
+      // 4.19.3.
       if node.id == pass.formattingElement.id { break }
-      // 4.18.4.
+      // 4.19.4.
       var listIndex = formattingIndex(of: node.id)
       if innerLoopCounter > 3, let index = listIndex {
         activeFormattingElements.remove(at: index)
         if index < pass.bookmark { pass.bookmark -= 1 }
         listIndex = nil
       }
-      // 4.18.5.
+      // 4.19.5.
       guard let listIndex else {
         removeFromStack(node.id)
         continue
       }
-      // 4.18.6.
+      // 4.19.6.
       let newNode = createElement(localName: node.localName, attributes: node.attributes)
       activeFormattingElements[listIndex] = .element(newNode)
       openElements[nodeIndex] = newNode
       emit(.closeElement(node.id))
-      // 4.18.7.
+      // 4.19.7.
       if !isBookmarkMoved {
         pass.bookmark = listIndex + 1
         isBookmarkMoved = true
       }
-      // 4.18.11.
-      move(lastNode.id, to: HTMLInsertionPoint(parent: newNode.id))
-      lastNode = newNode
+      // 4.19.8 to 4.19.11.
+      lastNode = adopt(lastNode, into: newNode, pass: &pass)
     }
     return lastNode
   }
 
-  /// Steps 4.19 to 4.30.
-  private mutating func finishAdoptionAgencyPass(_ pass: AdoptionAgencyPass, lastNode: OpenElement)
+  /// Steps 4.19.8 to 4.19.11: puts the last node into `node`, the element just recreated, as
+  /// far as the sanitizer lets it, and returns the new last node.
+  private mutating func adopt(
+    _ lastNode: OpenElement?,
+    into node: OpenElement,
+    pass: inout AdoptionAgencyPass
+  ) -> OpenElement? {
+    let action = sanitizerAction(for: node)
+    if action != .replaceWithChildren {
+      redirect(pass.pendingRedirects, to: HTMLInsertionPoint(parent: node.id))
+      pass.pendingRedirects.removeAll()
+    }
+    switch action {
+    case .keep:
+      if let lastNode { move(lastNode.id, to: HTMLInsertionPoint(parent: node.id)) }
+      return node
+    case .remove:
+      if let lastNode { detach(lastNode.id) }
+      return nil
+    case .replaceWithChildren:
+      pass.pendingRedirects.append(node.id)
+      return lastNode
+    }
+  }
+
+  /// Steps 4.20 to 4.36.
+  private mutating func finishAdoptionAgencyPass(_ pass: AdoptionAgencyPass, lastNode: OpenElement?)
   {
-    // 4.19 to 4.23.
-    move(lastNode.id, to: appropriateInsertionPoint(overrideTarget: pass.commonAncestor))
-    // 4.24.
+    // 4.20 to 4.22.
+    let target = appropriateInsertionPoint(overrideTarget: pass.commonAncestor)
+    redirect(pass.pendingRedirects, to: target)
+    // 4.23 to 4.25.
+    if let lastNode { move(lastNode.id, to: target) }
+    // 4.26.
     let formattingElement = pass.formattingElement
     var newElement = createElement(
       localName: formattingElement.localName,
       attributes: formattingElement.attributes
     )
-    // 4.30.
-    let furthestBlockID = pass.furthestBlock.id
-    emit(.moveChildren(from: furthestBlockID, into: newElement.id))
-    for index in openElements.indices where openElements[index].parent == furthestBlockID {
-      openElements[index].parent = newElement.id
-    }
-    emit(.insert(newElement.id, into: HTMLInsertionPoint(parent: furthestBlockID)))
-    newElement.parent = furthestBlockID
-    // 4.25.
+    // 4.29 to 4.33.
+    newElement.parent = placeNewElement(newElement, furthestBlockID: pass.furthestBlock.id)
+    // 4.27.
     var bookmark = pass.bookmark
     if let listIndex = formattingIndex(of: formattingElement.id) {
       activeFormattingElements.remove(at: listIndex)
       if listIndex < bookmark { bookmark -= 1 }
     }
     activeFormattingElements.insert(.element(newElement), at: bookmark)
-    // 4.26.
+    // 4.28.
     removeFromStack(formattingElement.id)
-    if let furthestBlockIndex = stackIndex(of: furthestBlockID) {
-      openElements.insert(newElement, at: furthestBlockIndex + 1)
+    guard let furthestBlockIndex = stackIndex(of: pass.furthestBlock.id) else { return }
+    openElements.insert(newElement, at: furthestBlockIndex + 1)
+    // 4.34 to 4.36.
+    redirectElements(below: furthestBlockIndex + 1)
+  }
+
+  /// Steps 4.29 to 4.33: moves the furthest block's children into the new element and puts
+  /// it where the furthest block's children go, as far as the sanitizer lets it. Returns the
+  /// new element's parent.
+  private mutating func placeNewElement(
+    _ newElement: OpenElement,
+    furthestBlockID: HTMLNodeID
+  ) -> HTMLNodeID? {
+    let location = adjusted(HTMLInsertionPoint(parent: furthestBlockID))
+    switch sanitizerAction(for: newElement) {
+    case .keep:
+      moveChildren(of: furthestBlockID, into: newElement.id)
+      emit(.insert(newElement.id, into: location))
+      return location.parent
+    case .remove:
+      moveChildren(of: furthestBlockID, into: newElement.id)
+      return nil
+    case .replaceWithChildren:
+      redirections[newElement.id] = location
+      return nil
+    }
+  }
+
+  /// Steps 4.34 to 4.36: the elements just below the new element on the stack of open elements
+  /// that were replaced with their children now have their children go where the new
+  /// element's go.
+  private mutating func redirectElements(below newElementIndex: Int) {
+    let location = adjusted(HTMLInsertionPoint(parent: openElements[newElementIndex].id))
+    for element in openElements[(newElementIndex + 1)...] {
+      guard redirections[element.id] != nil else { return }
+      redirections[element.id] = location
+    }
+  }
+
+  private mutating func redirect(_ ids: [HTMLNodeID], to location: HTMLInsertionPoint) {
+    for id in ids {
+      redirections[id] = location
+    }
+  }
+
+  private mutating func moveChildren(of sourceID: HTMLNodeID, into destinationID: HTMLNodeID) {
+    emit(.moveChildren(from: sourceID, into: destinationID))
+    for index in openElements.indices where openElements[index].parent == sourceID {
+      openElements[index].parent = destinationID
     }
   }
 
@@ -156,5 +235,13 @@ extension HTMLTreeBuilder {
     }
     emit(.insert(id, into: point))
     openElements[index].parent = point.parent
+  }
+
+  /// Takes the element `id`, which is on the stack of open elements, out of the tree if it is
+  /// in it.
+  private mutating func detach(_ id: HTMLNodeID) {
+    guard let index = stackIndex(of: id), openElements[index].parent != nil else { return }
+    emit(.remove(id))
+    openElements[index].parent = nil
   }
 }

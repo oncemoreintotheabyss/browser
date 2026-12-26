@@ -11,13 +11,14 @@ struct PendingText: Sendable {
 extension HTMLTreeBuilder {
   static let documentInsertionPoint = HTMLInsertionPoint(parent: .document)
 
-  /// https://html.spec.whatwg.org/multipage/parsing.html#appropriate-place-for-inserting-a-node
+  /// https://html.spec.whatwg.org/multipage/parsing.html#appropriate-place-for-inserting-a-node,
+  /// already adjusted: every caller inserts there, so it is the adjusted insertion location.
   func appropriateInsertionPoint(overrideTarget: OpenElement? = nil) -> HTMLInsertionPoint {
     guard let target = overrideTarget ?? currentNode else { return Self.documentInsertionPoint }
     if isFosterParentingEnabled && target.isHTML(oneOf: ElementNames.fosterParentingTargets) {
-      return fosterParentInsertionPoint
+      return adjusted(fosterParentInsertionPoint)
     }
-    return insertionPoint(inside: target)
+    return adjusted(insertionPoint(inside: target))
   }
 
   /// Step 3 of the appropriate place for inserting a node: content misnested in a table goes
@@ -40,8 +41,10 @@ extension HTMLTreeBuilder {
 
   /// https://html.spec.whatwg.org/multipage/parsing.html#create-an-element-for-the-token
   ///
-  /// The steps about custom elements, the sanitizer, and speculative parsing belong to the
-  /// consumer, which creates the real element.
+  /// The steps about custom elements and speculative parsing belong to the consumer, which
+  /// creates the real element. The element is created with the attributes the sanitizer
+  /// allows, but the builder remembers the token's: the adoption agency algorithm and the
+  /// Noah's Ark clause compare those.
   mutating func createElement(
     namespace: HTMLNamespace = .html,
     localName: String,
@@ -58,7 +61,7 @@ extension HTMLTreeBuilder {
     let description = HTMLElementDescription(
       namespace: namespace,
       localName: localName,
-      attributes: attributes,
+      attributes: sanitized(attributes, onElementNamed: localName, namespace: namespace),
       position: position,
       formOwner: namespace == .html ? formOwnerForNewElement : nil
     )
@@ -72,9 +75,12 @@ extension HTMLTreeBuilder {
   }
 
   /// The form element pointer, when the parser's side of the conditions for associating a
-  /// new element with it holds (step 29 of creating an element for a token).
+  /// new element with it holds (step 29 of creating an element for a token). A form that was
+  /// replaced with its children is in no tree, so it owns nothing.
   private var formOwnerForNewElement: HTMLNodeID? {
-    isParsingTemplateContents || isParsingFragment ? nil : formElementID
+    if isParsingTemplateContents || isParsingFragment { return nil }
+    guard let formElementID, redirections[formElementID] == nil else { return nil }
+    return formElementID
   }
 
   /// https://html.spec.whatwg.org/multipage/parsing.html#parsing-html-templates
@@ -86,14 +92,30 @@ extension HTMLTreeBuilder {
 
   /// https://html.spec.whatwg.org/multipage/parsing.html#insert-an-element-at-the-adjusted-insertion-location
   /// and pushes the element onto the stack of open elements.
+  ///
+  /// An element the sanitizer removes or replaces with its children is pushed all the same,
+  /// so that what is inside it is parsed as usual, but it is not inserted. What is parsed
+  /// inside a replaced element is redirected to `point`.
   @discardableResult
   mutating func insertAndPush(
     _ element: OpenElement,
     at point: HTMLInsertionPoint
   ) -> OpenElement {
     var element = element
-    element.parent = point.parent
-    emit(.insert(element.id, into: point))
+    switch sanitizerAction(for: element) {
+    case .keep:
+      element.parent = point.parent
+      emit(.insert(element.id, into: point))
+    case .remove:
+      element.parent = nil
+    case .replaceWithChildren:
+      element.parent = nil
+      // A template's children go in its template contents, so replacing one with its
+      // children removes it.
+      if element.templateContents == nil {
+        redirections[element.id] = point
+      }
+    }
     openElements.append(element)
     return element
   }
@@ -159,7 +181,8 @@ extension HTMLTreeBuilder {
 
   /// https://html.spec.whatwg.org/multipage/parsing.html#insert-a-comment
   mutating func insertComment(_ data: String, at point: HTMLInsertionPoint? = nil) {
-    emit(.insertComment(data, into: point ?? appropriateInsertionPoint()))
+    guard isCommentAllowed else { return }
+    emit(.insertComment(data, into: point.map(adjusted) ?? appropriateInsertionPoint()))
   }
 
   /// https://html.spec.whatwg.org/multipage/parsing.html#insert-a-processing-instruction
@@ -168,7 +191,8 @@ extension HTMLTreeBuilder {
     data: String,
     at point: HTMLInsertionPoint? = nil
   ) {
-    let point = point ?? appropriateInsertionPoint()
+    guard isProcessingInstructionAllowed(target: target) else { return }
+    let point = point.map(adjusted) ?? appropriateInsertionPoint()
     emit(.insertProcessingInstruction(target: target, data: data, into: point))
   }
 

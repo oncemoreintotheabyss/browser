@@ -27,6 +27,14 @@ public struct HTMLTreeBuilder: Sendable {
   /// which is never put in quirks or limited-quirks mode and needs no DOCTYPE.
   public let isIframeSrcdoc: Bool
 
+  /// The parser sanitizer configuration, or `nil` when the parser does not sanitize.
+  let sanitizer: (any HTMLSanitizerConfiguration)?
+
+  /// The insertion target redirection map
+  /// (https://html.spec.whatwg.org/multipage/parsing.html#insertion-target-redirection-map):
+  /// where what is parsed inside an element that was replaced with its children goes instead.
+  var redirections: [HTMLNodeID: HTMLInsertionPoint] = [:]
+
   // A second cursor over the tokenizer's input, for positions. Start tags and tree
   // construction's parse errors are located in input order, so it only walks the input once.
   var locator: InputStream
@@ -56,12 +64,19 @@ public struct HTMLTreeBuilder: Sendable {
   var nextPendingEventIndex = 0
   var isFinished = false
 
-  /// Creates a builder for `text`, which is the whole document, already decoded.
-  public init(_ text: String, isScriptingEnabled: Bool = false, isIframeSrcdoc: Bool = false) {
+  /// Creates a builder for `text`, which is the whole document, already decoded. With a
+  /// `sanitizer`, what it does not allow is left out of the tree as it is built.
+  public init(
+    _ text: String,
+    isScriptingEnabled: Bool = false,
+    isIframeSrcdoc: Bool = false,
+    sanitizer: (any HTMLSanitizerConfiguration)? = nil
+  ) {
     tokenizer = HTMLTokenizer(text)
     locator = tokenizer.input
     self.isScriptingEnabled = isScriptingEnabled
     self.isIframeSrcdoc = isIframeSrcdoc
+    self.sanitizer = sanitizer
   }
 
   /// Returns the next event, or `nil` once ``HTMLTreeEvent/finish`` has been returned.

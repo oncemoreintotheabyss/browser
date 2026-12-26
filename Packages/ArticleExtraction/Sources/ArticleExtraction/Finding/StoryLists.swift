@@ -34,6 +34,11 @@ struct StoryLists {
     storyCounts[element, default: 0] >= Self.fewestStories && contains([element])
   }
 
+  /// Whether there is a longer text somewhere in `body` than such a list has.
+  func hasLongerText(in body: NodeID) -> Bool {
+    sections(of: [body]).contains { $0.running >= Self.longestSummary }
+  }
+
   /// Whether `parts` are such a list together.
   func contains(_ parts: [NodeID]) -> Bool {
     let sections = sections(of: parts)

@@ -5,7 +5,7 @@ extension Page {
   /// looked for, and shown, without it.
   mutating func removeClutter() {
     guard let body else { return }
-    let clutter = ClutterFinder(body: body, in: tree.dom)
+    let clutter = ClutterFinder(body: body, in: self)
     var next = tree.dom.following(body, within: body)
     while let node = next {
       let isClutter = tree.dom.kind(of: node) == .element && clutter.contains(node)

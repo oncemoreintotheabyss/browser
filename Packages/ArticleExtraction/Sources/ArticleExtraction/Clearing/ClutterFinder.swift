@@ -8,11 +8,15 @@ struct ClutterFinder {
   private let body: NodeID
   let dom: DOMTree
   let text: RunningText
+  /// Nil when the page has nothing else, as its parts would then pass for articles.
+  private let storyLists: StoryLists?
 
-  init(body: NodeID, in dom: DOMTree) {
+  init(body: NodeID, in page: Page) {
     self.body = body
-    self.dom = dom
+    dom = page.tree.dom
     text = RunningText(of: body, in: dom)
+    let lists = StoryLists(of: page, text: text)
+    storyLists = lists.hasLongerText(in: body) ? lists : nil
   }
 
   /// Whether `element` is clutter, with everything in it.
@@ -21,6 +25,7 @@ struct ClutterFinder {
     // A picture stands in a `noscript` for a script that would load it.
     if dom.isElement(element, namedOneOf: ["noscript"]) { return !dom.hasMedia(in: element) }
     if dom.isElement(element, namedOneOf: ["form"]) { return share(of: element) < Self.smallShare }
+    if storyLists?.contains(element) == true || isSidebarCell(element) { return true }
     if dom.isInlineText(element) || dom.isTextElement(element) { return isLabel(element) }
     return isCommentSection(element) || isNamedAsClutter(element) || isLabel(element)
       || isListOfLinks(element) || isControls(element)
@@ -87,6 +92,17 @@ struct ClutterFinder {
     return dom.children(of: parent).contains { sibling in
       text[sibling].running > 0 && (isPlain || dom.localName(of: sibling) == "p")
     }
+  }
+
+  /// Whether `element` is a cell of links beside the one with the page's text, in a table
+  /// that lays out the page.
+  private func isSidebarCell(_ element: NodeID) -> Bool {
+    let measure = text[element]
+    guard dom.isElement(element, namedOneOf: ["td"]), measure.running == 0, measure.linked > 0,
+      measure.linked * 2 >= measure.total
+    else { return false }
+    return (dom.precedingSiblings(of: element) + dom.followingSiblings(of: element))
+      .contains { share(of: $0) >= 0.5 }
   }
 
   private func linkCount(in element: NodeID) -> Int {

@@ -94,8 +94,8 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
     var items: [String] = []
     for declaration in declarations where !written.contains(declaration.property) {
       let priority = declaration.isImportant ? " !important" : ""
-      if let (name, value) = writtenShorthand(of: declaration, in: declarations, besides: written)
-      {
+      let shorthand = writtenShorthand(of: declaration, in: declarations, besides: written)
+      if let (name, value) = shorthand {
         written.formUnion(longhands(of: name))
         items.append("\(name): \(value)\(priority);")
         continue
@@ -116,7 +116,8 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
   /// value that is not empty, as CSSOM's "serialize a CSS declaration block" does. Nil for a
   /// longhand that keeps the text of the shorthand it came from.
   private func writtenShorthand(
-    of declaration: StyleDeclaration, in declarations: [StyleDeclaration], besides written: Set<String>
+    of declaration: StyleDeclaration, in declarations: [StyleDeclaration],
+    besides written: Set<String>
   ) -> (name: String, value: String)? {
     guard shorthands[Self.key(declaration)] == nil else { return nil }
     for name in Self.writtenShorthands {

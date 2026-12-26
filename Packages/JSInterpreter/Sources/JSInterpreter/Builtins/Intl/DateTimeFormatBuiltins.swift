@@ -17,6 +17,9 @@ extension JSRuntime {
     defineGetter(
       prototype, key: heap.propertyKey("format"), name: "format", context,
       Self.dateTimeFormatFormatGetter)
+    defineMethod(prototype, "formatRange", 2, context, Self.dateTimeFormatFormatRange)
+    defineMethod(
+      prototype, "formatRangeToParts", 2, context, Self.dateTimeFormatFormatRangeToParts)
     defineMethod(prototype, "formatToParts", 1, context, Self.dateTimeFormatFormatToParts)
     defineMethod(prototype, "resolvedOptions", 0, context, Self.dateTimeFormatResolvedOptions)
     defineToStringTag(prototype, "Intl.DateTimeFormat")

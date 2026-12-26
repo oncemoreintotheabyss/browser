@@ -300,6 +300,12 @@ final class DOMBindings {
     case .nothing: JSValue(undefinedIn: context)
     case .number(let number): JSValue(int32: Int32(clamping: number), in: context)
     case .object(let object): object.map { JSValue(object: $0, in: context) } ?? null
+    case .range(let range, let node):
+      JSValue(
+        object: [
+          handle(for: range.start.node), range.start.offset, handle(for: range.end.node),
+          range.end.offset, node.map { handle(for: $0) } ?? NSNull(),
+        ] as [Any], in: context)
     case .string(let string): string.map { JSValue(object: $0, in: context) } ?? null
     case .strings(let strings): JSValue(object: strings, in: context)
     }

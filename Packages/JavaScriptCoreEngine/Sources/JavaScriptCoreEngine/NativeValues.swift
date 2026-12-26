@@ -75,6 +75,9 @@ enum NativeResult {
   /// A native object, which the script holds as an opaque wrapper that keeps it alive; nil
   /// is `null`.
   case object(NSObject?)
+  /// A range and a node, as `[startNode, startOffset, endNode, endOffset, node]`, the nodes
+  /// as handles; a nil node is `null`.
+  case range(StaticRange, NodeID?)
   case string(String?)
   case strings([String])
 }

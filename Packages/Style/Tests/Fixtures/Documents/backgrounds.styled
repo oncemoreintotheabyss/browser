@@ -16,7 +16,8 @@ html
       background-clip: padding-box;
       background-color: rgb(255, 255, 255);
       background-image: url("tile.png");
-      background-position: calc(100% - 10px) 100%;
+      background-position-x: calc(100% - 10px);
+      background-position-y: 100%;
       background-repeat: no-repeat no-repeat;
       background-size: 20px auto;
       display: block;
@@ -24,11 +25,12 @@ html
     "\n"
     div.layers
       background-image: url("top.png"), url("bottom.png");
-      background-position: 50% 50%, 0px 0px;
+      background-position-x: 50%, 0px;
+      background-position-y: 50%, 0px;
       background-repeat: repeat no-repeat;
       display: block;
     "\n"
     div.expression
-      background-position: calc(100% + (-1 * min(10%, 5px))) 0%;
+      background-position-x: calc(100% + (-1 * min(10%, 5px)));
       display: block;
     "\n"

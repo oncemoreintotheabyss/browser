@@ -16,6 +16,7 @@ enum BackgroundSpecifiedSerialization {
       let text: String? =
         switch name {
         case "background-position", "object-position": position(parts)
+        case "background-position-x", "background-position-y": join(parts)
         case "background-repeat": repeatStyle(parts)
         case "background-size": size(parts)
         default: nil
@@ -39,9 +40,61 @@ enum BackgroundSpecifiedSerialization {
     return SpecifiedComponent.length(component)
   }
 
+  /// `background-position` as the values of `background-position-x` and `-y`: each layer's
+  /// horizontal part, then each layer's vertical part.
+  static func axisValues(of components: [CSSComponentValue]) -> [String]? {
+    var horizontal: [String] = []
+    var vertical: [String] = []
+    for layer in components.split(whereSeparator: { $0.tokenKind == .comma }) {
+      let parts = layer.compactMap(part)
+      guard parts.count == layer.count, !parts.isEmpty else { return nil }
+      let groups = positionGroups(parts)
+      horizontal.append(join(groups[0]))
+      vertical.append(join(groups[1]))
+    }
+    return [horizontal.joined(separator: ", "), vertical.joined(separator: ", ")]
+  }
+
+  /// `background-position` from the values of `background-position-x` and `-y`, layer by
+  /// layer, the shorter list repeated; nil when a list cannot be split into layers.
+  static func shorthandPosition(horizontal: String, vertical: String) -> String? {
+    let horizontalLayers = topLevelLayers(horizontal)
+    let verticalLayers = topLevelLayers(vertical)
+    guard !horizontalLayers.isEmpty, !verticalLayers.isEmpty else { return nil }
+    let count = max(horizontalLayers.count, verticalLayers.count)
+    return (0..<count).map { layer in
+      horizontalLayers[layer % horizontalLayers.count] + " "
+        + verticalLayers[layer % verticalLayers.count]
+    }.joined(separator: ", ")
+  }
+
+  /// A list's items, split at the commas outside parentheses.
+  private static func topLevelLayers(_ text: String) -> [String] {
+    var layers: [String] = []
+    var current = ""
+    var depth = 0
+    for character in text {
+      if character == "(" { depth += 1 }
+      if character == ")" { depth -= 1 }
+      if character == ",", depth == 0 {
+        layers.append(current.trimmingCharacters(in: .whitespaces))
+        current = ""
+      } else {
+        current.append(character)
+      }
+    }
+    layers.append(current.trimmingCharacters(in: .whitespaces))
+    return layers.filter { !$0.isEmpty }
+  }
+
   /// The horizontal part, then the vertical, each a keyword, an offset, or both; a value of one
   /// part has `center` on the other axis.
   private static func position(_ parts: [String]) -> String {
+    positionGroups(parts).map(join).joined(separator: " ")
+  }
+
+  /// The horizontal parts, then the vertical parts, of one layer's position.
+  private static func positionGroups(_ parts: [String]) -> [[String]] {
     var groups: [[String]] = []
     for part in parts {
       if isKeyword(part) || parts.count < 3 {
@@ -55,7 +108,7 @@ enum BackgroundSpecifiedSerialization {
     } else if isVertical(groups[0][0]) || isHorizontal(groups[1][0]) {
       groups.reverse()
     }
-    return groups.map { $0.joined(separator: " ") }.joined(separator: " ")
+    return groups
   }
 
   private static func size(_ parts: [String]) -> String {

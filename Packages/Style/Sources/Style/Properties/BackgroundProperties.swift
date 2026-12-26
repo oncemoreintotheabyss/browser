@@ -1,25 +1,47 @@
 import CSSParser
 import StyleOutput
 
-/// `background-color`, the layer properties, and the `background`
-/// shorthand: CSS Backgrounds 3, sections 2.2 to 2.10.
-///
-/// `background-attachment` is matched by the shorthand but not kept: only
-/// `scroll` is drawn.
+/// `background-color`, the layer properties, and the `background` and
+/// `background-position` shorthands: CSS Backgrounds 3, sections 2.2 to
+/// 2.10, and CSS Backgrounds 4's `background-position-x` and `-y`.
 enum BackgroundProperties {
+  static let backgroundAttachment = layers(.backgroundAttachment, BackgroundGrammar.attachment)
   static let backgroundColor = PropertyDefinition.longhand(.backgroundColor, ValueGrammar.color)
   static let backgroundClip = layers(.backgroundClip, BackgroundGrammar.box)
   static let backgroundImage = layers(.backgroundImage, BackgroundGrammar.image)
   static let backgroundOrigin = layers(.backgroundOrigin, BackgroundGrammar.box)
-  static let backgroundPosition = layers(.backgroundPosition, BackgroundGrammar.position)
+  static let backgroundPositionX = layers(.backgroundPositionX, BackgroundGrammar.positionX)
+  static let backgroundPositionY = layers(.backgroundPositionY, BackgroundGrammar.positionY)
   static let backgroundRepeat = layers(.backgroundRepeat, BackgroundGrammar.repeatStyle)
   static let backgroundSize = layers(.backgroundSize, BackgroundGrammar.size)
 
+  /// `<bg-position>#`, each layer's two axes to `background-position-x` and `-y`.
+  static let backgroundPosition = PropertyDefinition(
+    longhands: [.physical(.backgroundPositionX), .physical(.backgroundPositionY)]
+  ) { cursor in
+    var positions: [(PositionOffset, PositionOffset)] = []
+    repeat {
+      guard case .position(let horizontal, let vertical)? = BackgroundGrammar.position(&cursor)
+      else { return nil }
+      positions.append((horizontal, vertical))
+    } while cursor.consumeComma()
+    return axes(of: positions)
+  }
+
   /// The longhands `background` sets, in the order its parser returns them.
   static let shorthandLonghands: [StyleProperty] = [
-    .backgroundColor, .backgroundImage, .backgroundPosition, .backgroundSize,
-    .backgroundRepeat, .backgroundOrigin, .backgroundClip,
+    .backgroundColor, .backgroundImage, .backgroundPositionX, .backgroundPositionY,
+    .backgroundSize, .backgroundRepeat, .backgroundAttachment, .backgroundOrigin,
+    .backgroundClip,
   ]
+
+  /// The declared values of `background-position-x` and `-y` for a list of positions.
+  static func axes(of positions: [(PositionOffset, PositionOffset)]) -> [DeclaredValue] {
+    [
+      .specified(.backgroundLayers(positions.map { .offset($0.0) })),
+      .specified(.backgroundLayers(positions.map { .offset($0.1) })),
+    ]
+  }
 
   /// `<bg-layer>#? , <final-bg-layer>`. A color is only allowed in the
   /// last layer. "Omitted values are set to their initial value"; one

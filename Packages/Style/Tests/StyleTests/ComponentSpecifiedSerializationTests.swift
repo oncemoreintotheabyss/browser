@@ -43,11 +43,17 @@ struct ComponentSpecifiedSerializationTests {
   }
 
   @Test func backgroundPositionsAreHorizontalThenVertical() {
-    #expect(serialized("background-position: top 17px right 18px") == ["right 18px top 17px"])
-    #expect(serialized("background-position: bottom") == ["center bottom"])
-    #expect(serialized("background-position: left") == ["left center"])
-    #expect(serialized("background-position: center right 7%") == ["right 7% center"])
-    #expect(serialized("background-position: 5% top, 0 1px") == ["5% top, 0px 1px"])
+    #expect(serialized("background-position: top 17px right 18px") == ["right 18px", "top 17px"])
+    #expect(serialized("background-position: bottom") == ["center", "bottom"])
+    #expect(serialized("background-position: left") == ["left", "center"])
+    #expect(serialized("background-position: center right 7%") == ["right 7%", "center"])
+    #expect(serialized("background-position: 5% top, 0 1px") == ["5%, 0px", "top, 1px"])
+    #expect(serialized("background-position-x: right 10px, center") == ["right 10px, center"])
+    #expect(
+      SpecifiedValueSerialization.shorthandValue(
+        of: "background-position",
+        longhands: ["background-position-x": "5%, 0px", "background-position-y": "top"])
+        == "5% top, 0px top")
   }
 
   @Test func backgroundSizesWriteAutoOnceItIsImplied() {

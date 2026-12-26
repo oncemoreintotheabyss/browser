@@ -255,17 +255,16 @@ import Testing
   @Test func decodesBackgroundLayers() throws {
     let style = try style()
 
+    #expect(style.backgroundAttachment == [.fixed, .local])
     #expect(style.backgroundClip == [.paddingBox, .contentBox])
     #expect(
       style.backgroundImage == [
         .url(ImageReference(url: "dots.png", baseURL: "https://example.test/style.css")), .none,
       ])
     #expect(style.backgroundOrigin == [.borderBox])
+    #expect(style.backgroundPositionX == [.percentage(percent: 50)])
     #expect(
-      style.backgroundPosition == [
-        BackgroundPosition(
-          horizontal: .percentage(percent: 50), vertical: .calculation(pixels: -10, percent: 100))
-      ])
+      style.backgroundPositionY == [.calculation(pixels: -10, percent: 100), .length(pixels: 4)])
     #expect(
       style.backgroundRepeat == [
         BackgroundRepeat(horizontal: .repeat, vertical: .noRepeat),

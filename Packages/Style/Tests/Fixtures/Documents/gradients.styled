@@ -56,11 +56,13 @@ html
       display: block;
     "\n"
     div.l
+      background-attachment: scroll, scroll;
       background-clip: border-box, border-box;
       background-color: rgb(255, 0, 0);
       background-image: linear-gradient(rgb(255, 255, 255), rgb(0, 0, 0)), none;
       background-origin: padding-box, padding-box;
-      background-position: 0% 0%, 0% 0%;
+      background-position-x: 0%, 0%;
+      background-position-y: 0%, 0%;
       background-repeat: no-repeat no-repeat, repeat repeat;
       background-size: auto auto, auto auto;
       display: block;

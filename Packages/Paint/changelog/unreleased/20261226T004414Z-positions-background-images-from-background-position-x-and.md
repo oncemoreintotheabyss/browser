@@ -1,0 +1,1 @@
+- Positions background images from background-position-x and background-position-y.

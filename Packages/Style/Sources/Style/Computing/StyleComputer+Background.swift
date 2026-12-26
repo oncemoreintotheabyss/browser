@@ -4,8 +4,9 @@ extension StyleComputer {
   /// The background layer properties: each layer's value computed, the
   /// list kept as long as it was declared.
   ///
-  /// `background-position` computes each axis to a `<length-percentage>`
-  /// from the near edge: an offset from the far edge `o` is `100% - o`.
+  /// `background-position-x` and `-y` compute to a `<length-percentage>`
+  /// from the near edge: an offset from the far edge `o` is `100% - o`,
+  /// and a logical edge is the physical one the writing mode puts it on.
   /// `background-size` lengths compute to pixels.
   func computeBackground(
     _ value: SpecifiedValue, for property: StyleProperty, in style: inout ComputedStyle
@@ -13,12 +14,18 @@ extension StyleComputer {
     guard case .backgroundLayers(let values) = value else { return }
     let context = lengths(of: style)
     switch property {
+    case .backgroundAttachment:
+      style.update(\.backgroundAttachment, to: values.compactMap(Self.attachment))
     case .backgroundClip: style.update(\.backgroundClip, to: values.compactMap(Self.box))
     case .backgroundImage:
       style.update(\.backgroundImage, to: values.compactMap { Self.image($0, context) })
     case .backgroundOrigin: style.update(\.backgroundOrigin, to: values.compactMap(Self.box))
-    case .backgroundPosition:
-      style.update(\.backgroundPosition, to: values.compactMap { Self.position($0, context) })
+    case .backgroundPositionX:
+      let offsets = values.compactMap { LogicalPosition.physicalX($0, in: style) }
+      style.update(\.backgroundPositionX, to: offsets.map { Self.offset($0, context) })
+    case .backgroundPositionY:
+      let offsets = values.compactMap { LogicalPosition.physicalY($0, in: style) }
+      style.update(\.backgroundPositionY, to: offsets.map { Self.offset($0, context) })
     case .backgroundRepeat:
       style.update(\.backgroundRepeat, to: values.compactMap(Self.repeatStyle))
     case .backgroundSize:
@@ -29,6 +36,11 @@ extension StyleComputer {
       style.update(\.objectPosition, to: position)
     default: break
     }
+  }
+
+  private static func attachment(_ value: BackgroundLayerValue) -> BackgroundAttachment? {
+    guard case .attachment(let attachment) = value else { return nil }
+    return attachment
   }
 
   private static func box(_ value: BackgroundLayerValue) -> BackgroundBox? {

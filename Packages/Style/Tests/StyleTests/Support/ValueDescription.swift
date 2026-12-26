@@ -104,11 +104,13 @@ enum ValueDescription {
 
   static func layer(_ value: BackgroundLayerValue) -> String {
     switch value {
+    case .attachment(let attachment): attachment.rawValue
     case .box(let box): box.rawValue
     case .gradient(let gradient): "\(gradient)"
     case .image(.none): "none"
     case .image(.url(let reference)): "url(\(reference.url))"
     case .image(.gradient(let gradient)): "\(gradient)"
+    case .offset(let axis): offset(axis)
     case .position(let horizontal, let vertical): offset(horizontal) + " " + offset(vertical)
     case .repeatStyle(let style): style.horizontal.rawValue + " " + style.vertical.rawValue
     case .size(.contain): "contain"

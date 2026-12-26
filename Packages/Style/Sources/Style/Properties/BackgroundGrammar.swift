@@ -90,6 +90,45 @@ enum BackgroundGrammar {
     }
   }
 
+  /// `<attachment> = scroll | fixed | local`.
+  static func attachment(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
+    guard let keyword = cursor.nextKeyword, let attachment = BackgroundAttachment(rawValue: keyword)
+    else { return nil }
+    _ = cursor.consume()
+    return .attachment(attachment)
+  }
+
+  /// One layer of `background-position-x`: `center | [ [ left | right |
+  /// x-start | x-end ]? <length-percentage>? ]!` (CSS Backgrounds 4).
+  static func positionX(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
+    axisOffset(&cursor, edges: ["left", "right", "x-start", "x-end"])
+  }
+
+  /// One layer of `background-position-y`: `background-position-x`'s
+  /// grammar with `top`, `bottom`, `y-start`, and `y-end`.
+  static func positionY(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
+    axisOffset(&cursor, edges: ["top", "bottom", "y-start", "y-end"])
+  }
+
+  /// `center`, or an edge keyword, an offset, or an edge keyword and then
+  /// its offset. `edges` are the axis's near, far, start, and end keywords.
+  private static func axisOffset(_ cursor: inout ValueCursor, edges: [String])
+    -> BackgroundLayerValue?
+  {
+    if cursor.consumeKeyword("center") { return .offset(.center) }
+    let index = cursor.nextKeyword.flatMap { edges.firstIndex(of: $0) }
+    if index != nil { _ = cursor.consume() }
+    var offset = PositionOffset.near
+    offset.isFromFarEdge = index == 1 || index == 3
+    offset.isLogical = index == 2 || index == 3
+    if let length = cursor.consumeLength(allowsPercentage: true) {
+      offset.offset = length
+    } else if index == nil {
+      return nil
+    }
+    return .offset(offset)
+  }
+
   /// `<visual-box> = border-box | padding-box | content-box`.
   static func box(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
     guard let keyword = cursor.nextKeyword, let box = BackgroundBox(rawValue: keyword) else {

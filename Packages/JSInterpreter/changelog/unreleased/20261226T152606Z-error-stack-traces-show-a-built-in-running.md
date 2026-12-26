@@ -1,0 +1,1 @@
+- Error stack traces show a built-in running between frames as name@[native code], and give the right position for an error a built-in throws when reached through a getter, setter, Proxy trap, or conversion.

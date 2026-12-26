@@ -25,6 +25,34 @@ import Testing
     #expect(evaluate(source) == "broken@:3:10\nglobal code@:5:7")
   }
 
+  @Test func aBuiltInBetweenFramesShowsAsNativeCode() {
+    let source = """
+      function callback() { throw new Error('x'); }
+      try { [1].forEach(callback) } catch (error) { error.stack }
+      """
+    #expect(evaluate(source) == "callback@:1:29\nforEach@[native code]\nglobal code@:2:7")
+  }
+
+  @Test func anErrorABuiltInThrowsShowsTheBuiltIn() {
+    let source = "try { [1].forEach(null) } catch (error) { error.stack }"
+    #expect(evaluate(source) == "forEach@[native code]\nglobal code@:1:7")
+  }
+
+  @Test func aBuiltInReachedThroughAGetterShowsWhereTheGetterRan() {
+    let source = """
+      const holder = {};
+      Object.defineProperty(holder, 'each', { get: Array.prototype.forEach });
+      [].map(Math.abs);
+      try { holder.each } catch (error) { error.stack }
+      """
+    #expect(evaluate(source) == "forEach@[native code]\nglobal code@:4:7")
+  }
+
+  @Test func theErrorConstructorIsNotAFrame() {
+    let source = "Reflect.construct(Error, []).stack"
+    #expect(evaluate(source) == "construct@[native code]\nglobal code@:1:1")
+  }
+
   @Test func anAnonymousFunctionHasAnEmptyName() {
     let source = "(() => new TypeError())().stack"
     #expect(evaluate(source) == "@:1:8\nglobal code@:1:1")

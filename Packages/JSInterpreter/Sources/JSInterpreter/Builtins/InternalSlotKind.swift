@@ -221,7 +221,8 @@ extension JSRuntime {
     values: [JSValue] = []
   ) -> JSObject {
     let object = heap.makeObject(prototype: prototype)
-    let slotValues = kind == .errorData ? stackTraceSlots(isPending: false) : values
+    let slotValues =
+      kind == .errorData ? stackTraceSlots(isPending: false, isMadeByConstructor: true) : values
     heap.setInternalSlots(InternalSlots(kind: kind.rawValue, values: slotValues), of: object)
     return object
   }

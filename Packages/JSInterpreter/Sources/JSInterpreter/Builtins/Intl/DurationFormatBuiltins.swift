@@ -38,30 +38,38 @@ extension JSRuntime {
     }
     let durationFormat = runtime.makeObject(prototype: prototype, slots: .intlDurationFormat)
     _ = runtime.heap.root(.object(durationFormat))
-    let requested = try runtime.canonicalizeLocaleList(runtime.argument(call, 0))
-    let options = try runtime.temporalOptions(runtime.argument(call, 1))
-    if let options { _ = runtime.heap.root(.object(options)) }
-    _ = try runtime.stringOption(options, "localeMatcher", allowed: ["lookup", "best fit"])
+    let record = try runtime.durationFormatRecord(
+      runtime.argument(call, 0), runtime.argument(call, 1))
+    runtime.setDurationFormatRecord(record, of: durationFormat)
+    return .object(durationFormat)
+  }
+
+  /// The constructor's steps after it makes the object: the locale and
+  /// options read and resolved into the format's record.
+  mutating func durationFormatRecord(_ locales: JSValue, _ optionsValue: JSValue)
+    throws(JSThrow) -> DurationFormatRecord
+  {
+    let requested = try canonicalizeLocaleList(locales)
+    let options = try temporalOptions(optionsValue)
+    if let options { _ = heap.root(.object(options)) }
+    _ = try stringOption(options, "localeMatcher", allowed: ["lookup", "best fit"])
     var numberingSystem: UnicodeKeyword?
     if let options {
-      numberingSystem = try runtime.typeOption(options, "numberingSystem", key: "nu")
+      numberingSystem = try typeOption(options, "numberingSystem", key: "nu")
     }
     let requestedSystem = numberingSystem.map { ["nu": $0.value.joined(separator: "-")] } ?? [:]
-    let resolved = durationFormatLocales.resolveLocale(
+    let resolved = Self.durationFormatLocales.resolveLocale(
       requested, options: requestedSystem, relevantExtensionKeys: ["nu"]
     ) { locale, _ in Self.numberingSystemsOfLocale(locale) }
     let styles = DurationFormatStyle.allCases.map(\.rawValue)
-    let styleName = try runtime.stringOption(options, "style", allowed: styles) ?? "short"
+    let styleName = try stringOption(options, "style", allowed: styles) ?? "short"
     let style = DurationFormatStyle(rawValue: styleName) ?? .short
-    let units = try runtime.durationUnitOptions(
-      options, style: style, locale: resolved.dataLocale)
-    let fractionalDigits = try runtime.fractionalDigitsOption(options)
+    let units = try durationUnitOptions(options, style: style, locale: resolved.dataLocale)
+    let fractionalDigits = try fractionalDigitsOption(options)
     let formatOptions = DurationFormatOptions(
       locale: resolved.dataLocale, numberingSystem: resolved.values["nu"] ?? "latn",
       style: style, units: units, fractionalDigits: fractionalDigits)
-    let record = DurationFormatRecord(locale: resolved.locale, options: formatOptions)
-    runtime.setDurationFormatRecord(record, of: durationFormat)
-    return .object(durationFormat)
+    return DurationFormatRecord(locale: resolved.locale, options: formatOptions)
   }
 
   /// GetDurationUnitOptions for each unit in turn, each unit's style

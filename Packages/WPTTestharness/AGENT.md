@@ -51,6 +51,7 @@ Not here yet: serving pages (wptserve, issue 1003), so pages that need the serve
   A streamed fetch's answer and each answer to a read of its body wait to run as tasks of the page's run too; once the page cancels the fetch or its body, the run no longer waits on them, so an aborted body that never ends does not hold the page.
   It also takes `cookieStore:`, the caller's `CookieStoreAccess` for the window's `cookieStore`; as with fetches, each answer waits to run as a task of the page's run.
   And `documentCookies:`, the caller's `DocumentCookieAccess` for `document.cookie`, which answers at once, as the attribute is synchronous; without one, `document.cookie` reads "" and ignores writes.
+- `CheckoutFetcher(page:)`: a `ResourceFetching` for a page run without wptserve (#3215), which answers each request with what the server would serve from the page's checkout, substitutions included, and a 404 for anything else, so a page that fetches its test data (the `sanitizer-api` `.sub.dat` files) runs through the async `run`.
 - `TestharnessResults.caseResults`: ConformanceRunner `CaseResult`s for `Ratchet.check(_:)`, one per subtest by name, plus `TestharnessResults.harnessCaseID` when the harness errored, timed out, never completed, or a script threw.
 
 The caller supplies the engine (`JavaScriptCoreEngine` today) and the page's `SelectorParsing` and `ComputedStyleReading`, built on `Selectors` and `Style`; this package depends on neither.

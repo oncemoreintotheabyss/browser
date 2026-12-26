@@ -1,0 +1,1 @@
+- Added CheckoutFetcher, which serves a page's fetches from its checkout, with wptserve's substitutions, for packages that run pages without wptserve.

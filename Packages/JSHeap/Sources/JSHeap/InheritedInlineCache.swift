@@ -32,18 +32,35 @@ extension JSHeap {
   public func cacheableInheritedProperty(_ object: JSObject, _ key: PropertyKey)
     -> CachedProperty?
   {
+    cacheableInherited(object, key, isAccessor: false)
+  }
+
+  /// Where the object's prototype chain keeps `key`, if it is an accessor of
+  /// the object's prototype or of that prototype's prototype, under the same
+  /// conditions as `cacheableInheritedProperty`: an entry for `cachedGetter`,
+  /// as for a DOM attribute's getter or `Map.prototype.size`.
+  public func cacheableInheritedAccessor(_ object: JSObject, _ key: PropertyKey)
+    -> CachedProperty?
+  {
+    cacheableInherited(object, key, isAccessor: true)
+  }
+
+  private func cacheableInherited(_ object: JSObject, _ key: PropertyKey, isAccessor: Bool)
+    -> CachedProperty?
+  {
     guard key.arrayIndex == nil, let receiverShape = shape(of: object),
       hidesNothing(object, key), let prototype = getPrototypeOf(object)
     else { return nil }
     let receiverKind = objects[object.index].kind
-    if let found = cacheableProperty(prototype, key) {
+    if let found = cacheableOwnProperty(prototype, key, isAccessor: isAccessor) {
       let inheritance = Inheritance(
         receiverShape: receiverShape, receiverKind: receiverKind,
         between: nil, betweenShape: 0, holder: prototype)
       return inherited(found, inheritance)
     }
     guard let betweenShape = shape(of: prototype), hidesNothing(prototype, key),
-      let holder = getPrototypeOf(prototype), let found = cacheableProperty(holder, key)
+      let holder = getPrototypeOf(prototype),
+      let found = cacheableOwnProperty(holder, key, isAccessor: isAccessor)
     else { return nil }
     let inheritance = Inheritance(
       receiverShape: receiverShape, receiverKind: receiverKind,
@@ -63,7 +80,7 @@ extension JSHeap {
   private func inherited(_ found: CachedProperty, _ inheritance: Inheritance) -> CachedProperty {
     CachedProperty(
       shape: found.shape, slot: found.slot, isWritable: false,
-      dictionaryKey: found.dictionaryKey, inheritance: inheritance)
+      dictionaryKey: found.dictionaryKey, inheritance: inheritance, isAccessor: found.isAccessor)
   }
 
   /// The prototype holding an inherited cached property, if the receiver

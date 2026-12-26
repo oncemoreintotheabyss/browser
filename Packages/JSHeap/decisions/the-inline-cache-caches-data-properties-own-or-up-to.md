@@ -11,4 +11,7 @@ The receiver and the prototype between must be in shape mode, since only a shape
 Identities are compared from the receiver outwards, so an entry never reads an object no live receiver links to, and needs no tracing.
 Deeper chains are not cached: each link costs two comparisons and a wider entry, and the common cases are one or two links.
 Rejected: a heap-wide epoch bumped whenever an object used as a prototype changes, as V8's validity cells do per prototype, which would cache any depth with one check; every mutation path would have to bump it, and one missed path is a silent wrong answer.
-Accessors on prototypes (DOM attributes, `Map.prototype.size`) are not cached yet: a hit would hand back the getter for the interpreter to call.
+`cacheableInheritedAccessor` answers for an accessor found the same way (DOM attributes, which Web IDL puts on interface prototypes, and `Map.prototype.size`), and `cachedGetter` hands back the getter for the interpreter to call, since the heap never runs user code.
+The entry says it is an accessor, so `cachedValue` misses on it and `cachedGetter` on a data property's, and an accessor that becomes a data property (or the reverse) misses too: in shape mode its attributes change the holder's shape, and in dictionary mode a hit checks the kind.
+Rejected: one read that answers a value or a getter, like `get`'s `GetResult`, since every data hit, the common case, would then pay for building and taking apart the result.
+Own accessors are not cached: an object literal's getter is rarer on hot paths than a prototype's.

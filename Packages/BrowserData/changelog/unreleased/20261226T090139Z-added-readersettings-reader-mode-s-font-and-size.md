@@ -1,0 +1,1 @@
+- Added `ReaderSettings`: Reader mode's font and size.

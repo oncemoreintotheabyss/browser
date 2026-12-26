@@ -56,7 +56,7 @@ public struct Article: Hashable, Sendable {
     page.removeClutter()
     guard let body = page.body,
       let parts = ArticleFinder.parts(of: body, in: page.tree.dom), let first = parts.first,
-      !page.isListOfStories(parts, in: body)
+      !StoryLists(of: page, text: RunningText(of: body, in: page.tree.dom)).contains(parts)
     else { return nil }
     let byline = page.takeByline(of: parts, stated: metadata.byline) ?? markedAuthor
     let opening = page.opening(of: parts, metadata: metadata)

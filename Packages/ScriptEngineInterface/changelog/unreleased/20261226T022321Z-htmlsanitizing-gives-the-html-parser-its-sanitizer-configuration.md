@@ -1,0 +1,1 @@
+- HTMLSanitizing gives the HTML parser its sanitizer configuration for setHTML() and parseHTML().

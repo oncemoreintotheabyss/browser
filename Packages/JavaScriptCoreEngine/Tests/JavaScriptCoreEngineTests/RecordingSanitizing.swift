@@ -1,3 +1,4 @@
+import HTMLParser
 import ScriptEngineInterface
 
 /// Sanitizers that keep the dictionary they were given and record each method called on
@@ -19,6 +20,51 @@ final class RecordingSanitizing: HTMLSanitizing {
   {
     guard configuration.elements == nil || configuration.removeElements == nil else { return nil }
     return RecordingSanitizer(configuration) { [unowned self] in self.calls.append($0) }
+  }
+
+  func parserConfiguration(_ configuration: SanitizerDictionary, safe: Bool)
+    -> (any HTMLSanitizerConfiguration)?
+  {
+    guard configuration.elements == nil || configuration.removeElements == nil else { return nil }
+    calls.append("parserConfiguration \(safe ? "safe" : "unsafe")")
+    return ListParserConfiguration(configuration, safe: safe)
+  }
+}
+
+/// A parser sanitizer configuration that reads only the `removeElements` and
+/// `replaceWithChildrenElements` names of a dictionary, and when safe also removes `script`
+/// and every `on` attribute, standing in for "remove unsafe".
+struct ListParserConfiguration: HTMLSanitizerConfiguration {
+  let removed: Set<String>
+  let replaced: Set<String>
+  let safe: Bool
+
+  init(_ configuration: SanitizerDictionary, safe: Bool) {
+    removed = Set((configuration.removeElements ?? []).map(Self.name))
+    replaced = Set((configuration.replaceWithChildrenElements ?? []).map(Self.name))
+    self.safe = safe
+  }
+
+  var allowsComments: Bool { true }
+
+  func action(forElementNamed localName: String, namespace: HTMLNamespace) -> HTMLSanitizerAction {
+    if replaced.contains(localName) { return .replaceWithChildren }
+    return removed.contains(localName) || (safe && localName == "script") ? .remove : .keep
+  }
+
+  func allowsAttribute(
+    _ attribute: HTMLTreeAttribute, onElementNamed localName: String, namespace: HTMLNamespace
+  ) -> Bool {
+    !(safe && attribute.localName.hasPrefix("on"))
+  }
+
+  func allowsProcessingInstruction(target: String) -> Bool { true }
+
+  private static func name(_ item: SanitizerItem) -> String {
+    switch item {
+    case .string(let name): name
+    case .dictionary(let name, _): name
+    }
   }
 }
 

@@ -1,3 +1,5 @@
+import HTMLParser
+
 /// HTML sanitization's configuration, as an engine's `Sanitizer` class needs it: a new
 /// `Sanitizer` is configured from a dictionary a script gave, or from the "default" preset, and
 /// then changed by its methods and read back by `get()`.
@@ -20,4 +22,15 @@ public protocol HTMLSanitizing: AnyObject {
   /// https://html.spec.whatwg.org/#configure-a-sanitizer
   func makeSanitizer(_ configuration: SanitizerDictionary, permissiveDefaults: Bool)
     -> (any ScriptSanitizer)?
+
+  /// The parser sanitizer configuration `configuration` gives `setHTML()`, `parseHTML()`,
+  /// and their unsafe counterparts: "get a sanitizer config from options" once the engine has
+  /// read the options into a dictionary (a `Sanitizer`'s configuration, the "default" preset's,
+  /// or the script's own), configured with permissive defaults unless `safe`, and with
+  /// "remove unsafe" applied when `safe`. Nil when the result is not valid, where the method
+  /// throws a `TypeError`.
+  ///
+  /// https://html.spec.whatwg.org/#get-a-sanitizer-config-from-options
+  func parserConfiguration(_ configuration: SanitizerDictionary, safe: Bool)
+    -> (any HTMLSanitizerConfiguration)?
 }

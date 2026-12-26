@@ -1,5 +1,6 @@
 import DOM
 import DocumentParser
+import HTMLParser
 import ScriptEngineInterface
 import Testing
 
@@ -17,6 +18,31 @@ final class CommentsOnlySanitizing: HTMLSanitizing {
     guard configuration.elements == nil || configuration.removeElements == nil else { return nil }
     return CommentsOnlySanitizer(configuration)
   }
+
+  func parserConfiguration(_ configuration: SanitizerDictionary, safe: Bool)
+    -> (any HTMLSanitizerConfiguration)?
+  {
+    guard configuration.elements == nil || configuration.removeElements == nil else { return nil }
+    return CommentsParserConfiguration(allowsComments: configuration.comments == true && !safe)
+  }
+}
+
+/// A parser sanitizer configuration that keeps every element and attribute, and comments only
+/// when it says so.
+struct CommentsParserConfiguration: HTMLSanitizerConfiguration {
+  let allowsComments: Bool
+
+  func action(forElementNamed localName: String, namespace: HTMLNamespace) -> HTMLSanitizerAction {
+    .keep
+  }
+
+  func allowsAttribute(
+    _ attribute: HTMLTreeAttribute, onElementNamed localName: String, namespace: HTMLNamespace
+  ) -> Bool {
+    true
+  }
+
+  func allowsProcessingInstruction(target: String) -> Bool { false }
 }
 
 @MainActor
@@ -79,6 +105,19 @@ private struct NoComputedStyle: ComputedStyleReading {
     let invalid = SanitizerDictionary(elements: [], removeElements: [])
 
     #expect(sanitizing.makeSanitizer(invalid, permissiveDefaults: true) == nil)
+  }
+
+  @Test func aConfigurationGivesTheParserItsSanitizerConfigurationWhenValid() throws {
+    let sanitizing = CommentsOnlySanitizing()
+    let comments = SanitizerDictionary(comments: true)
+
+    let unsafe = try #require(sanitizing.parserConfiguration(comments, safe: false))
+    let safe = try #require(sanitizing.parserConfiguration(comments, safe: true))
+    let invalid = SanitizerDictionary(elements: [], removeElements: [])
+
+    #expect(unsafe.allowsComments)
+    #expect(!safe.allowsComments)
+    #expect(sanitizing.parserConfiguration(invalid, safe: true) == nil)
   }
 
   @Test func aSanitizerSaysWhetherAMethodChangedItsConfiguration() throws {

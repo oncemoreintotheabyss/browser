@@ -1,3 +1,4 @@
+import HTMLParser
 import ScriptEngineInterface
 import WebSecurity
 
@@ -17,6 +18,13 @@ final class PageSanitizing: HTMLSanitizing {
     let input = SanitizerConfigInput(configuration)
     return SanitizerConfig(configuring: input, permissiveDefaults: permissiveDefaults)
       .map(PageSanitizer.init)
+  }
+
+  func parserConfiguration(_ configuration: SanitizerDictionary, safe: Bool)
+    -> (any HTMLSanitizerConfiguration)?
+  {
+    let input = SanitizerConfigInput(configuration)
+    return SanitizerConfig.forParsing(input, safe: safe).map(ParserSanitizerConfiguration.init)
   }
 }
 

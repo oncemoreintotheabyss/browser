@@ -23,12 +23,14 @@ struct GridLayout {
     let items = Self.items(of: container)
     let columnGap = Self.gap(style.columnGap, basis: inside.width)
     let rowGap = Self.gap(style.rowGap, basis: inside.height)
-    let templateColumns = style.gridTemplateColumns.explicitSizes(
-      available: inside.width, gap: columnGap)
-    let templateRows = style.gridTemplateRows.explicitSizes(available: inside.height, gap: rowGap)
+    let explicitColumns = ExplicitGridAxis(
+      template: style.gridTemplateColumns, available: inside.width, gap: columnGap)
+    let explicitRows = ExplicitGridAxis(
+      template: style.gridTemplateRows, available: inside.height, gap: rowGap)
+    let templateColumns = explicitColumns.sizes
+    let templateRows = explicitRows.sizes
     let placement = GridPlacement(
-      items: items, container: style, explicitColumns: templateColumns.count,
-      explicitRows: templateRows.count)
+      items: items, container: style, columns: explicitColumns, rows: explicitRows)
     let widths = IntrinsicWidths(measurer: blockLayout.measurer)
     let columns = GridTrackSizing(
       sizes: Self.tracks(

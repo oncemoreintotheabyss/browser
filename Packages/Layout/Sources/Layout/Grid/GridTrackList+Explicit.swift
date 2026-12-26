@@ -1,12 +1,6 @@
 import StyleOutput
 
 extension GridTrackList {
-  /// The explicit tracks' sizes, an `auto-fill` or `auto-fit` repetition written out as many
-  /// times as ``autoRepetitions(available:gap:)`` says.
-  func explicitSizes(available: Double?, gap: Double) -> [GridTrackSize] {
-    sizes(autoRepetitions: autoRepetitions(available: available, gap: gap))
-  }
-
   /// How many times an `auto-fill` or `auto-fit` repetition repeats (CSS Grid Layout 2, section
   /// 7.2.3.2): in a definite space, the most that fit with the other tracks and the gaps, each
   /// track taken at its maximum sizing function when that is a length and at its minimum

@@ -1,0 +1,64 @@
+{
+  "description": "Implicit tracks before the explicit grid (CSS Grid Layout 2, sections 7.6 and 8.3). Columns 100 100 with grid-auto-columns 30 20, each item on its own row. Line -4 is one line before the explicit grid's first, so the first item is in the implicit column right before it, which takes the last auto size, 20. The second item spans 3 back from line 2, reaching two implicit columns before the explicit grid; the one before the 20 cycles back to 30. The explicit grid then starts at 50. An auto-placed item starts at the implicit grid's first column, at 0, 30 wide. An item at line 1 is in the first explicit column, at 50.",
+  "source": "own",
+  "viewport": {
+    "width": 400,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 2,
+          "style": {
+            "display": "grid",
+            "grid-auto-columns": [30, 20],
+            "grid-template-columns": [100, 100]
+          },
+          "children": [
+            {
+              "node": 3,
+              "style": {
+                "display": "block",
+                "grid-column-start": -4,
+                "grid-row-start": 1,
+                "height": 20
+              }
+            },
+            {
+              "node": 4,
+              "style": {
+                "display": "block",
+                "grid-column-end": 2,
+                "grid-column-start": { "span": 3 },
+                "grid-row-start": 2,
+                "height": 20
+              }
+            },
+            {
+              "node": 5,
+              "style": {
+                "display": "block",
+                "grid-row-start": 3,
+                "height": 20
+              }
+            },
+            {
+              "node": 6,
+              "style": {
+                "display": "block",
+                "grid-column-start": 1,
+                "grid-row-start": 4,
+                "height": 20
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

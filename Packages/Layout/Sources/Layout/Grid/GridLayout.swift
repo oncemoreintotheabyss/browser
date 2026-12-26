@@ -35,10 +35,12 @@ struct GridLayout {
     let widths = IntrinsicWidths(measurer: blockLayout.measurer)
     let columns = GridTrackSizing(
       sizes: Self.tracks(
-        explicitColumns.sizes, auto: style.gridAutoColumns, count: placement.columnCount),
+        explicitColumns.sizes, auto: style.gridAutoColumns, count: placement.columnCount,
+        leading: placement.leadingColumns),
       available: inside.width, gap: columnGap,
       stretchesAutoTracks: [.normal, .stretch].contains(style.justifyContent.keyword),
-      collapsed: explicitColumns.collapsedTracks(occupied: placement.areas.map(\.columns))
+      collapsed: explicitColumns.collapsedTracks(
+        occupied: placement.areas.map(\.columns), leading: placement.leadingColumns)
     ).resolve(
       zip(items, placement.areas).map { item, area in
         let sizes = widths.contribution(of: item)
@@ -48,10 +50,13 @@ struct GridLayout {
       GridItemLayout(layout: self, item: item, area: area, columns: columns)
     }
     let rows = GridTrackSizing(
-      sizes: Self.tracks(explicitRows.sizes, auto: style.gridAutoRows, count: placement.rowCount),
+      sizes: Self.tracks(
+        explicitRows.sizes, auto: style.gridAutoRows, count: placement.rowCount,
+        leading: placement.leadingRows),
       available: inside.height, gap: rowGap,
       stretchesAutoTracks: [.normal, .stretch].contains(style.alignContent.keyword),
-      collapsed: explicitRows.collapsedTracks(occupied: placement.areas.map(\.rows))
+      collapsed: explicitRows.collapsedTracks(
+        occupied: placement.areas.map(\.rows), leading: placement.leadingRows)
     ).resolve(
       placed.map { .init(tracks: $0.area.rows, minimum: $0.outerHeight, maximum: $0.outerHeight) })
     var contents = BlockContents()
@@ -72,13 +77,24 @@ struct GridLayout {
     }.map(\.element)
   }
 
-  /// `count` tracks: the template's, then the auto sizes repeated.
-  static func tracks(_ template: [GridTrackSize], auto: [GridTrackSize], count: Int)
-    -> [GridTrackSize]
-  {
+  /// `count` tracks: `leading` implicit ones, the template's, then implicit ones after it.
+  ///
+  /// [CSS Grid Layout 2, section 7.6](https://drafts.csswg.org/css-grid-2/#auto-tracks): "The
+  /// first implicit grid track after the explicit grid receives the first specified size, and
+  /// so on forwards; and the last implicit grid track before the explicit grid receives the last
+  /// specified size, and so on backwards."
+  static func tracks(
+    _ template: [GridTrackSize], auto: [GridTrackSize], count: Int, leading: Int = 0
+  ) -> [GridTrackSize] {
     let implicit = auto.isEmpty ? [GridTrackSize.auto] : auto
-    return (0..<max(count, template.count)).map { index in
-      index < template.count ? template[index] : implicit[(index - template.count) % implicit.count]
+    return (0..<max(count, leading + template.count)).map { index in
+      guard index >= leading else {
+        let back = (leading - index) % implicit.count
+        return implicit[(implicit.count - back) % implicit.count]
+      }
+      let explicit = index - leading
+      return explicit < template.count
+        ? template[explicit] : implicit[(explicit - template.count) % implicit.count]
     }
   }
 

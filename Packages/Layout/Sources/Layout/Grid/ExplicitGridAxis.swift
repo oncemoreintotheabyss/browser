@@ -39,9 +39,11 @@ struct ExplicitGridAxis {
   }
 
   /// "With auto-fit, … any empty repeated tracks are collapsed. An empty track is one with no
-  /// in-flow grid items placed into or spanning across it." (Section 7.2.3.2.)
-  func collapsedTracks(occupied: [Range<Int>]) -> Set<Int> {
-    Set(autoFitTracks.filter { track in !occupied.contains { $0.contains(track) } })
+  /// in-flow grid items placed into or spanning across it." (Section 7.2.3.2.) Tracks are
+  /// counted from the implicit grid's first, `leading` tracks before the explicit grid's.
+  func collapsedTracks(occupied: [Range<Int>], leading: Int = 0) -> Set<Int> {
+    let tracks = autoFitTracks.map { $0 + leading }
+    return Set(tracks.filter { track in !occupied.contains { $0.contains(track) } })
   }
 
   private static func autoFitTracks(of template: GridTrackList, autoRepetitions: Int)

@@ -8,9 +8,13 @@ import StyleOutput
 /// items with a definite position on both axes first, then those definite
 /// on the flow's major axis, then the rest, each at the first free area
 /// after a cursor (or from the start, `dense`). `Span` resolves each item's
-/// lines, numbered or named, against the explicit grid; a line before the
-/// first is clamped to it, as implicit tracks before the explicit grid are
-/// not made (#872).
+/// lines, numbered or named, against the explicit grid.
+///
+/// A line before the explicit grid's first makes implicit tracks there
+/// (section 8.3: "all implicit grid lines are assumed to have that name",
+/// counting back from the start): tracks are then counted from the implicit
+/// grid's first, and auto-placement starts there too ("the start-most row
+/// in the implicit grid").
 struct GridPlacement {
   struct Area: Hashable {
     var rows: Range<Int>
@@ -21,18 +25,32 @@ struct GridPlacement {
   private(set) var rowCount = 0
   private(set) var columnCount = 0
 
+  /// How many implicit rows come before the explicit grid's first.
+  private(set) var leadingRows = 0
+
+  /// How many implicit columns come before the explicit grid's first.
+  private(set) var leadingColumns = 0
+
   /// The items placed in a grid whose explicit grid is `columns` by `rows`.
   init(items: [Box], container: ComputedStyle, columns: ExplicitGridAxis, rows: ExplicitGridAxis) {
     let isColumnFlow = [.column, .columnDense].contains(container.gridAutoFlow)
     let isDense = [.rowDense, .columnDense].contains(container.gridAutoFlow)
+    let rowSpans = items.map {
+      Span(start: $0.style.gridRowStart, end: $0.style.gridRowEnd, axis: rows)
+    }
+    let columnSpans = items.map {
+      Span(start: $0.style.gridColumnStart, end: $0.style.gridColumnEnd, axis: columns)
+    }
+    leadingRows = Self.leadingTracks(rowSpans)
+    leadingColumns = Self.leadingTracks(columnSpans)
     // Placed on a "major" axis (rows for row flow) and a "minor" one.
-    let explicitMajor = isColumnFlow ? columns.count : rows.count
-    let explicitMinor = isColumnFlow ? rows.count : columns.count
-    let spans = items.map { item -> (major: Span, minor: Span) in
-      let style = item.style
-      let rowSpan = Span(start: style.gridRowStart, end: style.gridRowEnd, axis: rows)
-      let columnSpan = Span(start: style.gridColumnStart, end: style.gridColumnEnd, axis: columns)
-      return isColumnFlow ? (columnSpan, rowSpan) : (rowSpan, columnSpan)
+    let explicitMajor = isColumnFlow ? leadingColumns + columns.count : leadingRows + rows.count
+    let explicitMinor = isColumnFlow ? leadingRows + rows.count : leadingColumns + columns.count
+    let spans = zip(rowSpans, columnSpans).map {
+      rowSpan, columnSpan -> (major: Span, minor: Span) in
+      let row = rowSpan.shifted(by: leadingRows)
+      let column = columnSpan.shifted(by: leadingColumns)
+      return isColumnFlow ? (column, row) : (row, column)
     }
     var grid = Occupancy(minorCount: max(explicitMinor, spans.map(\.minor.extent).max() ?? 0, 1))
     var placed: [(major: Range<Int>, minor: Range<Int>)?] = Array(
@@ -69,5 +87,10 @@ struct GridPlacement {
       return isColumnFlow
         ? Area(rows: area.minor, columns: area.major) : Area(rows: area.major, columns: area.minor)
     }
+  }
+
+  /// How many tracks the spans reach before the explicit grid's first line.
+  private static func leadingTracks(_ spans: [Span]) -> Int {
+    max(0, -(spans.compactMap(\.range?.lowerBound).min() ?? 0))
   }
 }

@@ -30,15 +30,20 @@ struct WPTPageRun {
   }
 
   /// Runs the page and checks it, running it once more when a subtest fails unexpectedly, as a
-  /// page can under load (#2014).
+  /// page can under load (#2014). The second run has wptserve to itself (#3054).
   func check() async throws {
     let expectedFailures = Fixtures.package.appending(
       path: "Tests/ExpectedFailures/wpt/\(path).txt")
     let listed = (try? String(contentsOf: expectedFailures, encoding: .utf8)) ?? ""
     let listsHarness = listed.split(separator: "\n").contains { $0 == Self.harnessCase }
     let first = try await Self.harnessSettled(
-      try await outcomes(), listsHarness: listsHarness, rerun: outcomes)
-    try await Ratchet(upstreamPath: "wpt/" + path).check(first, retryingWith: outcomes)
+      try await outcomes(), listsHarness: listsHarness, rerun: rerunOutcomes)
+    try await Ratchet(upstreamPath: "wpt/" + path).check(first, retryingWith: rerunOutcomes)
+  }
+
+  /// The outcomes of the page run again, alone.
+  private func rerunOutcomes() async throws -> [(name: String, passed: Bool)] {
+    try await outcomes(alone: true)
   }
 
   private static let harnessCase = Ratchet.escaped(TestharnessResults.harnessCaseID)
@@ -58,10 +63,10 @@ struct WPTPageRun {
     return failed(again) ? first : again
   }
 
-  private func outcomes() async throws -> [(name: String, passed: Bool)] {
+  private func outcomes(alone: Bool = false) async throws -> [(name: String, passed: Bool)] {
     let suite = Fixtures.package.appending(path: "Suites/wpt")
     let page = TestharnessPage(path: path, root: suite, origin: origin)
-    let results = try await page.runAgainstWPTServer()
+    let results = try await page.runAgainstWPTServer(alone: alone)
     let counted = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suite))
     let run = results.caseResults.filter(\.outcome.isRun)
     let notRegistered = counted.names.dropFirst(results.subtests.count).map {

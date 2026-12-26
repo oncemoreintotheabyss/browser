@@ -7,7 +7,8 @@ import WPTPageFetching
 /// `RemoteContextHelper` (`activate-after`, `send-on-deactivate*`), the permissions-policy files,
 /// and the worker file.
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(30)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"),
+  .timeLimit(WPTPageSlots.suiteTimeLimit))
 struct WPTFetchLaterTests {
   static let files = [
     "fetch/fetch-later/basic.https.window.js",

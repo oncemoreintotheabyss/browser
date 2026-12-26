@@ -9,13 +9,14 @@ import WPTTestharness
 
 extension TestharnessPage {
   /// Runs the page in JavaScriptCore with this package's rules, its fetches going to this
-  /// run's wptserve (`WPTPageFetcher`), while holding one of `WPTPageSlots`' slots.
+  /// run's wptserve (`WPTPageFetcher`), while holding one of `WPTPageSlots`' slots, or all of
+  /// them when it runs `alone`.
   @MainActor
-  func runAgainstWPTServer() async throws -> TestharnessResults {
+  func runAgainstWPTServer(alone: Bool = false) async throws -> TestharnessResults {
     let server = try #require(WPTServer.current)
     let fetcher = try await pageFetcher(server)
     let slots = WPTPageSlots.shared
-    await slots.take()
+    if alone { await slots.takeAll() } else { await slots.take() }
     do {
       let results = try await run(
         engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
@@ -23,10 +24,10 @@ extension TestharnessPage {
         forms: PageForms(), mimeTypes: PageMIMETypes(), encodings: PageEncodings(),
         base64: PageBase64(), images: PageImages(), referrerPolicy: fetcher.headerReferrerPolicy,
         fetcher: fetcher)
-      await slots.give()
+      if alone { await slots.giveAll() } else { await slots.give() }
       return results
     } catch {
-      await slots.give()
+      if alone { await slots.giveAll() } else { await slots.give() }
       throw error
     }
   }

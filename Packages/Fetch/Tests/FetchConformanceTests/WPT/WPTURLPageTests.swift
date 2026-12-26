@@ -7,7 +7,8 @@ import WPTPageFetching
 /// the bindings' Web IDL shape. WebURL runs the rest of `url/`; its tests cannot depend on
 /// Fetch, which depends on WebURL.
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(30)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"),
+  .timeLimit(WPTPageSlots.suiteTimeLimit))
 struct WPTURLPageTests {
   static let files = [
     "url/idlharness.any.js"

@@ -11,7 +11,8 @@ import WPTTestharness
 /// as `text/plain` keeps that `Content-Type`, which Fetch decides (#1632). `MIMESniffing` ports
 /// the navigation subtests, so this counts only itself.
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(30)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"),
+  .timeLimit(WPTPageSlots.suiteTimeLimit))
 struct WPTMislabeledBinaryTests {
   static let upstreamFile = "mimesniff/sniffing/mislabeled-binary-resource.tentative.window.js"
   static let fetchSubtest =

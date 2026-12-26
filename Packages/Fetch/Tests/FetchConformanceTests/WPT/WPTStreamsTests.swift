@@ -8,7 +8,8 @@ import WPTPageFetching
 /// are a body's streams. The files whose every subtest needs transfers, frames, or workers are
 /// not run yet (`WPTNotRunYetTests` counts them).
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(30)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"),
+  .timeLimit(WPTPageSlots.suiteTimeLimit))
 struct WPTStreamsTests {
   static let files = [
     "streams/idlharness.any.js",

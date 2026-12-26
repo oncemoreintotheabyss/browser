@@ -12,6 +12,7 @@ enum Fixture: String, CaseIterable {
   case images
   case mathFunctions = "math-functions"
   case mixedInline = "mixed-inline"
+  case namedGridLines = "named-grid-lines"
   case nestedBlocks = "nested-blocks"
 
   /// The package's `Tests/Fixtures/` folder, found from this file's path.

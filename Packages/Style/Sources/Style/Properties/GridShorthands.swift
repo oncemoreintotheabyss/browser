@@ -1,8 +1,8 @@
 import StyleOutput
 
 /// `grid-row`, `grid-column`, and `grid-area`: CSS Grid Layout 2, sections
-/// 8.4 and 8.5. A line left out is `auto` (it would copy a named start
-/// line, which is not covered yet).
+/// 8.4 and 8.5. A line left out copies the line it pairs with when that is
+/// a name alone, and is `auto` otherwise.
 enum GridShorthands {
   static let gridColumn = pair(.gridColumnStart, .gridColumnEnd)
   static let gridRow = pair(.gridRowStart, .gridRowEnd)
@@ -15,18 +15,29 @@ enum GridShorthands {
       .physical(.gridColumnEnd),
     ]
   ) { cursor in
-    guard let lines = slashSeparatedLines(&cursor, upTo: 4) else { return nil }
-    return (0..<4).map { index in
-      .specified(index < lines.count ? lines[index] : .gridLine(.auto))
+    guard var lines = slashSeparatedLines(&cursor, upTo: 4) else { return nil }
+    // Column start and row end pair with row start, column end with column start.
+    let pairs = [0, 0, 0, 1]
+    while lines.count < 4 {
+      lines.append(leftOut(pairingWith: lines[pairs[lines.count]]))
     }
+    return lines.map(DeclaredValue.specified)
   }
 
   /// `<grid-line> [ / <grid-line> ]?`.
   private static func pair(_ start: StyleProperty, _ end: StyleProperty) -> PropertyDefinition {
     PropertyDefinition(longhands: [.physical(start), .physical(end)]) { cursor in
       guard let lines = slashSeparatedLines(&cursor, upTo: 2) else { return nil }
-      return [.specified(lines[0]), .specified(lines.count > 1 ? lines[1] : .gridLine(.auto))]
+      let end = lines.count > 1 ? lines[1] : leftOut(pairingWith: lines[0])
+      return [.specified(lines[0]), .specified(end)]
     }
+  }
+
+  /// A line left out: a copy of the line it pairs with when that is a name alone, else `auto`
+  /// (section 8.4).
+  private static func leftOut(pairingWith line: SpecifiedValue) -> SpecifiedValue {
+    if case .gridLine(.named(_, line: nil)) = line { return line }
+    return .gridLine(.auto)
   }
 
   private static func slashSeparatedLines(

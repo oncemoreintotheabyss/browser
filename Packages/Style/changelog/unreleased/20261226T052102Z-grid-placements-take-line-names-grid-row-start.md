@@ -1,0 +1,1 @@
+- Grid placements take line names: grid-row-start and the other longhands parse a name alone, with a number, or with span, and grid-row, grid-column, and grid-area copy a lone name into the lines they leave out.

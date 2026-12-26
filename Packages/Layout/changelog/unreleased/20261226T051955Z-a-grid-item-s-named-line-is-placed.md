@@ -1,0 +1,1 @@
+- A grid item's named line is placed as auto and a named span as a span of its count, until line names are resolved.

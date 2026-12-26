@@ -30,8 +30,10 @@ enum GridLineSpecifiedSerialization {
     return kept.joined(separator: " / ")
   }
 
-  /// Whether a line is a `<custom-ident>` alone, not `auto`, a number, or a `span`.
+  /// Whether a line is a `<custom-ident>` alone, not `auto`, a number, or a `span`: only a
+  /// number or `span` comes before a space, other than inside an escape (`\31 st`).
   private static func isName(_ line: String) -> Bool {
-    !line.contains(" ") && line != "auto" && Int(line) == nil && line != "span"
+    let first = line.split(separator: " ").first.map(String.init) ?? line
+    return line != "auto" && first != "span" && Int(first) == nil
   }
 }

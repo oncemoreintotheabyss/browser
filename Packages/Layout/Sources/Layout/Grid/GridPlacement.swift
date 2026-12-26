@@ -95,7 +95,7 @@ struct Span {
       let resolved = line > 0 ? line : explicit + 2 + line
       return max(1, resolved) - 1
     }
-    switch (start, end) {
+    switch (Line(start), Line(end)) {
     case (.line(let first), .line(let last)):
       let (low, high) = (index(first), index(last))
       range = low == high ? low..<(low + 1) : min(low, high)..<max(low, high)
@@ -123,5 +123,22 @@ struct Span {
       return
     }
     count = range?.count ?? 1
+  }
+
+  /// A placement property as this places it: a named line as `auto` and a
+  /// named span as a span of its count, since line names are not resolved
+  /// yet (#871).
+  private enum Line {
+    case auto
+    case line(Int)
+    case span(Int)
+
+    init(_ line: GridLine) {
+      switch line {
+      case .auto, .named: self = .auto
+      case .line(let number): self = .line(number)
+      case .span(let count), .namedSpan(_, let count): self = .span(count)
+      }
+    }
   }
 }

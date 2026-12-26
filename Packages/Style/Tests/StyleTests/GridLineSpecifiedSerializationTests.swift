@@ -39,4 +39,18 @@ struct GridLineSpecifiedSerializationTests {
     #expect(shorthand("grid-area", ["auto", "auto", "auto", "auto"]) == "auto")
     #expect(shorthand("grid-area", ["auto", "auto", "auto", "-1"]) == "auto / auto / auto / -1")
   }
+
+  @Test func namedLinesAreWrittenNumberThenName() {
+    #expect(longhands("grid-row-end: i 2 SpAn") == ["span 2 i"])
+    #expect(longhands("grid-column-start: span 1 i") == ["span i"])
+    #expect(longhands("grid-row-start: +90 -a-") == ["90 -a-"])
+    #expect(longhands("grid-area: a / b") == ["a", "b", "a", "b"])
+  }
+
+  @Test func aLineCopyingALoneNameIsLeftOut() {
+    #expect(shorthand("grid-area", ["auto", "i", "auto", "i"]) == "auto / i")
+    #expect(shorthand("grid-area", ["1", "i", "2", "auto"]) == "1 / i / 2 / auto")
+    #expect(shorthand("grid-row", ["i", "auto"]) == "i / auto")
+    #expect(shorthand("grid-column", ["\\31 st", "\\31 st"]) == "\\31 st")
+  }
 }

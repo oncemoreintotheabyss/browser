@@ -1,0 +1,1 @@
+- Property reads cache getters found on a prototype and call them, skipping the prototype walk: a class's getter and map.size read about twice as fast.

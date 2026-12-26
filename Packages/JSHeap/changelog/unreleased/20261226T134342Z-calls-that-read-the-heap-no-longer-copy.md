@@ -1,0 +1,1 @@
+- Calls that read the heap no longer copy it first.

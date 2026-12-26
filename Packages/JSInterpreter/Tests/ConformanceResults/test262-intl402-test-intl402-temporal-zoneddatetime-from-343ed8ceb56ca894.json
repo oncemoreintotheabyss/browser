@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 16,
+  "expectedFailures" : 12,
   "name" : "test262 intl402",
   "package" : "JSInterpreter",
-  "passing" : 84,
+  "passing" : 88,
   "path" : "test/intl402/Temporal/ZonedDateTime/from",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

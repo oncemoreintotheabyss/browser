@@ -17,11 +17,12 @@ let package = Package(
   dependencies: [
     .package(path: "../BrowserData"),
     .package(path: "../EngineInterface"),
+    .package(path: "../ReaderMode"),
   ],
   targets: [
     .target(
       name: "BrowserUI",
-      dependencies: ["BrowserData", "EngineInterface"],
+      dependencies: ["BrowserData", "EngineInterface", "ReaderMode"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

@@ -1,0 +1,1 @@
+- Reader mode shows a page's article over the page, or says for a moment that it found none and turns itself off; it is in the Page menu too.

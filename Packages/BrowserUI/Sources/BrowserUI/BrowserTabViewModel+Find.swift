@@ -7,16 +7,16 @@ extension BrowserTabViewModel {
     findBar.show()
   }
 
-  /// Hides the find bar and removes the page's highlights.
+  /// Hides the find bar and removes the highlights from what shows.
   func hideFindBar() {
     findBar.hide()
-    page.endFind()
+    shownPage.endFind()
   }
 
   /// Finds `text` from the start, as typing in the find bar does.
   func find(_ text: String) async {
     findBar.text = text
-    page.endFind()
+    shownPage.endFind()
     await search(.forward)
   }
 
@@ -39,8 +39,9 @@ extension BrowserTabViewModel {
 
   private func search(_ direction: FindDirection) async {
     let text = findBar.text
-    let result = await page.find(text, direction: direction)
-    guard findBar.text == text else { return }
+    let searched = shownPage
+    let result = await searched.find(text, direction: direction)
+    guard findBar.text == text, searched === shownPage else { return }
 
     findBar.found(result)
   }

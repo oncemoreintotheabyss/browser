@@ -1,8 +1,8 @@
 import BrowserData
+import CoreGraphics
 import EngineInterface
 import Foundation
 import Observation
-import SwiftUI
 
 /// The state and actions behind one browser tab: a page from some engine,
 /// plus what the person is typing into the address bar.
@@ -37,6 +37,9 @@ final class BrowserTabViewModel: Identifiable {
 
   /// Keeps the page silent while it is covered.
   @ObservationIgnored var mediaWatcher: Task<Void, Never>?
+
+  /// Reader mode, which `BrowserTabViewModel+Reader` runs.
+  let reader = TabReader()
 
   /// What has been typed into the address bar and not yet submitted.
   /// `nil` when the address bar is showing the page's own URL. Suggestions
@@ -79,7 +82,7 @@ final class BrowserTabViewModel: Identifiable {
   @ObservationIgnored var iconWatcher: Task<Void, Never>?
 
   /// Where the page's downloads are listed.
-  @ObservationIgnored private let downloads: DownloadList?
+  @ObservationIgnored let downloads: DownloadList?
 
   /// Where zoom is remembered per site, whether this tab saves to it, and
   /// the task applying it. Used in `BrowserTabViewModel+Zoom`.
@@ -300,11 +303,6 @@ final class BrowserTabViewModel: Identifiable {
     page.canGoForward
   }
 
-  /// The engine's view of the page.
-  var content: AnyView {
-    page.contentView
-  }
-
   func load(_ url: URL) {
     typedAddress = nil
     let urlBefore = page.currentURL
@@ -381,7 +379,10 @@ final class BrowserTabViewModel: Identifiable {
   func retryFailedNavigation() {
     typedAddress = nil
     forgetRequestedURL()
-    guard let url = navigationFailure?.url else { return page.reload() }
+    guard let url = navigationFailure?.url else {
+      reader.expectReload()
+      return page.reload()
+    }
 
     page.load(url)
   }

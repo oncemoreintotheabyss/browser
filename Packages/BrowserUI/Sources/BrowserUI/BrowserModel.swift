@@ -147,7 +147,8 @@ public final class BrowserModel {
       store: store,
       siteIcons: siteIcons,
       downloads: downloads,
-      pageActions: pageActions
+      pageActions: pageActions,
+      readerSettings: settings.reader
     )
     if let lastUsed = settings.drawers.lastUsed {
       window.drawers.restore(lastUsed)
@@ -196,6 +197,7 @@ public final class BrowserModel {
   public func updateSettings(_ newSettings: BrowserSettings) {
     settings = newSettings
     for window in windows {
+      window.readerSettings = newSettings.reader
       window.searchProvider = newSettings.searchProvider
     }
     Task { [store] in

@@ -51,6 +51,13 @@ final class PageActionLibrary {
     await set(action, isOn: isOn, at: address(of: url, for: action))
   }
 
+  /// Switches `action` off for the page at `url`, at once, and saves it.
+  func turnOff(_ action: PageAction, forPageAt url: URL) async {
+    guard isOn(action, forPageAt: url) else { return }
+
+    await set(action, isOn: false, at: address(of: url, for: action))
+  }
+
   /// The address `action` is kept under for the page at `url`: a flag is for
   /// the page at any place in it, the others for the exact address.
   private func address(of url: URL, for action: PageAction) -> URL {

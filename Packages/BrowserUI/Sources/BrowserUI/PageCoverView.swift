@@ -32,7 +32,7 @@ struct PageCoverView: View {
   /// until its picture is taken: an engine may not draw a page before its
   /// view has a size.
   private var pageBeingDrawn: some View {
-    tab.content
+    TabPageView(tab: tab)
       .opacity(0)
       .disabled(true)
       .allowsHitTesting(false)

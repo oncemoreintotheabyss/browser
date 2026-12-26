@@ -41,6 +41,15 @@ final class BrowserWindowViewModel: Identifiable {
     }
   }
 
+  /// How every tab in the window draws articles.
+  var readerSettings: ReaderSettings {
+    didSet {
+      for tab in tabs {
+        tab.reader.settings = readerSettings
+      }
+    }
+  }
+
   /// Where the window's tabs find bookmarks and history, or `nil` for none.
   private let store: (any BrowserDataStore)?
 
@@ -65,11 +74,13 @@ final class BrowserWindowViewModel: Identifiable {
     siteIcons: SiteIcons? = nil,
     downloads: DownloadList? = nil,
     pageActions: PageActionLibrary? = nil,
+    readerSettings: ReaderSettings = ReaderSettings(),
     recordsHistory: Bool = true
   ) {
     self.downloads = downloads
     self.engines = engines
     self.pageActions = pageActions
+    self.readerSettings = readerSettings
     self.searchProvider = searchProvider
     self.store = store
     self.siteIcons = siteIcons
@@ -126,6 +137,8 @@ final class BrowserWindowViewModel: Identifiable {
     )
     if let pageActions {
       tab.coverPages(flaggedIn: pageActions)
+      tab.reader.settings = readerSettings
+      tab.watchReaderMode()
     }
     return tab
   }

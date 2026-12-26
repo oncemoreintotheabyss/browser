@@ -199,6 +199,15 @@
         if (index(name) !== undefined) return false;
         return Reflect.defineProperty(target, name, descriptor);
       },
+      // A token's index cannot be deleted, having no deleter.
+      // https://webidl.spec.whatwg.org/#legacy-platform-object-delete
+      deleteProperty(target, name) {
+        const position = index(name);
+        if (position !== undefined) return position >= tokens(list).length;
+        return Reflect.deleteProperty(target, name);
+      },
+      // https://webidl.spec.whatwg.org/#legacy-platform-object-preventextensions
+      preventExtensions() { return false; },
     });
     lists.set(list, { element, attribute, supported });
     byAttribute.set(attribute, list);

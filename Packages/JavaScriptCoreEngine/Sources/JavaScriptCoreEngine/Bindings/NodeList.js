@@ -1,6 +1,10 @@
-// NodeList and HTMLCollection, as snapshots of the nodes they held when made.
+// NodeList and HTMLCollection, as snapshots of the nodes they held when made. Each is a
+// legacy platform object: a proxy gives it the indexed properties of its nodes, and an
+// HTMLCollection the named properties of its elements, with Web IDL's internal methods for an
+// object that has getters for them and no setters.
 // https://dom.spec.whatwg.org/#interface-nodelist
 // https://dom.spec.whatwg.org/#interface-htmlcollection
+// https://webidl.spec.whatwg.org/#es-legacy-platform-objects
 (function (native, bindings) {
   "use strict";
 
@@ -11,13 +15,104 @@
     return nodes;
   };
 
-  function fill(list, handles) {
-    const nodes = handles.map(bindings.wrap);
-    contents.set(list, nodes);
-    nodes.forEach((node, index) => {
-      Object.defineProperty(list, index, { value: node, enumerable: true });
+  // A property name that is an array index, as a number; undefined for any other name.
+  // https://webidl.spec.whatwg.org/#dfn-array-index-property-name
+  function index(name) {
+    if (typeof name !== "string" || !/^(0|[1-9][0-9]*)$/.test(name)) return undefined;
+    const number = Number(name);
+    return number < 4294967295 ? number : undefined;
+  }
+
+  // An HTMLCollection's element with `name` as its ID, or as the `name` of an HTML element.
+  // https://dom.spec.whatwg.org/#dom-htmlcollection-nameditem-key
+  function namedItem(nodes, name) {
+    if (name === "") return null;
+    return nodes.find((element) =>
+      element.id === name ||
+      (element.namespaceURI === "http://www.w3.org/1999/xhtml" && element.getAttribute("name") === name)
+    ) ?? null;
+  }
+
+  // An HTMLCollection's supported property names: each element's ID, then its `name` when it
+  // is an HTML element, in tree order, without repeats.
+  // https://dom.spec.whatwg.org/#ref-for-dfn-supported-property-names
+  function supportedNames(nodes) {
+    const names = [];
+    for (const element of nodes) {
+      if (element.id !== "" && !names.includes(element.id)) names.push(element.id);
+      const name = element.getAttribute("name");
+      if (element.namespaceURI === "http://www.w3.org/1999/xhtml" && name !== null && name !== "" &&
+          !names.includes(name)) {
+        names.push(name);
+      }
+    }
+    return names;
+  }
+
+  // A legacy platform object over `nodes`, with named properties when `named` is true.
+  function collection(prototype, nodes, named) {
+    const target = Object.create(prototype);
+    // The named property visibility algorithm: a supported name the object and its prototype
+    // chain do not have already.
+    // https://webidl.spec.whatwg.org/#legacy-platform-object-property-visibility
+    const namedProperty = (name) => {
+      if (!named || typeof name !== "string" || index(name) !== undefined) return null;
+      if (Reflect.has(target, name)) return null;
+      return namedItem(nodes, name);
+    };
+    const proxy = new Proxy(target, {
+      get(target, name, receiver) {
+        const position = index(name);
+        if (position !== undefined) return nodes[position];
+        return namedProperty(name) ?? Reflect.get(target, name, receiver);
+      },
+      has(target, name) {
+        const position = index(name);
+        if (position !== undefined) return position < nodes.length;
+        return namedProperty(name) !== null || Reflect.has(target, name);
+      },
+      // https://webidl.spec.whatwg.org/#legacy-platform-object-ownpropertykeys
+      ownKeys(target) {
+        const names = named ? supportedNames(nodes).filter((name) => namedProperty(name) !== null) : [];
+        return [...nodes.keys()].map(String).concat(names, Reflect.ownKeys(target));
+      },
+      // Indices are read-only and enumerable; named properties are read-only and, as
+      // HTMLCollection is [LegacyUnenumerableNamedProperties], not enumerable.
+      // https://webidl.spec.whatwg.org/#LegacyPlatformObjectGetOwnProperty
+      getOwnPropertyDescriptor(target, name) {
+        const position = index(name);
+        if (position !== undefined) {
+          if (position >= nodes.length) return undefined;
+          return { value: nodes[position], writable: false, enumerable: true, configurable: true };
+        }
+        const element = namedProperty(name);
+        if (element !== null) return { value: element, writable: false, enumerable: false, configurable: true };
+        return Reflect.getOwnPropertyDescriptor(target, name);
+      },
+      // With no setters, an index or a supported name cannot be set, which throws in strict
+      // mode; a symbol or any other name is an ordinary property.
+      // https://webidl.spec.whatwg.org/#legacy-platform-object-set
+      set(target, name, value, receiver) {
+        if (index(name) !== undefined || namedProperty(name) !== null) return false;
+        return Reflect.set(target, name, value, receiver);
+      },
+      // https://webidl.spec.whatwg.org/#legacy-platform-object-defineownproperty
+      defineProperty(target, name, descriptor) {
+        if (index(name) !== undefined || namedProperty(name) !== null) return false;
+        return Reflect.defineProperty(target, name, descriptor);
+      },
+      // https://webidl.spec.whatwg.org/#legacy-platform-object-delete
+      deleteProperty(target, name) {
+        const position = index(name);
+        if (position !== undefined) return position >= nodes.length;
+        if (namedProperty(name) !== null) return false;
+        return Reflect.deleteProperty(target, name);
+      },
+      // https://webidl.spec.whatwg.org/#legacy-platform-object-preventextensions
+      preventExtensions() { return false; },
     });
-    return list;
+    contents.set(proxy, nodes);
+    return proxy;
   }
 
   class NodeList {
@@ -39,16 +134,13 @@
 
     get length() { return items(this).length; }
     item(index) { return items(this)[index >>> 0] ?? null; }
-    namedItem(name) {
-      if (name === "") return null;
-      return items(this).find((element) =>
-        element.id === name || element.getAttribute("name") === name) ?? null;
-    }
+    namedItem(name) { return namedItem(items(this), `${name}`); }
     [Symbol.iterator]() { return items(this).values(); }
   }
 
-  bindings.nodeList = (handles) => fill(Object.create(NodeList.prototype), handles);
-  bindings.htmlCollection = (handles) => fill(Object.create(HTMLCollection.prototype), handles);
+  bindings.nodeList = (handles) => collection(NodeList.prototype, handles.map(bindings.wrap), false);
+  bindings.htmlCollection = (handles) =>
+    collection(HTMLCollection.prototype, handles.map(bindings.wrap), true);
   bindings.expose("NodeList", NodeList);
   bindings.expose("HTMLCollection", HTMLCollection);
 })

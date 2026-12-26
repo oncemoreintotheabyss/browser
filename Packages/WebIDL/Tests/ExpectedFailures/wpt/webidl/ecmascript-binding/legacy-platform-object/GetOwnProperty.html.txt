@@ -1,2 +1,1 @@
-[[GetOwnProperty]] with getters and no setters
 [[GetOwnProperty]] with indexed property getters and setters

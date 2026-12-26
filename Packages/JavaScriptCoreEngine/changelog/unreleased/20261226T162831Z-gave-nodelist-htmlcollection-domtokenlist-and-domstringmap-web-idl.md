@@ -1,0 +1,1 @@
+- Gave NodeList, HTMLCollection, DOMTokenList, and DOMStringMap Web IDL's legacy platform object internal methods, and HTMLCollection its named properties.

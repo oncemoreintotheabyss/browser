@@ -1,0 +1,1 @@
+- Added a range's contents algorithms: clone, extract, delete, insert a node, and surround.

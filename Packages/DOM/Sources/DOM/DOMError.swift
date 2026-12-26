@@ -10,6 +10,11 @@ public enum DOMError: Error, Hashable, Sendable {
   case inUseAttribute
   /// A string contains characters that are not allowed there.
   case invalidCharacter
+  /// The node is of a kind the operation does not take.
+  case invalidNodeType
+  /// The objects are not in a state the operation can work on: a range that
+  /// partially contains a node other than text, say.
+  case invalidState
   /// A name and a namespace do not go together.
   case namespace
   /// The node named is not where the operation needs it to be.
@@ -26,6 +31,8 @@ public enum DOMError: Error, Hashable, Sendable {
     case .indexSize: "IndexSizeError"
     case .inUseAttribute: "InUseAttributeError"
     case .invalidCharacter: "InvalidCharacterError"
+    case .invalidNodeType: "InvalidNodeTypeError"
+    case .invalidState: "InvalidStateError"
     case .namespace: "NamespaceError"
     case .notFound: "NotFoundError"
     case .notSupported: "NotSupportedError"

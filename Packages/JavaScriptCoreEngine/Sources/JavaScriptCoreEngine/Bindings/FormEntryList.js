@@ -23,6 +23,9 @@
     return inputTypes.includes(type) ? type : "text";
   }
 
+  // https://html.spec.whatwg.org/multipage/input.html#radio-button-state-(type=radio)
+  bindings.isRadioButton = (handle) => isHTML(handle, "input") && inputType(handle) === "radio";
+
   // https://html.spec.whatwg.org/multipage/forms.html#concept-submit-button
   bindings.isSubmitButton = function (handle) {
     if (isHTML(handle, "button")) {
@@ -51,6 +54,25 @@
     }
     return null;
   };
+
+  // https://html.spec.whatwg.org/multipage/forms.html#category-listed
+  const isListed = (handle) =>
+    isHTML(handle, "button", "fieldset", "input", "object", "output", "select", "textarea");
+
+  // The listed elements whose form owner is `form`, in tree order, but image buttons: what
+  // the form's `elements` holds, and its indexed properties.
+  // https://html.spec.whatwg.org/multipage/forms.html#dom-form-elements
+  bindings.formControls = (form) => native.getElementsByTagName(rootOf(form), "*").filter((handle) =>
+    isListed(handle) && !(isHTML(handle, "input") && inputType(handle) === "image")
+    && bindings.formOwner(handle) === form);
+
+  // The `img` elements whose form owner is `form`: those whose nearest `form` ancestor it is,
+  // since an `img` has no `form` attribute.
+  bindings.formImages = (form) => native.getElementsByTagName(form, "img").filter((handle) => {
+    let parent = native.parent(handle);
+    while (parent !== null && !isHTML(parent, "form")) parent = native.parent(parent);
+    return isHTML(handle, "img") && parent === form;
+  });
 
   // https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#concept-fe-disabled
   bindings.isDisabledFormControl = (handle) =>

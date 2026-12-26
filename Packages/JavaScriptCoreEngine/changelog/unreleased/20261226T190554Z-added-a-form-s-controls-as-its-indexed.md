@@ -1,0 +1,1 @@
+- Added a form's controls as its indexed and named properties, with [LegacyOverrideBuiltIns] and the past names map, its elements as a live HTMLFormControlsCollection with RadioNodeList, and its reflected attributes.

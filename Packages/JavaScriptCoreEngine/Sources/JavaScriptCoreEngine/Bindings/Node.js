@@ -24,11 +24,17 @@
     return bindings.makeWrapper(constructor.prototype, handle);
   };
 
+  // For the prototype of an interface whose objects are legacy platform objects, such as
+  // HTMLFormElement, the function that makes a wrapper's proxy from its target and handle.
+  bindings.legacyWrappers = new Map();
+
   // A new wrapper with `prototype` for the node with this handle, which has none yet: how a
   // constructor such as `new Text()` makes its node's wrapper, with the prototype of whatever
   // class it was called through.
   bindings.makeWrapper = function (prototype, handle) {
-    const wrapper = Object.create(prototype);
+    const target = Object.create(prototype);
+    const legacyWrapper = bindings.legacyWrappers.get(prototype);
+    const wrapper = legacyWrapper === undefined ? target : legacyWrapper(target, handle);
     handles.set(wrapper, handle);
     wrappers.set(handle, wrapper);
     return wrapper;

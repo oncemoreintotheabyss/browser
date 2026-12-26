@@ -29,6 +29,7 @@ public enum ComponentSpecifiedSerialization {
     }
     if let whole = wholeValue(of: name, components) { return [whole] }
     switch name {
+    case "background": return BackgroundSpecifiedShorthand.longhandValues(of: components)
     case "border-radius": return BorderRadiusSpecifiedSerialization.longhandValues(components)
     case "text-decoration": return TextDecorationSpecifiedSerialization.longhandValues(components)
     case "vertical-align": return VerticalAlignSpecifiedSerialization.longhandValues(of: components)

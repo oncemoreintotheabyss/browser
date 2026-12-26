@@ -69,7 +69,7 @@ enum BackgroundSpecifiedSerialization {
   }
 
   /// A list's items, split at the commas outside parentheses.
-  private static func topLevelLayers(_ text: String) -> [String] {
+  static func topLevelLayers(_ text: String) -> [String] {
     var layers: [String] = []
     var current = ""
     var depth = 0
@@ -94,7 +94,7 @@ enum BackgroundSpecifiedSerialization {
   }
 
   /// The horizontal parts, then the vertical parts, of one layer's position.
-  private static func positionGroups(_ parts: [String]) -> [[String]] {
+  static func positionGroups(_ parts: [String]) -> [[String]] {
     var groups: [[String]] = []
     for part in parts {
       if isKeyword(part) || parts.count < 3 {
@@ -111,12 +111,12 @@ enum BackgroundSpecifiedSerialization {
     return groups
   }
 
-  private static func size(_ parts: [String]) -> String {
+  static func size(_ parts: [String]) -> String {
     if parts.count == 2 { return parts[0] == "auto" && parts[1] == "auto" ? "auto" : join(parts) }
     return ["auto", "contain", "cover"].contains(parts[0]) ? parts[0] : "\(parts[0]) auto"
   }
 
-  private static func repeatStyle(_ parts: [String]) -> String {
+  static func repeatStyle(_ parts: [String]) -> String {
     guard parts.count == 2 else { return parts[0] }
     switch (parts[0], parts[1]) {
     case ("repeat", "no-repeat"): return "repeat-x"

@@ -148,6 +148,39 @@ struct ComponentSpecifiedSerializationTests {
         == "last middle 1em")
   }
 
+  @Test func backgroundSetsEachLayersPartsAndTheFinalColor() {
+    #expect(
+      serialized("background: url(a.png) top left / 10px no-repeat, Red content-box")
+        == [
+          "red", #"url("a.png"), none"#, "left, 0%", "top, 0%", "10px auto, auto",
+          "no-repeat, repeat", "scroll, scroll", "padding-box, content-box",
+          "border-box, content-box",
+        ])
+  }
+
+  @Test func backgroundIsWrittenFromItsLonghandsWithoutInitialParts() {
+    let names = [
+      "background-color", "background-image", "background-position-x",
+      "background-position-y", "background-size", "background-repeat",
+      "background-attachment", "background-origin", "background-clip",
+    ]
+    func shorthand(_ values: [String]) -> String? {
+      SpecifiedValueSerialization.shorthandValue(
+        of: "background", longhands: Dictionary(uniqueKeysWithValues: zip(names, values)))
+    }
+    let initial = [
+      "transparent", "none", "0%", "0%", "auto", "repeat", "scroll", "padding-box", "border-box",
+    ]
+    #expect(shorthand(initial) == "none")
+    var sized = initial
+    sized[4] = "contain"
+    #expect(shorthand(sized) == "0% 0% / contain")
+    var edge = initial
+    edge[2] = "right 10px"
+    edge[0] = "white"
+    #expect(shorthand(edge) == "right 10px top 0% white")
+  }
+
   @Test func aValueWithAFunctionThisCannotWriteHasNoSerialization() {
     #expect(serialized("width: fit-content(10%)") == nil)
   }

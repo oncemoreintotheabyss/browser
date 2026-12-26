@@ -79,6 +79,69 @@
     });
   }
 
+  const {
+    setHTMLUnsafeOptions, parserOptionsArgument, makeParserOptions, parserOptionsOf, defaultParserOptionsCallback
+  } = bindings.trustedTypes;
+
+  // A parser options mismatch: reported, and a TypeError unless the policy only reports.
+  function parserOptionsMismatch(sink, input) {
+    const check = native.trustedTypesSinkTypeMismatch(sink, "");
+    bindings.reportViolations(check.violations);
+    if (check.blocked) throw new TypeError(`${sink} requires TrustedHTMLParserOptions`);
+    return input;
+  }
+
+  // Whether SetHTMLUnsafeOptions need vetting: they run scripts or give a sanitizer that is
+  // not an empty SanitizerConfig.
+  // https://w3c.github.io/trusted-types/dist/spec/#needs-vetting
+  function needsVetting(options) {
+    if (options.runScripts === true) return true;
+    const sanitizer = options.sanitizer;
+    if (sanitizer === undefined) return false;
+    const isEmptyConfig = typeof sanitizer === "object" && sanitizer !== null &&
+      !(sanitizer instanceof (bindings.interfaces.Sanitizer ?? class {})) &&
+      Object.keys(sanitizer).length === 0;
+    return !isEmptyConfig;
+  }
+
+  // Get Trusted Type compliant parser options: a TrustedHTMLParserOptions as it is, and
+  // otherwise, when trusted types are required, the default policy's createParserOptions
+  // vets the options; options that need vetting without it are a mismatch.
+  // https://w3c.github.io/trusted-types/dist/spec/#get-trusted-type-compliant-parser-options
+  function compliantParserOptions(input, sink) {
+    if (parserOptionsOf(input) !== undefined) return input;
+    if (!native.trustedTypesRequired(true)) return input;
+    const options = setHTMLUnsafeOptions(input);
+    const callback = defaultParserOptionsCallback();
+    if (callback === undefined) return needsVetting(options) ? parserOptionsMismatch(sink, input) : input;
+    const value = callback.call(undefined, parserOptionsArgument(options), "TrustedHTMLParserOptions", sink);
+    if (value === null || value === undefined) return parserOptionsMismatch(sink, input);
+    return makeParserOptions(value);
+  }
+
+  // Wraps the HTML parsing method `name` on `target`, whose markup and options are checked
+  // together: get Trusted Type compliant input. Options a policy made let any string through.
+  // https://w3c.github.io/trusted-types/dist/spec/#get-trusted-type-compliant-input-algorithm
+  function wrapParsingMethod(target, name, sink) {
+    const original = target[name];
+    if (typeof original !== "function") return;
+    const wrapper = {
+      [name](...args) {
+        if (checked || args.length < 1) return alreadyChecked(() => Reflect.apply(original, this, args));
+        const options = compliantParserOptions(args[1], sink);
+        const html = parserOptionsOf(options) !== undefined
+          ? (isTrusted(args[0], "TrustedHTML") ? dataOf(args[0]) : `${args[0]}`)
+          : compliantString("TrustedHTML", args[0], sink);
+        return alreadyChecked(() => Reflect.apply(original, this, [html, options]));
+      },
+    }[name];
+    Object.defineProperty(wrapper, "length", { value: original.length });
+    Object.defineProperty(target, name, {
+      ...Object.getOwnPropertyDescriptor(target, name),
+      value: wrapper,
+    });
+  }
+
   const { Element, Node, Attr, DOMParser, HTMLIFrameElement, HTMLScriptElement } = bindings.interfaces;
   const nullIsEmpty = (value) => (value === null ? "" : String(value));
   const isHTMLScript = (object) => object instanceof HTMLScriptElement;
@@ -86,14 +149,13 @@
   wrapSetter(Element.prototype, "innerHTML", "TrustedHTML", "Element innerHTML", { stringify: nullIsEmpty });
   wrapMethod(Element.prototype, "insertAdjacentHTML", 1, "TrustedHTML", "Element insertAdjacentHTML");
   wrapMethod(DOMParser.prototype, "parseFromString", 0, "TrustedHTML", "DOMParser parseFromString");
-  // Their options are not checked yet: a TrustedHTMLParserOptions is not built.
-  wrapMethod(Element.prototype, "setHTMLUnsafe", 0, "TrustedHTML", "Element setHTMLUnsafe");
-  wrapMethod(bindings.interfaces.Document, "parseHTMLUnsafe", 0, "TrustedHTML", "Document parseHTMLUnsafe");
-  wrapMethod(Element.prototype, "appendHTMLUnsafe", 0, "TrustedHTML", "Element appendHTMLUnsafe");
-  wrapMethod(Element.prototype, "prependHTMLUnsafe", 0, "TrustedHTML", "Element prependHTMLUnsafe");
+  wrapParsingMethod(Element.prototype, "setHTMLUnsafe", "Element setHTMLUnsafe");
+  wrapParsingMethod(bindings.interfaces.Document, "parseHTMLUnsafe", "Document parseHTMLUnsafe");
+  wrapParsingMethod(Element.prototype, "appendHTMLUnsafe", "Element appendHTMLUnsafe");
+  wrapParsingMethod(Element.prototype, "prependHTMLUnsafe", "Element prependHTMLUnsafe");
   for (const name of ["beforeHTMLUnsafe", "afterHTMLUnsafe", "replaceWithHTMLUnsafe"]) {
-    wrapMethod(Element.prototype, name, 0, "TrustedHTML", `Node ${name}`);
-    wrapMethod(bindings.interfaces.CharacterData.prototype, name, 0, "TrustedHTML", `Node ${name}`);
+    wrapParsingMethod(Element.prototype, name, `Node ${name}`);
+    wrapParsingMethod(bindings.interfaces.CharacterData.prototype, name, `Node ${name}`);
   }
   wrapSetter(HTMLIFrameElement.prototype, "srcdoc", "TrustedHTML", "HTMLIFrameElement srcdoc");
   wrapSetter(HTMLScriptElement.prototype, "src", "TrustedScriptURL", "HTMLScriptElement src", {

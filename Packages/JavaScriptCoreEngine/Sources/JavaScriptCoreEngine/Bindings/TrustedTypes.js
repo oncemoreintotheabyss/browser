@@ -69,6 +69,63 @@
     TrustedHTML: "createHTML", TrustedScript: "createScript", TrustedScriptURL: "createScriptURL"
   };
 
+  const isObject = (value) =>
+    (typeof value === "object" && value !== null) || typeof value === "function";
+
+  // Each TrustedHTMLParserOptions' runScripts and sanitizer, a Sanitizer or null, fixed when
+  // it is made.
+  // https://w3c.github.io/trusted-types/dist/spec/#trusted-html-parser-options
+  const parserOptions = new WeakMap();
+
+  class TrustedHTMLParserOptions {
+    constructor() { bindings.illegalConstructor(); }
+  }
+
+  // A SetHTMLUnsafeOptions dictionary, its members read in order; a value that is not an
+  // object (other than null and undefined, the empty dictionary) throws.
+  // https://webidl.spec.whatwg.org/#js-dictionary
+  function setHTMLUnsafeOptions(value) {
+    if (value === undefined || value === null) return {};
+    if (!isObject(value)) throw new TypeError("The parser options are not a dictionary");
+    const options = {};
+    const runScripts = value.runScripts;
+    if (runScripts !== undefined) options.runScripts = Boolean(runScripts);
+    const sanitizer = value.sanitizer;
+    if (sanitizer !== undefined) options.sanitizer = sanitizer;
+    return options;
+  }
+
+  // Get a sanitizer from dictionary: a new Sanitizer configured as the options' `sanitizer`
+  // member, a copy when it is a Sanitizer, or null when there is none.
+  // https://w3c.github.io/trusted-types/dist/spec/#get-a-sanitizer-from-dictionary
+  function sanitizerFrom(options) {
+    const given = options.sanitizer;
+    if (given === undefined || given === null) return null;
+    const { Sanitizer } = bindings.interfaces;
+    if (Sanitizer === undefined) throw new TypeError("Sanitizers are not supported");
+    return new Sanitizer(given instanceof Sanitizer ? given.get() : given);
+  }
+
+  // Create a parser options callback argument: the options' runScripts and a copy of their
+  // sanitizer, so the callback cannot change what it was given.
+  // https://w3c.github.io/trusted-types/dist/spec/#create-a-parser-options-callback-argument
+  function parserOptionsArgument(options) {
+    const argument = { runScripts: options.runScripts ?? false };
+    const sanitizer = sanitizerFrom(options);
+    if (sanitizer !== null) argument.sanitizer = sanitizer;
+    return argument;
+  }
+
+  // A new TrustedHTMLParserOptions from the SetHTMLUnsafeOptions a callback gave.
+  function makeParserOptions(value) {
+    const options = setHTMLUnsafeOptions(value);
+    const object = Object.create(TrustedHTMLParserOptions.prototype);
+    parserOptions.set(object, {
+      runScripts: options.runScripts ?? false, sanitizer: sanitizerFrom(options)
+    });
+    return object;
+  }
+
   // Each policy's name and options.
   const policies = new WeakMap();
   const policyOf = (object) => {
@@ -83,7 +140,7 @@
       throw new TypeError("The policy options are not an object");
     }
     const converted = {};
-    for (const name of ["createHTML", "createScript", "createScriptURL"]) {
+    for (const name of ["createHTML", "createParserOptions", "createScript", "createScriptURL"]) {
       const callback = options?.[name];
       if (callback === undefined) continue;
       if (typeof callback !== "function") throw new TypeError(`${name} is not a function`);
@@ -109,6 +166,20 @@
     createScript(input, ...args) { return createTrusted(this, "TrustedScript", String(input), args); }
     createScriptURL(input, ...args) {
       return createTrusted(this, "TrustedScriptURL", String(input), args);
+    }
+
+    // Create a trusted type for "TrustedHTMLParserOptions": the callback's options, which it
+    // must give.
+    // https://w3c.github.io/trusted-types/dist/spec/#dom-trustedtypepolicy-createparseroptions
+    createParserOptions(options = {}, ...args) {
+      const callback = policyOf(this).options.createParserOptions;
+      const argument = parserOptionsArgument(setHTMLUnsafeOptions(options));
+      if (callback === undefined) throw new TypeError("The policy has no createParserOptions");
+      const value = callback.call(undefined, argument, ...args);
+      if (value === null || value === undefined) {
+        throw new TypeError("createParserOptions gave no options");
+      }
+      return makeParserOptions(value);
     }
   }
 
@@ -200,7 +271,8 @@
     }
   }
 
-  for (const [name, constructor] of Object.entries({ ...classes, TrustedTypePolicy, TrustedTypePolicyFactory })) {
+  const exposed = { ...classes, TrustedHTMLParserOptions, TrustedTypePolicy, TrustedTypePolicyFactory };
+  for (const [name, constructor] of Object.entries(exposed)) {
     Object.defineProperty(constructor.prototype, Symbol.toStringTag, { value: name, configurable: true });
     bindings.expose(name, constructor);
   }
@@ -221,6 +293,16 @@
     isTrusted,
     dataOf,
     attributeType,
+    setHTMLUnsafeOptions,
+    parserOptionsArgument,
+    makeParserOptions,
+    // A TrustedHTMLParserOptions' runScripts and sanitizer, or undefined for anything else.
+    parserOptionsOf: (object) => parserOptions.get(object),
+    // The default policy's createParserOptions, or undefined.
+    defaultParserOptionsCallback() {
+      const policy = factoryOf(factory).defaultPolicy;
+      return policy === null ? undefined : policyOf(policy).options.createParserOptions;
+    },
     // Process value with a default policy: the default policy's value for `input`, or null
     // when there is no default policy, it has no callback for `type`, or the callback gives
     // null or undefined. The callback gets `type` and `sink` after the input.

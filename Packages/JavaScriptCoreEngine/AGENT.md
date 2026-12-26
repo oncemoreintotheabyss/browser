@@ -57,7 +57,9 @@ Each violation is a `securitypolicyviolation` event at the document, a `Security
 Without the seam, every policy name is allowed and no sink requires a trusted type.
 `Sanitizer` when the host has `HTMLSanitizing` (#2676): each one keeps the page's `ScriptSanitizer`, which runs the configuration's algorithms; the bindings convert the `SanitizerConfig` dictionaries and unions and put `get()`'s members in Web IDL's order.
 `Element.setHTML()` and `Document.parseHTML()` when the host has `HTMLSanitizing`, and `setHTMLUnsafe()` and `Document.parseHTMLUnsafe()` always (#2677): `Sanitizer.js` gets the sanitizer configuration from the options, `HTMLParsingMethods.js` defines the methods, and the HTML parser sanitizes with the `HTMLSanitizerConfiguration` the host's `parserConfiguration(_:safe:)` gives.
-`setHTML()` on a script element does nothing; `setHTMLUnsafe()` passes its Trusted Types sink check without checking its options.
+`setHTML()` on a script element does nothing.
+`TrustedHTMLParserOptions` and a policy's `createParserOptions()` (#3224): the unsafe methods' sink checks get Trusted Type compliant input, their options vetted by the default policy's `createParserOptions` before the markup by its `createHTML`, and options a policy made let any string through.
+An unsafe method's `runScripts`, from its options or its `TrustedHTMLParserOptions`, leaves the fragment's scripts unstarted, so they run once inserted.
 Element's `appendHTML()` and `prependHTML()`, and `beforeHTML()`, `afterHTML()`, and `replaceWithHTML()` on elements and character data, with their unsafe forms (#3223), parse into a shallow copy of the parser context element, as `insertAdjacentHTML()` does, and insert the result; there is no `ShadowRoot`, so its forms are missing, and the streaming forms are not done.
 `eval()` and `Function()` are not checked: JavaScriptCore gives the bindings no hook for string compilation.
 `fromLiteral()` takes any frozen array with a frozen `raw` as a template strings array, since a script cannot tell a literal's from one made by hand.

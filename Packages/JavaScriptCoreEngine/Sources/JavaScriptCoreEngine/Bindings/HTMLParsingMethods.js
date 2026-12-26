@@ -3,7 +3,8 @@
 // parseHTML() and parseHTMLUnsafe(), which parse with the HTML parser and, given a sanitizer
 // (and always, for the safe ones), sanitize as they parse. The safe methods need the page's
 // sanitizer configurations (Sanitizer.js); the unsafe ones parse without a sanitizer when the
-// page has none. Scripts the markup holds never run (`runScripts` is not read yet).
+// page has none. The markup's scripts run once inserted only when an unsafe method's options
+// say `runScripts`, or the TrustedHTMLParserOptions it is given do.
 // https://html.spec.whatwg.org/#html-parsing-and-insertion-methods
 (function (native, bindings) {
   "use strict";
@@ -26,7 +27,9 @@
 
   // The parser sanitizer configuration the options give, or null; with no sanitizers on the
   // page, an unsafe method given none parses as it is, and any other call throws.
-  function sanitizerFor(options, safe) {
+  function sanitizerFor(givenOptions, safe) {
+    const trusted = bindings.trustedTypes?.parserOptionsOf(givenOptions);
+    const options = trusted === undefined ? givenOptions : { sanitizer: trusted.sanitizer ?? undefined };
     if (parserSanitizer !== undefined) return parserSanitizer(options, safe);
     if (options !== undefined && options !== null && typeof options !== "object" && typeof options !== "function") {
       throw new TypeError("Not a dictionary");
@@ -35,6 +38,15 @@
       throw new TypeError("Sanitizers are not supported");
     }
     return null;
+  }
+
+  // Whether the options run the markup's scripts once they are inserted: never for a safe
+  // method, and as a TrustedHTMLParserOptions or the dictionary's `runScripts` says for an
+  // unsafe one. The options are already known to be a dictionary.
+  function runScriptsFor(options, safe) {
+    if (safe || options === undefined || options === null) return false;
+    const trusted = bindings.trustedTypes?.parserOptionsOf(options);
+    return trusted === undefined ? Boolean(options.runScripts) : trusted.runScripts;
   }
 
   // Whether `element` is an HTML or SVG script, which a safe method leaves alone.
@@ -59,7 +71,8 @@
     const element = bindings.handle(this);
     needs(arguments, "setHTMLUnsafe");
     const markup = `${html}`;
-    native.setHTML(element, markup, sanitizerFor(options, false));
+    const sanitizer = sanitizerFor(options, false);
+    native.setHTML(element, markup, sanitizer, runScriptsFor(options, false));
   });
 
   function hierarchyRequestError(message) {
@@ -104,7 +117,7 @@
     if (safe && isScript(context)) return null;
     const sanitizer = sanitizerFor(options, safe);
     const copy = context.cloneNode(false);
-    native.setHTML(bindings.handle(copy), markup, sanitizer);
+    native.setHTML(bindings.handle(copy), markup, sanitizer, runScriptsFor(options, safe));
     const parsed = insertionTarget(copy);
     const fragment = context.ownerDocument.createDocumentFragment();
     while (parsed.firstChild !== null) fragment.appendChild(parsed.firstChild);

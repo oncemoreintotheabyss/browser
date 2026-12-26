@@ -1,9 +1,3 @@
-Element.createContextualFragment: createParserOptions can inject a sanitizer
-Element.createContextualFragment: createParserOptions can inject a sanitizer config
-Element.createContextualFragment: createParserOptions receives correct type and sink name
-Element.createContextualFragment: exception in createParserOptions is rethrown and prevents createHTML
-Element: createContextualFragment runs scripts by default
-Element: createContextualFragment with createParserOptions(runScripts=false) does not run scripts
 ShadowRoot.appendHTMLUnsafe: createParserOptions can inject a sanitizer
 ShadowRoot.appendHTMLUnsafe: createParserOptions can inject a sanitizer config
 ShadowRoot.appendHTMLUnsafe: createParserOptions can override a sanitizer config

@@ -109,14 +109,17 @@
   // vets the options; options that need vetting without it are a mismatch. A method whose
   // options have no `runScripts` (Document's parseHTMLUnsafe()) ignores it.
   // https://w3c.github.io/trusted-types/dist/spec/#get-trusted-type-compliant-parser-options
-  function compliantParserOptions(input, sink, hasRunScripts = true) {
+  function compliantParserOptions(input, sink, { defaults = {}, hasRunScripts = true } = {}) {
     if (parserOptionsOf(input) !== undefined) return input;
     if (!native.trustedTypesRequired(true)) return input;
     const options = setHTMLUnsafeOptions(input);
     if (!hasRunScripts) delete options.runScripts;
     const callback = defaultParserOptionsCallback();
     if (callback === undefined) return needsVetting(options) ? parserOptionsMismatch(sink, input) : input;
-    const value = callback.call(undefined, parserOptionsArgument(options), "TrustedHTMLParserOptions", sink);
+    // The sink's own defaults, such as createContextualFragment()'s runScripts, are not the
+    // author's, so they need no vetting, but the policy sees them.
+    const argument = parserOptionsArgument({ ...defaults, ...options });
+    const value = callback.call(undefined, argument, "TrustedHTMLParserOptions", sink);
     if (value === null || value === undefined) return parserOptionsMismatch(sink, input);
     return makeParserOptions(value);
   }
@@ -130,7 +133,7 @@
     const wrapper = {
       [name](...args) {
         if (checked || args.length < 1) return alreadyChecked(() => Reflect.apply(original, this, args));
-        const options = compliantParserOptions(args[1], sink, hasRunScripts);
+        const options = compliantParserOptions(args[1], sink, { hasRunScripts });
         const html = parserOptionsOf(options) !== undefined
           ? (isTrusted(args[0], "TrustedHTML") ? dataOf(args[0]) : `${args[0]}`)
           : compliantString("TrustedHTML", args[0], sink);
@@ -161,9 +164,9 @@
   // the default policy's parser options, with the markup as it is, when it gives some, and
   // otherwise the compliant string.
   // https://w3c.github.io/trusted-types/dist/spec/#get-trusted-type-compliant-input-algorithm
-  function legacyCompliantInput(document, input, sink, stringify) {
+  function legacyCompliantInput(document, input, sink, stringify, defaults = {}) {
     if (document !== null && document.contentType === "text/html") {
-      const options = compliantParserOptions(undefined, sink);
+      const options = compliantParserOptions(undefined, sink, { defaults });
       if (parserOptionsOf(options) !== undefined) {
         return { html: isTrusted(input, "TrustedHTML") ? dataOf(input) : stringify(input), options };
       }
@@ -211,7 +214,8 @@
         return alreadyChecked(() => Reflect.apply(originalCreateContextualFragment, this, arguments));
       }
       const document = bindings.rangeDocument(this);
-      const input = legacyCompliantInput(document, string, "Range createContextualFragment", String);
+      const input = legacyCompliantInput(
+        document, string, "Range createContextualFragment", String, { runScripts: true });
       if (input.options === undefined) {
         return alreadyChecked(() => Reflect.apply(originalCreateContextualFragment, this, [input.html]));
       }

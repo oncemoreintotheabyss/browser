@@ -44,7 +44,16 @@ console.log(clone.collapsed, clone.startContainer === a, range.startOffset);
 const fixed = new StaticRange({ startContainer: a, startOffset: 0, endContainer: b, endOffset: 1 });
 console.log(String(fixed), fixed.startContainer === a, fixed.endOffset, fixed.collapsed);
 
+const insertion = document.createRange();
+insertion.setStart(a.firstChild, 2);
+insertion.insertNode(document.createElement("u"));
+console.log(a.innerHTML, insertion.endContainer === a, insertion.endOffset, insertion.collapsed);
+
+const inComment = document.createRange();
+inComment.setStart(a.appendChild(document.createComment("c")), 0);
+
 console.log(
+  errorName(() => inComment.insertNode(document.createElement("u"))),
   errorName(() => range.setStart(a, 9)),
   errorName(() => range.selectNode(document)),
   errorName(() => range.compareBoundaryPoints(9, other)),

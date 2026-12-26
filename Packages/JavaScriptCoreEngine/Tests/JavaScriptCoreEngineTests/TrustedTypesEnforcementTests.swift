@@ -53,7 +53,7 @@ import Testing
         "<u>10</u><b>7</b>",
         "TrustedHTMLParserOptions Element outerHTML false undefined",
         "NoModificationAllowedError",
-        "TrustedHTMLParserOptions Range createContextualFragment false undefined",
+        "TrustedHTMLParserOptions Range createContextualFragment true undefined",
         "1",
       ])
     #expect(scripts.preparations.count == 1)

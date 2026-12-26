@@ -16,8 +16,9 @@ import Testing
         "-1 0 true false true",
         "true true 1",
         "[object StaticRange] true 1 false",
-        "IndexSizeError InvalidNodeTypeError NotSupportedError WrongDocumentError"
-          + " InvalidNodeTypeError",
+        "on<u></u>e <b>two</b> three true 2 false",
+        "HierarchyRequestError IndexSizeError InvalidNodeTypeError NotSupportedError"
+          + " WrongDocumentError InvalidNodeTypeError",
       ]
     )
   }

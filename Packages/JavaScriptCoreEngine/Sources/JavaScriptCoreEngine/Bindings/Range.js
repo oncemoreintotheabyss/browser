@@ -1,7 +1,8 @@
 // AbstractRange, StaticRange, Range, document.createRange(), and Range's
 // createContextualFragment(). The boundary points are compared, and a range's string made, by
 // the DOM's own algorithms. A Range is not live yet: the mutation algorithms do not update it
-// (the DOM's #2698), and the methods that change the tree's contents are not bound.
+// (the DOM's #2698), and of the methods that change the tree's contents only insertNode() is
+// bound.
 // https://dom.spec.whatwg.org/#interface-abstractrange
 // https://dom.spec.whatwg.org/#interface-range
 (function (native, bindings) {
@@ -229,6 +230,33 @@
       const offset = index(node);
       return position(parent, offset, found.endContainer, found.endOffset) === "before" &&
         position(parent, offset + 1, found.startContainer, found.startOffset) === "after";
+    }
+
+    // https://dom.spec.whatwg.org/#concept-range-insert
+    insertNode(node) {
+      aNode(node, "insertNode");
+      const found = state(this);
+      const start = found.startContainer;
+      const isText = start.nodeType === Node.TEXT_NODE;
+      if (start.nodeType === Node.PROCESSING_INSTRUCTION_NODE || start.nodeType === Node.COMMENT_NODE ||
+          (isText && start.parentNode === null) || start === node) {
+        throw exception("HierarchyRequestError", "The node cannot be inserted at the range's start");
+      }
+      let reference = isText ? start : start.childNodes[found.startOffset] ?? null;
+      const parent = reference === null ? start : reference.parentNode;
+      // The pre-insertion validity check is insertBefore()'s, after a text start is split:
+      // the DOM does not offer it on its own.
+      if (isText) reference = start.splitText(found.startOffset);
+      if (node === reference) reference = reference.nextSibling;
+      node.parentNode?.removeChild(node);
+      let newOffset = reference === null ? length(parent) : index(reference);
+      newOffset += node.nodeType === Node.DOCUMENT_FRAGMENT_NODE ? length(node) : 1;
+      const wasCollapsed = found.startContainer === found.endContainer && found.startOffset === found.endOffset;
+      parent.insertBefore(node, reference);
+      if (wasCollapsed) {
+        found.endContainer = parent;
+        found.endOffset = newOffset;
+      }
     }
 
     cloneRange() {

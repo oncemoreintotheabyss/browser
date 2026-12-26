@@ -96,6 +96,8 @@ What exists:
   `string(of:)` and `property(_:of:)` are ToString and GetValue for embedders.
 - Host functions: `HostFunction` is `(inout JSRuntime, HostCall) throws(JSThrow) -> JSValue`.
   `defineFunction(_:length:on:realm:_:)`, `defineProperty(_:_:on:)`, `makePlainObject(realm:)`, `globalObject(realm:)`, `argument(_:_:)`, `arguments(_:)`, and `makeError(_:_:)` (a `JSThrow` holding a new error object of an `ErrorKind`).
+- Realms: `addRealm()` makes one with its own intrinsics and global object.
+  A host defines the global as InitializeHostDefinedRealm allows: `setGlobalPrototype(_:realm:)` gives the global object a prototype chain the host made (a Window's), and `setGlobalThisValue(_:realm:)` makes another object [[GlobalThisValue]] (a WindowProxy), the `this` of scripts and of sloppy functions called without one, and `globalThis`.
 - `detachArrayBuffer(_:)` is DetachArrayBuffer, for an embedder transferring a buffer and for test262's `$262.detachArrayBuffer`.
 - `callFunction(_:this:arguments:)` and `constructFunction(_:arguments:newTarget:)` are Call and Construct from Swift.
 - `timeZone` is Date's local time zone, `TimeZone.current` unless the embedder sets another.

@@ -180,8 +180,8 @@ public struct JSRuntime: ~Copyable {
   {
     let active = frames.last.map { codes[$0.codeID].referrer } ?? ""
     let codeID = load(code, realm: UInt32(realm), referrer: referrer ?? active)
-    let global = JSValue.object(realms[realm].globalObject)
-    // A Script's `this` is the global object, already bound: it is strict
+    let global = JSValue.object(realms[realm].globalThisValue)
+    // A Script's `this` is the global `this`, already bound: it is strict
     // as far as OrdinaryCallBindThis is concerned.
     let script = FunctionSlots(code: UInt32(codeID), realm: UInt32(realm), flags: [.strict])
     return try callCode(

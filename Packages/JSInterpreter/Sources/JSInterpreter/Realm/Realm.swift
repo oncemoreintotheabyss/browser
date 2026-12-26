@@ -31,6 +31,15 @@ struct Realm {
   var lexicals: JSObject
   /// The intrinsics the built-ins' installers make, rather than CreateRealm.
   var intrinsics: [Intrinsic: JSObject] = [:]
+  /// The object the host made the global `this` (a WindowProxy), if it is
+  /// not the global object.
+  var hostGlobalThisValue: JSObject?
+
+  /// [[GlobalThisValue]]: the `this` of the realm's scripts and of sloppy
+  /// functions called with none.
+  var globalThisValue: JSObject {
+    hostGlobalThisValue ?? globalObject
+  }
 
   /// An intrinsic an installer made; %Object.prototype% until it has.
   subscript(intrinsic: Intrinsic) -> JSObject {

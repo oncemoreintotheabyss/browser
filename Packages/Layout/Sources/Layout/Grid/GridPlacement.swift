@@ -25,10 +25,10 @@ struct GridPlacement {
     let isColumnFlow = [.column, .columnDense].contains(container.gridAutoFlow)
     let isDense = [.rowDense, .columnDense].contains(container.gridAutoFlow)
     // Placed on a "major" axis (rows for row flow) and a "minor" one.
-    let explicitMajor =
-      isColumnFlow ? container.gridTemplateColumns.count : container.gridTemplateRows.count
-    let explicitMinor =
-      isColumnFlow ? container.gridTemplateRows.count : container.gridTemplateColumns.count
+    let explicitColumns = container.gridTemplateColumns.explicitSizes.count
+    let explicitRows = container.gridTemplateRows.explicitSizes.count
+    let explicitMajor = isColumnFlow ? explicitColumns : explicitRows
+    let explicitMinor = isColumnFlow ? explicitRows : explicitColumns
     let spans = items.map { item -> (major: Span, minor: Span) in
       let style = item.style
       let rows = Span(

@@ -140,6 +140,7 @@ enum PropertyRegistry {
     "grid-row-end": GridProperties.gridRowEnd,
     "grid-row-gap": FlexProperties.rowGap,
     "grid-row-start": GridProperties.gridRowStart,
+    "grid-template-areas": GridProperties.gridTemplateAreas,
     "grid-template-columns": GridProperties.gridTemplateColumns,
     "grid-template-rows": GridProperties.gridTemplateRows,
     "height": SizeProperties.height,

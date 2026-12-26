@@ -1,8 +1,8 @@
 import StyleOutput
 
 /// The grid properties of CSS Grid Layout 2 (sections 7 and 8) and the
-/// justification ones of CSS Box Alignment 3, section 6. Named lines and
-/// areas, `auto-fill`, `auto-fit`, and `subgrid` are not covered yet.
+/// justification ones of CSS Box Alignment 3, section 6. `subgrid` and
+/// `masonry` are not covered yet.
 enum GridProperties {
   static let gridAutoColumns = PropertyDefinition.longhand(
     .gridAutoColumns, GridTrackGrammar.autoTracks)
@@ -31,10 +31,12 @@ enum GridProperties {
   static let gridColumnStart = PropertyDefinition.longhand(.gridColumnStart, line)
   static let gridRowEnd = PropertyDefinition.longhand(.gridRowEnd, line)
   static let gridRowStart = PropertyDefinition.longhand(.gridRowStart, line)
+  static let gridTemplateAreas = PropertyDefinition.longhand(
+    .gridTemplateAreas, GridTemplateAreasGrammar.value)
   static let gridTemplateColumns = PropertyDefinition.longhand(
-    .gridTemplateColumns, GridTrackGrammar.template)
+    .gridTemplateColumns, GridTrackListGrammar.template)
   static let gridTemplateRows = PropertyDefinition.longhand(
-    .gridTemplateRows, GridTrackGrammar.template)
+    .gridTemplateRows, GridTrackListGrammar.template)
 
   static let justifyItems = PropertyDefinition.longhand(
     .justifyItems, AlignmentGrammar.justifyItems)
@@ -80,7 +82,7 @@ enum GridProperties {
 
   /// A `<custom-ident>` naming a line: not `span`, `auto`, a CSS-wide keyword, or `default`
   /// (CSS Values 4, section 4.2). Names are case-sensitive.
-  private static func lineName(_ cursor: inout ValueCursor) -> String? {
+  static func lineName(_ cursor: inout ValueCursor) -> String? {
     guard case .identifier(let identifier) = cursor.next?.tokenKind else { return nil }
     let lowercased = identifier.asciiLowercased()
     let isReserved = ["auto", "default", "span"].contains(lowercased)

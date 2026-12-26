@@ -28,6 +28,15 @@ struct ComponentSpecifiedSerializationTests {
     #expect(serialized("margin: 1px 2PX 3px") == ["1px", "2px", "3px", "2px"])
   }
 
+  @Test func gridTemplatesDropEmptyLineNames() {
+    #expect(
+      serialized("grid-template-columns: [] 1PX [a] repeat(1, [] 2fr [])") == [
+        "1px [a] repeat(1, 2fr)"
+      ])
+    #expect(serialized("grid-template-rows: repeat(AUTO-FIT, 5%)") == ["repeat(auto-fit, 5%)"])
+    #expect(serialized("grid-template-areas: \"a ...\" \"b  c\"") == ["\"a .\" \"b c\""])
+  }
+
   @Test func shadowsAreColorThenLengthsThenInset() {
     #expect(serialized("box-shadow: inset 4px -4px 0 green") == ["green 4px -4px 0px inset"])
     #expect(

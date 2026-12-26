@@ -15,8 +15,9 @@ enum GridSerialization {
     case .gridColumnStart: line(style.gridColumnStart)
     case .gridRowEnd: line(style.gridRowEnd)
     case .gridRowStart: line(style.gridRowStart)
-    case .gridTemplateColumns: tracks(style.gridTemplateColumns)
-    case .gridTemplateRows: tracks(style.gridTemplateRows)
+    case .gridTemplateAreas: areas(style.gridTemplateAreas)
+    case .gridTemplateColumns: trackList(style.gridTemplateColumns, in: style)
+    case .gridTemplateRows: trackList(style.gridTemplateRows, in: style)
     case .justifyItems: style.justifyItems.cssText
     case .justifySelf: style.justifySelf.cssText
     default: nil
@@ -42,6 +43,56 @@ enum GridSerialization {
 
   private static func tracks(_ tracks: [GridTrackSize]) -> String {
     tracks.isEmpty ? "none" : tracks.map(track).joined(separator: " ")
+  }
+
+  /// `grid-template-areas`: each row a string of its cells, `.` for a null one.
+  static func areas(_ areas: GridTemplateAreas) -> String {
+    guard !areas.rows.isEmpty else { return "none" }
+    return areas.rows.map { row in
+      CSSSerialization.string(row.map { $0 ?? "." }.joined(separator: " "))
+    }.joined(separator: " ")
+  }
+
+  /// A track list as written, or, on a grid container, with its integer `repeat()`s written
+  /// out (CSS Grid Layout 2, section 7.2.6, short of the used sizes, which need layout).
+  private static func trackList(_ list: GridTrackList, in style: ComputedStyle) -> String {
+    guard !list.components.isEmpty else { return "none" }
+    guard case .box(_, .grid, _) = style.display, list.autoRepetition == nil else {
+      return list.components.map(component).joined(separator: " ")
+    }
+    let names = list.lineNames(autoRepetitions: 0)
+    var parts: [String] = []
+    for (index, size) in list.sizes(autoRepetitions: 0).enumerated() {
+      if !names[index].isEmpty { parts.append(lineNames(names[index])) }
+      parts.append(track(size))
+    }
+    if let last = names.last, !last.isEmpty { parts.append(lineNames(last)) }
+    return parts.joined(separator: " ")
+  }
+
+  private static func component(_ component: GridTrackListComponent) -> String {
+    switch component {
+    case .lineNames(let names): lineNames(names)
+    case .size(let size): track(size)
+    case .repetition(let repetition):
+      repeatNotation(count: repetition.count, repetition.components.map(self.component))
+    }
+  }
+
+  /// `repeat(count, components)`.
+  static func repeatNotation(count: GridTrackRepetition.Count, _ components: [String]) -> String {
+    let times =
+      switch count {
+      case .times(let times): String(times)
+      case .autoFill: "auto-fill"
+      case .autoFit: "auto-fit"
+      }
+    return "repeat(\(times), \(components.joined(separator: " ")))"
+  }
+
+  /// `[a b]`.
+  static func lineNames(_ names: [String]) -> String {
+    "[" + names.map(CSSSerialization.identifier).joined(separator: " ") + "]"
   }
 
   private static func track(_ size: GridTrackSize) -> String {

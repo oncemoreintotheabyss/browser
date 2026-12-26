@@ -117,6 +117,8 @@ public enum SpecifiedValueSerialization {
     switch value {
     case .display(let display): display.keyword
     case .gridLine(let line): GridSerialization.line(line)
+    case .gridTemplateAreas(let areas): GridSerialization.areas(areas)
+    case .gridTrackList(let components): GridTrackListSpecifiedSerialization.value(components)
     case .integer(let integer): String(integer)
     case .keyword(let keyword): keyword
     case .keywords(let keywords): keywords.joined(separator: " ")
@@ -129,7 +131,7 @@ public enum SpecifiedValueSerialization {
 
   /// A length in one unit, or a percentage alone; nil for a sum or a calculation, whose
   /// `calc()` is not kept.
-  private static func length(_ length: SpecifiedLength) -> String? {
+  static func length(_ length: SpecifiedLength) -> String? {
     guard length.calculations.isEmpty else { return nil }
     switch (length.terms.count, length.percentage) {
     case (0, let percentage?): return number(percentage) + "%"

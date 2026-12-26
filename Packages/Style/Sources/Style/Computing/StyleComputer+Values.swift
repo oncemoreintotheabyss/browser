@@ -45,7 +45,7 @@ extension StyleComputer {
       .rowGap:
       computeFlex(value, for: property, in: &style)
     case .gridAutoColumns, .gridAutoFlow, .gridAutoRows, .gridColumnEnd, .gridColumnStart,
-      .gridRowEnd, .gridRowStart, .gridTemplateColumns, .gridTemplateRows:
+      .gridRowEnd, .gridRowStart, .gridTemplateAreas, .gridTemplateColumns, .gridTemplateRows:
       computeGrid(value, for: property, in: &style)
     default:
       computeKeyword(value, for: property, in: &style)

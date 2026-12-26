@@ -61,6 +61,8 @@ public enum ComponentSpecifiedSerialization {
     case "box-shadow", "text-shadow": ShadowSpecifiedSerialization.value(of: components)
     case "color-scheme": colorScheme(components)
     case "grid-auto-flow": gridAutoFlow(components)
+    case "grid-template-areas", "grid-template-columns", "grid-template-rows":
+      parsedValue(of: name, components)
     case "counter-increment":
       CounterSpecifiedSerialization.value(of: components, defaultValue: 1)
     case "counter-reset", "counter-set":
@@ -87,6 +89,14 @@ public enum ComponentSpecifiedSerialization {
       }
     }
     return (schemes + (isOnly ? ["only"] : [])).joined(separator: " ")
+  }
+
+  /// A longhand's value as `SpecifiedValueSerialization` writes it once parsed.
+  private static func parsedValue(of name: String, _ components: [CSSComponentValue]) -> String? {
+    guard let definition = PropertyRegistry.definition(named: name),
+      let parsed = DeclarationParser.parseValue(components, as: definition), parsed.count == 1
+    else { return nil }
+    return SpecifiedValueSerialization.value(of: parsed[0])
   }
 
   /// `grid-auto-flow`: the direction, then `dense`, with `row` left out beside `dense`, as

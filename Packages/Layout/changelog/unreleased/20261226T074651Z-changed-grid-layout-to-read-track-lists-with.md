@@ -1,0 +1,1 @@
+- Changed grid layout to read track lists with line names and repeat(), laying out an auto-fill or auto-fit repetition once.

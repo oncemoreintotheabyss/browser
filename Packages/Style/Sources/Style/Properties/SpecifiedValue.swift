@@ -32,7 +32,12 @@ public enum SpecifiedValue: Sendable, Hashable {
   case hyphenationCharacterLimits(HyphenationCharacterLimits)
   /// A grid placement: `auto`, a line, or a span.
   case gridLine(GridLine)
-  /// A track list, `repeat()` expanded; empty for `none`.
+  /// `grid-template-areas`, its rows checked: no rows for `none`.
+  case gridTemplateAreas(GridTemplateAreas)
+  /// `grid-template-columns` or `grid-template-rows`: its line names, sizes, and `repeat()`s
+  /// as written; empty for `none`.
+  case gridTrackList([SpecifiedTrackListComponent])
+  /// `grid-auto-columns` or `grid-auto-rows`: the sizes in order.
   case gridTracks([SpecifiedTrackSize])
   /// `initial-letter`, `drop` and `raise` already a sink.
   case initialLetter(InitialLetter)

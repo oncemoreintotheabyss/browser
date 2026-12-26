@@ -64,9 +64,10 @@ struct GridLayout {
   }
 
   /// `count` tracks: the template's, then the auto sizes repeated.
-  static func tracks(_ template: [GridTrackSize], auto: [GridTrackSize], count: Int)
+  static func tracks(_ list: GridTrackList, auto: [GridTrackSize], count: Int)
     -> [GridTrackSize]
   {
+    let template = list.explicitSizes
     let implicit = auto.isEmpty ? [GridTrackSize.auto] : auto
     return (0..<max(count, template.count)).map { index in
       index < template.count ? template[index] : implicit[(index - template.count) % implicit.count]

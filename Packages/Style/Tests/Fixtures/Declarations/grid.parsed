@@ -1,27 +1,59 @@
 grid-template-columns: none
-  grid-template-columns: tracks none
+  grid-template-columns: track-list none
 grid-template-columns: 100px 1fr auto
-  grid-template-columns: tracks ["100px", "1fr", "auto"]
+  grid-template-columns: track-list 100px 1fr auto
 grid-template-columns: [start] 20% [middle] minmax(100px, 2fr) [end]
-  grid-template-columns: tracks ["20%", "minmax(100px, 2fr)"]
+  grid-template-columns: track-list [start] 20% [middle] minmax(100px, 2fr) [end]
 grid-template-columns: repeat(3, 1fr 10px)
-  grid-template-columns: tracks ["1fr", "10px", "1fr", "10px", "1fr", "10px"]
+  grid-template-columns: track-list repeat(3, 1fr 10px)
 grid-template-columns: repeat(2, [a] 50px)
-  grid-template-columns: tracks ["50px", "50px"]
+  grid-template-columns: track-list repeat(2, [a] 50px)
 grid-template-columns: minmax(1fr, 100px)
   invalid
 grid-template-columns: fit-content(50%)
-  grid-template-columns: tracks ["fit-content(50%)"]
+  grid-template-columns: track-list fit-content(50%)
 grid-template-columns: min-content max-content
-  grid-template-columns: tracks ["min-content", "max-content"]
+  grid-template-columns: track-list min-content max-content
 grid-template-columns: -1px
   invalid
 grid-template-columns: repeat(0, 1fr)
   invalid
 grid-template-columns: repeat(auto-fill, 100px)
+  grid-template-columns: track-list repeat(auto-fill, 100px)
+grid-template-columns: repeat(auto-fit, [a] minmax(10px, 1fr) [b]) [c] 20px
+  grid-template-columns: track-list repeat(auto-fit, [a] minmax(10px, 1fr) [b]) [c] 20px
+grid-template-columns: [] 10px []
+  grid-template-columns: track-list 10px
+grid-template-columns: [a] [b] 10px
+  invalid
+grid-template-columns: [span] 10px
+  invalid
+grid-template-columns: [a]
+  invalid
+grid-template-columns: repeat(auto-fill, 10px) repeat(auto-fit, 10px)
+  invalid
+grid-template-columns: auto repeat(auto-fill, 10px)
+  invalid
+grid-template-columns: repeat(auto-fill, 1fr)
+  invalid
+grid-template-columns: repeat(2, [a] [b] 10px)
+  invalid
+grid-template-areas: none
+  grid-template-areas: areas none
+grid-template-areas: "a a" "b ..."
+  grid-template-areas: areas "a a" "b ."
+grid-template-areas: "  a   b  "
+  grid-template-areas: areas "a b"
+grid-template-areas: "a b" "b a"
+  invalid
+grid-template-areas: "a" "a b"
+  invalid
+grid-template-areas: "a $"
+  invalid
+grid-template-areas: ""
   invalid
 grid-template-rows: 1em 2em
-  grid-template-rows: tracks ["1em", "2em"]
+  grid-template-rows: track-list 1em 2em
 grid-auto-rows: 100px
   grid-auto-rows: tracks ["100px"]
 grid-auto-rows: min-content 1fr

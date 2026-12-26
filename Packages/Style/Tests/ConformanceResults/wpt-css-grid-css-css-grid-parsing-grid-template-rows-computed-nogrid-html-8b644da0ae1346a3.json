@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 22,
+  "expectedFailures" : 0,
   "name" : "wpt css-grid",
   "package" : "Style",
-  "passing" : 2,
+  "passing" : 24,
   "path" : "css/css-grid/parsing/grid-template-rows-computed-nogrid.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

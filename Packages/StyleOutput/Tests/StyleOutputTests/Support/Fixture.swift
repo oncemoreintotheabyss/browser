@@ -8,6 +8,7 @@ enum Fixture: String, CaseIterable {
   case fieldset
   case formControls = "form-controls"
   case generatedContent = "generated-content"
+  case gridTemplates = "grid-templates"
   case headingsAndParagraphs = "headings-and-paragraphs"
   case images
   case mathFunctions = "math-functions"

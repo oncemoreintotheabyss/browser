@@ -1,2 +1,0 @@
-e.style['grid-template-columns'] = "[auto] 1px" should not set the property value
-e.style['grid-template-columns'] = "[one] 10px [two] [three]" should not set the property value

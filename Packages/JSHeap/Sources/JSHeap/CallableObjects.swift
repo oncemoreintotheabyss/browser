@@ -78,8 +78,25 @@ extension JSHeap {
     prototype: JSObject?
   ) -> JSObject {
     let object = makeObject(kind: kind, prototype: prototype)
-    for value in slots.referencedValues { writeBarrier(object, storing: value) }
+    writeBarriers(object, storing: slots)
     objects[object.index].callable = callables.insert(slots)
     return object
+  }
+
+  /// The write barrier for each value the slots refer to, without building
+  /// an array of them.
+  private mutating func writeBarriers(_ object: JSObject, storing slots: CallableSlots) {
+    switch slots {
+    case .function(let function):
+      writeBarrier(object, storing: function.environment)
+      writeBarrier(object, storing: function.homeObject)
+      writeBarrier(object, storing: function.lexicalThis)
+      writeBarrier(object, storing: function.lexicalNewTarget)
+    case .bound(let bound):
+      writeBarrier(object, storing: .object(bound.target))
+      writeBarrier(object, storing: bound.boundThis)
+      for argument in bound.boundArguments { writeBarrier(object, storing: argument) }
+    case .host(let host): writeBarrier(object, storing: host.data)
+    }
   }
 }

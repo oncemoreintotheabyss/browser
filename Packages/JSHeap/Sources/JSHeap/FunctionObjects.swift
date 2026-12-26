@@ -103,13 +103,20 @@ public enum CallableSlots: Hashable, Sendable {
   case bound(BoundFunctionSlots)
   case host(HostFunctionSlots)
 
-  /// Every value the slots keep alive.
-  var referencedValues: [JSValue] {
+  /// Appends every value the slots keep alive, without building an array of
+  /// them first.
+  func appendReferencedValues(to values: inout [JSValue]) {
     switch self {
     case .function(let slots):
-      [slots.environment, slots.homeObject, slots.lexicalThis, slots.lexicalNewTarget]
-    case .bound(let slots): [.object(slots.target), slots.boundThis] + slots.boundArguments
-    case .host(let slots): [slots.data]
+      values.append(slots.environment)
+      values.append(slots.homeObject)
+      values.append(slots.lexicalThis)
+      values.append(slots.lexicalNewTarget)
+    case .bound(let slots):
+      values.append(.object(slots.target))
+      values.append(slots.boundThis)
+      values.append(contentsOf: slots.boundArguments)
+    case .host(let slots): values.append(slots.data)
     }
   }
 }

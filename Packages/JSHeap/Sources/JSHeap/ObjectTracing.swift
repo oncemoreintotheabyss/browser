@@ -23,10 +23,10 @@ extension JSHeap {
       }
     }
     if row.elements != SideTable<ElementStore>.none {
-      worklist.append(contentsOf: elementStores[row.elements].referencedValues)
+      elementStores[row.elements].appendReferencedValues(to: &worklist)
     }
     if row.callable != SideTable<CallableSlots>.none {
-      worklist.append(contentsOf: callables[row.callable].referencedValues)
+      callables[row.callable].appendReferencedValues(to: &worklist)
     }
     appendExoticReferences(of: object, row.kind, to: &worklist)
     if objects[object.index].hasInternalSlots, let slots = internalSlots[object.index] {

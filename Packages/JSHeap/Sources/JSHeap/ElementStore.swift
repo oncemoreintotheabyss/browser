@@ -62,8 +62,13 @@ struct ElementStore {
     return indices
   }
 
-  /// Every value this store refers to, for the collector.
-  var referencedValues: [JSValue] {
-    dense + sparse.values.flatMap { [$0.value, $0.setter] }
+  /// Appends every value this store refers to, for the collector, without
+  /// building an array of them first.
+  func appendReferencedValues(to values: inout [JSValue]) {
+    values.append(contentsOf: dense)
+    for property in sparse.values {
+      values.append(property.value)
+      values.append(property.setter)
+    }
   }
 }

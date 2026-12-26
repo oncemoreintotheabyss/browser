@@ -1,1 +1,0 @@
-e.style['background-clip'] = "text border-area" should set the property value

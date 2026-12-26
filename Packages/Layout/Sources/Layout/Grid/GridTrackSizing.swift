@@ -77,16 +77,21 @@ struct GridTrackSizing {
   }
 
   /// Gives tracks that `accepts` what `needed` exceeds their sum by,
-  /// equally.
+  /// equally, in 64ths of a pixel, the last of them taking what is left
+  /// over. Shares in 64ths add up to `needed` exactly where a share such as
+  /// a 27th does not, so an item sized to its tracks still fits what it
+  /// measured (browsers size tracks in such units too).
   private func share(
     _ needed: Double, over tracks: [Int], into values: inout [Double], accepts: (Int) -> Bool
   ) {
     let open = tracks.filter(accepts)
-    guard !open.isEmpty else { return }
+    guard let last = open.last else { return }
     let current = tracks.reduce(0.0) { $0 + values[$1] } + gap * Double(tracks.count - 1)
     let extra = needed - current
     guard extra > 0 else { return }
-    for index in open { values[index] += extra / Double(open.count) }
+    let each = (extra * 64 / Double(open.count)).rounded(.down) / 64
+    for index in open { values[index] += each }
+    values[last] += extra - each * Double(open.count)
   }
 
   /// Section 12.6, maximize tracks: free space shared equally up to each

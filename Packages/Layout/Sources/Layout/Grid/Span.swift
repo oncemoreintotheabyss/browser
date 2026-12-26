@@ -10,8 +10,8 @@ import StyleOutput
 /// spans, remove the one contributed by the end grid-placement property." "If the placement
 /// contains only a span for a named line, replace it with a span of 1."
 ///
-/// Lines are counted from 0 here. A line before the first is not made: an item that would
-/// start there is moved to start at the first, keeping its span (#872).
+/// Lines are counted from 0, the explicit grid's first line, here: a line before it is negative,
+/// and `GridPlacement` makes the implicit tracks that reach it.
 struct Span {
   /// The tracks, when the position is definite.
   let range: Range<Int>?
@@ -21,25 +21,32 @@ struct Span {
   /// How far it reaches into the grid: its end when definite, else its span.
   var extent: Int { range?.upperBound ?? count }
 
+  /// The same span with its lines counted `tracks` further along: from the implicit grid's
+  /// first line rather than the explicit grid's.
+  func shifted(by tracks: Int) -> Self {
+    Self(range: range.map { ($0.lowerBound + tracks)..<($0.upperBound + tracks) }, count: count)
+  }
+
+  private init(range: Range<Int>?, count: Int) {
+    self.range = range
+    self.count = count
+  }
+
   /// From two placement properties and the explicit grid on the axis.
   init(start: GridLine, end: GridLine, axis: ExplicitGridAxis) {
     switch (Side(start, isStart: true, axis: axis), Side(end, isStart: false, axis: axis)) {
     case (.line(let first), .line(let last)):
-      let (low, high) = (max(0, first), max(0, last))
-      range = low == high ? low..<(low + 1) : min(low, high)..<max(low, high)
+      range = first == last ? first..<(first + 1) : min(first, last)..<max(first, last)
     case (.line(let first), .span(let tracks, let name)):
-      let low = max(0, first)
-      let high = name.map { axis.line(after: low, count: tracks, named: $0) } ?? low + tracks
-      range = low..<high
+      let high = name.map { axis.line(after: first, count: tracks, named: $0) } ?? first + tracks
+      range = first..<high
     case (.line(let first), .auto):
-      range = max(0, first)..<(max(0, first) + 1)
+      range = first..<(first + 1)
     case (.span(let tracks, let name), .line(let last)):
-      let high = max(0, last)
-      let low = name.map { axis.line(before: high, count: tracks, named: $0) } ?? high - tracks
-      range = low < 0 ? 0..<(high - low) : low..<high
+      let low = name.map { axis.line(before: last, count: tracks, named: $0) } ?? last - tracks
+      range = low..<last
     case (.auto, .line(let last)):
-      let high = max(last, 1)
-      range = (high - 1)..<high
+      range = (last - 1)..<last
     case (.span(let tracks, let name), .span), (.span(let tracks, let name), .auto),
       (.auto, .span(let tracks, let name)):
       range = nil

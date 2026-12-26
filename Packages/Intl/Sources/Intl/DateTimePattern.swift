@@ -11,6 +11,10 @@ struct DateTimePattern: Hashable, Sendable {
 
   let pieces: [Piece]
 
+  init(pieces: [Piece]) {
+    self.pieces = pieces
+  }
+
   init(parsing pattern: String) {
     var pieces: [Piece] = []
     var literal = ""

@@ -57,7 +57,7 @@ struct ProgramMeasurement {
         title: "recursive calls (fib)", unit: "call", count: fibonacciCalls(25),
         source: "function fib(n) { return n < 2 ? n : fib(n - 1) + fib(n - 2) } fib(25)",
         expected: "75025"),
-    ]
+    ] + constructionPrograms(calls: calls)
   }
 
   /// Calls of methods found on a prototype: a class's, and an array's.
@@ -145,6 +145,40 @@ struct ProgramMeasurement {
     return [
       program.title, "\(program.count) \(program.unit)s", oneDecimal(timing.milliseconds),
       timing.perItem(program.count),
+    ]
+  }
+}
+
+extension ProgramMeasurement {
+  /// Objects made by adding their properties one at a time: a class's
+  /// constructor, and assignments to an empty object.
+  static func constructionPrograms(calls: Int) -> [Program] {
+    [
+      Program(
+        title: "constructing a class instance with three fields", unit: "object", count: calls,
+        source: """
+          class Point { constructor(x, y) { this.x = x; this.y = y; this.z = x + y } }
+          function run() {
+            let s = 0
+            for (let i = 0; i < \(calls); i++) { const p = new Point(i, 1); s = (s + p.z) % 1000003 }
+            return s
+          }
+          run()
+          """,
+        expected: ""),
+      Program(
+        title: "assigning three properties to an empty object", unit: "object", count: calls,
+        source: """
+          function run() {
+            let s = 0
+            for (let i = 0; i < \(calls); i++) {
+              const p = {}; p.x = i; p.y = 1; p.z = i + 1; s = (s + p.z) % 1000003
+            }
+            return s
+          }
+          run()
+          """,
+        expected: ""),
     ]
   }
 }

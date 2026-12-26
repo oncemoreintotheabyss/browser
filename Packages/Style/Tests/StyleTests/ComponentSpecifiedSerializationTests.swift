@@ -37,6 +37,19 @@ struct ComponentSpecifiedSerializationTests {
     #expect(serialized("grid-template-areas: \"a ...\" \"b  c\"") == ["\"a .\" \"b c\""])
   }
 
+  @Test func gridTemplateShorthandsWriteASumOfUnitsAsCalc() {
+    let value = "fit-content(calc(10PX - 0.5em)) / minmax(calc(50% + 1in), 1fr)"
+    #expect(
+      serialized("grid-template: \(value)") == [
+        "fit-content(calc(-0.5em + 10px))", "minmax(calc(50% + 96px), 1fr)", "none",
+      ])
+  }
+
+  @Test func aGridTemplateWithACalcOfOneValueKeepsItsText() {
+    #expect(serialized("grid-template: calc(100% - 10px) / calc(10px)") == nil)
+    #expect(serialized("grid-template-columns: fit-content(calc(10px))") == nil)
+  }
+
   @Test func shadowsAreColorThenLengthsThenInset() {
     #expect(serialized("box-shadow: inset 4px -4px 0 green") == ["green 4px -4px 0px inset"])
     #expect(

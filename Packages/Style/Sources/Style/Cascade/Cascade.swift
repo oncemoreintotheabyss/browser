@@ -23,9 +23,12 @@ enum Cascade {
   ///
   /// `property` maps each declaration's property to the one it cascades
   /// as (a flow-relative property to its physical one), or to nil to leave
-  /// the declaration out.
+  /// the declaration out. `keywords` gives the CSS-wide keyword a
+  /// declaration's `var()` substitution makes, which then stands for its
+  /// value.
   static func cascadedValues(
     _ matched: [MatchedDeclaration],
+    keywords: SubstitutedKeywords? = nil,
     property: (PropertyID) -> PropertyID?
   ) -> [PropertyID: DeclaredValue] {
     let sorted = matched.sorted {
@@ -33,12 +36,15 @@ enum Cascade {
     }
     var winners: [PropertyID: DeclaredValue] = [:]
     var exclusions: [PropertyID: [Exclusion]] = [:]
-    for candidate in sorted {
+    for var candidate in sorted {
       guard let id = property(candidate.declaration.property), winners[id] == nil else {
         continue
       }
       if let excluded = exclusions[id], excluded.contains(where: { $0.excludes(candidate) }) {
         continue
+      }
+      if let keyword = keywords?.keyword(of: candidate) {
+        candidate.declaration.value = .cssWide(keyword)
       }
       if case .cssWide(let keyword) = candidate.declaration.value,
         let exclusion = Exclusion(rollingBack: keyword, from: candidate)

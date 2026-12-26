@@ -1,3 +1,2 @@
 Referencing a custom property with ident()
-ident() causing lookup of invalid custom property, fallback, CSS-wide keyword
 ident() is substituted on custom properties

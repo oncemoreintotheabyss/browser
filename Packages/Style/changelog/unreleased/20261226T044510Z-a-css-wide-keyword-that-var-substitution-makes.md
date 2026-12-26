@@ -1,0 +1,1 @@
+- A CSS-wide keyword that var() substitution makes acts as written: revert, revert-layer, and revert-rule roll the cascade back, and a custom property takes inherit, initial, or unset.

@@ -98,11 +98,12 @@ public struct StyleResolver: Sendable {
     }
     var writingMode = computer.parent.style.writingMode
     var direction = computer.parent.style.direction
+    let keywords = SubstitutedKeywords(matched, computer: computer)
     if hasLogical {
       // CSS Logical Properties 1, section 4: flow-relative properties map
       // onto physical ones by the element's own computed writing mode and
       // direction, so those two are cascaded first.
-      let first = Cascade.cascadedValues(matched) { id in
+      let first = Cascade.cascadedValues(matched, keywords: keywords) { id in
         switch id {
         case .custom, .physical(.direction), .physical(.writingMode): id
         default: nil
@@ -112,7 +113,7 @@ public struct StyleResolver: Sendable {
       writingMode = computed.writingMode
       direction = computed.direction
     }
-    let cascaded = Cascade.cascadedValues(matched) { id in
+    let cascaded = Cascade.cascadedValues(matched, keywords: keywords) { id in
       guard case .logical(let logical) = id else { return id }
       return .physical(logical.physical(writingMode: writingMode, direction: direction))
     }

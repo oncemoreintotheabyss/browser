@@ -136,6 +136,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case transitionDuration = "transition-duration"
   case transitionTimingFunction = "transition-timing-function"
   case visibility
+  case webkitTextFillColor = "-webkit-text-fill-color"
   case whiteSpaceCollapse = "white-space-collapse"
   case whiteSpaceTrim = "white-space-trim"
   case widows
@@ -183,6 +184,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .textWrapMode,
       .textWrapStyle,
       .visibility,
+      .webkitTextFillColor,
       .whiteSpaceCollapse,
       .widows,
       .wordBreak,

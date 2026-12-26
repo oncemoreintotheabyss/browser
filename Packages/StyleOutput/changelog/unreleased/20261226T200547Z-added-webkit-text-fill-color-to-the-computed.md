@@ -1,0 +1,1 @@
+- Added -webkit-text-fill-color to the computed style.

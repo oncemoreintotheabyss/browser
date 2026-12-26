@@ -10,6 +10,7 @@ enum PropertyRegistry {
   }
 
   private static let definitions: [String: PropertyDefinition] = [
+    "-webkit-text-fill-color": TextFillColorProperty.definition,
     "align-content": FlexProperties.alignContent,
     "align-items": FlexProperties.alignItems,
     "align-self": FlexProperties.alignSelf,

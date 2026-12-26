@@ -1,0 +1,45 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n#transparent { -webkit-text-fill-color: transparent; }\n#current { color: red; -webkit-text-fill-color: currentcolor; }\n#current > span { color: blue; }\n#green { -webkit-text-fill-color: rgb(0 128 0); }\n#invalid { -webkit-text-fill-color: 10px; }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div#transparent
+      display: block;
+      -webkit-text-fill-color: rgba(0, 0, 0, 0);
+      span
+        -webkit-text-fill-color: rgba(0, 0, 0, 0);
+        "inherits transparent"
+    "\n"
+    div#current
+      color: rgb(255, 0, 0);
+      display: block;
+      span
+        color: rgb(0, 0, 255);
+        "inherits currentcolor, filled blue"
+    "\n"
+    p#green
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      -webkit-text-fill-color: rgb(0, 128, 0);
+      "green"
+    "\n"
+    p#invalid
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "initial"
+    "\n\n\n"

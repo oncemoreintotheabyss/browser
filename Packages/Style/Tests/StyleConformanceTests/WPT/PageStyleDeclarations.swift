@@ -93,12 +93,49 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
     var written: Set<String> = []
     var items: [String] = []
     for declaration in declarations where !written.contains(declaration.property) {
+      let priority = declaration.isImportant ? " !important" : ""
+      if let (name, value) = writtenShorthand(of: declaration, in: declarations, besides: written)
+      {
+        written.formUnion(longhands(of: name))
+        items.append("\(name): \(value)\(priority);")
+        continue
+      }
       let name = shorthandName(of: declaration, in: declarations) ?? declaration.property
       written.formUnion(longhands(of: name))
-      let priority = declaration.isImportant ? " !important" : ""
       items.append("\(name): \(declaration.value)\(priority);")
     }
     return items.joined(separator: " ")
+  }
+
+  /// The shorthands CSSOM's "serialize a CSS declaration block" writes a block's longhands back
+  /// as, here, most longhands first: so far the grid templates.
+  private static let writtenShorthands = ["grid", "grid-template"]
+
+  /// The first of `writtenShorthands` that has `declaration` among its longhands, all of them in
+  /// `declarations` with the same importance and none written yet, and that writes them as a
+  /// value that is not empty, as CSSOM's "serialize a CSS declaration block" does. Nil for a
+  /// longhand that keeps the text of the shorthand it came from.
+  private func writtenShorthand(
+    of declaration: StyleDeclaration, in declarations: [StyleDeclaration], besides written: Set<String>
+  ) -> (name: String, value: String)? {
+    guard shorthands[Self.key(declaration)] == nil else { return nil }
+    for name in Self.writtenShorthands {
+      let names = longhands(of: name)
+      guard names.contains(declaration.property), written.isDisjoint(with: names) else { continue }
+      let found = names.compactMap { longhand in declarations.first { $0.property == longhand } }
+      guard found.count == names.count,
+        found.allSatisfy({
+          $0.isImportant == declaration.isImportant && shorthands[Self.key($0)] == nil
+        })
+      else { continue }
+      let values = Dictionary(found.map { ($0.property, $0.value) }) { first, _ in first }
+      if let value = SpecifiedValueSerialization.shorthandValue(of: name, longhands: values),
+        !value.isEmpty
+      {
+        return (name, value)
+      }
+    }
+    return nil
   }
 
   func supports(property: String, value: String) -> Bool {

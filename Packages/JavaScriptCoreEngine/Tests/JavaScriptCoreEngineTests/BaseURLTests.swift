@@ -18,6 +18,23 @@ import Testing
       ])
   }
 
+  @Test func aBaseElementReflectsItsHrefAgainstTheDocumentsURL() throws {
+    let page = DocumentPage(
+      "base.html", headerRules: FakeHeaderRules(), urls: PageURLs(),
+      url: "https://example.org/dir/page.html", baseURLs: PageBaseURLs())
+
+    try page.run("base-element.js")
+
+    #expect(
+      page.messages == [
+        #"true https://example.org/dir/assets/ """#,
+        "https://cdn.example/v2/ https://cdn.example/v2/ _blank _blank",
+        "https://cdn.example/v2/",
+        "https://a b/",
+        "https://example.org/dir/page.html",
+      ])
+  }
+
   @Test func withoutThePagesBaseURLsBaseElementsAreNotRead() throws {
     let page = DocumentPage(
       "base.html", headerRules: FakeHeaderRules(), urls: PageURLs(),

@@ -1,0 +1,1 @@
+- Added `ReaderPage`, which makes a page's article into a page of its own.

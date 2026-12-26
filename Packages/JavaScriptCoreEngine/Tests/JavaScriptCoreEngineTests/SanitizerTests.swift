@@ -66,6 +66,26 @@ import Testing
     #expect(sanitizing.calls.filter { $0.hasPrefix("parserConfiguration") }.count == 6)
   }
 
+  @Test func theHTMLInsertionMethodsParseInTheirContextAndInsertInPlace() throws {
+    let page = DocumentPage("bindings.html", sanitizing: RecordingSanitizing())
+
+    try page.run("html-insertion.js")
+
+    #expect(
+      page.messages == [
+        "<b>p</b><s>b</s><span>m</span><u>f</u><i>a</i>",
+        "<b>p</b><s>b</s><em>r</em><u>f</u><i>a</i>",
+        "a<script>2</script><q>x</q>",
+        "<a>e</a><a>g</a><b>p</b><s>b</s><em>r</em><u>f</u><i>a<script>2</script><q>x</q></i>"
+          + #"<i onclick="y">c</i>"#,
+        "<td>1</td>",
+        "0 2",
+        "null",
+        "HierarchyRequestError HierarchyRequestError HierarchyRequestError "
+          + "HierarchyRequestError TypeError",
+      ])
+  }
+
   @Test func withoutSanitizingOnlyTheUnsafeMethodsParse() throws {
     let page = DocumentPage("bindings.html")
 

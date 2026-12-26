@@ -89,6 +89,12 @@
   // Their options are not checked yet: a TrustedHTMLParserOptions is not built.
   wrapMethod(Element.prototype, "setHTMLUnsafe", 0, "TrustedHTML", "Element setHTMLUnsafe");
   wrapMethod(bindings.interfaces.Document, "parseHTMLUnsafe", 0, "TrustedHTML", "Document parseHTMLUnsafe");
+  wrapMethod(Element.prototype, "appendHTMLUnsafe", 0, "TrustedHTML", "Element appendHTMLUnsafe");
+  wrapMethod(Element.prototype, "prependHTMLUnsafe", 0, "TrustedHTML", "Element prependHTMLUnsafe");
+  for (const name of ["beforeHTMLUnsafe", "afterHTMLUnsafe", "replaceWithHTMLUnsafe"]) {
+    wrapMethod(Element.prototype, name, 0, "TrustedHTML", `Node ${name}`);
+    wrapMethod(bindings.interfaces.CharacterData.prototype, name, 0, "TrustedHTML", `Node ${name}`);
+  }
   wrapSetter(HTMLIFrameElement.prototype, "srcdoc", "TrustedHTML", "HTMLIFrameElement srcdoc");
   wrapSetter(HTMLScriptElement.prototype, "src", "TrustedScriptURL", "HTMLScriptElement src", {
     stringify: bindings.usvString,

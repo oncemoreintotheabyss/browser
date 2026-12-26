@@ -1,0 +1,1 @@
+- Added the HTML insertion methods appendHTML() to replaceWithHTML() and their unsafe forms.

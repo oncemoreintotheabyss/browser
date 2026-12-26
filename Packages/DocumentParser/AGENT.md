@@ -29,8 +29,9 @@ Exposed: `DocumentTree`, a `Sendable` struct holding `dom: DOMTree` plus what th
 Its members:
 
 - `init(dom:)`: wrap an existing tree, or start with an empty one.
-- `parseDocument(_:isScriptingEnabled:) -> NodeID`: parse a whole document into a new HTML document in `dom` and return it.
+- `parseDocument(_:isScriptingEnabled:sanitizer:) -> NodeID`: parse a whole document into a new HTML document in `dom` and return it.
   The scripting flag only changes how `<noscript>` is parsed.
+  `sanitizer`, when given, is the parser's sanitizer configuration (HTMLParser's `HTMLSanitizerConfiguration`, #3190), as `Document.parseHTML()` gives it: the tree builder leaves out what it does not allow.
 - `parseDocument(_:isScriptingEnabled:scripts:) -> NodeID`: the same, pausing at each `</script>` to call `scripts.runScript(_:startLine:in:)` with the element, its start tag's line, and the tree `inout`; what the handler changes is in the tree when parsing resumes.
 - `ScriptElementHandling`: the protocol of that handler.
 - `parsePlainTextDocument(_:contentType:) -> NodeID`: parse the decoded text of a text file (`text/plain` and the other types a browser shows as text) into a new HTML document whose body is one `pre` holding the text, through `HTMLTreeBuilder(plainText:)`.
@@ -40,7 +41,7 @@ Its members:
   A document whose public identifier is one of the XHTML or MathML ones gets HTMLParser's named character references (`&nbsp;` and the rest), through `HTMLCharacterReferenceTable`, XMLSyntax's `XMLNamedCharacterReferences` over `HTMLNamedCharacterReferences`.
   The handler gets each HTML or SVG `script` after its end tag.
   `ParsedXMLDocument` holds the document and the `XMLSyntaxError` that stopped the parse, if one did; the document keeps what was built before it, and reporting the error is the caller's.
-- `parseFragment(_:into:isScriptingEnabled:)`: parse in the context of the element `into` and replace its children with the result (its template contents, for a `template`).
+- `parseFragment(_:into:isScriptingEnabled:sanitizer:)`: parse in the context of the element `into` and replace its children with the result (its template contents, for a `template`), sanitized as it is parsed when a `sanitizer` is given, as `setHTML()` does.
 - `templateContents(of:) -> NodeID?`: a `template` element's contents, a document fragment.
   It forwards to `dom.templateContents(of:)`.
 - `formOwner(of:) -> NodeID?`: the form a form-associated element was associated with while parsing.
@@ -48,7 +49,7 @@ Its members:
   `serializeHTML(of:isScriptingEnabled:) -> String` writes the node itself too, as `outerHTML` does.
 - `html5libFormat(of:) -> String`: the descendants of a node in the html5lib tree-construction tests' format, used by the conformance tests and by the `HeadlessShell` tool.
 
-Consumed: `HTMLTreeBuilder`, its event types, and `HTMLNamedCharacterReferences` from `HTMLParser`; `XMLTreeBuilder`, its event types, `XMLNamedCharacterReferences`, and `XMLSyntaxError` from `XMLSyntax`; `DOMTree`, `NodeID`, `Attribute`, and `DocumentMode` from `DOM`; code point classes and the namespaces (`.htmlNamespace` and the rest) from `Infra`.
+Consumed: `HTMLTreeBuilder`, its event types, `HTMLSanitizerConfiguration`, and `HTMLNamedCharacterReferences` from `HTMLParser`; `XMLTreeBuilder`, its event types, `XMLNamedCharacterReferences`, and `XMLSyntaxError` from `XMLSyntax`; `DOMTree`, `NodeID`, `Attribute`, and `DocumentMode` from `DOM`; code point classes and the namespaces (`.htmlNamespace` and the rest) from `Infra`.
 
 `DocumentTree` is a value, like `DOMTree`.
 The DOM package's two usage hazards apply to it unchanged: keep it in one stored property and mutate it there, and do not create nodes inside the arguments of a read.

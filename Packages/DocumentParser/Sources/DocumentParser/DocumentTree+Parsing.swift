@@ -5,13 +5,21 @@ extension DocumentTree {
   /// Parses `html` as a whole document into a new HTML document in ``dom`` and returns the
   /// document.
   ///
-  /// `isScriptingEnabled` decides how `<noscript>` is parsed. Scripts are never run.
+  /// `isScriptingEnabled` decides how `<noscript>` is parsed. Scripts are never run. With a
+  /// `sanitizer`, the parser's sanitizer configuration, what it does not allow is left out as
+  /// the tree is built, as "parse HTML from a string" does for `Document.parseHTML()`.
   ///
   /// https://html.spec.whatwg.org/multipage/parsing.html#parsing
+  /// https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#parse-html-from-a-string
   @discardableResult
-  public mutating func parseDocument(_ html: String, isScriptingEnabled: Bool = false) -> NodeID {
+  public mutating func parseDocument(
+    _ html: String,
+    isScriptingEnabled: Bool = false,
+    sanitizer: (any HTMLSanitizerConfiguration)? = nil
+  ) -> NodeID {
     let document = dom.createDocument(language: .html)
-    let builder = HTMLTreeBuilder(html, isScriptingEnabled: isScriptingEnabled)
+    let builder = HTMLTreeBuilder(
+      html, isScriptingEnabled: isScriptingEnabled, sanitizer: sanitizer)
     run(builder, applier: TreeEventApplier(document: document, root: document))
     return document
   }
@@ -38,21 +46,25 @@ extension DocumentTree {
 
   /// Parses `html` as a fragment in the context of the element `context` and replaces the
   /// element's children with the result, as setting `innerHTML` does. When `context` is a
-  /// `template`, its template contents get the result instead.
+  /// `template`, its template contents get the result instead. With a `sanitizer`, the
+  /// parser's sanitizer configuration, what it does not allow is left out as the fragment is
+  /// built, as `setHTML()` does.
   ///
   /// https://html.spec.whatwg.org/multipage/parsing.html#html-fragment-parsing-algorithm
   /// https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-innerhtml
   public mutating func parseFragment(
     _ html: String,
     into context: NodeID,
-    isScriptingEnabled: Bool = false
+    isScriptingEnabled: Bool = false,
+    sanitizer: (any HTMLSanitizerConfiguration)? = nil
   ) {
     let document = dom.nodeDocument(of: context)
     let fragment = dom.createDocumentFragment(in: document)
     let builder = HTMLTreeBuilder(
       fragment: html,
       context: fragmentContext(for: context),
-      isScriptingEnabled: isScriptingEnabled
+      isScriptingEnabled: isScriptingEnabled,
+      sanitizer: sanitizer
     )
     let applier = TreeEventApplier(document: document, root: fragment)
     run(builder, applier: applier)

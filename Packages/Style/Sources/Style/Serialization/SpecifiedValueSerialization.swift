@@ -51,6 +51,10 @@ public enum SpecifiedValueSerialization {
     case "vertical-align": return VerticalAlignSpecifiedSerialization.shorthandValue(values)
     default: break
     }
+    if BorderSpecifiedSerialization.longhandNames(of: name) != nil {
+      return BorderSpecifiedSerialization.shorthandValue(values)
+    }
+    if name == "list-style" { return ListStyleSpecifiedSerialization.shorthandValue(values) }
     if values.count == 4 { return BoxShorthandSerialization.shortestSides(values) }
     return values[0] == values[1] ? values[0] : values.joined(separator: " ")
   }
@@ -76,7 +80,10 @@ public enum SpecifiedValueSerialization {
     case "text-wrap": ["text-wrap-mode", "text-wrap-style"]
     case "vertical-align": ["baseline-source", "alignment-baseline", "baseline-shift"]
     case "white-space": ["white-space-collapse", "text-wrap-mode", "white-space-trim"]
-    default: ShorthandLonghandNames.sides(of: name) ?? ShorthandLonghandNames.pair(of: name)
+    default:
+      ShorthandLonghandNames.sides(of: name) ?? ShorthandLonghandNames.pair(of: name)
+        ?? BorderSpecifiedSerialization.longhandNames(of: name)
+        ?? ListStyleSpecifiedSerialization.longhandNames(of: name)
     }
   }
 

@@ -1,0 +1,1 @@
+- Added WebSocket and CloseEvent, connecting through the page's WebSocketConnecting.

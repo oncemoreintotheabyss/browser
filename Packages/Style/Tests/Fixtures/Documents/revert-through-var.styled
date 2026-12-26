@@ -1,0 +1,48 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n#revert {\n  display: inline;\n  margin: 1px;\n  --x: red;\n  display: var(--unknown, revert);\n  margin: var(--unknown, revert);\n  --x: var(--unknown, revert);\n  color: var(--x, green);\n}\n\n@layer { #revert-layer { background-color: green; --y: green; } }\n@layer {\n  #revert-layer {\n    background-color: red;\n    background-color: var(--unknown, revert-layer);\n    --y: red;\n    --y: var(--unknown, REVERT-LAYER);\n    color: var(--y);\n  }\n}\n\n#revert-rule { background-color: green; }\n#revert-rule { background-color: var(--unknown, revert-rule); }\n\n#parent { --z: green; --w: red; }\n#inherit { --z: var(--unknown, inherit); color: var(--z, red); }\n#initial { --w: var(--unknown, initial); color: var(--w, green); }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div#revert
+      color: rgb(0, 128, 0);
+      display: block;
+      "revert"
+    "\n"
+    div#revert-layer
+      background-color: rgb(0, 128, 0);
+      color: rgb(0, 128, 0);
+      display: block;
+      "revert-layer"
+    "\n"
+    div#revert-rule
+      background-color: rgb(0, 128, 0);
+      display: block;
+      "revert-rule"
+    "\n"
+    div#parent
+      display: block;
+      "\n"
+      div#inherit
+        color: rgb(0, 128, 0);
+        display: block;
+        "inherit"
+      "\n"
+      div#initial
+        color: rgb(0, 128, 0);
+        display: block;
+        "initial"
+      "\n"
+    "\n\n\n"

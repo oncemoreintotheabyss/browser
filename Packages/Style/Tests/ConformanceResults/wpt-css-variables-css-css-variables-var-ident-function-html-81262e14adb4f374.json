@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 3,
+  "expectedFailures" : 2,
   "name" : "wpt css-variables",
   "package" : "Style",
-  "passing" : 2,
+  "passing" : 3,
   "path" : "css/css-variables/var-ident-function.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

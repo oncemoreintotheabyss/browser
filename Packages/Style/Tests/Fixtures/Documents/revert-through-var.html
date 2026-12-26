@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!--
+  A CSS-wide keyword that a var() substitution produces acts as the keyword
+  written directly (CSS Variables 1, section 3): a rolling-back one rolls the
+  cascade back. Modelled on web-platform-tests' css/css-variables
+  revert-in-fallback.html, revert-layer-in-fallback.html,
+  revert-rule-in-fallback.html, and variable-css-wide-keywords.html. The
+  expected result is in each title.
+-->
+<style>
+#revert {
+  display: inline;
+  margin: 1px;
+  --x: red;
+  display: var(--unknown, revert);
+  margin: var(--unknown, revert);
+  --x: var(--unknown, revert);
+  color: var(--x, green);
+}
+
+@layer { #revert-layer { background-color: green; --y: green; } }
+@layer {
+  #revert-layer {
+    background-color: red;
+    background-color: var(--unknown, revert-layer);
+    --y: red;
+    --y: var(--unknown, REVERT-LAYER);
+    color: var(--y);
+  }
+}
+
+#revert-rule { background-color: green; }
+#revert-rule { background-color: var(--unknown, revert-rule); }
+
+#parent { --z: green; --w: red; }
+#inherit { --z: var(--unknown, inherit); color: var(--z, red); }
+#initial { --w: var(--unknown, initial); color: var(--w, green); }
+</style>
+</head>
+<body>
+<div id="revert" title="display block, margins 0, color green">revert</div>
+<div id="revert-layer" title="background-color green, color green">revert-layer</div>
+<div id="revert-rule" title="background-color green">revert-rule</div>
+<div id="parent">
+<div id="inherit" title="color green">inherit</div>
+<div id="initial" title="color green">initial</div>
+</div>
+</body>
+</html>

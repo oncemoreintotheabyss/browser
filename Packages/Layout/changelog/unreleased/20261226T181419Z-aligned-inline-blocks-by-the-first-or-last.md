@@ -1,0 +1,1 @@
+- Aligned inline-blocks by the first or last line's baseline that baseline-source picks.

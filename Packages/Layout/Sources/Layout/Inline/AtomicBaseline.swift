@@ -7,6 +7,11 @@ import StyleOutput
 /// the normal flow, unless it has either no in-flow line boxes or if its
 /// overflow property has a computed value other than visible, in which case
 /// the baseline is the bottom margin edge."
+///
+/// [CSS Inline 3, baseline-source](https://drafts.csswg.org/css-inline-3/#baseline-source):
+/// `first` and `last` pick the first or the last line's baseline, and `auto` "specifies
+/// last-baseline alignment for inline-block". The bottom margin edge of a box whose `overflow`
+/// is not `visible` is kept for `auto` only, as css/css-inline's baseline-source tests expect.
 struct AtomicBaseline {
   let block: LaidOutBlock
   let style: ComputedStyle
@@ -14,13 +19,26 @@ struct AtomicBaseline {
   /// The distance from the top margin edge down to the baseline.
   var ascent: Double {
     let fragment = block.fragment
-    let visible = style.overflowX == .visible && style.overflowY == .visible
-    // A box with layout containment "is treated as having no baseline"
-    // (CSS Containment 2, section 3.3).
-    if visible, !style.containsLayout, let baseline = fragment.lastBaseline {
+    if let baseline = contentBaseline {
       return fragment.margin.top + baseline
     }
     return fragment.margin.top + fragment.borderBox.size.height + fragment.margin.bottom
+  }
+
+  /// The baseline `baseline-source` picks, down from the top of the border box, or nil when
+  /// the box sits by its bottom margin edge.
+  private var contentBaseline: Double? {
+    // A box with layout containment "is treated as having no baseline"
+    // (CSS Containment 2, section 3.3).
+    guard !style.containsLayout else { return nil }
+    let fragment = block.fragment
+    switch style.baselineSource {
+    case .first: return fragment.firstBaseline
+    case .last: return fragment.lastBaseline
+    case .auto:
+      let visible = style.overflowX == .visible && style.overflowY == .visible
+      return visible ? fragment.lastBaseline : nil
+    }
   }
 }
 

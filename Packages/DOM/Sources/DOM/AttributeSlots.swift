@@ -21,8 +21,10 @@ extension DOMTree {
   }
 
   /// The positions in `attributeSlots` of the attributes of the element whose
-  /// record is at `payload`.
+  /// record is at `payload`. An element without attributes has the empty range
+  /// at 0: the array may since have become shorter than where its own were.
   func attributeRange(ofElementAt payload: Int) -> Range<Int> {
+    guard elements[payload].attributeCount > 0 else { return 0..<0 }
     let start = Int(elements[payload].attributeStart)
     return start..<(start + Int(elements[payload].attributeCount))
   }

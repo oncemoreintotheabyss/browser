@@ -43,6 +43,19 @@ import Testing
     #expect(names(of: second).isEmpty)
   }
 
+  @Test mutating func removingTheLastStoredAttributesLeavesEveryElementReadable() throws {
+    let first = try tree.createElement("div", in: document)
+    try tree.setAttribute("a", "1", on: first)
+    let second = try tree.createElement("div", in: document)
+    try tree.setAttribute("b", "2", on: second)
+    tree.removeAttribute("b", from: second)
+    tree.removeAttribute("a", from: first)
+    #expect(names(of: first).isEmpty)
+    #expect(names(of: second).isEmpty)
+    try tree.setAttribute("c", "3", on: second)
+    #expect(names(of: second) == ["c=3"])
+  }
+
   @Test mutating func manyChangesAcrossManyElementsKeepEveryElementsAttributes() throws {
     var elements: [NodeID] = []
     for _ in 0..<50 { elements.append(try tree.createElement("div", in: document)) }

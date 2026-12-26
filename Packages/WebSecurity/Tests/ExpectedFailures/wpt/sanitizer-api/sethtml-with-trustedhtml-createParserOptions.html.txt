@@ -1,96 +1,12 @@
-Document.parseHTMLUnsafe: caller-provided TrustedHTMLParserOptions sanitizer is applied with TrustedHTML while default policy is bypassed
-Document.parseHTMLUnsafe: default policy createParserOptions sanitizer overrides caller sanitizer dictionary with TrustedHTML
-Element.afterHTMLUnsafe: TrustedHTML runs scripts when caller requests runScripts and default policy allows it
-Element.afterHTMLUnsafe: caller-provided TrustedHTMLParserOptions sanitizer is applied with TrustedHTML while default policy is bypassed
-Element.afterHTMLUnsafe: caller-provided sanitizer dictionary is applied with TrustedHTML when default policy passes it through
-Element.afterHTMLUnsafe: default policy createParserOptions can disable runScripts
-Element.afterHTMLUnsafe: default policy createParserOptions can enable runScripts
-Element.afterHTMLUnsafe: default policy createParserOptions sanitizer overrides caller sanitizer dictionary with TrustedHTML
-Element.afterHTMLUnsafe: exception in default createParserOptions rethrows when TrustedHTML is passed
-Element.afterHTMLUnsafe: sending TrustedHTML applies sanitizer in default policy createParserOptions
-Element.afterHTMLUnsafe: sending TrustedHTML does not call default policy createHTML
-Element.afterbegin: default createParserOptions returning null throws TypeError when TrustedHTML is passed
-Element.afterbegin: default createParserOptions returning undefined throws TypeError when TrustedHTML is passed
-Element.afterbegin: default policy createParserOptions returning {runScripts: true} enables script execution with TrustedHTML
-Element.afterbegin: exception in default createParserOptions rethrows when TrustedHTML is passed
-Element.afterbegin: sending TrustedHTML applies sanitizer in default policy createParserOptions
-Element.afterend: default createParserOptions returning null throws TypeError when TrustedHTML is passed
-Element.afterend: default createParserOptions returning undefined throws TypeError when TrustedHTML is passed
-Element.afterend: default policy createParserOptions returning {runScripts: true} enables script execution with TrustedHTML
-Element.afterend: exception in default createParserOptions rethrows when TrustedHTML is passed
-Element.afterend: sending TrustedHTML applies sanitizer in default policy createParserOptions
-Element.appendHTMLUnsafe: TrustedHTML runs scripts when caller requests runScripts and default policy allows it
-Element.appendHTMLUnsafe: caller-provided TrustedHTMLParserOptions sanitizer is applied with TrustedHTML while default policy is bypassed
-Element.appendHTMLUnsafe: caller-provided sanitizer dictionary is applied with TrustedHTML when default policy passes it through
-Element.appendHTMLUnsafe: default policy createParserOptions can disable runScripts
-Element.appendHTMLUnsafe: default policy createParserOptions can enable runScripts
-Element.appendHTMLUnsafe: default policy createParserOptions sanitizer overrides caller sanitizer dictionary with TrustedHTML
-Element.appendHTMLUnsafe: exception in default createParserOptions rethrows when TrustedHTML is passed
-Element.appendHTMLUnsafe: sending TrustedHTML applies sanitizer in default policy createParserOptions
-Element.appendHTMLUnsafe: sending TrustedHTML does not call default policy createHTML
-Element.beforeHTMLUnsafe: TrustedHTML runs scripts when caller requests runScripts and default policy allows it
-Element.beforeHTMLUnsafe: caller-provided TrustedHTMLParserOptions sanitizer is applied with TrustedHTML while default policy is bypassed
-Element.beforeHTMLUnsafe: caller-provided sanitizer dictionary is applied with TrustedHTML when default policy passes it through
-Element.beforeHTMLUnsafe: default policy createParserOptions can disable runScripts
-Element.beforeHTMLUnsafe: default policy createParserOptions can enable runScripts
-Element.beforeHTMLUnsafe: default policy createParserOptions sanitizer overrides caller sanitizer dictionary with TrustedHTML
-Element.beforeHTMLUnsafe: exception in default createParserOptions rethrows when TrustedHTML is passed
-Element.beforeHTMLUnsafe: sending TrustedHTML applies sanitizer in default policy createParserOptions
-Element.beforeHTMLUnsafe: sending TrustedHTML does not call default policy createHTML
-Element.beforebegin: default createParserOptions returning null throws TypeError when TrustedHTML is passed
-Element.beforebegin: default createParserOptions returning undefined throws TypeError when TrustedHTML is passed
-Element.beforebegin: default policy createParserOptions returning {runScripts: true} enables script execution with TrustedHTML
-Element.beforebegin: exception in default createParserOptions rethrows when TrustedHTML is passed
-Element.beforebegin: sending TrustedHTML applies sanitizer in default policy createParserOptions
-Element.beforeend: default createParserOptions returning null throws TypeError when TrustedHTML is passed
-Element.beforeend: default createParserOptions returning undefined throws TypeError when TrustedHTML is passed
-Element.beforeend: default policy createParserOptions returning {runScripts: true} enables script execution with TrustedHTML
-Element.beforeend: exception in default createParserOptions rethrows when TrustedHTML is passed
-Element.beforeend: sending TrustedHTML applies sanitizer in default policy createParserOptions
 Element.createContextualFragment: exception in default createParserOptions rethrows when TrustedHTML is passed
 Element.createContextualFragment: sending TrustedHTML applies sanitizer in default policy createParserOptions
 Element.createContextualFragment: sending TrustedHTML does not call default policy createHTML
-Element.innerHTML: default createParserOptions returning null throws TypeError when TrustedHTML is passed
-Element.innerHTML: default createParserOptions returning undefined throws TypeError when TrustedHTML is passed
-Element.innerHTML: default policy createParserOptions returning {runScripts: true} enables script execution with TrustedHTML
-Element.innerHTML: exception in default createParserOptions rethrows when TrustedHTML is passed
-Element.innerHTML: sending TrustedHTML applies sanitizer in default policy createParserOptions
 Element.outerHTML: default createParserOptions returning null throws TypeError when TrustedHTML is passed
 Element.outerHTML: default createParserOptions returning undefined throws TypeError when TrustedHTML is passed
 Element.outerHTML: default policy createParserOptions returning {runScripts: true} enables script execution with TrustedHTML
 Element.outerHTML: exception in default createParserOptions rethrows when TrustedHTML is passed
 Element.outerHTML: sending TrustedHTML applies sanitizer in default policy createParserOptions
 Element.outerHTML: sending TrustedHTML does not call default policy createHTML
-Element.parseHTMLUnsafe: default createParserOptions returning null throws TypeError when TrustedHTML is passed
-Element.parseHTMLUnsafe: default createParserOptions returning undefined throws TypeError when TrustedHTML is passed
-Element.parseHTMLUnsafe: exception in default createParserOptions rethrows when TrustedHTML is passed
-Element.parseHTMLUnsafe: sending TrustedHTML applies sanitizer in default policy createParserOptions
-Element.prependHTMLUnsafe: TrustedHTML runs scripts when caller requests runScripts and default policy allows it
-Element.prependHTMLUnsafe: caller-provided TrustedHTMLParserOptions sanitizer is applied with TrustedHTML while default policy is bypassed
-Element.prependHTMLUnsafe: caller-provided sanitizer dictionary is applied with TrustedHTML when default policy passes it through
-Element.prependHTMLUnsafe: default policy createParserOptions can disable runScripts
-Element.prependHTMLUnsafe: default policy createParserOptions can enable runScripts
-Element.prependHTMLUnsafe: default policy createParserOptions sanitizer overrides caller sanitizer dictionary with TrustedHTML
-Element.prependHTMLUnsafe: exception in default createParserOptions rethrows when TrustedHTML is passed
-Element.prependHTMLUnsafe: sending TrustedHTML applies sanitizer in default policy createParserOptions
-Element.prependHTMLUnsafe: sending TrustedHTML does not call default policy createHTML
-Element.replaceWithHTMLUnsafe: TrustedHTML runs scripts when caller requests runScripts and default policy allows it
-Element.replaceWithHTMLUnsafe: caller-provided TrustedHTMLParserOptions sanitizer is applied with TrustedHTML while default policy is bypassed
-Element.replaceWithHTMLUnsafe: caller-provided sanitizer dictionary is applied with TrustedHTML when default policy passes it through
-Element.replaceWithHTMLUnsafe: default policy createParserOptions can disable runScripts
-Element.replaceWithHTMLUnsafe: default policy createParserOptions can enable runScripts
-Element.replaceWithHTMLUnsafe: default policy createParserOptions sanitizer overrides caller sanitizer dictionary with TrustedHTML
-Element.replaceWithHTMLUnsafe: exception in default createParserOptions rethrows when TrustedHTML is passed
-Element.replaceWithHTMLUnsafe: sending TrustedHTML applies sanitizer in default policy createParserOptions
-Element.replaceWithHTMLUnsafe: sending TrustedHTML does not call default policy createHTML
-Element.setHTMLUnsafe: TrustedHTML runs scripts when caller requests runScripts and default policy allows it
-Element.setHTMLUnsafe: caller-provided TrustedHTMLParserOptions sanitizer is applied with TrustedHTML while default policy is bypassed
-Element.setHTMLUnsafe: default createParserOptions returning null throws TypeError when TrustedHTML is passed
-Element.setHTMLUnsafe: default createParserOptions returning undefined throws TypeError when TrustedHTML is passed
-Element.setHTMLUnsafe: default policy createParserOptions can enable runScripts
-Element.setHTMLUnsafe: default policy createParserOptions sanitizer overrides caller sanitizer dictionary with TrustedHTML
-Element.setHTMLUnsafe: exception in default createParserOptions rethrows when TrustedHTML is passed
-Element.setHTMLUnsafe: sending TrustedHTML applies sanitizer in default policy createParserOptions
 Element: createContextualFragment with TrustedHTML and createParserOptions(runScripts=false) does not run scripts
 Element: createContextualFragment with TrustedHTML runs scripts by default
 ShadowRoot.appendHTMLUnsafe: TrustedHTML runs scripts when caller requests runScripts and default policy allows it
@@ -132,11 +48,5 @@ ShadowRoot.setHTMLUnsafe: default policy createParserOptions sanitizer overrides
 ShadowRoot.setHTMLUnsafe: exception in default createParserOptions rethrows when TrustedHTML is passed
 ShadowRoot.setHTMLUnsafe: sending TrustedHTML applies sanitizer in default policy createParserOptions
 ShadowRoot.setHTMLUnsafe: sending TrustedHTML does not call default policy createHTML
-afterHTMLUnsafe on XML document calls createParserOptions and applies sanitizer when TrustedHTML is passed
-appendHTMLUnsafe on XML document calls createParserOptions and applies sanitizer when TrustedHTML is passed
-beforeHTMLUnsafe on XML document calls createParserOptions and applies sanitizer when TrustedHTML is passed
 createContextualFragment on XML document does not call createParserOptions or throw TypeError when TrustedHTML is passed
 outerHTML on XML document does not call createParserOptions or throw TypeError when TrustedHTML is passed
-prependHTMLUnsafe on XML document calls createParserOptions and applies sanitizer when TrustedHTML is passed
-replaceWithHTMLUnsafe on XML document calls createParserOptions and applies sanitizer when TrustedHTML is passed
-setHTMLUnsafe on XML document calls createParserOptions and applies sanitizer when TrustedHTML is passed

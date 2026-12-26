@@ -1,5 +1,0 @@
-Sanitization with afterHTML() does not change default base configuration or mutate passed Sanitizer
-Sanitization with appendHTML() does not change default base configuration or mutate passed Sanitizer
-Sanitization with beforeHTML() does not change default base configuration or mutate passed Sanitizer
-Sanitization with prependHTML() does not change default base configuration or mutate passed Sanitizer
-Sanitization with replaceWithHTML() does not change default base configuration or mutate passed Sanitizer

@@ -1,0 +1,1 @@
+- Added TrustedHTMLParserOptions, a policy's createParserOptions(), and runScripts for the unsafe HTML parsing methods.

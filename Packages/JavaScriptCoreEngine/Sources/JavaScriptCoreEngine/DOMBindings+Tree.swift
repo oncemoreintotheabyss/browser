@@ -22,6 +22,10 @@ extension DOMBindings {
     define("templateContents") { [unowned self] arguments in
       .node(arguments.node(0).flatMap(self.host.tree.dom.templateContents))
     }
+    // A document fragment's host: the template whose contents it is, or null.
+    define("fragmentHost") { [unowned self] arguments in
+      .node(arguments.node(0).flatMap(self.host.tree.dom.host))
+    }
     define("nodeDocument") { [unowned self] arguments in
       .node(arguments.node(0).map { self.host.tree.dom.nodeDocument(of: $0) })
     }

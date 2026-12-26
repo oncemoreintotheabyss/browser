@@ -1,64 +1,4 @@
-Document.parseHTMLUnsafe: TrustedHTMLParserOptions without sanitizer satisfies Trusted Types and does not require createHTML
-Document.parseHTMLUnsafe: default policy createParserOptions without sanitizer prevents createHTML from running
-Element.afterHTMLUnsafe: TrustedHTMLParserOptions without sanitizer satisfies Trusted Types and does not require createHTML
-Element.afterHTMLUnsafe: default policy createParserOptions can override runScripts from false to true
-Element.afterHTMLUnsafe: default policy createParserOptions can override runScripts from true to false
-Element.afterHTMLUnsafe: default policy createParserOptions with sanitizer prevents createHTML from running
-Element.afterHTMLUnsafe: default policy createParserOptions without sanitizer prevents createHTML from running
-Element.afterHTMLUnsafe: exception in default createParserOptions prevents createHTML from running
-Element.afterHTMLUnsafe: passing a TrustedHTMLParserOptions overrides default policy
-Element.afterHTMLUnsafe: policy with only createParserOptions allows raw strings when sanitizer is present
-Element.afterHTMLUnsafe: policy with only createParserOptions allows raw strings without sanitizer
-Element.appendHTMLUnsafe: TrustedHTMLParserOptions without sanitizer satisfies Trusted Types and does not require createHTML
-Element.appendHTMLUnsafe: default policy createParserOptions can override runScripts from false to true
-Element.appendHTMLUnsafe: default policy createParserOptions can override runScripts from true to false
-Element.appendHTMLUnsafe: default policy createParserOptions with sanitizer prevents createHTML from running
-Element.appendHTMLUnsafe: default policy createParserOptions without sanitizer prevents createHTML from running
-Element.appendHTMLUnsafe: exception in default createParserOptions prevents createHTML from running
-Element.appendHTMLUnsafe: passing a TrustedHTMLParserOptions overrides default policy
-Element.appendHTMLUnsafe: policy with only createParserOptions allows raw strings when sanitizer is present
-Element.appendHTMLUnsafe: policy with only createParserOptions allows raw strings without sanitizer
-Element.beforeHTMLUnsafe: TrustedHTMLParserOptions without sanitizer satisfies Trusted Types and does not require createHTML
-Element.beforeHTMLUnsafe: default policy createParserOptions can override runScripts from false to true
-Element.beforeHTMLUnsafe: default policy createParserOptions can override runScripts from true to false
-Element.beforeHTMLUnsafe: default policy createParserOptions with sanitizer prevents createHTML from running
-Element.beforeHTMLUnsafe: default policy createParserOptions without sanitizer prevents createHTML from running
-Element.beforeHTMLUnsafe: exception in default createParserOptions prevents createHTML from running
-Element.beforeHTMLUnsafe: passing a TrustedHTMLParserOptions overrides default policy
-Element.beforeHTMLUnsafe: policy with only createParserOptions allows raw strings when sanitizer is present
-Element.beforeHTMLUnsafe: policy with only createParserOptions allows raw strings without sanitizer
-Element.prependHTMLUnsafe: TrustedHTMLParserOptions without sanitizer satisfies Trusted Types and does not require createHTML
-Element.prependHTMLUnsafe: default policy createParserOptions can override runScripts from false to true
-Element.prependHTMLUnsafe: default policy createParserOptions can override runScripts from true to false
-Element.prependHTMLUnsafe: default policy createParserOptions with sanitizer prevents createHTML from running
-Element.prependHTMLUnsafe: default policy createParserOptions without sanitizer prevents createHTML from running
-Element.prependHTMLUnsafe: exception in default createParserOptions prevents createHTML from running
-Element.prependHTMLUnsafe: passing a TrustedHTMLParserOptions overrides default policy
-Element.prependHTMLUnsafe: policy with only createParserOptions allows raw strings when sanitizer is present
-Element.prependHTMLUnsafe: policy with only createParserOptions allows raw strings without sanitizer
-Element.replaceWithHTMLUnsafe: TrustedHTMLParserOptions without sanitizer satisfies Trusted Types and does not require createHTML
-Element.replaceWithHTMLUnsafe: default policy createParserOptions can override runScripts from false to true
-Element.replaceWithHTMLUnsafe: default policy createParserOptions can override runScripts from true to false
-Element.replaceWithHTMLUnsafe: default policy createParserOptions with sanitizer prevents createHTML from running
-Element.replaceWithHTMLUnsafe: default policy createParserOptions without sanitizer prevents createHTML from running
-Element.replaceWithHTMLUnsafe: exception in default createParserOptions prevents createHTML from running
-Element.replaceWithHTMLUnsafe: passing a TrustedHTMLParserOptions overrides default policy
-Element.replaceWithHTMLUnsafe: policy with only createParserOptions allows raw strings when sanitizer is present
-Element.replaceWithHTMLUnsafe: policy with only createParserOptions allows raw strings without sanitizer
-Element.setHTMLUnsafe: TrustedHTMLParserOptions without sanitizer satisfies Trusted Types and does not require createHTML
-Element.setHTMLUnsafe: default policy createParserOptions can override runScripts from false to true
-Element.setHTMLUnsafe: default policy createParserOptions returning something other than an object (boolean: false) throws a TypeError
-Element.setHTMLUnsafe: default policy createParserOptions returning something other than an object (boolean: true) throws a TypeError
-Element.setHTMLUnsafe: default policy createParserOptions returning something other than an object (number: 0) throws a TypeError
-Element.setHTMLUnsafe: default policy createParserOptions returning something other than an object (number: 123) throws a TypeError
-Element.setHTMLUnsafe: default policy createParserOptions returning something other than an object (string: "string") throws a TypeError
-Element.setHTMLUnsafe: default policy createParserOptions with sanitizer prevents createHTML from running
-Element.setHTMLUnsafe: default policy createParserOptions without sanitizer prevents createHTML from running
 Element.setHTMLUnsafe: default policy without createParserOptions falls back to createHTML
-Element.setHTMLUnsafe: exception in default createParserOptions prevents createHTML from running
-Element.setHTMLUnsafe: passing a TrustedHTMLParserOptions overrides default policy
-Element.setHTMLUnsafe: policy with only createParserOptions allows raw strings when sanitizer is present
-Element.setHTMLUnsafe: policy with only createParserOptions allows raw strings without sanitizer
 ShadowRoot.appendHTMLUnsafe: TrustedHTMLParserOptions without sanitizer satisfies Trusted Types and does not require createHTML
 ShadowRoot.appendHTMLUnsafe: default policy createParserOptions can override runScripts from false to true
 ShadowRoot.appendHTMLUnsafe: default policy createParserOptions can override runScripts from true to false
@@ -86,6 +26,3 @@ ShadowRoot.setHTMLUnsafe: exception in default createParserOptions prevents crea
 ShadowRoot.setHTMLUnsafe: passing a TrustedHTMLParserOptions overrides default policy
 ShadowRoot.setHTMLUnsafe: policy with only createParserOptions allows raw strings when sanitizer is present
 ShadowRoot.setHTMLUnsafe: policy with only createParserOptions allows raw strings without sanitizer
-TrustedHTMLParserOptions applies runScripts option without exposing public members
-TrustedTypePolicy.createParserOptions callback receives converted options dictionary
-TrustedTypePolicy.createParserOptions forwards extra arguments to callback

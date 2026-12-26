@@ -21,15 +21,20 @@ extension DOMBindings {
       self.treeDidChange()
       return .nothing
     }
-    // `setHTML(element, html, parserSanitizer)`: "set and filter HTML", the children of the
-    // element (or its template contents) replaced by the fragment parsed with the parser
-    // sanitizer configuration, null for none. The fragment's scripts never run.
+    // `setHTML(element, html, parserSanitizer, runScripts)`: "set and filter HTML", the
+    // children of the element (or its template contents) replaced by the fragment parsed with
+    // the parser sanitizer configuration, null for none. The fragment's scripts run once
+    // connected only when `runScripts` is true.
     // https://html.spec.whatwg.org/#set-and-filter-html
     define("setHTML") { [unowned self] arguments in
       guard let element = arguments.node(0) else { return .nothing }
+      let runScripts = arguments.boolean(3)
+      // From here on mutations look for scripts to prepare, the document's own taken as the
+      // parser's.
+      if runScripts { self.noteScriptElement() }
       self.host.tree.parseFragment(
         arguments.string(1), into: element, sanitizer: arguments.parserSanitizer(2))
-      self.markScriptsStarted(in: element)
+      if !runScripts { self.markScriptsStarted(in: element) }
       self.treeDidChange()
       return .nothing
     }

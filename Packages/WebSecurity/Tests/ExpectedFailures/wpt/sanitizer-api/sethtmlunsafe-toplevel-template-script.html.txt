@@ -1,1 +1,0 @@
-Top-level <script> parsed through setHTMLUnsafe() with runScripts: true executes

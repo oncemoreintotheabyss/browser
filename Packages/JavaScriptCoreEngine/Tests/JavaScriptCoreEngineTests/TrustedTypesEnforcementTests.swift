@@ -26,6 +26,31 @@ import Testing
       ])
   }
 
+  @Test func parserOptionsAPolicyMakesLetTheUnsafeParsingMethodsTakeStrings() throws {
+    let scripts = ManualScripts()
+    let page = DocumentPage(
+      "bindings.html", scripts: scripts, trustedTypes: RequiredTrustedTypes(),
+      sanitizing: RecordingSanitizing())
+
+    try page.run("trusted-parser-options.js")
+
+    #expect(
+      page.messages == [
+        "true 0",
+        "<b>2</b><script>3</script>",
+        "TypeError TypeError TypeError TypeError TypeError",
+        "TrustedHTMLParserOptions Element appendHTMLUnsafe true object",
+        "<b>2</b><script>3</script><i>4</i>",
+        "TrustedHTMLParserOptions Node afterHTMLUnsafe false undefined",
+        "TypeError",
+        "TrustedHTMLParserOptions Element innerHTML false undefined",
+        "TrustedHTMLParserOptions Element insertAdjacentHTML false undefined",
+        "TrustedHTMLParserOptions Element insertAdjacentHTML false undefined",
+        "<i>8</i><b>7</b> <i>9</i>",
+      ])
+    #expect(scripts.preparations.count == 1)
+  }
+
   @Test func aReportOnlyPolicyReportsWithoutBlocking() throws {
     let page = DocumentPage("bindings.html", trustedTypes: RequiredTrustedTypes(isReportOnly: true))
 

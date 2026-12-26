@@ -1,8 +1,8 @@
 import JSHeap
 
 /// `Error.prototype.stack`, an accessor (the error-stack-accessor
-/// proposal). The runtime records no stack traces yet (#2268), so an
-/// error's stack is the empty string.
+/// proposal), giving the stack trace the error recorded when it was made
+/// (`ErrorStackTrace.swift`).
 ///
 /// Proposal: <https://github.com/tc39/proposal-error-stack-accessor>
 extension JSRuntime {
@@ -27,8 +27,10 @@ extension JSRuntime {
     guard call.this.object != nil else {
       throw runtime.makeError(.typeError, "get Error.prototype.stack called on a primitive")
     }
-    guard runtime.hasSlots(call.this, .errorData) else { return .undefined }
-    return .string(runtime.heap.makeString(""))
+    guard runtime.hasSlots(call.this, .errorData), let error = call.this.object else {
+      return .undefined
+    }
+    return .string(runtime.heap.makeString(runtime.stackTraceText(of: error)))
   }
 
   /// set Error.prototype.stack: a TypeError for a primitive receiver or a

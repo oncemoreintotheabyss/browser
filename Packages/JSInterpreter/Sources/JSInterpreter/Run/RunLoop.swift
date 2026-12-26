@@ -12,6 +12,7 @@ extension JSRuntime {
       do {
         return try execute(&state)
       } catch {
+        completeStackTrace(of: error.value, state)
         try unwind(error, &state)
       }
     }

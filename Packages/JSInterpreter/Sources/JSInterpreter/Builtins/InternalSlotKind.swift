@@ -213,14 +213,16 @@ enum InternalSlotKind: UInt8 {
 }
 
 extension JSRuntime {
-  /// A new ordinary object with internal slots of `kind`.
+  /// A new ordinary object with internal slots of `kind`; an error's
+  /// record the stack trace.
   mutating func makeObject(
     prototype: JSObject,
     slots kind: InternalSlotKind,
     values: [JSValue] = []
   ) -> JSObject {
     let object = heap.makeObject(prototype: prototype)
-    heap.setInternalSlots(InternalSlots(kind: kind.rawValue, values: values), of: object)
+    let slotValues = kind == .errorData ? stackTraceSlots(isPending: false) : values
+    heap.setInternalSlots(InternalSlots(kind: kind.rawValue, values: slotValues), of: object)
     return object
   }
 

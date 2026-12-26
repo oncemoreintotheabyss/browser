@@ -1,0 +1,1 @@
+- Errors record a stack trace for Error.prototype.stack, one name@url:line:column line per frame.

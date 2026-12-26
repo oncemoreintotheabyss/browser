@@ -13,6 +13,7 @@ extension JSRuntime {
     installCollatorBuiltins(&context, on: intl)
     installDateTimeFormatBuiltins(&context, on: intl)
     installDisplayNamesBuiltins(&context, on: intl)
+    installDurationFormatBuiltins(&context, on: intl)
     installListFormatBuiltins(&context, on: intl)
     installLocaleBuiltins(&context, on: intl)
     installNumberFormatBuiltins(&context, on: intl)

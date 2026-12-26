@@ -1,2 +1,0 @@
-prototype_attributes.js sloppy
-prototype_attributes.js strict

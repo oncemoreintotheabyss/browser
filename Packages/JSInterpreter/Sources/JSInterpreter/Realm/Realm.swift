@@ -62,6 +62,7 @@ enum Intrinsic: Hashable {
   case intlCollatorPrototype
   case intlDateTimeFormatPrototype
   case intlDisplayNamesPrototype
+  case intlDurationFormatPrototype
   case intlListFormatPrototype
   case intlLocalePrototype
   case intlNumberFormatPrototype

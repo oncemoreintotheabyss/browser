@@ -73,6 +73,9 @@ enum InternalSlotKind: UInt8 {
   /// [[Type]], [[Fallback]], and [[LanguageDisplay]] (undefined unless the
   /// type is `language`).
   case intlDisplayNames
+  /// An Intl.DurationFormat: its slots as `DurationFormatRecord` stores
+  /// them.
+  case intlDurationFormat
   /// An Intl.ListFormat: [[Locale]], the data locale, [[Type]], and
   /// [[Style]], as strings.
   case intlListFormat

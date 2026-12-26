@@ -200,6 +200,7 @@ final class ChildWindows {
       cookieStore: host.cookieStore, documentCookies: host.documentCookies,
       styleDeclarations: host.styleDeclarations,
       frames: host.frames, scripts: host.scripts, images: host.images, baseURLs: host.baseURLs,
-      trustedTypes: host.trustedTypes, sanitizing: host.sanitizing)
+      trustedTypes: host.trustedTypes, sanitizing: host.sanitizing,
+      windowGeometry: host.windowGeometry)
   }
 }

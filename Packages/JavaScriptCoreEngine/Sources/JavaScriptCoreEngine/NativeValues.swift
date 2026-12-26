@@ -72,6 +72,7 @@ enum NativeResult {
   case nodes([NodeID])
   case nothing
   case number(Int)
+  case numbers([Double])
   /// A native object, which the script holds as an opaque wrapper that keeps it alive; nil
   /// is `null`.
   case object(NSObject?)
@@ -93,6 +94,7 @@ extension DOMBindings {
     case .nodes(let nodes): JSValue(object: nodes.map { handle(for: $0) }, in: context)
     case .nothing: JSValue(undefinedIn: context)
     case .number(let number): JSValue(int32: Int32(clamping: number), in: context)
+    case .numbers(let numbers): JSValue(object: numbers, in: context)
     case .object(let object): object.map { JSValue(object: $0, in: context) } ?? null
     case .range(let range, let node):
       JSValue(

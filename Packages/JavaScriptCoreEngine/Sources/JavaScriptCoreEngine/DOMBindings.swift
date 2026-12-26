@@ -125,6 +125,7 @@ final class DOMBindings {
     "CSS",
     "Window",
     "EventHandlers",
+    "WindowGeometry",
     "UnloadDocument",
     "Performance",
     "Location",
@@ -223,6 +224,7 @@ final class DOMBindings {
     installSanitizerFunctions()
     installTrustedTypesFunctions()
     installWebSocketFunctions()
+    installWindowGeometryFunctions()
     for name in Self.scripts {
       runBindingScript(named: name)
     }

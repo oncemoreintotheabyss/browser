@@ -39,7 +39,8 @@ extension JSRuntime {
     defer { heap.closeRootScope(scope) }
     _ = heap.root(error)
     _ = heap.root(suppressed)
-    let object = makeObject(prototype: currentRealm[.suppressedErrorPrototype], slots: .errorData)
+    let object = makeErrorObject(
+      prototype: currentRealm[.suppressedErrorPrototype], isMadeByConstructor: false)
     _ = heap.root(.object(object))
     defineSuppressedErrorFields(object, error: error, suppressed: suppressed)
     return .object(object)

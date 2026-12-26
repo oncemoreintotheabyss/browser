@@ -214,16 +214,30 @@ enum InternalSlotKind: UInt8 {
 
 extension JSRuntime {
   /// A new ordinary object with internal slots of `kind`; an error's
-  /// record the stack trace.
+  /// record the stack trace, leaving out the error constructor that is
+  /// making it.
   mutating func makeObject(
     prototype: JSObject,
     slots kind: InternalSlotKind,
     values: [JSValue] = []
   ) -> JSObject {
+    if kind == .errorData {
+      return makeErrorObject(prototype: prototype, isMadeByConstructor: true)
+    }
     let object = heap.makeObject(prototype: prototype)
-    let slotValues =
-      kind == .errorData ? stackTraceSlots(isPending: false, isMadeByConstructor: true) : values
-    heap.setInternalSlots(InternalSlots(kind: kind.rawValue, values: slotValues), of: object)
+    heap.setInternalSlots(InternalSlots(kind: kind.rawValue, values: values), of: object)
+    return object
+  }
+
+  /// A new ordinary object with [[ErrorData]] and the stack trace. The
+  /// innermost built-in is left out when it is the error constructor
+  /// making the error, and kept when it is a built-in that makes one
+  /// (`Promise.any`'s AggregateError, `dispose`'s SuppressedError).
+  mutating func makeErrorObject(prototype: JSObject, isMadeByConstructor: Bool) -> JSObject {
+    let object = heap.makeObject(prototype: prototype)
+    let values = stackTraceSlots(isPending: false, isMadeByConstructor: isMadeByConstructor)
+    heap.setInternalSlots(
+      InternalSlots(kind: InternalSlotKind.errorData.rawValue, values: values), of: object)
     return object
   }
 

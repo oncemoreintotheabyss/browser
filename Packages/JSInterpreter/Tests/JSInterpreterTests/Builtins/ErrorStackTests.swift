@@ -1,3 +1,4 @@
+import JSInterpreter
 import Testing
 
 /// Error.prototype.stack: the stack trace recorded when an error is made,
@@ -56,5 +57,21 @@ import Testing
   @Test func anAnonymousFunctionHasAnEmptyName() {
     let source = "(() => new TypeError())().stack"
     #expect(evaluate(source) == "@:1:8\nglobal code@:1:1")
+  }
+
+  @Test func anAggregateErrorABuiltInMakesShowsTheBuiltIn() throws {
+    var runtime = JSRuntime()
+    _ = evaluate("var stack; Promise.any([]).catch(error => { stack = error.stack })", in: &runtime)
+    try runtime.runPendingJobs()
+    #expect(evaluate("stack", in: &runtime) == "any@[native code]\nglobal code@:1:12")
+  }
+
+  @Test func aSuppressedErrorABuiltInMakesShowsTheBuiltIn() {
+    let source = """
+      const stack = new DisposableStack()
+      stack.defer(() => { throw 1 }); stack.defer(() => { throw 2 })
+      try { stack.dispose() } catch (error) { error.stack }
+      """
+    #expect(evaluate(source) == "dispose@[native code]\nglobal code@:3:7")
   }
 }

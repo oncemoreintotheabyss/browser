@@ -10,8 +10,8 @@ import WPTSubtests
 /// Not here: the `parsing` folders Style reports (`styleFolders`);
 /// `css/css-contain`, which Style's "wpt css-contain" row reports whole;
 /// `css/css-flexbox`, which `FlexboxConformanceTests` and `WPTNotRunYetTests` report; and
-/// `css/css-grid` and `css/css-sizing`, which `GridConformanceTests` and
-/// `SizingConformanceTests` report whole; and
+/// the directories whose check-layout ratchets count the rest of them (`countsTheRest`:
+/// `css/css-align`, `css/css-grid`, and `css/css-sizing`); and
 /// `css/css-zoom`, whose one test is a crash test, which WPTSubtests does not count yet (#2935);
 /// and `css/css-gcpm` and `css/css-round-display`, whose files are all manual tests, which
 /// web-platform-tests' manifest does not count.
@@ -20,7 +20,6 @@ import WPTSubtests
   /// level of the spec's series.
   /// `css/printing` tests printing across several specs, so it names none.
   static let directories: [String: String?] = [
-    "css/css-align": "css-align-3",
     "css/css-anchor-position": "css-anchor-position-1",
     "css/css-box": "css-box-3",
     "css/css-break": "css-break-3",
@@ -47,7 +46,6 @@ import WPTSubtests
 
   /// The folders of property files Style runs and reports in its rows of the same names.
   static let styleFolders = [
-    "css/css-align/parsing/",
     "css/css-box/parsing/",
     "css/css-content/parsing/",
     "css/css-display/parsing/",

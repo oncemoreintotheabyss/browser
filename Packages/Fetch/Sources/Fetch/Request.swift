@@ -143,6 +143,12 @@ public struct Request: Sendable {
   /// `NetworkFrameworkHTTP` rather than part of the contract.
   var forcesNewConnection = false
 
+  /// For a WebSocket request, the subprotocols its handshake offers, in order; the standard
+  /// puts them in a `Sec-WebSocket-Protocol` header, which Network.framework writes here.
+  ///
+  /// https://websockets.spec.whatwg.org/#concept-websocket-establish
+  var webSocketProtocols: [String] = []
+
   /// A navigation request: destination "document", "embed", "frame", "iframe", or "object".
   ///
   /// https://fetch.spec.whatwg.org/#navigation-request

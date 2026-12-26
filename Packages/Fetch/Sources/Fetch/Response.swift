@@ -34,6 +34,11 @@ public struct Response: Sendable {
   /// callers no reason; never show it to a page.
   public var networkError: NetworkError?
 
+  /// For a WebSocket request, the connection the handshake opened.
+  ///
+  /// https://websockets.spec.whatwg.org/#concept-websocket-establish
+  var webSocketChannel: WebSocketChannel?
+
   private var internalStorage: InternalResponse?
 
   public init(

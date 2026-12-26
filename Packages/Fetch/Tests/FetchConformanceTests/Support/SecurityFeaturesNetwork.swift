@@ -35,6 +35,12 @@ final class SecurityFeaturesNetwork: HTTPNetwork {
     return response
   }
 
+  /// A WebSocket's handshake is answered as any request: the tests ask only whether it would
+  /// be blocked.
+  func openWebSocket(_ request: Request) async throws -> Response {
+    try await send(request)
+  }
+
   static func redirection(of url: WebURL) -> String? {
     guard let query = url.query, query.hasPrefix("redirection=") else { return nil }
     return String(query.dropFirst("redirection=".count))

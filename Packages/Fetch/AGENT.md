@@ -43,6 +43,10 @@ Exposed, all `Sendable`:
 - `DataURL`: the `data:` URL processor, `mimeType` and `body`.
 - `HTTPNetwork`: the protocol under "HTTP-network fetch", `send(_ request: Request) async throws -> Response`, which must not follow redirects.
   `NetworkFrameworkHTTP` is the real one (`timeout`), speaking HTTP/2 to an `https` server that chooses `h2` by ALPN and HTTP/1.1 otherwise; a thrown `NetworkError` keeps its kind.
+- `Fetcher.establishWebSocketConnection(url:protocols:client:) async throws(NetworkError) -> WebSocketChannel`: the WebSockets standard's "establish a WebSocket connection", a fetch in the WebSocket mode, so main fetch's checks, its headers, and the response's `Set-Cookie` apply as to any request.
+  HTTP-network fetch opens the connection for that mode with `HTTPNetwork.openWebSocket(_:)`, whose default is a `WebSocketChannel` to the request's current URL; a fake network can answer it as any request.
+- `WebSocketChannel`: a connection over Network.framework, which does the opening handshake and the framing (`open(url:protocols:headers:timeout:)`, `selectedProtocol`, `extensions`, `responseHeaders`, `send(_:)`, `receive() async -> WebSocketChannelEvent`, `close(code:reason:)`).
+  `WebSocketPayload`: `.text`, `.binary`. `WebSocketChannelEvent`: `.message`, `.closed(code:reason:wasClean:)`, 1005 for a close with no code and 1006 for one without a closing handshake.
 
 Test support, the `WPTPageFetching` library, for other packages' test targets only (#1929):
 

@@ -1,0 +1,1 @@
+- Added WebSocket connections over Network.framework, established through fetch with its checks, headers, and cookies.

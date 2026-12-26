@@ -9,4 +9,17 @@ public protocol HTTPNetwork: Sendable {
   /// response like any other. Throws only when there is no response at all (a DNS, connection,
   /// or TLS failure), which fetch turns into a network error.
   func send(_ request: Request) async throws -> Response
+
+  /// "Obtain a WebSocket connection" for a request in the WebSocket mode, and its opening
+  /// handshake: a 101 response that carries the connection. By default, a `WebSocketChannel`
+  /// over Network.framework to the request's current URL.
+  ///
+  /// https://websockets.spec.whatwg.org/#concept-websocket-connection-obtain
+  func openWebSocket(_ request: Request) async throws -> Response
+}
+
+extension HTTPNetwork {
+  public func openWebSocket(_ request: Request) async throws -> Response {
+    try await Fetcher.obtainWebSocketConnection(request)
+  }
 }

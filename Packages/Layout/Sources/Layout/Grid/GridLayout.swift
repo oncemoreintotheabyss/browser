@@ -16,6 +16,9 @@ struct GridLayout {
   let container: Box
   /// The container's content box: its width, and its height when definite.
   let inside: ContainingBlock
+  /// The container's `height`, `min-height`, and `max-height`, which say how many rows an
+  /// `auto-fill` repetition makes when its height is not definite.
+  var heights: BlockHeight?
 
   private var style: ComputedStyle { container.style }
 
@@ -23,38 +26,40 @@ struct GridLayout {
     let items = Self.items(of: container)
     let columnGap = Self.gap(style.columnGap, basis: inside.width)
     let rowGap = Self.gap(style.rowGap, basis: inside.height)
-    let templateColumns = style.gridTemplateColumns.explicitSizes(
-      available: inside.width, gap: columnGap)
-    let templateRows = style.gridTemplateRows.explicitSizes(available: inside.height, gap: rowGap)
+    let explicitColumns = ExplicitGridAxis.columns(
+      of: style, available: inside.width, gap: columnGap)
+    let explicitRows = ExplicitGridAxis.rows(
+      of: style, available: inside.height, heights: heights, gap: rowGap)
     let placement = GridPlacement(
-      items: items, container: style, explicitColumns: templateColumns.count,
-      explicitRows: templateRows.count)
+      items: items, container: style, columns: explicitColumns, rows: explicitRows)
     let widths = IntrinsicWidths(measurer: blockLayout.measurer)
     let columns = GridTrackSizing(
       sizes: Self.tracks(
-        templateColumns, auto: style.gridAutoColumns, count: placement.columnCount),
+        explicitColumns.sizes, auto: style.gridAutoColumns, count: placement.columnCount),
       available: inside.width, gap: columnGap,
-      stretchesAutoTracks: [.normal, .stretch].contains(style.justifyContent.keyword)
+      stretchesAutoTracks: [.normal, .stretch].contains(style.justifyContent.keyword),
+      collapsed: explicitColumns.collapsedTracks(occupied: placement.areas.map(\.columns))
     ).resolve(
       zip(items, placement.areas).map { item, area in
         let sizes = widths.contribution(of: item)
         return .init(tracks: area.columns, minimum: sizes.minimum, maximum: sizes.maximum)
       })
     var placed = zip(items, placement.areas).map { item, area in
-      GridItemLayout(layout: self, item: item, area: area, columns: columns, columnGap: columnGap)
+      GridItemLayout(layout: self, item: item, area: area, columns: columns)
     }
     let rows = GridTrackSizing(
-      sizes: Self.tracks(templateRows, auto: style.gridAutoRows, count: placement.rowCount),
+      sizes: Self.tracks(explicitRows.sizes, auto: style.gridAutoRows, count: placement.rowCount),
       available: inside.height, gap: rowGap,
-      stretchesAutoTracks: [.normal, .stretch].contains(style.alignContent.keyword)
+      stretchesAutoTracks: [.normal, .stretch].contains(style.alignContent.keyword),
+      collapsed: explicitRows.collapsedTracks(occupied: placement.areas.map(\.rows))
     ).resolve(
       placed.map { .init(tracks: $0.area.rows, minimum: $0.outerHeight, maximum: $0.outerHeight) })
     var contents = BlockContents()
     for index in placed.indices {
-      placed[index].place(rows: rows, rowGap: rowGap, origin: contentOrigin)
+      placed[index].place(rows: rows, origin: contentOrigin)
       if let fragment = placed[index].fragment { contents.fragments.append(.box(fragment)) }
     }
-    contents.height = inside.height ?? (rows.reduce(0, +) + rowGap * Double(max(0, rows.count - 1)))
+    contents.height = inside.height ?? rows.total
     contents.hasInFlowChildren = !items.isEmpty
     contents.hasOnlyCollapsedThroughChildren = items.isEmpty
     return contents

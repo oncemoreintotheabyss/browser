@@ -1,0 +1,28 @@
+{
+  "description": "repeat(auto-fit) collapses the repeated tracks no item is in (CSS Grid Layout 2, section 7.2.3.2): each is 0 wide and the gaps on either side of it collapse. Before a 50 column, with 10 gaps, 100-wide columns fit three times in 400; one item fills the first, so the other two collapse and an item in the 50 column is at 110. A floated grid sizes its auto-fit repetition once, and an item only in the 50 column after it collapses it: the float is 50 wide.",
+  "source": "own",
+  "viewport": { "width": 400, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "column-gap": 10, "display": "grid", "grid-template-columns": [{ "repeat": "auto-fit", "tracks": [100] }, 50] },
+          "children": [
+            { "node": 3, "style": { "display": "block", "height": 20 } },
+            { "node": 4, "style": { "display": "block", "grid-column-start": -2, "grid-row-start": 1, "height": 20 } }
+          ]
+        },
+        {
+          "node": 5,
+          "style": { "column-gap": 10, "display": "grid", "float": "left", "grid-template-columns": [{ "repeat": "auto-fit", "tracks": [100] }, 50] },
+          "children": [
+            { "node": 6, "style": { "display": "block", "grid-column-start": -2, "height": 20 } }
+          ]
+        }
+      ]
+    }
+  }
+}

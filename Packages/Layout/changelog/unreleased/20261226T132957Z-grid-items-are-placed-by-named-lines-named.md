@@ -1,0 +1,1 @@
+- Grid items are placed by named lines, named spans, and grid-template-areas, which also sizes the explicit grid; repeat(auto-fit) collapses its empty tracks, and repeat(auto-fill) rows count against max-height and min-height.

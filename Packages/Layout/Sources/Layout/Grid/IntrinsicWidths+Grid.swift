@@ -7,13 +7,14 @@ extension IntrinsicWidths {
     let items = GridLayout.items(of: box)
     guard !items.isEmpty else { return .zero }
     let gap = GridLayout.gap(box.style.columnGap, basis: nil)
-    let templateColumns = box.style.gridTemplateColumns.explicitSizes(available: nil, gap: gap)
-    let templateRows = box.style.gridTemplateRows.explicitSizes(available: nil, gap: 0)
+    let explicitColumns = ExplicitGridAxis.columns(of: box.style, available: nil, gap: gap)
+    let explicitRows = ExplicitGridAxis.rows(
+      of: box.style, available: nil, heights: nil, gap: 0)
     let placement = GridPlacement(
-      items: items, container: box.style, explicitColumns: templateColumns.count,
-      explicitRows: templateRows.count)
+      items: items, container: box.style, columns: explicitColumns, rows: explicitRows)
     let tracks = GridLayout.tracks(
-      templateColumns, auto: box.style.gridAutoColumns, count: placement.columnCount)
+      explicitColumns.sizes, auto: box.style.gridAutoColumns, count: placement.columnCount)
+    let collapsed = explicitColumns.collapsedTracks(occupied: placement.areas.map(\.columns))
     let contributions = zip(items, placement.areas).map { item, area in
       let sizes = contribution(of: item)
       return GridTrackSizing.Contribution(
@@ -23,11 +24,10 @@ extension IntrinsicWidths {
       let narrowed = contributions.map {
         GridTrackSizing.Contribution(tracks: $0.tracks, minimum: pick($0), maximum: pick($0))
       }
-      let sizes = GridTrackSizing(
-        sizes: tracks, available: nil, gap: gap, stretchesAutoTracks: false
+      return GridTrackSizing(
+        sizes: tracks, available: nil, gap: gap, stretchesAutoTracks: false, collapsed: collapsed
       )
-      .resolve(narrowed)
-      return sizes.reduce(0, +) + gap * Double(max(0, sizes.count - 1))
+      .resolve(narrowed).total
     }
     return IntrinsicSizes(minimum: width(\.minimum), maximum: width(\.maximum))
   }

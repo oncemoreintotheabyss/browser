@@ -44,6 +44,41 @@ import Testing
       ])
   }
 
+  @Test func setHTMLAndParseHTMLParseWithThePagesSanitizerConfiguration() throws {
+    let sanitizing = RecordingSanitizing()
+    let page = DocumentPage("bindings.html", sanitizing: sanitizing)
+
+    try page.run("set-html.js")
+
+    #expect(
+      page.messages == [
+        "abce<i>f</i> 2",
+        "<p>1</p>",
+        "<s>2</s>",
+        #"<script>1</script><i onclick="x">2</i>"#,
+        "<p>1</p>",
+        "0 1",
+        "0",
+        "<p>1</p> true",
+        #"<p onclick="x">1</p>"#,
+        "TypeError TypeError TypeError TypeError",
+      ])
+    #expect(sanitizing.calls.filter { $0.hasPrefix("parserConfiguration") }.count == 6)
+  }
+
+  @Test func withoutSanitizingOnlyTheUnsafeMethodsParse() throws {
+    let page = DocumentPage("bindings.html")
+
+    try page.run("set-html-unsafe.js")
+
+    #expect(
+      page.messages == [
+        #"<script>1</script><i onclick="x">2</i> undefined undefined"#,
+        "<p>1</p>",
+        "TypeError",
+      ])
+  }
+
   @Test func withoutSanitizingThereIsNoSanitizerClass() throws {
     let page = DocumentPage("bindings.html")
 

@@ -1,4 +1,5 @@
 import Foundation
+import HTMLParser
 import JavaScriptCore
 import ScriptEngineInterface
 
@@ -25,6 +26,21 @@ extension DOMBindings {
     define("sanitizerConfiguration") { arguments in
       guard let sanitizer = arguments.sanitizer(0)?.sanitizer else { return .object(nil) }
       return .object(SanitizerValues.object(sanitizer.configuration))
+    }
+    // `parserSanitizer(configuration, safe)`: the parser sanitizer configuration, held by the
+    // script, that a sanitizer's configuration, a converted dictionary, or null (the "default"
+    // preset) gives; null when it is not valid.
+    define("parserSanitizer") { [unowned self] arguments in
+      guard let sanitizing = self.host.sanitizing, arguments.values.count > 1 else {
+        return .object(nil)
+      }
+      let given = arguments.values[0]
+      let dictionary =
+        arguments.sanitizer(0)?.sanitizer.configuration
+        ?? SanitizerValues.dictionary(given) ?? sanitizing.builtInSafeDefault
+      let safe = arguments.values[1].toBool()
+      let configuration = sanitizing.parserConfiguration(dictionary, safe: safe)
+      return .object(configuration.map(NativeParserSanitizer.init))
     }
     // `sanitizerChange(sanitizer, method, argument)`: whether the method changed it.
     define("sanitizerChange") { arguments in
@@ -70,9 +86,26 @@ final class NativeSanitizer: NSObject {
   }
 }
 
+/// A parser sanitizer configuration as its script holds it, between reading the options and
+/// parsing.
+@MainActor
+final class NativeParserSanitizer: NSObject {
+  let configuration: any HTMLSanitizerConfiguration
+
+  init(_ configuration: any HTMLSanitizerConfiguration) {
+    self.configuration = configuration
+  }
+}
+
 extension NativeArguments {
   func sanitizer(_ index: Int) -> NativeSanitizer? {
     guard index < values.count else { return nil }
     return values[index].toObject() as? NativeSanitizer
+  }
+
+  /// The parser sanitizer configuration at `index`, or nil when there is none.
+  func parserSanitizer(_ index: Int) -> (any HTMLSanitizerConfiguration)? {
+    guard index < values.count else { return nil }
+    return (values[index].toObject() as? NativeParserSanitizer)?.configuration
   }
 }

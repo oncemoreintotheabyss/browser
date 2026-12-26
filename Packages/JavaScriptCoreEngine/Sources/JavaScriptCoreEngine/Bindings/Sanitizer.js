@@ -216,4 +216,30 @@
   }
 
   bindings.expose("Sanitizer", Sanitizer);
+
+  // "Get a sanitizer config from options": the parser sanitizer configuration the options'
+  // `sanitizer` member gives (a Sanitizer, a SanitizerConfig, or the "default" preset, which
+  // is also what a safe method uses when there is none), or null for an unsafe method given
+  // none. A configuration that is not valid throws a TypeError.
+  // https://html.spec.whatwg.org/#get-a-sanitizer-config-from-options
+  bindings.parserSanitizer = function parserSanitizer(options, safe) {
+    let given = member(options, "sanitizer");
+    if (given === undefined) {
+      if (!safe) return null;
+      given = "default";
+    }
+    let configuration = null;
+    if (sanitizers.has(given)) {
+      configuration = sanitizers.get(given);
+    } else if (takesDictionary(given)) {
+      configuration = config(given);
+    } else if (domString(given) !== "default") {
+      throw new TypeError(`"${domString(given)}" is not a SanitizerPresets value`);
+    }
+    const handle = native.parserSanitizer(configuration, safe);
+    if (handle === null || handle === undefined) {
+      throw new TypeError("The Sanitizer configuration is not valid");
+    }
+    return handle;
+  };
 })

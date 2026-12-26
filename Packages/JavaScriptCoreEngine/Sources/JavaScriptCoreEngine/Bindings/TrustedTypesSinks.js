@@ -86,6 +86,9 @@
   wrapSetter(Element.prototype, "innerHTML", "TrustedHTML", "Element innerHTML", { stringify: nullIsEmpty });
   wrapMethod(Element.prototype, "insertAdjacentHTML", 1, "TrustedHTML", "Element insertAdjacentHTML");
   wrapMethod(DOMParser.prototype, "parseFromString", 0, "TrustedHTML", "DOMParser parseFromString");
+  // Their options are not checked yet: a TrustedHTMLParserOptions is not built.
+  wrapMethod(Element.prototype, "setHTMLUnsafe", 0, "TrustedHTML", "Element setHTMLUnsafe");
+  wrapMethod(bindings.interfaces.Document, "parseHTMLUnsafe", 0, "TrustedHTML", "Document parseHTMLUnsafe");
   wrapSetter(HTMLIFrameElement.prototype, "srcdoc", "TrustedHTML", "HTMLIFrameElement srcdoc");
   wrapSetter(HTMLScriptElement.prototype, "src", "TrustedScriptURL", "HTMLScriptElement src", {
     stringify: bindings.usvString,

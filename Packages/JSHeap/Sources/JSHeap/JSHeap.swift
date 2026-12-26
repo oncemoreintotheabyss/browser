@@ -29,6 +29,9 @@ public struct JSHeap: ~Copyable {
   /// The key `"length"`, made when the first array is, and kept alive from
   /// then on.
   var lengthKey: PropertyKey?
+  /// The shape of a function with only its `length` and `name`, once one is
+  /// made with both.
+  var functionShape: FunctionPropertiesShape?
   /// The root stack, which is also the interpreter's register file, and so
   /// reachable from inlined code in other modules.
   @usableFromInline var rootStack: [JSValue] = []

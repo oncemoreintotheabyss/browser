@@ -58,13 +58,13 @@ import Testing
       ])
   }
 
-  /// The supported tokens are the link types the user agent processes on the element, and the
-  /// bindings process none of `noopener`, `noreferrer`, and `opener` yet.
-  @Test func relListSupportsNoTokenWithoutThrowing() throws {
+  /// The supported tokens are the link types the user agent processes on the element:
+  /// `noopener`, `noreferrer`, and `opener`.
+  @Test func relListSupportsTheLinkTypesFollowingTheLinkProcesses() throws {
     let page = hyperlinksPage()
 
     try page.run("hyperlink-rel-supports.js")
 
-    #expect(page.messages == ["false false false false false", "true"])
+    #expect(page.messages == ["true true true false false", "true"])
   }
 }

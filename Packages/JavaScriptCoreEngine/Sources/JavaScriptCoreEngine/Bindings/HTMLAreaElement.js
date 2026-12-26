@@ -50,9 +50,8 @@
   reflectString(HTMLAreaElement.prototype, "target", "target");
   reflectString(HTMLAreaElement.prototype, "download", "download");
   reflectString(HTMLAreaElement.prototype, "rel", "rel");
-  // Its supported tokens are the link types it processes: none of `noopener`, `noreferrer`,
-  // and `opener` yet.
-  bindings.defineTokenList(HTMLAreaElement.prototype, "relList", "rel", []);
+  // Its supported tokens are the link types it processes, which following it does.
+  bindings.defineTokenList(HTMLAreaElement.prototype, "relList", "rel", ["noopener", "noreferrer", "opener"]);
   bindings.mixin(HTMLAreaElement, bindings.HTMLHyperlinkElementUtils);
   bindings.expose("HTMLAreaElement", HTMLAreaElement);
 })

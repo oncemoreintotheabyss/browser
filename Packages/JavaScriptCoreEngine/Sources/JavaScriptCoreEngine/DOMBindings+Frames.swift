@@ -15,18 +15,22 @@ extension DOMBindings {
       let index = arguments.values.first.map { Int($0.toInt32()) } ?? -1
       return .object(self.childWindows.window(at: index))
     }
-    // `navigateFrame(url)`: navigates this window's iframe to `url`; false for a top-level
-    // window.
+    // `navigateFrame(url, referrerPolicy)`: navigates this window's iframe, or this auxiliary
+    // window, to `url`, its request with `referrerPolicy` when there is one; false for a
+    // top-level window.
     define("navigateFrame") { [unowned self] arguments in
       guard let navigatesFrame else { return .boolean(false) }
-      navigatesFrame(arguments.string(0))
+      navigatesFrame(arguments.string(0), arguments.optionalString(1) ?? "")
       return .boolean(true)
     }
-    // `navigateNamedFrame(name, url)`: navigates the window of the document's first iframe,
-    // in tree order, whose `name` is `name`, to `url`; false when no iframe with a window has
-    // that name.
+    // `navigateNamedFrame(name, url, referrerPolicy)`: navigates the window of the document's
+    // first iframe, in tree order, whose `name` is `name`, to `url`; false when no iframe with
+    // a window has that name.
     define("navigateNamedFrame") { [unowned self] arguments in
-      .boolean(navigateFrame(named: arguments.string(0), to: arguments.string(1)))
+      .boolean(
+        navigateFrame(
+          named: arguments.string(0), to: arguments.string(1),
+          referrerPolicy: arguments.optionalString(2) ?? ""))
     }
   }
 
@@ -34,7 +38,7 @@ extension DOMBindings {
   /// returns whether there was one: the child navigable a hyperlink's `target` chooses.
   ///
   /// https://html.spec.whatwg.org/multipage/document-sequences.html#the-rules-for-choosing-a-navigable
-  private func navigateFrame(named name: String, to url: String) -> Bool {
+  private func navigateFrame(named name: String, to url: String, referrerPolicy: String) -> Bool {
     guard !name.isEmpty, let document = host.document else { return false }
     let dom = host.tree.dom
     let frames = dom.elements(withLocalName: "iframe", namespace: .htmlNamespace, in: document)
@@ -42,17 +46,18 @@ extension DOMBindings {
       dom.attribute("name", of: $0) == name && childWindows.window(of: $0) != nil
     }
     guard let named else { return false }
-    navigateFrame(of: named, to: url)
+    navigateFrame(of: named, to: url, referrerPolicy: referrerPolicy)
     return true
   }
 
-  /// Navigates `element`'s window to `url`, as setting its `location` asks, when the iframe
-  /// still has a window.
+  /// Navigates `element`'s window to `url`, as setting its `location` or following a
+  /// hyperlink asks, when the iframe still has a window. `referrerPolicy` is the request's,
+  /// which a hyperlink sets, or empty.
   ///
   /// https://html.spec.whatwg.org/multipage/nav-history-apis.html#location-object-navigate
-  func navigateFrame(of element: NodeID, to url: String) {
+  func navigateFrame(of element: NodeID, to url: String, referrerPolicy: String = "") {
     guard childWindows.window(of: element) != nil else { return }
-    navigate(element, to: .url(url), isInitialInsertion: false)
+    navigate(element, to: .url(url), isInitialInsertion: false, referrerPolicy: referrerPolicy)
   }
 
   /// Gives each newly connected iframe its window and processes its attributes, as HTML's
@@ -104,7 +109,9 @@ extension DOMBindings {
   }
 
   /// Navigates the iframe's window to `source` through the page's ``FrameLoading``.
-  private func navigate(_ element: NodeID, to source: FrameSource, isInitialInsertion: Bool) {
+  private func navigate(
+    _ element: NodeID, to source: FrameSource, isInitialInsertion: Bool, referrerPolicy: String = ""
+  ) {
     guard let frames = host.frames, source != .url("about:blank") else {
       childWindows.endNavigation(of: element)
       if isInitialInsertion { fireFrameLoad(at: element) }
@@ -121,7 +128,8 @@ extension DOMBindings {
         childWindows.endNavigation(of: element)
         fireFrameLoad(at: element)
       },
-      sandboxesOrigin: sandboxesOrigin(element), client: host.resourceClient)
+      sandboxesOrigin: sandboxesOrigin(element), client: host.resourceClient,
+      referrerPolicy: referrerPolicy)
     frames.loadFrame(source, navigation: navigation)
   }
 

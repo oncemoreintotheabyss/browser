@@ -25,6 +25,8 @@ struct StyledTreeBuilder {
   /// Each element's computed custom properties, for the elements that
   /// have any; an element shares its parent's storage until it sets one.
   var customProperties: [NodeID: [String: [CSSComponentValue]]] = [:]
+  /// Each element's `color-scheme` and `content`, where either is not `normal`.
+  var ownProperties: [NodeID: OwnPropertyValues] = [:]
   /// The depth of nested quotes, for `open-quote` and `close-quote`.
   var quoteDepth = 0
   /// Counters, as the walk meets elements in tree order.
@@ -149,12 +151,14 @@ struct StyledTreeBuilder {
     }
     return StyledDocument(
       tree: tree, nodes: nodes, styledNodes: styledNodes, customProperties: customProperties,
-      colorScheme: rootStyle.usedColorScheme)
+      ownProperties: ownProperties, colorScheme: rootStyle.usedColorScheme)
   }
 
-  /// Keeps an element's custom properties for `StyledDocument`, when it
-  /// has any.
+  /// Keeps an element's custom properties, `color-scheme`, and `content`
+  /// for `StyledDocument`, when they are not the initial ones.
   private mutating func recordCustomProperties(of element: NodeID, _ style: ComputedElement) {
+    let own = OwnPropertyValues(colorScheme: style.colorScheme, content: style.content)
+    if !own.isNormal { ownProperties[element] = own }
     guard !style.customProperties.isEmpty else { return }
     customProperties[element] = style.customProperties
   }

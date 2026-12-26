@@ -1,0 +1,30 @@
+html
+  display: block;
+  head
+    display: none;
+    style
+      display: none;
+      "\n  :root { color-scheme: only dark light; }\n  #quoted { content: open-quote \"a\\\"b\" attr(title) close-quote / \"alt\" \"text\"; }\n  #counted { content: counter(item, DECIMAL) counters(item, \".\", upper-roman); }\n  #reset { color-scheme: normal; content: none; }\n"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    div#quoted
+      display: block;
+      "q"
+    "\n"
+    div#counted
+      display: block;
+      "c"
+    "\n"
+    div#reset
+      display: block;
+      "r"
+    "\n"
+    div#plain
+      display: block;
+      "p"
+    "\n"

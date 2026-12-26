@@ -132,7 +132,7 @@ extension StyledTreeBuilder {
   ) {
     guard
       let computed = computePseudoElement(kind, of: element, style: style, container: container),
-      case .items(let items) = computed.content, computed.style.display != .none
+      case .items(let items, _) = computed.content, computed.style.display != .none
     else { return }
     var counters = elementCounters(computed, of: element, parent: styledNode)
     let text = generatedText(items, of: element, counters: &counters)

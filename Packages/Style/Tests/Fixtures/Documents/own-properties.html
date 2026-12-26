@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<style>
+  :root { color-scheme: only dark light; }
+  #quoted { content: open-quote "a\"b" attr(title) close-quote / "alt" "text"; }
+  #counted { content: counter(item, DECIMAL) counters(item, ".", upper-roman); }
+  #reset { color-scheme: normal; content: none; }
+</style>
+<div id="quoted">q</div>
+<div id="counted">c</div>
+<div id="reset">r</div>
+<div id="plain">p</div>

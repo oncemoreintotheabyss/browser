@@ -9,7 +9,7 @@ import StyleOutput
 /// `counters()`, and the four quote keywords. Images, `leader()`, and
 /// `contents` are not,
 /// so a declaration using them is invalid here. The alternative text after
-/// `/` is matched and dropped: it is for speech, not rendering.
+/// `/` is kept for `getComputedStyle()`: it is for speech, not rendering.
 enum ContentProperty {
   static let definition = PropertyDefinition(longhands: [.content]) { cursor in
     parse(&cursor).map { [.specified(.content($0))] }
@@ -23,15 +23,15 @@ enum ContentProperty {
       items.append(item)
     }
     guard !items.isEmpty else { return nil }
+    var alternativeText: [String] = []
     if cursor.consumeDelimiter("/") {
-      var alternativeCount = 0
-      while case .string = cursor.next?.tokenKind {
+      while case .string(let text) = cursor.next?.tokenKind {
         _ = cursor.consume()
-        alternativeCount += 1
+        alternativeText.append(text)
       }
-      guard alternativeCount > 0 else { return nil }
+      guard !alternativeText.isEmpty else { return nil }
     }
-    return .items(items)
+    return .items(items, alternativeText: alternativeText)
   }
 
   private static func contentItem(_ cursor: inout ValueCursor) -> GeneratedContent.Item? {

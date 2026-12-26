@@ -2,9 +2,8 @@ extension PropertyParsingPages {
   /// The files of the `parsing` folders of `css-borders`, `css-color-adjust`, `css-content`,
   /// `css-images`, `css-text-decor`, and `css-writing-modes` that `ComputedStylePageTests` runs:
   /// those of the properties Style has, and of the gradients `background-image` takes.
-  /// `color-scheme` and `content` are not computed values `StyleOutput` carries, so their
-  /// `-computed` files wait, and so do the gradient interpolation method and `conic-gradient()`
-  /// angle files, whose invalid cases would pass only because Style rejects the feature.
+  /// The gradient interpolation method and `conic-gradient()` angle files wait, whose invalid
+  /// cases would pass only because Style rejects the feature.
   static let otherModuleFiles: [String] = [
     "css/css-borders/parsing/border-color-computed.html",
     "css/css-borders/parsing/border-color-invalid.html",
@@ -25,8 +24,10 @@ extension PropertyParsingPages {
     "css/css-borders/parsing/border-width-invalid.html",
     "css/css-borders/parsing/border-width-shorthand.html",
     "css/css-borders/parsing/border-width-valid.html",
+    "css/css-color-adjust/parsing/color-scheme-computed.html",
     "css/css-color-adjust/parsing/color-scheme-invalid.html",
     "css/css-color-adjust/parsing/color-scheme-valid.html",
+    "css/css-content/parsing/content-computed.html",
     "css/css-content/parsing/content-invalid.html",
     "css/css-content/parsing/content-valid.html",
     "css/css-images/parsing/gradient-color-mix-variadic-computed.html",

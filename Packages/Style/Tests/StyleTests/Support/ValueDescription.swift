@@ -223,7 +223,8 @@ enum ValueDescription {
     switch content {
     case .none: return "none"
     case .normal: return "normal"
-    case .items(let items):
+    case .items(let items, let alternativeText):
+      let alternative = alternativeText.map { " / \"\($0)\"" }.joined()
       return items.map { item in
         switch item {
         case .attribute(let name): "attr(\(name))"
@@ -236,7 +237,7 @@ enum ValueDescription {
         case .openQuote: "open-quote"
         case .string(let text): "\"\(text)\""
         }
-      }.joined(separator: " ")
+      }.joined(separator: " ") + alternative
     }
   }
 }

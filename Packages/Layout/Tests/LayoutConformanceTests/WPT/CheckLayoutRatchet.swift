@@ -38,6 +38,7 @@ struct CheckLayoutRatchet: SuiteAdapter {
     "css/css-exclusions",
     "css/css-flexbox",
     "css/css-gaps",
+    "css/css-grid",
     "css/css-inline",
     "css/css-lists",
     "css/css-logical",
@@ -70,6 +71,13 @@ struct CheckLayoutRatchet: SuiteAdapter {
   var spec: String?
   /// The root of the web-platform-tests checkout.
   var suiteRoot = PackageFolders(containing: #filePath).suites.appending(path: "wpt")
+  /// Whether the folder's other test files are cases of the row too, each skipped as not run
+  /// yet (WPTSubtests' `WPTDirectoryCases`: a reftest one case, a testharness.js file its
+  /// subtests), so that the row's one record measures the whole folder.
+  var countsTheRest = false
+  /// Subfolders, by their paths in the folder ending in `/`, whose files another row reports,
+  /// left out of the rest.
+  var foldersLeftOut: [String] = []
 
   var folder: URL { suiteRoot.appending(path: path) }
 
@@ -85,9 +93,21 @@ struct CheckLayoutRatchet: SuiteAdapter {
       }
   }
 
-  /// Every page, by its path in the folder, with its file.
-  func cases() throws -> [TestCase<URL>] {
-    try pages().map { TestCase(id: $0, input: folder.appending(path: $0)) }
+  /// Every page, by its path in the folder, with its file; then, when the row counts the rest,
+  /// the cases of the folder's other test files, with no file, as they are not run.
+  func cases() throws -> [TestCase<URL?>] {
+    let pages = try pages()
+    let pageCases = pages.map { TestCase(id: $0, input: Optional(folder.appending(path: $0))) }
+    guard countsTheRest else { return pageCases }
+    let directory = WPTTestDirectory(
+      path: path, suiteFolder: suiteRoot, fetchedFolders: Self.fetchedFolders)
+    let pagesRun = Set(pages)
+    let excluded = try directory.testFiles().map(\.path).filter { file in
+      let name = String(file.dropFirst(path.count + 1))
+      return pagesRun.contains(name) || foldersLeftOut.contains { name.hasPrefix($0) }
+    }
+    let rest = try WPTDirectoryCases(directory: directory, excluding: Set(excluded)).cases()
+    return pageCases + rest.map { TestCase(id: $0.id, input: nil, standing: $0.standing) }
   }
 
   /// Runs every page, reports the row, and checks the failures against the list.
@@ -95,7 +115,10 @@ struct CheckLayoutRatchet: SuiteAdapter {
     let row = ReportRow(name: name, area: .css, suite: "wpt", path: path, spec: spec)
     let ratchet = Ratchet(row: row, folders: PackageFolders(containing: #filePath))
     try await ratchet.run(self) { page in
-      let outcome = try await CheckLayoutPage(file: page.input, suiteRoot: suiteRoot).outcome()
+      guard let file = page.input else {
+        return .skip(.other("not run yet: reftests, scripted pages, and crash tests"))
+      }
+      let outcome = try await CheckLayoutPage(file: file, suiteRoot: suiteRoot).outcome()
       switch outcome {
       case .notRunYet: return .skip(.needsScripting)
       case .checked(let mismatches) where mismatches.isEmpty: return .pass

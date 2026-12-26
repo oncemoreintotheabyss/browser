@@ -71,7 +71,7 @@ extension BlockLayout {
     let laidOut = layout(child, in: containingBlock, at: position, floats: &own)
     let naturalTop = position.top(marginTop: laidOut.marginTop)
     let marginsAboveEnd = position.top(marginTop: CollapsingMargin())
-    let clear = child.style.clear
+    let clear = child.style.clear.physical(in: containingBlock.direction)
     let isForced = floats.queue.containsFloat(clearedBy: clear)
     if isForced {
       floats.placeQueued(at: marginsAboveEnd)

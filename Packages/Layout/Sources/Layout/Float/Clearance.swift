@@ -35,7 +35,7 @@ extension BlockLayout {
     flow: inout BlockFlow,
     floats: inout FloatContext
   ) -> Bool {
-    let clear = child.style.clear
+    let clear = child.style.clear.physical(in: containingBlock.direction)
     let position = flow.nextPosition(containingBlockLeft: flow.frame.left + flow.contentOrigin.x)
     let marginsAboveEnd = position.top(marginTop: CollapsingMargin())
     let isForced = floats.queue.containsFloat(clearedBy: clear)

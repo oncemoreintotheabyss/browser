@@ -18,8 +18,9 @@ struct LaidOutFloat: Sendable {
     self.placement = placement
   }
 
-  /// A stand-in for `box` that only has a width, for intrinsic widths.
-  init(measuring box: Box, width: Double) {
+  /// A stand-in for `box` that only has a width, for intrinsic widths, in a container whose
+  /// `direction` is `direction`.
+  init(measuring box: Box, width: Double, direction: Direction) {
     node = box.node ?? StyledNodeID(index: -1)
     block = LaidOutBlock(
       fragment: BoxFragment(
@@ -33,8 +34,8 @@ struct LaidOutFloat: Sendable {
     )
     placement = FloatToPlace(
       node: node,
-      side: box.style.float,
-      clear: box.style.clear,
+      side: box.style.float.physical(in: direction),
+      clear: box.style.clear.physical(in: direction),
       size: Size(width: width, height: 0),
       containingBlockLeft: 0,
       containingBlockRight: width
@@ -97,8 +98,8 @@ extension BlockLayout {
       block: block,
       placement: FloatToPlace(
         node: box.node ?? StyledNodeID(index: -1),
-        side: box.style.float,
-        clear: box.style.clear,
+        side: box.style.float.physical(in: containingBlock.direction),
+        clear: box.style.clear.physical(in: containingBlock.direction),
         size: size,
         containingBlockLeft: containingBlockLeft,
         containingBlockRight: containingBlockLeft + containingBlock.width

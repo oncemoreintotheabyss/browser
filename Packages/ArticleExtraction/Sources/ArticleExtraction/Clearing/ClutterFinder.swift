@@ -8,15 +8,11 @@ struct ClutterFinder {
   private let body: NodeID
   let dom: DOMTree
   let text: RunningText
-  /// Nil when the page has nothing else, as its parts would then pass for articles.
-  private let storyLists: StoryLists?
 
-  init(body: NodeID, in page: Page) {
+  init(body: NodeID, in dom: DOMTree) {
     self.body = body
-    dom = page.tree.dom
+    self.dom = dom
     text = RunningText(of: body, in: dom)
-    let lists = StoryLists(of: page, text: text)
-    storyLists = lists.hasLongerText(in: body) ? lists : nil
   }
 
   /// Whether `element` is clutter, with everything in it.
@@ -25,7 +21,7 @@ struct ClutterFinder {
     // A picture stands in a `noscript` for a script that would load it.
     if dom.isElement(element, namedOneOf: ["noscript"]) { return !dom.hasMedia(in: element) }
     if dom.isElement(element, namedOneOf: ["form"]) { return share(of: element) < Self.smallShare }
-    if storyLists?.contains(element) == true || isSidebarCell(element) { return true }
+    if isSidebarCell(element) { return true }
     if dom.isInlineText(element) || dom.isTextElement(element) { return isLabel(element) }
     return isCommentSection(element) || isNamedAsClutter(element) || isLabel(element)
       || isListOfLinks(element) || isControls(element)

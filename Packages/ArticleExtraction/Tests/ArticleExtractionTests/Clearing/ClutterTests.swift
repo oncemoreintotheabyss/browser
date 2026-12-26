@@ -4,7 +4,9 @@ import Testing
 /// Each page says itself what is to go and what is to stay: its texts start with `Remove:`
 /// and `Keep:`.
 @Suite struct ClutterTests {
-  @Test(arguments: [("sidebar-in-a-table", 3), ("stories-beside-the-article", 0)])
+  @Test(arguments: [
+    ("chapters-of-the-page", 6), ("sidebar-in-a-table", 3), ("stories-beside-the-article", 0),
+  ])
   func leavesOutWhatStandsBesideTheArticle(page: String, kept: Int) throws {
     let content = try #require(try FixturePage("Clearing/\(page)").article?.content)
     #expect(content.contains("The river rose in the night"))

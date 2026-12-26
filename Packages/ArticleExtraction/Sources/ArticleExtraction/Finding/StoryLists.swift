@@ -16,12 +16,16 @@ struct StoryLists {
   /// How many of `stories` each element around them holds.
   private let storyCounts: [NodeID: Int]
 
-  init(of page: Page, text: RunningText) {
+  /// Finds the lists in `page`, whose running text is `text`. A page's own chapters, which
+  /// have addresses below its own, are stories only when `countsChapters` says so.
+  init(of page: Page, text: RunningText, countsChapters: Bool) {
     dom = page.tree.dom
     self.text = text
     let base = dom.baseURL(of: page.document)
     let headings = Set(text.runs.compactMap { [dom] run in dom.heading(around: run.block) })
-    stories = headings.filter { page.leadsToAnotherPageOfTheSite($0, base: base) }
+    stories = headings.filter { heading in
+      page.isStory(heading, base: base, countsChapters: countsChapters)
+    }
     var counts: [NodeID: Int] = [:]
     for ancestor in stories.flatMap({ [dom] story in dom.ancestors(of: story) }) {
       counts[ancestor, default: 0] += 1
@@ -32,11 +36,6 @@ struct StoryLists {
   /// Whether `element` is such a list.
   func contains(_ element: NodeID) -> Bool {
     storyCounts[element, default: 0] >= Self.fewestStories && contains([element])
-  }
-
-  /// Whether there is a longer text somewhere in `body` than such a list has.
-  func hasLongerText(in body: NodeID) -> Bool {
-    sections(of: [body]).contains { $0.running >= Self.longestSummary }
   }
 
   /// Whether `parts` are such a list together.
@@ -79,13 +78,22 @@ extension DOMTree {
 
 extension Page {
   /// Whether `heading` holds a link to another page of the same site, or is in one.
-  fileprivate func leadsToAnotherPageOfTheSite(_ heading: NodeID, base: WebURL) -> Bool {
+  fileprivate func isStory(_ heading: NodeID, base: WebURL, countsChapters: Bool) -> Bool {
     let around = tree.dom.descendants(of: heading) + tree.dom.ancestors(of: heading)
     return around.contains { node in
       guard tree.dom.isLinkElsewhere(node), let address = tree.dom.attribute("href", of: node),
         let target = WebURL(address, base: base)
       else { return false }
       return target.host == url.host && !target.isSamePage(as: url)
+        && (countsChapters || !target.isBelow(url))
     }
+  }
+}
+
+extension WebURL {
+  /// Whether this address is below that of `page`, as `/guide/rivers` is below `/guide`.
+  fileprivate func isBelow(_ page: WebURL) -> Bool {
+    let path = page.path.serialized
+    return self.path.serialized.hasPrefix(path.hasSuffix("/") ? path : path + "/")
   }
 }

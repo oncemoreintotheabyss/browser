@@ -44,6 +44,13 @@ extension JSRuntime {
   {
     let record = try thisDurationFormat(call, method)
     let duration = try toTemporalDuration(argument(call, 0))
+    return durationFormatParts(record, duration)
+  }
+
+  /// PartitionDurationFormatPattern of a duration under a format's record.
+  func durationFormatParts(_ record: DurationFormatRecord, _ duration: DurationRecord)
+    -> [DurationFormatPart]
+  {
     var fields: [DurationUnit: DecimalValue] = [:]
     for (unit, value) in zip(DurationUnit.allCases, duration.values) {
       fields[unit] = DecimalValue(exactly: value)

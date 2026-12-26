@@ -24,6 +24,9 @@ struct RelativeRounding {
   var timeZone: TemporalTimeZone?
   /// The calendar the date units are reckoned in.
   var calendar = "iso8601"
+  /// The exact time the duration is measured from, where a time zone may
+  /// show the origin's date and time twice; nil to resolve them.
+  var originEpochNanoseconds: Int128?
 
   /// Whether `unit` varies in length: a calendar unit, or a day in a
   /// time zone.
@@ -153,7 +156,12 @@ struct RelativeRounding {
       start.days = truncated(duration.days)
       end.days = start.days + increment * sign
     }
-    guard let startNanoseconds = self.end(start), let endNanoseconds = self.end(end) else {
+    // A window that starts at the origin starts at its exact time, which
+    // in a time zone's repeated hour is not always the earlier one.
+    let startsAtOrigin = start == DateDuration() ? originEpochNanoseconds : nil
+    guard let startNanoseconds = startsAtOrigin ?? self.end(start),
+      let endNanoseconds = self.end(end)
+    else {
       return nil
     }
     return NudgeWindow(

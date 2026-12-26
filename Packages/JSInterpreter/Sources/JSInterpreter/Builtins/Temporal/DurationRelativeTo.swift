@@ -1,9 +1,9 @@
 import JSHeap
 
-/// What Duration's relativeTo option holds: a plain date, or an exact
-/// time in a time zone.
+/// What Duration's relativeTo option holds: a plain date in its calendar,
+/// or an exact time in a time zone.
 enum RelativeTo {
-  case plain(ISODate)
+  case plain(ISODate, calendar: String)
   case zoned(ZonedDateTime)
 }
 
@@ -20,16 +20,20 @@ extension JSRuntime {
     let value = try get(options, heap.propertyKey("relativeTo"), receiver: .object(options))
     if value.isUndefined { return nil }
     if let zoned = zonedDateTime(of: value) { return .zoned(zoned) }
-    if let date = plainDate(of: value) ?? plainDateTime(of: value)?.date { return .plain(date) }
+    if let date = plainDate(of: value) ?? plainDateTime(of: value)?.date {
+      return .plain(date, calendar: calendarID(of: value))
+    }
     let parsed: ParsedRelativeTo
     if let object = value.object {
-      _ = try calendarWithISODefault(object)
+      let calendar = try calendarWithISODefault(object)
       let fields = try calendarFields(
-        object, includesTime: true, zoneNames: ["offset", "timeZone"], isPartial: false)
-      let dateTime = try isoDateTime(from: fields, isConstrained: true)
+        object, calendar: calendar, includesTime: true, zoneNames: ["offset", "timeZone"],
+        isPartial: false)
+      let dateTime = try isoDateTime(from: fields, calendar: calendar, isConstrained: true)
       parsed = ParsedRelativeTo(
         date: dateTime.date, time: dateTime.time, timeZone: fields.timeZone,
-        resolution: OffsetResolution(behaviour: Self.offsetBehaviour(fields.offset)))
+        resolution: OffsetResolution(behaviour: Self.offsetBehaviour(fields.offset)),
+        calendar: calendar)
     } else {
       parsed = try relativeTo(string: value)
     }
@@ -37,14 +41,15 @@ extension JSRuntime {
       guard parsed.date.isWithinLimits else {
         throw makeError(.rangeError, "relativeTo is out of range")
       }
-      return .plain(parsed.date)
+      return .plain(parsed.date, calendar: parsed.calendar)
     }
     let nanoseconds = try interpretISODateTimeOffset(
       parsed.date, parsed.time, in: timeZone, parsed.resolution)
     guard EpochNanoseconds.isValid(nanoseconds) else {
       throw makeError(.rangeError, "relativeTo is out of range")
     }
-    return .zoned(ZonedDateTime(epochNanoseconds: nanoseconds, timeZone: timeZone))
+    return .zoned(
+      ZonedDateTime(epochNanoseconds: nanoseconds, timeZone: timeZone, calendar: parsed.calendar))
   }
 
   /// What a relativeTo property bag or string gives before it becomes a
@@ -55,6 +60,7 @@ extension JSRuntime {
     var time: TimeRecord?
     var timeZone: TemporalTimeZone?
     var resolution: OffsetResolution
+    var calendar = "iso8601"
   }
 
   /// A relativeTo string: an ISO 8601 date or date-time, perhaps zoned.
@@ -77,7 +83,7 @@ extension JSRuntime {
       result.resolution.matchesMinutes =
         !(parsed.offset.map(Self.hasSubMinutePrecision) ?? false)
     }
-    _ = try canonicalizeCalendar(parsed.calendar ?? "iso8601")
+    result.calendar = try canonicalizeCalendar(parsed.calendar ?? "iso8601")
     return result
   }
 
@@ -86,14 +92,15 @@ extension JSRuntime {
   /// date, then its years, months, and weeks added in the calendar
   /// (the first steps of Duration's round and total with a plain
   /// relativeTo).
-  mutating func target(of duration: DurationRecord, relativeTo: ISODate) throws(JSThrow)
-    -> ISODateTime
+  mutating func target(of duration: DurationRecord, relativeTo: ISODate, calendar: String)
+    throws(JSThrow) -> ISODateTime
   {
     let time = ISODateTime(date: relativeTo).adding(
       nanoseconds: duration.dayAndTimeNanoseconds ?? 0)
     var dateDuration = duration.calendarDuration
     dateDuration.days = time.date.epochDays - relativeTo.epochDays
-    guard let date = relativeTo.adding(dateDuration, isConstrained: true) else {
+    guard let date = relativeTo.adding(dateDuration, isConstrained: true, calendar: calendar)
+    else {
       throw makeError(.rangeError, "The duration from relativeTo is out of range")
     }
     return ISODateTime(date: date, time: time.time)
@@ -103,11 +110,14 @@ extension JSRuntime {
   /// days from `relativeTo`, plus its days.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-datedurationdays>
-  mutating func days(of duration: DateDuration, relativeTo: ISODate) throws(JSThrow) -> Int128 {
+  mutating func days(of duration: DateDuration, relativeTo: ISODate, calendar: String)
+    throws(JSThrow) -> Int128
+  {
     var yearsMonthsWeeks = duration
     yearsMonthsWeeks.days = 0
     if yearsMonthsWeeks == DateDuration() { return Int128(duration.days) }
-    guard let later = relativeTo.adding(yearsMonthsWeeks, isConstrained: true) else {
+    guard let later = relativeTo.adding(yearsMonthsWeeks, isConstrained: true, calendar: calendar)
+    else {
       throw makeError(.rangeError, "The duration from relativeTo is out of range")
     }
     return Int128(duration.days + later.epochDays - relativeTo.epochDays)

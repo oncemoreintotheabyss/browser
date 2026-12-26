@@ -1,0 +1,1 @@
+- Temporal.Duration.prototype.toLocaleString formats through Intl.DurationFormat.

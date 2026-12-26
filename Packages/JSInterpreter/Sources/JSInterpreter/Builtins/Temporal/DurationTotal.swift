@@ -19,10 +19,10 @@ extension JSRuntime {
     case .zoned(let zoned):
       let target = try runtime.addZoned(zoned, record.internalDuration, isConstrained: true)
       return .number(try runtime.differenceZonedTotal(zoned, to: target, unit: unit))
-    case .plain(let relativeTo):
-      let target = try runtime.target(of: record, relativeTo: relativeTo)
+    case .plain(let relativeTo, let calendar):
+      let target = try runtime.target(of: record, relativeTo: relativeTo, calendar: calendar)
       let total = try runtime.differenceTotal(
-        from: ISODateTime(date: relativeTo), to: target, unit: unit)
+        from: ISODateTime(date: relativeTo), to: target, unit: unit, calendar: calendar)
       return .number(total)
     case nil:
       break

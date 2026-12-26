@@ -1,12 +1,3 @@
-Element.afterHTMLUnsafe: createParserOptions can inject a sanitizer
-Element.afterHTMLUnsafe: createParserOptions can inject a sanitizer config
-Element.afterHTMLUnsafe: createParserOptions can override a sanitizer config
-Element.afterHTMLUnsafe: createParserOptions can override runScripts from false to true
-Element.afterHTMLUnsafe: createParserOptions can override runScripts from true to false
-Element.afterHTMLUnsafe: createParserOptions can remove a sanitizer
-Element.afterHTMLUnsafe: createParserOptions receives correct type and sink name
-Element.afterHTMLUnsafe: createParserOptions with sanitizer prevents createHTML from running
-Element.afterHTMLUnsafe: exception in createParserOptions is rethrown and prevents createHTML
 Element.afterbegin: createParserOptions can inject a sanitizer
 Element.afterbegin: createParserOptions can inject a sanitizer config
 Element.afterbegin: createParserOptions receives correct type and sink name
@@ -31,24 +22,6 @@ Element.afterend: createParserOptions returning true fails
 Element.afterend: createParserOptions returning undefined fails
 Element.afterend: createParserOptions returning {runScripts: true} enables script execution
 Element.afterend: exception in createParserOptions is rethrown and prevents createHTML
-Element.appendHTMLUnsafe: createParserOptions can inject a sanitizer
-Element.appendHTMLUnsafe: createParserOptions can inject a sanitizer config
-Element.appendHTMLUnsafe: createParserOptions can override a sanitizer config
-Element.appendHTMLUnsafe: createParserOptions can override runScripts from false to true
-Element.appendHTMLUnsafe: createParserOptions can override runScripts from true to false
-Element.appendHTMLUnsafe: createParserOptions can remove a sanitizer
-Element.appendHTMLUnsafe: createParserOptions receives correct type and sink name
-Element.appendHTMLUnsafe: createParserOptions with sanitizer prevents createHTML from running
-Element.appendHTMLUnsafe: exception in createParserOptions is rethrown and prevents createHTML
-Element.beforeHTMLUnsafe: createParserOptions can inject a sanitizer
-Element.beforeHTMLUnsafe: createParserOptions can inject a sanitizer config
-Element.beforeHTMLUnsafe: createParserOptions can override a sanitizer config
-Element.beforeHTMLUnsafe: createParserOptions can override runScripts from false to true
-Element.beforeHTMLUnsafe: createParserOptions can override runScripts from true to false
-Element.beforeHTMLUnsafe: createParserOptions can remove a sanitizer
-Element.beforeHTMLUnsafe: createParserOptions receives correct type and sink name
-Element.beforeHTMLUnsafe: createParserOptions with sanitizer prevents createHTML from running
-Element.beforeHTMLUnsafe: exception in createParserOptions is rethrown and prevents createHTML
 Element.beforebegin: createParserOptions can inject a sanitizer
 Element.beforebegin: createParserOptions can inject a sanitizer config
 Element.beforebegin: createParserOptions receives correct type and sink name
@@ -101,51 +74,6 @@ Element.outerHTML: createParserOptions returning true fails
 Element.outerHTML: createParserOptions returning undefined fails
 Element.outerHTML: createParserOptions returning {runScripts: true} enables script execution
 Element.outerHTML: exception in createParserOptions is rethrown and prevents createHTML
-Element.parseHTMLUnsafe: createParserOptions can inject a sanitizer
-Element.parseHTMLUnsafe: createParserOptions can inject a sanitizer config
-Element.parseHTMLUnsafe: createParserOptions can override a sanitizer config
-Element.parseHTMLUnsafe: createParserOptions can remove a sanitizer
-Element.parseHTMLUnsafe: createParserOptions receives correct type and sink name
-Element.parseHTMLUnsafe: createParserOptions returning "foo" fails
-Element.parseHTMLUnsafe: createParserOptions returning 0 fails
-Element.parseHTMLUnsafe: createParserOptions returning 123 fails
-Element.parseHTMLUnsafe: createParserOptions returning false fails
-Element.parseHTMLUnsafe: createParserOptions returning null fails
-Element.parseHTMLUnsafe: createParserOptions returning true fails
-Element.parseHTMLUnsafe: createParserOptions returning undefined fails
-Element.prependHTMLUnsafe: createParserOptions can inject a sanitizer
-Element.prependHTMLUnsafe: createParserOptions can inject a sanitizer config
-Element.prependHTMLUnsafe: createParserOptions can override a sanitizer config
-Element.prependHTMLUnsafe: createParserOptions can override runScripts from false to true
-Element.prependHTMLUnsafe: createParserOptions can override runScripts from true to false
-Element.prependHTMLUnsafe: createParserOptions can remove a sanitizer
-Element.prependHTMLUnsafe: createParserOptions receives correct type and sink name
-Element.prependHTMLUnsafe: createParserOptions with sanitizer prevents createHTML from running
-Element.prependHTMLUnsafe: exception in createParserOptions is rethrown and prevents createHTML
-Element.replaceWithHTMLUnsafe: createParserOptions can inject a sanitizer
-Element.replaceWithHTMLUnsafe: createParserOptions can inject a sanitizer config
-Element.replaceWithHTMLUnsafe: createParserOptions can override a sanitizer config
-Element.replaceWithHTMLUnsafe: createParserOptions can override runScripts from false to true
-Element.replaceWithHTMLUnsafe: createParserOptions can override runScripts from true to false
-Element.replaceWithHTMLUnsafe: createParserOptions can remove a sanitizer
-Element.replaceWithHTMLUnsafe: createParserOptions receives correct type and sink name
-Element.replaceWithHTMLUnsafe: createParserOptions with sanitizer prevents createHTML from running
-Element.replaceWithHTMLUnsafe: exception in createParserOptions is rethrown and prevents createHTML
-Element.setHTMLUnsafe: createParserOptions can inject a sanitizer
-Element.setHTMLUnsafe: createParserOptions can inject a sanitizer config
-Element.setHTMLUnsafe: createParserOptions can override a sanitizer config
-Element.setHTMLUnsafe: createParserOptions can override runScripts from false to true
-Element.setHTMLUnsafe: createParserOptions can remove a sanitizer
-Element.setHTMLUnsafe: createParserOptions receives correct type and sink name
-Element.setHTMLUnsafe: createParserOptions returning "foo" fails
-Element.setHTMLUnsafe: createParserOptions returning 0 fails
-Element.setHTMLUnsafe: createParserOptions returning 123 fails
-Element.setHTMLUnsafe: createParserOptions returning false fails
-Element.setHTMLUnsafe: createParserOptions returning null fails
-Element.setHTMLUnsafe: createParserOptions returning true fails
-Element.setHTMLUnsafe: createParserOptions returning undefined fails
-Element.setHTMLUnsafe: createParserOptions with sanitizer prevents createHTML from running
-Element.setHTMLUnsafe: exception in createParserOptions is rethrown and prevents createHTML
 Element: createContextualFragment runs scripts by default
 Element: createContextualFragment with createParserOptions(runScripts=false) does not run scripts
 ShadowRoot.appendHTMLUnsafe: createParserOptions can inject a sanitizer

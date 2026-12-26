@@ -40,7 +40,15 @@ import Testing
     #expect(article.language == "ja")
   }
 
-  @Test(arguments: ["empty", "home-page", "home-page-of-articles", "login-form", "search-results"])
+  @Test(arguments: ["list-of-other-sites", "short-sections", "article-before-other-stories"])
+  func keepsAnArticleWithLinkedHeadings(page: String) throws {
+    let content = try #require(try FixturePage("Finding/\(page)").article?.content)
+    #expect(content.contains("two engineers looked") || content.contains("Two engineers looked"))
+  }
+
+  @Test(arguments: [
+    "empty", "home-page", "home-page-of-articles", "login-form", "search-results", "section-front",
+  ])
   func findsNothingWhereThereIsNoArticle(page: String) throws {
     #expect(try FixturePage("Finding/\(page)").article == nil)
   }

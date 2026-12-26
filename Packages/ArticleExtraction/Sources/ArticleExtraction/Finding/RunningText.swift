@@ -4,6 +4,9 @@ import DOM
 struct RunningText {
   private var measures: [NodeID: TextMeasure] = [:]
 
+  /// Every run of text that was counted, in order.
+  private(set) var runs: [Run] = []
+
   /// The measure of a block. A part that is not counted, and an element inside a line of
   /// text, have an empty one.
   subscript(node: NodeID) -> TextMeasure { measures[node] ?? TextMeasure() }
@@ -27,6 +30,13 @@ struct RunningText {
       }
     }
     measures.merge([walk.leaveBlock()]) { $1 }
+    runs = walk.runs
+  }
+
+  /// A run of text, and the block it stands in.
+  struct Run {
+    let block: NodeID
+    let measure: TextMeasure
   }
 
   private enum Step {
@@ -45,6 +55,7 @@ struct RunningText {
     let sentenceLength: Int
     var blocks: [Block]
     var linkDepth = 0
+    var runs: [Run] = []
 
     /// Takes in `node`, and gives the steps for what is in it and for leaving it.
     mutating func enter(_ node: NodeID, in dom: DOMTree) -> [Step] {
@@ -81,7 +92,11 @@ struct RunningText {
 
     private mutating func endRun() {
       let last = blocks.count - 1
-      blocks[last].measure.add(blocks[last].run, sentenceLength: sentenceLength)
+      guard blocks[last].run.length > 0 else { return }
+      var measure = TextMeasure()
+      measure.add(blocks[last].run, sentenceLength: sentenceLength)
+      blocks[last].measure += measure
+      runs.append(Run(block: blocks[last].node, measure: measure))
       blocks[last].run = TextRun()
     }
   }

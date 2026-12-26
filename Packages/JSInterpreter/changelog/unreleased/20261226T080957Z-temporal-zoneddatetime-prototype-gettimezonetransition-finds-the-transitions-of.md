@@ -1,0 +1,1 @@
+- Temporal.ZonedDateTime.prototype.getTimeZoneTransition finds the transitions of named time zones.

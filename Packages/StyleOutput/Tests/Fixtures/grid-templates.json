@@ -1,0 +1,31 @@
+{
+  "root": {
+    "node": 1,
+    "style": {
+      "display": "grid",
+      "grid-template-areas": ["head head", "side main", "side ."],
+      "grid-template-columns": [
+        { "names": ["full-start", "side-start"] },
+        200,
+        { "names": ["side-end"] },
+        { "repeat": 2, "tracks": [{ "fr": 1 }, { "names": ["gutter"] }] },
+        { "names": ["full-end"] }
+      ],
+      "grid-template-rows": [
+        50,
+        { "repeat": "auto-fill", "tracks": [{ "names": ["row"] }, { "minmax": [100, { "fr": 1 }] }] },
+        { "names": ["last"] },
+        20
+      ]
+    },
+    "children": [
+      {
+        "node": 2,
+        "style": {
+          "display": "grid",
+          "grid-template-columns": [{ "repeat": "auto-fit", "tracks": [{ "percent": 25 }] }]
+        }
+      }
+    ]
+  }
+}

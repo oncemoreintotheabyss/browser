@@ -79,6 +79,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case gridColumnStart = "grid-column-start"
   case gridRowEnd = "grid-row-end"
   case gridRowStart = "grid-row-start"
+  case gridTemplateAreas = "grid-template-areas"
   case gridTemplateColumns = "grid-template-columns"
   case gridTemplateRows = "grid-template-rows"
   case height
@@ -213,7 +214,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .float,
       .gridAutoColumns, .gridAutoFlow, .gridAutoRows,
       .gridColumnEnd, .gridColumnStart, .gridRowEnd, .gridRowStart,
-      .gridTemplateColumns, .gridTemplateRows,
+      .gridTemplateAreas, .gridTemplateColumns, .gridTemplateRows,
       .height,
       .initialLetter,
       .justifyContent, .justifyItems, .justifySelf,

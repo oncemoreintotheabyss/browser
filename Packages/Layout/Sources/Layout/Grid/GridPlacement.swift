@@ -21,14 +21,13 @@ struct GridPlacement {
   private(set) var rowCount = 0
   private(set) var columnCount = 0
 
-  init(items: [Box], container: ComputedStyle) {
+  /// The items placed in a grid of `explicitColumns` and `explicitRows` explicit tracks.
+  init(items: [Box], container: ComputedStyle, explicitColumns: Int, explicitRows: Int) {
     let isColumnFlow = [.column, .columnDense].contains(container.gridAutoFlow)
     let isDense = [.rowDense, .columnDense].contains(container.gridAutoFlow)
     // Placed on a "major" axis (rows for row flow) and a "minor" one.
-    let explicitMajor =
-      isColumnFlow ? container.gridTemplateColumns.count : container.gridTemplateRows.count
-    let explicitMinor =
-      isColumnFlow ? container.gridTemplateRows.count : container.gridTemplateColumns.count
+    let explicitMajor = isColumnFlow ? explicitColumns : explicitRows
+    let explicitMinor = isColumnFlow ? explicitRows : explicitColumns
     let spans = items.map { item -> (major: Span, minor: Span) in
       let style = item.style
       let rows = Span(

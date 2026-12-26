@@ -28,12 +28,13 @@ import Testing
     #expect(style.gridColumnStart == .line(-1))
     #expect(style.gridRowEnd == .line(3))
     #expect(style.gridRowStart == .span(1))
-    #expect(
-      style.gridTemplateColumns == [
-        .breadth(.length(.length(pixels: 100))), .breadth(.flex(2)),
-        .minmax(minimum: .auto, maximum: .length(.percentage(percent: 30))),
-      ])
-    #expect(style.gridTemplateRows == [.fitContent(.length(pixels: 50)), .breadth(.maxContent)])
+    let columns: [GridTrackSize] = [
+      .breadth(.length(.length(pixels: 100))), .breadth(.flex(2)),
+      .minmax(minimum: .auto, maximum: .length(.percentage(percent: 30))),
+    ]
+    #expect(style.gridTemplateColumns.sizes(autoRepetitions: 0) == columns)
+    let rows: [GridTrackSize] = [.fitContent(.length(pixels: 50)), .breadth(.maxContent)]
+    #expect(style.gridTemplateRows.sizes(autoRepetitions: 0) == rows)
     #expect(style.justifyItems == .legacy(.right))
     #expect(style.justifySelf == ItemAlignment(.end, overflow: .safe))
   }

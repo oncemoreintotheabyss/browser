@@ -1,0 +1,1 @@
+- Added grid-template-areas, and line names, auto-fill, and auto-fit in grid-template-columns and grid-template-rows, kept as written in element.style and getComputedStyle().

@@ -79,6 +79,7 @@
       "grid-column-start": -1,
       "grid-row-end": 3,
       "grid-row-start": { "span": 1 },
+      "grid-template-areas": ["a ."],
       "grid-template-columns": [100, { "fr": 2 }, { "minmax": ["auto", { "percent": 30 }] }],
       "grid-template-rows": [{ "fit-content": 50 }, "max-content"],
       "height": { "percent": 50 },

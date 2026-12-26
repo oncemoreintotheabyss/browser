@@ -12,10 +12,12 @@ extension StyleComputer {
       style.update(\.gridAutoColumns, to: tracks.map { track($0, context) })
     case (.gridAutoRows, .gridTracks(let tracks)):
       style.update(\.gridAutoRows, to: tracks.map { track($0, context) })
-    case (.gridTemplateColumns, .gridTracks(let tracks)):
-      style.update(\.gridTemplateColumns, to: tracks.map { track($0, context) })
-    case (.gridTemplateRows, .gridTracks(let tracks)):
-      style.update(\.gridTemplateRows, to: tracks.map { track($0, context) })
+    case (.gridTemplateAreas, .gridTemplateAreas(let areas)):
+      style.update(\.gridTemplateAreas, to: areas)
+    case (.gridTemplateColumns, .gridTrackList(let components)):
+      style.update(\.gridTemplateColumns, to: trackList(components, context))
+    case (.gridTemplateRows, .gridTrackList(let components)):
+      style.update(\.gridTemplateRows, to: trackList(components, context))
     case (.gridAutoFlow, .keyword(let keyword)):
       if let flow = GridAutoFlow(rawValue: keyword) { style.update(\.gridAutoFlow, to: flow) }
     case (.gridColumnEnd, .gridLine(let line)): style.update(\.gridColumnEnd, to: line)
@@ -24,6 +26,25 @@ extension StyleComputer {
     case (.gridRowStart, .gridLine(let line)): style.update(\.gridRowStart, to: line)
     default:
       break
+    }
+  }
+
+  private func trackList(
+    _ components: [SpecifiedTrackListComponent], _ context: LengthContext
+  ) -> GridTrackList {
+    GridTrackList(components: components.map { component($0, context) })
+  }
+
+  private func component(
+    _ component: SpecifiedTrackListComponent, _ context: LengthContext
+  ) -> GridTrackListComponent {
+    switch component {
+    case .lineNames(let names): .lineNames(names)
+    case .size(let size): .size(track(size, context))
+    case .repetition(let count, let components):
+      .repetition(
+        GridTrackRepetition(
+          count: count, components: components.map { self.component($0, context) }))
     }
   }
 

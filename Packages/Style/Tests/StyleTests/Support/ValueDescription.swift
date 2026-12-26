@@ -39,8 +39,7 @@ enum ValueDescription {
     case .fontStyle(let style): fontStyle(style)
     case .fontWeight(let weight): fontWeight(weight)
     case .hyphenationCharacterLimits(let limits): characterLimits(limits)
-    case .gridLine(let line): "grid-line \(line)"
-    case .gridTracks(let tracks): tracks.isEmpty ? "tracks none" : "tracks \(tracks.map(track))"
+    case .gridLine, .gridTemplateAreas, .gridTrackList, .gridTracks: grid(value)
     case .initialLetter(.normal): "normal"
     case .initialLetter(.letter(let size, let sink)): "letter \(number(size)) sink \(sink)"
     case .integer(let integer): "integer \(integer)"
@@ -81,6 +80,45 @@ enum ValueDescription {
     case .skew(let horizontal, let vertical): "skew(\(number(horizontal)) \(number(vertical)))"
     case .translate(let horizontal, let vertical):
       "translate(\(length(horizontal)) \(length(vertical)))"
+    }
+  }
+
+  static func grid(_ value: SpecifiedValue) -> String {
+    switch value {
+    case .gridLine(let line): "grid-line \(line)"
+    case .gridTemplateAreas(let areas): self.areas(areas)
+    case .gridTrackList(let components): trackList(components)
+    case .gridTracks(let tracks): tracks.isEmpty ? "tracks none" : "tracks \(tracks.map(track))"
+    default: "\(value)"
+    }
+  }
+
+  static func areas(_ areas: GridTemplateAreas) -> String {
+    guard !areas.rows.isEmpty else { return "areas none" }
+    let rows = areas.rows.map { row in "\"" + row.map { $0 ?? "." }.joined(separator: " ") + "\"" }
+    return "areas " + rows.joined(separator: " ")
+  }
+
+  static func trackList(_ components: [SpecifiedTrackListComponent]) -> String {
+    guard !components.isEmpty else { return "track-list none" }
+    return "track-list " + components.map(trackListComponent).joined(separator: " ")
+  }
+
+  static func trackListComponent(_ component: SpecifiedTrackListComponent) -> String {
+    switch component {
+    case .lineNames(let names): "[" + names.joined(separator: " ") + "]"
+    case .size(let size): track(size)
+    case .repetition(let count, let components):
+      "repeat(\(repetitionCount(count)), "
+        + components.map(trackListComponent).joined(separator: " ") + ")"
+    }
+  }
+
+  static func repetitionCount(_ count: GridTrackRepetition.Count) -> String {
+    switch count {
+    case .times(let times): String(times)
+    case .autoFill: "auto-fill"
+    case .autoFit: "auto-fit"
     }
   }
 

@@ -9,8 +9,9 @@ struct GridGroup: Hashable, Sendable {
   var gridColumnStart = GridLine.auto
   var gridRowEnd = GridLine.auto
   var gridRowStart = GridLine.auto
-  var gridTemplateColumns: [GridTrackSize] = []
-  var gridTemplateRows: [GridTrackSize] = []
+  var gridTemplateAreas = GridTemplateAreas.none
+  var gridTemplateColumns = GridTrackList.none
+  var gridTemplateRows = GridTrackList.none
   var justifyItems = ItemAlignment.normal
   var justifySelf = ItemAlignment.auto
 
@@ -24,6 +25,7 @@ struct GridGroup: Hashable, Sendable {
     gridColumnStart = try container.value(of: .gridColumnStart, default: gridColumnStart)
     gridRowEnd = try container.value(of: .gridRowEnd, default: gridRowEnd)
     gridRowStart = try container.value(of: .gridRowStart, default: gridRowStart)
+    gridTemplateAreas = try container.value(of: .gridTemplateAreas, default: gridTemplateAreas)
     gridTemplateColumns = try container.value(
       of: .gridTemplateColumns, default: gridTemplateColumns)
     gridTemplateRows = try container.value(of: .gridTemplateRows, default: gridTemplateRows)
@@ -40,6 +42,8 @@ struct GridGroup: Hashable, Sendable {
     try container.encode(gridColumnStart, as: .gridColumnStart, unless: initial.gridColumnStart)
     try container.encode(gridRowEnd, as: .gridRowEnd, unless: initial.gridRowEnd)
     try container.encode(gridRowStart, as: .gridRowStart, unless: initial.gridRowStart)
+    try container.encode(
+      gridTemplateAreas, as: .gridTemplateAreas, unless: initial.gridTemplateAreas)
     try container.encode(
       gridTemplateColumns, as: .gridTemplateColumns, unless: initial.gridTemplateColumns)
     try container.encode(gridTemplateRows, as: .gridTemplateRows, unless: initial.gridTemplateRows)
@@ -92,16 +96,22 @@ extension ComputedStyle {
     set { grid.value.gridRowStart = newValue }
   }
 
-  /// `grid-template-columns`, with `repeat()` already expanded; empty for
-  /// `none`. Initial value: `none`.
-  public var gridTemplateColumns: [GridTrackSize] {
+  /// `grid-template-areas`. Initial value: `none`.
+  public var gridTemplateAreas: GridTemplateAreas {
+    get { grid.value.gridTemplateAreas }
+    set { grid.value.gridTemplateAreas = newValue }
+  }
+
+  /// `grid-template-columns`, its line names and `repeat()`s as written.
+  /// Initial value: `none`.
+  public var gridTemplateColumns: GridTrackList {
     get { grid.value.gridTemplateColumns }
     set { grid.value.gridTemplateColumns = newValue }
   }
 
-  /// `grid-template-rows`, with `repeat()` already expanded; empty for
-  /// `none`. Initial value: `none`.
-  public var gridTemplateRows: [GridTrackSize] {
+  /// `grid-template-rows`, its line names and `repeat()`s as written.
+  /// Initial value: `none`.
+  public var gridTemplateRows: GridTrackList {
     get { grid.value.gridTemplateRows }
     set { grid.value.gridTemplateRows = newValue }
   }

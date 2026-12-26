@@ -52,10 +52,10 @@
     return names;
   }
 
-  // A legacy platform object over the nodes `nodesOf` gives, with named properties when
-  // `namedItemOf` is a function that finds the item a name names among them.
-  function collection(prototype, nodesOf, namedItemOf) {
-    const target = Object.create(prototype);
+  // A proxy over `target` that makes it a legacy platform object over the nodes `nodesOf`
+  // gives, with named properties when `namedItemOf` is a function that finds the item a name
+  // names among them.
+  function legacyProxy(target, nodesOf, namedItemOf) {
     // The named property visibility algorithm: a supported name the object and its prototype
     // chain do not have already.
     // https://webidl.spec.whatwg.org/#legacy-platform-object-property-visibility
@@ -64,7 +64,7 @@
       if (Reflect.has(target, name)) return null;
       return namedItemOf(nodesOf(), name);
     };
-    const proxy = new Proxy(target, {
+    return new Proxy(target, {
       get(target, name, receiver) {
         const position = index(name);
         if (position !== undefined) return nodesOf()[position];
@@ -118,6 +118,11 @@
       // https://webidl.spec.whatwg.org/#legacy-platform-object-preventextensions
       preventExtensions() { return false; },
     });
+  }
+
+  // A collection with `prototype` over the nodes `nodesOf` gives, a legacy platform object.
+  function collection(prototype, nodesOf, namedItemOf) {
+    const proxy = legacyProxy(Object.create(prototype), nodesOf, namedItemOf);
     contents.set(proxy, nodesOf);
     return proxy;
   }

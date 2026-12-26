@@ -1,0 +1,1 @@
+- Added `Page.load(html:baseURL:)`, which shows HTML the app gives without fetching its address.

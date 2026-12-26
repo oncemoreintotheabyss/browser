@@ -116,6 +116,11 @@ final class WebKitPage: Page {
     webPage.load(url)
   }
 
+  func load(html: String, baseURL: URL) {
+    lastNavigationFailure = nil
+    webPage.load(html: html, baseURL: baseURL)
+  }
+
   func reload() {
     lastNavigationFailure = nil
     webPage.reload()

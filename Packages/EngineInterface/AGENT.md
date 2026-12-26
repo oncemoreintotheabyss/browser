@@ -24,7 +24,7 @@ Exposed:
   Zoom: `zoom`, set by the app.
   Sound and video: `isMediaSuspended`, set by the app.
   Place in the window: `topInset`, set by the app.
-  Commands: `load(_:)`, `reload()`, `stopLoading()`, `goBack()`, `goForward()`, `find(_:direction:)` (async, returns a `FindResult`), `endFind()`.
+  Commands: `load(_:)`, `load(html:baseURL:)`, `reload()`, `stopLoading()`, `goBack()`, `goForward()`, `find(_:direction:)` (async, returns a `FindResult`), `endFind()`.
   Content: `contentView`, `snapshot(of:width:)` (async, a `CGImage` of a region of the page, for tab thumbnails), and `markup()` (async, the shown document as HTML, or `nil` when it is not an HTML page).
 - `Download`: a `@MainActor`, observable object an engine makes for a file it saves instead of showing: `sourceURL`, `fileURL`, `bytesReceived`, `expectedBytes`, `state` (`DownloadState`: `inProgress`, `finished`, `failed(String)`, `cancelled`), `cancel()`, `retry()`.
 - `DownloadFilename`: the name a download is saved under (`Content-Disposition` per RFC 6266 and 8187, else the URL), `isAttachment(contentDisposition:)`, and `uniqueFileURL(in:)`.
@@ -40,7 +40,7 @@ Foundation (`URL`), Observation, and SwiftUI (`AnyView`) only.
 Who builds against it: engine adapters (`WebKitEngine`, later `SwiftEngine`) conform; the UI package and the app consume.
 A change here that breaks a dependent updates that dependent in the same PR.
 
-Deliberately left out until the app needs them: HTTP status of the loaded content, new-window and permission requests, JavaScript dialogs, session restore, access to the history entries themselves, loading HTML strings or requests, and engine configuration (user agent, private browsing).
+Deliberately left out until the app needs them: HTTP status of the loaded content, new-window and permission requests, JavaScript dialogs, session restore, access to the history entries themselves, loading requests, and engine configuration (user agent, private browsing).
 
 ## Conformance
 

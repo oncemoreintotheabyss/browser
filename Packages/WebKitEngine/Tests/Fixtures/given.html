@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src *; style-src 'unsafe-inline'">
+<title>Given fixture</title>
+</head>
+<body>
+<p id="note">As it was given: na&iuml;ve, 日本.</p>
+<script>
+document.title = "Changed";
+document.getElementById("note").textContent = "The script ran.";
+</script>
+</body>
+</html>

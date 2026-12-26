@@ -5,6 +5,7 @@ enum Fixture: String {
   case changedByScript = "changed-by-script"
   case find
   case first
+  case given
   case icons
   case media
   case otherMedia = "other-media"
@@ -16,6 +17,7 @@ enum Fixture: String {
     case .changedByScript: "Changed by script fixture"
     case .find: "Find fixture"
     case .first: "First fixture"
+    case .given: "Given fixture"
     case .icons: "Icons fixture"
     case .media: "Media fixture"
     case .otherMedia: "Other media fixture"

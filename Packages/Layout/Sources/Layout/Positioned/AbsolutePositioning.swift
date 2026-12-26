@@ -58,7 +58,8 @@ struct AbsolutePositioning {
       in: container.rectangle,
       direction: container.direction,
       staticPosition: flex?.rectangle ?? found.rectangle,
-      staticAlignment: flex?.position.alignment
+      staticAlignment: flex?.position.alignment,
+      staticOverflowAlignment: flex?.position.overflowAlignment ?? (nil, nil)
     )
     fragment.borderBox.origin.x -= container.parent.origin.x
     fragment.borderBox.origin.y -= container.parent.origin.y

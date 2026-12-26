@@ -23,10 +23,28 @@ struct FlexStaticPosition {
   /// The alignment on the horizontal and the vertical axis.
   var alignment: (horizontal: StaticAlignment, vertical: StaticAlignment) {
     let axes = FlexAxes(container: container)
-    let main = physical(mainAlignment(axes), reversed: axes.isMainReversed)
+    let main = physical(
+      mainAlignment(container.justifyContent, axes), reversed: axes.isMainReversed)
     let cross =
       selfAlignment(isCrossHorizontal: !axes.isMainHorizontal)
       ?? physical(crossAlignment, reversed: axes.isCrossReversed)
+    return axes.isMainHorizontal ? (main, cross) : (cross, main)
+  }
+
+  /// Where the child goes instead on an axis whose alignment is `safe`, when it overflows: the
+  /// axis's start by the writing mode (CSS Box Alignment 3, section 4.4); nil on an axis whose
+  /// alignment is not `safe`.
+  var overflowAlignment: (horizontal: StaticAlignment?, vertical: StaticAlignment?) {
+    let axes = FlexAxes(container: container)
+    let isMainSafe = container.justifyContent.overflow == .safe
+    let main =
+      isMainSafe
+      ? physical(mainAlignment(ContentDistribution(.start), axes), reversed: axes.isMainReversed)
+      : nil
+    let isWrapReverse = container.flexWrap == .wrapReverse
+    let cross =
+      resolvedAlignSelf.overflow == .safe
+      ? physical(isWrapReverse ? .end : .start, reversed: axes.isCrossReversed) : nil
     return axes.isMainHorizontal ? (main, cross) : (cross, main)
   }
 
@@ -53,8 +71,7 @@ struct FlexStaticPosition {
   }
 
   /// On the main axis, from the main start.
-  private func mainAlignment(_ axes: FlexAxes) -> StaticAlignment {
-    let value = container.justifyContent
+  private func mainAlignment(_ value: ContentDistribution, _ axes: FlexAxes) -> StaticAlignment {
     switch value.keyword {
     case .center, .spaceAround, .spaceEvenly: return .center
     default:
@@ -84,7 +101,11 @@ struct FlexStaticPosition {
   /// The child's `align-self` keyword, `auto` taking the container's
   /// `align-items`.
   private var selfOrItems: ItemAlignmentKeyword {
-    child.alignSelf.keyword == .auto ? container.alignItems.keyword : child.alignSelf.keyword
+    resolvedAlignSelf.keyword
+  }
+
+  private var resolvedAlignSelf: ItemAlignment {
+    child.alignSelf.keyword == .auto ? container.alignItems : child.alignSelf
   }
 
   /// A logical alignment on an axis whose start may be at its physical end.

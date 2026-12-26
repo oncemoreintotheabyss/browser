@@ -17,13 +17,15 @@ struct AbsoluteBoxLayout {
   /// `direction` is the containing block's. `staticAlignment`, when given,
   /// is where in the static-position rectangle the box goes on each axis;
   /// otherwise it goes at the rectangle's left (right when the box is right
-  /// to left) and top.
+  /// to left) and top. `staticOverflowAlignment` is where it goes instead on
+  /// an axis with `safe` alignment when it overflows.
   func layout(
     _ box: Box,
     in containingBlock: Rectangle,
     direction: Direction,
     staticPosition: Rectangle,
-    staticAlignment: (horizontal: StaticAlignment, vertical: StaticAlignment)? = nil
+    staticAlignment: (horizontal: StaticAlignment, vertical: StaticAlignment)? = nil,
+    staticOverflowAlignment: (horizontal: StaticAlignment?, vertical: StaticAlignment?) = (nil, nil)
   ) -> BoxFragment {
     let inside = ContainingBlock(
       width: containingBlock.size.width,
@@ -40,6 +42,8 @@ struct AbsoluteBoxLayout {
       horizontal.staticAlignment = staticAlignment.horizontal
       vertical.staticAlignment = staticAlignment.vertical
     }
+    horizontal.staticOverflowAlignment = staticOverflowAlignment.horizontal
+    vertical.staticOverflowAlignment = staticOverflowAlignment.vertical
     let width = usedWidth(of: box, edges: edges, in: inside, axis: horizontal)
     let across = horizontal.solved(size: width)
     // Rule 5 of section 10.6.4: "'height' is 'auto', 'top' and 'bottom' are

@@ -15,8 +15,8 @@ struct ExplicitGridAxis {
   /// How many explicit tracks there are.
   var count: Int { lineNames.count - 1 }
 
-  /// The explicit grid of a template, an `auto-fill` or `auto-fit` repetition repeated as
-  /// many times as fit in `available`, and of the named areas' tracks on this axis.
+  /// The explicit grid of a template, its `auto-fill` or `auto-fit` repetition repeated
+  /// `repetitions` times, and of the named areas' tracks on this axis.
   ///
   /// "The size of the explicit grid is determined by the larger of the number of rows/columns
   /// defined by grid-template-areas and the number of rows/columns sized by
@@ -24,11 +24,7 @@ struct ExplicitGridAxis {
   /// but not sized by grid-template-rows/grid-template-columns take their size from the
   /// grid-auto-rows/grid-auto-columns properties." Each named area gives its first line the
   /// name `<area>-start` and its last `<area>-end` (section 7.3.2).
-  init(
-    template: GridTrackList, areas: [String: Range<Int>], areaTracks: Int, available: Double?,
-    gap: Double
-  ) {
-    let repetitions = template.autoRepetitions(available: available, gap: gap)
+  init(template: GridTrackList, areas: [String: Range<Int>], areaTracks: Int, repetitions: Int) {
     sizes = template.sizes(autoRepetitions: repetitions)
     var names = template.lineNames(autoRepetitions: repetitions)
     if names.count <= areaTracks {
@@ -63,20 +59,29 @@ struct ExplicitGridAxis {
     return start..<(start + repeated.sizes(autoRepetitions: autoRepetitions).count)
   }
 
-  /// The explicit columns of a grid container's style.
+  /// The explicit columns of a grid container's style, in a content box `available` wide.
   static func columns(of style: ComputedStyle, available: Double?, gap: Double) -> Self {
     let areas = style.gridTemplateAreas
+    let template = style.gridTemplateColumns
     return Self(
-      template: style.gridTemplateColumns, areas: areas.namedAreas.mapValues(\.columns),
-      areaTracks: areas.rows.first?.count ?? 0, available: available, gap: gap)
+      template: template, areas: areas.namedAreas.mapValues(\.columns),
+      areaTracks: areas.rows.first?.count ?? 0,
+      repetitions: template.autoRepetitions(available: available, gap: gap))
   }
 
-  /// The explicit rows of a grid container's style.
-  static func rows(of style: ComputedStyle, available: Double?, gap: Double) -> Self {
+  /// The explicit rows of a grid container's style, in a content box `available` tall, or
+  /// when that is not definite, held by the `max-height` or `min-height` in `heights`.
+  static func rows(
+    of style: ComputedStyle, available: Double?, heights: BlockHeight?, gap: Double
+  ) -> Self {
     let areas = style.gridTemplateAreas
+    let template = style.gridTemplateRows
+    let minimum = heights.map(\.minimum).flatMap { $0 > 0 ? $0 : nil }
+    let repetitions = template.autoRepetitions(
+      available: available ?? heights?.maximum, minimum: minimum, gap: gap)
     return Self(
-      template: style.gridTemplateRows, areas: areas.namedAreas.mapValues(\.rows),
-      areaTracks: areas.rows.count, available: available, gap: gap)
+      template: template, areas: areas.namedAreas.mapValues(\.rows),
+      areaTracks: areas.rows.count, repetitions: repetitions)
   }
 
   /// The first line named for an area's edge: `<name>-start` or `<name>-end`.

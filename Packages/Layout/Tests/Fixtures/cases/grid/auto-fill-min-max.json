@@ -1,0 +1,31 @@
+{
+  "description": "repeat(auto-fill) in an axis with no definite size (CSS Grid Layout 2, section 7.2.3.2): with a max-height of 70, 20 rows fit three times, so of five 10-tall items the first three are in 20 rows and the other two in implicit auto rows, 10 each, and the grid is held at 70; with a min-height of 50, the fewest 20 rows that reach it are three, so a grid with one item is 60 tall.",
+  "source": "own",
+  "viewport": { "width": 400, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "grid", "grid-template-columns": [100], "grid-template-rows": [{ "repeat": "auto-fill", "tracks": [20] }], "max-height": 70 },
+          "children": [
+            { "node": 3, "style": { "display": "block", "height": 10 } },
+            { "node": 4, "style": { "display": "block", "height": 10 } },
+            { "node": 5, "style": { "display": "block", "height": 10 } },
+            { "node": 6, "style": { "display": "block", "height": 10 } },
+            { "node": 7, "style": { "display": "block", "height": 10 } }
+          ]
+        },
+        {
+          "node": 8,
+          "style": { "display": "grid", "grid-template-columns": [100], "grid-template-rows": [{ "repeat": "auto-fill", "tracks": [20] }], "min-height": 50 },
+          "children": [
+            { "node": 9, "style": { "display": "block", "height": 10 } }
+          ]
+        }
+      ]
+    }
+  }
+}

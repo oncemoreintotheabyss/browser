@@ -33,8 +33,10 @@ extension BlockLayout {
       return layout.layout(contentOrigin: contentOrigin)
     }
     if box.isGridContainer {
-      return GridLayout(blockLayout: self, container: box, inside: containingBlock)
-        .layout(contentOrigin: contentOrigin)
+      return GridLayout(
+        blockLayout: self, container: box, inside: containingBlock, heights: adjacency.height
+      )
+      .layout(contentOrigin: contentOrigin)
     }
     var contents: BlockContents
     if Self.holdsBlocks(box) {

@@ -16,6 +16,9 @@ struct GridLayout {
   let container: Box
   /// The container's content box: its width, and its height when definite.
   let inside: ContainingBlock
+  /// The container's `height`, `min-height`, and `max-height`, which say how many rows an
+  /// `auto-fill` repetition makes when its height is not definite.
+  var heights: BlockHeight?
 
   private var style: ComputedStyle { container.style }
 
@@ -25,7 +28,8 @@ struct GridLayout {
     let rowGap = Self.gap(style.rowGap, basis: inside.height)
     let explicitColumns = ExplicitGridAxis.columns(
       of: style, available: inside.width, gap: columnGap)
-    let explicitRows = ExplicitGridAxis.rows(of: style, available: inside.height, gap: rowGap)
+    let explicitRows = ExplicitGridAxis.rows(
+      of: style, available: inside.height, heights: heights, gap: rowGap)
     let placement = GridPlacement(
       items: items, container: style, columns: explicitColumns, rows: explicitRows)
     let widths = IntrinsicWidths(measurer: blockLayout.measurer)

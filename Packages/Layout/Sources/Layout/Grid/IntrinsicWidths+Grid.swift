@@ -8,7 +8,8 @@ extension IntrinsicWidths {
     guard !items.isEmpty else { return .zero }
     let gap = GridLayout.gap(box.style.columnGap, basis: nil)
     let explicitColumns = ExplicitGridAxis.columns(of: box.style, available: nil, gap: gap)
-    let explicitRows = ExplicitGridAxis.rows(of: box.style, available: nil, gap: 0)
+    let explicitRows = ExplicitGridAxis.rows(
+      of: box.style, available: nil, heights: nil, gap: 0)
     let placement = GridPlacement(
       items: items, container: box.style, columns: explicitColumns, rows: explicitRows)
     let tracks = GridLayout.tracks(

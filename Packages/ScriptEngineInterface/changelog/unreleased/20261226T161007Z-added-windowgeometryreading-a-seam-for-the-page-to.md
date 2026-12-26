@@ -1,0 +1,1 @@
+- Added WindowGeometryReading, a seam for the page to answer a window's viewport, scroll position, frame, and screen.

@@ -108,6 +108,10 @@ public final class DocumentHost {
   /// Connects the realm's `WebSocket` objects. Without it, every connection fails.
   public let webSockets: (any WebSocketConnecting)?
 
+  /// Answers the window's viewport, scroll position, frame, and screen. Without it, the
+  /// engine has no geometry of the page's to read.
+  public let windowGeometry: (any WindowGeometryReading)?
+
   public init(
     tree: DocumentTree = DocumentTree(),
     document: NodeID? = nil,
@@ -131,7 +135,8 @@ public final class DocumentHost {
     baseURLs: (any DocumentBaseURLs)? = nil,
     trustedTypes: (any TrustedTypesEnforcement)? = nil,
     sanitizing: (any HTMLSanitizing)? = nil,
-    webSockets: (any WebSocketConnecting)? = nil
+    webSockets: (any WebSocketConnecting)? = nil,
+    windowGeometry: (any WindowGeometryReading)? = nil
   ) {
     self.tree = tree
     self.document = document
@@ -156,6 +161,7 @@ public final class DocumentHost {
     self.trustedTypes = trustedTypes
     self.sanitizing = sanitizing
     self.webSockets = webSockets
+    self.windowGeometry = windowGeometry
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

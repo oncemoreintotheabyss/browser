@@ -11,6 +11,9 @@ When a rule is in doubt it keeps: a leftover link is a smaller fault than a hole
 | Advertisements | `ad` and words like it, whole, in the class or ID | One with a whole paragraph: Medium generates names such as `ad`, and Wikipedia IDs such as `mwAdU` |
 | Comments | `comment` in the class or ID, after the article and before little else | A chapter of that name, as in RFC 9110 |
 | Lists of links to other pages | No running text, and seven tenths of the text in links | A table of contents, a list beside a paragraph, and one with pictures |
+| A player's controls | Three buttons or more, and no sentence, heading, or picture | One with short lines or lists, unless it has a `slider` too |
+| A sidebar in a layout table | A cell without running text, half of it links, beside the cell with half the page's running text | |
+| Lists of the site's other stories | The [test for a section front](how-the-article-is-found.md), on a part of the article | One whose links lead below the page's own address: its chapters |
 | Labels | The whole text is `Advertisement` or the like | |
 | A heading right before one of these, with nothing left under it | | |
 | Elements that show nothing | | What a link leads to, and a space between words |
@@ -18,6 +21,13 @@ When a rule is in doubt it keeps: a leftover link is a smaller fault than a hole
 The words are in `ClutterFinder` and `ElementNames`.
 They come from listing which class names the pages looked at give to the boxes around their articles, and keeping those that several sites share.
 The shares were chosen as in [how the article is found](how-the-article-is-found.md).
+The lists of other stories go once the article is found.
+Before that, the rest of a front page could pass for an article with some of its lists gone.
+
+A slider (ARIA's role for a volume or progress bar) and the buttons are how the players on the pages looked at are marked; their class names differ.
+The rules for controls, sidebars, and stories were tried on 219 pages, and then on 60 articles from 20 sites not used to make them, which lost nothing.
+
+Kept: a gallery's captions, as they can be the article, with the few words around them such as "Back".
 
 ## The title
 

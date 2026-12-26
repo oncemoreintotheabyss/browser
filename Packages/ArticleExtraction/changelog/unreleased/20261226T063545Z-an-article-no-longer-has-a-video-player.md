@@ -1,0 +1,1 @@
+- An article no longer has a video player's controls, lists of the site's other stories, or a sidebar of links from a layout table in it.

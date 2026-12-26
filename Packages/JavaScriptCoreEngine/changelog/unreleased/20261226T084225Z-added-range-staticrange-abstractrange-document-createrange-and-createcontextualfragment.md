@@ -1,0 +1,1 @@
+- Added Range, StaticRange, AbstractRange, document.createRange(), and createContextualFragment(), without live updates or the methods that change contents.

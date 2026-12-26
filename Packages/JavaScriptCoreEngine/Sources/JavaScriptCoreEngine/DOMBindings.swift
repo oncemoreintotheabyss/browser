@@ -115,6 +115,7 @@ final class DOMBindings {
     "NodeAttributeArguments",
     "DOMImplementation",
     "NodeIterator",
+    "Range",
     "DOMParser",
     "CSSStyleDeclaration",
     "CSS",
@@ -183,6 +184,7 @@ final class DOMBindings {
   func install() {
     installTreeFunctions()
     installNodeComparisonFunctions()
+    installRangeFunctions()
     installElementFunctions()
     installNamespacedAttributeFunctions()
     installAttributeNodeFunctions()

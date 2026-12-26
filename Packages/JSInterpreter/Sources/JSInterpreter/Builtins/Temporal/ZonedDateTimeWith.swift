@@ -78,13 +78,17 @@ extension JSRuntime {
     let options = try runtime.unitOptions(parameter, shorthand: "direction")
     let direction = try runtime.temporalStringOption(
       options, "direction", allowed: ["next", "previous"])
-    guard direction != nil else {
+    guard let direction else {
       throw runtime.makeError(.rangeError, "direction is required")
     }
-    if case .named(let name) = zoned.timeZone, name != "UTC" {
-      throw runtime.makeError(.error, "Transitions of named time zones are not supported yet")
-    }
-    return .null
+    let transition =
+      direction == "next"
+      ? zoned.timeZone.nextTransition(after: zoned.epochNanoseconds)
+      : zoned.timeZone.previousTransition(before: zoned.epochNanoseconds)
+    guard let transition else { return .null }
+    var result = zoned
+    result.epochNanoseconds = transition
+    return .object(try runtime.makeZonedDateTime(result))
   }
 }
 

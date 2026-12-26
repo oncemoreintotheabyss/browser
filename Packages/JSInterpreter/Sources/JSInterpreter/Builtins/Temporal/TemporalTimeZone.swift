@@ -42,7 +42,7 @@ enum TemporalTimeZone: Equatable {
       return Int128(minutes) * TemporalUnit.minute.nanoseconds
     case .named(let name):
       guard name != "UTC", let zone = TimeZone(identifier: name) else { return 0 }
-      let seconds = Double(epochNanoseconds / TemporalUnit.second.nanoseconds)
+      let seconds = Double(JSRuntime.floorDivide(epochNanoseconds, TemporalUnit.second.nanoseconds))
       return Int128(zone.secondsFromGMT(for: Date(timeIntervalSince1970: seconds)))
         * TemporalUnit.second.nanoseconds
     }

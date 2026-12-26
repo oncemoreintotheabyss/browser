@@ -21,6 +21,7 @@ struct TextGroup: Hashable, Sendable {
   var textWrapMode = TextWrapMode.wrap
   var textWrapStyle = TextWrapStyle.auto
   var visibility = Visibility.visible
+  var webkitTextFillColor = StyleColor.currentColor
   var whiteSpaceCollapse = WhiteSpaceCollapse.collapse
   var widows = 2
   var wordBreak = WordBreak.normal
@@ -52,6 +53,8 @@ struct TextGroup: Hashable, Sendable {
     textWrapMode = try container.value(of: .textWrapMode, default: textWrapMode)
     textWrapStyle = try container.value(of: .textWrapStyle, default: textWrapStyle)
     visibility = try container.value(of: .visibility, default: visibility)
+    webkitTextFillColor = try container.value(
+      of: .webkitTextFillColor, default: webkitTextFillColor)
     whiteSpaceCollapse = try container.value(of: .whiteSpaceCollapse, default: whiteSpaceCollapse)
     widows = try container.value(of: .widows, default: widows)
     wordBreak = try container.value(of: .wordBreak, default: wordBreak)
@@ -87,6 +90,8 @@ struct TextGroup: Hashable, Sendable {
     try container.encode(textWrapMode, as: .textWrapMode, unless: initial.textWrapMode)
     try container.encode(textWrapStyle, as: .textWrapStyle, unless: initial.textWrapStyle)
     try container.encode(visibility, as: .visibility, unless: initial.visibility)
+    try container.encode(
+      webkitTextFillColor, as: .webkitTextFillColor, unless: initial.webkitTextFillColor)
     try container.encode(
       whiteSpaceCollapse,
       as: .whiteSpaceCollapse,
@@ -222,6 +227,13 @@ extension ComputedStyle {
   public var visibility: Visibility {
     get { text.value.visibility }
     set { text.value.visibility = newValue }
+  }
+
+  /// `-webkit-text-fill-color`, the color glyphs are filled with (Compat).
+  /// Initial value: `currentcolor`, which inherits as the keyword. Nothing paints by it yet.
+  public var webkitTextFillColor: StyleColor {
+    get { text.value.webkitTextFillColor }
+    set { text.value.webkitTextFillColor = newValue }
   }
 
   /// `white-space-collapse`, half of `white-space`. Initial value:

@@ -2,6 +2,7 @@
   "root": {
     "node": 1,
     "style": {
+      "-webkit-text-fill-color": { "red": 1, "green": 0, "blue": 0, "alpha": 0 },
       "align-content": "space-between",
       "align-items": "center",
       "align-self": "unsafe flow-end",

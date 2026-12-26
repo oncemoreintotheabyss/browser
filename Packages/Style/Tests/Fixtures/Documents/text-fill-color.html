@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- -webkit-text-fill-color (Compat): a color, inherited, currentcolor kept as the keyword. -->
+<style>
+#transparent { -webkit-text-fill-color: transparent; }
+#current { color: red; -webkit-text-fill-color: currentcolor; }
+#current > span { color: blue; }
+#green { -webkit-text-fill-color: rgb(0 128 0); }
+#invalid { -webkit-text-fill-color: 10px; }
+</style>
+</head>
+<body>
+<div id="transparent"><span>inherits transparent</span></div>
+<div id="current"><span>inherits currentcolor, filled blue</span></div>
+<p id="green">green</p>
+<p id="invalid">initial</p>
+</body>
+</html>

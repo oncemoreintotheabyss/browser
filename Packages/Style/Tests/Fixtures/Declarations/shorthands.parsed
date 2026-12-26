@@ -357,6 +357,7 @@ all: initial
   transition-duration: initial
   transition-timing-function: initial
   visibility: initial
+  -webkit-text-fill-color: initial
   white-space-collapse: initial
   white-space-trim: initial
   widows: initial

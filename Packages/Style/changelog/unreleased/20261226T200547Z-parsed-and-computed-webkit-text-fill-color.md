@@ -1,0 +1,1 @@
+- Parsed and computed -webkit-text-fill-color.

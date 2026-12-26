@@ -2,25 +2,25 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 13,
   "name" : "wpt css-inline",
   "package" : "Layout",
-  "passing" : 0,
+  "passing" : 1,
   "path" : "css/css-inline",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: most are reftests, which need rendering" : 708
+    "not run yet: reftests, scripted pages, and crash tests" : 694
   },
-  "skipped" : 708,
+  "skipped" : 694,
   "spec" : "css-inline-3",
   "standings" : {
     "tentative" : {
-      "passing" : 0,
-      "total" : 0,
+      "passing" : 1,
+      "total" : 6,
       "upstreamTotal" : 6
     }
   },
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 14,
   "upstreamTotal" : 708
 }

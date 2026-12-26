@@ -86,12 +86,5 @@
 
   // [SameObject, Replaceable] readonly attribute Navigator navigator.
   const navigator = new Navigator(making);
-  Object.defineProperty(globalThis, "navigator", {
-    get() { return navigator; },
-    set(value) {
-      Object.defineProperty(globalThis, "navigator", { value, writable: true, enumerable: true, configurable: true });
-    },
-    enumerable: true,
-    configurable: true
-  });
+  bindings.defineReplaceable("navigator", () => navigator);
 })

@@ -23,17 +23,19 @@
     configurable: false
   });
 
+  // [Replaceable] readonly attribute WindowProxy self and frames: the window itself.
+  // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-self
+  bindings.defineReplaceable("self", () => bindings.window);
+  bindings.defineReplaceable("frames", () => bindings.window);
+
   // A top-level window's parent and top are itself; an iframe's window's are those of the
   // window holding the iframe (`bindings.parentWindow`), and a detached window has neither.
   // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-parent
   // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-top
-  Object.defineProperty(globalThis, "parent", {
-    get() {
-      if (bindings.detached) return null;
-      return bindings.parentWindow ?? bindings.window;
-    },
-    enumerable: true,
-    configurable: true
+  // [Replaceable] readonly attribute WindowProxy? parent.
+  bindings.defineReplaceable("parent", () => {
+    if (bindings.detached) return null;
+    return bindings.parentWindow ?? bindings.window;
   });
   Object.defineProperty(globalThis, "top", {
     get() {
@@ -62,16 +64,7 @@
 
   // [Replaceable] readonly attribute unsigned long length: the window's child windows.
   // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-length
-  Object.defineProperty(globalThis, "length", {
-    get() { return native.frameCount?.() ?? 0; },
-    set(value) {
-      Object.defineProperty(globalThis, "length", {
-        value, writable: true, enumerable: true, configurable: true
-      });
-    },
-    enumerable: true,
-    configurable: true
-  });
+  bindings.defineReplaceable("length", () => native.frameCount?.() ?? 0);
 
   // https://drafts.csswg.org/cssom/#dom-window-getcomputedstyle
   Object.defineProperty(globalThis, "getComputedStyle", {

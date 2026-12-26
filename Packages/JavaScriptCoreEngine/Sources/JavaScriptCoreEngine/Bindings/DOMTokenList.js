@@ -145,6 +145,20 @@
   // One list per element and attribute, as `classList` returns the same object each time.
   const made = new WeakMap();
 
+  // Defines a reflected [SameObject, PutForwards=value] DOMTokenList attribute `name` on
+  // `prototype`, over the content attribute `attribute`.
+  // https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#reflecting-content-attributes-in-idl-attributes
+  bindings.defineTokenList = function (prototype, name, attribute) {
+    const get = function () {
+      bindings.handle(this);
+      return bindings.tokenList(this, attribute);
+    };
+    Object.defineProperty(get, "name", { value: `get ${name}`, configurable: true });
+    Object.defineProperty(prototype, name, {
+      get, set: bindings.putForwards(name, "value"), enumerable: true, configurable: true
+    });
+  };
+
   bindings.tokenList = function (element, attribute) {
     let byAttribute = made.get(element);
     if (byAttribute === undefined) {

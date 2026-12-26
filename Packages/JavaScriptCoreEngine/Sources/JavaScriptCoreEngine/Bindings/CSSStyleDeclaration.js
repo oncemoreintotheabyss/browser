@@ -153,7 +153,7 @@
       return declaration;
     },
     // [PutForwards=cssText]
-    set(value) { this.style.cssText = value; },
+    set: bindings.putForwards("style", "cssText"),
     enumerable: true,
     configurable: true
   });

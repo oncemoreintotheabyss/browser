@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 11,
+  "expectedFailures" : 9,
   "name" : "wpt webidl",
   "package" : "WebIDL",
-  "passing" : 0,
+  "passing" : 2,
   "path" : "webidl/ecmascript-binding/put-forwards.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

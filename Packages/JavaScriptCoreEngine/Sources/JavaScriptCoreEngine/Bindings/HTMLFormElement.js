@@ -62,5 +62,6 @@
     value: "HTMLFormElement", configurable: true
   });
 
+  bindings.defineTokenList(HTMLFormElement.prototype, "relList", "rel");
   bindings.expose("HTMLFormElement", HTMLFormElement);
 })

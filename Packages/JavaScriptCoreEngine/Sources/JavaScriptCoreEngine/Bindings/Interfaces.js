@@ -128,4 +128,52 @@
         Object.getOwnPropertyDescriptor(mixin.prototype, name));
     }
   };
+
+  // An attribute getter or setter function, named as Web IDL names them.
+  function accessorNamed(name, accessor) {
+    return Object.defineProperty(accessor, "name", { value: name, configurable: true });
+  }
+
+  // The setter of a [PutForwards=forwardName] attribute: gets the attribute as the object's
+  // own property lookup finds it, so an overriding getter is honored, and sets forwardName on
+  // what it returns through that object's own [[Set]], whose false is not an error. A setter
+  // called with no argument sets undefined.
+  // https://webidl.spec.whatwg.org/#PutForwards
+  bindings.putForwards = function (name, forwardName) {
+    return accessorNamed(`set ${name}`, {
+      [name](value) {
+        const target = this[name];
+        if (typeof target !== "object" && typeof target !== "function" || target === null) {
+          throw new TypeError(`${name} is not an object to forward to`);
+        }
+        Reflect.set(target, forwardName, value);
+      },
+    }[name]);
+  };
+
+  // The setter of a [Replaceable] attribute: a data property of the same name on the object
+  // the setter is called on (the global, when none) takes the accessor's place, and a
+  // TypeError when it cannot.
+  // https://webidl.spec.whatwg.org/#Replaceable
+  bindings.replaceableSetter = function (name) {
+    return accessorNamed(`set ${name}`, {
+      [name](value) {
+        const target = this ?? globalThis;
+        const descriptor = { value, writable: true, enumerable: true, configurable: true };
+        if (!Reflect.defineProperty(target, name, descriptor)) {
+          throw new TypeError(`${name} cannot be replaced`);
+        }
+      },
+    }[name]);
+  };
+
+  // Defines a [Replaceable] readonly attribute `name` on the global, with `get` as its getter.
+  bindings.defineReplaceable = function (name, get) {
+    Object.defineProperty(globalThis, name, {
+      get: accessorNamed(`get ${name}`, get),
+      set: bindings.replaceableSetter(name),
+      enumerable: true,
+      configurable: true
+    });
+  };
 })

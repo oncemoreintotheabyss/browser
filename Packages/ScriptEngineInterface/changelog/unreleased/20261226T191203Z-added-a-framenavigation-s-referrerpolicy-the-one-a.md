@@ -1,0 +1,1 @@
+- Added a FrameNavigation's referrerPolicy, the one a hyperlink sets for its navigation's request.

@@ -41,6 +41,7 @@ The files are committed; run the script only to move to another CLDR version.
 `AliasData.standard` reads them once.
 `plural-rules.txt` holds each locale's plural rules, `type locale category condition`, without CLDR's samples; `PluralRuleData.standard` reads it once and stops on a condition it cannot parse.
 `calendar-preferences.txt`, `hour-cycles.txt`, `week-data.txt`, `script-directions.txt`, `time-zones.txt`, and `numbering-systems.txt` hold the locale info, keyed by region, language-region, script, or locale; `LocaleInfoData.standard` reads them once.
+`time-zone-identifiers.txt` holds each time zone's primary identifier and then the names that are Links to it, one zone per line.
 `numbering-systems.txt` takes each available locale's own `numbers.json`, so the script fetches several hundred files.
 `numbering-system-digits.txt` and `currencies.txt` hold CLDR's numeric numbering systems and ISO 4217 codes.
 `number-formats.txt` holds each locale's number symbols and standard patterns per numbering system, keeping only the lines that differ from the locale less its last subtag's; `NumberFormatData.standard` reads it once.
@@ -70,6 +71,7 @@ The script fetches each locale's files on several threads at a time.
 - `LocaleInfo`'s functions take a canonical tag: `calendars(of:)`, `collations(of:)`, `hourCycles(of:)`, `numberingSystems(of:)`, `timeZones(of:)` (nil without a region subtag), `textDirection(of:)` (nil where unknown), and `weekInfo(of:)` (a `WeekInfo`, days 1 for Monday to 7 for Sunday).
   The tag's `ca`, `co`, `hc`, `nu`, and `fw` keywords replace the data, and its `rg` and `sd` keywords choose the region as RegionPreference says.
 - `SupportedValues` lists `calendars`, `collations`, `currencies`, `numberingSystems`, and `units`, each sorted; time zones are JSInterpreter's, from Temporal's.
+- `TimeZoneIdentifiers.available(_:)` is GetAvailableNamedTimeZoneIdentifier: a name matched whatever its case gives an `AvailableTimeZone`, its `identifier` in IANA's case and its zone's `primaryIdentifier`, or nil for a name that is not IANA's (an abbreviation such as `PST`); `primaryIdentifiers` is AvailablePrimaryTimeZoneIdentifiers, sorted.
   `NumberingSystems.digits(of:)` gives a numbering system's ten digits, from `numbering-system-digits.txt`, or nil for an algorithmic one.
 - `CalendarSystem(_:)` takes a canonical calendar name other than `iso8601` (`CalendarSystem.aliases` maps the two aliases); days are counted since 1970-01-01, years are arithmetic years, and months are ordinal, with `MonthCode`s beside them.
   `date(epochDays:)` is CalendarISOToDate (a `CalendarDate`), `epochDays(year:month:day:)` CalendarIntegersToISO, `epochDays(year:month:monthCode:day:overflow:)` NonISOCalendarDateToISO, `referenceEpochDays` NonISOMonthDayToISOReferenceDate, `adding(_:to:overflow:)` NonISODateAdd without its ISO limits, and `difference(from:to:largestUnit:)` NonISODateUntil; each nil where the proposal throws a RangeError.

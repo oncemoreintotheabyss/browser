@@ -15,6 +15,30 @@ extension JSRuntime {
     realms[realm].globalObject
   }
 
+  /// Makes `prototype` the [[Prototype]] of the realm's global object, as a
+  /// host does for a global it defines (InitializeHostDefinedRealm): a
+  /// Window's prototype chain, made from the realm's intrinsics once they
+  /// exist. The global keeps its own properties, so the built-ins stay.
+  ///
+  /// ECMA-262 section 9.6: <https://tc39.es/ecma262/#sec-initializehostdefinedrealm>
+  public mutating func setGlobalPrototype(_ prototype: JSObject, realm: Int = 0) {
+    let changed = heap.setPrototypeOf(realms[realm].globalObject, to: prototype)
+    precondition(changed, "The global object's prototype could not change")
+  }
+
+  /// Makes `value` the realm's [[GlobalThisValue]], an object other than
+  /// the global object (a WindowProxy): the `this` of its scripts and of
+  /// sloppy functions called without one, and the value of `globalThis`.
+  /// The runtime keeps it alive.
+  ///
+  /// ECMA-262 section 9.6: <https://tc39.es/ecma262/#sec-initializehostdefinedrealm>
+  public mutating func setGlobalThisValue(_ value: JSObject, realm: Int = 0) {
+    _ = heap.makePersistentRoot(.object(value))
+    realms[realm].hostGlobalThisValue = value
+    defineBuiltinProperty(
+      realms[realm].globalObject, heap.propertyKey("globalThis"), .object(value))
+  }
+
   /// A new ordinary object whose prototype is the realm's
   /// %Object.prototype%.
   public mutating func makePlainObject(realm: Int = 0) -> JSObject {

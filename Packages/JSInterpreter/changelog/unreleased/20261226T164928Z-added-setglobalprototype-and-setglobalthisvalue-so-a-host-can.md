@@ -1,0 +1,1 @@
+- Added setGlobalPrototype and setGlobalThisValue, so a host can define a realm's global as a Window and its global this as a WindowProxy.

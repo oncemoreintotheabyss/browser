@@ -201,11 +201,11 @@ extension JSRuntime {
   }
 
   /// OrdinaryCallBindThis for sloppy mode code: undefined and null become
-  /// the global object, primitives their wrapper objects.
+  /// the global `this`, primitives their wrapper objects.
   private mutating func sloppyThis(_ thisArgument: JSValue, realm: UInt32) throws(JSThrow)
     -> JSValue
   {
-    if thisArgument.isNullish { return .object(realms[Int(realm)].globalObject) }
+    if thisArgument.isNullish { return .object(realms[Int(realm)].globalThisValue) }
     if thisArgument.isObject { return thisArgument }
     return .object(try toObject(thisArgument))
   }

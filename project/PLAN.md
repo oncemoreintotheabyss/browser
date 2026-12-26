@@ -138,7 +138,7 @@ This file has ✅⚠️❌ statuses, not spec conformance numbers.
 | BrowserData                | History, bookmarks, session restore, settings                            | ⚠️  |
 | ProxyCredentials           | Answering a proxy's sign-in                                              | ✅  |
 | SwiftEngine                | Our engine behind EngineInterface                                        | ⚠️  |
-| ArticleExtraction          | A page's HTML in, its article out                                        | ❌  |
+| ArticleExtraction          | A page's HTML in, its article out                                        | ✅  |
 | ReaderMode                 | An article as a page of its own                                          | ❌  |
 | HTMLToMarkdown             | HTML as Markdown, for the article files Archive keeps                    | ❌  |
 

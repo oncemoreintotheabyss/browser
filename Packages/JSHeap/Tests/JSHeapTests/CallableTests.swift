@@ -27,6 +27,33 @@ import Testing
     #expect(slots.code == 7)
   }
 
+  @Test func aFunctionCanBeMadeWithItsLengthAndName() throws {
+    var heap = JSHeap()
+    let lengthKey = heap.propertyKey("length")
+    let nameKey = heap.propertyKey("name")
+    let name = heap.rootedString("adder")
+    var made: [JSObject] = []
+    for _ in 0..<2 {
+      let function = heap.makeFunction(
+        FunctionSlots(code: 0, realm: 0, flags: []), prototype: nil,
+        length: 2, name: name, keys: FunctionPropertyKeys(length: lengthKey, name: nameKey))
+      _ = heap.root(.object(function))
+      made.append(function)
+    }
+    #expect(heap.keyNames(made[0]) == ["length", "name"])
+    #expect(heap.shapeID(of: made[0]) == heap.shapeID(of: made[1]))
+    let length = heap.getOwnProperty(made[1], lengthKey)
+    #expect(length == .data(.number(2), writable: false, enumerable: false, configurable: true))
+    let found = heap.getOwnProperty(made[1], nameKey)
+    #expect(found == .data(name, writable: false, enumerable: false, configurable: true))
+    let plain = heap.makeFunction(FunctionSlots(code: 0, realm: 0, flags: []), prototype: nil)
+    try heap.defineOwnProperty(
+      plain, lengthKey, .data(.number(2), writable: false, enumerable: false, configurable: true))
+    try heap.defineOwnProperty(
+      plain, nameKey, .data(name, writable: false, enumerable: false, configurable: true))
+    #expect(heap.shapeID(of: plain) == heap.shapeID(of: made[0]))
+  }
+
   @Test func constructorsFollowBoundTargets() {
     var heap = JSHeap()
     let plain = heap.makeFunction(FunctionSlots(code: 0, realm: 0, flags: []), prototype: nil)

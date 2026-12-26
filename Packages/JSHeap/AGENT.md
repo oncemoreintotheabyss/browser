@@ -40,12 +40,14 @@ Exposed to other packages (the interpreter, built-ins, and Bindings):
   A proxy's other internal methods are the interpreter's; asked here, a proxy is an empty, non-extensible object with a null prototype.
   `ObjectOperationError` is what can be thrown without running user code: the RangeError of an invalid array length, the TypeErrors of ToNumber on a Symbol or a BigInt, and `needsPrimitive` where the specification would run ToPrimitive on an object.
 - Functions, and the seam for [[Call]] and [[Construct]]: `makeFunction` (ECMAScript function objects, with `FunctionSlots`: the code and realm as the interpreter's indices, [[Environment]], [[HomeObject]], the lexical `this` and `new.target` of an arrow function, and `FunctionFlags`), `makeBoundFunction` (`BoundFunctionSlots`), `makeHostFunction` (`HostFunctionSlots`: a function number in the embedder's table and a data value).
+  `makeFunction(_:prototype:length:name:keys:)` makes an ECMAScript function with its `length` and `name` already on it, on a shape found once (`FunctionPropertyKeys`).
   `callableSlots(of:)` says what a call would run; the interpreter runs it.
   `isCallable`, `isConstructor`, and `typeOf` answers `"function"` for all three kinds.
 - Environments for captured bindings: `makeEnvironment(parent:slotCount:initialValue:)`, `environmentSlot`, `setEnvironmentSlot`, `parent(ofEnvironment:)`, `copyEnvironment` (CreatePerIterationEnvironment).
   `JSValue.empty` is public so a slot can be in its temporal dead zone; it must never be stored in a property.
 - Inline caches: `shapeID(of:)`, `cacheableProperty(_:_:)` gives a `CachedProperty`, and `cachedValue(of:_:)` and `setCachedValue(_:of:_:)` read and write it, returning nil or false on a miss.
   The validity rule is on `CachedProperty`: same shape means same slot and attributes for an own data property.
+  An object in dictionary mode (the global object, with more than 64 properties) is cached by the key's position in its dictionary, and a hit checks the key and attributes there.
 - The register file: `pushRegisters`, `truncateRegisters(to:)`, `registerCount`, `heap[register:]`, all inlinable, over the root stack.
 - Host data and tracing for Bindings: `setHostData(_:of:)`, `hostData(of:)`, the `HostTracer` protocol and `HostMarker`, and `collectGarbage(hostTracer:)`.
 - Internal slots of built-in objects: `InternalSlots` (a `kind` the interpreter numbers, strong `values`, untraced `positions` for Map and Set lookups, weak-keyed `ephemerons` for WeakMap, WeakSet, and WeakRef, FinalizationRegistry `weakCells` of `WeakCell`, and the `finalized` held values a collection moved out of them), with `internalSlots(of:)`, `setInternalSlots(_:of:)`, and `withInternalSlots(of:_:)` to change them in place.

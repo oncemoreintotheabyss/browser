@@ -16,6 +16,23 @@ struct PropertyDictionary {
     return properties[position]
   }
 
+  /// Where `key` is kept: its position in creation order, which stays the
+  /// same until the dictionary compacts.
+  func position(of key: PropertyKey) -> Int? {
+    positions[key]
+  }
+
+  /// The property at `position`, if `key` is kept there.
+  func property(at position: Int, ifKeyIs key: PropertyKey) -> OwnProperty? {
+    guard position < keys.count, keys[position] == key else { return nil }
+    return properties[position]
+  }
+
+  /// Replaces the value of the property at `position`, which must exist.
+  mutating func setValue(_ value: JSValue, at position: Int) {
+    properties[position].value = value
+  }
+
   /// Adds a property after every existing one, or replaces an existing one
   /// in place, keeping its position in creation order.
   mutating func set(_ property: OwnProperty, for key: PropertyKey) {

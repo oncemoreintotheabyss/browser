@@ -33,11 +33,13 @@ struct CellArena<Row> {
 
   /// The row at `index`, which must be live. In debug builds an access to a
   /// dead row traps: a value outlived its cell, which means a root is missing.
+  /// Reading yields the row in place, so reading one field of it copies only
+  /// that field, not the whole row.
   subscript(index: UInt32) -> Row {
-    get {
+    _read {
       assert(
         isLive(index), "Access to a dead cell: a value outlived its cell, so a root is missing")
-      return rows[Int(index)]
+      yield rows[Int(index)]
     }
     _modify {
       assert(

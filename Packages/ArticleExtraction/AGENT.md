@@ -27,13 +27,13 @@ How an article looks is not here, and neither is turning one into Markdown.
 ## How it works
 
 `Article(extractedFrom:url:)` parses the page into a `Page`, reads its `PageMetadata`, takes out what the page hides and its clutter, and gives the rest to `ArticleFinder`, which returns the parts to keep.
-Then the byline and the repeated title leave those parts, and `Page.cleanUp` gives pictures their real addresses and leaves only markup that says something.
+Then the byline and the repeated title leave those parts, and `Page.cleanUp` gives pictures their real addresses, makes every address absolute, and leaves only markup that says something.
 `RunningText` is the one place that measures text.
 
 ## Contract
 
 - `Article`: `title`, `byline`, `siteName`, `publishedTime`, `excerpt`, `language`, `direction`, and `content`, which is HTML.
-  Everything but `content` is nil when the page does not state it, and is given as the page states it: `publishedTime` is text, not a date.
+  Everything but `content` and `excerpt` is nil when the page does not state it, and is given as the page states it: `publishedTime` is text, not a date.
 - `Article(extractedFrom:url:)`: the article of a page, or nil.
 
 It uses `DocumentParser` to parse with scripting off, `DOM`, `HTMLElements`, `Infra` for JSON, and `WebURL`.

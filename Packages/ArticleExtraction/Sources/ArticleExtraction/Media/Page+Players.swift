@@ -3,16 +3,19 @@ import HTMLElements
 import WebURL
 
 extension Page {
-  /// Takes out of `article` every embedded page but the players of video sites: the rest are
-  /// advertisements, counters, and boxes that need their site's script.
-  mutating func removeEmbedsThatAreNoPlayers(in article: NodeID) {
+  /// Gives every player in `article` its address: some wait for a script, as pictures do.
+  mutating func restorePlayers(in article: NodeID) {
     for element in elements(namedOneOf: ["audio", "iframe", "video"], in: article)
     where tree.dom.attribute("src", of: element)?.nonEmptyText == nil {
-      // Players wait for a script as pictures do.
       if let address = tree.dom.attribute("data-src", of: element)?.nonEmptyText {
         _ = try? tree.dom.setAttribute("src", address, on: element)
       }
     }
+  }
+
+  /// Takes out of `article` every embedded page but the players of video sites: the rest are
+  /// advertisements, counters, and boxes that need their site's script.
+  mutating func removeEmbedsThatAreNoPlayers(in article: NodeID) {
     for element in elements(namedOneOf: ["embed", "iframe", "object"], in: article)
     where !isPlayer(element) {
       tree.dom.remove(element)

@@ -3,18 +3,18 @@ import WebURL
 /// The article of a web page, taken out of the page around it: what Reader mode shows and
 /// Archive keeps.
 ///
-/// Every part but `content` is nil when the page does not state it.
+/// Every part but `content` and `excerpt` is nil when the page does not state it.
 public struct Article: Hashable, Sendable {
   /// Who wrote it, as the page puts it, such as `Jane Doe, John Roe`.
   public var byline: String?
 
-  /// The article itself, as HTML.
+  /// The article itself, as HTML. Its addresses are absolute, but for links into itself.
   public var content: String
 
   /// The writing direction the page gives the article.
   public var direction: Direction?
 
-  /// A sentence or so on what it is about.
+  /// What it is about: what the page says, or else the article's first paragraph.
   public var excerpt: String?
 
   /// The article's language as the page states it: a BCP 47 tag, such as `en-US`, when the
@@ -68,7 +68,7 @@ public struct Article: Hashable, Sendable {
       byline: byline,
       content: page.tree.serializeHTMLFragment(of: article),
       direction: direction,
-      excerpt: metadata.excerpt,
+      excerpt: metadata.excerpt ?? page.firstParagraph(of: article),
       language: language,
       publishedTime: metadata.publishedTime,
       siteName: metadata.siteName,

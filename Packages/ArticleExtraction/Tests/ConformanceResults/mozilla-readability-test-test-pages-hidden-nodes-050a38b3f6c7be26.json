@@ -2,10 +2,10 @@
   "area" : "HTML",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 1,
+  "expectedFailures" : 0,
   "name" : "mozilla readability",
   "package" : "ArticleExtraction",
-  "passing" : 7,
+  "passing" : 8,
   "path" : "test/test-pages/hidden-nodes",
   "revision" : "ab4027a8b37669745016869a37a504727992b2ba",
   "skipReasons" : {

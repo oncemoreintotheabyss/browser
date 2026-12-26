@@ -1,0 +1,1 @@
+- The addresses of an article's links, pictures, and videos are absolute, so it works away from its page.

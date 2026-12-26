@@ -5,6 +5,8 @@ extension Page {
   /// in tables, and paragraphs, without what only served the page around it.
   mutating func cleanUp(_ article: NodeID) {
     restoreImages(in: article)
+    restorePlayers(in: article)
+    makeAddressesAbsolute(in: article)
     removeEmbedsThatAreNoPlayers(in: article)
     removeIcons(in: article)
     unwrapLayoutTables(in: article)

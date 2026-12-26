@@ -191,6 +191,17 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(results.caseResults.map(\.outcome) == [.pass, .pass], "\(results.caseResults)")
   }
 
+  @Test func aCheckoutFetcherServesTheCheckoutsFilesAsTheServerWould() async throws {
+    let page = page("checkout-fetches.any.js")
+    let results = try await page.run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      headerRules: PermissiveHeaderRules(), urls: FoundationURLs(), encodings: PageEncodings(),
+      fetcher: CheckoutFetcher(page: page))
+
+    #expect(results.harnessStatus == .completed)
+    #expect(results.caseResults.map(\.outcome) == [.pass, .pass, .pass], "\(results.caseResults)")
+  }
+
   @Test func thePagesImagesDecodeThroughTheDecoderItsCallerGives() async throws {
     let fetcher = FixtureFileFetcher(root: Self.package.appending(path: "Tests/Fixtures/wpt"))
     let results = try await page("images.any.js").run(

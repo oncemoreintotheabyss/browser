@@ -21,6 +21,8 @@ extension JSRuntime {
     defineGetter(
       prototype, key: heap.propertyKey("format"), name: "format", context,
       Self.numberFormatFormatGetter)
+    defineMethod(prototype, "formatRange", 2, context, Self.numberFormatFormatRange)
+    defineMethod(prototype, "formatRangeToParts", 2, context, Self.numberFormatFormatRangeToParts)
     defineMethod(prototype, "formatToParts", 1, context, Self.numberFormatFormatToParts)
     defineMethod(prototype, "resolvedOptions", 0, context, Self.numberFormatResolvedOptions)
     defineToStringTag(prototype, "Intl.NumberFormat")

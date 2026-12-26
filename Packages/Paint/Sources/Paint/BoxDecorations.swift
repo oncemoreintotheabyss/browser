@@ -21,6 +21,9 @@ struct BoxDecorations {
   /// Where the background images the style names were loaded.
   let styledTree: StyledTree
 
+  /// What shapes the box's text again for `background-clip: text`.
+  let textShaper: any GlyphRunShaping
+
   /// The commands, in painting order: the outer box shadows, the background
   /// color, the background images from the bottom layer up, the inner box
   /// shadows, then the border.
@@ -42,21 +45,9 @@ struct BoxDecorations {
     let radii = CornerRadii(style: style, borderBox: borderBox)
     let shadows = style.boxShadow.reversed()
     commands += shadows.filter { !$0.isInset }.map { boxShadow($0, box: borderBox) }
-    let boxes = BackgroundBoxes(placed: placed, snapping: snapping)
     if paintsBackground {
-      let background = style.backgroundColor.resolved(currentColor: style.color)
-      if background.alpha > 0,
-        let colorBox = boxes.rectangle(of: style.backgroundClip.last ?? .borderBox),
-        colorBox.size.width > 0, colorBox.size.height > 0
-      {
-        // Rounded only when clipped to the border box: the inner corners of
-        // a padding or content box are not worked out yet.
-        commands.append(
-          radii.isZero || colorBox != borderBox
-            ? .fillRectangle(rectangle: colorBox, color: Color(background))
-            : .fillRoundedRectangle(
-              roundedRectangle: radii.rounding(borderBox), color: Color(background)))
-      }
+      let boxes = BackgroundBoxes(placed: placed, snapping: snapping, text: backgroundText)
+      commands += backgroundColor(in: boxes, radii: radii)
       commands += BackgroundImagePainter(
         styledTree: styledTree, style: style, snapping: snapping, boxes: boxes
       ).commands()
@@ -67,6 +58,39 @@ struct BoxDecorations {
       commands.append(.drawBorder(border: border))
     }
     return commands
+  }
+
+  /// The background color, within the bottom layer's `background-clip`:
+  /// a fill of each rectangle it is, or of the border box inside the
+  /// glyphs it is.
+  private func backgroundColor(in boxes: BackgroundBoxes, radii: CornerRadii) -> [Command] {
+    let background = style.backgroundColor.resolved(currentColor: style.color)
+    guard background.alpha > 0 else { return [] }
+    let color = Color(background)
+    let regions = boxes.regions(of: style.backgroundClip.last ?? .borderBox)
+    return regions.flatMap { region -> [Command] in
+      let bounds = region.bounds
+      guard bounds.size.width > 0, bounds.size.height > 0 else { return [] }
+      guard case .rectangle = region else {
+        return region.clipping([.fillRectangle(rectangle: bounds, color: color)])
+      }
+      // Rounded only when clipped to the border box: the inner corners of
+      // a padding or content box are not worked out yet.
+      return [
+        radii.isZero || bounds != boxes.borderBox
+          ? .fillRectangle(rectangle: bounds, color: color)
+          : .fillRoundedRectangle(roundedRectangle: radii.rounding(bounds), color: color)
+      ]
+    }
+  }
+
+  /// The glyph runs of the box's text when a layer clips to it, else none,
+  /// so that text is shaped again only for the boxes that need it.
+  private var backgroundText: [GlyphRun] {
+    let clipsToText = style.backgroundClip.contains { $0 == .text || $0 == .borderAreaText }
+    guard clipsToText else { return [] }
+    return BackgroundText(styledTree: styledTree, textShaper: textShaper, snapping: snapping)
+      .glyphRuns(in: placed)
   }
 
   /// One box shadow of this box, its color's `currentcolor` the box's

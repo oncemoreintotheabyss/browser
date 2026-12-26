@@ -34,31 +34,47 @@ struct BackgroundImagePainter {
       guard let source = LayerSource(images[layer], in: styledTree, area: area.size) else {
         continue
       }
-      guard
-        let clip = paintingArea ?? boxes.rectangle(of: Self.value(style.backgroundClip, layer))
-      else { continue }
-      let tiling = BackgroundTiling(
-        area: area,
-        clip: clip,
-        tile: BackgroundTileSize(
-          size: Self.value(style.backgroundSize, layer),
-          repeatStyle: Self.value(style.backgroundRepeat, layer),
-          natural: source.natural,
-          area: area.size
-        ).size,
-        position: BackgroundPosition(
-          horizontal: Self.value(style.backgroundPositionX, layer),
-          vertical: Self.value(style.backgroundPositionY, layer)),
-        repeatStyle: Self.value(style.backgroundRepeat, layer)
-      )
-      let currentColor = style.color
-      let draws = tiling.tiles().map { tile in source.command(drawing: tile, currentColor) }
-      guard !draws.isEmpty else { continue }
-      commands.append(.pushClip(rectangle: snapping.snap(clip)))
-      commands += draws
-      commands.append(.popClip)
+      for region in regions(of: layer) {
+        commands += draws(source, in: region, layer: layer, area: area)
+      }
     }
     return commands
+  }
+
+  /// Where a layer is painted: the painting area, or its `background-clip`.
+  private func regions(of layer: Int) -> [BackgroundClipRegion] {
+    guard let paintingArea else {
+      return boxes.regions(of: Self.value(style.backgroundClip, layer))
+    }
+    return [.rectangle(snapping.snap(paintingArea))]
+  }
+
+  /// The copies of a layer's image that reach into one region of its clip,
+  /// clipped to it; none when no copy does.
+  private func draws(
+    _ source: LayerSource,
+    in region: BackgroundClipRegion,
+    layer: Int,
+    area: Rectangle
+  ) -> [Command] {
+    let tiling = BackgroundTiling(
+      area: area,
+      clip: region.bounds,
+      tile: BackgroundTileSize(
+        size: Self.value(style.backgroundSize, layer),
+        repeatStyle: Self.value(style.backgroundRepeat, layer),
+        natural: source.natural,
+        area: area.size
+      ).size,
+      position: BackgroundPosition(
+        horizontal: Self.value(style.backgroundPositionX, layer),
+        vertical: Self.value(style.backgroundPositionY, layer)),
+      repeatStyle: Self.value(style.backgroundRepeat, layer)
+    )
+    let currentColor = style.color
+    let draws = tiling.tiles().map { tile in source.command(drawing: tile, currentColor) }
+    guard !draws.isEmpty else { return [] }
+    return region.clipping(draws)
   }
 
   /// A layer's value of a list property: "If a property doesn't have enough

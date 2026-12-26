@@ -15,7 +15,7 @@
         {
           "node": 4,
           "style": {
-            "align-items": "flex-start",
+            "align-items": "flow-start",
             "display": "flex",
             "height": 100,
             "width": 100,
@@ -29,7 +29,7 @@
         {
           "node": 7,
           "style": {
-            "align-content": "flex-start",
+            "align-content": "flow-start",
             "display": "flex",
             "flex-wrap": "wrap",
             "height": 100,

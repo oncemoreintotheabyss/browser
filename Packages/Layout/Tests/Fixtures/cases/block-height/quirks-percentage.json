@@ -29,7 +29,7 @@
         },
         {
           "node": 8,
-          "style": { "align-items": "flex-start", "display": "flex" },
+          "style": { "align-items": "flow-start", "display": "flex" },
           "children": [
             {
               "node": 9,

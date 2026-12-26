@@ -1,6 +1,0 @@
-e.style['place-self'] = "safe normal unsafe normal" should not set unrelated longhands
-e.style['place-self'] = "safe normal unsafe normal" should set align-self
-e.style['place-self'] = "safe normal unsafe normal" should set justify-self
-e.style['place-self'] = "safe normal" should not set unrelated longhands
-e.style['place-self'] = "safe normal" should set align-self
-e.style['place-self'] = "safe normal" should set justify-self

@@ -14,7 +14,7 @@
         },
         {
           "node": 4,
-          "style": { "align-items": "flex-start", "display": "flex", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+          "style": { "align-items": "flow-start", "display": "flex", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
           "children": [
             {
               "node": 5,

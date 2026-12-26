@@ -29,7 +29,7 @@ struct GridLayout {
       sizes: Self.tracks(
         style.gridTemplateColumns, auto: style.gridAutoColumns, count: placement.columnCount),
       available: inside.width, gap: columnGap,
-      stretchesAutoTracks: [.normal, .stretch].contains(style.justifyContent)
+      stretchesAutoTracks: [.normal, .stretch].contains(style.justifyContent.keyword)
     ).resolve(
       zip(items, placement.areas).map { item, area in
         let sizes = widths.contribution(of: item)
@@ -42,7 +42,7 @@ struct GridLayout {
       sizes: Self.tracks(
         style.gridTemplateRows, auto: style.gridAutoRows, count: placement.rowCount),
       available: inside.height, gap: rowGap,
-      stretchesAutoTracks: [.normal, .stretch].contains(style.alignContent)
+      stretchesAutoTracks: [.normal, .stretch].contains(style.alignContent.keyword)
     ).resolve(
       placed.map { .init(tracks: $0.area.rows, minimum: $0.outerHeight, maximum: $0.outerHeight) })
     var contents = BlockContents()

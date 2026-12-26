@@ -65,7 +65,7 @@
                 "display": "block",
                 "height": 10,
                 "width": 10,
-                "align-self": "flex-start"
+                "align-self": "flow-start"
               }
             }
           ]

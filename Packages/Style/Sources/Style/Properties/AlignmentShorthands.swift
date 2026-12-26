@@ -11,7 +11,8 @@ enum AlignmentShorthands {
 
   /// The first value sets the align longhand; the second, or the first again when left out
   /// ("If the second value is omitted, the first is used for both"), the justify longhand,
-  /// so a single value both grammars do not accept is invalid.
+  /// so a single value both grammars do not accept is invalid. A single `<baseline-position>`
+  /// the justify longhand does not take sets it to `start` (section 5.3).
   private static func place(
     _ align: PropertyDefinition,
     _ justify: PropertyDefinition
@@ -20,9 +21,17 @@ enum AlignmentShorthands {
       let start = cursor
       guard let alignValues = align.parse(&cursor) else { return nil }
       var rest = cursor.isAtEnd ? start : cursor
-      guard let justifyValues = justify.parse(&rest), rest.isAtEnd else { return nil }
+      guard let justifyValues = justify.parse(&rest), rest.isAtEnd else {
+        guard cursor.isAtEnd, isBaseline(alignValues) else { return nil }
+        return alignValues + [.specified(.keyword("start"))]
+      }
       cursor = rest
       return alignValues + justifyValues
     }
+  }
+
+  private static func isBaseline(_ values: [DeclaredValue]) -> Bool {
+    values == [.specified(.keyword("baseline"))]
+      || values == [.specified(.keyword("last baseline"))]
   }
 }

@@ -104,24 +104,26 @@ struct GridItemLayout {
 
   /// Where a box goes across free space: `auto` margins take it first,
   /// then the alignment.
-  private static func offset(_ alignment: ItemAlignment, free: Double, start: Double?, end: Double?)
-    -> Double
-  {
+  private static func offset(
+    _ alignment: ItemAlignmentKeyword, free: Double, start: Double?, end: Double?
+  ) -> Double {
     let used = free - (start ?? 0) - (end ?? 0)
     if start == nil, end == nil { return max(0, used) / 2 }
     if start == nil { return max(0, used) + (end == nil ? 0 : 0) }
     let margin = start ?? 0
     switch alignment {
     case .center: return margin + used / 2
-    case .end, .flexEnd, .lastBaseline, .selfEnd: return margin + used
+    case .end, .flowEnd, .lastBaseline, .right, .selfEnd: return margin + used
     default: return margin
     }
   }
 
-  /// A self-alignment with `auto` resolved to the container's items value
-  /// and `normal` to `stretch`.
-  static func alignment(_ own: ItemAlignment, _ items: ItemAlignment) -> ItemAlignment {
-    let resolved = own == .auto ? items : own
+  /// A self-alignment's keyword with `auto` resolved to the container's
+  /// items value and `normal` to `stretch`. `left` and `right` are `start`
+  /// and `end`, as grids are laid out left to right; `safe` and `unsafe`
+  /// are not applied yet.
+  static func alignment(_ own: ItemAlignment, _ items: ItemAlignment) -> ItemAlignmentKeyword {
+    let resolved = own.keyword == .auto ? items.keyword : own.keyword
     return resolved == .normal ? .stretch : resolved
   }
 

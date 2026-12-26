@@ -4,7 +4,7 @@ import Infra
 /// The box alignment properties, already valid, as CSSOM writes their specified values: the
 /// keywords as written, in lowercase, but `first baseline` as `baseline` and `legacy` before
 /// its position, their shortest forms, as browsers write them. The parsed values lose what is
-/// written: `left` is `start`, `legacy` is `normal`, and `safe` is dropped.
+/// written: `flex-start` is `flow-start` once computed.
 enum AlignmentSpecifiedSerialization {
   /// The values of the longhands a declaration of `name` sets, in order, from its components
   /// without white space; nil for a property that is not an alignment property or a place
@@ -36,7 +36,11 @@ enum AlignmentSpecifiedSerialization {
       }
       return [alignValue, justifyValue]
     }
-    return nil
+    // A single `<baseline-position>` sets `justify-content` to `start`.
+    guard parses(components[...], as: align), let alignValue = value(components[...]),
+      alignValue.hasSuffix("baseline")
+    else { return nil }
+    return [alignValue, "start"]
   }
 
   private static func parses(_ components: ArraySlice<CSSComponentValue>, as name: String) -> Bool {

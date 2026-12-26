@@ -73,6 +73,7 @@ struct ComponentSpecifiedSerializationTests {
     #expect(serialized("place-self: last baseline") == ["last baseline", "last baseline"])
     #expect(serialized("place-items: first baseline right legacy") == ["baseline", "legacy right"])
     #expect(serialized("place-content: safe flex-start") == ["safe flex-start", "safe flex-start"])
+    #expect(serialized("place-content: first baseline") == ["baseline", "start"])
   }
 
   @Test func textDecorationLinesAreInTheGrammarsOrder() {

@@ -71,7 +71,7 @@ row-gap: -1px
 justify-content: space-between
   justify-content: space-between
 justify-content: safe center
-  justify-content: center
+  justify-content: safe center
 justify-content: safe space-between
   invalid
 justify-content: baseline
@@ -87,4 +87,4 @@ align-items: auto
 align-self: auto
   align-self: auto
 align-self: unsafe self-end
-  align-self: self-end
+  align-self: unsafe self-end

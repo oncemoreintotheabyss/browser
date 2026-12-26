@@ -17,7 +17,9 @@ extension FlexLayout {
     if let crossSpace {
       if !axes.isMultiLine, !sizes.isEmpty {
         sizes[0] = crossSpace
-      } else if [.normal, .stretch].contains(container.style.alignContent), !sizes.isEmpty {
+      } else if [.normal, .stretch].contains(container.style.alignContent.keyword),
+        !sizes.isEmpty
+      {
         let used = sizes.reduce(0, +) + lineGap * Double(sizes.count - 1)
         let extra = (crossSpace - used) / Double(sizes.count)
         if extra > 0 { sizes = sizes.map { $0 + extra } }

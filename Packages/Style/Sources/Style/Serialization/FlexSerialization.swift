@@ -4,16 +4,16 @@ import StyleOutput
 enum FlexSerialization {
   static func value(of property: StyleProperty, in style: ComputedStyle) -> String? {
     switch property {
-    case .alignContent: style.alignContent.rawValue
-    case .alignItems: style.alignItems.rawValue
-    case .alignSelf: style.alignSelf.rawValue
+    case .alignContent: style.alignContent.cssText
+    case .alignItems: style.alignItems.cssText
+    case .alignSelf: style.alignSelf.cssText
     case .columnGap: gap(style.columnGap)
     case .flexBasis: basis(style.flexBasis)
     case .flexDirection: style.flexDirection.rawValue
     case .flexGrow: ComputedValueSerialization.number(style.flexGrow)
     case .flexShrink: ComputedValueSerialization.number(style.flexShrink)
     case .flexWrap: style.flexWrap.rawValue
-    case .justifyContent: style.justifyContent.rawValue
+    case .justifyContent: style.justifyContent.cssText
     case .order: String(style.order)
     case .rowGap: gap(style.rowGap)
     default: nil

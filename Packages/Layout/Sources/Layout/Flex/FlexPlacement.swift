@@ -116,7 +116,7 @@ struct FlexPlacement {
     }
     switch item.alignment(container: style) {
     case .center: return marginStart + free / 2
-    case .flexEnd: return marginStart + free
+    case .flowEnd: return marginStart + free
     // `start` and `end` follow the writing mode, whose start on the cross
     // axis is the cross start unless `wrap-reverse` swaps them. `last
     // baseline` takes its fallback, `safe end` (CSS Box Alignment 3,

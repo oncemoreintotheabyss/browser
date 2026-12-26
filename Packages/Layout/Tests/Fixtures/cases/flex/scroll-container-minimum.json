@@ -15,7 +15,7 @@
         {
           "node": 8,
           "style": {
-            "align-items": "flex-start",
+            "align-items": "flow-start",
             "display": "flex",
             "width": 0
           },
@@ -40,7 +40,7 @@
         {
           "node": 13,
           "style": {
-            "align-items": "flex-start",
+            "align-items": "flow-start",
             "display": "flex",
             "flex-direction": "column",
             "height": 0

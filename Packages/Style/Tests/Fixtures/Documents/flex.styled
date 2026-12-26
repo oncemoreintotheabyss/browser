@@ -30,7 +30,7 @@ html
       row-gap: 16px;
       "\n"
       div#item
-        align-self: flex-end;
+        align-self: flow-end;
         display: block;
         flex-basis: 50%;
         flex-grow: 2;

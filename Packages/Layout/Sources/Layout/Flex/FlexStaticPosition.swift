@@ -34,7 +34,7 @@ struct FlexStaticPosition {
   /// writing mode and direction rather than the container's (CSS Box
   /// Alignment 3, section 4.2): nil for any other value.
   private func selfAlignment(isCrossHorizontal: Bool) -> StaticAlignment? {
-    let value = child.alignSelf == .auto ? container.alignItems : child.alignSelf
+    let value = selfOrItems
     guard value == .selfStart || value == .selfEnd else { return nil }
     let isReversed = Self.isStartAtPhysicalEnd(of: child, horizontally: isCrossHorizontal)
     return physical(value == .selfStart ? .start : .end, reversed: isReversed)
@@ -55,7 +55,7 @@ struct FlexStaticPosition {
   /// On the main axis, from the main start.
   private func mainAlignment(_ axes: FlexAxes) -> StaticAlignment {
     let value = container.justifyContent
-    switch value {
+    switch value.keyword {
     case .center, .spaceAround, .spaceEvenly: return .center
     default:
       let isDirectionReverse =
@@ -72,14 +72,19 @@ struct FlexStaticPosition {
   /// Box Alignment 3, section 4.2).
   private var crossAlignment: StaticAlignment {
     let isWrapReverse = container.flexWrap == .wrapReverse
-    let value = child.alignSelf == .auto ? container.alignItems : child.alignSelf
-    switch value {
+    switch selfOrItems {
     case .center: return .center
-    case .flexEnd: return .end
+    case .flowEnd: return .end
     case .end, .lastBaseline, .selfEnd: return isWrapReverse ? .start : .end
     case .baseline, .start, .selfStart: return isWrapReverse ? .end : .start
     default: return .start
     }
+  }
+
+  /// The child's `align-self` keyword, `auto` taking the container's
+  /// `align-items`.
+  private var selfOrItems: ItemAlignmentKeyword {
+    child.alignSelf.keyword == .auto ? container.alignItems.keyword : child.alignSelf.keyword
   }
 
   /// A logical alignment on an axis whose start may be at its physical end.

@@ -36,13 +36,10 @@ enum GridProperties {
   static let gridTemplateRows = PropertyDefinition.longhand(
     .gridTemplateRows, GridTrackGrammar.template)
 
-  static let justifyItems = PropertyDefinition.longhand(.justifyItems) { cursor in
-    justification(&cursor, allowsAuto: false)
-  }
+  static let justifyItems = PropertyDefinition.longhand(
+    .justifyItems, AlignmentGrammar.justifyItems)
 
-  static let justifySelf = PropertyDefinition.longhand(.justifySelf) { cursor in
-    justification(&cursor, allowsAuto: true)
-  }
+  static let justifySelf = PropertyDefinition.longhand(.justifySelf, AlignmentGrammar.justifySelf)
 
   /// `auto | <integer [-∞,-1] | [1,∞]> | span <integer [1,∞]>`: section 8.3
   /// without names. `span` and the integer may come in either order.
@@ -55,43 +52,5 @@ enum GridProperties {
       return number >= 1 ? .gridLine(.span(number)) : nil
     }
     return number != 0 ? .gridLine(.line(number)) : nil
-  }
-
-  /// `justify-items` and `justify-self`: the alignment keywords, `left`
-  /// and `right` taken as `start` and `end` (only horizontal writing is
-  /// laid out, left to right), `legacy` (before or after its position) as
-  /// `normal`, and `first baseline` as `baseline`.
-  private static func justification(_ cursor: inout ValueCursor, allowsAuto: Bool)
-    -> SpecifiedValue?
-  {
-    if !allowsAuto, cursor.attempt(legacy) != nil { return .keyword("normal") }
-    if cursor.consumeKeyword("first") {
-      return cursor.consumeKeyword("baseline") ? .keyword("baseline") : nil
-    }
-    if cursor.consumeKeyword("last") {
-      return cursor.consumeKeyword("baseline") ? .keyword("last baseline") : nil
-    }
-    _ = cursor.consumeKeyword("safe") || cursor.consumeKeyword("unsafe")
-    if cursor.consumeKeyword("left") { return .keyword("start") }
-    if cursor.consumeKeyword("right") { return .keyword("end") }
-    var keywords: Set<String> = [
-      "baseline", "center", "end", "flex-end", "flex-start", "normal", "self-end", "self-start",
-      "start", "stretch",
-    ]
-    if allowsAuto { keywords.insert("auto") }
-    return ValueGrammar.keyword(&cursor, keywords)
-  }
-
-  /// `legacy && [ left | right | center ]?`, of `justify-items` only.
-  private static func legacy(_ cursor: inout ValueCursor) -> Bool? {
-    let isPositionFirst = legacyPosition(&cursor)
-    guard cursor.consumeKeyword("legacy") else { return nil }
-    if !isPositionFirst { _ = legacyPosition(&cursor) }
-    return true
-  }
-
-  private static func legacyPosition(_ cursor: inout ValueCursor) -> Bool {
-    cursor.consumeKeyword("left") || cursor.consumeKeyword("right")
-      || cursor.consumeKeyword("center")
   }
 }

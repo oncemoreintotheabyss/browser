@@ -66,6 +66,8 @@ struct StyleComputer {
       }
     }
     var style = ComputedStyle(inheritingFrom: parent.style)
+    // `justify-items`' initial value, `legacy`, takes a legacy value from the parent.
+    if parent.style.justifyItems.isLegacy { style.justifyItems = initialJustifyItems }
     var computer = self
     computer.usedColorScheme = usedColorScheme(of: computed.colorScheme)
     computed.usedColorScheme = computer.usedColorScheme
@@ -153,6 +155,8 @@ struct StyleComputer {
       style.color = text
     } else if BorderWidths.sides.contains(where: { $0.width == property }) {
       computeValue(.keyword("medium"), for: property, in: &style)
+    } else if property == .justifyItems {
+      style.justifyItems = initialJustifyItems
     } else {
       PropertyCopier.copy(property, from: .initial, to: &style)
     }

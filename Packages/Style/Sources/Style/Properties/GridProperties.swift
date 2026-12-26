@@ -41,16 +41,45 @@ enum GridProperties {
 
   static let justifySelf = PropertyDefinition.longhand(.justifySelf, AlignmentGrammar.justifySelf)
 
-  /// `auto | <integer [-∞,-1] | [1,∞]> | span <integer [1,∞]>`: section 8.3
-  /// without names. `span` and the integer may come in either order.
+  /// `auto | <custom-ident> | [ <integer [-∞,-1] | [1,∞]> && <custom-ident>? ] |
+  /// [ span && [ <integer [1,∞]> || <custom-ident> ] ]`: section 8.3. The parts
+  /// may come in any order.
   static func line(_ cursor: inout ValueCursor) -> SpecifiedValue? {
     if cursor.consumeKeyword("auto") { return .gridLine(.auto) }
-    let isSpan = cursor.consumeKeyword("span")
-    guard let number = cursor.consumeInteger() else { return nil }
-    let isSpanAfter = !isSpan && cursor.consumeKeyword("span")
-    if isSpan || isSpanAfter {
-      return number >= 1 ? .gridLine(.span(number)) : nil
+    var isSpan = false
+    var number: Int?
+    var name: String?
+    while !cursor.isAtEnd {
+      if !isSpan, cursor.consumeKeyword("span") {
+        isSpan = true
+      } else if number == nil, let integer = cursor.consumeInteger() {
+        number = integer
+      } else if name == nil, let identifier = lineName(&cursor) {
+        name = identifier
+      } else {
+        break
+      }
     }
-    return number != 0 ? .gridLine(.line(number)) : nil
+    if isSpan {
+      let count = number ?? 1
+      guard count >= 1, number != nil || name != nil else { return nil }
+      return .gridLine(name.map { .namedSpan($0, count: count) } ?? .span(count))
+    }
+    if let number {
+      guard number != 0 else { return nil }
+      return .gridLine(name.map { .named($0, line: number) } ?? .line(number))
+    }
+    return name.map { .gridLine(.named($0, line: nil)) }
+  }
+
+  /// A `<custom-ident>` naming a line: not `span`, `auto`, a CSS-wide keyword, or `default`
+  /// (CSS Values 4, section 4.2). Names are case-sensitive.
+  private static func lineName(_ cursor: inout ValueCursor) -> String? {
+    guard case .identifier(let identifier) = cursor.next?.tokenKind else { return nil }
+    let lowercased = identifier.asciiLowercased()
+    let isReserved = ["auto", "default", "span"].contains(lowercased)
+    guard !isReserved, CSSWideKeyword(rawValue: lowercased) == nil else { return nil }
+    _ = cursor.consume()
+    return identifier
   }
 }

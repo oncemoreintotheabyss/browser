@@ -5,18 +5,11 @@ import JSHeap
 /// Intl.supportedValuesOf, over the Intl package's lists and the time zones
 /// Temporal knows.
 extension JSRuntime {
-  /// AvailableCanonicalTimeZones: Foundation's named time zones but `GMT`,
-  /// which is UTC, with `UTC` and the `Etc/GMT` offsets, in code unit
-  /// order.
+  /// AvailablePrimaryTimeZoneIdentifiers, in code unit order.
   ///
-  /// ECMA-402 section 6.5.3: <https://tc39.es/ecma402/#sec-availablecanonicaltimezones>
-  static let availableCanonicalTimeZones: [String] = {
-    var names = Set(TimeZone.knownTimeZoneIdentifiers.filter { $0 != "GMT" })
-    names.insert("UTC")
-    for hours in 1...14 { names.insert("Etc/GMT-\(hours)") }
-    for hours in 1...12 { names.insert("Etc/GMT+\(hours)") }
-    return names.sorted { $0.utf16.lexicographicallyPrecedes($1.utf16) }
-  }()
+  /// ECMA-402: <https://tc39.es/ecma402/#sec-availableprimarytimezoneidentifiers>
+  static let availableCanonicalTimeZones: [String] = TimeZoneIdentifiers.primaryIdentifiers
+    .sorted { $0.utf16.lexicographicallyPrecedes($1.utf16) }
 
   /// Intl.supportedValuesOf ( key ).
   ///

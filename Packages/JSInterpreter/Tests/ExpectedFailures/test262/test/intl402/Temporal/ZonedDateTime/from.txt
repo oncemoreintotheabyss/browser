@@ -1,12 +1,8 @@
 argument-propertybag-subminute-offset.js sloppy
 argument-propertybag-subminute-offset.js strict
-argument-valid.js sloppy
-argument-valid.js strict
 extreme-dates.js sloppy
 extreme-dates.js strict
 roundtrip-from-property-bag.js sloppy
 roundtrip-from-property-bag.js strict
-timezone-case-insensitive.js sloppy
-timezone-case-insensitive.js strict
 zoneddatetime-sub-minute-offset.js sloppy
 zoneddatetime-sub-minute-offset.js strict

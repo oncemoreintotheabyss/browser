@@ -4,7 +4,3 @@ intl-legacy-constructed-symbol-property.js sloppy
 intl-legacy-constructed-symbol-property.js strict
 intl-legacy-constructed-symbol.js sloppy
 intl-legacy-constructed-symbol.js strict
-timezone-case-insensitive.js sloppy
-timezone-case-insensitive.js strict
-timezone-legacy-non-iana.js sloppy
-timezone-legacy-non-iana.js strict

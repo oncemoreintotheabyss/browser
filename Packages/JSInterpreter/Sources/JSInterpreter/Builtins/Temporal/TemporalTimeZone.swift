@@ -1,4 +1,5 @@
 import Foundation
+import Intl
 
 /// A time zone as Temporal keeps one: a UTC offset in whole minutes, or
 /// an available named time zone, whose rules come from Foundation.
@@ -70,13 +71,26 @@ enum TemporalTimeZone: Equatable {
     return sign + JSRuntime.pad(Double(minutes / 60)) + ":" + JSRuntime.pad(Double(minutes % 60))
   }
 
-  /// GetAvailableNamedTimeZoneIdentifier: the name as the database
-  /// spells it, matched without regard to case.
+  /// GetAvailableNamedTimeZoneIdentifier: the name as IANA spells it,
+  /// matched without regard to case, or nil for a name that is not IANA's.
   private static func availableName(_ name: String) -> String? {
-    if name.caseInsensitiveCompare("UTC") == .orderedSame { return "UTC" }
-    if TimeZone(identifier: name) != nil { return name }
-    return TimeZone.knownTimeZoneIdentifiers.first {
-      $0.caseInsensitiveCompare(name) == .orderedSame
+    TimeZoneIdentifiers.available(name)?.identifier
+  }
+
+  /// TimeZoneEquals: offset zones by their offsets, and named zones by
+  /// their primary identifiers, so a Link equals its zone.
+  ///
+  /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-timezoneequals>
+  static func == (one: TemporalTimeZone, two: TemporalTimeZone) -> Bool {
+    switch (one, two) {
+    case (.offset(let first), .offset(let second)): first == second
+    case (.named(let first), .named(let second)):
+      first == second || primaryIdentifier(first) == primaryIdentifier(second)
+    default: false
     }
+  }
+
+  private static func primaryIdentifier(_ name: String) -> String {
+    TimeZoneIdentifiers.available(name)?.primaryIdentifier ?? name
   }
 }

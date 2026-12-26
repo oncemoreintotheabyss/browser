@@ -43,6 +43,7 @@ What each consumer is expected to use:
   These allocate nothing.
 - Layout: `firstChild(of:)`, `nextSibling(of:)`, `parent(of:)`, `kind(of:)`, `data(of:)`.
 - Whoever owns the tree and must react to its changes (style and layout invalidation, a document layer running `<script>` and `<style>`): `startRecordingChanges()`, then `takeChanges()` whenever it wants the `DOMChange`s since the last call.
+- Whoever keeps something computed from the tree without owning it (a script engine's live collections): `mutationCount`, which every mutation raises, recording on or off; the answer is stale once it moved.
   There is one log per tree, so one owner drains it and hands the records to the others.
 - Bindings: everything; each method names the member of the standard it implements.
   Freeing nodes goes through `reclaim(keeping:)` and `isValid(_:)`, under the protocol in "How the JavaScript engine holds nodes".

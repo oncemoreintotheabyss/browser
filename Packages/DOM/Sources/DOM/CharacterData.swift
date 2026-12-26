@@ -23,6 +23,7 @@ extension DOMTree {
   /// Records that the data of `node` is about to change. Every change to
   /// character data calls it first.
   mutating func characterDataChanged(_ node: NodeID) {
+    mutationCount &+= 1
     guard recordsChanges else { return }
     let oldValue = characterData[Int(row(of: node).payload)]
     changes.append(.characterDataChanged(node, oldValue: oldValue))

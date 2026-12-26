@@ -1,6 +1,3 @@
-a.rel accepts a Trusted Type
-a.rel accepts null
-a.rel accepts strings
 div.onclick's mutationobservers receive the default policy's value.
 iframe.srcdoc's mutationobservers receive the default policy's value.
 script.src's mutationobservers receive the default policy's value.

@@ -1,9 +1,4 @@
-Property background-clip value 'border-area text'
-Property background-clip value 'border-area text, content-box'
-Property background-clip value 'content-box, border-box, border-area'
 Property background-repeat value 'repeat space, round no-repeat, repeat-x'
 Property background-repeat value 'repeat-x, repeat'
 Property background-repeat value 'repeat-y, round no-repeat, repeat-x, repeat'
 Property background-repeat value 'round'
-background shorthand with 'border-area text' computes background-clip correctly
-background shorthand with 'text border-area' computes background-clip correctly

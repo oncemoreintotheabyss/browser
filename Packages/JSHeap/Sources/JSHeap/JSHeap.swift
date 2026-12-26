@@ -38,6 +38,11 @@ public struct JSHeap: ~Copyable {
   var cellsAllocatedSinceCollection = 0
   var survivorsOfLastCollection = 0
   var collectionCount = 0
+  /// Holds nothing. An existential makes the struct address-only, so a
+  /// method that reads the heap is handed the heap's address. Without one,
+  /// Swift treats the heap as loadable and copies all of it onto the stack
+  /// for every non-mutating call made on it through its owner.
+  private let addressOnly: any Sendable = ()
 
   public init(policy: CollectionPolicy = .standard) {
     self.policy = policy

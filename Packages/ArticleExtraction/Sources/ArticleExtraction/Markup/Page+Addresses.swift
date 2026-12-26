@@ -61,7 +61,7 @@ extension Page {
 
 extension WebURL {
   /// Whether this leads to `page` or a place in it.
-  fileprivate func isSamePage(as page: WebURL) -> Bool {
+  func isSamePage(as page: WebURL) -> Bool {
     serialized(excludingFragment: true) == page.serialized(excludingFragment: true)
   }
 }

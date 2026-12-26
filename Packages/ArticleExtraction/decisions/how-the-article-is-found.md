@@ -11,6 +11,8 @@ The article is where the running text is.
 6. When what was found has no whole paragraph, or too little text, the search is made once more, counting lines from 10 characters: a poem, or a photo story with a line under each picture.
    That takes 1500 characters, and at most a tenth of the text in links.
    Otherwise the page has no article.
+7. What was found is no article when it only announces the site's other pages, as a news section's front page does.
+   Then at least four headings, and a third of all, link to other pages of the same site, and no stretch of text between two headings reaches 500 characters.
 
 It works on lengths and shares, not on a page's class names, which say how it looks more often than what it is.
 
@@ -26,6 +28,11 @@ Each was chosen by trying values on Mozilla's test pages, comparing words only, 
 | A neighbor's running text | 3 of 5 | Below it, boxes of links that share the article's class come in. |
 | Paragraph | 140 characters | The home pages tried have none that long, and every article has several. |
 | Article | 300 characters | Two or three sentences: enough for a short notice, and more than the fine print of a login form. |
+| Text between headings | 500 characters | On a list of stories. The longest on the section fronts looked at is 467. On articles whose headings link within the site, each has one of 591 or more. |
+| Linked headings | 4, and a third | The fronts looked at have from 4 of 5 to 11 of 24. |
+
+The last two come from 16 section fronts and home pages, 16 other pages with many headings, and Mozilla's test pages.
+They were then tried on 32 pages not used to choose them: three more fronts were found, and no article was lost.
 
 A character of Chinese, Japanese, or Korean counts as two.
 
@@ -33,6 +40,12 @@ A character of Chinese, Japanese, or Korean counts as two.
 
 - A home page or a category page with a real paragraph about itself still gives an article.
 - The smallest test pages, with one sentence or less, give none.
+- A section front whose headings do not link, because the link is around or beside the whole box, still gives an article.
+- An article gives none when it is only a list of short notes on the site's own pages, under headings that link to them.
+  One about other sites, such as a newsletter of links, is kept.
 
 Rejected: the part whose text most outweighs the other text in it.
 It lost fewer paragraphs, but kept a menu or a list of stories on one page in five.
+
+Rejected: believing what a page says it is.
+Several section fronts call themselves `article` in Open Graph.

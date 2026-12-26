@@ -1,0 +1,1 @@
+- A news section's front page, which only announces other pages, no longer passes for an article.

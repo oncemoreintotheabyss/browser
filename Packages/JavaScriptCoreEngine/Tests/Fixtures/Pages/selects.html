@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Selects</title></head>
+<body>
+<form id="order">
+  <select id="size" name="size">
+    <option value="s">Small</option>
+    <option selected>  Medium
+      size </option>
+    <optgroup label="Large" disabled><option value="l" id="large">Large</option></optgroup>
+  </select>
+  <select id="toppings" name="toppings" multiple size="3">
+    <option value="cheese" selected>Cheese</option>
+    <option value="ham">Ham</option>
+    <option value="olive" selected>Olive</option>
+  </select>
+  <select id="none"><option disabled>Pick</option><option label="The one">One<script>"x"</script></option></select>
+</form>
+<datalist id="colors"><option value="red" id="red"></option><p><option value="blue"></option></p></datalist>
+</body>
+</html>

@@ -1,40 +1,27 @@
-(harness)
-Before set checked on , testing 
-Before set disabled on , testing 
-Before set disabled on , testing  (2)
-Before set disabled on , testing  (3)
-Before set disabled on , testing  (4)
-Before set disabled on , testing  (5)
-Before set disabled on , testing  (6)
-Before set disabled on , testing  (7)
-Before set disabled on , testing  (8)
-Before setting value of , testing 
-Before setting value of , testing  (2)
-Before setting value of , testing  (3)
-Clear value of , testing 
-Clear value of , testing  (2)
-Clear value of , testing  (3)
-Reset select
-Set checked on , testing 
+Before set disabled on checkbox, testing subject3
+Before set disabled on optgroup, testing subject2
+Before set disabled on optgroup, testing subject3
+Before set disabled on optgroup, testing subject4
+Before set disabled on option, testing subject3
+Before setting value of text_input, testing subject2
+Before setting value of text_input, testing subject3
+Before setting value of text_input, testing subject4
+Clear value of text_input, testing subject2
+Clear value of text_input, testing subject3
+Clear value of text_input, testing subject4
 Set checked on checkbox, testing subject
-Set disabled on , testing 
-Set disabled on , testing  (2)
-Set disabled on , testing  (3)
-Set disabled on , testing  (4)
-Set disabled on , testing  (5)
-Set disabled on , testing  (6)
-Set disabled on , testing  (7)
-Set disabled on , testing  (8)
-Set select on 
-Set value of , testing 
-Set value of , testing  (2)
-Set value of , testing  (3)
-Unset checked on , testing 
-Unset disabled on , testing 
-Unset disabled on , testing  (2)
-Unset disabled on , testing  (3)
-Unset disabled on , testing  (4)
-Unset disabled on , testing  (5)
-Unset disabled on , testing  (6)
-Unset disabled on , testing  (7)
-Unset disabled on , testing  (8)
+Set disabled on checkbox, testing subject
+Set disabled on checkbox, testing subject3
+Set disabled on optgroup, testing subject
+Set disabled on optgroup, testing subject2
+Set disabled on optgroup, testing subject4
+Set disabled on option, testing subject
+Set disabled on option, testing subject3
+Set select on option
+Set value of text_input, testing subject
+Set value of text_input, testing subject3
+Unset disabled on checkbox, testing subject3
+Unset disabled on optgroup, testing subject2
+Unset disabled on optgroup, testing subject3
+Unset disabled on optgroup, testing subject4
+Unset disabled on option, testing subject3

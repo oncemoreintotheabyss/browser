@@ -93,37 +93,50 @@ extension DOMBindings {
     case .text: return "Text"
     case .element:
       guard dom.namespaceURI(of: node) == .htmlNamespace else { return "Element" }
-      switch dom.localName(of: node) {
-      case "a":
-        return "HTMLAnchorElement"
-      case "area":
-        return "HTMLAreaElement"
-      case "audio":
-        return "HTMLAudioElement"
-      case "base":
-        return "HTMLBaseElement"
-      case "canvas":
-        return "HTMLCanvasElement"
-      case "form":
-        return "HTMLFormElement"
-      case "iframe":
-        childWindows.mayHaveFrames = true
-        return "HTMLIFrameElement"
-      case "img":
-        return "HTMLImageElement"
-      case "link":
-        noteLinkElement()
-        return "HTMLLinkElement"
-      case "script":
-        noteScriptElement()
-        return "HTMLScriptElement"
-      case "template":
-        return "HTMLTemplateElement"
-      case "video":
-        return "HTMLVideoElement"
-      default:
-        return "HTMLElement"
-      }
+      return htmlInterfaceName(of: dom.localName(of: node))
+    }
+  }
+
+  /// The interface of an HTML element with this local name.
+  private func htmlInterfaceName(of localName: String?) -> String {
+    switch localName {
+    case "a":
+      return "HTMLAnchorElement"
+    case "area":
+      return "HTMLAreaElement"
+    case "audio":
+      return "HTMLAudioElement"
+    case "base":
+      return "HTMLBaseElement"
+    case "canvas":
+      return "HTMLCanvasElement"
+    case "datalist":
+      return "HTMLDataListElement"
+    case "form":
+      return "HTMLFormElement"
+    case "iframe":
+      childWindows.mayHaveFrames = true
+      return "HTMLIFrameElement"
+    case "img":
+      return "HTMLImageElement"
+    case "link":
+      noteLinkElement()
+      return "HTMLLinkElement"
+    case "optgroup":
+      return "HTMLOptGroupElement"
+    case "option":
+      return "HTMLOptionElement"
+    case "script":
+      noteScriptElement()
+      return "HTMLScriptElement"
+    case "select":
+      return "HTMLSelectElement"
+    case "template":
+      return "HTMLTemplateElement"
+    case "video":
+      return "HTMLVideoElement"
+    default:
+      return "HTMLElement"
     }
   }
 

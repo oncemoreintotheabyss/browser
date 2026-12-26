@@ -1,0 +1,1 @@
+- Added HTMLSelectElement, HTMLOptionElement, HTMLOptGroupElement, HTMLDataListElement, and HTMLOptionsCollection, with option selectedness, new Option(), and the select's indexed setter.

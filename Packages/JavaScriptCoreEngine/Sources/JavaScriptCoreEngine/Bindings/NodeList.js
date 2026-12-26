@@ -52,10 +52,11 @@
     return names;
   }
 
-  // A legacy platform object over the nodes `nodesOf` gives, with named properties when
-  // `namedItemOf` is a function that finds the item a name names among them.
-  function collection(prototype, nodesOf, namedItemOf) {
-    const target = Object.create(prototype);
+  // A proxy over `target` that makes it a legacy platform object over the nodes `nodesOf`
+  // gives, with named properties when `namedItemOf` is a function that finds the item a name
+  // names among them, and an indexed property setter when `setIndex` is a function that takes
+  // an index and a value.
+  function legacyProxy(target, nodesOf, namedItemOf, setIndex = null) {
     // The named property visibility algorithm: a supported name the object and its prototype
     // chain do not have already.
     // https://webidl.spec.whatwg.org/#legacy-platform-object-property-visibility
@@ -82,30 +83,43 @@
           ? [] : supportedNames(nodes).filter((name) => namedProperty(name) !== null);
         return [...nodes.keys()].map(String).concat(names, Reflect.ownKeys(target));
       },
-      // Indices are read-only and enumerable; named properties are read-only and, as
-      // HTMLCollection is [LegacyUnenumerableNamedProperties], not enumerable.
+      // Indices are enumerable, and writable only with a setter; named properties are
+      // read-only and, as HTMLCollection is [LegacyUnenumerableNamedProperties], not enumerable.
       // https://webidl.spec.whatwg.org/#LegacyPlatformObjectGetOwnProperty
       getOwnPropertyDescriptor(target, name) {
         const position = index(name);
         if (position !== undefined) {
           const nodes = nodesOf();
           if (position >= nodes.length) return undefined;
-          return { value: nodes[position], writable: false, enumerable: true, configurable: true };
+          const writable = setIndex !== null;
+          return { value: nodes[position], writable, enumerable: true, configurable: true };
         }
         const element = namedProperty(name);
         if (element !== null) return { value: element, writable: false, enumerable: false, configurable: true };
         return Reflect.getOwnPropertyDescriptor(target, name);
       },
-      // With no setters, an index or a supported name cannot be set, which throws in strict
-      // mode; a symbol or any other name is an ordinary property.
+      // An index goes through the indexed setter, or without one cannot be set, which throws
+      // in strict mode, as does a supported name; a symbol or any other name is an ordinary
+      // property.
       // https://webidl.spec.whatwg.org/#legacy-platform-object-set
       set(target, name, value, receiver) {
-        if (index(name) !== undefined || namedProperty(name) !== null) return false;
+        const position = index(name);
+        if (position !== undefined && setIndex !== null && receiver === proxy) {
+          setIndex(position, value);
+          return true;
+        }
+        if (position !== undefined || namedProperty(name) !== null) return false;
         return Reflect.set(target, name, value, receiver);
       },
+      // Defining an index is setting it, with a value rather than an accessor.
       // https://webidl.spec.whatwg.org/#legacy-platform-object-defineownproperty
       defineProperty(target, name, descriptor) {
-        if (index(name) !== undefined || namedProperty(name) !== null) return false;
+        const position = index(name);
+        if (position !== undefined && setIndex !== null && !("get" in descriptor || "set" in descriptor)) {
+          setIndex(position, descriptor.value);
+          return true;
+        }
+        if (position !== undefined || namedProperty(name) !== null) return false;
         return Reflect.defineProperty(target, name, descriptor);
       },
       // https://webidl.spec.whatwg.org/#legacy-platform-object-delete
@@ -118,10 +132,21 @@
       // https://webidl.spec.whatwg.org/#legacy-platform-object-preventextensions
       preventExtensions() { return false; },
     });
+    return proxy;
+  }
+  bindings.legacyProxy = legacyProxy;
+
+  // A collection with `prototype` over the nodes `nodesOf` gives, a legacy platform object.
+  function collection(prototype, nodesOf, namedItemOf, setIndex = null) {
+    const proxy = legacyProxy(Object.create(prototype), nodesOf, namedItemOf, setIndex);
     contents.set(proxy, nodesOf);
     return proxy;
   }
   bindings.legacyCollection = collection;
+  bindings.htmlCollectionNamedItem = namedItem;
+  // A live HTMLCollection over the handles `handlesOf` gives.
+  bindings.liveHTMLCollection = (handlesOf) =>
+    collection(bindings.interfaces.HTMLCollection.prototype, () => handlesOf().map(bindings.wrap), namedItem);
 
   class NodeList {
     constructor() { bindings.illegalConstructor(); }

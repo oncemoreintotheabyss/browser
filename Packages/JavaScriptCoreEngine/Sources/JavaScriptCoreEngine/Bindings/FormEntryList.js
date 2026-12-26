@@ -1,6 +1,7 @@
 // Constructing the entry list of a form, for `new FormData(form, submitter)`: the form's
 // submittable elements in tree order, read from their attributes, since this engine keeps no
-// control state of its own yet (no value or checkedness a script set apart from them). An image
+// control state of its own yet (no value or checkedness a script set apart from them), but for
+// the options' selectedness, which `Selectedness.js` keeps. An image
 // button submitter's coordinates are always 0.
 // https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-form-data-set
 (function (native, bindings) {
@@ -109,37 +110,6 @@
     return false;
   }
 
-  // The select's options and whether each is selected, as its selectedness setting algorithm
-  // leaves them when no script has changed them.
-  // https://html.spec.whatwg.org/multipage/form-elements.html#selectedness-setting-algorithm
-  function selectedOptions(select) {
-    const options = [];
-    for (const child of native.children(select)) {
-      if (isHTML(child, "option")) options.push(child);
-      else if (isHTML(child, "optgroup")) options.push(...native.children(child).filter((option) => isHTML(option, "option")));
-    }
-    const selected = options.filter((option) => native.hasAttribute(option, "selected"));
-    if (native.hasAttribute(select, "multiple")) return selected;
-    if (selected.length > 0) return [selected[selected.length - 1]];
-    const size = Number.parseInt(native.getAttribute(select, "size") ?? "", 10);
-    if (size > 1) return [];
-    const first = options.find((option) => !isOptionDisabled(option));
-    return first === undefined ? [] : [first];
-  }
-
-  function isOptionDisabled(option) {
-    if (native.hasAttribute(option, "disabled")) return true;
-    const parent = native.parent(option);
-    return parent !== null && isHTML(parent, "optgroup") && native.hasAttribute(parent, "disabled");
-  }
-
-  // https://html.spec.whatwg.org/multipage/form-elements.html#concept-option-value
-  function optionValue(option) {
-    const value = native.getAttribute(option, "value");
-    if (value !== null) return value;
-    return (native.textContent(option) ?? "").replace(/[\t\n\f\r ]+/g, " ").trim();
-  }
-
   // The forms whose entry lists are being built: their constructing entry list flags.
   const constructing = new Set();
 
@@ -181,8 +151,8 @@
 
   function appendField(field, name, append) {
     if (isHTML(field, "select")) {
-      for (const option of selectedOptions(field)) {
-        if (!isOptionDisabled(option)) append(name, bindings.usvString(optionValue(option)));
+      for (const option of bindings.selectedOptions(field)) {
+        if (!bindings.isOptionDisabled(option)) append(name, bindings.usvString(bindings.optionValue(option)));
       }
       return;
     }

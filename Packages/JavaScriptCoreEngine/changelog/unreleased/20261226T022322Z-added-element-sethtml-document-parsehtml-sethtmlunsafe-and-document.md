@@ -1,0 +1,1 @@
+- Added Element.setHTML(), Document.parseHTML(), setHTMLUnsafe(), and Document.parseHTMLUnsafe().

@@ -1,1 +1,16 @@
-(harness)
+TrustedHTMLParserOptions clone testing with Sanitizer object input
+TrustedHTMLParserOptions interface has no public members
+TrustedHTMLParserOptions with Preset string input
+TrustedHTMLParserOptions with config input applies sanitization without public members
+afterHTMLUnsafe: createParserOptions doesn't mutate original object
+afterHTMLUnsafe: createParserOptions doesn't mutate sanitizer object
+appendHTMLUnsafe: createParserOptions doesn't mutate original object
+appendHTMLUnsafe: createParserOptions doesn't mutate sanitizer object
+beforeHTMLUnsafe: createParserOptions doesn't mutate original object
+beforeHTMLUnsafe: createParserOptions doesn't mutate sanitizer object
+prependHTMLUnsafe: createParserOptions doesn't mutate original object
+prependHTMLUnsafe: createParserOptions doesn't mutate sanitizer object
+replaceWithHTMLUnsafe: createParserOptions doesn't mutate original object
+replaceWithHTMLUnsafe: createParserOptions doesn't mutate sanitizer object
+setHTMLUnsafe: createParserOptions doesn't mutate original object
+setHTMLUnsafe: createParserOptions doesn't mutate sanitizer object

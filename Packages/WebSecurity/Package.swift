@@ -35,6 +35,9 @@ let package = Package(
     .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../ScriptEngineInterface"),
     .package(path: "../WPTTestharness"),
+    // Tests only: the selectors the sanitizer-api pages query their documents with.
+    .package(path: "../Selectors"),
+    .package(path: "../Style"),
   ],
   targets: [
     .target(
@@ -56,9 +59,9 @@ let package = Package(
     .testTarget(
       name: "WebSecurityConformanceTests",
       dependencies: [
-        "ConformanceRunner", "DocumentParser", "DOM", "HTMLParser", "JavaScriptCoreEngine",
-        "JSParser", "MIMESniffing", "ScriptEngineInterface", "WebSecurity", "WebURL",
-        "WPTSubtests", "WPTTestharness",
+        "ConformanceRunner", "DocumentParser", "DOM", "HTMLParser", "Infra", "JavaScriptCoreEngine",
+        "JSParser", "MIMESniffing", "ScriptEngineInterface", "Selectors", "Style", "WebSecurity",
+        "WebURL", "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

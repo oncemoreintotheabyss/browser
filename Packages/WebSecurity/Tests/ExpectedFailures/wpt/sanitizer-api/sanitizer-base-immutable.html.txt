@@ -1,9 +1,5 @@
-A modified Sanitizer used in setHTML() does not affect default configuration or other Sanitizers
-Sanitization with Element.prototype.setHTML() does not change default base configuration
 Sanitization with afterHTML() does not change default base configuration or mutate passed Sanitizer
 Sanitization with appendHTML() does not change default base configuration or mutate passed Sanitizer
 Sanitization with beforeHTML() does not change default base configuration or mutate passed Sanitizer
 Sanitization with prependHTML() does not change default base configuration or mutate passed Sanitizer
 Sanitization with replaceWithHTML() does not change default base configuration or mutate passed Sanitizer
-s.get() is unchanged after Element.prototype.setHTML() when Sanitizer has unsafe allowlist entries
-s.get() is unchanged after Element.prototype.setHTML() when Sanitizer has unsafe remove-list configuration

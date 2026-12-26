@@ -9,9 +9,9 @@ import WPTTestharness
 /// `testharness.js`, the class configured by this package's `SanitizerConfig`
 /// (`PageSanitizing`).
 ///
-/// `setHTML()` and `parseHTML()` wait on the HTML parser sanitizing (#3189, #3190), so their
-/// subtests fail and are on the expected-failure lists. A subtest the page does not register
-/// is skipped, and the harness's own case is added when it did not complete cleanly.
+/// `setHTML()` and `parseHTML()` parse with the configuration `PageSanitizing` gives the
+/// parser (`ParserSanitizerConfiguration`). A subtest the page does not register is skipped,
+/// and the harness's own case is added when it did not complete cleanly.
 @Suite struct WPTSanitizerPageTests {
   static let directory = "sanitizer-api"
 
@@ -42,7 +42,7 @@ import WPTTestharness
     let page = TestharnessPage(path: path, root: suiteFolder, origin: origin)
     let headers = suiteFolder.appending(path: path + ".headers")
     let results = try page.run(
-      engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
+      engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
       computedStyle: NoPageComputedStyle(), urls: PageURLs(),
       trustedTypes: PageTrustedTypes(headersFile: headers), sanitizing: PageSanitizing())
     let file = WPTTestFile(

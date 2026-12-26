@@ -1,1 +1,7 @@
-(harness)
+Document.parseHTMLUnsafe: createParserOptions can inject a sanitizer config
+Document.parseHTMLUnsafe: createParserOptions returning "foo" fails
+Document.parseHTMLUnsafe: createParserOptions returning 0 fails
+Document.parseHTMLUnsafe: createParserOptions returning 123 fails
+Document.parseHTMLUnsafe: createParserOptions returning null fails
+Document.parseHTMLUnsafe: createParserOptions returning undefined fails
+Document.parseHTMLUnsafe: passing TrustedHTMLParserOptions directly works

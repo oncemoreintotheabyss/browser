@@ -17,6 +17,7 @@ let package = Package(
   dependencies: [
     .package(path: "../DOM"),
     .package(path: "../DocumentParser"),
+    .package(path: "../HTMLParser"),
     .package(path: "../Infra"),
     .package(path: "../ScriptEngineInterface"),
     // Tests only: the page's form encodings, image decoder, MIME type parser, text encodings,
@@ -31,7 +32,7 @@ let package = Package(
   targets: [
     .target(
       name: "JavaScriptCoreEngine",
-      dependencies: ["DOM", "DocumentParser", "Infra", "ScriptEngineInterface"],
+      dependencies: ["DOM", "DocumentParser", "HTMLParser", "Infra", "ScriptEngineInterface"],
       resources: [
         .copy("Bindings")
       ],
@@ -42,7 +43,8 @@ let package = Package(
     .testTarget(
       name: "JavaScriptCoreEngineTests",
       dependencies: [
-        "DOM", "DocumentParser", "FormEncoding", "Images", "Infra", "JavaScriptCoreEngine",
+        "DOM", "DocumentParser", "FormEncoding", "HTMLParser", "Images", "Infra",
+        "JavaScriptCoreEngine",
         "MIMESniffing", "ScriptEngineInterface", "TextEncoding", "URLPattern", "WebURL",
       ],
       swiftSettings: [

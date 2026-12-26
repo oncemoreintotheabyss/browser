@@ -1,19 +1,19 @@
 {
   "area" : "Networking",
   "errata" : 0,
-  "errors" : 1,
-  "expectedFailures" : 1,
+  "errors" : 0,
+  "expectedFailures" : 142,
   "name" : "wpt sanitizer-api",
   "package" : "WebSecurity",
-  "passing" : 0,
+  "passing" : 24,
   "path" : "sanitizer-api/sethtml-with-trustedhtml-createParserOptions.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not registered by the page" : 166
+
   },
-  "skipped" : 166,
+  "skipped" : 0,
   "spec" : "sanitizer-api",
   "suite" : "wpt",
-  "total" : 1,
-  "upstreamTotal" : 167
+  "total" : 166,
+  "upstreamTotal" : 166
 }

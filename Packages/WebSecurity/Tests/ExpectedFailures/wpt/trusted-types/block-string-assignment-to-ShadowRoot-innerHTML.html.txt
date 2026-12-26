@@ -1,1 +1,5 @@
-(harness)
+`shadowRoot.innerHTML = null` throws.
+`shadowRoot.innerHTML = string` assigned via default policy (successful HTML transformation).
+`shadowRoot.innerHTML = string` assigned via default policy does not throw
+`shadowRoot.innerHTML = string` throws.
+shadowRoot.innerHTML = html assigned via policy (successful HTML transformation).

@@ -159,6 +159,7 @@ final class DOMBindings {
     "StructuredClone",
     "WindowPostMessage",
     "Sanitizer",
+    "HTMLParsingMethods",
     // After every interface with an injection sink, which it wraps.
     "TrustedTypes",
     "TrustedTypesSinks",

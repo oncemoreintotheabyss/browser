@@ -1,1 +1,3 @@
 (harness)
+Test report cookies.
+{{GET[testName]}}

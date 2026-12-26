@@ -17,18 +17,19 @@ let package = Package(
   dependencies: [
     .package(path: "../DOM"),
     .package(path: "../DocumentParser"),
+    .package(path: "../HTMLParser"),
   ],
   targets: [
     .target(
       name: "ScriptEngineInterface",
-      dependencies: ["DOM", "DocumentParser"],
+      dependencies: ["DOM", "DocumentParser", "HTMLParser"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
     .testTarget(
       name: "ScriptEngineInterfaceTests",
-      dependencies: ["DOM", "DocumentParser", "ScriptEngineInterface"],
+      dependencies: ["DOM", "DocumentParser", "HTMLParser", "ScriptEngineInterface"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

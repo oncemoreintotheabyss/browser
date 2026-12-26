@@ -1,1 +1,5 @@
-(harness)
+`element.setHTMLUnsafe(null)` throws.
+`element.setHTMLUnsafe(string)` assigned via default policy (successful HTML transformation).
+`element.setHTMLUnsafe(string)` assigned via default policy does not throw
+`element.setHTMLUnsafe(string)` throws.
+element.setHTMLUnsafe(html) assigned via policy (successful HTML transformation).

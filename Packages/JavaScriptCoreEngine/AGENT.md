@@ -56,7 +56,8 @@ Those sinks are `innerHTML`, `insertAdjacentHTML()`, `DOMParser.parseFromString(
 Each violation is a `securitypolicyviolation` event at the document, a `SecurityPolicyViolationEvent`, fired in a task.
 Without the seam, every policy name is allowed and no sink requires a trusted type.
 `Sanitizer` when the host has `HTMLSanitizing` (#2676): each one keeps the page's `ScriptSanitizer`, which runs the configuration's algorithms; the bindings convert the `SanitizerConfig` dictionaries and unions and put `get()`'s members in Web IDL's order.
-`Element.setHTML()` and `Document.parseHTML()` wait on the parser sanitizing (#2677).
+`Element.setHTML()` and `Document.parseHTML()` when the host has `HTMLSanitizing`, and `setHTMLUnsafe()` and `Document.parseHTMLUnsafe()` always (#2677): `Sanitizer.js` gets the sanitizer configuration from the options, `HTMLParsingMethods.js` defines the methods, and the HTML parser sanitizes with the `HTMLSanitizerConfiguration` the host's `parserConfiguration(_:safe:)` gives.
+`setHTML()` on a script element does nothing; `setHTMLUnsafe()` passes its Trusted Types sink check without checking its options.
 `eval()` and `Function()` are not checked: JavaScriptCore gives the bindings no hook for string compilation.
 `fromLiteral()` takes any frozen array with a frozen `raw` as a template strings array, since a script cannot tell a literal's from one made by hand.
 `Performance` and `window.performance` with `now()`, `timeOrigin`, and `toJSON()` (#1877), read from the wall clock to the millisecond.

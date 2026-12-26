@@ -128,6 +128,8 @@ flex-basis-fit-content-function-001.html
 flex-basis-item-margins-001.html
 flex-basis-stretch-function-001.html
 flex-container-line-if-empty-vertical-writing-mode.html
+flex-container-max-content-001.html
+flex-container-min-content-001.html
 flex-grow-002.html
 flex-grow-003.html
 flex-grow-004.html

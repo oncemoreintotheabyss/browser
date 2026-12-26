@@ -6,10 +6,14 @@ extension IntrinsicWidths {
   func gridContentSizes(of box: Box) -> IntrinsicSizes {
     let items = GridLayout.items(of: box)
     guard !items.isEmpty else { return .zero }
-    let placement = GridPlacement(items: items, container: box.style)
     let gap = GridLayout.gap(box.style.columnGap, basis: nil)
+    let templateColumns = box.style.gridTemplateColumns.explicitSizes(available: nil, gap: gap)
+    let templateRows = box.style.gridTemplateRows.explicitSizes(available: nil, gap: 0)
+    let placement = GridPlacement(
+      items: items, container: box.style, explicitColumns: templateColumns.count,
+      explicitRows: templateRows.count)
     let tracks = GridLayout.tracks(
-      box.style.gridTemplateColumns, auto: box.style.gridAutoColumns, count: placement.columnCount)
+      templateColumns, auto: box.style.gridAutoColumns, count: placement.columnCount)
     let contributions = zip(items, placement.areas).map { item, area in
       let sizes = contribution(of: item)
       return GridTrackSizing.Contribution(

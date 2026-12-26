@@ -47,9 +47,13 @@ extension Painter {
   /// Shears what follows so that points above `baseline` move right in
   /// proportion to their height, and the baseline stays put.
   private func slant(about baseline: Double) {
+    context.concatenate(Self.slant(about: baseline))
+  }
+
+  /// The shear of a synthesized oblique about a baseline.
+  static func slant(about baseline: Double) -> CGAffineTransform {
     let shear = tan(Self.syntheticObliqueAngle * .pi / 180)
-    context.concatenate(
-      CGAffineTransform(a: 1, b: 0, c: -shear, d: 1, tx: shear * baseline, ty: 0))
+    return CGAffineTransform(a: 1, b: 0, c: -shear, d: 1, tx: shear * baseline, ty: 0)
   }
 
   private func embolden(size: Double, color: Color) {
@@ -61,7 +65,7 @@ extension Painter {
 
   /// The CoreText font for a display list font, remembered for the rest of
   /// the render.
-  private func resolve(_ font: Font) -> CTFont? {
+  func resolve(_ font: Font) -> CTFont? {
     if let known = resolvedFonts[font] {
       return known
     }

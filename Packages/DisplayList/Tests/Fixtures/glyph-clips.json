@@ -1,0 +1,66 @@
+{
+  "commands": [
+    {
+      "fillRectangle": {
+        "rectangle": { "origin": { "x": 0, "y": 0 }, "size": { "width": 400, "height": 200 } },
+        "color": { "red": 1, "green": 1, "blue": 1, "alpha": 1, "colorSpace": "srgb" }
+      }
+    },
+    {
+      "pushGlyphClip": {
+        "glyphRuns": [
+          {
+            "font": { "source": { "installed": { "postScriptName": "Helvetica" } }, "size": 120.0, "variations": [] },
+            "origin": { "x": 20.0, "y": 140.0 },
+            "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" },
+            "glyphs": [
+              { "identifier": 43, "position": { "x": 0.0, "y": 0 } },
+              { "identifier": 76, "position": { "x": 86.66, "y": 0 } }
+            ]
+          },
+          {
+            "font": { "source": { "installed": { "postScriptName": "Helvetica" } }, "size": 120.0, "variations": [] },
+            "origin": { "x": 220.0, "y": 140.0 },
+            "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" },
+            "glyphs": [{ "identifier": 43, "position": { "x": 0.0, "y": 0 } }]
+          }
+        ]
+      }
+    },
+    {
+      "fillGradient": {
+        "rectangle": { "origin": { "x": 0, "y": 0 }, "size": { "width": 400, "height": 200 } },
+        "gradient": {
+          "linear": {
+            "start": { "x": 20, "y": 0 },
+            "end": { "x": 320, "y": 0 },
+            "stops": [
+              { "offset": 0, "color": { "red": 1, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" } },
+              { "offset": 1, "color": { "red": 0, "green": 0, "blue": 1, "alpha": 1, "colorSpace": "srgb" } }
+            ]
+          }
+        }
+      }
+    },
+    { "popClip": {} },
+    {
+      "pushGlyphClip": {
+        "glyphRuns": [
+          {
+            "font": { "source": { "installed": { "postScriptName": "NoSuchFont-Regular" } }, "size": 120.0, "variations": [] },
+            "origin": { "x": 20.0, "y": 140.0 },
+            "color": { "red": 0, "green": 0, "blue": 0, "alpha": 1, "colorSpace": "srgb" },
+            "glyphs": [{ "identifier": 43, "position": { "x": 0.0, "y": 0 } }]
+          }
+        ]
+      }
+    },
+    {
+      "fillRectangle": {
+        "rectangle": { "origin": { "x": 0, "y": 0 }, "size": { "width": 400, "height": 200 } },
+        "color": { "red": 0, "green": 1, "blue": 0, "alpha": 1, "colorSpace": "srgb" }
+      }
+    },
+    { "popClip": {} }
+  ]
+}

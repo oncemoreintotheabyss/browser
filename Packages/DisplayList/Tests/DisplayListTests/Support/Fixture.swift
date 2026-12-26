@@ -6,6 +6,7 @@ enum Fixture: String, CaseIterable {
   case boxes
   case clipsAndTransforms = "clips-and-transforms"
   case everyCommand = "every-command"
+  case glyphClips = "glyph-clips"
   case gradients
   case images
   case shadows

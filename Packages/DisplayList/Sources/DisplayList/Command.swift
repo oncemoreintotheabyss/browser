@@ -46,6 +46,13 @@ public enum Command: Sendable, Hashable, Codable {
   /// enclosing clip.
   case pushClip(rectangle: Rectangle)
 
+  /// Limits drawing to the inside of the glyphs' outlines, all the runs'
+  /// together, intersected with every enclosing clip, until the matching
+  /// ``popClip``: `background-clip: text`. The runs' colors are not used.
+  /// A run whose font cannot be resolved adds nothing, so with none left
+  /// nothing is drawn.
+  case pushGlyphClip(glyphRuns: [GlyphRun])
+
   /// Starts a group: what is drawn until the matching ``popOpacity`` is
   /// drawn together off to one side, then blended onto what is below with
   /// this opacity, from 0 (invisible) to 1 (unchanged). Overlapping shapes

@@ -5,8 +5,8 @@ extension Page {
   /// text whose paragraphs are only two or more `br` apart.
   mutating func makeParagraphs(in article: NodeID) {
     let containers = [article] + elements(namedOneOf: Self.containers, in: article)
-    for container in containers {
-      if hasBreaksOrText(container) { makeParagraphs(ofChildrenOf: container) }
+    for container in containers where hasBreaksOrText(container) {
+      makeParagraphs(ofChildrenOf: container)
     }
     for paragraph in elements(namedOneOf: ["p"], in: article)
     where runs(in: paragraph).count > 1 || hasBreakAtAnEnd(paragraph) {
@@ -30,7 +30,10 @@ extension Page {
   }
 
   private func hasText(_ run: Run) -> Bool {
-    run.nodes.contains { tree.dom.textContent(of: $0)?.nonEmptyText != nil }
+    run.nodes.contains { node in
+      !tree.dom.isElement(node, namedOneOf: ["svg"])
+        && tree.dom.textContent(of: node)?.nonEmptyText != nil
+    }
   }
 
   private func hasBreakAtAnEnd(_ paragraph: NodeID) -> Bool {

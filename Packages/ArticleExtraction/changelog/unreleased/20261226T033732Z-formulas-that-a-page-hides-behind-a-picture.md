@@ -1,0 +1,1 @@
+- Formulas that a page hides behind a picture are kept.

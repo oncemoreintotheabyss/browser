@@ -12,8 +12,8 @@ extension Page {
   }
 
   private func isIcon(_ drawing: NodeID) -> Bool {
-    if let size = size(of: drawing) { return size <= Self.largestIcon }
-    // One that shows a drawing from elsewhere in the page has lost it here.
+    if let size = size(of: drawing), size <= Self.largestIcon { return true }
+    // One that only shows a drawing from elsewhere in the page has lost it here.
     let shapes = tree.dom.descendants(of: drawing).filter { tree.dom.kind(of: $0) == .element }
     return shapes.allSatisfy { tree.dom.isElement($0, namedOneOf: ["g", "title", "use"]) }
   }
@@ -24,7 +24,8 @@ extension Page {
       tree.dom.attribute(name, of: drawing).flatMap(Self.pixels)
     }
     if sides.count == 2 { return sides.max() }
-    let box = tree.dom.attribute("viewBox", of: drawing)?
+    let box =
+      tree.dom.attribute("viewBox", of: drawing)?
       .split { $0.isWhitespace || $0 == "," }.compactMap { Double($0) } ?? []
     return box.count == 4 ? max(box[2], box[3]) : nil
   }

@@ -27,7 +27,7 @@ How an article looks is not here, and neither is turning one into Markdown.
 ## How it works
 
 `Article(extractedFrom:url:)` parses the page into a `Page`, reads its `PageMetadata`, takes out what the page hides and its clutter, and gives the rest to `ArticleFinder`, which returns the parts to keep.
-Then the byline and the repeated title leave those parts.
+Then the byline and the repeated title leave those parts, and `Page.cleanUp` gives pictures their real addresses and leaves only markup that says something.
 `RunningText` is the one place that measures text.
 
 ## Contract

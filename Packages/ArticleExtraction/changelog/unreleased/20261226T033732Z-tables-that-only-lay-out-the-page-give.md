@@ -1,0 +1,1 @@
+- Tables that only lay out the page give way to their contents.

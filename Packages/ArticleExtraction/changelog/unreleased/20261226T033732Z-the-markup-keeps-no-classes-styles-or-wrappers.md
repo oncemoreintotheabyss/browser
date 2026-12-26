@@ -1,0 +1,1 @@
+- The markup keeps no classes, styles, or wrappers, and text between line breaks becomes paragraphs.

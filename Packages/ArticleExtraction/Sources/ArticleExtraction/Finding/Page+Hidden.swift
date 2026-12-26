@@ -10,7 +10,8 @@ extension Page {
     guard let body else { return }
     var next = tree.dom.following(body, within: body)
     while let node = next {
-      let isHidden = tree.dom.kind(of: node) == .element && tree.dom.isHidden(node)
+      let isHidden =
+        tree.dom.kind(of: node) == .element && tree.dom.isHidden(node)
         && !tree.dom.isOnlyFormula(node)
       next =
         isHidden

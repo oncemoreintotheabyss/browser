@@ -29,7 +29,7 @@ Layout tests compare exact fragment geometry, using a fake font with fixed metri
 
 - Sticky positioning (laid out as static).
 - `letter-spacing`, `word-spacing`, `tab-size`, `line-break`, and `unicode-bidi`: Typesetting takes them, but Style does not compute them yet.
-- In grids, named lines and areas, `auto-fill` and `auto-fit`, baseline alignment, and `subgrid`; in tables, spanning cells, `border-spacing`, collapsed borders, and the fixed layout algorithm; justification, `text-indent`.
+- In grids, implicit tracks before the explicit grid, `auto-fill` and `auto-fit` columns in a grid sized by its contents, baseline alignment, and `subgrid`; in tables, spanning cells, `border-spacing`, collapsed borders, and the fixed layout algorithm; justification, `text-indent`.
 - For images: `object-fit` and `aspect-ratio`, `alt` text for a broken image, `srcset` and `<picture>`, image list markers, animation, absolutely positioned images placed by `right` or `bottom`. A `<canvas>` is a replaced element sized by its `width` and `height` attributes (300 by 150 by default) and draws nothing. A text `<input>` and a `<textarea>` are replaced elements sized in characters by `size`, `cols`, and `rows`, and draw nothing either: no border, no text. Other replaced elements (video, the other form controls) are not replaced yet.
 - Background images, shadows, transforms. Wavy text decorations (drawn straight), `text-underline-position`, and skipping ink under descenders. Rounded corners on the pieces of a broken inline box round every piece.
 - Incremental layout: every change relays out the whole page, which takes seconds for a long page in a debug build.

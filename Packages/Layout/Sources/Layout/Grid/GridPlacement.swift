@@ -7,10 +7,10 @@ import StyleOutput
 /// [CSS Grid Layout 2, section 8.5](https://drafts.csswg.org/css-grid-2/#auto-placement-algo):
 /// items with a definite position on both axes first, then those definite
 /// on the flow's major axis, then the rest, each at the first free area
-/// after a cursor (or from the start, `dense`). Lines are numbers from 1;
-/// a negative number counts from the end of the explicit grid; a line
-/// before the first is clamped to it, as implicit tracks before the
-/// explicit grid are not made.
+/// after a cursor (or from the start, `dense`). `Span` resolves each item's
+/// lines, numbered or named, against the explicit grid; a line before the
+/// first is clamped to it, as implicit tracks before the explicit grid are
+/// not made (#872).
 struct GridPlacement {
   struct Area: Hashable {
     var rows: Range<Int>

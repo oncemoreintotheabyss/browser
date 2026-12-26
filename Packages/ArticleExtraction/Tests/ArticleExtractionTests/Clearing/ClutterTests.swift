@@ -4,6 +4,13 @@ import Testing
 /// Each page says itself what is to go and what is to stay: its texts start with `Remove:`
 /// and `Keep:`.
 @Suite struct ClutterTests {
+  @Test func leavesOutThePlayersControlsAndNotTheVideo() throws {
+    let content = try #require(try FixturePage("Clearing/player-controls").article?.content)
+    #expect(!content.contains("Remove:"))
+    #expect(content.contains("river.mp4"))
+    #expect(content.ranges(of: "Keep:").count == 5)
+  }
+
   @Test(arguments: [
     ("biography-of-the-author", 1),
     ("chapter-named-comments", 1),

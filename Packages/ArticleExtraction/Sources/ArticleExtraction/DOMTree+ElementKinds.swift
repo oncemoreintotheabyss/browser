@@ -38,9 +38,11 @@ extension DOMTree {
 
   /// Whether `node` is or holds a picture, a video, or a sound.
   func hasMedia(in node: NodeID) -> Bool {
-    isElement(node, namedOneOf: Self.mediaElements)
-      || descendants(of: node).contains { isElement($0, namedOneOf: Self.mediaElements) }
+    isMedia(node) || descendants(of: node).contains(where: isMedia)
   }
+
+  /// Whether `node` is itself a picture, a video, or a sound.
+  func isMedia(_ node: NodeID) -> Bool { isElement(node, namedOneOf: Self.mediaElements) }
 
   /// Whether `node` has one of the ARIA roles: the first in its list, as the rest are
   /// fallbacks for it.

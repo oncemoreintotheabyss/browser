@@ -6,8 +6,8 @@ import DOM
 /// `decisions/what-is-left-out.md` has the rules, and where they are from.
 struct ClutterFinder {
   private let body: NodeID
-  private let dom: DOMTree
-  private let text: RunningText
+  let dom: DOMTree
+  let text: RunningText
 
   init(body: NodeID, in dom: DOMTree) {
     self.body = body
@@ -23,7 +23,7 @@ struct ClutterFinder {
     if dom.isElement(element, namedOneOf: ["form"]) { return share(of: element) < Self.smallShare }
     if dom.isInlineText(element) || dom.isTextElement(element) { return isLabel(element) }
     return isCommentSection(element) || isNamedAsClutter(element) || isLabel(element)
-      || isListOfLinks(element)
+      || isListOfLinks(element) || isControls(element)
   }
 
   /// The share of the page's running text that `element` holds.

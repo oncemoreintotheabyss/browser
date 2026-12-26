@@ -42,7 +42,7 @@ struct GridLayout {
         return .init(tracks: area.columns, minimum: sizes.minimum, maximum: sizes.maximum)
       })
     var placed = zip(items, placement.areas).map { item, area in
-      GridItemLayout(layout: self, item: item, area: area, columns: columns, columnGap: columnGap)
+      GridItemLayout(layout: self, item: item, area: area, columns: columns)
     }
     let rows = GridTrackSizing(
       sizes: Self.tracks(templateRows, auto: style.gridAutoRows, count: placement.rowCount),
@@ -52,10 +52,10 @@ struct GridLayout {
       placed.map { .init(tracks: $0.area.rows, minimum: $0.outerHeight, maximum: $0.outerHeight) })
     var contents = BlockContents()
     for index in placed.indices {
-      placed[index].place(rows: rows, rowGap: rowGap, origin: contentOrigin)
+      placed[index].place(rows: rows, origin: contentOrigin)
       if let fragment = placed[index].fragment { contents.fragments.append(.box(fragment)) }
     }
-    contents.height = inside.height ?? (rows.reduce(0, +) + rowGap * Double(max(0, rows.count - 1)))
+    contents.height = inside.height ?? rows.total
     contents.hasInFlowChildren = !items.isEmpty
     contents.hasOnlyCollapsedThroughChildren = items.isEmpty
     return contents

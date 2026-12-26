@@ -28,13 +28,13 @@ struct GridItemLayout {
   private(set) var fragment: BoxFragment?
 
   init(
-    layout: GridLayout, item: Box, area: GridPlacement.Area, columns: [Double], columnGap: Double
+    layout: GridLayout, item: Box, area: GridPlacement.Area, columns: GridTracks
   ) {
     self.layout = layout
     self.item = item
     self.area = area
-    areaLeft = Self.start(of: area.columns, in: columns, gap: columnGap)
-    let areaWidth = Self.size(of: area.columns, in: columns, gap: columnGap)
+    areaLeft = columns.start(of: area.columns)
+    let areaWidth = columns.size(of: area.columns)
     self.areaWidth = areaWidth
     let style = item.style
     edges = BoxEdges(style: style, containingBlockWidth: areaWidth)
@@ -67,9 +67,9 @@ struct GridItemLayout {
 
   /// Stretches or aligns the item in its rows and moves its fragment into
   /// place, relative to the container's border box.
-  mutating func place(rows: [Double], rowGap: Double, origin: Point) {
-    let areaTop = Self.start(of: area.rows, in: rows, gap: rowGap)
-    let areaHeight = Self.size(of: area.rows, in: rows, gap: rowGap)
+  mutating func place(rows: GridTracks, origin: Point) {
+    let areaTop = rows.start(of: area.rows)
+    let areaHeight = rows.size(of: area.rows)
     let style = item.style
     let vertical = Self.alignment(style.alignSelf, layout.container.style.alignItems)
     if vertical == .stretch, style.height == .auto, margins.top != nil, margins.bottom != nil {
@@ -134,14 +134,5 @@ struct GridItemLayout {
   /// Whether a self-alignment, `auto` resolved to the container's items value, is `safe`.
   static func isSafe(_ own: ItemAlignment, _ items: ItemAlignment) -> Bool {
     (own.keyword == .auto ? items : own).overflow == .safe
-  }
-
-  static func start(of tracks: Range<Int>, in sizes: [Double], gap: Double) -> Double {
-    sizes.prefix(tracks.lowerBound).reduce(0, +) + gap * Double(tracks.lowerBound)
-  }
-
-  static func size(of tracks: Range<Int>, in sizes: [Double], gap: Double) -> Double {
-    let spanned = tracks.clamped(to: 0..<sizes.count)
-    return spanned.reduce(0.0) { $0 + sizes[$1] } + gap * Double(max(0, spanned.count - 1))
   }
 }

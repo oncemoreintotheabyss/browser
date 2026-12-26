@@ -22,11 +22,10 @@ extension IntrinsicWidths {
       let narrowed = contributions.map {
         GridTrackSizing.Contribution(tracks: $0.tracks, minimum: pick($0), maximum: pick($0))
       }
-      let sizes = GridTrackSizing(
+      return GridTrackSizing(
         sizes: tracks, available: nil, gap: gap, stretchesAutoTracks: false
       )
-      .resolve(narrowed)
-      return sizes.reduce(0, +) + gap * Double(max(0, sizes.count - 1))
+      .resolve(narrowed).total
     }
     return IntrinsicSizes(minimum: width(\.minimum), maximum: width(\.maximum))
   }

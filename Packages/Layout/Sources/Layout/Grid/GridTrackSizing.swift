@@ -26,7 +26,11 @@ struct GridTrackSizing {
   /// or `align-content` is `normal` or `stretch`).
   let stretchesAutoTracks: Bool
 
-  func resolve(_ contributions: [Contribution]) -> [Double] {
+  func resolve(_ contributions: [Contribution]) -> GridTracks {
+    GridTracks(sizes: resolvedSizes(contributions), gap: gap)
+  }
+
+  private func resolvedSizes(_ contributions: [Contribution]) -> [Double] {
     let functions = sizes.map(Self.functions)
     var base = functions.map { fixed($0.minimum) ?? 0 }
     var growth = functions.map { fixed($0.maximum) ?? (Self.isFlex($0.maximum) ? 0 : .infinity) }

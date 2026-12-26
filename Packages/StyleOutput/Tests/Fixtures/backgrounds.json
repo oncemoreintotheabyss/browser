@@ -24,7 +24,8 @@
         "node": 3,
         "style": {
           "background-image": [{ "url": "missing.png" }],
-          "background-position": [[{ "percent": 50 }, { "percent": 50 }]],
+          "background-position-x": [{ "percent": 50 }],
+          "background-position-y": [{ "percent": 50 }],
           "background-size": ["contain"],
           "display": "block",
           "height": 40

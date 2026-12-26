@@ -8,7 +8,7 @@ struct ShorthandLayer {
   var position: BackgroundLayerValue?
   var size: BackgroundLayerValue?
   var repeatStyle: BackgroundLayerValue?
-  var hasAttachment = false
+  var attachment: BackgroundLayerValue?
   var boxes: [BackgroundBox] = []
   var color: SpecifiedValue?
 
@@ -20,7 +20,7 @@ struct ShorthandLayer {
     }
     let isEmpty =
       layer.image == nil && layer.position == nil && layer.repeatStyle == nil
-      && !layer.hasAttachment && layer.boxes.isEmpty && layer.color == nil
+      && layer.attachment == nil && layer.boxes.isEmpty && layer.color == nil
     return isEmpty ? nil : layer
   }
 
@@ -36,8 +36,8 @@ struct ShorthandLayer {
       }
     } else if repeatStyle == nil, let value = cursor.attempt(BackgroundGrammar.repeatStyle) {
       repeatStyle = value
-    } else if !hasAttachment, ValueGrammar.keyword(&cursor, ["fixed", "local", "scroll"]) != nil {
-      hasAttachment = true
+    } else if attachment == nil, let value = cursor.attempt(BackgroundGrammar.attachment) {
+      attachment = value
     } else if boxes.count < 2, case .box(let box)? = cursor.attempt(BackgroundGrammar.box) {
       boxes.append(box)
     } else if color == nil, let value = cursor.attempt(ValueGrammar.color) {
@@ -48,22 +48,27 @@ struct ShorthandLayer {
     return true
   }
 
-  /// The declared values of image, position, size, repeat, origin, and
-  /// clip, each a list with one value per layer, initial values filling
-  /// what a layer leaves out.
+  /// The declared values of image, position x and y, size, repeat,
+  /// attachment, origin, and clip, each a list with one value per layer,
+  /// initial values filling what a layer leaves out.
   static func longhandValues(of layers: [Self]) -> [DeclaredValue] {
     let images = layers.map { $0.image ?? .image(.none) }
-    let positions = layers.map {
-      $0.position ?? .position(horizontal: .near, vertical: .near)
+    let positions = layers.map { layer -> (PositionOffset, PositionOffset) in
+      guard case .position(let horizontal, let vertical)? = layer.position else {
+        return (.near, .near)
+      }
+      return (horizontal, vertical)
     }
     let sizes = layers.map { $0.size ?? .size(.explicit(width: nil, height: nil)) }
     let repeats = layers.map { $0.repeatStyle ?? .repeatStyle(.repeat) }
+    let attachments = layers.map { $0.attachment ?? .attachment(.scroll) }
     let origins = layers.map { BackgroundLayerValue.box($0.boxes.first ?? .paddingBox) }
     let clips = layers.map { layer -> BackgroundLayerValue in
       .box(layer.boxes.count == 2 ? layer.boxes[1] : layer.boxes.first ?? .borderBox)
     }
-    return [images, positions, sizes, repeats, origins, clips].map {
-      .specified(.backgroundLayers($0))
-    }
+    let lists: [[BackgroundLayerValue]] = [sizes, repeats, attachments, origins, clips]
+    return [.specified(.backgroundLayers(images))]
+      + BackgroundProperties.axes(of: positions)
+      + lists.map { .specified(.backgroundLayers($0)) }
   }
 }

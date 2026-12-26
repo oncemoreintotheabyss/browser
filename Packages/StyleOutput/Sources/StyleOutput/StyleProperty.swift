@@ -11,11 +11,13 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case animationDelay = "animation-delay"
   case animationDuration = "animation-duration"
   case animationTimingFunction = "animation-timing-function"
+  case backgroundAttachment = "background-attachment"
   case backgroundClip = "background-clip"
   case backgroundColor = "background-color"
   case backgroundImage = "background-image"
   case backgroundOrigin = "background-origin"
-  case backgroundPosition = "background-position"
+  case backgroundPositionX = "background-position-x"
+  case backgroundPositionY = "background-position-y"
   case backgroundRepeat = "background-repeat"
   case backgroundSize = "background-size"
   case borderBottomColor = "border-bottom-color"
@@ -184,8 +186,9 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       true
     case .alignContent, .alignItems, .alignSelf,
       .animationDelay, .animationDuration, .animationTimingFunction,
-      .backgroundClip, .backgroundColor, .backgroundImage, .backgroundOrigin,
-      .backgroundPosition, .backgroundRepeat, .backgroundSize,
+      .backgroundAttachment, .backgroundClip, .backgroundColor, .backgroundImage,
+      .backgroundOrigin, .backgroundPositionX, .backgroundPositionY, .backgroundRepeat,
+      .backgroundSize,
       .borderBottomColor, .borderBottomStyle, .borderBottomWidth,
       .borderBottomLeftRadius, .borderBottomRightRadius,
       .borderLeftColor, .borderLeftStyle, .borderLeftWidth,

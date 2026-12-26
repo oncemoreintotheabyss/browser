@@ -8,8 +8,9 @@ public enum ComputedValueSerialization {
   public static func value(of property: StyleProperty, in style: ComputedStyle) -> String {
     switch property {
     case .backgroundColor: color(style.backgroundColor)
-    case .backgroundClip, .backgroundImage, .backgroundOrigin, .backgroundPosition,
-      .backgroundRepeat, .backgroundSize, .objectPosition:
+    case .backgroundAttachment, .backgroundClip, .backgroundImage, .backgroundOrigin,
+      .backgroundPositionX, .backgroundPositionY, .backgroundRepeat, .backgroundSize,
+      .objectPosition:
       BackgroundSerialization.value(of: property, in: style)
     case .borderBottomColor: color(style.borderBottomColor)
     case .borderLeftColor: color(style.borderLeftColor)
@@ -55,11 +56,13 @@ public enum ComputedValueSerialization {
   /// (CSSOM, section 9), for the shorthands that have one here: `grid-row`,
   /// `grid-column`, `grid-area`, `flex`, `flex-flow`, `margin`, `padding`, `inset`, `gap`,
   /// `grid-gap`, `overflow`, `place-content`, `place-items`, `place-self`, `white-space`,
-  /// `text-wrap`, `text-decoration`, and `font`, and `word-wrap` and `font-width`, the names `StyleProperty`
-  /// has under another name, and the other legacy name aliases of one longhand
-  /// (`grid-row-gap`, `-webkit-align-items`). Nil for any other name.
+  /// `text-wrap`, `text-decoration`, `font`, and `background-position`, and `word-wrap` and
+  /// `font-width`, the names `StyleProperty` has under another name, and the other legacy
+  /// name aliases of one longhand (`grid-row-gap`, `-webkit-align-items`). Nil for any other
+  /// name.
   public static func value(ofShorthand name: String, in style: ComputedStyle) -> String? {
-    GridSerialization.shorthandValue(of: name, in: style)
+    if name == "background-position" { return BackgroundSerialization.position(in: style) }
+    return GridSerialization.shorthandValue(of: name, in: style)
       ?? FlexSerialization.shorthandValue(of: name, in: style)
       ?? BoxShorthandSerialization.shorthandValue(of: name, in: style)
       ?? TextShorthandSerialization.shorthandValue(of: name, in: style)

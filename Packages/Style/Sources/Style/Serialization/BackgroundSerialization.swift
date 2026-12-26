@@ -4,10 +4,14 @@ import StyleOutput
 enum BackgroundSerialization {
   static func value(of property: StyleProperty, in style: ComputedStyle) -> String {
     switch property {
+    case .backgroundAttachment: list(style.backgroundAttachment.map(\.rawValue))
     case .backgroundClip: list(style.backgroundClip.map(\.rawValue))
     case .backgroundImage: list(style.backgroundImage.map(image))
     case .backgroundOrigin: list(style.backgroundOrigin.map(\.rawValue))
-    case .backgroundPosition: list(style.backgroundPosition.map(position))
+    case .backgroundPositionX:
+      list(style.backgroundPositionX.map(ComputedValueSerialization.lengthPercentage))
+    case .backgroundPositionY:
+      list(style.backgroundPositionY.map(ComputedValueSerialization.lengthPercentage))
     case .backgroundRepeat: list(style.backgroundRepeat.map(repeatStyle))
     case .backgroundSize: list(style.backgroundSize.map(size))
     case .objectPosition: position(style.objectPosition)
@@ -17,6 +21,21 @@ enum BackgroundSerialization {
 
   private static func list(_ values: [String]) -> String {
     values.joined(separator: ", ")
+  }
+
+  /// `background-position` from `background-position-x` and `-y`, layer by
+  /// layer, the shorter list repeated to the longer's length.
+  static func position(in style: ComputedStyle) -> String {
+    let horizontal = style.backgroundPositionX
+    let vertical = style.backgroundPositionY
+    guard !horizontal.isEmpty, !vertical.isEmpty else { return "" }
+    let layers = (0..<max(horizontal.count, vertical.count)).map { layer in
+      position(
+        BackgroundPosition(
+          horizontal: horizontal[layer % horizontal.count],
+          vertical: vertical[layer % vertical.count]))
+    }
+    return list(layers)
   }
 
   static func image(_ image: BackgroundImage) -> String {

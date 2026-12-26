@@ -17,6 +17,22 @@ enum LogicalPosition {
     return .position(horizontal: horizontal, vertical: vertical)
   }
 
+  /// A `background-position-x` layer's offset, from a physical edge.
+  static func physicalX(_ value: BackgroundLayerValue, in style: ComputedStyle) -> PositionOffset? {
+    guard case .offset(var offset) = value else { return nil }
+    if offset.isLogical, xStartIsRight(style) { offset.isFromFarEdge.toggle() }
+    offset.isLogical = false
+    return offset
+  }
+
+  /// A `background-position-y` layer's offset, from a physical edge.
+  static func physicalY(_ value: BackgroundLayerValue, in style: ComputedStyle) -> PositionOffset? {
+    guard case .offset(var offset) = value else { return nil }
+    if offset.isLogical, yStartIsBottom(style) { offset.isFromFarEdge.toggle() }
+    offset.isLogical = false
+    return offset
+  }
+
   /// The x axis is the inline axis of a horizontal writing mode, and the
   /// block axis of a vertical one.
   private static func xStartIsRight(_ style: ComputedStyle) -> Bool {

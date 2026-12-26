@@ -51,9 +51,8 @@ import Testing
   @Test func noRepeatCenteredIsOneCopyInTheMiddle() {
     let (page, root) = page {
       $0.backgroundRepeat = [BackgroundRepeat(horizontal: .noRepeat, vertical: .noRepeat)]
-      $0.backgroundPosition = [
-        BackgroundPosition(horizontal: .percentage(percent: 50), vertical: .percentage(percent: 50))
-      ]
+      $0.backgroundPositionX = [.percentage(percent: 50)]
+      $0.backgroundPositionY = [.percentage(percent: 50)]
     }
 
     #expect(page.paint(root) == [whiteCanvas, clip(), draw(10, 2.5), .popClip])

@@ -24,6 +24,9 @@ public enum ComponentSpecifiedSerialization {
       DeclarationParser.parseValue(value, as: definition) != nil
     else { return nil }
     let components = value.filter { !$0.isWhitespace }
+    if name == "background-position" {
+      return BackgroundSpecifiedSerialization.axisValues(of: components)
+    }
     if let whole = wholeValue(of: name, components) { return [whole] }
     switch name {
     case "border-radius": return BorderRadiusSpecifiedSerialization.longhandValues(components)
@@ -44,7 +47,8 @@ public enum ComponentSpecifiedSerialization {
   private static func wholeValue(of name: String, _ components: [CSSComponentValue]) -> String? {
     switch name {
     case "background-image": BackgroundImageSpecifiedSerialization.value(of: components)
-    case "background-position", "background-repeat", "background-size":
+    case "background-position-x", "background-position-y", "background-repeat",
+      "background-size":
       BackgroundSpecifiedSerialization.value(of: name, components)
     case "box-shadow", "text-shadow": ShadowSpecifiedSerialization.value(of: components)
     case "color-scheme": colorScheme(components)

@@ -1,15 +1,19 @@
 import StyleOutput
 
 /// One layer's specified value of a background layer property:
-/// `background-image`, `-position`, `-size`, `-repeat`, `-origin`, or
-/// `-clip`. A declaration of one of them is a list of these, all of one
-/// kind (`SpecifiedValue.backgroundLayers`).
+/// `background-image`, `-position-x`, `-position-y`, `-size`, `-repeat`,
+/// `-attachment`, `-origin`, or `-clip`, and of `object-position`. A
+/// declaration of one of them is a list of these, all of one kind
+/// (`SpecifiedValue.backgroundLayers`).
 public enum BackgroundLayerValue: Sendable, Hashable {
+  case attachment(BackgroundAttachment)
   case box(BackgroundBox)
   /// A gradient, whose lengths are computed later.
   case gradient(SpecifiedGradient)
   /// `none` or an image by URL.
   case image(BackgroundImage)
+  /// One axis of a position: a `background-position-x` or `-y`.
+  case offset(PositionOffset)
   case position(horizontal: PositionOffset, vertical: PositionOffset)
   case repeatStyle(BackgroundRepeat)
   case size(SpecifiedBackgroundSize)

@@ -44,7 +44,9 @@ struct BackgroundImagePainter {
           natural: source.natural,
           area: area.size
         ).size,
-        position: Self.value(style.backgroundPosition, layer),
+        position: BackgroundPosition(
+          horizontal: Self.value(style.backgroundPositionX, layer),
+          vertical: Self.value(style.backgroundPositionY, layer)),
         repeatStyle: Self.value(style.backgroundRepeat, layer)
       )
       let currentColor = style.color
@@ -70,6 +72,6 @@ struct BackgroundImagePainter {
   private var hasEveryList: Bool {
     !style.backgroundOrigin.isEmpty && !style.backgroundClip.isEmpty
       && !style.backgroundSize.isEmpty && !style.backgroundRepeat.isEmpty
-      && !style.backgroundPosition.isEmpty
+      && !style.backgroundPositionX.isEmpty && !style.backgroundPositionY.isEmpty
   }
 }

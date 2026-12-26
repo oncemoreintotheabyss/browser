@@ -1,0 +1,1 @@
+- background-position is now background-position-x and background-position-y, and background-attachment is kept.

@@ -32,6 +32,9 @@ public enum SpecifiedValueSerialization {
       return values.allSatisfy { $0 == first } ? first : nil
     }
     switch name {
+    case "background-position":
+      return BackgroundSpecifiedSerialization.shorthandPosition(
+        horizontal: values[0], vertical: values[1])
     case "border-radius": return BorderRadiusSpecifiedSerialization.shorthandValue(values)
     case "flex": return values.joined(separator: " ")
     case "flex-flow": return flexFlow(direction: values[0], wrap: values[1])
@@ -57,6 +60,7 @@ public enum SpecifiedValueSerialization {
 
   private static func longhandNames(of name: String) -> [String]? {
     switch name {
+    case "background-position": ["background-position-x", "background-position-y"]
     case "border-radius": BorderRadiusProperties.corners.map(\.rawValue)
     case "flex": ["flex-grow", "flex-shrink", "flex-basis"]
     case "flex-flow": ["flex-direction", "flex-wrap"]

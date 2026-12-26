@@ -182,8 +182,51 @@
     set hidden(value) { this.toggleAttribute("hidden", Boolean(value)); }
     get dataset() { return bindings.dataset(this); }
 
+    // With no layout the bindings are a non-CSS user agent, whose getters give the descendant
+    // text content.
+    // https://html.spec.whatwg.org/multipage/dom.html#dom-innertext
+    get innerText() { return this.textContent; }
+    set innerText(value) {
+      const fragment = renderedTextFragment(value === null ? "" : String(value), this.ownerDocument);
+      this.replaceChildren(fragment);
+    }
+    get outerText() { return this.textContent; }
+    // https://html.spec.whatwg.org/multipage/dom.html#the-outertext-idl-attribute
+    set outerText(value) {
+      const parent = this.parentNode;
+      if (parent === null) throw bindings.makeDOMException("NoModificationAllowedError", "The element has no parent");
+      const next = this.nextSibling;
+      const previous = this.previousSibling;
+      const fragment = renderedTextFragment(value === null ? "" : String(value), this.ownerDocument);
+      if (fragment.firstChild === null) fragment.appendChild(this.ownerDocument.createTextNode(""));
+      parent.replaceChild(fragment, this);
+      if (next !== null && next.previousSibling?.nodeType === 3) mergeWithNextText(next.previousSibling);
+      if (previous?.nodeType === 3) mergeWithNextText(previous);
+    }
+
     // Activation.js
     click() { bindings.click(node(this)); }
+  }
+
+  // The rendered text fragment: the text's runs between line breaks as Text nodes, each line
+  // break (CR, LF, or CR LF) a br element.
+  // https://html.spec.whatwg.org/multipage/dom.html#rendered-text-fragment
+  function renderedTextFragment(input, document) {
+    const fragment = document.createDocumentFragment();
+    for (const [index, line] of input.split(/\r\n|\r|\n/).entries()) {
+      if (index > 0) fragment.appendChild(document.createElementNS("http://www.w3.org/1999/xhtml", "br"));
+      if (line !== "") fragment.appendChild(document.createTextNode(line));
+    }
+    return fragment;
+  }
+
+  // Merge with the next text node.
+  // https://html.spec.whatwg.org/multipage/dom.html#merge-with-the-next-text-node
+  function mergeWithNextText(node) {
+    const next = node.nextSibling;
+    if (next === null || next.nodeType !== 3) return;
+    node.appendData(next.data);
+    next.remove();
   }
 
   bindings.expose("Element", Element);

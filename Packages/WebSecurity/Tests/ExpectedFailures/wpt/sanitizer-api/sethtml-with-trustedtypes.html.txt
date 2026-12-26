@@ -2,18 +2,6 @@ Element.createContextualFragment: createParserOptions can inject a sanitizer
 Element.createContextualFragment: createParserOptions can inject a sanitizer config
 Element.createContextualFragment: createParserOptions receives correct type and sink name
 Element.createContextualFragment: exception in createParserOptions is rethrown and prevents createHTML
-Element.outerHTML: createParserOptions can inject a sanitizer
-Element.outerHTML: createParserOptions can inject a sanitizer config
-Element.outerHTML: createParserOptions receives correct type and sink name
-Element.outerHTML: createParserOptions returning "foo" fails
-Element.outerHTML: createParserOptions returning 0 fails
-Element.outerHTML: createParserOptions returning 123 fails
-Element.outerHTML: createParserOptions returning false fails
-Element.outerHTML: createParserOptions returning null fails
-Element.outerHTML: createParserOptions returning true fails
-Element.outerHTML: createParserOptions returning undefined fails
-Element.outerHTML: createParserOptions returning {runScripts: true} enables script execution
-Element.outerHTML: exception in createParserOptions is rethrown and prevents createHTML
 Element: createContextualFragment runs scripts by default
 Element: createContextualFragment with createParserOptions(runScripts=false) does not run scripts
 ShadowRoot.appendHTMLUnsafe: createParserOptions can inject a sanitizer

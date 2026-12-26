@@ -239,6 +239,9 @@
   wrapSetter(Node.prototype, "textContent", "TrustedScript", "HTMLScriptElement textContent", {
     applies: isHTMLScript, stringify: nullIsEmpty,
   });
+  wrapSetter(bindings.interfaces.HTMLElement.prototype, "innerText", "TrustedScript", "HTMLScriptElement innerText", {
+    applies: isHTMLScript, stringify: nullIsEmpty,
+  });
 
   // The attribute's trusted type and the sink it is, or null when it is no sink.
   // https://w3c.github.io/trusted-types/dist/spec/#abstract-opdef-get-trusted-type-data-for-attribute

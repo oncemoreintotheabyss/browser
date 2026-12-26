@@ -24,6 +24,9 @@ final class DOMBindings {
   /// The realm's streamed fetches in flight and their bodies.
   let streamedFetches = StreamedFetches()
 
+  /// The realm's WebSocket connections until each closes.
+  let webSocketConnections = WebSocketConnections()
+
   /// The windows of the document's iframes.
   let childWindows: ChildWindows
 
@@ -154,6 +157,8 @@ final class DOMBindings {
     "FetchLater",
     "Navigator",
     "EventSource",
+    "CloseEvent",
+    "WebSocket",
     "XMLHttpRequest",
     "CookieStore",
     "DocumentCookie",
@@ -211,6 +216,7 @@ final class DOMBindings {
     installDOMImplementationFunctions()
     installSanitizerFunctions()
     installTrustedTypesFunctions()
+    installWebSocketFunctions()
     for name in Self.scripts {
       runBindingScript(named: name)
     }

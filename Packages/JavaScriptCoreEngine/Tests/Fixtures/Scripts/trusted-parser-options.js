@@ -25,6 +25,7 @@ console.log(
   errorName(() => policy.createParserOptions(1)),
   errorName(() => trustedTypes.createPolicy("allowed", {}).createParserOptions()),
   errorName(() => new TrustedHTMLParserOptions()),
+  errorName(() => Document.parseHTMLUnsafe(trustedTypes.emptyHTML, { runScripts: true })),
 );
 
 trustedTypes.createPolicy("default", {

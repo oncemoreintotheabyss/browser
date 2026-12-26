@@ -105,6 +105,9 @@ public final class DocumentHost {
   /// Configures HTML sanitizers. Without it, the realm has no `Sanitizer` class.
   public let sanitizing: (any HTMLSanitizing)?
 
+  /// Connects the realm's `WebSocket` objects. Without it, every connection fails.
+  public let webSockets: (any WebSocketConnecting)?
+
   public init(
     tree: DocumentTree = DocumentTree(),
     document: NodeID? = nil,
@@ -127,7 +130,8 @@ public final class DocumentHost {
     images: (any ImageDecoding)? = nil,
     baseURLs: (any DocumentBaseURLs)? = nil,
     trustedTypes: (any TrustedTypesEnforcement)? = nil,
-    sanitizing: (any HTMLSanitizing)? = nil
+    sanitizing: (any HTMLSanitizing)? = nil,
+    webSockets: (any WebSocketConnecting)? = nil
   ) {
     self.tree = tree
     self.document = document
@@ -151,6 +155,7 @@ public final class DocumentHost {
     self.baseURLs = baseURLs
     self.trustedTypes = trustedTypes
     self.sanitizing = sanitizing
+    self.webSockets = webSockets
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

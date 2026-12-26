@@ -1,11 +1,11 @@
 {
   "area" : "Networking",
   "errata" : 0,
-  "errors" : 7,
-  "expectedFailures" : 7,
+  "errors" : 1,
+  "expectedFailures" : 3,
   "name" : "wpt trusted-types",
   "package" : "WebSecurity",
-  "passing" : 0,
+  "passing" : 4,
   "path" : "trusted-types/trusted-types-reporting.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

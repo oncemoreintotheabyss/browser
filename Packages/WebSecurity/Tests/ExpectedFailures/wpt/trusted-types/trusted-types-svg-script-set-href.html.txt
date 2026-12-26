@@ -1,4 +1,3 @@
-(harness)
 Assign TrustedScriptURL to SVGScriptElement.className.baseVal w/ default policy.
 Assign TrustedScriptURL to SVGScriptElement.className.baseVal.
 Assign TrustedScriptURL to SVGScriptElement.href.baseVal.
@@ -13,7 +12,4 @@ Assign string to SVGScriptElement.href.baseVal.
 Assign string to SVGUseElement.href.baseVal w/ default policy.
 Assign string to SVGUseElement.href.baseVal.
 Assign string to attached SVGScriptElement.href via setAttribute w/ default policy.
-Assign string to attached SVGScriptElement.href via setAttribute.
 Assign string to non-attached SVGScriptElement.href via setAttribute w/ default policy.
-Assign string to non-attached SVGScriptElement.href via setAttribute.
-Setup default policy

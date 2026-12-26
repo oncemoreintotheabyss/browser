@@ -67,6 +67,13 @@
     else bindings.queueTask(fire);
   };
 
+  // Fires the events at once, for a caller already in a task of its own.
+  bindings.fireViolations = function (violations) {
+    const document = globalThis.document;
+    if (document === undefined || document === null) return;
+    fireViolations(document, violations);
+  };
+
   function fireViolations(document, violations) {
     for (const violation of violations) {
       const event = new SecurityPolicyViolationEvent("securitypolicyviolation", {

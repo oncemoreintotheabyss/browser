@@ -46,7 +46,8 @@ import WPTTestharness
     let results = try page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
       computedStyle: NoPageComputedStyle(), urls: PageURLs(),
-      trustedTypes: PageTrustedTypes(headersFile: headers))
+      trustedTypes: PageTrustedTypes(headersFile: headers),
+      webSockets: PageWebSockets(headersFile: headers))
     let file = WPTTestFile(
       path: path, suiteFolder: suiteFolder, fetchedFolders: WPTNotRunYetTests.fetchedFolders)
     let counted = try WPTSubtestCounter().count(file)

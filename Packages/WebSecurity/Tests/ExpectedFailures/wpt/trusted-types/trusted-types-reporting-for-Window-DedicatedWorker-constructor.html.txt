@@ -1,3 +1,2 @@
-(harness)
 No violation reported for Worker constructor with TrustedScriptURL.
 Violation report for Worker constructor with plain string.

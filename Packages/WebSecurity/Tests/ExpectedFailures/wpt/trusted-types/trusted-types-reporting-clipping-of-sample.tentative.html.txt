@@ -1,9 +1,4 @@
-(harness)
-Clipping of violation sample for Element.innerHTML = "H\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}"
-Clipping of violation sample for Element.innerHTML = "\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}"
 Clipping of violation sample for Element.innerHTML = "\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}I"
 Clipping of violation sample for Element.innerHTML = "\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}"
-Clipping of violation sample for createPolicy(H\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407}\u{1D407})
-Clipping of violation sample for createPolicy(\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406}\u{1D406})
 Clipping of violation sample for createPolicy(\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}\u{1D408}I)
 Clipping of violation sample for createPolicy(\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409}\u{1D409})

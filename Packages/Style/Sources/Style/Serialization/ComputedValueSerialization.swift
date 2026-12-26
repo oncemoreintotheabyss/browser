@@ -54,7 +54,7 @@ public enum ComputedValueSerialization {
 
   /// The resolved value of a shorthand, serialized from its longhands
   /// (CSSOM, section 9), for the shorthands that have one here: `grid-row`,
-  /// `grid-column`, `grid-area`, `flex`, `flex-flow`, `margin`, `padding`, `inset`, `gap`,
+  /// `grid-column`, `grid-area`, `grid-template`, `grid`, `flex`, `flex-flow`, `margin`, `padding`, `inset`, `gap`,
   /// `grid-gap`, `overflow`, `place-content`, `place-items`, `place-self`, `white-space`,
   /// `text-wrap`, `text-decoration`, `vertical-align`, `font`, and `background-position`, and
   /// `word-wrap` and `font-width`, the names `StyleProperty` has under another name, and the

@@ -1,0 +1,1 @@
+- Parsed the grid-template shorthand, rows and columns or areas beside their rows, and wrote it back in element.style and getComputedStyle().

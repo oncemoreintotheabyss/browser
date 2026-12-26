@@ -2,18 +2,18 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 3,
   "name" : "wpt css-grid",
   "package" : "Style",
-  "passing" : 0,
+  "passing" : 25,
   "path" : "css/css-grid/parsing/grid-template-shorthand.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported: most need rendering or the CSSOM" : 28
+
   },
-  "skipped" : 28,
+  "skipped" : 0,
   "spec" : "css-grid-2",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 28,
   "upstreamTotal" : 28
 }

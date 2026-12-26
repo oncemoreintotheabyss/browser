@@ -41,4 +41,20 @@ import Testing
         "https://a b/",
       ])
   }
+
+  @Test func aAndAreaReflectTheirAttributes() throws {
+    let page = hyperlinksPage()
+
+    try page.run("hyperlink-reflected-attributes.js")
+
+    #expect(
+      page.messages == [
+        #"_blank intro.html noopener external 2 external en text/html origin "Read the guide""#,
+        #"nofollow "https://example.org/ping \#u{FFFD}" "" intro ["","","",""]"#,
+        "Write to us 0",
+        #"Europe rect 0,0,10,10 true "" 0"#,
+        "false true",
+        "true function true",
+      ])
+  }
 }

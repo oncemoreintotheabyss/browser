@@ -43,6 +43,10 @@ import Testing
         "<b>2</b><script>3</script><i>4</i>",
         "TrustedHTMLParserOptions Node afterHTMLUnsafe false undefined",
         "TypeError",
+        "TrustedHTMLParserOptions Element innerHTML false undefined",
+        "TrustedHTMLParserOptions Element insertAdjacentHTML false undefined",
+        "TrustedHTMLParserOptions Element insertAdjacentHTML false undefined",
+        "<i>8</i><b>7</b> <i>9</i>",
       ])
     #expect(scripts.preparations.count == 1)
   }

@@ -30,9 +30,16 @@ console.log(
 trustedTypes.createPolicy("default", {
   createParserOptions: (given, type, sink) => {
     console.log(type, sink, given.runScripts, typeof given.sanitizer);
-    return sink === "Node afterHTMLUnsafe" ? null : {};
+    if (sink === "Node afterHTMLUnsafe") return null;
+    return sink === "Element appendHTMLUnsafe" ? {} : { sanitizer: { removeElements: ["s"] } };
   },
 });
 division.appendHTMLUnsafe("<i>4</i>", { sanitizer: { removeElements: ["i"] }, runScripts: true });
 console.log(division.innerHTML);
 console.log(errorName(() => division.firstChild.afterHTMLUnsafe("<u>5</u>")));
+
+const legacy = document.body.appendChild(document.createElement("div"));
+legacy.innerHTML = "<s>6</s><b>7</b>";
+legacy.insertAdjacentHTML("afterbegin", "<s>8</s><i>8</i>");
+legacy.insertAdjacentHTML("afterend", "<s>9</s><i>9</i>");
+console.log(legacy.innerHTML, legacy.nextSibling.outerHTML);

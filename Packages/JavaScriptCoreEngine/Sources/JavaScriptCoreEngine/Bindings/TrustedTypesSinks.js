@@ -146,9 +146,67 @@
   const nullIsEmpty = (value) => (value === null ? "" : String(value));
   const isHTMLScript = (object) => object instanceof HTMLScriptElement;
 
-  wrapSetter(Element.prototype, "innerHTML", "TrustedHTML", "Element innerHTML", { stringify: nullIsEmpty });
-  wrapMethod(Element.prototype, "insertAdjacentHTML", 1, "TrustedHTML", "Element insertAdjacentHTML");
   wrapMethod(DOMParser.prototype, "parseFromString", 0, "TrustedHTML", "DOMParser parseFromString");
+
+  // The unsafe parsing methods before their sinks are wrapped, which innerHTML and
+  // insertAdjacentHTML() parse with when the default policy gives them parser options.
+  const parsingMethods = {};
+  for (const name of ["setHTMLUnsafe", "appendHTMLUnsafe", "prependHTMLUnsafe", "beforeHTMLUnsafe", "afterHTMLUnsafe"]) {
+    parsingMethods[name] = Element.prototype[name];
+  }
+
+  // Get Trusted Type compliant input for a sink that takes no options: in an HTML document,
+  // the default policy's parser options, with the markup as it is, when it gives some, and
+  // otherwise the compliant string.
+  // https://w3c.github.io/trusted-types/dist/spec/#get-trusted-type-compliant-input-algorithm
+  function legacyCompliantInput(element, input, sink, stringify) {
+    const document = element.ownerDocument;
+    if (document !== null && document.contentType === "text/html") {
+      const options = compliantParserOptions(undefined, sink);
+      if (parserOptionsOf(options) !== undefined) {
+        return { html: isTrusted(input, "TrustedHTML") ? dataOf(input) : stringify(input), options };
+      }
+    }
+    return { html: compliantString("TrustedHTML", input, sink, stringify) };
+  }
+
+  const innerHTMLDescriptor = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+  Object.defineProperty(Element.prototype, "innerHTML", {
+    ...innerHTMLDescriptor,
+    set: function innerHTML(value) {
+      if (checked) return Reflect.apply(innerHTMLDescriptor.set, this, [value]);
+      const input = legacyCompliantInput(this, value, "Element innerHTML", nullIsEmpty);
+      if (input.options === undefined) {
+        return alreadyChecked(() => Reflect.apply(innerHTMLDescriptor.set, this, [input.html]));
+      }
+      return alreadyChecked(() => Reflect.apply(parsingMethods.setHTMLUnsafe, this, [input.html, input.options]));
+    },
+  });
+
+  // insertAdjacentHTML() with parser options parses as the insertion method for its
+  // position does; a position it would reject, or a missing parent, it handles itself.
+  const adjacentMethods = {
+    afterbegin: "prependHTMLUnsafe", afterend: "afterHTMLUnsafe",
+    beforebegin: "beforeHTMLUnsafe", beforeend: "appendHTMLUnsafe",
+  };
+  const originalInsertAdjacentHTML = Element.prototype.insertAdjacentHTML;
+  Object.defineProperty(Element.prototype, "insertAdjacentHTML", {
+    ...Object.getOwnPropertyDescriptor(Element.prototype, "insertAdjacentHTML"),
+    value: function insertAdjacentHTML(position, string) {
+      if (checked || arguments.length < 2) {
+        return alreadyChecked(() => Reflect.apply(originalInsertAdjacentHTML, this, arguments));
+      }
+      const where = String(position);
+      const input = legacyCompliantInput(this, string, "Element insertAdjacentHTML", String);
+      const method = adjacentMethods[where.replace(/[A-Z]/g, (letter) => letter.toLowerCase())];
+      const parent = this.parentNode;
+      const isSibling = method === "beforeHTMLUnsafe" || method === "afterHTMLUnsafe";
+      if (input.options === undefined || method === undefined || (isSibling && (parent === null || parent.nodeType === 9))) {
+        return alreadyChecked(() => Reflect.apply(originalInsertAdjacentHTML, this, [where, input.html]));
+      }
+      return alreadyChecked(() => Reflect.apply(parsingMethods[method], this, [input.html, input.options]));
+    },
+  });
   wrapParsingMethod(Element.prototype, "setHTMLUnsafe", "Element setHTMLUnsafe");
   wrapParsingMethod(bindings.interfaces.Document, "parseHTMLUnsafe", "Document parseHTMLUnsafe");
   wrapParsingMethod(Element.prototype, "appendHTMLUnsafe", "Element appendHTMLUnsafe");

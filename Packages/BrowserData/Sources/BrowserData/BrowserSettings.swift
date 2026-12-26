@@ -6,6 +6,7 @@ public struct BrowserSettings: Codable, Equatable, Sendable {
     case drawers
     case flaggedPageCover
     case homeURL
+    case reader
     case restoresLastSession
     case searchProvider
   }
@@ -26,24 +27,30 @@ public struct BrowserSettings: Codable, Equatable, Sendable {
   /// How a flagged page is hidden.
   public var flaggedPageCover: FlaggedPageCover
 
+  /// How Reader mode draws articles.
+  public var reader: ReaderSettings
+
   /// - Parameters:
   ///   - homeURL: Defaults to `https://example.com/`.
   ///   - searchProvider: Defaults to ``SearchProvider/duckDuckGo``.
   ///   - restoresLastSession: Defaults to `true`.
   ///   - drawers: Defaults to everything shown, in color.
   ///   - flaggedPageCover: Defaults to ``FlaggedPageCover/blur``.
+  ///   - reader: Defaults to a serif font at its own size.
   public init(
     homeURL: URL? = URL(string: "https://example.com/"),
     searchProvider: SearchProvider = .duckDuckGo,
     restoresLastSession: Bool = true,
     drawers: DrawerSettings = DrawerSettings(),
-    flaggedPageCover: FlaggedPageCover = .blur
+    flaggedPageCover: FlaggedPageCover = .blur,
+    reader: ReaderSettings = ReaderSettings()
   ) {
     self.homeURL = homeURL
     self.searchProvider = searchProvider
     self.restoresLastSession = restoresLastSession
     self.drawers = drawers
     self.flaggedPageCover = flaggedPageCover
+    self.reader = reader
   }
 
   /// Reads settings saved by any version: a setting missing from what was
@@ -65,6 +72,8 @@ public struct BrowserSettings: Codable, Equatable, Sendable {
     flaggedPageCover =
       try container.decodeIfPresent(FlaggedPageCover.self, forKey: .flaggedPageCover)
       ?? defaults.flaggedPageCover
+    reader =
+      try container.decodeIfPresent(ReaderSettings.self, forKey: .reader) ?? defaults.reader
   }
 
   public func encode(to encoder: any Encoder) throws {
@@ -74,5 +83,6 @@ public struct BrowserSettings: Codable, Equatable, Sendable {
     try container.encode(restoresLastSession, forKey: .restoresLastSession)
     try container.encode(drawers, forKey: .drawers)
     try container.encode(flaggedPageCover, forKey: .flaggedPageCover)
+    try container.encode(reader, forKey: .reader)
   }
 }

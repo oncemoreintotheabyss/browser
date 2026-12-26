@@ -1,0 +1,1 @@
+- Added HTMLInputElement, HTMLTextAreaElement, and HTMLButtonElement with values and checkedness of their own, and the form's reset().

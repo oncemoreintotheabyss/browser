@@ -1,6 +1,5 @@
 // RadioNodeList: the elements a form, or its `elements`, has under one name, live, with the
-// value of the checked radio button among them. A radio button's checkedness is its `checked`
-// attribute, since no control keeps a checkedness of its own yet (see Decisions).
+// value of the checked radio button among them.
 // https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#radionodelist
 (function (native, bindings) {
   "use strict";
@@ -17,22 +16,16 @@
 
     // https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#dom-radionodelist-value
     get value() {
-      const checked = radioButtons(this).find((radio) => native.hasAttribute(radio, "checked"));
+      const checked = radioButtons(this).find(bindings.checkedness);
       return checked === undefined ? "" : valueOf(checked);
     }
 
     set value(value) {
       const string = String(value);
-      const radios = radioButtons(this);
-      const chosen = radios.find((radio) => string === "on"
+      const chosen = radioButtons(this).find((radio) => string === "on"
         ? valueOf(radio) === string
         : native.getAttribute(radio, "value") === string);
-      if (chosen === undefined) return;
-      // Setting a radio button's checkedness unchecks the others of its group.
-      for (const radio of radios) {
-        if (radio !== chosen) native.removeAttribute(radio, "checked");
-      }
-      native.setAttribute(chosen, "checked", "");
+      if (chosen !== undefined) bindings.setCheckedness(chosen, true);
     }
   }
   Object.defineProperty(RadioNodeList.prototype, Symbol.toStringTag, {

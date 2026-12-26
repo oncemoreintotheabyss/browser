@@ -14,4 +14,5 @@ console.log(
 console.log(form.method, form.enctype, form.encoding, form.target, form.name, form.noValidate,
   form.autocomplete, JSON.stringify(form.acceptCharset));
 form.color.value = "red";
-console.log(form.color.value, form.color[0].hasAttribute("checked"), form.color[1].hasAttribute("checked"));
+console.log(
+  form.color.value, form.color[0].checked, form.color[1].checked, form.color[1].hasAttribute("checked"));

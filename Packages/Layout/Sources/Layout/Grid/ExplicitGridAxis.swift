@@ -9,6 +9,9 @@ struct ExplicitGridAxis {
   /// The names of each line, from the first to the last: one more than there are tracks.
   let lineNames: [[String]]
 
+  /// The tracks a `repeat(auto-fit, …)` makes, empty when there is none.
+  let autoFitTracks: Range<Int>
+
   /// How many explicit tracks there are.
   var count: Int { lineNames.count - 1 }
 
@@ -36,6 +39,28 @@ struct ExplicitGridAxis {
       names[tracks.upperBound].append(name + "-end")
     }
     lineNames = names
+    autoFitTracks = Self.autoFitTracks(of: template, autoRepetitions: repetitions)
+  }
+
+  /// "With auto-fit, … any empty repeated tracks are collapsed. An empty track is one with no
+  /// in-flow grid items placed into or spanning across it." (Section 7.2.3.2.)
+  func collapsedTracks(occupied: [Range<Int>]) -> Set<Int> {
+    Set(autoFitTracks.filter { track in !occupied.contains { $0.contains(track) } })
+  }
+
+  private static func autoFitTracks(of template: GridTrackList, autoRepetitions: Int)
+    -> Range<Int>
+  {
+    let components = template.components
+    let index = components.firstIndex { component in
+      guard case .repetition(let repetition) = component else { return false }
+      return repetition.count == .autoFit
+    }
+    guard let index else { return 0..<0 }
+    let before = GridTrackList(components: Array(components[..<index]))
+    let repeated = GridTrackList(components: [components[index]])
+    let start = before.sizes(autoRepetitions: autoRepetitions).count
+    return start..<(start + repeated.sizes(autoRepetitions: autoRepetitions).count)
   }
 
   /// The explicit columns of a grid container's style.

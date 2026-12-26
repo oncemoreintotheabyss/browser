@@ -26,16 +26,15 @@ struct GridLayout {
     let explicitColumns = ExplicitGridAxis.columns(
       of: style, available: inside.width, gap: columnGap)
     let explicitRows = ExplicitGridAxis.rows(of: style, available: inside.height, gap: rowGap)
-    let templateColumns = explicitColumns.sizes
-    let templateRows = explicitRows.sizes
     let placement = GridPlacement(
       items: items, container: style, columns: explicitColumns, rows: explicitRows)
     let widths = IntrinsicWidths(measurer: blockLayout.measurer)
     let columns = GridTrackSizing(
       sizes: Self.tracks(
-        templateColumns, auto: style.gridAutoColumns, count: placement.columnCount),
+        explicitColumns.sizes, auto: style.gridAutoColumns, count: placement.columnCount),
       available: inside.width, gap: columnGap,
-      stretchesAutoTracks: [.normal, .stretch].contains(style.justifyContent.keyword)
+      stretchesAutoTracks: [.normal, .stretch].contains(style.justifyContent.keyword),
+      collapsed: explicitColumns.collapsedTracks(occupied: placement.areas.map(\.columns))
     ).resolve(
       zip(items, placement.areas).map { item, area in
         let sizes = widths.contribution(of: item)
@@ -45,9 +44,10 @@ struct GridLayout {
       GridItemLayout(layout: self, item: item, area: area, columns: columns)
     }
     let rows = GridTrackSizing(
-      sizes: Self.tracks(templateRows, auto: style.gridAutoRows, count: placement.rowCount),
+      sizes: Self.tracks(explicitRows.sizes, auto: style.gridAutoRows, count: placement.rowCount),
       available: inside.height, gap: rowGap,
-      stretchesAutoTracks: [.normal, .stretch].contains(style.alignContent.keyword)
+      stretchesAutoTracks: [.normal, .stretch].contains(style.alignContent.keyword),
+      collapsed: explicitRows.collapsedTracks(occupied: placement.areas.map(\.rows))
     ).resolve(
       placed.map { .init(tracks: $0.area.rows, minimum: $0.outerHeight, maximum: $0.outerHeight) })
     var contents = BlockContents()

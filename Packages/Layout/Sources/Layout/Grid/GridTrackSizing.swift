@@ -25,13 +25,24 @@ struct GridTrackSizing {
   /// Whether `auto` tracks stretch over leftover space (`justify-content`
   /// or `align-content` is `normal` or `stretch`).
   let stretchesAutoTracks: Bool
+  /// The empty `auto-fit` tracks, which are sized as `0px` with the gaps beside them collapsed.
+  var collapsed: Set<Int> = []
 
   func resolve(_ contributions: [Contribution]) -> GridTracks {
-    GridTracks(sizes: resolvedSizes(contributions), gap: gap)
+    GridTracks(sizes: resolvedSizes(contributions), gap: gap, collapsed: collapsed)
+  }
+
+  /// The gaps between the tracks that are not collapsed.
+  private var gaps: Double {
+    gap * Double(max(0, sizes.count - collapsed.count - 1))
   }
 
   private func resolvedSizes(_ contributions: [Contribution]) -> [Double] {
-    let functions = sizes.map(Self.functions)
+    let functions = sizes.indices.map { index in
+      collapsed.contains(index)
+        ? (minimum: TrackBreadth.length(.zero), maximum: TrackBreadth.length(.zero))
+        : Self.functions(sizes[index])
+    }
     var base = functions.map { fixed($0.minimum) ?? 0 }
     var growth = functions.map { fixed($0.maximum) ?? (Self.isFlex($0.maximum) ? 0 : .infinity) }
     for item in contributions.sorted(by: { $0.tracks.count < $1.tracks.count }) {
@@ -86,7 +97,7 @@ struct GridTrackSizing {
   ) -> [Double] {
     guard let available else { return growth }
     var result = base
-    var free = available - result.reduce(0, +) - gap * Double(max(0, sizes.count - 1))
+    var free = available - result.reduce(0, +) - gaps
     while free > 1e-9 {
       let open = result.indices.filter { result[$0] < growth[$0] - 1e-9 }
       guard !open.isEmpty else { break }
@@ -115,8 +126,7 @@ struct GridTrackSizing {
     if let available {
       var inflexible = Set(result.indices).subtracting(flexible)
       repeat {
-        let used =
-          inflexible.reduce(0.0) { $0 + result[$1] } + gap * Double(max(0, sizes.count - 1))
+        let used = inflexible.reduce(0.0) { $0 + result[$1] } + gaps
         let flexSum = max(
           1, flexible.filter { !inflexible.contains($0) }.reduce(0.0) { $0 + factor($1) })
         frSize = max(0, available - used) / flexSum
@@ -140,7 +150,7 @@ struct GridTrackSizing {
   ) {
     guard stretchesAutoTracks, let available else { return }
     let autos = result.indices.filter { functions[$0].maximum == .auto }
-    let free = available - result.reduce(0, +) - gap * Double(max(0, sizes.count - 1))
+    let free = available - result.reduce(0, +) - gaps
     guard free > 0, !autos.isEmpty else { return }
     for index in autos { result[index] += free / Double(autos.count) }
   }

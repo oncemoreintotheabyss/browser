@@ -13,6 +13,7 @@ extension IntrinsicWidths {
       items: items, container: box.style, columns: explicitColumns, rows: explicitRows)
     let tracks = GridLayout.tracks(
       explicitColumns.sizes, auto: box.style.gridAutoColumns, count: placement.columnCount)
+    let collapsed = explicitColumns.collapsedTracks(occupied: placement.areas.map(\.columns))
     let contributions = zip(items, placement.areas).map { item, area in
       let sizes = contribution(of: item)
       return GridTrackSizing.Contribution(
@@ -23,7 +24,7 @@ extension IntrinsicWidths {
         GridTrackSizing.Contribution(tracks: $0.tracks, minimum: pick($0), maximum: pick($0))
       }
       return GridTrackSizing(
-        sizes: tracks, available: nil, gap: gap, stretchesAutoTracks: false
+        sizes: tracks, available: nil, gap: gap, stretchesAutoTracks: false, collapsed: collapsed
       )
       .resolve(narrowed).total
     }

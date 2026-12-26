@@ -1,2 +1,0 @@
-non-iso-week-of-year.js sloppy
-non-iso-week-of-year.js strict

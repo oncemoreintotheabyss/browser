@@ -30,12 +30,17 @@ extension JSRuntime {
   private mutating func differencePlainDateTime(
     _ dateTime: ISODateTime, _ call: HostCall, isSince: Bool
   ) throws(JSThrow) -> JSObject {
-    let other = try toTemporalDateTime(argument(call, 0), options: .undefined)
+    let otherDateTime = try toTemporalDateTime(argument(call, 0), options: .undefined)
+    guard otherDateTime.calendar == calendarID(of: call.this) else {
+      throw makeError(.rangeError, "The date-times are in different calendars")
+    }
+    let other = otherDateTime.dateTime
     let options = try temporalOptions(argument(call, 1))
     let settings = try differenceSettings(
       options, isSince: isSince, units: .year ... .nanosecond, fallbackSmallest: .nanosecond,
       defaultLargest: .day)
-    let duration = try differenceWithRounding(from: dateTime, to: other, settings: settings)
+    let duration = try differenceWithRounding(
+      from: dateTime, to: other, settings: settings, calendar: otherDateTime.calendar)
     let result = duration.date.record.withTime(duration.time, balancedFrom: settings.largestUnit)
     return try makeDuration(isSince ? result.negated : result)
   }
@@ -45,17 +50,20 @@ extension JSRuntime {
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-differenceplaindatetimewithrounding>
   mutating func differenceWithRounding(
-    from origin: ISODateTime, to destination: ISODateTime, settings: DifferenceSettings
+    from origin: ISODateTime, to destination: ISODateTime, settings: DifferenceSettings,
+    calendar: String = "iso8601"
   ) throws(JSThrow) -> InternalDuration {
     if origin == destination { return InternalDuration() }
     guard origin.isWithinLimits, destination.isWithinLimits else {
       throw makeError(.rangeError, "The date-time is out of range")
     }
-    let duration = origin.until(destination, largestUnit: settings.largestUnit)
+    let duration = origin.until(
+      destination, largestUnit: settings.largestUnit, calendar: calendar)
     if settings.smallestUnit == .nanosecond, settings.increment == 1 { return duration }
-    let rounding = RelativeRounding(
+    var rounding = RelativeRounding(
       origin: origin.date, originTime: origin.time.nanosecondsSinceMidnight,
       destination: destination.epochNanoseconds, settings: settings)
+    rounding.calendar = calendar
     guard let rounded = rounding.round(duration) else {
       throw makeError(.rangeError, "The rounded duration is out of range")
     }
@@ -67,18 +75,20 @@ extension JSRuntime {
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-differenceplaindatetimewithtotal>
   mutating func differenceTotal(
-    from origin: ISODateTime, to destination: ISODateTime, unit: TemporalUnit
+    from origin: ISODateTime, to destination: ISODateTime, unit: TemporalUnit,
+    calendar: String = "iso8601"
   ) throws(JSThrow) -> Double {
     if origin == destination { return 0 }
     guard origin.isWithinLimits, destination.isWithinLimits else {
       throw makeError(.rangeError, "The date-time is out of range")
     }
-    let duration = origin.until(destination, largestUnit: unit)
+    let duration = origin.until(destination, largestUnit: unit, calendar: calendar)
     let settings = DifferenceSettings(
       largestUnit: unit, smallestUnit: unit, increment: 1, mode: .trunc)
-    let rounding = RelativeRounding(
+    var rounding = RelativeRounding(
       origin: origin.date, originTime: origin.time.nanosecondsSinceMidnight,
       destination: destination.epochNanoseconds, settings: settings)
+    rounding.calendar = calendar
     guard let total = rounding.total(duration) else {
       throw makeError(.rangeError, "The duration is out of range")
     }

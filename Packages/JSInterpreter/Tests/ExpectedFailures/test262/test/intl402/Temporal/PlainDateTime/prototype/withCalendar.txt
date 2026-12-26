@@ -1,10 +1,2 @@
-argument-string.js sloppy
-argument-string.js strict
-calendar-time-string.js sloppy
-calendar-time-string.js strict
-canonicalize-calendar.js sloppy
-canonicalize-calendar.js strict
 extreme-dates.js sloppy
 extreme-dates.js strict
-roundtrip-from-iso8601.js sloppy
-roundtrip-from-iso8601.js strict

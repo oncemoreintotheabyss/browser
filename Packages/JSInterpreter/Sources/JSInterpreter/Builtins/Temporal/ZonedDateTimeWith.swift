@@ -17,17 +17,19 @@ extension JSRuntime {
       throw runtime.makeError(.typeError, "with needs an object of date and time fields")
     }
     let dateTime = zoned.dateTime
-    var fields = CalendarFields(dateTime.date, time: dateTime.time)
+    var fields = CalendarFields(dateTime.date, calendar: zoned.calendar, time: dateTime.time)
     fields.offset = TemporalTimeZone.formatOffsetExactly(zoned.offsetNanoseconds)
     let partial = try runtime.calendarFields(
-      object, includesTime: true, zoneNames: ["offset"], isPartial: true)
-    fields = fields.merging(partial)
+      object, calendar: zoned.calendar, includesTime: true, zoneNames: ["offset"],
+      isPartial: true)
+    fields = fields.merging(partial, calendar: zoned.calendar)
     let options = try runtime.temporalOptions(runtime.argument(call, 1))
     var resolution = OffsetResolution(behaviour: .wall)
     resolution.disambiguation = try runtime.disambiguationOption(options)
     resolution.offsetOption = try runtime.offsetOption(options, fallback: .prefer)
     let isConstrained = try runtime.overflowOption(options)
-    let result = try runtime.isoDateTime(from: fields, isConstrained: isConstrained)
+    let result = try runtime.isoDateTime(
+      from: fields, calendar: zoned.calendar, isConstrained: isConstrained)
     var scanner = ISOStringScanner(fields.offset ?? "")
     let offset = scanner?.utcOffset(subMinutePrecision: true)?.nanoseconds ?? 0
     resolution.behaviour = .option(offset)

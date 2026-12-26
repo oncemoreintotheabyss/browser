@@ -30,21 +30,27 @@ extension JSRuntime {
   private mutating func differencePlainYearMonth(
     _ yearMonth: ISODate, _ call: HostCall, isSince: Bool
   ) throws(JSThrow) -> JSObject {
-    let other = try toTemporalYearMonth(argument(call, 0), options: .undefined)
+    let otherYearMonth = try toTemporalYearMonth(argument(call, 0), options: .undefined)
+    guard otherYearMonth.calendar == calendarID(of: call.this) else {
+      throw makeError(.rangeError, "The months are in different calendars")
+    }
+    let other = otherYearMonth.date
     let options = try temporalOptions(argument(call, 1))
     let settings = try differenceSettings(
       options, isSince: isSince, units: .year ... .month, fallbackSmallest: .month,
       defaultLargest: .year)
     if yearMonth == other { return try makeDuration(DurationRecord()) }
-    let start = try firstOfMonth(yearMonth)
-    let end = try firstOfMonth(other)
-    var difference = start.until(end, largestUnit: settings.largestUnit)
+    let calendar = otherYearMonth.calendar
+    let start = try firstOfMonth(yearMonth, calendar: calendar)
+    let end = try firstOfMonth(other, calendar: calendar)
+    var difference = start.until(end, largestUnit: settings.largestUnit, calendar: calendar)
     difference.weeks = 0
     difference.days = 0
     var duration = InternalDuration(date: difference)
     if settings.smallestUnit != .month || settings.increment != 1 {
       let destination = Int128(end.epochDays) * TemporalUnit.day.nanoseconds
-      let rounding = RelativeRounding(origin: start, destination: destination, settings: settings)
+      var rounding = RelativeRounding(origin: start, destination: destination, settings: settings)
+      rounding.calendar = calendar
       guard let rounded = rounding.round(duration) else {
         throw makeError(.rangeError, "The rounded duration is out of range")
       }
@@ -56,9 +62,11 @@ extension JSRuntime {
 
   /// CalendarDateFromFields for the first of the month: a RangeError
   /// when that day is outside the limits.
-  private mutating func firstOfMonth(_ yearMonth: ISODate) throws(JSThrow) -> ISODate {
-    var fields = CalendarFields(yearMonthOf: yearMonth)
+  private mutating func firstOfMonth(_ yearMonth: ISODate, calendar: String) throws(JSThrow)
+    -> ISODate
+  {
+    var fields = CalendarFields(yearMonthOf: yearMonth, calendar: calendar)
     fields.day = 1
-    return try isoDate(from: fields, isConstrained: true)
+    return try calendarDate(from: fields, calendar: calendar, isConstrained: true)
   }
 }

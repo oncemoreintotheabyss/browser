@@ -52,7 +52,9 @@ struct ISODateTime: Equatable, Comparable {
   /// most `largestUnit`, and the time between, of the same sign.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-differenceisodatetime>
-  func until(_ other: ISODateTime, largestUnit: TemporalUnit) -> InternalDuration {
+  func until(_ other: ISODateTime, largestUnit: TemporalUnit, calendar: String = "iso8601")
+    -> InternalDuration
+  {
     let day = TemporalUnit.day.nanoseconds
     var time = other.time.nanosecondsSinceMidnight - self.time.nanosecondsSinceMidnight
     let timeSign = time.signum()
@@ -63,7 +65,7 @@ struct ISODateTime: Equatable, Comparable {
       time -= timeSign * day
     }
     let dateLargestUnit = min(largestUnit, .day)
-    var dateDifference = date.until(adjusted, largestUnit: dateLargestUnit)
+    var dateDifference = date.until(adjusted, largestUnit: dateLargestUnit, calendar: calendar)
     if largestUnit != dateLargestUnit {
       time += Int128(dateDifference.days) * day
       dateDifference.days = 0
@@ -75,9 +77,12 @@ struct ISODateTime: Equatable, Comparable {
   /// for, and the calendar annotation `showCalendar` asks for.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-isodatetimetostring>
-  func string(digits: Int?, showsSeconds: Bool = true, showCalendar: String = "auto") -> String {
+  func string(
+    digits: Int?, showsSeconds: Bool = true, showCalendar: String = "auto",
+    calendar: String = "iso8601"
+  ) -> String {
     date.string(showCalendar: "never") + "T"
       + time.string(digits: digits, showsSeconds: showsSeconds)
-      + ISODate.calendarAnnotation(showCalendar: showCalendar)
+      + ISODate.calendarAnnotation(showCalendar: showCalendar, calendar: calendar)
   }
 }

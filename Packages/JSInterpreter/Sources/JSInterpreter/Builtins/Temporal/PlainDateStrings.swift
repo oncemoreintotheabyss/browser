@@ -12,7 +12,9 @@ extension JSRuntime {
     let options = try runtime.temporalOptions(runtime.argument(call, 0))
     let showCalendar = try runtime.temporalStringOption(
       options, "calendarName", allowed: ["auto", "always", "never", "critical"])
-    return runtime.stringValue(date.string(showCalendar: showCalendar ?? "auto").utf16)
+    let calendar = runtime.calendarID(of: call.this)
+    return runtime.stringValue(
+      date.string(showCalendar: showCalendar ?? "auto", calendar: calendar).utf16)
   }
 
   /// Temporal.PlainDate.prototype.toJSON ( ).
@@ -22,7 +24,8 @@ extension JSRuntime {
     -> JSValue
   {
     let date = try runtime.thisPlainDate(call, "toJSON")
-    return runtime.stringValue(date.string(showCalendar: "auto").utf16)
+    let calendar = runtime.calendarID(of: call.this)
+    return runtime.stringValue(date.string(showCalendar: "auto", calendar: calendar).utf16)
   }
 
   /// Temporal.PlainDate.prototype.toLocaleString ( [ locales [ , options ]
@@ -42,21 +45,23 @@ extension ISODate {
   /// `showCalendar` asks for.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-temporaldatetostring>
-  func string(showCalendar: String) -> String {
+  func string(showCalendar: String, calendar: String = "iso8601") -> String {
     let text =
       JSRuntime.padISOYear(Double(year)) + "-" + JSRuntime.pad(Double(month)) + "-"
       + JSRuntime.pad(Double(day))
-    return text + Self.calendarAnnotation(showCalendar: showCalendar)
+    return text + Self.calendarAnnotation(showCalendar: showCalendar, calendar: calendar)
   }
 
-  /// FormatCalendarAnnotation for the ISO 8601 calendar.
+  /// FormatCalendarAnnotation: the calendar, unless `showCalendar` is
+  /// "never", or "auto" and the calendar is ISO 8601's.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-formatcalendarannotation>
-  static func calendarAnnotation(showCalendar: String) -> String {
+  static func calendarAnnotation(showCalendar: String, calendar: String = "iso8601") -> String {
     switch showCalendar {
-    case "always": "[u-ca=iso8601]"
-    case "critical": "[!u-ca=iso8601]"
-    default: ""
+    case "never": ""
+    case "auto" where calendar == "iso8601": ""
+    case "critical": "[!u-ca=\(calendar)]"
+    default: "[u-ca=\(calendar)]"
     }
   }
 }

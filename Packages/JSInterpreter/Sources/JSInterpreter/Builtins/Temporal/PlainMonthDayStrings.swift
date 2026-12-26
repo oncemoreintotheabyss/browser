@@ -12,7 +12,9 @@ extension JSRuntime {
     let options = try runtime.temporalOptions(runtime.argument(call, 0))
     let showCalendar = try runtime.temporalStringOption(
       options, "calendarName", allowed: ["auto", "always", "never", "critical"])
-    return runtime.stringValue(date.monthDayString(showCalendar: showCalendar ?? "auto").utf16)
+    let calendar = runtime.calendarID(of: call.this)
+    let text = date.monthDayString(showCalendar: showCalendar ?? "auto", calendar: calendar)
+    return runtime.stringValue(text.utf16)
   }
 
   /// Temporal.PlainMonthDay.prototype.toJSON ( ).
@@ -22,7 +24,8 @@ extension JSRuntime {
     throws(JSThrow) -> JSValue
   {
     let date = try runtime.thisPlainMonthDay(call, "toJSON")
-    return runtime.stringValue(date.monthDayString(showCalendar: "auto").utf16)
+    let calendar = runtime.calendarID(of: call.this)
+    return runtime.stringValue(date.monthDayString(showCalendar: "auto", calendar: calendar).utf16)
   }
 
   /// Temporal.PlainMonthDay.prototype.toLocaleString ( [ locales [ ,

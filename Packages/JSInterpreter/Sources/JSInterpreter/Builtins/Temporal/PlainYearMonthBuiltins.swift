@@ -53,7 +53,7 @@ extension JSRuntime {
     }
     let year = try runtime.toIntegerWithTruncation(runtime.argument(call, 0))
     let month = try runtime.toIntegerWithTruncation(runtime.argument(call, 1))
-    try runtime.requireCalendarArgument(runtime.argument(call, 2))
+    let calendar = try runtime.requireCalendarArgument(runtime.argument(call, 2))
     let referenceDay = runtime.argument(call, 3)
     let day = referenceDay.isUndefined ? 1 : try runtime.toIntegerWithTruncation(referenceDay)
     let date = ISODate(
@@ -62,33 +62,34 @@ extension JSRuntime {
     let prototype = try runtime.prototype(from: call.newTarget) {
       $0[.temporalPlainYearMonthPrototype]
     }
-    return .object(try runtime.makePlainYearMonth(date, prototype: prototype))
+    return .object(try runtime.makePlainYearMonth(date, calendar: calendar, prototype: prototype))
   }
 
-  /// A constructor's calendar argument: undefined, or a string naming a
-  /// calendar.
-  mutating func requireCalendarArgument(_ calendar: JSValue) throws(JSThrow) {
-    guard !calendar.isUndefined else { return }
+  /// A constructor's calendar argument: undefined, for the ISO 8601
+  /// calendar, or a string naming a calendar.
+  mutating func requireCalendarArgument(_ calendar: JSValue) throws(JSThrow) -> String {
+    guard !calendar.isUndefined else { return "iso8601" }
     guard let string = calendar.string else {
       throw makeError(.typeError, "The calendar must be a string")
     }
-    _ = try canonicalizeCalendar(heap.repairedSwiftString(of: string))
+    return try canonicalizeCalendar(heap.repairedSwiftString(of: string))
   }
 
   /// CreateTemporalYearMonth: a RangeError unless the month is within the
   /// limits.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-createtemporalyearmonth>
-  mutating func makePlainYearMonth(_ date: ISODate, prototype: JSObject? = nil)
-    throws(JSThrow) -> JSObject
-  {
+  mutating func makePlainYearMonth(
+    _ date: ISODate, calendar: String = "iso8601", prototype: JSObject? = nil
+  ) throws(JSThrow) -> JSObject {
     guard date.isYearMonthWithinLimits else {
       throw makeError(.rangeError, "The year and month are out of range")
     }
     return makeObject(
       prototype: prototype ?? currentRealm[.temporalPlainYearMonthPrototype],
       slots: .temporalPlainYearMonth,
-      values: [date.year, date.month, date.day].map { .number(Double($0)) })
+      values: [date.year, date.month, date.day].map { .number(Double($0)) }
+        + [stringValue(calendar.utf16)])
   }
 
   /// RequireInternalSlot(yearMonth, [[InitializedTemporalYearMonth]]):

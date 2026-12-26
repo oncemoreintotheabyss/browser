@@ -47,34 +47,31 @@ extension JSRuntime {
     let year = try runtime.toIntegerWithTruncation(runtime.argument(call, 0))
     let month = try runtime.toIntegerWithTruncation(runtime.argument(call, 1))
     let day = try runtime.toIntegerWithTruncation(runtime.argument(call, 2))
-    let calendar = runtime.argument(call, 3)
-    if !calendar.isUndefined {
-      guard let string = calendar.string else {
-        throw runtime.makeError(.typeError, "The calendar must be a string")
-      }
-      _ = try runtime.canonicalizeCalendar(runtime.heap.repairedSwiftString(of: string))
-    }
+    let calendar = try runtime.requireCalendarArgument(runtime.argument(call, 3))
     let date = ISODate(
       year: clampedInteger(year), month: clampedInteger(month), day: clampedInteger(day))
     guard date.isValid else { throw runtime.makeError(.rangeError, "The date is invalid") }
     let prototype = try runtime.prototype(from: call.newTarget) {
       $0[.temporalPlainDatePrototype]
     }
-    return .object(try runtime.makePlainDate(date, prototype: prototype))
+    return .object(try runtime.makePlainDate(date, calendar: calendar, prototype: prototype))
   }
 
   /// CreateTemporalDate: a RangeError unless the date is within the
   /// limits.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-createtemporaldate>
-  mutating func makePlainDate(_ date: ISODate, prototype: JSObject? = nil) throws(JSThrow)
+  mutating func makePlainDate(
+    _ date: ISODate, calendar: String = "iso8601", prototype: JSObject? = nil
+  ) throws(JSThrow)
     -> JSObject
   {
     guard date.isWithinLimits else { throw makeError(.rangeError, "The date is out of range") }
     return makeObject(
       prototype: prototype ?? currentRealm[.temporalPlainDatePrototype],
       slots: .temporalPlainDate,
-      values: [date.year, date.month, date.day].map { .number(Double($0)) })
+      values: [date.year, date.month, date.day].map { .number(Double($0)) }
+        + [stringValue(calendar.utf16)])
   }
 
   /// RequireInternalSlot(temporalDate, [[InitializedTemporalDate]]): its

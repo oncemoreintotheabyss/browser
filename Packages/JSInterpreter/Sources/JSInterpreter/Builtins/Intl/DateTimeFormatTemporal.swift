@@ -58,21 +58,28 @@ extension JSRuntime {
     if let nanoseconds = instantNanoseconds(of: value) {
       return TemporalFormattable(kind: .instant, milliseconds: nanoseconds)
     }
-    if let dateTime = plainDateTime(of: value) {
-      return TemporalFormattable(kind: .plainDateTime, milliseconds: dateTime.epochNanoseconds)
-    }
-    if let date = plainDate(of: value) {
-      return TemporalFormattable(kind: .plainDate, date: date)
-    }
     if let time = plainTime(of: value) {
       return TemporalFormattable(kind: .plainTime, milliseconds: time.nanosecondsSinceMidnight)
     }
+    let ownCalendar = calendarID(of: value)
+    let dateTime = plainDateTime(of: value)
+    let date = plainDate(of: value)
+    if dateTime != nil || date != nil, ownCalendar != calendar, ownCalendar != "iso8601" {
+      throw makeError(
+        .rangeError,
+        "The \(ownCalendar) calendar of a Temporal object is not the format's \(calendar)")
+    }
+    if let dateTime {
+      return TemporalFormattable(kind: .plainDateTime, milliseconds: dateTime.epochNanoseconds)
+    }
+    if let date { return TemporalFormattable(kind: .plainDate, date: date) }
     let yearMonth = isoDate(of: value, .temporalPlainYearMonth)
     let monthDay = isoDate(of: value, .temporalPlainMonthDay)
     guard yearMonth != nil || monthDay != nil else { return nil }
-    guard calendar == "iso8601" else {
+    guard calendar == ownCalendar else {
       throw makeError(
-        .rangeError, "The iso8601 calendar of a Temporal object is not the format's \(calendar)")
+        .rangeError,
+        "The \(ownCalendar) calendar of a Temporal object is not the format's \(calendar)")
     }
     if let yearMonth { return TemporalFormattable(kind: .plainYearMonth, date: yearMonth) }
     return monthDay.map { TemporalFormattable(kind: .plainMonthDay, date: $0) }

@@ -12,7 +12,9 @@ extension JSRuntime {
     let options = try runtime.temporalOptions(runtime.argument(call, 0))
     let showCalendar = try runtime.temporalStringOption(
       options, "calendarName", allowed: ["auto", "always", "never", "critical"])
-    return runtime.stringValue(date.yearMonthString(showCalendar: showCalendar ?? "auto").utf16)
+    let calendar = runtime.calendarID(of: call.this)
+    let text = date.yearMonthString(showCalendar: showCalendar ?? "auto", calendar: calendar)
+    return runtime.stringValue(text.utf16)
   }
 
   /// Temporal.PlainYearMonth.prototype.toJSON ( ).
@@ -22,7 +24,8 @@ extension JSRuntime {
     throws(JSThrow) -> JSValue
   {
     let date = try runtime.thisPlainYearMonth(call, "toJSON")
-    return runtime.stringValue(date.yearMonthString(showCalendar: "auto").utf16)
+    let calendar = runtime.calendarID(of: call.this)
+    return runtime.stringValue(date.yearMonthString(showCalendar: "auto", calendar: calendar).utf16)
   }
 
   /// Temporal.PlainYearMonth.prototype.toLocaleString ( [ locales [ ,
@@ -39,26 +42,28 @@ extension JSRuntime {
 
 extension ISODate {
   /// TemporalYearMonthToString: the year and month, with the reference
-  /// day when the calendar annotation is shown, then the annotation.
+  /// day when the calendar annotation is shown or the calendar is not ISO
+  /// 8601's, then the annotation.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-temporalyearmonthtostring>
-  func yearMonthString(showCalendar: String) -> String {
+  func yearMonthString(showCalendar: String, calendar: String = "iso8601") -> String {
     var text = JSRuntime.padISOYear(Double(year)) + "-" + JSRuntime.pad(Double(month))
-    if showCalendar == "always" || showCalendar == "critical" {
+    if showCalendar == "always" || showCalendar == "critical" || calendar != "iso8601" {
       text += "-" + JSRuntime.pad(Double(day))
     }
-    return text + Self.calendarAnnotation(showCalendar: showCalendar)
+    return text + Self.calendarAnnotation(showCalendar: showCalendar, calendar: calendar)
   }
 
   /// TemporalMonthDayToString: the month and day, after the reference
-  /// year when the calendar annotation is shown, then the annotation.
+  /// year when the calendar annotation is shown or the calendar is not
+  /// ISO 8601's, then the annotation.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-temporalmonthdaytostring>
-  func monthDayString(showCalendar: String) -> String {
+  func monthDayString(showCalendar: String, calendar: String = "iso8601") -> String {
     var text = JSRuntime.pad(Double(month)) + "-" + JSRuntime.pad(Double(day))
-    if showCalendar == "always" || showCalendar == "critical" {
+    if showCalendar == "always" || showCalendar == "critical" || calendar != "iso8601" {
       text = JSRuntime.padISOYear(Double(year)) + "-" + text
     }
-    return text + Self.calendarAnnotation(showCalendar: showCalendar)
+    return text + Self.calendarAnnotation(showCalendar: showCalendar, calendar: calendar)
   }
 }

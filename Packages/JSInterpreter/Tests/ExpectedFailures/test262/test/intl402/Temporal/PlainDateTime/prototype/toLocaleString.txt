@@ -1,6 +1,0 @@
-calendar-mismatch.js sloppy
-calendar-mismatch.js strict
-dateStyle.js sloppy
-dateStyle.js strict
-era.js sloppy
-era.js strict

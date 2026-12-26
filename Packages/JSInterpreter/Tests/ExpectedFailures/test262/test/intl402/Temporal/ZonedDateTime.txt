@@ -1,7 +1,3 @@
-canonicalize-calendar.js sloppy
-canonicalize-calendar.js strict
-construct-non-utc-non-iso.js sloppy
-construct-non-utc-non-iso.js strict
 legacy-non-iana.js sloppy
 legacy-non-iana.js strict
 links.js sloppy

@@ -14,13 +14,16 @@ extension JSRuntime {
     guard try runtime.isPartialTemporalObject(item), let object = item.object else {
       throw runtime.makeError(.typeError, "with needs an object of year and month fields")
     }
+    let calendar = runtime.calendarID(of: call.this)
     let partial = try runtime.calendarFields(
-      object, dateNames: ["month", "monthCode", "year"], isPartial: true)
-    let fields = CalendarFields(yearMonthOf: date).merging(partial)
+      object, calendar: calendar, dateNames: ["month", "monthCode", "year"], isPartial: true)
+    let fields = CalendarFields(yearMonthOf: date, calendar: calendar)
+      .merging(partial, calendar: calendar)
     let isConstrained = try runtime.overflowOption(
       runtime.temporalOptions(runtime.argument(call, 1)))
-    let result = try runtime.isoYearMonth(from: fields, isConstrained: isConstrained)
-    return .object(try runtime.makePlainYearMonth(result))
+    let result = try runtime.calendarYearMonth(
+      from: fields, calendar: calendar, isConstrained: isConstrained)
+    return .object(try runtime.makePlainYearMonth(result, calendar: calendar))
   }
 
   /// Temporal.PlainYearMonth.prototype.add ( temporalDurationLike [ ,
@@ -56,18 +59,20 @@ extension JSRuntime {
     let input = try toTemporalDuration(argument(call, 0))
     let duration = isSubtraction ? input.negated : input
     let isConstrained = try overflowOption(temporalOptions(argument(call, 1)))
-    var fields = CalendarFields(yearMonthOf: yearMonth)
+    let calendar = calendarID(of: call.this)
+    var fields = CalendarFields(yearMonthOf: yearMonth, calendar: calendar)
     fields.day = 1
-    let start = try isoDate(from: fields, isConstrained: true)
+    let start = try calendarDate(from: fields, calendar: calendar, isConstrained: true)
     guard duration.weeks == 0, duration.dayAndTimeNanoseconds == 0 else {
       throw makeError(.rangeError, "Only years and months can be added to a PlainYearMonth")
     }
     let yearsAndMonths = DateDuration(years: Int(duration.years), months: Int(duration.months))
-    guard let added = start.adding(yearsAndMonths, isConstrained: isConstrained) else {
-      throw makeError(.rangeError, "The resulting date is out of range or invalid")
-    }
-    let result = try isoYearMonth(
-      from: CalendarFields(yearMonthOf: added), isConstrained: isConstrained)
-    return try makePlainYearMonth(result)
+    guard
+      let added = start.adding(yearsAndMonths, isConstrained: isConstrained, calendar: calendar)
+    else { throw makeError(.rangeError, "The resulting date is out of range or invalid") }
+    let result = try calendarYearMonth(
+      from: CalendarFields(yearMonthOf: added, calendar: calendar), calendar: calendar,
+      isConstrained: isConstrained)
+    return try makePlainYearMonth(result, calendar: calendar)
   }
 }

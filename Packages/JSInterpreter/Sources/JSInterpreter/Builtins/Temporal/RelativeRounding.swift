@@ -22,6 +22,8 @@ struct RelativeRounding {
   var settings: DifferenceSettings
   /// The time zone the dates are in, or nil for UTC with 24-hour days.
   var timeZone: TemporalTimeZone?
+  /// The calendar the date units are reckoned in.
+  var calendar = "iso8601"
 
   /// Whether `unit` varies in length: a calendar unit, or a day in a
   /// time zone.
@@ -79,7 +81,7 @@ struct RelativeRounding {
 
   /// The date `duration` reaches from the origin, constrained.
   private func end(_ duration: DateDuration) -> Int128? {
-    origin.adding(duration, isConstrained: true).flatMap(epochNanoseconds)
+    origin.adding(duration, isConstrained: true, calendar: calendar).flatMap(epochNanoseconds)
   }
 
   /// NudgeToCalendarUnit: the duration rounded to a whole number of the
@@ -139,9 +141,11 @@ struct RelativeRounding {
       end = DateDuration(years: duration.years, months: start.months + increment * sign)
     case .week:
       let yearsMonths = DateDuration(years: duration.years, months: duration.months)
-      guard let weeksStart = origin.adding(yearsMonths, isConstrained: true) else { return nil }
+      guard let weeksStart = origin.adding(yearsMonths, isConstrained: true, calendar: calendar)
+      else { return nil }
       let weeksEnd = ISODate(epochDays: weeksStart.epochDays + duration.days)
-      let weeks = truncated(duration.weeks + weeksStart.until(weeksEnd, largestUnit: .week).weeks)
+      let weeks = truncated(
+        duration.weeks + weeksStart.until(weeksEnd, largestUnit: .week, calendar: calendar).weeks)
       start = DateDuration(years: duration.years, months: duration.months, weeks: weeks)
       end = DateDuration(
         years: duration.years, months: duration.months, weeks: weeks + increment * sign)

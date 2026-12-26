@@ -80,6 +80,6 @@ extension ZonedDateTime {
     if shown.showTimeZone != "never" {
       text += "[" + (shown.showTimeZone == "critical" ? "!" : "") + timeZone.identifier + "]"
     }
-    return text + ISODate.calendarAnnotation(showCalendar: shown.showCalendar)
+    return text + ISODate.calendarAnnotation(showCalendar: shown.showCalendar, calendar: calendar)
   }
 }

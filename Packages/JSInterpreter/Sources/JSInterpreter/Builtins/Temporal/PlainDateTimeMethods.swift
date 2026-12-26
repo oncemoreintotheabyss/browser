@@ -39,10 +39,12 @@ extension JSRuntime {
       .adding(nanoseconds: duration.dayAndTimeNanoseconds ?? 0)
     var dateDuration = duration.dateDuration
     dateDuration.days = time.date.epochDays
-    guard let date = dateTime.date.adding(dateDuration, isConstrained: isConstrained) else {
-      throw makeError(.rangeError, "The resulting date is out of range or invalid")
-    }
-    return try makePlainDateTime(ISODateTime(date: date, time: time.time))
+    let calendar = calendarID(of: call.this)
+    guard
+      let date = dateTime.date.adding(
+        dateDuration, isConstrained: isConstrained, calendar: calendar)
+    else { throw makeError(.rangeError, "The resulting date is out of range or invalid") }
+    return try makePlainDateTime(ISODateTime(date: date, time: time.time), calendar: calendar)
   }
 
   /// Temporal.PlainDateTime.prototype.with ( temporalDateTimeLike [ ,
@@ -57,12 +59,16 @@ extension JSRuntime {
     guard try runtime.isPartialTemporalObject(item), let object = item.object else {
       throw runtime.makeError(.typeError, "with needs an object of date and time fields")
     }
-    let partial = try runtime.calendarFields(object, includesTime: true, isPartial: true)
-    let fields = CalendarFields(dateTime.date, time: dateTime.time).merging(partial)
+    let calendar = runtime.calendarID(of: call.this)
+    let partial = try runtime.calendarFields(
+      object, calendar: calendar, includesTime: true, isPartial: true)
+    let fields = CalendarFields(dateTime.date, calendar: calendar, time: dateTime.time)
+      .merging(partial, calendar: calendar)
     let isConstrained = try runtime.overflowOption(
       runtime.temporalOptions(runtime.argument(call, 1)))
-    let result = try runtime.isoDateTime(from: fields, isConstrained: isConstrained)
-    return .object(try runtime.makePlainDateTime(result))
+    let result = try runtime.isoDateTime(
+      from: fields, calendar: calendar, isConstrained: isConstrained)
+    return .object(try runtime.makePlainDateTime(result, calendar: calendar))
   }
 
   /// Temporal.PlainDateTime.prototype.withCalendar ( calendarLike ).
@@ -72,8 +78,8 @@ extension JSRuntime {
     throws(JSThrow) -> JSValue
   {
     let dateTime = try runtime.thisPlainDateTime(call, "withCalendar")
-    _ = try runtime.toTemporalCalendarIdentifier(runtime.argument(call, 0))
-    return .object(try runtime.makePlainDateTime(dateTime))
+    let calendar = try runtime.toTemporalCalendarIdentifier(runtime.argument(call, 0))
+    return .object(try runtime.makePlainDateTime(dateTime, calendar: calendar))
   }
 
   /// Temporal.PlainDateTime.prototype.withPlainTime ( [ plainTimeLike ] ).
@@ -84,7 +90,8 @@ extension JSRuntime {
   {
     var dateTime = try runtime.thisPlainDateTime(call, "withPlainTime")
     dateTime.time = try runtime.timeOrMidnight(runtime.argument(call, 0))
-    return .object(try runtime.makePlainDateTime(dateTime))
+    let calendar = runtime.calendarID(of: call.this)
+    return .object(try runtime.makePlainDateTime(dateTime, calendar: calendar))
   }
 
   /// Temporal.PlainDateTime.prototype.round ( roundTo ).
@@ -110,7 +117,8 @@ extension JSRuntime {
       try runtime.validateIncrement(increment, smallest: smallest, largest: smallest)
     }
     let rounded = dateTime.rounded(toIncrement: increment * smallest.nanoseconds, mode: mode)
-    return .object(try runtime.makePlainDateTime(rounded))
+    let calendar = runtime.calendarID(of: call.this)
+    return .object(try runtime.makePlainDateTime(rounded, calendar: calendar))
   }
 
   /// Temporal.PlainDateTime.prototype.equals ( other ).
@@ -121,6 +129,7 @@ extension JSRuntime {
   {
     let dateTime = try runtime.thisPlainDateTime(call, "equals")
     let other = try runtime.toTemporalDateTime(runtime.argument(call, 0), options: .undefined)
-    return .boolean(dateTime == other)
+    return .boolean(
+      dateTime == other.dateTime && runtime.calendarID(of: call.this) == other.calendar)
   }
 }

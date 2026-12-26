@@ -45,11 +45,12 @@ extension JSRuntime {
     guard let timeZone = TemporalTimeZone(identifier: identifier) else {
       throw runtime.makeError(.rangeError, "\(identifier) is not an available time zone")
     }
-    try runtime.requireCalendarArgument(runtime.argument(call, 2))
+    let calendar = try runtime.requireCalendarArgument(runtime.argument(call, 2))
     let prototype = try runtime.prototype(from: call.newTarget) {
       $0[.temporalZonedDateTimePrototype]
     }
-    let zoned = ZonedDateTime(epochNanoseconds: nanoseconds, timeZone: timeZone)
+    let zoned = ZonedDateTime(
+      epochNanoseconds: nanoseconds, timeZone: timeZone, calendar: calendar)
     return .object(try runtime.makeZonedDateTime(zoned, prototype: prototype))
   }
 
@@ -67,7 +68,10 @@ extension JSRuntime {
     return makeObject(
       prototype: prototype ?? currentRealm[.temporalZonedDateTimePrototype],
       slots: .temporalZonedDateTime,
-      values: [.bigInt(bigInt), stringValue(zoned.timeZone.identifier.utf16)])
+      values: [
+        .bigInt(bigInt), stringValue(zoned.timeZone.identifier.utf16),
+        stringValue(zoned.calendar.utf16),
+      ])
   }
 
   /// RequireInternalSlot(zonedDateTime, [[InitializedTemporalZonedDateTime]]).
@@ -90,8 +94,11 @@ extension JSRuntime {
       let bigInt = slots.values[0].bigInt,
       let nanoseconds = EpochNanoseconds.exactly(heap.value(of: bigInt)),
       let identifier = slots.values[1].string,
-      let timeZone = TemporalTimeZone(identifier: heap.repairedSwiftString(of: identifier))
+      let timeZone = TemporalTimeZone(identifier: heap.repairedSwiftString(of: identifier)),
+      let calendar = slots.values[2].string
     else { return nil }
-    return ZonedDateTime(epochNanoseconds: nanoseconds, timeZone: timeZone)
+    return ZonedDateTime(
+      epochNanoseconds: nanoseconds, timeZone: timeZone,
+      calendar: heap.repairedSwiftString(of: calendar))
   }
 }

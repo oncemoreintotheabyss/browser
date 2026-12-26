@@ -4,17 +4,19 @@ extension CalendarFields {
   /// ISODateToFields for a year and month: the year and month code.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-isodatetofields>
-  init(yearMonthOf date: ISODate) {
-    year = Double(date.year)
-    monthCode = date.monthCode
+  init(yearMonthOf date: ISODate, calendar: String = "iso8601") {
+    let calendarDate = date.calendarDate(calendar)
+    year = Double(calendarDate.year)
+    monthCode = calendarDate.monthCode
   }
 
   /// ISODateToFields for a month and day: the month code and day.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal-isodatetofields>
-  init(monthDayOf date: ISODate) {
-    monthCode = date.monthCode
-    day = Double(date.day)
+  init(monthDayOf date: ISODate, calendar: String = "iso8601") {
+    let calendarDate = date.calendarDate(calendar)
+    monthCode = calendarDate.monthCode
+    day = Double(calendarDate.day)
   }
 }
 

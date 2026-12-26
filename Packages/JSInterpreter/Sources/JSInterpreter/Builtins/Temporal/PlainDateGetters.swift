@@ -33,28 +33,36 @@ extension JSRuntime {
     _ context: RealmContext, on prototype: JSObject, only names: Set<String>? = nil,
     _ read: @escaping DateReader
   ) {
-    let numbers: [(String, (ISODate) -> Int)] = [
+    let numbers: [(String, (CalendarDateRecord) -> Int?)] = [
       ("day", \.day), ("dayOfWeek", \.dayOfWeek), ("dayOfYear", \.dayOfYear),
       ("daysInMonth", \.daysInMonth), ("daysInWeek", { _ in 7 }), ("daysInYear", \.daysInYear),
-      ("month", \.month), ("monthsInYear", { _ in 12 }), ("weekOfYear", { $0.isoWeek.week }),
-      ("year", \.year), ("yearOfWeek", { $0.isoWeek.year }),
+      ("eraYear", \.eraYear), ("month", \.month), ("monthsInYear", \.monthsInYear),
+      ("weekOfYear", \.weekOfYear), ("year", \.year), ("yearOfWeek", \.yearOfWeek),
     ]
     for (name, field) in numbers where names?.contains(name) != false {
       defineGetter(prototype, key: heap.propertyKey(name), name: name, context) {
         runtime, call throws(JSThrow) in
-        .number(Double(field(try read(&runtime, call, name))))
+        let date = try read(&runtime, call, name).calendarDate(runtime.calendarID(of: call.this))
+        return field(date).map { .number(Double($0)) } ?? .undefined
       }
     }
-    let others: [(String, (inout JSRuntime, ISODate) -> JSValue)] = [
-      ("calendarId", { runtime, _ in runtime.stringValue("iso8601".utf16) }),
-      ("era", { _, _ in .undefined }), ("eraYear", { _, _ in .undefined }),
-      ("inLeapYear", { _, date in .boolean(ISODate.isLeapYear(date.year)) }),
+    let others: [(String, (inout JSRuntime, CalendarDateRecord) -> JSValue)] = [
+      ("era", { runtime, date in date.era.map { runtime.stringValue($0.utf16) } ?? .undefined }),
+      ("inLeapYear", { _, date in .boolean(date.inLeapYear) }),
       ("monthCode", { runtime, date in runtime.stringValue(date.monthCode.utf16) }),
     ]
     for (name, value) in others where names?.contains(name) != false {
       defineGetter(prototype, key: heap.propertyKey(name), name: name, context) {
         runtime, call throws(JSThrow) in
-        value(&runtime, try read(&runtime, call, name))
+        let date = try read(&runtime, call, name).calendarDate(runtime.calendarID(of: call.this))
+        return value(&runtime, date)
+      }
+    }
+    if names?.contains("calendarId") != false {
+      defineGetter(prototype, key: heap.propertyKey("calendarId"), name: "calendarId", context) {
+        runtime, call throws(JSThrow) in
+        _ = try read(&runtime, call, "calendarId")
+        return runtime.stringValue(runtime.calendarID(of: call.this).utf16)
       }
     }
   }

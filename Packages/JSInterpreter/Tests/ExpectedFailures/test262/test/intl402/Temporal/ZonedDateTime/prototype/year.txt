@@ -1,4 +1,2 @@
 arithmetic-year.js sloppy
 arithmetic-year.js strict
-epoch-year.js sloppy
-epoch-year.js strict

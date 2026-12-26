@@ -64,6 +64,11 @@
       if (phase === 3 && listener.capture) continue;
       if (listener.once) removeListener(target, listener);
       state.inPassiveListener = listener.passive;
+      // The window's current event is the event while the listener runs. JavaScriptCore does
+      // not say which realm a callback is from, so it is this realm's window, which holds
+      // most listeners an event of this realm reaches.
+      const currentEvent = bindings.currentEvent;
+      bindings.currentEvent = event;
       try {
         const callback = listener.callback;
         if (typeof callback === "function") {
@@ -73,6 +78,8 @@
         }
       } catch (error) {
         bindings.reportException(error);
+      } finally {
+        bindings.currentEvent = currentEvent;
       }
       state.inPassiveListener = false;
       yield;

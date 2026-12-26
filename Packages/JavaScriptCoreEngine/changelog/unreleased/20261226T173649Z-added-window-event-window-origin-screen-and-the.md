@@ -1,0 +1,1 @@
+- Added window.event, window.origin, screen, and the window's geometry attributes, read from the page's WindowGeometryReading.

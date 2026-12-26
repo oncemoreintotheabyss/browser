@@ -177,7 +177,8 @@ extension JSRuntime {
   /// A new AggregateError of the running realm with `errors` as its
   /// `errors` array and no message.
   mutating func makeAggregateError(_ errors: [JSValue]) throws(JSThrow) -> JSObject {
-    let error = makeObject(prototype: currentRealm.aggregateErrorPrototype, slots: .errorData)
+    let error = makeErrorObject(
+      prototype: currentRealm.aggregateErrorPrototype, isMadeByConstructor: false)
     let array = try makeArray(errors, prototype: currentRealm.arrayPrototype)
     defineBuiltinProperty(error, heap.propertyKey("errors"), .object(array))
     return error

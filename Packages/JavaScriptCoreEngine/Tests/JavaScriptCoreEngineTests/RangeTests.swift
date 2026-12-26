@@ -23,6 +23,25 @@ import Testing
     )
   }
 
+  @Test func aRangesContentsAreClonedExtractedDeletedAndSurroundedByTheDOM() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("range-contents.js")
+
+    let fragment = #"<p id="a"><em>wo</em>three</p><p id="b">fo</p>"#
+    #expect(
+      page.messages == [
+        "true \(fragment) true",
+        #"\#(fragment) <p id="a">one<em>t</em></p><p id="b">ur</p>"#,
+        "true true 1",
+        "oree true 1 true",
+        "one<span><em>two</em></span>three true 1 2",
+        "InvalidStateError InvalidNodeTypeError TypeError",
+        "HierarchyRequestError HierarchyRequestError",
+        "HierarchyRequestError one",
+      ]
+    )
+  }
+
   @Test func createContextualFragmentParsesInTheStartsContextAndItsScriptsRunOnceInserted()
     throws
   {

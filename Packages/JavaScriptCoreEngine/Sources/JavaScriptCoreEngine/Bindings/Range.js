@@ -1,8 +1,8 @@
 // AbstractRange, StaticRange, Range, document.createRange(), and Range's
 // createContextualFragment(). The boundary points are compared, and a range's string made, by
-// the DOM's own algorithms. A Range is not live yet: the mutation algorithms do not update it
-// (the DOM's #2698), and of the methods that change the tree's contents only insertNode() is
-// bound.
+// the DOM's own algorithms, and its contents are cloned, extracted, deleted, inserted into,
+// and surrounded by the DOM's algorithms too, which hand back where the range ends up. A Range
+// is not live yet: the mutation algorithms do not update it (the DOM's #2698).
 // https://dom.spec.whatwg.org/#interface-abstractrange
 // https://dom.spec.whatwg.org/#interface-range
 (function (native, bindings) {
@@ -40,6 +40,23 @@
   // The position of one boundary point relative to another: "before", "equal", or "after".
   function position(node, offset, other, otherOffset) {
     return native.boundaryPointPosition(handle(node), offset, handle(other), otherOffset);
+  }
+
+  // A range's boundary points as the natives take them: start node, start offset, end node,
+  // end offset, the nodes as handles.
+  function boundaries(found) {
+    return [handle(found.startContainer), found.startOffset, handle(found.endContainer), found.endOffset];
+  }
+
+  // Sets a range's boundary points to those a native answered, `[startNode, startOffset,
+  // endNode, endOffset, node]`, and returns the wrapper of the node it answered with them.
+  function update(found, answer) {
+    const [startNode, startOffset, endNode, endOffset, node] = answer;
+    found.startContainer = bindings.wrap(startNode);
+    found.startOffset = startOffset;
+    found.endContainer = bindings.wrap(endNode);
+    found.endOffset = endOffset;
+    return bindings.wrap(node);
   }
 
   class AbstractRange {
@@ -234,29 +251,35 @@
 
     // https://dom.spec.whatwg.org/#concept-range-insert
     insertNode(node) {
+      needs(1, arguments, "insertNode");
       aNode(node, "insertNode");
       const found = state(this);
-      const start = found.startContainer;
-      const isText = start.nodeType === Node.TEXT_NODE;
-      if (start.nodeType === Node.PROCESSING_INSTRUCTION_NODE || start.nodeType === Node.COMMENT_NODE ||
-          (isText && start.parentNode === null) || start === node) {
-        throw exception("HierarchyRequestError", "The node cannot be inserted at the range's start");
-      }
-      let reference = isText ? start : start.childNodes[found.startOffset] ?? null;
-      const parent = reference === null ? start : reference.parentNode;
-      // The pre-insertion validity check is insertBefore()'s, after a text start is split:
-      // the DOM does not offer it on its own.
-      if (isText) reference = start.splitText(found.startOffset);
-      if (node === reference) reference = reference.nextSibling;
-      node.parentNode?.removeChild(node);
-      let newOffset = reference === null ? length(parent) : index(reference);
-      newOffset += node.nodeType === Node.DOCUMENT_FRAGMENT_NODE ? length(node) : 1;
-      const wasCollapsed = found.startContainer === found.endContainer && found.startOffset === found.endOffset;
-      parent.insertBefore(node, reference);
-      if (wasCollapsed) {
-        found.endContainer = parent;
-        found.endOffset = newOffset;
-      }
+      update(found, native.insertIntoRange(...boundaries(found), handle(node)));
+    }
+
+    // https://dom.spec.whatwg.org/#dom-range-clonecontents
+    cloneContents() {
+      return bindings.wrap(native.cloneRangeContents(...boundaries(state(this))));
+    }
+
+    // https://dom.spec.whatwg.org/#dom-range-extractcontents
+    extractContents() {
+      const found = state(this);
+      return update(found, native.extractRangeContents(...boundaries(found)));
+    }
+
+    // https://dom.spec.whatwg.org/#dom-range-deletecontents
+    deleteContents() {
+      const found = state(this);
+      update(found, native.deleteRangeContents(...boundaries(found)));
+    }
+
+    // https://dom.spec.whatwg.org/#dom-range-surroundcontents
+    surroundContents(newParent) {
+      needs(1, arguments, "surroundContents");
+      aNode(newParent, "surroundContents");
+      const found = state(this);
+      update(found, native.surroundRangeContents(...boundaries(found), handle(newParent)));
     }
 
     cloneRange() {

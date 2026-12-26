@@ -1,0 +1,1 @@
+- Added Range's cloneContents(), extractContents(), deleteContents(), and surroundContents(), and moved insertNode() onto the DOM's algorithm.

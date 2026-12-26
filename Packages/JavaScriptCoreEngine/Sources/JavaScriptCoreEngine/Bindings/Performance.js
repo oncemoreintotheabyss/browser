@@ -138,12 +138,5 @@
 
   // [Replaceable] readonly attribute Performance performance.
   const performance = new Performance(making);
-  Object.defineProperty(globalThis, "performance", {
-    get() { return performance; },
-    set(value) {
-      Object.defineProperty(globalThis, "performance", { value, writable: true, enumerable: true, configurable: true });
-    },
-    enumerable: true,
-    configurable: true
-  });
+  bindings.defineReplaceable("performance", () => performance);
 })

@@ -122,6 +122,7 @@
     }
   }
   reflectString(HTMLLinkElement.prototype, "rel", "rel");
+  bindings.defineTokenList(HTMLLinkElement.prototype, "relList", "rel");
   reflectString(HTMLLinkElement.prototype, "integrity", "integrity");
   reflectString(HTMLLinkElement.prototype, "type", "type");
   bindings.expose("HTMLLinkElement", HTMLLinkElement);

@@ -37,12 +37,6 @@
     set id(value) { native.setAttribute(node(this), "id", String(value)); }
     get className() { return native.getAttribute(node(this), "class") ?? ""; }
     set className(value) { native.setAttribute(node(this), "class", String(value)); }
-    get classList() {
-      node(this);
-      return bindings.tokenList(this, "class");
-    }
-    // [PutForwards=value]
-    set classList(value) { this.classList.value = value; }
 
     getAttribute(name) { return native.getAttribute(node(this), String(name)); }
     setAttribute(name, value) { native.setAttribute(node(this), String(name), String(value)); }
@@ -229,6 +223,7 @@
     next.remove();
   }
 
+  bindings.defineTokenList(Element.prototype, "classList", "class");
   bindings.expose("Element", Element);
   bindings.expose("HTMLElement", HTMLElement);
 })

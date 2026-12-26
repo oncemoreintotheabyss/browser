@@ -1,0 +1,1 @@
+- Added Web IDL's [PutForwards] and [Replaceable] setter rules, relList on link and form elements, and self, frames, and parent as [Replaceable] accessors.

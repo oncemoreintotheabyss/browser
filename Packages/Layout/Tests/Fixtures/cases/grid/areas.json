@@ -1,0 +1,91 @@
+{
+  "description": "Named areas (CSS Grid Layout 2, sections 7.3 and 8.3). In areas \"head head\" and \"side main\" over columns 100 and 200, grid-area: main is the second row's second column, head the whole first row, and a row start named side takes the line side-start, as do lines named side-start and side-end, which the area gives. Areas \"a b c\" over one 100 column make an explicit grid of three columns, the two the template does not size 50 wide from grid-auto-columns: area c is at 150, and line -2 is the third column's start.",
+  "source": "own",
+  "viewport": {
+    "width": 400,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 2,
+          "style": {
+            "display": "grid",
+            "grid-template-areas": ["head head", "side main"],
+            "grid-template-columns": [100, 200]
+          },
+          "children": [
+            {
+              "node": 3,
+              "style": {
+                "display": "block",
+                "grid-column-end": { "name": "main" },
+                "grid-column-start": { "name": "main" },
+                "grid-row-end": { "name": "main" },
+                "grid-row-start": { "name": "main" },
+                "height": 20
+              }
+            },
+            {
+              "node": 4,
+              "style": {
+                "display": "block",
+                "grid-column-end": { "name": "head" },
+                "grid-column-start": { "name": "head" },
+                "grid-row-end": { "name": "head" },
+                "grid-row-start": { "name": "head" },
+                "height": 20
+              }
+            },
+            {
+              "node": 5,
+              "style": {
+                "display": "block",
+                "grid-column-end": { "name": "side-end", "line": 1 },
+                "grid-column-start": { "name": "side-start", "line": 1 },
+                "grid-row-start": { "name": "side" },
+                "height": 20
+              }
+            }
+          ]
+        },
+        {
+          "node": 6,
+          "style": {
+            "display": "grid",
+            "grid-auto-columns": [50],
+            "grid-template-areas": ["a b c"],
+            "grid-template-columns": [100]
+          },
+          "children": [
+            {
+              "node": 7,
+              "style": {
+                "display": "block",
+                "grid-column-end": { "name": "c" },
+                "grid-column-start": { "name": "c" },
+                "grid-row-end": { "name": "c" },
+                "grid-row-start": { "name": "c" },
+                "height": 20
+              }
+            },
+            {
+              "node": 8,
+              "style": {
+                "display": "block",
+                "grid-column-start": -2,
+                "grid-row-start": 2,
+                "height": 20
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

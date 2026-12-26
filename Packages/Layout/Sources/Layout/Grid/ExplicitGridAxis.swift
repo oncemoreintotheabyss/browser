@@ -13,11 +13,50 @@ struct ExplicitGridAxis {
   var count: Int { lineNames.count - 1 }
 
   /// The explicit grid of a template, an `auto-fill` or `auto-fit` repetition repeated as
-  /// many times as fit in `available`.
-  init(template: GridTrackList, available: Double?, gap: Double) {
+  /// many times as fit in `available`, and of the named areas' tracks on this axis.
+  ///
+  /// "The size of the explicit grid is determined by the larger of the number of rows/columns
+  /// defined by grid-template-areas and the number of rows/columns sized by
+  /// grid-template-rows/grid-template-columns. Any rows/columns defined by grid-template-areas
+  /// but not sized by grid-template-rows/grid-template-columns take their size from the
+  /// grid-auto-rows/grid-auto-columns properties." Each named area gives its first line the
+  /// name `<area>-start` and its last `<area>-end` (section 7.3.2).
+  init(
+    template: GridTrackList, areas: [String: Range<Int>], areaTracks: Int, available: Double?,
+    gap: Double
+  ) {
     let repetitions = template.autoRepetitions(available: available, gap: gap)
     sizes = template.sizes(autoRepetitions: repetitions)
-    lineNames = template.lineNames(autoRepetitions: repetitions)
+    var names = template.lineNames(autoRepetitions: repetitions)
+    if names.count <= areaTracks {
+      names += Array(repeating: [], count: areaTracks + 1 - names.count)
+    }
+    for (name, tracks) in areas.sorted(by: { $0.key < $1.key }) {
+      names[tracks.lowerBound].append(name + "-start")
+      names[tracks.upperBound].append(name + "-end")
+    }
+    lineNames = names
+  }
+
+  /// The explicit columns of a grid container's style.
+  static func columns(of style: ComputedStyle, available: Double?, gap: Double) -> Self {
+    let areas = style.gridTemplateAreas
+    return Self(
+      template: style.gridTemplateColumns, areas: areas.namedAreas.mapValues(\.columns),
+      areaTracks: areas.rows.first?.count ?? 0, available: available, gap: gap)
+  }
+
+  /// The explicit rows of a grid container's style.
+  static func rows(of style: ComputedStyle, available: Double?, gap: Double) -> Self {
+    let areas = style.gridTemplateAreas
+    return Self(
+      template: style.gridTemplateRows, areas: areas.namedAreas.mapValues(\.rows),
+      areaTracks: areas.rows.count, available: available, gap: gap)
+  }
+
+  /// The first line named for an area's edge: `<name>-start` or `<name>-end`.
+  func areaEdge(_ name: String, isStart: Bool) -> Int? {
+    lines(named: name + (isStart ? "-start" : "-end")).first
   }
 
   /// The line a line number names, counted from 0: a positive number from the start, a

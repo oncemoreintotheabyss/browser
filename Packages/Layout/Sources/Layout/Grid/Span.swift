@@ -23,7 +23,7 @@ struct Span {
 
   /// From two placement properties and the explicit grid on the axis.
   init(start: GridLine, end: GridLine, axis: ExplicitGridAxis) {
-    switch (Side(start, axis: axis), Side(end, axis: axis)) {
+    switch (Side(start, isStart: true, axis: axis), Side(end, isStart: false, axis: axis)) {
     case (.line(let first), .line(let last)):
       let (low, high) = (max(0, first), max(0, last))
       range = low == high ? low..<(low + 1) : min(low, high)..<max(low, high)
@@ -61,12 +61,15 @@ struct Span {
     /// A span of `count` tracks, or to the `count`th line named `name`.
     case span(Int, name: String?)
 
-    init(_ line: GridLine, axis: ExplicitGridAxis) {
+    /// A name alone is the area's edge, `<name>-start` for a start and `<name>-end` for an
+    /// end, when a line has that name, and the first line named `name` otherwise.
+    init(_ line: GridLine, isStart: Bool, axis: ExplicitGridAxis) {
       switch line {
       case .auto: self = .auto
       case .line(let number): self = .line(axis.line(number))
       case .named(let name, let number?): self = .line(axis.line(number, named: name))
-      case .named(let name, nil): self = .line(axis.line(1, named: name))
+      case .named(let name, nil):
+        self = .line(axis.areaEdge(name, isStart: isStart) ?? axis.line(1, named: name))
       case .span(let count): self = .span(count, name: nil)
       case .namedSpan(let name, let count): self = .span(count, name: name)
       }

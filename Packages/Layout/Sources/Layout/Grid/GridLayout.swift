@@ -23,10 +23,9 @@ struct GridLayout {
     let items = Self.items(of: container)
     let columnGap = Self.gap(style.columnGap, basis: inside.width)
     let rowGap = Self.gap(style.rowGap, basis: inside.height)
-    let explicitColumns = ExplicitGridAxis(
-      template: style.gridTemplateColumns, available: inside.width, gap: columnGap)
-    let explicitRows = ExplicitGridAxis(
-      template: style.gridTemplateRows, available: inside.height, gap: rowGap)
+    let explicitColumns = ExplicitGridAxis.columns(
+      of: style, available: inside.width, gap: columnGap)
+    let explicitRows = ExplicitGridAxis.rows(of: style, available: inside.height, gap: rowGap)
     let templateColumns = explicitColumns.sizes
     let templateRows = explicitRows.sizes
     let placement = GridPlacement(

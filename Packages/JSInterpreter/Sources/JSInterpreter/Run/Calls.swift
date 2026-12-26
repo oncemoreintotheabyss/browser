@@ -33,6 +33,8 @@ extension JSRuntime {
       let call = HostCall(
         callee: callee, this: heap[register: base + 1], argumentsBase: base + 2,
         argumentCount: count, newTarget: .undefined, data: host.data)
+      // Saved for the stack trace of an error the host function makes.
+      frames[frames.count - 1].next = state.next
       heap[register: returnRegister] = try callHost(host, call)
     case .bound:
       let arguments = (0..<count).map { heap[register: base + 2 + $0] }

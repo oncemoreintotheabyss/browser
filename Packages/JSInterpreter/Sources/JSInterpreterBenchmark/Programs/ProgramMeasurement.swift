@@ -48,7 +48,7 @@ struct ProgramMeasurement {
           run()
           """,
         expected: ""),
-    ] + methodPrograms(calls: calls) + [
+    ] + methodPrograms(calls: calls) + getterPrograms(calls: calls) + [
       Program(
         title: "loop at the top level of a script", unit: "iteration", count: loops,
         source: "let s = 0; for (let i = 0; i < \(loops); i++) { s = (s + i * 3) % 1000003 } s",
@@ -82,6 +82,36 @@ struct ProgramMeasurement {
             for (let i = 0; i < \(calls); i++) {
               list.push(i); if (list.length === 1000) { s += list.length; list = [] }
             }
+            return s
+          }
+          run()
+          """,
+        expected: ""),
+    ]
+  }
+
+  /// Reads of accessors found on a prototype, as every DOM attribute is: a
+  /// class's getter, and a built-in's.
+  static func getterPrograms(calls: Int) -> [Program] {
+    [
+      Program(
+        title: "getter on a class prototype", unit: "read", count: calls,
+        source: """
+          class Box { constructor() { this.v = 3 } get size() { return this.v } }
+          function run() {
+            const box = new Box(); let s = 0
+            for (let i = 0; i < \(calls); i++) s = (s + box.size) % 1000003
+            return s
+          }
+          run()
+          """,
+        expected: ""),
+      Program(
+        title: "Map size", unit: "read", count: calls,
+        source: """
+          function run() {
+            const map = new Map([[1, 1], [2, 2]]); let s = 0
+            for (let i = 0; i < \(calls); i++) s = (s + map.size) % 1000003
             return s
           }
           run()

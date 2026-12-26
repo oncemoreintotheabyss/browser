@@ -1,7 +1,0 @@
-callexpression-as-for-in-lhs.js sloppy
-callexpression-as-for-of-lhs.js sloppy
-callexpression-in-compound-assignment.js sloppy
-callexpression-in-postfix-update.js sloppy
-callexpression-in-prefix-update.js sloppy
-callexpression.js sloppy
-cover-callexpression-and-asyncarrowhead.js sloppy

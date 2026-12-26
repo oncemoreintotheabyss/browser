@@ -13,6 +13,10 @@ enum AssignmentTarget {
   case superProperty(base: Register, key: Register)
   /// `object.#name`, with the Private Name in a register.
   case privateMember(object: Register, name: Register)
+  /// A call in sloppy mode, which has already been made and thrown its
+  /// ReferenceError: nothing after it runs, so reading and writing it
+  /// emit nothing.
+  case call
 }
 
 /// Assignments and updates (13.15.2, 13.4).
@@ -41,8 +45,24 @@ extension FunctionCompiler {
       let key = allocate()
       try compileExpression(property, into: key)
       return .indexed(object: base, key: key)
+    case .callExpression:
+      try compileCallTarget(node)
+      return .call
     default: throw error("Invalid assignment target", at: node)
     }
+  }
+
+  /// A call as an assignment target, which the parser accepts only in
+  /// sloppy mode: the call is made, and then the assignment throws a
+  /// ReferenceError, before anything on its right is evaluated.
+  ///
+  /// ECMA-262 section 13.15.2 and the web-compat AssignmentTargetType:
+  /// <https://tc39.es/ecma262/#sec-assignment-operators-runtime-semantics-evaluation>
+  private mutating func compileCallTarget(_ node: JSNodeID) throws(JSCompileError) {
+    let result = allocate()
+    try compileCall(node, into: result)
+    let message = constant(.string(Array("Invalid left-hand side in assignment".utf16)))
+    emit(.throwReferenceError(message))
   }
 
   /// Reads a target that is written next. A computed key is converted once,
@@ -63,6 +83,7 @@ extension FunctionCompiler {
       emit(.toReferenceKey(key, key, base))
       emit(.getSuperProperty(destination, base, key))
     case .privateMember(let object, let name): emit(.getPrivate(destination, object, name))
+    case .call: break
     }
   }
 
@@ -77,6 +98,7 @@ extension FunctionCompiler {
     case .indexed(let object, let key): emit(.setIndexed(object, key, value))
     case .superProperty(let base, let key): emit(.setSuperProperty(base, key, value))
     case .privateMember(let object, let name): emit(.setPrivate(object, name, value))
+    case .call: break
     }
   }
 

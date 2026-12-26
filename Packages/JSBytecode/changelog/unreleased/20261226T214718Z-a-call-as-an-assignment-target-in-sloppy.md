@@ -1,0 +1,1 @@
+- A call as an assignment target in sloppy mode (f() = 1, f()++, for (f() in o)) now makes the call and throws a ReferenceError when it runs, instead of failing to compile.

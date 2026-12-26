@@ -11,7 +11,9 @@ extension FunctionCompiler {
     switch tree[pattern].kind {
     case .identifier: try assignIdentifier(pattern, from: value, mode: mode)
     case .parenthesizedExpression(let inner): try bindPattern(inner, from: value, mode: mode)
-    case .memberExpression:
+    // A call only as the head of a sloppy `for-in` or `for-of`, which the
+    // parser accepts there and the target throws for.
+    case .callExpression, .memberExpression:
       let mark = nextRegister
       let target = try evaluateTarget(pattern)
       try writeTarget(target, from: value, mode: mode)

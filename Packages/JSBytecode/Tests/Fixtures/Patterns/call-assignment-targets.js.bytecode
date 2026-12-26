@@ -1,0 +1,77 @@
+script "" [usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 createClosure(r4, f1, r2)
+  6 defineGlobalFunction(n1, r4)
+  7 createClosure(r4, f2, r2)
+  8 defineGlobalFunction(n2, r4)
+  9 createClosure(r4, f3, r2)
+  10 defineGlobalFunction(n3, r4)
+  11 return(r3)
+  n0 = assign
+  n1 = compound
+  n2 = update
+  n3 = forIn
+  global function n0 n1 n2 n3
+  f0:
+    normal "assign" [constructor] length 0 parameters 0 registers 8
+      0 nop
+      1 getGlobal(r6, n0)
+      2 loadUndefined(r7)
+      3 call(r5, r6, 0)
+      4 throwReferenceError(c0)
+      5 getGlobal(r6, n1)
+      6 loadUndefined(r7)
+      7 call(r4, r6, 0)
+      8 loadUndefined(r3)
+      9 return(r3)
+      c0 = "Invalid left-hand side in assignment"
+      n0 = f
+      n1 = g
+  f1:
+    normal "compound" [constructor] length 0 parameters 0 registers 9
+      0 nop
+      1 getGlobal(r6, n0)
+      2 loadUndefined(r7)
+      3 call(r5, r6, 0)
+      4 throwReferenceError(c0)
+      5 getGlobal(r7, n1)
+      6 loadUndefined(r8)
+      7 call(r6, r7, 0)
+      8 add(r4, r4, r6)
+      9 loadUndefined(r3)
+      10 return(r3)
+      c0 = "Invalid left-hand side in assignment"
+      n0 = f
+      n1 = g
+  f2:
+    normal "update" [constructor] length 0 parameters 0 registers 8
+      0 nop
+      1 getGlobal(r6, n0)
+      2 loadUndefined(r7)
+      3 call(r5, r6, 0)
+      4 throwReferenceError(c0)
+      5 toNumeric(r6, r6)
+      6 increment(r7, r6)
+      7 move(r4, r6)
+      8 loadUndefined(r3)
+      9 return(r3)
+      c0 = "Invalid left-hand side in assignment"
+      n0 = f
+  f3:
+    normal "forIn" [constructor] length 1 parameters 1 registers 12
+      0 nop
+      1 forInPrepare(r5, r2)
+      2 forInNext(r8, r5, @8)
+      3 getGlobal(r10, n0)
+      4 loadUndefined(r11)
+      5 call(r9, r10, 0)
+      6 throwReferenceError(c0)
+      7 jump(@2)
+      8 loadUndefined(r4)
+      9 return(r4)
+      c0 = "Invalid left-hand side in assignment"
+      n0 = f

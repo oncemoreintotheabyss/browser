@@ -26,8 +26,9 @@ final class PageWebSockets: WebSocketConnecting {
     if let url = WebURL(request.url) {
       let list = policies.list(of: document, in: tree)
       let cspRequest = CSPRequest(url: url, destination: .none)
-      let violations = list.reportViolations(for: cspRequest) + list.shouldBlock(cspRequest).violations
-      client.report(violations.map(Self.violation))
+      let reported = list.reportViolations(for: cspRequest)
+      let blocked = list.shouldBlock(cspRequest).violations
+      client.report((reported + blocked).map(Self.violation))
     }
     client.failed()
     client.closed(code: 1006, reason: "", wasClean: false)

@@ -115,6 +115,7 @@ final class DOMBindings {
     "NodeAttributeArguments",
     "DOMImplementation",
     "NodeIterator",
+    "TreeWalker",
     "Range",
     "DOMParser",
     "CSSStyleDeclaration",

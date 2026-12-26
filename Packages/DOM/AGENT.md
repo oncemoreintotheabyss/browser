@@ -25,6 +25,7 @@ Exposed to other packages:
 - `NodeKind`, `DocumentLanguage`, `DocumentMode`, `DocumentPosition`, `Attribute`, `DOMError`, `DOMChange`: plain values.
 - `AttributeNodeID`: a handle naming one `Attr` node, which is not a node of the tree (see "Attr nodes are a side table").
 - Ranges and selection, plain values: `BoundaryPoint`, `BoundaryPointPosition`, `StaticRange`, `TextPart`, `Selection`, `SelectionDirection`; on the tree, `index(of:)`, `length(of:)`, `position(of:relativeTo:)`, `precedes(_:_:)`, `isValid(_: StaticRange)`, `isContained(_:in:)`, `textParts(in:)`, and `string(of:)`.
+  A range's contents algorithms (#3288), for the bindings' `Range`: `cloneContents(of:)`, and `extractContents(of:)`, `deleteContents(of:)`, `insert(_:into:)`, and `surroundContents(of:with:)`, which take the range `inout` and set it as the standard sets a live range at their end (see "Ranges and selections are values").
 
 Consumed from other packages: Infra's code point classes, ASCII case, splitting on ASCII whitespace, and namespaces (`.htmlNamespace` and the rest), which callers import from Infra too.
 

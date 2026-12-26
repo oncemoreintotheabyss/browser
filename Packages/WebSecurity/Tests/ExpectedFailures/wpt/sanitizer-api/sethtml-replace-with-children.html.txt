@@ -1,0 +1,5 @@
+(harness)
+setHTML: a declarative shadow root inside a replaced element is not attached
+setHTML: children of a replaced element get the target's node document
+setHTMLUnsafe: a declarative shadow root inside a replaced element is not attached
+setHTMLUnsafe: children of a replaced element get the target's node document

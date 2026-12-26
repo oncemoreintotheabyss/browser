@@ -1,0 +1,6 @@
+Non-string input: empty object.
+Non-string input: expression.
+Non-string input: number.
+Non-string input: octal number.
+Non-string input: undefined.
+wrapper

@@ -1,0 +1,6 @@
+setHTML() parses noscript as raw text when noscript is allowed
+setHTML() removes noscript with its raw text content by default
+setHTMLUnsafe() parses noscript as raw text (empty options)
+setHTMLUnsafe() parses noscript as raw text (empty sanitizer config)
+setHTMLUnsafe() parses noscript as raw text (no options)
+setHTMLUnsafe() parses noscript as raw text (sanitizer: undefined)

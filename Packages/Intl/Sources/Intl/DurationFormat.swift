@@ -11,7 +11,7 @@ public struct DurationFormat: Sendable {
   /// PartitionDurationFormatPattern ( durationFormat, duration ).
   ///
   /// ECMA-402: <https://tc39.es/ecma402/#sec-partitiondurationformatpattern>
-  public func parts(of duration: DurationRecord) -> [DurationFormatPart] {
+  public func parts(of duration: DurationFields) -> [DurationFormatPart] {
     var writer = DurationUnitWriter(options: options, duration: duration)
     var result: [[DurationFormatPart]] = []
     for unit in DurationUnit.allCases {

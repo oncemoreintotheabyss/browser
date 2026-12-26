@@ -1,8 +1,8 @@
 /// A duration to format: ECMA-402's Duration Record, each unit an integer,
-/// all of one sign.
+/// all of one sign. Named apart from the engine's Temporal Duration Record.
 ///
 /// ECMA-402: <https://tc39.es/ecma402/#sec-durationformat-records>
-public struct DurationRecord: Hashable, Sendable {
+public struct DurationFields: Hashable, Sendable {
   private let values: [DurationUnit: DecimalValue]
 
   /// A duration of the units given, the rest zero. A negative zero is

@@ -27,8 +27,8 @@ import Testing
       fractionalDigits: fractionalDigits)
   }
 
-  static func duration(_ values: [DurationUnit: String]) -> DurationRecord {
-    DurationRecord(values.mapValues { DecimalValue(parsing: $0)! })
+  static func duration(_ values: [DurationUnit: String]) -> DurationFields {
+    DurationFields(values.mapValues { DecimalValue(parsing: $0)! })
   }
 
   static func written(

@@ -2,11 +2,11 @@
 /// shows the sign on the first unit written only.
 struct DurationUnitWriter {
   let options: DurationFormatOptions
-  let duration: DurationRecord
+  let duration: DurationFields
   /// Whether the next unit written still shows the duration's sign.
   private var signDisplayed = true
 
-  init(options: DurationFormatOptions, duration: DurationRecord) {
+  init(options: DurationFormatOptions, duration: DurationFields) {
     self.options = options
     self.duration = duration
   }

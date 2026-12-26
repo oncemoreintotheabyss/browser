@@ -42,3 +42,7 @@ Some test pages expect otherwise, and ours is kept:
 Many news sites put the first line or two in a header of their own, with the title.
 A paragraph or lower heading between the title and the article belongs to it, unless it holds the date.
 A short one that is also the excerpt stays out; most of the test pages that have one expect that.
+
+A `figure` with a picture or video there belongs to the article too, with its caption: it is often the main picture.
+Three test pages that passed the words-only check expect no caption there and now fail it, and one more passes.
+The owner chose the pictures over the count (#3240): the pages are a measure, not a specification.

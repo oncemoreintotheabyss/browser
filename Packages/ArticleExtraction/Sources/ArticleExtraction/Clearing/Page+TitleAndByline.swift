@@ -20,7 +20,7 @@ extension Page {
     return ArticleOpening(
       dom: tree.dom, text: RunningText(of: body, in: tree.dom), title: articleTitle(metadata.title),
       excerpt: metadata.excerpt
-    ).paragraphs(before: parts, in: body)
+    ).elements(before: parts, in: body)
   }
 
   /// Takes the article's title out of its text when it starts with it.

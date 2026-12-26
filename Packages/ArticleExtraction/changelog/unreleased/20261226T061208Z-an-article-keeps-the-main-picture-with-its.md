@@ -1,0 +1,1 @@
+- An article keeps the main picture, with its caption, that stands between its title and its text.

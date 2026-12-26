@@ -22,7 +22,8 @@ extension TestharnessPage {
         engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
         computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
         forms: PageForms(), mimeTypes: PageMIMETypes(), encodings: PageEncodings(),
-        base64: PageBase64(), images: PageImages(), referrerPolicy: fetcher.headerReferrerPolicy,
+        base64: PageBase64(), images: PageImages(), baseURLs: PageBaseURLs(),
+        referrerPolicy: fetcher.headerReferrerPolicy,
         fetcher: fetcher)
       if alone { await slots.giveAll() } else { await slots.give() }
       return results

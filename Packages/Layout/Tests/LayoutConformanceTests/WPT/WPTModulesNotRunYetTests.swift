@@ -10,7 +10,8 @@ import WPTSubtests
 /// Not here: the `parsing` folders Style reports (`styleFolders`);
 /// `css/css-contain`, which Style's "wpt css-contain" row reports whole;
 /// `css/css-flexbox`, which `FlexboxConformanceTests` and `WPTNotRunYetTests` report; and
-/// `css/css-grid`, which `GridConformanceTests` reports whole; and
+/// `css/css-grid` and `css/css-sizing`, which `GridConformanceTests` and
+/// `SizingConformanceTests` report whole; and
 /// `css/css-zoom`, whose one test is a crash test, which WPTSubtests does not count yet (#2935);
 /// and `css/css-gcpm` and `css/css-round-display`, whose files are all manual tests, which
 /// web-platform-tests' manifest does not count.
@@ -38,7 +39,6 @@ import WPTSubtests
     "css/css-rhythm": "css-rhythm-1",
     "css/css-ruby": "css-ruby-1",
     "css/css-shapes": "css-shapes-1",
-    "css/css-sizing": "css-sizing-3",
     "css/css-tables": "css-tables-3",
     "css/css-viewport": "css-viewport-1",
     "css/css-writing-modes": "css-writing-modes-4",
@@ -56,7 +56,6 @@ import WPTSubtests
     "css/css-logical/parsing/",
     "css/css-overflow/parsing/",
     "css/css-position/parsing/",
-    "css/css-sizing/parsing/",
     "css/css-writing-modes/parsing/",
   ]
 

@@ -2,16 +2,17 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 52,
   "name" : "wpt css-sizing",
   "package" : "Layout",
-  "passing" : 0,
+  "passing" : 24,
   "path" : "css/css-sizing",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: most are reftests, which need rendering" : 5009
+    "needs scripting" : 24,
+    "not run yet: reftests, scripted pages, and crash tests" : 4909
   },
-  "skipped" : 5009,
+  "skipped" : 4933,
   "spec" : "css-sizing-3",
   "standings" : {
     "tentative" : {
@@ -21,6 +22,6 @@
     }
   },
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 76,
   "upstreamTotal" : 5009
 }

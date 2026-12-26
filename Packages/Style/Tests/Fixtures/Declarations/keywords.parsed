@@ -145,7 +145,7 @@ content: normal
 content: "a" attr(title) open-quote close-quote no-open-quote no-close-quote
   content: "a" attr(title) open-quote close-quote no-open-quote no-close-quote
 content: "x" / "alt"
-  content: "x"
+  content: "x" / "alt"
 content: counter(item)
   content: counter(item, decimal)
 content: url(a.png)

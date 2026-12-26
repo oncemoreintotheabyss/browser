@@ -9,18 +9,23 @@ import StyleOutput
 /// `style` elements, at 800 by 600), each time a script reads a value, since a script may
 /// have changed the tree since the last read.
 ///
-/// Custom properties are not in `ComputedStyle`: they come from `StyledDocument`, and read as
-/// empty on a pseudo-element.
+/// Custom properties, `color-scheme`, and `content` are not in `ComputedStyle`: they come from
+/// `StyledDocument`, and read as empty on a pseudo-element.
 struct PageComputedStyle: ComputedStyleReading {
   func propertyValue(
     _ property: String, of element: NodeID, pseudoElement: String?, in tree: DocumentTree
   ) -> String {
-    if property.hasPrefix("--") {
+    let isOwnProperty = property == "color-scheme" || property == "content"
+    if property.hasPrefix("--") || isOwnProperty {
       guard pseudoElement == nil else { return "" }
       let styled = StyleResolver.styleDocument(
         tree.dom, document: tree.dom.nodeDocument(of: element),
         environment: MediaEnvironment(width: 800, height: 600))
-      return styled.customPropertyValue(property, of: element) ?? ""
+      let value =
+        isOwnProperty
+        ? styled.ownPropertyValue(property, of: element)
+        : styled.customPropertyValue(property, of: element)
+      return value ?? ""
     }
     let name = StyleProperty(rawValue: property)
     // Styling the page is slow: only for a property there is a value of.

@@ -92,7 +92,7 @@ extension StyledTreeBuilder {
     switch (computed.content, computed.style.listStyleType) {
     case (.none, _), (.normal, .none):
       return
-    case (.items(let items), _):
+    case (.items(let items, _), _):
       text = generatedText(items, of: element, counters: &counters)
     case (.normal, .string(let string)):
       text = string

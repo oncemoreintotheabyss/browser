@@ -41,18 +41,37 @@ public struct StyledDocument: Sendable {
   /// have any.
   private let customProperties: [NodeID: [String: [CSSComponentValue]]]
 
+  /// Each element's computed `color-scheme` and `content`, for the elements
+  /// where either is not `normal`.
+  private let ownProperties: [NodeID: OwnPropertyValues]
+
   init(
     tree: StyledTree,
     nodes: [NodeID],
     styledNodes: [NodeID: StyledNodeID],
     customProperties: [NodeID: [String: [CSSComponentValue]]] = [:],
+    ownProperties: [NodeID: OwnPropertyValues] = [:],
     colorScheme: ColorScheme = .light
   ) {
     self.tree = tree
     self.nodes = nodes
     self.styledNodes = styledNodes
     self.customProperties = customProperties
+    self.ownProperties = ownProperties
     self.colorScheme = colorScheme
+  }
+
+  /// The computed value of a DOM element's `color-scheme` or `content`, the
+  /// properties `ComputedStyle` does not carry, serialized; nil for any
+  /// other name, or an element that is not styled.
+  public func ownPropertyValue(_ name: String, of element: NodeID) -> String? {
+    guard styledNodes[element] != nil else { return nil }
+    let values = ownProperties[element] ?? OwnPropertyValues()
+    switch name {
+    case "color-scheme": return OwnPropertySerialization.colorScheme(values.colorScheme)
+    case "content": return OwnPropertySerialization.content(values.content)
+    default: return nil
+    }
   }
 
   /// The computed value of a DOM element's custom property `name`

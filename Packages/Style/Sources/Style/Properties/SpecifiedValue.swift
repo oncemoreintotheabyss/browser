@@ -85,7 +85,9 @@ public enum SpecifiedValue: Sendable, Hashable {
 public enum GeneratedContent: Sendable, Hashable {
   case none
   case normal
-  case items([Item])
+  /// The list, and the alternative text after `/`, for speech: kept for
+  /// `getComputedStyle()`, not rendered.
+  case items([Item], alternativeText: [String])
 
   /// One part of the generated text.
   public enum Item: Sendable, Hashable {

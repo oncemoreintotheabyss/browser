@@ -1,0 +1,1 @@
+- getComputedStyle() reads color-scheme and content, through StyledDocument.ownPropertyValue(_:of:), and content keeps its alternative text.

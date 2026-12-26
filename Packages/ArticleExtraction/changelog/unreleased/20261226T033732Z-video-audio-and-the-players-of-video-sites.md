@@ -1,0 +1,1 @@
+- Video, audio, and the players of video sites stay, and other embeds are left out.

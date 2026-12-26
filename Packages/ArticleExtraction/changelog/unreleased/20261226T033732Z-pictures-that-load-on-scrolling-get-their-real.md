@@ -1,0 +1,1 @@
+- Pictures that load on scrolling get their real address, and icons, counters, and blank pictures are left out.

@@ -32,12 +32,6 @@ struct Page {
     nearestValue(of: "dir", at: node) { Article.Direction(rawValue: $0.asciiLowercased()) }
   }
 
-  /// `nodes` as HTML, in order; the body as what is in it.
-  func html(of nodes: [NodeID]) -> String {
-    nodes.map { $0 == body ? tree.serializeHTMLFragment(of: $0) : tree.serializeHTML(of: $0) }
-      .joined()
-  }
-
   private func nearestValue<Value>(
     of attribute: String, at node: NodeID, reading: (String) -> Value?
   ) -> Value? {

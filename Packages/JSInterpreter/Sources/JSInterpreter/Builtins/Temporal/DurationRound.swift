@@ -38,10 +38,10 @@ extension JSRuntime {
         zoned, to: target, settings: settings)
       let result = rounded.date.record.withTime(rounded.time, balancedFrom: max(largest, .hour))
       return .object(try runtime.makeDuration(result))
-    case .plain(let relativeTo):
-      let target = try runtime.target(of: record, relativeTo: relativeTo)
+    case .plain(let relativeTo, let calendar):
+      let target = try runtime.target(of: record, relativeTo: relativeTo, calendar: calendar)
       let rounded = try runtime.differenceWithRounding(
-        from: ISODateTime(date: relativeTo), to: target, settings: settings)
+        from: ISODateTime(date: relativeTo), to: target, settings: settings, calendar: calendar)
       let result = rounded.date.record.withTime(rounded.time, balancedFrom: largest)
       return .object(try runtime.makeDuration(result))
     case nil:

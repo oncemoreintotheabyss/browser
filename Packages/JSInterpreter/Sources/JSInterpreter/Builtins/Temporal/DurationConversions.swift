@@ -35,12 +35,14 @@ extension JSRuntime {
     var firstDays = Int128(one.days)
     var secondDays = Int128(two.days)
     if one.defaultLargestUnit < .day || two.defaultLargestUnit < .day {
-      guard case .plain(let relativeTo) = relativeTo else {
+      guard case .plain(let relativeTo, let calendar) = relativeTo else {
         throw runtime.makeError(
           .rangeError, "Comparing years, months, or weeks needs a relativeTo option")
       }
-      firstDays = try runtime.days(of: one.calendarDuration, relativeTo: relativeTo)
-      secondDays = try runtime.days(of: two.calendarDuration, relativeTo: relativeTo)
+      firstDays = try runtime.days(
+        of: one.calendarDuration, relativeTo: relativeTo, calendar: calendar)
+      secondDays = try runtime.days(
+        of: two.calendarDuration, relativeTo: relativeTo, calendar: calendar)
     }
     let first = one.timeNanoseconds + firstDays * TemporalUnit.day.nanoseconds
     let second = two.timeNanoseconds + secondDays * TemporalUnit.day.nanoseconds

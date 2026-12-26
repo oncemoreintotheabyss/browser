@@ -1,0 +1,18 @@
+{
+  "area" : "HTML",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 1,
+  "name" : "mozilla readability",
+  "package" : "ArticleExtraction",
+  "passing" : 7,
+  "path" : "test/test-pages/telegraph",
+  "revision" : "ab4027a8b37669745016869a37a504727992b2ba",
+  "skipReasons" : {
+    "not supported, as decided in decisions/no-guess-whether-a-page-has-an-article.md" : 1
+  },
+  "skipped" : 1,
+  "suite" : "readability",
+  "total" : 8,
+  "upstreamTotal" : 9
+}

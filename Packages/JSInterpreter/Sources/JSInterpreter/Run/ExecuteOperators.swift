@@ -113,6 +113,6 @@ extension JSRuntime {
   }
 
   func key(_ name: NameIndex, _ state: ExecutionState) -> PropertyKey {
-    state.names[Int(name.index)]
+    state.code.names[Int(name.index)]
   }
 }

@@ -25,7 +25,7 @@ extension JSRuntime {
       switch instruction {
       case .move(let destination, let source): set(destination, state, value(source, state))
       case .loadConstant(let destination, let index):
-        set(destination, state, state.constants[Int(index.index)])
+        set(destination, state, state.code.constants[Int(index.index)])
       case .loadInteger(let destination, let integer):
         set(destination, state, .number(Double(integer)))
       case .loadUndefined(let destination): set(destination, state, .undefined)

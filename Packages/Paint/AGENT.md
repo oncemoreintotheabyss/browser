@@ -50,7 +50,7 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
 - Borders: one `drawBorder` per box (or inline box piece) with widths from the fragment and colors (with `currentcolor` resolved) and line styles from the style.
   `none` and `hidden` are a width of 0.
   A border none of whose sides draws is left out.
-- Text: each text fragment shaped again in its parent element's font and drawn in its `color`, with its origin at the fragment's left edge and `baseline` below its top.
+- Text: each text fragment shaped again in its parent element's font and drawn in its `-webkit-text-fill-color` (Compat; `currentcolor` is its `color`, so a transparent fill shows a `background-clip: text` background through the glyphs), with its origin at the fragment's left edge and `baseline` below its top.
   Fragments of only spaces and tabs are skipped.
   Runs from fallback fonts follow each other by their advances.
   A fragment with an odd bidi level (`isRightToLeft`) is shaped right to left, so its logical-order text comes out in visual order with Arabic joined and mirrored characters mirrored (`GlyphRunShaping.glyphRuns(of:style:origin:color:direction:)`, whose default for shapers without a direction is left to right).

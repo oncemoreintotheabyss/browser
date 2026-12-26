@@ -1,0 +1,1 @@
+- Filled text with -webkit-text-fill-color.

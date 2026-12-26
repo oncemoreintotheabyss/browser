@@ -1,6 +1,7 @@
 // Constructing the entry list of a form, for `new FormData(form, submitter)`: the form's
 // submittable elements in tree order, read from their attributes, since this engine keeps no
-// control state of its own yet (no value or checkedness a script set apart from them). An image
+// control state of its own yet (no value or checkedness a script set apart from them), but for
+// the options' selectedness, which `Selectedness.js` keeps. An image
 // button submitter's coordinates are always 0.
 // https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-form-data-set
 (function (native, bindings) {

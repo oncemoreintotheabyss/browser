@@ -1,2 +1,1 @@
 Nested calcs should work with layout
-e.style['border'] = "calc(calc(10px)) solid pink" should set the property value

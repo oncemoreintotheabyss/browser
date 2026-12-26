@@ -1,1 +1,0 @@
-e.style['border'] = "green double thin" should set the property value

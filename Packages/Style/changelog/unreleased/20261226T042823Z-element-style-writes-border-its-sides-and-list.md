@@ -1,0 +1,1 @@
+- element.style writes border, its sides, and list-style into their longhands from their parts, and back.

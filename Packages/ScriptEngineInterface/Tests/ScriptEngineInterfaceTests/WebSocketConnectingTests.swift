@@ -20,7 +20,7 @@ final class EchoWebSockets: WebSocketConnecting {
           originalPolicy: "connect-src 'self'", isReportOnly: false)
       ])
       client.failed()
-      client.closed(code: nil, reason: "", wasClean: false)
+      client.closed(code: 1006, reason: "", wasClean: false)
     } else {
       client.connectionEstablished(protocol: request.protocols.first ?? "", extensions: "")
     }
@@ -63,8 +63,8 @@ private final class RecordingClient: WebSocketClient {
     heard.append("failed")
   }
 
-  func closed(code: Int?, reason: String, wasClean: Bool) {
-    heard.append("closed \(code ?? 0) \(reason) \(wasClean)")
+  func closed(code: Int, reason: String, wasClean: Bool) {
+    heard.append("closed \(code) \(reason) \(wasClean)")
   }
 
   func report(_ violations: [SecurityPolicyViolation]) {
@@ -96,6 +96,6 @@ private final class RecordingClient: WebSocketClient {
     _ = EchoWebSockets().connect(
       WebSocketRequest(url: "ws://blocked/"), document: document, in: tree.dom, client: client)
 
-    #expect(client.heard == ["violation connect-src", "failed", "closed 0  false"])
+    #expect(client.heard == ["violation connect-src", "failed", "closed 1006  false"])
   }
 }

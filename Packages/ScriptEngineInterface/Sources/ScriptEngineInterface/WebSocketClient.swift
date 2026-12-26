@@ -13,9 +13,9 @@ public protocol WebSocketClient: AnyObject {
   /// The connection is closed after, with `closed`.
   func failed()
 
-  /// The WebSocket connection is closed: its close code (nil when the close frame had none),
-  /// its reason, and whether the closing handshake completed.
-  func closed(code: Int?, reason: String, wasClean: Bool)
+  /// The WebSocket connection is closed: its close code (1005 when the close frame had none,
+  /// 1006 when no close frame came), its reason, and whether the closing handshake completed.
+  func closed(code: Int, reason: String, wasClean: Bool)
 
   /// Content Security Policy violations the connection's fetch found, which the engine
   /// reports at the document.

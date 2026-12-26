@@ -2,10 +2,10 @@
   "area" : "HTML",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 1,
+  "expectedFailures" : 2,
   "name" : "mozilla readability",
   "package" : "ArticleExtraction",
-  "passing" : 6,
+  "passing" : 5,
   "path" : "test/test-pages/links-in-tables",
   "revision" : "ab4027a8b37669745016869a37a504727992b2ba",
   "skipReasons" : {

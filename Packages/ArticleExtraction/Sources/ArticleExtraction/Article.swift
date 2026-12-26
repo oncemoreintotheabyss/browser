@@ -52,11 +52,17 @@ public struct Article: Hashable, Sendable {
     var page = Page(html: html, url: url)
     let metadata = PageMetadata(of: page)
     page.removeHiddenElements()
+    let markedAuthor = BylineFinder(page: page).firstMarkedAuthor
+    page.removeClutter()
     guard let body = page.body,
-      let parts = ArticleFinder(body: body, in: page.tree.dom).parts, let first = parts.first
+      var parts = ArticleFinder.parts(of: body, in: page.tree.dom), let first = parts.first
     else { return nil }
+    let byline = page.takeByline(of: parts, stated: metadata.byline) ?? markedAuthor
+    parts = page.opening(of: parts, metadata: metadata) + parts
+    page.removeRepeatedTitle(metadata.title, from: parts)
+    page.removeEmptyElements(in: parts)
     self.init(
-      byline: metadata.byline,
+      byline: byline,
       content: page.html(of: parts),
       direction: page.direction(of: first),
       excerpt: metadata.excerpt,

@@ -27,6 +27,12 @@ import Testing
     #expect(content.contains("id=\"rest\""))
   }
 
+  @Test func findsAPoemByItsShortLines() throws {
+    let content = try #require(try FixturePage("Finding/poem").article?.content)
+    #expect(content.ranges(of: "nobody heard it").count == 16)
+    #expect(!content.contains("All the poems"))
+  }
+
   @Test func countsIdeographsAsMoreThanLetters() throws {
     let article = try #require(try FixturePage("Finding/japanese").article)
     #expect(article.content.contains("町長"))

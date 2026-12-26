@@ -8,21 +8,22 @@ struct ArticleFinder {
   private let dom: DOMTree
   private let text: RunningText
 
-  init(body: NodeID, in dom: DOMTree) {
+  init(body: NodeID, in dom: DOMTree, sentenceLength: Int = TextMeasure.sentenceLength) {
     self.body = body
     self.dom = dom
-    text = RunningText(of: body, in: dom)
+    text = RunningText(of: body, in: dom, sentenceLength: sentenceLength)
   }
 
-  /// The article's parts in order: one element, and the neighbours that belong with it. Nil
-  /// when the page has too little running text to be an article.
-  var parts: [NodeID]? {
-    let part = narrowed(from: landmark ?? body)
-    let measure = text[part]
-    guard measure.longestRun >= Self.paragraphLength, measure.running >= Self.articleLength else {
-      return nil
-    }
-    return part == body ? [body] : withNeighbors(part)
+  /// The parts of the article in `body`, in order: one element, and the neighbors that belong
+  /// with it. Nil when there is too little running text for an article.
+  static func parts(of body: NodeID, in dom: DOMTree) -> [NodeID]? {
+    let finder = ArticleFinder(body: body, in: dom)
+    let part = finder.narrowed(from: finder.landmark ?? body)
+    if finder.text[part].isArticle { return finder.withNeighbors(part) }
+
+    let lines = ArticleFinder(body: body, in: dom, sentenceLength: TextMeasure.lineLength)
+    let partOfLines = lines.narrowed(from: lines.landmark ?? body)
+    return lines.text[partOfLines].isArticleInShortLines ? lines.withNeighbors(partOfLines) : nil
   }
 
   /// The page's `article`, or else its `main`, when it has one clear choice.
@@ -38,7 +39,7 @@ struct ArticleFinder {
     while let node = next {
       let isMatch =
         text.isCounted(node)
-        && (dom.localName(of: node) == element || dom.hasRole(in: [role], node))
+        && (dom.isElement(node, namedOneOf: [element]) || dom.hasRole(in: [role], node))
       if isMatch { outermost.append(node) }
       next =
         isMatch
@@ -56,7 +57,7 @@ struct ArticleFinder {
   /// The smallest part of `start` that still holds nearly all its running text.
   private func narrowed(from start: NodeID) -> NodeID {
     var part = start
-    while let child = childWithMostText(of: part), !isText(child),
+    while let child = childWithMostText(of: part), !dom.isTextElement(child),
       Double(text[child].running) >= Self.nearlyAll * Double(text[part].running)
     {
       part = child
@@ -75,13 +76,14 @@ struct ArticleFinder {
   /// paragraph or an element of the same kind, and is mostly running text. The heading right
   /// before such a sibling comes along.
   private func withNeighbors(_ part: NodeID) -> [NodeID] {
-    guard let parent = dom.parent(of: part) else { return [part] }
+    guard part != body, let parent = dom.parent(of: part) else { return [part] }
     let siblings = dom.children(of: parent).filter { dom.kind(of: $0) == .element }
     let isWithText = siblings.map { carriesOn(part, in: $0) }
     return siblings.indices.filter { index in
       if siblings[index] == part || isWithText[index] { return true }
       let next = index + 1
-      return isHeading(siblings[index]) && next < siblings.count && isWithText[next]
+      return (dom.headingLevel(of: siblings[index]) ?? 1) > 1 && next < siblings.count
+        && isWithText[next]
     }
     .map { siblings[$0] }
   }
@@ -97,25 +99,6 @@ struct ArticleFinder {
       && dom.attribute("class", of: sibling)?.nonEmptyText == kind
   }
 
-  private func isHeading(_ node: NodeID) -> Bool {
-    dom.localName(of: node).map(["h2", "h3", "h4", "h5", "h6"].contains) ?? false
-  }
-
-  /// Whether `node` is itself a piece of text, such as a paragraph or a list, and not a part
-  /// of the page that holds some.
-  private func isText(_ node: NodeID) -> Bool {
-    dom.localName(of: node).map(Self.textElements.contains) ?? false
-  }
-
-  /// The running text a page needs to have an article: two or three sentences.
-  private static let articleLength = 300
   /// The share of the running text that a smaller part has to hold to be taken instead.
   private static let nearlyAll = 0.85
-  /// The length of paragraph that every article has at least one of, and few home pages do.
-  private static let paragraphLength = 140
-
-  private static let textElements: Set<String> = [
-    "blockquote", "dd", "dl", "dt", "figure", "h1", "h2", "h3", "h4", "h5", "h6", "li", "ol",
-    "p", "pre", "table", "tbody", "td", "th", "tr", "ul",
-  ]
 }

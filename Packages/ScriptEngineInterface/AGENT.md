@@ -50,6 +50,8 @@ Exposed, all plain data or `@MainActor` protocols:
 - `WebSocketConnecting`, which a `DocumentHost` optionally carries as `webSockets` (for the `WebSocket` class, #3280): the engine runs the constructor's steps and hands the page a `WebSocketRequest` (the `ws:` or `wss:` URL, the subprotocols, and the client), with the document whose Content Security Policy the connection's fetch is checked against, and a `WebSocketClient`; the page returns a `WebSocketConnection` to send a `WebSocketMessage` (text or binary) on and to close.
   The page tells the client when the connection is established, each message, a failure, the close (code, reason, and whether it was clean), and the `SecurityPolicyViolation`s its fetch found; the engine queues a task for each, so the page may call it at any time, even before `connect` returns.
   Without one, every connection fails.
+- `WindowGeometryReading`, which a `DocumentHost` optionally carries as `windowGeometry` (for the window's `innerWidth`, `scrollY`, `outerHeight`, `screenX`, `screen`, `devicePixelRatio`, and their kin, #3344): the `WindowGeometry` of a document's window as it is now, in CSS pixels: its `ViewportGeometry` (size with scrollbars, and scroll position), its `WindowFrame` on the screen, its `ScreenGeometry` (size, available size, color depth), and its device pixel ratio.
+  The engine asks on each read, so a resize or a scroll counts at once.
 
 Consumed: `DOMTree`, `NodeID`, `DOMError`, and `ElementSelector` from `DOM`; `DocumentTree` from `DocumentParser`; `HTMLSanitizerConfiguration` from `HTMLParser`.
 

@@ -1,0 +1,1 @@
+- Followed a hyperlink with its referrerpolicy and its noreferrer, noopener, and opener link types, which a and area's relList now supports.

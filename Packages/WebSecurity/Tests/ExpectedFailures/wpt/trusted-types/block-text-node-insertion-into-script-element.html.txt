@@ -1,5 +1,4 @@
 (harness)
-Prep for subsequent tests: Create default policy.
 Regression test: Bypass via appendChild into live script element.
 Regression test: Bypass via appendChild into off-document script element.
 Regression test: Bypass via insertAdjacentText, initial comment.

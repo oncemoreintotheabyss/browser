@@ -1,4 +1,3 @@
-(harness)
 cross-origin script
 same-document script
 same-origin script

@@ -1,5 +1,3 @@
-(harness)
-Prep for subsequent tests: Create default policy.
 Regression test: Bypass via appendChild into live script element. svg:script
 Regression test: Bypass via appendChild into off-document script element. svg:script
 Regression test: Bypass via insertAdjacentText, textContent. svg:script

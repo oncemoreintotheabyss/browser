@@ -1,6 +1,0 @@
-(harness)
-Trusted Type violation report-only: assign string to html
-Trusted Type violation report-only: assign string to script content
-Trusted Type violation report-only: assign string to script url
-Trusted Type violation report-only: assign string to script.src
-Trusted Type violation report: check report contents

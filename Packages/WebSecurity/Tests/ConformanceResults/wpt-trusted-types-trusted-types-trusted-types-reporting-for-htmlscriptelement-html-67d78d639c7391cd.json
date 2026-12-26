@@ -1,11 +1,11 @@
 {
   "area" : "Networking",
   "errata" : 0,
-  "errors" : 9,
-  "expectedFailures" : 9,
+  "errors" : 0,
+  "expectedFailures" : 1,
   "name" : "wpt trusted-types",
   "package" : "WebSecurity",
-  "passing" : 0,
+  "passing" : 7,
   "path" : "trusted-types/trusted-types-reporting-for-HTMLScriptElement.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
@@ -14,6 +14,6 @@
   "skipped" : 0,
   "spec" : "trusted-types",
   "suite" : "wpt",
-  "total" : 9,
-  "upstreamTotal" : 9
+  "total" : 8,
+  "upstreamTotal" : 8
 }

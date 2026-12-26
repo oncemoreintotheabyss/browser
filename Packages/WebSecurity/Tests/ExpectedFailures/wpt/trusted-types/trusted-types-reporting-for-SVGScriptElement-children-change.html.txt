@@ -1,3 +1,2 @@
-(harness)
 inline check violation report when the script text is changed by manipulating its children.
 sink mismatch violation report when the script text is changed by manipulating its children.

@@ -1,3 +1,0 @@
-(harness)
-Duplicate name policy creation throws.
-Non-allowed name policy creation throws.

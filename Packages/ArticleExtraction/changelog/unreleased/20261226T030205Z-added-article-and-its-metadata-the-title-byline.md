@@ -1,0 +1,1 @@
+- Added Article and its metadata: the title, byline, site name, published time, excerpt, language, and direction a page states.

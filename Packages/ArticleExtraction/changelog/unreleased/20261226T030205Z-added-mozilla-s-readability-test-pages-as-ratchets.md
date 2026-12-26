@@ -1,0 +1,1 @@
+- Added Mozilla's Readability test pages as ratchets: whole, and by the article's words alone.

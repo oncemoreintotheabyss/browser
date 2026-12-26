@@ -1,0 +1,7 @@
+[
+  {
+    "id": "readerable",
+    "supported": false,
+    "decision": "decisions/no-guess-whether-a-page-has-an-article.md"
+  }
+]

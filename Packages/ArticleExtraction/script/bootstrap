@@ -1,0 +1,7 @@
+#!/bin/sh
+# Fetch Mozilla's test pages. Only the pages: nobody working on this package
+# may open the source of Readability.js, so it is not even downloaded.
+set -e
+cd "$(dirname "$0")/.."
+
+../../script/fetch-suite --only-folders readability https://github.com/mozilla/readability ab4027a8b37669745016869a37a504727992b2ba test/test-pages

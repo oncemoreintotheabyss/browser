@@ -108,11 +108,13 @@ public enum ComponentSpecifiedSerialization {
     return values
   }
 
-  /// Each longhand's value as `SpecifiedValueSerialization` writes it once parsed.
+  /// Each longhand's value as `SpecifiedValueSerialization` writes it once parsed; nil when a
+  /// math function in it would lose its `calc()`.
   private static func parsedValues(
     of name: String, _ components: [CSSComponentValue]
   ) -> [String]? {
-    guard let definition = PropertyRegistry.definition(named: name),
+    guard !MathFunctionSerialization.holdsOneValueCalculation(components),
+      let definition = PropertyRegistry.definition(named: name),
       let parsed = DeclarationParser.parseValue(components, as: definition)
     else { return nil }
     let values = parsed.compactMap(SpecifiedValueSerialization.value(of:))

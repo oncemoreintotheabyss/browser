@@ -44,8 +44,9 @@ struct SpecifiedValueSerializationTests {
     #expect(serialized("flex-grow: INHERIT") == ["inherit"])
   }
 
-  @Test func calculationsHaveNoSerializationHere() {
-    #expect(serialized("flex-basis: calc(10px + 5%)") == [nil])
+  @Test func aSumOfUnitsIsACalcButOtherCalculationsHaveNoSerializationHere() {
+    #expect(serialized("flex-basis: calc(10px + 5%)") == ["calc(5% + 10px)"])
+    #expect(serialized("flex-basis: min(10px, 5%)") == [nil])
   }
 
   @Test func flexIsItsThreeLonghands() {

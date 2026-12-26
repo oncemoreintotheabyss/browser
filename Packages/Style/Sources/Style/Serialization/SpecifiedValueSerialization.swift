@@ -134,14 +134,18 @@ public enum SpecifiedValueSerialization {
     }
   }
 
-  /// A length in one unit, or a percentage alone; nil for a sum or a calculation, whose
-  /// `calc()` is not kept.
+  /// A length in one unit, or a percentage alone; a sum of them as `MathFunctionSerialization`
+  /// writes its `calc()`; nil for a calculation, which is not kept.
   static func length(_ length: SpecifiedLength) -> String? {
     guard length.calculations.isEmpty else { return nil }
     switch (length.terms.count, length.percentage) {
+    case (0, nil): return nil
     case (0, let percentage?): return number(percentage) + "%"
     case (1, nil): return number(length.terms[0].value) + length.terms[0].unit.rawValue
-    default: return nil
+    case (_, let percentage):
+      let units = length.terms.map { CalculationNode.length($0.value, $0.unit) }
+      return MathFunctionSerialization.specifiedValue(
+        ofSum: units + (percentage.map { [.percentage($0)] } ?? []))
     }
   }
 

@@ -19,6 +19,30 @@ public enum MathFunctionSerialization {
     return mathFunction(CalculationSimplification.simplify(parsed.node))
   }
 
+  /// Whether `values` hold, at any depth, a math function that simplifies to one value, such as
+  /// `calc(10px)`: its parsed value is that value alone, which is written without the `calc()`
+  /// CSSOM keeps.
+  static func holdsOneValueCalculation(_ values: [CSSComponentValue]) -> Bool {
+    values.contains { value in
+      guard case .function(let function) = value else { return false }
+      guard CalculationParser.isMathFunction(function.name) else {
+        return holdsOneValueCalculation(function.value)
+      }
+      let parsed =
+        CalculationParser(percentagesResolveAgainst: nil).parseFunction(function)
+        ?? CalculationParser(percentagesResolveAgainst: .length).parseFunction(function)
+      guard let parsed else { return false }
+      return CalculationSimplification.unit(of: CalculationSimplification.simplify(parsed.node))
+        != nil
+    }
+  }
+
+  /// A sum of terms, such as a length's units and percentage, simplified and serialized as a
+  /// `calc()`; nil when it holds a part this cannot write.
+  static func specifiedValue(ofSum terms: [CalculationNode]) -> String? {
+    mathFunction(CalculationSimplification.simplify(.sum(terms)))
+  }
+
   /// "Serialize a math function" whose tree is `root`.
   private static func mathFunction(_ root: CalculationNode) -> String? {
     if let unit = CalculationSimplification.unit(of: root),

@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 3,
+  "expectedFailures" : 0,
   "name" : "wpt css-grid",
   "package" : "Style",
-  "passing" : 25,
+  "passing" : 28,
   "path" : "css/css-grid/parsing/grid-template-shorthand.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

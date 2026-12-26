@@ -10,7 +10,7 @@ import WPTSubtests
 /// Not here: the `parsing` folders Style reports (`styleFolders`);
 /// `css/css-contain`, which Style's "wpt css-contain" row reports whole;
 /// `css/css-flexbox`, which `FlexboxConformanceTests` and `WPTNotRunYetTests` report; and
-/// `css/css-grid`, which `GridConformanceTests` and `GridNotRunYetTests` report; and
+/// `css/css-grid`, which `GridConformanceTests` reports whole; and
 /// `css/css-zoom`, whose one test is a crash test, which WPTSubtests does not count yet (#2935);
 /// and `css/css-gcpm` and `css/css-round-display`, whose files are all manual tests, which
 /// web-platform-tests' manifest does not count.

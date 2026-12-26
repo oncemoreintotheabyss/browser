@@ -157,13 +157,13 @@ The ratchet and its adapter are in the `LayoutConformanceTests` target, apart fr
 ConformanceRunner, DocumentParser, DOM, Images, JSLexer, Style, and WPTSubtests are dependencies of `LayoutConformanceTests` only.
 
 **web-platform-tests `css/css-grid` check-layout pages run the same way** (`GridConformanceTests`, expected failures in `Tests/ExpectedFailures/wpt/css/css-grid.txt`), reported as "wpt css-grid" with the spec `css-grid-2`.
-The rest of the directory is counted as not run yet (`GridNotRunYetTests`): each subfolder one record by `WPTDirectoryCases` less the check-layout pages, and each test file directly in `css/css-grid` a record of its own, since the ratchet's record has the directory's path.
+Its ratchet counts the rest of the directory in the same record (`countsTheRest`): every other test file's cases, by WPTSubtests' `WPTDirectoryCases`, skipped as not run yet.
 Reftests are among them, since RenderPage does not run this directory yet; when it does, they leave this count in the same change.
-Left out: `parsing`, which Style reports in its row of the same name.
+Left out (`foldersLeftOut`): `parsing`, which Style reports in its row of the same name.
 
 **The box, flow, and fragmentation modules' directories, and those of paged media, anchor positioning, shapes, exclusions, ruby, and rhythm, with `css/printing`, are counted as not run yet** (`WPTModulesNotRunYetTests`, #906, #907), one row per module named after its directory ("wpt css-display") with its spec's current level, each one record by WPTSubtests' `WPTDirectoryCases`: every reftest one skipped case, every testharness.js file its subtests.
 `script/bootstrap` fetches those directories whole.
-Left out: the `parsing` folders of `css/css-align`, `css/css-box`, `css/css-content`, `css/css-display`, `css/css-inline`, `css/css-lists`, `css/css-logical`, `css/css-overflow`, `css/css-position`, `css/css-sizing`, and `css/css-writing-modes`, which Style runs and reports in its rows of the same names, `css/css-contain` (Style's row), `css/css-grid` (`GridConformanceTests` and `GridNotRunYetTests`), and `css/css-zoom`, whose only test is a crash test that WPTSubtests does not count yet (#2935).
+Left out: the `parsing` folders of `css/css-align`, `css/css-box`, `css/css-content`, `css/css-display`, `css/css-inline`, `css/css-lists`, `css/css-logical`, `css/css-overflow`, `css/css-position`, `css/css-sizing`, and `css/css-writing-modes`, which Style runs and reports in its rows of the same names, `css/css-contain` (Style's row), `css/css-grid` (`GridConformanceTests`), and `css/css-zoom`, whose only test is a crash test that WPTSubtests does not count yet (#2935).
 When RenderPage's reftest ratchet starts running one of these directories, the files it runs leave this count in the same change.
 
 For everything else, until then:

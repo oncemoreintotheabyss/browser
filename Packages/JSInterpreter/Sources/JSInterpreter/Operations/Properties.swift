@@ -39,7 +39,8 @@ extension JSRuntime {
 
   /// `object.name`, through the instruction's inline cache: an own data
   /// property, one found on a prototype (`array.push`, a class's method),
-  /// or for a string, one of String.prototype's (`string.slice`).
+  /// a getter found on a prototype (`map.size`, a DOM attribute), or for a
+  /// string, one of String.prototype's data properties (`string.slice`).
   @inline(__always)
   mutating func getProperty(_ base: JSValue, _ name: NameIndex, _ state: ExecutionState)
     throws(JSThrow) -> JSValue
@@ -48,6 +49,9 @@ extension JSRuntime {
     if let cached = caches[cache] {
       if let object = base.object {
         if let value = heap.cachedValue(of: object, cached) { return value }
+        if cached.isAccessor, let getter = heap.cachedGetter(of: object, cached) {
+          return try callCachedGetter(getter, this: base)
+        }
       } else if base.isString, key(name, state) != keys.length,
         let value = heap.cachedValue(of: realms[state.realm].stringPrototype, cached)
       {
@@ -58,6 +62,7 @@ extension JSRuntime {
     if let object = base.object {
       caches[cache] =
         heap.cacheableProperty(object, key) ?? heap.cacheableInheritedProperty(object, key)
+        ?? heap.cacheableInheritedAccessor(object, key)
     } else if base.isString, key != keys.length {
       // A string's own properties are its length and indices; any other
       // name is String.prototype's or inherited by it.
@@ -66,6 +71,17 @@ extension JSRuntime {
         heap.cacheableProperty(prototype, key) ?? heap.cacheableInheritedProperty(prototype, key)
     }
     return try getValue(base, key)
+  }
+
+  /// Calls the getter a cached accessor handed back, as [[Get]] would: an
+  /// accessor without one gives undefined. Kept out of line, so a data
+  /// property's hit stays small where `getProperty` is inlined.
+  @inline(never)
+  mutating func callCachedGetter(_ getter: JSValue, this receiver: JSValue) throws(JSThrow)
+    -> JSValue
+  {
+    if getter.isUndefined { return .undefined }
+    return try callFunction(getter, this: receiver, arguments: [])
   }
 
   @inline(__always)

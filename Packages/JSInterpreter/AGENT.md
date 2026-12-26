@@ -179,6 +179,7 @@ Apple M6, Swift 6.4.4, best of 5, on a machine running other builds (#448):
 
 Before #448 the same machine took 508 ns per closure and 155 ns per call.
 `getProperty` caches a data property found on a prototype, and String.prototype's for a string (#3340): a method call on a class instance went from 113 to 95 ns and `array.push` from 264 to 246 ns, on a busy machine.
+It caches a getter found on a prototype too, and calls it (#3385): reading a class's getter went from 116 to 65 ns and `map.size` from 167 to 79 ns, since every miss had also asked the heap for an entry it could not give.
 Most of the difference was the heap's: global bindings were never cached, since the global object is in dictionary mode, and making a function defined `length` and `name` one property at a time.
 A call still spends its time in frame setup (growing and shrinking the register file, the frame array, loading the callee's code) and in reference counting of the code it loads.
 Making a closure still allocates a function object, and for a constructor its `prototype` object; the collector's sweep of the dead ones is the next cost.

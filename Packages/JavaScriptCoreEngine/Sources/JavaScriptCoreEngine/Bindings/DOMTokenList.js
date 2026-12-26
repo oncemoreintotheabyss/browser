@@ -109,12 +109,14 @@
       return true;
     }
 
-    // `class` has no supported tokens.
+    // An attribute with no supported tokens, as `class`, throws; with them, the token is
+    // compared ASCII case-insensitively.
     // https://dom.spec.whatwg.org/#concept-domtokenlist-validation
     supports(token) {
       needs(1, arguments.length, "supports");
-      state(this);
-      throw new TypeError("The attribute has no supported tokens");
+      const { supported } = state(this);
+      if (supported === undefined) throw new TypeError("The attribute has no supported tokens");
+      return supported.includes(String(token).toLowerCase());
     }
 
     get value() {
@@ -146,12 +148,13 @@
   const made = new WeakMap();
 
   // Defines a reflected [SameObject, PutForwards=value] DOMTokenList attribute `name` on
-  // `prototype`, over the content attribute `attribute`.
+  // `prototype`, over the content attribute `attribute`, with the lowercase `supported` tokens
+  // its `supports()` knows, or none.
   // https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#reflecting-content-attributes-in-idl-attributes
-  bindings.defineTokenList = function (prototype, name, attribute) {
+  bindings.defineTokenList = function (prototype, name, attribute, supported = undefined) {
     const get = function () {
       bindings.handle(this);
-      return bindings.tokenList(this, attribute);
+      return bindings.tokenList(this, attribute, supported);
     };
     Object.defineProperty(get, "name", { value: `get ${name}`, configurable: true });
     Object.defineProperty(prototype, name, {
@@ -159,7 +162,7 @@
     });
   };
 
-  bindings.tokenList = function (element, attribute) {
+  bindings.tokenList = function (element, attribute, supported = undefined) {
     let byAttribute = made.get(element);
     if (byAttribute === undefined) {
       byAttribute = new Map();
@@ -197,7 +200,7 @@
         return Reflect.defineProperty(target, name, descriptor);
       },
     });
-    lists.set(list, { element, attribute });
+    lists.set(list, { element, attribute, supported });
     byAttribute.set(attribute, list);
     return list;
   };

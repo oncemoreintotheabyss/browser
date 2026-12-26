@@ -44,7 +44,9 @@
   reflectString(HTMLAnchorElement.prototype, "target", "target");
   reflectString(HTMLAnchorElement.prototype, "download", "download");
   reflectString(HTMLAnchorElement.prototype, "rel", "rel");
-  bindings.defineTokenList(HTMLAnchorElement.prototype, "relList", "rel");
+  // Its supported tokens are the link types it processes: none of `noopener`, `noreferrer`,
+  // and `opener` yet.
+  bindings.defineTokenList(HTMLAnchorElement.prototype, "relList", "rel", []);
   reflectString(HTMLAnchorElement.prototype, "hreflang", "hreflang");
   reflectString(HTMLAnchorElement.prototype, "type", "type");
   reflectString(HTMLAnchorElement.prototype, "coords", "coords");

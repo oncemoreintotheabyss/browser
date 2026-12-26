@@ -1,8 +1,0 @@
-Property grid-column value '2 first / auto'
-Property grid-column value '2 first'
-Property grid-column value 'first / first'
-Property grid-column value 'first'
-Property grid-column value 'span 2 first / auto'
-Property grid-column value 'span 2 first'
-Property grid-column value 'span first / auto'
-Property grid-column value 'span first'

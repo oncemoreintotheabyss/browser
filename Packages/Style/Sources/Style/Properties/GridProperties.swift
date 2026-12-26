@@ -49,9 +49,12 @@ enum GridProperties {
     var isSpan = false
     var number: Int?
     var name: String?
+    // `span` comes before or after the number and the name, never between them.
+    var partsBeforeSpan = 0
     while !cursor.isAtEnd {
       if !isSpan, cursor.consumeKeyword("span") {
         isSpan = true
+        partsBeforeSpan = (number == nil ? 0 : 1) + (name == nil ? 0 : 1)
       } else if number == nil, let integer = cursor.consumeInteger() {
         number = integer
       } else if name == nil, let identifier = lineName(&cursor) {
@@ -62,7 +65,10 @@ enum GridProperties {
     }
     if isSpan {
       let count = number ?? 1
-      guard count >= 1, number != nil || name != nil else { return nil }
+      let parts = (number == nil ? 0 : 1) + (name == nil ? 0 : 1)
+      guard count >= 1, parts > 0, partsBeforeSpan == 0 || partsBeforeSpan == parts else {
+        return nil
+      }
       return .gridLine(name.map { .namedSpan($0, count: count) } ?? .span(count))
     }
     if let number {

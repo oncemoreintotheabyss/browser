@@ -1,7 +1,0 @@
-Property grid-row value '3 last / auto'
-Property grid-row value '3 last'
-Property grid-row value 'last / last'
-Property grid-row value 'span 2 first / auto'
-Property grid-row value 'span 2 first'
-Property grid-row value 'span first / auto'
-Property grid-row value 'span first'

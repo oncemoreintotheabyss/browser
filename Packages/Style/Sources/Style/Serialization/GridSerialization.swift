@@ -24,9 +24,8 @@ enum GridSerialization {
   }
 
   /// `grid-row`, `grid-column`, and `grid-area` from their longhands, in
-  /// the shortest form: an `auto` line at the end is left out (CSS Grid
-  /// Layout 2, section 8.4, where a line left out is `auto` when the one
-  /// it would copy is not a name).
+  /// the shortest form that reads back the same, as
+  /// `GridLineSpecifiedSerialization` writes it.
   static func shorthandValue(of name: String, in style: ComputedStyle) -> String? {
     switch name {
     case "grid-area":
@@ -38,9 +37,7 @@ enum GridSerialization {
   }
 
   private static func lines(_ lines: [GridLine]) -> String {
-    var lines = lines
-    while lines.count > 1, lines.last == .auto { lines.removeLast() }
-    return lines.map(line).joined(separator: " / ")
+    GridLineSpecifiedSerialization.shorthandValue(lines.map(line))
   }
 
   private static func tracks(_ tracks: [GridTrackSize]) -> String {

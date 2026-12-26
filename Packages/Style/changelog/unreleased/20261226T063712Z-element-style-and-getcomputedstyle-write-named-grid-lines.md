@@ -1,0 +1,1 @@
+- element.style and getComputedStyle() write named grid lines, number then name, and leave out a line that copies a lone name.

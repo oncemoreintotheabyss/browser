@@ -34,13 +34,23 @@ enum GridSerialization {
       lines([style.gridRowStart, style.gridColumnStart, style.gridRowEnd, style.gridColumnEnd])
     case "grid-column": lines([style.gridColumnStart, style.gridColumnEnd])
     case "grid-row": lines([style.gridRowStart, style.gridRowEnd])
-    case "grid-template":
-      GridTemplateSpecifiedSerialization.shorthandValue([
-        trackList(style.gridTemplateRows, in: style),
-        trackList(style.gridTemplateColumns, in: style), areas(style.gridTemplateAreas),
-      ])
+    case "grid":
+      GridShorthandSpecifiedSerialization.shorthandValue(
+        template(in: style) + [
+          tracks(style.gridAutoRows), tracks(style.gridAutoColumns),
+          value(of: .gridAutoFlow, in: style) ?? "row",
+        ])
+    case "grid-template": GridTemplateSpecifiedSerialization.shorthandValue(template(in: style))
     default: nil
     }
+  }
+
+  /// `grid-template-rows`, `grid-template-columns`, and `grid-template-areas`.
+  private static func template(in style: ComputedStyle) -> [String] {
+    [
+      trackList(style.gridTemplateRows, in: style),
+      trackList(style.gridTemplateColumns, in: style), areas(style.gridTemplateAreas),
+    ]
   }
 
   private static func lines(_ lines: [GridLine]) -> String {

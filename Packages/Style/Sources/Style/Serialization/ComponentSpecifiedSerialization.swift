@@ -31,6 +31,7 @@ public enum ComponentSpecifiedSerialization {
     switch name {
     case "background": return BackgroundSpecifiedShorthand.longhandValues(of: components)
     case "border-radius": return BorderRadiusSpecifiedSerialization.longhandValues(components)
+    case "grid": return grid(components)
     case "grid-template": return parsedValues(of: name, components)
     case "text-decoration": return TextDecorationSpecifiedSerialization.longhandValues(components)
     case "vertical-align": return VerticalAlignSpecifiedSerialization.longhandValues(of: components)
@@ -96,6 +97,15 @@ public enum ComponentSpecifiedSerialization {
   private static func parsedValue(of name: String, _ components: [CSSComponentValue]) -> String? {
     guard let values = parsedValues(of: name, components), values.count == 1 else { return nil }
     return values[0]
+  }
+
+  /// `grid`'s longhands, `grid-auto-flow` written as `gridAutoFlow(_:)` writes it.
+  private static func grid(_ components: [CSSComponentValue]) -> [String]? {
+    guard var values = parsedValues(of: "grid", components) else { return nil }
+    let flow = values[5]
+    values[5] = GridSerialization.autoFlow(
+      isColumn: flow.hasPrefix("column"), isDense: flow.hasSuffix("dense"))
+    return values
   }
 
   /// Each longhand's value as `SpecifiedValueSerialization` writes it once parsed.

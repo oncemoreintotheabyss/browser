@@ -19,13 +19,10 @@ enum GridTemplateShorthand {
     if cursor.remaining.count == 1, cursor.consumeKeyword("none") {
       return [.gridTrackList([]), .gridTrackList([]), .gridTemplateAreas(.none)]
     }
-    let parts = Array(cursor.remaining).split(omittingEmptySubsequences: false) {
-      $0.tokenKind == .delimiter("/")
-    }
-    while cursor.consume() != nil {}
+    let parts = slashSeparated(&cursor)
     guard parts.count <= 2 else { return nil }
-    var rows = ValueCursor(Array(parts[0]))
-    var columns = parts.count == 2 ? ValueCursor(Array(parts[1])) : nil
+    var rows = parts[0]
+    var columns = parts.count == 2 ? parts[1] : nil
     if var columns, let rowList = whole(&rows, GridTrackListGrammar.template),
       let columnList = whole(&columns, GridTrackListGrammar.template)
     {
@@ -82,8 +79,17 @@ enum GridTemplateShorthand {
     return (rows, strings)
   }
 
+  /// The rest of the cursor, consumed, as a cursor for each part between slashes.
+  static func slashSeparated(_ cursor: inout ValueCursor) -> [ValueCursor] {
+    let parts = Array(cursor.remaining).split(omittingEmptySubsequences: false) {
+      $0.tokenKind == .delimiter("/")
+    }
+    while cursor.consume() != nil {}
+    return parts.map { ValueCursor(Array($0)) }
+  }
+
   /// `parse` matched against the whole of the cursor.
-  private static func whole<Value>(
+  static func whole<Value>(
     _ cursor: inout ValueCursor, _ parse: (inout ValueCursor) -> Value?
   ) -> Value? {
     guard let value = parse(&cursor), cursor.isAtEnd else { return nil }

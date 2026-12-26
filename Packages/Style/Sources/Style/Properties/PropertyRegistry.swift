@@ -127,6 +127,7 @@ enum PropertyRegistry {
     "font-weight": FontProperties.fontWeight,
     "font-width": FontProperties.fontWidth,
     "gap": FlexShorthands.gap,
+    "grid": GridShorthand.definition,
     "grid-area": GridShorthands.gridArea,
     "grid-auto-columns": GridProperties.gridAutoColumns,
     "grid-auto-flow": GridProperties.gridAutoFlow,

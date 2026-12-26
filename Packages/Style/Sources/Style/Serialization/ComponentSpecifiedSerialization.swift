@@ -31,6 +31,7 @@ public enum ComponentSpecifiedSerialization {
     switch name {
     case "border-radius": return BorderRadiusSpecifiedSerialization.longhandValues(components)
     case "text-decoration": return TextDecorationSpecifiedSerialization.longhandValues(components)
+    case "vertical-align": return VerticalAlignSpecifiedSerialization.longhandValues(of: components)
     default: break
     }
     if let alignment = AlignmentSpecifiedSerialization.longhandValues(of: name, components) {
@@ -58,7 +59,6 @@ public enum ComponentSpecifiedSerialization {
       CounterSpecifiedSerialization.value(of: components, defaultValue: 0)
     case "object-position": BackgroundSpecifiedSerialization.value(of: name, components)
     case "text-decoration-line": TextDecorationSpecifiedSerialization.line(components)
-    case "vertical-align": VerticalAlignSpecifiedSerialization.value(of: components)
     default: nil
     }
   }

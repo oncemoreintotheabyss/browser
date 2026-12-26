@@ -5,6 +5,9 @@ import StyleOutput
 enum KeywordSerialization {
   static func value(of property: StyleProperty, in style: ComputedStyle) -> String {
     switch property {
+    case .alignmentBaseline: style.alignmentBaseline.rawValue
+    case .baselineShift: baselineShift(style.baselineShift)
+    case .baselineSource: style.baselineSource.rawValue
     case .boxSizing: style.boxSizing.rawValue
     case .clear: style.clear.rawValue
     case .contain: contain(style.contain)
@@ -14,6 +17,7 @@ enum KeywordSerialization {
     case .counterSet: counters(style.counterSet)
     case .direction: style.direction.rawValue
     case .display: style.display.keyword ?? "\(style.display)"
+    case .dominantBaseline: style.dominantBaseline.rawValue
     case .float: style.float.rawValue
     case .fontFamily: style.fontFamily.map(FontFamilySerialization.family).joined(separator: ", ")
     case .fontFeatureSettings: featureSettings(style.fontFeatureSettings)
@@ -42,7 +46,6 @@ enum KeywordSerialization {
     case .textUnderlineOffset: underlineOffset(style.textUnderlineOffset)
     case .textWrapMode: style.textWrapMode.rawValue
     case .textWrapStyle: style.textWrapStyle.rawValue
-    case .verticalAlign: verticalAlign(style.verticalAlign)
     case .visibility: style.visibility.rawValue
     case .whiteSpaceCollapse: style.whiteSpaceCollapse.rawValue
     case .whiteSpaceTrim: TextShorthandSerialization.whiteSpaceTrim(style.whiteSpaceTrim)
@@ -182,16 +185,13 @@ enum KeywordSerialization {
     }
   }
 
-  private static func verticalAlign(_ value: VerticalAlign) -> String {
+  private static func baselineShift(_ value: BaselineShift) -> String {
     switch value {
-    case .baseline: "baseline"
     case .bottom: "bottom"
-    case .length(let pixels): ComputedValueSerialization.pixels(pixels)
-    case .middle: "middle"
+    case .center: "center"
+    case .length(let length): ComputedValueSerialization.lengthPercentage(length)
     case .sub: "sub"
     case .super: "super"
-    case .textBottom: "text-bottom"
-    case .textTop: "text-top"
     case .top: "top"
     }
   }

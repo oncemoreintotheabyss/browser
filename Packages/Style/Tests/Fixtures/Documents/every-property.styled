@@ -16,6 +16,7 @@ html
     margin-top: 8px;
     div#every
       background-color: rgb(255, 0, 0);
+      baseline-shift: top;
       border-bottom-color: rgb(0, 0, 3);
       border-bottom-style: dotted;
       border-bottom-width: 3px;
@@ -66,7 +67,6 @@ html
       text-align: center;
       text-wrap-mode: nowrap;
       top: 4px;
-      vertical-align: top;
       visibility: hidden;
       white-space-collapse: preserve;
       width: calc(50% + 10px);

@@ -1,6 +1,7 @@
 import StyleOutput
 
-/// The text shorthands `white-space` and `text-wrap`, and the `word-wrap` alias of
+/// The text shorthands `white-space`, `text-wrap`, `text-decoration`, and `vertical-align`,
+/// and the `word-wrap` alias of
 /// `overflow-wrap`, from their longhands, as `getComputedStyle()` resolves them (CSSOM,
 /// section 9; CSS Text 4, sections 3 and 6).
 enum TextShorthandSerialization {
@@ -9,6 +10,7 @@ enum TextShorthandSerialization {
     switch name {
     case "text-decoration": textDecoration(style)
     case "text-wrap": textWrap(style.textWrapMode, style.textWrapStyle)
+    case "vertical-align": verticalAlign(style)
     case "white-space":
       whiteSpace(style.whiteSpaceCollapse, style.textWrapMode, style.whiteSpaceTrim)
     case "word-wrap": style.overflowWrap.rawValue
@@ -61,15 +63,29 @@ enum TextShorthandSerialization {
   /// `text-decoration`: its line, style, thickness, and color, each left out at its initial
   /// value (a color of `currentcolor`), as browsers write it; `none` when all are.
   private static func textDecoration(_ style: ComputedStyle) -> String {
-    let initial = ComputedStyle.initial
     let longhands: [StyleProperty] = [
       .textDecorationLine, .textDecorationStyle, .textDecorationThickness, .textDecorationColor,
     ]
+    return changedLonghands(longhands, in: style) ?? "none"
+  }
+
+  /// `vertical-align`: its baseline source, alignment, and shift, each left out at its initial
+  /// value, as browsers write it; `baseline` when all are.
+  private static func verticalAlign(_ style: ComputedStyle) -> String {
+    changedLonghands([.baselineSource, .alignmentBaseline, .baselineShift], in: style)
+      ?? "baseline"
+  }
+
+  /// The values of the longhands not at their initial values, or nil when all are.
+  private static func changedLonghands(_ longhands: [StyleProperty], in style: ComputedStyle)
+    -> String?
+  {
+    let initial = ComputedStyle.initial
     let parts = longhands.compactMap { longhand in
       let value = ComputedValueSerialization.value(of: longhand, in: style)
       return value == ComputedValueSerialization.value(of: longhand, in: initial) ? nil : value
     }
-    return parts.isEmpty ? "none" : parts.joined(separator: " ")
+    return parts.isEmpty ? nil : parts.joined(separator: " ")
   }
 
   private static func textWrap(_ mode: TextWrapMode, _ wrapStyle: TextWrapStyle) -> String {

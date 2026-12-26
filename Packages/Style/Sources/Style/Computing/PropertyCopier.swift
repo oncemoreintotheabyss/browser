@@ -22,6 +22,7 @@ enum PropertyCopier {
 
   /// One entry per property, in alphabetical order.
   private static let table: [StyleProperty: Copy] = [
+    .alignmentBaseline: copier(\.alignmentBaseline),
     .animationDelay: copier(\.animationDelay),
     .animationDuration: copier(\.animationDuration),
     .animationTimingFunction: copier(\.animationTimingFunction),
@@ -34,6 +35,8 @@ enum PropertyCopier {
     .backgroundPositionY: copier(\.backgroundPositionY),
     .backgroundRepeat: copier(\.backgroundRepeat),
     .backgroundSize: copier(\.backgroundSize),
+    .baselineShift: copier(\.baselineShift),
+    .baselineSource: copier(\.baselineSource),
     .borderBottomColor: copier(\.borderBottomColor),
     .borderBottomLeftRadius: copier(\.borderBottomLeftRadius),
     .borderBottomRightRadius: copier(\.borderBottomRightRadius),
@@ -63,6 +66,7 @@ enum PropertyCopier {
     .color: copier(\.color),
     .direction: copier(\.direction),
     .display: copier(\.display),
+    .dominantBaseline: copier(\.dominantBaseline),
     .float: copier(\.float),
     .fontFamily: copier(\.fontFamily),
     .fontFeatureSettings: copier(\.fontFeatureSettings),
@@ -121,7 +125,6 @@ enum PropertyCopier {
     .transitionDelay: copier(\.transitionDelay),
     .transitionDuration: copier(\.transitionDuration),
     .transitionTimingFunction: copier(\.transitionTimingFunction),
-    .verticalAlign: copier(\.verticalAlign),
     .visibility: copier(\.visibility),
     .whiteSpaceCollapse: copier(\.whiteSpaceCollapse),
     .whiteSpaceTrim: copier(\.whiteSpaceTrim),

@@ -43,7 +43,7 @@
                   }
                 ],
                 "font-size": 10,
-                "vertical-align": "super"
+                "baseline-shift": "super"
               },
               "children": [
                 {
@@ -79,7 +79,7 @@
                   }
                 ],
                 "font-size": 10,
-                "vertical-align": "sub"
+                "baseline-shift": "sub"
               },
               "children": [
                 {
@@ -115,7 +115,7 @@
                   }
                 ],
                 "font-size": 10,
-                "vertical-align": 5
+                "baseline-shift": 5
               },
               "children": [
                 {
@@ -151,7 +151,7 @@
                   }
                 ],
                 "font-size": 20,
-                "vertical-align": "text-top"
+                "alignment-baseline": "text-top"
               },
               "children": [
                 {
@@ -187,7 +187,7 @@
                   }
                 ],
                 "font-size": 20,
-                "vertical-align": "middle"
+                "alignment-baseline": "middle"
               },
               "children": [
                 {
@@ -223,7 +223,7 @@
                   }
                 ],
                 "font-size": 20,
-                "vertical-align": "bottom"
+                "baseline-shift": "bottom"
               },
               "children": [
                 {
@@ -259,7 +259,7 @@
                   }
                 ],
                 "font-size": 20,
-                "vertical-align": "text-bottom"
+                "alignment-baseline": "text-bottom"
               },
               "children": [
                 {
@@ -295,7 +295,7 @@
                   }
                 ],
                 "font-size": 20,
-                "vertical-align": "top"
+                "baseline-shift": "top"
               },
               "children": [
                 {
@@ -313,7 +313,7 @@
                   }
                 ],
                 "font-size": 10,
-                "vertical-align": -20
+                "baseline-shift": -20
               },
               "children": [
                 {

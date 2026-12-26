@@ -1,7 +1,7 @@
 import StyleOutput
 
 extension StyleComputer {
-  /// The keyword properties, `display`, `opacity`, `vertical-align`, and
+  /// The keyword properties, `display`, `opacity`, `baseline-shift`, and
   /// `z-index`: mostly "as specified".
   func computeKeyword(
     _ value: SpecifiedValue, for property: StyleProperty, in style: inout ComputedStyle
@@ -49,12 +49,9 @@ extension StyleComputer {
       style.update(\.animationTimingFunction, to: functions)
     case (.transitionTimingFunction, .easingFunctions(let functions)):
       style.update(\.transitionTimingFunction, to: functions)
-    case (.verticalAlign, .length(let length)):
-      // CSS 2, section 10.8.1: a percentage refers to the element's own
-      // line height; `StyleOutput` wants it as a length.
-      let lineHeight = Self.lineHeightPixels(style, metrics: metrics)
-      let pixels = lengths(of: style).lengthPercentage(length).resolved(against: lineHeight)
-      style.update(\.verticalAlign, to: .length(pixels: pixels))
+    case (.baselineShift, .length(let length)):
+      // A percentage of the element's own line height stays one; Layout resolves it.
+      style.update(\.baselineShift, to: .length(lengths(of: style).lengthPercentage(length)))
     case (.zIndex, .integer(let integer)):
       style.update(\.zIndex, to: .integer(integer))
     default:
@@ -66,6 +63,9 @@ extension StyleComputer {
     _ keyword: String, for property: StyleProperty, in style: inout ComputedStyle
   ) {
     switch property {
+    case .alignmentBaseline: set(\.alignmentBaseline, keyword, &style)
+    case .baselineShift: style.update(\.baselineShift, to: Self.baselineShift(keyword))
+    case .baselineSource: set(\.baselineSource, keyword, &style)
     case .borderBottomStyle: set(\.borderBottomStyle, keyword, &style)
     case .borderLeftStyle: set(\.borderLeftStyle, keyword, &style)
     case .borderRightStyle: set(\.borderRightStyle, keyword, &style)
@@ -75,6 +75,7 @@ extension StyleComputer {
     case .contain: style.update(\.contain, to: .none)
     case .contentVisibility: set(\.contentVisibility, keyword, &style)
     case .direction: set(\.direction, keyword, &style)
+    case .dominantBaseline: set(\.dominantBaseline, keyword, &style)
     case .float: set(\.float, keyword, &style)
     case .fontVariantCaps: set(\.fontVariantCaps, keyword, &style)
     case .fontVariantEastAsian: style.update(\.fontVariantEastAsian, to: .normal)
@@ -92,7 +93,6 @@ extension StyleComputer {
     case .textAlign: style.update(\.textAlign, to: textAlign(keyword))
     case .textWrapMode: set(\.textWrapMode, keyword, &style)
     case .textWrapStyle: set(\.textWrapStyle, keyword, &style)
-    case .verticalAlign: style.update(\.verticalAlign, to: Self.verticalAlign(keyword))
     case .visibility: set(\.visibility, keyword, &style)
     case .whiteSpaceCollapse: set(\.whiteSpaceCollapse, keyword, &style)
     case .whiteSpaceTrim: style.update(\.whiteSpaceTrim, to: .none)
@@ -127,16 +127,14 @@ extension StyleComputer {
     }
   }
 
-  private static func verticalAlign(_ keyword: String) -> VerticalAlign {
+  private static func baselineShift(_ keyword: String) -> BaselineShift {
     switch keyword {
     case "bottom": .bottom
-    case "middle": .middle
+    case "center": .center
     case "sub": .sub
     case "super": .super
-    case "text-bottom": .textBottom
-    case "text-top": .textTop
     case "top": .top
-    default: .baseline
+    default: .zero
     }
   }
 }

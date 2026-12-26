@@ -6,26 +6,14 @@
 /// One entry per line, in alphabetical order.
 enum PropertyRegistry {
   static func definition(named name: String) -> PropertyDefinition? {
-    definitions[name]
+    definitions[name] ?? legacyAliases[name]
   }
 
   private static let definitions: [String: PropertyDefinition] = [
-    // The Compatibility Standard's legacy name aliases, section 6.1.
-    "-webkit-align-content": FlexProperties.alignContent,
-    "-webkit-align-items": FlexProperties.alignItems,
-    "-webkit-align-self": FlexProperties.alignSelf,
-    "-webkit-flex": FlexShorthands.flex,
-    "-webkit-flex-basis": FlexProperties.flexBasis,
-    "-webkit-flex-direction": FlexProperties.flexDirection,
-    "-webkit-flex-flow": FlexShorthands.flexFlow,
-    "-webkit-flex-grow": FlexProperties.flexGrow,
-    "-webkit-flex-shrink": FlexProperties.flexShrink,
-    "-webkit-flex-wrap": FlexProperties.flexWrap,
-    "-webkit-justify-content": FlexProperties.justifyContent,
-    "-webkit-order": FlexProperties.order,
     "align-content": FlexProperties.alignContent,
     "align-items": FlexProperties.alignItems,
     "align-self": FlexProperties.alignSelf,
+    "alignment-baseline": VerticalAlignGrammar.alignmentBaseline,
     "animation-delay": TimingProperties.animationDelay,
     "animation-duration": TimingProperties.animationDuration,
     "animation-timing-function": TimingProperties.animationTimingFunction,
@@ -40,6 +28,8 @@ enum PropertyRegistry {
     "background-position-y": BackgroundProperties.backgroundPositionY,
     "background-repeat": BackgroundProperties.backgroundRepeat,
     "background-size": BackgroundProperties.backgroundSize,
+    "baseline-shift": VerticalAlignGrammar.baselineShift,
+    "baseline-source": VerticalAlignGrammar.baselineSource,
     "block-size": SizeProperties.blockSize,
     "border": BorderProperties.border,
     "border-block": BorderProperties.axis(.blockStart, .blockEnd),
@@ -112,6 +102,7 @@ enum PropertyRegistry {
     "counter-set": CounterProperties.counterSet,
     "direction": TextProperties.direction,
     "display": DisplayProperty.definition,
+    "dominant-baseline": VerticalAlignGrammar.dominantBaseline,
     "flex": FlexShorthands.flex,
     "flex-basis": FlexProperties.flexBasis,
     "flex-direction": FlexProperties.flexDirection,
@@ -244,7 +235,7 @@ enum PropertyRegistry {
     "transition-delay": TimingProperties.transitionDelay,
     "transition-duration": TimingProperties.transitionDuration,
     "transition-timing-function": TimingProperties.transitionTimingFunction,
-    "vertical-align": BoxProperties.verticalAlign,
+    "vertical-align": VerticalAlignGrammar.verticalAlign,
     "visibility": BoxProperties.visibility,
     "white-space": WhiteSpaceShorthand.definition,
     "white-space-collapse": TextProperties.whiteSpaceCollapse,

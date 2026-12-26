@@ -4,6 +4,7 @@
 struct TextGroup: Hashable, Sendable {
   var color = AbsoluteColor.black
   var direction = Direction.leftToRight
+  var dominantBaseline = DominantBaseline.auto
   var hyphenateLimitChars = HyphenationCharacterLimits.auto
   var hyphenateLimitLines = HyphenationLineLimit.noLimit
   var letterSpacing = 0.0
@@ -31,6 +32,7 @@ struct TextGroup: Hashable, Sendable {
   init(from container: KeyedDecodingContainer<StyleProperty>) throws {
     color = try container.value(of: .color, default: color)
     direction = try container.value(of: .direction, default: direction)
+    dominantBaseline = try container.value(of: .dominantBaseline, default: dominantBaseline)
     hyphenateLimitChars = try container.value(
       of: .hyphenateLimitChars, default: hyphenateLimitChars)
     hyphenateLimitLines = try container.value(
@@ -61,6 +63,7 @@ struct TextGroup: Hashable, Sendable {
     let initial = Self()
     try container.encode(color, as: .color, unless: initial.color)
     try container.encode(direction, as: .direction, unless: initial.direction)
+    try container.encode(dominantBaseline, as: .dominantBaseline, unless: initial.dominantBaseline)
     try container.encode(
       hyphenateLimitChars, as: .hyphenateLimitChars, unless: initial.hyphenateLimitChars)
     try container.encode(
@@ -109,6 +112,12 @@ extension ComputedStyle {
   public var direction: Direction {
     get { text.value.direction }
     set { text.value.direction = newValue }
+  }
+
+  /// `dominant-baseline`. Initial value: `auto`.
+  public var dominantBaseline: DominantBaseline {
+    get { text.value.dominantBaseline }
+    set { text.value.dominantBaseline = newValue }
   }
 
   /// `hyphenate-limit-chars`. Initial value: `auto`. Nothing hyphenates

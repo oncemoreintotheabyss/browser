@@ -1,24 +1,42 @@
 vertical-align: 0
-  vertical-align: baseline
+  baseline-source: auto
+  alignment-baseline: baseline
+  baseline-shift: 0px
 vertical-align: baseline 0
-  vertical-align: baseline
+  baseline-source: auto
+  alignment-baseline: baseline
+  baseline-shift: 0px
 vertical-align: first
-  vertical-align: baseline
+  baseline-source: first
+  alignment-baseline: baseline
+  baseline-shift: 0px
 vertical-align: last baseline sub
-  vertical-align: sub
+  baseline-source: last
+  alignment-baseline: baseline
+  baseline-shift: sub
 vertical-align: central
-  vertical-align: middle
+  baseline-source: auto
+  alignment-baseline: central
+  baseline-shift: 0px
 vertical-align: center
-  vertical-align: middle
+  baseline-source: auto
+  alignment-baseline: baseline
+  baseline-shift: center
 vertical-align: text-top first 10%
-  vertical-align: 10%
+  baseline-source: first
+  alignment-baseline: text-top
+  baseline-shift: 10%
 vertical-align: 1em last
-  vertical-align: 1em
+  baseline-source: last
+  alignment-baseline: baseline
+  baseline-shift: 1em
 vertical-align: first last
   invalid
 vertical-align: sub super
   invalid
 vertical-align: middle top
-  vertical-align: top
+  baseline-source: auto
+  alignment-baseline: middle
+  baseline-shift: top
 vertical-align: 1px 2px
   invalid

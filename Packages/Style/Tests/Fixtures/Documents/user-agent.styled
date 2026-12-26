@@ -79,8 +79,8 @@ html
         font-size: 13.3333px;
         "small "
         sub
+          baseline-shift: sub;
           font-size: 11.1111px;
-          vertical-align: sub;
           "sub"
       " "
       code
@@ -178,27 +178,27 @@ html
       box-sizing: border-box;
       display: table;
       tbody
+        alignment-baseline: middle;
         display: table-row-group;
-        vertical-align: middle;
         tr
+          alignment-baseline: middle;
           display: table-row;
-          vertical-align: middle;
           th
+            alignment-baseline: middle;
             display: table-cell;
             font-weight: 700;
             padding-bottom: 1px;
             padding-left: 1px;
             padding-right: 1px;
             padding-top: 1px;
-            vertical-align: middle;
             "head"
           td
+            alignment-baseline: middle;
             display: table-cell;
             padding-bottom: 1px;
             padding-left: 1px;
             padding-right: 1px;
             padding-top: 1px;
-            vertical-align: middle;
             "cell"
     "\n"
     address

@@ -51,8 +51,8 @@ html
       "f"
     "\n"
     span#vertical-align
+      baseline-shift: max(50%, 3px);
       line-height: 20px;
-      vertical-align: 10px;
       "g"
     "\n"
     div#sign

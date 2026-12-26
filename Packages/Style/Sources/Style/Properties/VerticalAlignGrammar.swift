@@ -1,69 +1,69 @@
 import StyleOutput
 
-/// `vertical-align` as the shorthand of CSS Inline 3, section 4.2:
-/// `[ first | last ] || <'alignment-baseline'> || <'baseline-shift'>`.
+/// `vertical-align` and its longhands, CSS Inline 3, sections 4.2 to 4.4.
 ///
-/// Until its longhands are in `StyleOutput`, the value is one of CSS 2's (section 10.8.1), the
-/// part that moves the box most: a shift other than zero, else the alignment. The baseline
-/// source is matched and dropped; `alphabetic` and `mathematical` are `baseline`, `central` and
-/// `center` are `middle`, and `ideographic` is `text-bottom`.
+/// The shorthand is `[ first | last ] || <'alignment-baseline'> || <'baseline-shift'>`, and
+/// sets `baseline-source`, `alignment-baseline`, and `baseline-shift`; a part left out is set to
+/// its initial value (`auto`, `baseline`, and `0`).
 enum VerticalAlignGrammar {
   /// The values of `alignment-baseline`, CSS Inline 3, section 4.3.
   static let alignmentKeywords: Set<String> = [
-    "alphabetic", "baseline", "central", "ideographic", "mathematical", "middle", "text-bottom",
-    "text-top",
+    "alphabetic", "baseline", "central", "hanging", "ideographic", "mathematical", "middle",
+    "text-bottom", "text-top",
   ]
 
   /// The keywords of `baseline-shift`, CSS Inline 3, section 4.4.
   static let shiftKeywords: Set<String> = ["bottom", "center", "sub", "super", "top"]
 
-  static func value(_ cursor: inout ValueCursor) -> SpecifiedValue? {
-    var hasSource = false
-    var alignment: String?
+  /// `alignment-baseline`, section 4.3.
+  static let alignmentBaseline = PropertyDefinition.keyword(
+    .alignmentBaseline, alignmentKeywords)
+
+  /// `baseline-shift`, section 4.4: `<length-percentage> | sub | super | top | center | bottom`.
+  static let baselineShift = PropertyDefinition.longhand(.baselineShift, shift)
+
+  /// `baseline-source`, section 4.5.
+  static let baselineSource = PropertyDefinition.keyword(
+    .baselineSource, ValueGrammar.keywords(of: BaselineSource.self))
+
+  /// `dominant-baseline`, section 4.1: `auto` or one of `alignment-baseline`'s baselines other
+  /// than `baseline`.
+  static let dominantBaseline = PropertyDefinition.keyword(
+    .dominantBaseline, ValueGrammar.keywords(of: DominantBaseline.self))
+
+  /// The shorthand, section 4.2.
+  static let verticalAlign = PropertyDefinition(
+    longhands: [
+      .physical(.baselineSource), .physical(.alignmentBaseline), .physical(.baselineShift),
+    ]
+  ) { cursor in
+    var source: SpecifiedValue?
+    var alignment: SpecifiedValue?
     var shift: SpecifiedValue?
-    while let next = part(&cursor) {
-      switch next {
-      case .source where !hasSource: hasSource = true
-      case .alignment(let keyword) where alignment == nil: alignment = keyword
-      case .shift(let value) where shift == nil: shift = value
-      default: return nil
+    while !cursor.isAtEnd {
+      if source == nil, let value = sourceKeyword(&cursor) {
+        source = value
+      } else if alignment == nil, let value = ValueGrammar.keyword(&cursor, alignmentKeywords) {
+        alignment = value
+      } else if shift == nil, let value = Self.shift(&cursor) {
+        shift = value
+      } else {
+        return nil
       }
     }
-    guard hasSource || alignment != nil || shift != nil else { return nil }
-    if let shift, !isZero(shift) { return shift }
-    return .keyword(cssTwoKeyword(alignment ?? "baseline"))
+    return [
+      .specified(source ?? .keyword(BaselineSource.auto.rawValue)),
+      .specified(alignment ?? .keyword(AlignmentBaseline.baseline.rawValue)),
+      .specified(shift ?? .length(.zero)),
+    ]
   }
 
-  private enum Part {
-    case alignment(String)
-    case shift(SpecifiedValue)
-    case source
+  /// `first` or `last`: the shorthand has no `auto`.
+  private static func sourceKeyword(_ cursor: inout ValueCursor) -> SpecifiedValue? {
+    ValueGrammar.keyword(&cursor, ["first", "last"])
   }
 
-  private static func part(_ cursor: inout ValueCursor) -> Part? {
-    if cursor.consumeKeyword("first") || cursor.consumeKeyword("last") { return .source }
-    if case .keyword(let keyword)? = ValueGrammar.keyword(&cursor, alignmentKeywords) {
-      return .alignment(keyword)
-    }
-    if case .keyword(let keyword)? = ValueGrammar.keyword(&cursor, shiftKeywords) {
-      return .shift(.keyword(keyword == "center" ? "middle" : keyword))
-    }
-    return ValueGrammar.lengthPercentage(&cursor).map(Part.shift)
-  }
-
-  /// Whether a shift is a zero written as a number, which moves nothing.
-  private static func isZero(_ shift: SpecifiedValue) -> Bool {
-    guard case .length(let length) = shift else { return false }
-    return length.calculations.isEmpty && length.terms.allSatisfy { $0.value == 0 }
-      && (length.percentage ?? 0) == 0
-  }
-
-  private static func cssTwoKeyword(_ alignment: String) -> String {
-    switch alignment {
-    case "alphabetic", "mathematical": "baseline"
-    case "central": "middle"
-    case "ideographic": "text-bottom"
-    default: alignment
-    }
+  private static func shift(_ cursor: inout ValueCursor) -> SpecifiedValue? {
+    ValueGrammar.keyword(&cursor, shiftKeywords) ?? ValueGrammar.lengthPercentage(&cursor)
   }
 }

@@ -8,6 +8,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case alignContent = "align-content"
   case alignItems = "align-items"
   case alignSelf = "align-self"
+  case alignmentBaseline = "alignment-baseline"
   case animationDelay = "animation-delay"
   case animationDuration = "animation-duration"
   case animationTimingFunction = "animation-timing-function"
@@ -20,6 +21,8 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case backgroundPositionY = "background-position-y"
   case backgroundRepeat = "background-repeat"
   case backgroundSize = "background-size"
+  case baselineShift = "baseline-shift"
+  case baselineSource = "baseline-source"
   case borderBottomColor = "border-bottom-color"
   case borderBottomLeftRadius = "border-bottom-left-radius"
   case borderBottomRightRadius = "border-bottom-right-radius"
@@ -50,6 +53,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case counterSet = "counter-set"
   case direction
   case display
+  case dominantBaseline = "dominant-baseline"
   case flexBasis = "flex-basis"
   case flexDirection = "flex-direction"
   case flexGrow = "flex-grow"
@@ -130,7 +134,6 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case transitionDelay = "transition-delay"
   case transitionDuration = "transition-duration"
   case transitionTimingFunction = "transition-timing-function"
-  case verticalAlign = "vertical-align"
   case visibility
   case whiteSpaceCollapse = "white-space-collapse"
   case whiteSpaceTrim = "white-space-trim"
@@ -150,6 +153,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
     switch self {
     case .color,
       .direction,
+      .dominantBaseline,
       .fontFamily,
       .fontFeatureSettings,
       .fontSize,
@@ -184,11 +188,11 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .wordSpacing,
       .writingMode:
       true
-    case .alignContent, .alignItems, .alignSelf,
+    case .alignContent, .alignItems, .alignSelf, .alignmentBaseline,
       .animationDelay, .animationDuration, .animationTimingFunction,
       .backgroundAttachment, .backgroundClip, .backgroundColor, .backgroundImage,
       .backgroundOrigin, .backgroundPositionX, .backgroundPositionY, .backgroundRepeat,
-      .backgroundSize,
+      .backgroundSize, .baselineShift, .baselineSource,
       .borderBottomColor, .borderBottomStyle, .borderBottomWidth,
       .borderBottomLeftRadius, .borderBottomRightRadius,
       .borderLeftColor, .borderLeftStyle, .borderLeftWidth,
@@ -231,7 +235,6 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .top,
       .transform,
       .transitionDelay, .transitionDuration, .transitionTimingFunction,
-      .verticalAlign,
       .whiteSpaceTrim,
       .width,
       .zIndex:

@@ -18,7 +18,8 @@ public enum SpecifiedValueSerialization {
 
   /// A shorthand from its longhands' serialized values, by longhand name, as CSSOM's
   /// `getPropertyValue()` gives it: `border-radius`, `flex`, `flex-flow`, `font`,
-  /// `font-variant`, `text-decoration`, `text-wrap`, `white-space`, the shorthands of four sides
+  /// `font-variant`, `text-decoration`, `text-wrap`, `vertical-align`, `white-space`, the
+  /// shorthands of four sides
   /// (`margin`, `padding`, `inset`, `border-width`, `border-style`, `border-color`), and those
   /// of two values (`gap`, `overflow`, `place-*`, `margin-block`, and the other flow-relative
   /// pairs). Nil for another shorthand, when a longhand is missing, or when the longhands mix a
@@ -47,6 +48,7 @@ public enum SpecifiedValueSerialization {
         line: values[0], thickness: values[1], style: values[2], color: values[3])
     case "text-wrap", "white-space":
       return TextShorthandSerialization.shorthandValue(of: name, keywords: values)
+    case "vertical-align": return VerticalAlignSpecifiedSerialization.shorthandValue(values)
     default: break
     }
     if values.count == 4 { return BoxShorthandSerialization.shortestSides(values) }
@@ -72,6 +74,7 @@ public enum SpecifiedValueSerialization {
         "text-decoration-color",
       ]
     case "text-wrap": ["text-wrap-mode", "text-wrap-style"]
+    case "vertical-align": ["baseline-source", "alignment-baseline", "baseline-shift"]
     case "white-space": ["white-space-collapse", "text-wrap-mode", "white-space-trim"]
     default: ShorthandLonghandNames.sides(of: name) ?? ShorthandLonghandNames.pair(of: name)
     }

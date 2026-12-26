@@ -1,0 +1,1 @@
+- Made vertical-align a shorthand of baseline-source, alignment-baseline, and baseline-shift, and added those longhands and dominant-baseline.

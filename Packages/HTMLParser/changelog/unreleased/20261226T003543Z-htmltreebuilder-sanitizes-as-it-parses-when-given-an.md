@@ -1,0 +1,1 @@
+- HTMLTreeBuilder sanitizes as it parses when given an HTMLSanitizerConfiguration: removed and replaced elements, disallowed attributes, comments, and processing instructions stay out of the tree, the adoption agency algorithm included.

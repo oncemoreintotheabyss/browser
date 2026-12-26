@@ -23,6 +23,7 @@ All are `Sendable` value types.
 - `HTMLAttribute`, `HTMLDoctype`: the data carried by start tag and DOCTYPE tokens.
 - `HTMLParseError`: an `HTMLParseErrorCode` (the specification's code, as a string) with a one-based line and column.
 - `HTMLTreeBuilder`, `HTMLTreeEvent`, and the plain data the events carry: see Tree construction.
+- `HTMLSanitizerConfiguration`, the protocol a parser sanitizer configuration conforms to, and `HTMLSanitizerAction`: see Sanitizing.
 - `HTMLNamedCharacterReferences.characters(named:)`: the named character references table's names that end in `;`, looked up without it, for DocumentParser to give XHTML and MathML documents through XMLSyntax.
 
 Consumed from other packages: Infra's code point classes, which are inlinable so the tokenizer's per-code-point tests cost no call.
@@ -85,13 +86,27 @@ Applying every event in order builds exactly the tree the specification builds.
 The reference consumer is `TreeRecorder` in the tests: about a hundred lines that apply the events to a plain tree.
 It refuses an event that breaks the contract (an unknown node, a node inserted while it is still in the tree).
 
+### Sanitizing
+
+Both initializers take an optional `sanitizer`, the parser's [parser sanitizer configuration](https://html.spec.whatwg.org/multipage/parsing.html#parser-sanitizer-configuration), and the builder asks it what the HTML Standard's tree construction steps ask.
+WebSecurity's `SanitizerConfig` answers the questions; the page glue makes it conform, so this package depends on nothing new.
+
+- `.createElement` carries only the attributes the configuration allows, and so does `.addAttributes` for a repeated `<html>` or `<body>`.
+  The builder remembers the token's attributes, which the adoption agency algorithm and the Noah's Ark clause compare.
+- An element the configuration removes or replaces with its children is created and pushed on the stack of open elements as usual, but never inserted.
+  What is parsed inside a removed element goes into it, out of the tree; what is parsed inside a replaced element is redirected, through the insertion target redirection map, to where the element would have gone.
+  So the text either side of a removed or replaced element arrives as two `.insertText` events into the same place, and the consumer's merging joins them.
+- A replaced `form` is nobody's `formOwner`.
+- Comments and processing instructions the configuration does not allow get no event.
+- The adoption agency algorithm follows the standard's sanitizer steps, including its pending redirects.
+
 ### What is not built
 
 - Script execution and `document.write()`: the builder stops at `.runScript`, but nothing can feed it more input yet.
   That needs incremental input in the tokenizer ("append more text", "no more input").
 - A way for the consumer to tell the builder that a script moved a node.
   The builder answers "does the table have a parent" from its own bookkeeping.
-- The sanitizer, declarative shadow roots (`<template shadowrootmode>`), `<template for>` patching, and speculative parsing.
+- Declarative shadow roots (`<template shadowrootmode>`), `<template for>` patching, and speculative parsing.
 - The document's "parser cannot change the mode" flag.
   The specification defines it, initially false, and nothing in the HTML standard sets it; when something does, it is one more initializer argument next to `isIframeSrcdoc`.
 - A nesting depth limit.

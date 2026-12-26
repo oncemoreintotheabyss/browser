@@ -1,0 +1,1 @@
+- Ethiopic and Amete Alem years at and before their epochs reckon by the Coptic calendar's arithmetic, not Foundation's.

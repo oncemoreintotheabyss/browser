@@ -2,12 +2,8 @@ argument-propertybag-subminute-offset.js sloppy
 argument-propertybag-subminute-offset.js strict
 argument-valid.js sloppy
 argument-valid.js strict
-era-boundary-ethiopic.js sloppy
-era-boundary-ethiopic.js strict
 extreme-dates.js sloppy
 extreme-dates.js strict
-non-positive-single-era-year.js sloppy
-non-positive-single-era-year.js strict
 roundtrip-from-property-bag.js sloppy
 roundtrip-from-property-bag.js strict
 timezone-case-insensitive.js sloppy

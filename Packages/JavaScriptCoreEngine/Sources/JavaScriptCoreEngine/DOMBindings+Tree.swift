@@ -94,6 +94,10 @@ extension DOMBindings {
     case .element:
       guard dom.namespaceURI(of: node) == .htmlNamespace else { return "Element" }
       switch dom.localName(of: node) {
+      case "a":
+        return "HTMLAnchorElement"
+      case "area":
+        return "HTMLAreaElement"
       case "audio":
         return "HTMLAudioElement"
       case "base":

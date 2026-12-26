@@ -21,6 +21,8 @@ What exists:
 - PartitionNumberPattern for Intl.NumberFormat's decimal and percent styles: each locale's CLDR number symbols, minimum grouping digits, and decimal and percent patterns (`LocaleNumberFormat`), patterns parsed (`NumberPattern`), and digits grouped by `useGrouping` (`NumberGrouping`).
 - The currency style: ISO 4217's minor units (`currencyDigits(_:)`), each locale's standard and accounting currency patterns, currency spacing, and unit patterns (`LocaleCurrencyFormat`), and its currency symbols, narrow symbols, and names (`CurrencyNames`).
 - The unit style (`UnitWriter`), over CLDR's unit patterns, and the scientific, engineering, and compact notations (`NotatedNumber`, ComputeExponent), over CLDR's compact decimal patterns.
+- PartitionNumberRangePattern, FormatApproximately, and CollapseNumberRange (`NumberRangeCollapse`, `RangeEnd`), for Intl.NumberFormat's `formatRange`, over CLDR's range patterns.
+- PartitionDurationFormatPattern for Intl.DurationFormat (`DurationFormat`, `DurationUnitWriter`), GetDurationUnitOptions' choice of each unit's style (`DurationUnit`), and the locale's clock (`ClockPattern`), over CLDR's duration unit patterns.
 
 - CompareStrings for Intl.Collator (`Collator`), over Foundation's locale-aware comparison, with the collator's locale data.
 - CreatePartsFromList for Intl.ListFormat (`ListFormat`), over CLDR's list patterns.
@@ -29,7 +31,7 @@ What exists:
 - PartitionRelativeTimePattern for Intl.RelativeTimeFormat (`RelativeTimeFormat`), over CLDR's relative time patterns, PartitionNumberPattern, and the plural rules.
 - Intl.DateTimeFormat's pattern and FormatDateTimePattern (`DateTimeFormat`), over Foundation's date formats.
 
-Not yet: ranges, DisplayNames, DurationFormat, and Segmenter.
+Not yet: Intl.DateTimeFormat's ranges, CLDR's compact currency patterns, and calendars other than the Gregorian.
 
 ## Data
 
@@ -48,6 +50,7 @@ Its fields are split at ASCII spaces, so the script stops if a symbol or pattern
 `relative-time-patterns.txt` holds each locale's relative time patterns the same way, keyed by the unit and style (`day-short`) and the field: a value with a phrase of its own (`-1`), or a direction and plural category (`past-one`).
 `unit-patterns.txt` holds each locale's unit patterns the same way, keyed by the width and unit (`short meter`) and the field: a plural category, `per` for the pattern of a quantity per one of the unit, or, for the unit `per`, `compound`.
 `compact-patterns.txt` holds each locale's compact decimal patterns the same way, keyed by the numbering system and style (`latn-short`) and the field, a power of ten and plural category (`1000-one`).
+`range-patterns.txt` holds each locale's range pattern per numbering system, `locale system pattern`, the pattern the rest of the line; `duration-patterns.txt` holds each locale's clock patterns, `locale hm ms`; both keep only the lines a lookup needs.
 The script fetches each locale's files on several threads at a time.
 `currency-digits.txt` comes from ISO 4217's list one, which is not versioned; its header names the list's date.
 
@@ -80,6 +83,9 @@ The script fetches each locale's files on several threads at a time.
 - `NumberFormatOptions.notation` is a `NumberNotation`, `.standard` by default; `.compact` carries `CompactDisplay`.
   The digit options are the caller's: SetNumberFormatDigitOptions' compact defaults are the JavaScript side's.
   Scientific and engineering parts end in `exponentSeparator`, `exponentMinusSign`, and `exponentInteger`; compact parts have the type `compact` for the abbreviation.
+- `partitionNumberRangePattern(_:_:_:)` is PartitionNumberRangePattern: nil where either value is not a number (ECMA-402's RangeError), else `NumberRangePart`s with a `NumberRangeSource`, an approximately sign (type `approximatelySign`) where both ends write the same.
+- `DurationFormat(_:)` takes `DurationFormatOptions` (data locale without extensions, numbering system, `DurationFormatStyle`, each `DurationUnit`'s `DurationUnitOptions`, and `fractionalDigits`); `parts(of:)` takes a `DurationRecord` of integers as `DecimalValue`s and gives `DurationFormatPart`s, each with its singular unit, nil for a separator.
+  The JavaScript side reads the options; `DurationUnit.style(given:baseStyle:previous:)` and `options(style:display:previous:twoDigitHours:)` are GetDurationUnitOptions around the reading of the display option, the second nil where ECMA-402 throws a RangeError, and `ClockPattern.of(locale:)` gives `twoDigitHours`.
 - `Collator(_:)` takes `CollatorOptions` (data locale without extensions, `CollatorUsage`, `CollatorSensitivity`, `ignorePunctuation`, `numeric`, `CollatorCaseFirst`, and a collation type or `default`), each enum's raw values the option's; `compare(_:_:)` is CompareStrings, returning -1, 0, or 1.
   `Collator.availableLocales` is the system's; `Collator.localeData(locale:key:)` is [[SortLocaleData]] and [[SearchLocaleData]] for `co`, `kf`, and `kn`, and `ignoresPunctuationByDefault(locale:)` the locale's `ignorePunctuation` default.
 - `ListFormat(locale:type:style:)` takes a data locale without extensions, a `ListFormatType`, and a `ListFormatStyle`, each enum's raw values the option's; `parts(of:)` is CreatePartsFromList, giving `ListFormatPart`s whose `type` raw values are `formatToParts`'s.

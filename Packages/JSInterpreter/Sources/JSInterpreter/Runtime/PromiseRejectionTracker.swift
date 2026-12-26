@@ -26,4 +26,14 @@ extension JSRuntime {
     else { return }
     tracker(&self, promise, operation)
   }
+
+  /// A rejected promise's [[PromiseResult]], the `reason` of a
+  /// PromiseRejectionEvent; nil for anything but a rejected promise.
+  public func rejectionReason(of promise: JSObject) -> JSValue? {
+    guard let slots = heap.internalSlots(of: promise),
+      slots.kind == InternalSlotKind.promise.rawValue,
+      slots.values[PromiseSlot.state].number == PromiseState.rejected.rawValue
+    else { return nil }
+    return slots.values[PromiseSlot.result]
+  }
 }

@@ -106,6 +106,9 @@ What exists:
 - Timeout jobs (HostEnqueueTimeoutJob): `Atomics.waitAsync`'s timeouts, and functions the host queues with `enqueueTimeout(_:afterMilliseconds:)` for its `setTimeout`.
   The runtime keeps no clock running: the host waits until `nextTimeoutDeadline`, calls `runDueTimeoutJobs(now:)`, then runs the promise jobs they queued.
   `promiseRejectionTracker` is HostPromiseRejectionTracker, told `.reject` and `.handle` with the promise; it must not run script.
+  `rejectionReason(of:)` gives a rejected promise's reason, for a PromiseRejectionEvent.
+- FinalizationRegistry cleanup (HostEnqueueFinalizationRegistryCleanupJob): after a collection, `hasPendingFinalizationCleanup` says a registry has held values to pass on, and `takeFinalizationCleanupJobs()` hands over a `FinalizationCleanupJob` per registry for the host to queue as a task and run with `runFinalizationCleanup(_:)`, which throws what a callback throws and leaves the rest for the next job.
+  `runFinalizationCleanup()` runs them all at once, for a shell, reporting exceptions through `output`.
 - `output` is where `print` writes.
   `stepLimit` stops a runaway script with an uncatchable throw; `maximumCallDepth` and `maximumNestedRuns` turn deep recursion into a RangeError.
 

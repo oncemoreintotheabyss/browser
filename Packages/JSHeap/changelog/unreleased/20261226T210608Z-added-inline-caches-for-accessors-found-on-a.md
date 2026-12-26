@@ -1,0 +1,1 @@
+- Added inline caches for accessors found on a prototype: cacheableInheritedAccessor and cachedGetter.

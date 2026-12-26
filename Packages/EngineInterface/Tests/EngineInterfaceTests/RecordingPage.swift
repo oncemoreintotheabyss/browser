@@ -25,6 +25,7 @@ final class RecordingPage: Page {
     set { storedZoom = PageZoom.limited(newValue) }
   }
   var downloadStarted: ((any Download) -> Void)?
+  var linkFollowed: ((URL) -> Void)?
 
   var contentView: AnyView {
     AnyView(Text(title))
@@ -43,6 +44,13 @@ final class RecordingPage: Page {
   func load(html: String, baseURL: URL) {
     load(baseURL)
     self.html = html
+  }
+
+  /// Follows a link the way an engine does when the person clicks one.
+  func follow(_ url: URL) {
+    guard let linkFollowed else { return load(url) }
+
+    linkFollowed(url)
   }
 
   /// Ends the navigation in progress the way an engine would when it fails.

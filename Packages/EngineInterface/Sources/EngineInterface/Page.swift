@@ -74,6 +74,15 @@ public protocol Page: AnyObject, Observable {
   /// downloads, and nobody is told.
   var downloadStarted: ((any Download) -> Void)? { get set }
 
+  /// Called with the address of each link the person follows, in place of
+  /// following it: the page stays where it is. When it is `nil`, as it is
+  /// until the app sets it, the page follows its links itself.
+  ///
+  /// A link that asks for a new window is handed over too. One to a place
+  /// in the same document still scrolls there, and one with a `download`
+  /// attribute still downloads.
+  var linkFollowed: ((URL) -> Void)? { get set }
+
   /// A view that renders the page's content. The same page may be asked for
   /// its view more than once; each view shows the same live content.
   var contentView: AnyView { get }

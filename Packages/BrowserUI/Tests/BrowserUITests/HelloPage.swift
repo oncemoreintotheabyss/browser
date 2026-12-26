@@ -21,6 +21,7 @@ final class HelloPage: Page {
   var isMediaSuspended = false
   var topInset = 0.0
   var downloadStarted: ((any Download) -> Void)?
+  var linkFollowed: ((URL) -> Void)?
 
   var title: String {
     currentURL == nil ? "" : "hello"

@@ -23,6 +23,7 @@ final class FakePage: Page {
   var isMediaSuspended = false
   var topInset = 0.0
   @ObservationIgnored var downloadStarted: ((any Download) -> Void)?
+  @ObservationIgnored var linkFollowed: ((URL) -> Void)?
 
   var currentURL: URL? {
     history.isEmpty ? nil : history[historyIndex]

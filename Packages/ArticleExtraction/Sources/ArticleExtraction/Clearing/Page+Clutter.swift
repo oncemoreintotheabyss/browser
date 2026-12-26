@@ -18,7 +18,7 @@ extension Page {
   }
 
   /// Removes `node`, and the heading right before it if that is left with nothing under it.
-  private mutating func removeWithLoneHeading(_ node: NodeID) {
+  mutating func removeWithLoneHeading(_ node: NodeID) {
     let dom = tree.dom
     let before = dom.previousElementSibling(of: node)
     let after = dom.nextElementSibling(of: node)

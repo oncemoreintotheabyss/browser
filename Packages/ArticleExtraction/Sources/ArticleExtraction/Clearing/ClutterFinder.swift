@@ -6,8 +6,8 @@ import DOM
 /// `decisions/what-is-left-out.md` has the rules, and where they are from.
 struct ClutterFinder {
   private let body: NodeID
-  private let dom: DOMTree
-  private let text: RunningText
+  let dom: DOMTree
+  let text: RunningText
 
   init(body: NodeID, in dom: DOMTree) {
     self.body = body
@@ -21,9 +21,10 @@ struct ClutterFinder {
     // A picture stands in a `noscript` for a script that would load it.
     if dom.isElement(element, namedOneOf: ["noscript"]) { return !dom.hasMedia(in: element) }
     if dom.isElement(element, namedOneOf: ["form"]) { return share(of: element) < Self.smallShare }
+    if isSidebarCell(element) { return true }
     if dom.isInlineText(element) || dom.isTextElement(element) { return isLabel(element) }
     return isCommentSection(element) || isNamedAsClutter(element) || isLabel(element)
-      || isListOfLinks(element)
+      || isListOfLinks(element) || isControls(element)
   }
 
   /// The share of the page's running text that `element` holds.
@@ -87,6 +88,17 @@ struct ClutterFinder {
     return dom.children(of: parent).contains { sibling in
       text[sibling].running > 0 && (isPlain || dom.localName(of: sibling) == "p")
     }
+  }
+
+  /// Whether `element` is a cell of links beside the one with the page's text, in a table
+  /// that lays out the page.
+  private func isSidebarCell(_ element: NodeID) -> Bool {
+    let measure = text[element]
+    guard dom.isElement(element, namedOneOf: ["td"]), measure.running == 0, measure.linked > 0,
+      measure.linked * 2 >= measure.total
+    else { return false }
+    return (dom.precedingSiblings(of: element) + dom.followingSiblings(of: element))
+      .contains { share(of: $0) >= 0.5 }
   }
 
   private func linkCount(in element: NodeID) -> Int {

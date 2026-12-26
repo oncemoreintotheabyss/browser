@@ -162,20 +162,21 @@ Subtests are counted from scripts read only from the folders `script/bootstrap` 
 
 `script/benchmark` builds and runs `JSInterpreterBenchmark` in release mode; it is not part of the test run.
 It times small programs from source to result, and the dispatch prototypes that chose the bytecode's design (see `Packages/JSBytecode/AGENT.md`).
-Apple M1, Swift 6.4.2, best of 5:
+Apple M6, Swift 6.4.4, best of 5, on a machine running other builds (#448):
 
 | Program | Work | Milliseconds | Nanoseconds per unit |
 |---|---:|---:|---:|
-| loop with arithmetic, in a function | 10,000,000 iterations | 539.9 | 54.0 |
-| property access on one shape, in a function | 10,000,000 iterations | 570.1 | 57.0 |
-| closures: make one and call it | 1,000,000 closures | 605.0 | 605.0 |
-| the arithmetic loop at a Script's top level | 10,000,000 iterations | 893.1 | 89.3 |
-| recursive calls (`fib(25)`) | 242,785 calls | 47.4 | 195.1 |
+| loop with arithmetic, in a function | 10,000,000 iterations | 292.8 | 29.3 |
+| property access on one shape, in a function | 10,000,000 iterations | 333.2 | 33.3 |
+| closures: make one and call it | 1,000,000 closures | 315.0 | 315.0 |
+| the arithmetic loop at a Script's top level | 10,000,000 iterations | 536.4 | 53.6 |
+| recursive calls (`fib(25)`) | 242,785 calls | 20.6 | 84.8 |
 
-For scale: the dispatch prototype runs a five-instruction counting loop in 13.7 ns per iteration, so the run loop spends about 6 ns per instruction against the prototype's 2.7.
-A call costs about 190 ns; the profile shows it in frame setup (growing and shrinking the register file, the frame array, loading the callee's code) and in copies the optimizer does not remove.
-Making a closure costs about 600 ns: a function object, its `length` and `name`, and for a constructor its `prototype` object.
-These are the first places to look.
+Before #448 the same machine took 508 ns per closure and 155 ns per call.
+Most of the difference was the heap's: global bindings were never cached, since the global object is in dictionary mode, and making a function defined `length` and `name` one property at a time.
+A call still spends its time in frame setup (growing and shrinking the register file, the frame array, loading the callee's code) and in reference counting of the code it loads.
+Making a closure still allocates a function object, and for a constructor its `prototype` object; the collector's sweep of the dead ones is the next cost.
+Profile with `sample` on a release build of JSShell running a script, and compare builds by the cycles `/usr/bin/time -l` reports, which vary less than wall time on a busy machine.
 
 ## Decisions
 

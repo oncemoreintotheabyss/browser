@@ -25,14 +25,15 @@ struct Frame {
 
 /// The running frame's state, kept in the run loop's locals, with the parts
 /// of its code that instructions read, so reading them copies nothing.
+/// Each call and return makes one, so it holds as few references as it can:
+/// the code, and its instructions, which every step reads.
 struct ExecutionState {
   /// The position of the next instruction.
   var next: Int
   var base: Int
   var codeID: Int
+  var code: LoadedCode
   var instructions: [Instruction]
-  var constants: [JSValue]
-  var names: [PropertyKey]
   var cacheBase: Int
   var isStrict: Bool
   var realm: Int
@@ -66,8 +67,8 @@ extension JSRuntime {
     let frame = frames[frames.count - 1]
     let code = codes[frame.codeID]
     return ExecutionState(
-      next: frame.next, base: frame.base, codeID: frame.codeID, instructions: code.instructions,
-      constants: code.constants, names: code.names, cacheBase: code.cacheBase,
+      next: frame.next, base: frame.base, codeID: frame.codeID, code: code,
+      instructions: code.instructions, cacheBase: code.cacheBase,
       isStrict: code.isStrict, realm: Int(code.realm))
   }
 

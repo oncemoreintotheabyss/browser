@@ -44,8 +44,9 @@ extension JSRuntime {
     let code = codes[codeID]
     let flags = slots.flags
     let realm = realms[Int(code.realm)]
-    let object = heap.makeFunction(slots, prototype: functionPrototype(of: code, in: realm))
-    defineFunctionProperties(object, length: code.block.length, name: code.name)
+    let object = heap.makeFunction(
+      slots, prototype: functionPrototype(of: code, in: realm), length: Double(code.block.length),
+      name: code.name, keys: FunctionPropertyKeys(length: keys.length, name: keys.name))
     if code.kind == .normal, !code.isStrict, !code.isAsync {
       // The implementation extension ECMA-262 section 17.1 allows: a sloppy
       // function's own `caller`, null so it never exposes a strict caller.

@@ -90,7 +90,7 @@ extension JSRuntime {
     case .newRegularExpression(let destination, let pattern, let flags):
       // A literal's pattern is checked at parse time; RegExpCreate cannot fail here.
       let regExp = try regExpCreate(
-        state.constants[Int(pattern.index)], flags: state.constants[Int(flags.index)])
+        state.code.constants[Int(pattern.index)], flags: state.code.constants[Int(flags.index)])
       set(destination, state, regExp)
     case .getTemplateObject(let destination, let site):
       set(destination, state, .object(try templateObject(site, state)))

@@ -1,0 +1,1 @@
+- Calls and closure creation are faster: each call loads fewer references and clears only the registers it reuses, and a closure is made with its length and name at once.

@@ -19,7 +19,7 @@ extension JSRuntime {
   {
     switch instruction {
     case .newPrivateName(let destination, let description):
-      set(destination, state, .object(newPrivateName(state.constants[Int(description.index)])))
+      set(destination, state, .object(newPrivateName(state.code.constants[Int(description.index)])))
     case .definePrivateMethod(let home, let name, let function, let kind):
       definePrivateMethod(value(home, state), value(name, state), value(function, state), kind)
     case .addPrivateElement(let object, let name, let source):

@@ -97,7 +97,12 @@ struct CheckLayoutRatchet: SuiteAdapter {
   /// the cases of the folder's other test files, with no file, as they are not run.
   func cases() throws -> [TestCase<URL?>] {
     let pages = try pages()
-    let pageCases = pages.map { TestCase(id: $0, input: Optional(folder.appending(path: $0))) }
+    let pageCases = pages.map { page in
+      TestCase(
+        id: page,
+        input: Optional(folder.appending(path: page)),
+        standing: CaseStanding(webPlatformTestPath: "\(path)/\(page)"))
+    }
     guard countsTheRest else { return pageCases }
     let directory = WPTTestDirectory(
       path: path, suiteFolder: suiteRoot, fetchedFolders: Self.fetchedFolders)

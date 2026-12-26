@@ -17,8 +17,8 @@
   "standings" : {
     "tentative" : {
       "passing" : 0,
-      "total" : 0,
-      "upstreamTotal" : 384
+      "total" : 6,
+      "upstreamTotal" : 392
     }
   },
   "suite" : "wpt",

@@ -1,0 +1,1 @@
+- Ran web-platform-tests css/css-sizing's check-layout pages under a ratchet, with the rest of the directory counted as not run yet in the same record.

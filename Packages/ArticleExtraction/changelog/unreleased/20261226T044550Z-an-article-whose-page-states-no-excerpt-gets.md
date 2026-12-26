@@ -1,0 +1,1 @@
+- An article whose page states no excerpt gets its first paragraph as one.

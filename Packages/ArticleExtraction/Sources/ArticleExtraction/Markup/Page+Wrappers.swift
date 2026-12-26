@@ -13,7 +13,9 @@ extension Page {
     }
     // From the inside out, so that a wrapper of wrappers sees what is left.
     for element in elements(namedOneOf: ["div"], in: article).reversed()
-    where isOnlyAround(element, in: article) && !isTarget(element, of: targets) {
+    where isOnlyAround(element, in: article) && !isTarget(element, of: targets)
+      && !tree.dom.hasRole(in: ["note"], element)
+    {
       unwrap(element)
     }
   }

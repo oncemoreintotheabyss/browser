@@ -9,7 +9,8 @@ import Testing
     #expect(!content.contains("<center>"))
     #expect(
       content.contains(
-        #"<figure><img src="/bridge.jpg" alt="The bridge" width="640" height="480">"#))
+        #"<figure><img src="https://example.com/bridge.jpg" alt="The bridge" width="640" height="480">"#
+      ))
     #expect(content.contains(#"<figcaption class="caption">"#))
   }
 
@@ -35,7 +36,7 @@ import Testing
 
   @Test(arguments: [
     "<pre><code class=\"language-swift\">let level = 4\n\nprint(level)</code></pre>",
-    #"<blockquote cite="/mayor"><p>Stay upstairs.</p></blockquote>"#,
+    #"<blockquote cite="https://example.com/mayor"><p>Stay upstairs.</p></blockquote>"#,
     #"<ol start="3"><li>Three</li><li>Four<ul><li>Four and a half</li></ul></li></ol>"#,
     "<dl><dt>Sill</dt><dd>The foot of a window.</dd></dl>",
     ##"<sup id="ref-1"><a href="#note-1">1</a></sup>"##,

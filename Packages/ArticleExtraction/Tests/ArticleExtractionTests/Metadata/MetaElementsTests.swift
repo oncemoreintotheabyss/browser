@@ -27,6 +27,6 @@ import Testing
 
   @Test func areNilWhenThePageSaysNothing() throws {
     let article = try #require(try FixturePage("Metadata/nothing").article)
-    #expect(article == Article(content: article.content))
+    #expect(article == Article(content: article.content, excerpt: article.excerpt))
   }
 }

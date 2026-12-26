@@ -7,10 +7,12 @@ import WebURL
 struct Page {
   var tree: DocumentTree
   let document: NodeID
+  let url: WebURL
 
   /// Parses `html` with scripting off, so that `noscript` holds elements: pages keep images
   /// there that only a script would show otherwise.
   init(html: String, url: WebURL) {
+    self.url = url
     tree = DocumentTree()
     document = tree.parseDocument(html, isScriptingEnabled: false)
     tree.dom.setURL(url.serialized, of: document)

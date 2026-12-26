@@ -30,6 +30,35 @@ import Testing
     #expect(heap.internalSlots.isEmpty)
   }
 
+  @Test func anObjectMadeInADeadObjectsRowHasNoneOfItsSlotsOrHostData() {
+    var heap = JSHeap()
+    let scope = heap.openRootScope()
+    let dead = heap.rootedObject()
+    heap.setInternalSlots(InternalSlots(kind: 0), of: dead)
+    heap.setHostData(7, of: dead)
+    heap.closeRootScope(scope)
+    heap.collectGarbage()
+    let reused = heap.rootedObject()
+    #expect(reused.index == dead.index)
+    #expect(heap.internalSlots(of: reused) == nil)
+    #expect(heap.hostData(of: reused) == nil)
+    #expect(heap.internalSlots.isEmpty)
+    #expect(heap.hostData.isEmpty)
+  }
+
+  @Test func clearingInternalSlotsOrHostDataRemovesThem() {
+    var heap = JSHeap()
+    let object = heap.rootedObject()
+    heap.setInternalSlots(InternalSlots(kind: 0), of: object)
+    heap.setHostData(7, of: object)
+    heap.setInternalSlots(nil, of: object)
+    heap.setHostData(nil, of: object)
+    #expect(heap.internalSlots(of: object) == nil)
+    #expect(heap.hostData(of: object) == nil)
+    let missing = heap.withInternalSlots(of: object) { $0.kind }
+    #expect(missing == nil)
+  }
+
   @Test func withInternalSlotsChangesThemInPlace() {
     var heap = JSHeap()
     let object = heap.rootedObject()

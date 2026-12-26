@@ -76,7 +76,7 @@ extension JSHeap {
         }
       } else if let object = value.object, objects.mark(object.index) {
         appendReferences(of: object, to: &worklist)
-        if !hostData.isEmpty, let data = hostData[object.index] {
+        if objects[object.index].hasHostData, let data = hostData[object.index] {
           var marker = HostMarker()
           hostTracer.trace(object, hostData: data, marker: &marker)
           worklist.append(contentsOf: marker.values)

@@ -55,12 +55,14 @@ public struct WeakCell: Sendable {
 extension JSHeap {
   /// The object's internal slots, or nil if it has none.
   public func internalSlots(of object: JSObject) -> InternalSlots? {
-    internalSlots[object.index]
+    guard objects[object.index].hasInternalSlots else { return nil }
+    return internalSlots[object.index]
   }
 
   public mutating func setInternalSlots(_ slots: InternalSlots?, of object: JSObject) {
     precondition(objects.isLive(object.index), "Internal slots for a dead object")
     internalSlots[object.index] = slots
+    objects[object.index].hasInternalSlots = slots != nil
   }
 
   /// Changes the object's internal slots in place, without copying them, and
@@ -69,7 +71,7 @@ extension JSHeap {
     of object: JSObject,
     _ body: (inout InternalSlots) throws(Failure) -> Result
   ) throws(Failure) -> Result? {
-    guard internalSlots[object.index] != nil else { return nil }
+    guard objects[object.index].hasInternalSlots else { return nil }
     return try body(&internalSlots[object.index]!)
   }
 }

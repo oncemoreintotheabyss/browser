@@ -1,1 +1,40 @@
-(harness)
+after('createScript #1';,'#2;') on <div> should pass
+after('createScript #1';,'#2;') on <script> should pass
+after('createScript';) on <div> should pass
+after('createScript';) on <script> should pass
+after('mixed';,'script';) on <div> should pass
+after('mixed';,'script';) on <script> should pass
+after([object Object],'script';) on <div> should pass
+after([object Object],'script';) on <script> should pass
+append('createScript #1';,'#2;') on <div> should pass
+append('createScript #1';,'#2;') on <script> should pass
+append('createScript';) on <div> should pass
+append('createScript';) on <script> should pass
+append('mixed';,'script';) on <div> should pass
+append('mixed';,'script';) on <script> should pass
+append([object Object],'script';) on <div> should pass
+append([object Object],'script';) on <script> should pass
+before('createScript #1';,'#2;') on <div> should pass
+before('createScript #1';,'#2;') on <script> should pass
+before('createScript';) on <div> should pass
+before('createScript';) on <script> should pass
+before('mixed';,'script';) on <div> should pass
+before('mixed';,'script';) on <script> should pass
+before([object Object],'script';) on <div> should pass
+before([object Object],'script';) on <script> should pass
+prepend('createScript #1';,'#2;') on <div> should pass
+prepend('createScript #1';,'#2;') on <script> should pass
+prepend('createScript';) on <div> should pass
+prepend('createScript';) on <script> should pass
+prepend('mixed';,'script';) on <div> should pass
+prepend('mixed';,'script';) on <script> should pass
+prepend([object Object],'script';) on <div> should pass
+prepend([object Object],'script';) on <script> should pass
+replaceWith('createScript #1';,'#2;') on <div> should pass
+replaceWith('createScript #1';,'#2;') on <script> should pass
+replaceWith('createScript';) on <div> should pass
+replaceWith('createScript';) on <script> should pass
+replaceWith('mixed';,'script';) on <div> should pass
+replaceWith('mixed';,'script';) on <script> should pass
+replaceWith([object Object],'script';) on <div> should pass
+replaceWith([object Object],'script';) on <script> should pass

@@ -1,3 +1,4 @@
+(harness)
 Test whether setHTML executes the fail handler.
 Test whether setHTML loads the image.
 Test whether setHTMLUnsafe executes the fail handler.

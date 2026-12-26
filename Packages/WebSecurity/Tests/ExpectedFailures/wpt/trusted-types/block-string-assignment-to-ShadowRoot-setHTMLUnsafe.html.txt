@@ -1,1 +1,5 @@
-(harness)
+`shadowRoot.setHTMLUnsafe(null)` throws.
+`shadowRoot.setHTMLUnsafe(string)` assigned via default policy (successful HTML transformation).
+`shadowRoot.setHTMLUnsafe(string)` assigned via default policy does not throw
+`shadowRoot.setHTMLUnsafe(string)` throws.
+shadowRoot.setHTMLUnsafe(html) assigned via policy (successful HTML transformation).

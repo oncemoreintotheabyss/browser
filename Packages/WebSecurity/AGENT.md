@@ -158,11 +158,13 @@ The ported cases are checked and count under the upstream files they came from (
 "wpt document-policy", "wpt hsts", and "wpt https-upgrades" are counted the same way, with nothing run yet (#928).
 "wpt trusted-types" runs every page of `trusted-types/` whole through WPTTestharness, in JavaScriptCore with its Trusted Types bindings (`WPTTrustedTypesPageTests`), its subtests matched to upstream's by name.
 The bindings enforce this package's Trusted Types checks over the page's Content Security Policies (`PageTrustedTypes`, through ScriptEngineInterface's `TrustedTypesEnforcement`): those of its `<meta>` elements, read at each check, and of its `.headers` file.
-Nothing is served and no selector engine is given, so the subtests that need a test server, `.sub` substitutions, reports, workers, `eval()` checks, or `querySelector` are expected failures.
+Nothing is served, so the subtests that need a test server, `.sub` substitutions, reports, workers, or `eval()` checks are expected failures.
+Selectors are Selectors' `SelectorParser` matched over Style's `DOMSelectorTree` (`PageSelectors`), as Fetch's pages have them.
 Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTNotRunYetTests.fetchedFolders`), so a count never depends on folders another package put in the shared suite cache.
 A file whose helper lies outside them counts as a lower bound, as if the helper were missing.
 "wpt sanitizer-api" runs every page of `sanitizer-api/` the same way (`WPTSanitizerPageTests`, #3198), JavaScriptCore's `Sanitizer` class configured by this package's `SanitizerConfig` (`PageSanitizing`, through ScriptEngineInterface's `HTMLSanitizing`).
-`setHTML()` and `parseHTML()` wait on the HTML parser sanitizing (#3189, #3190), so their subtests are expected failures.
+`setHTML()` and `parseHTML()` parse with this package's configuration as the HTML parser asks it (`ParserSanitizerConfiguration`, from `SanitizerConfig.forParsing`).
+The `.sub.dat` files the tree-construction pages fetch are not served, so those pages register none of their cases.
 
 ## Decisions
 

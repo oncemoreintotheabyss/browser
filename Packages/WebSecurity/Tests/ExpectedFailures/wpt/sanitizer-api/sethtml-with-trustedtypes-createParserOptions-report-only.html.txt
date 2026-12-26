@@ -1,1 +1,135 @@
 (harness)
+Document.parseHTMLUnsafe: default createParserOptions returning null and createHTML returning null reports two violations in report-only mode
+Document.parseHTMLUnsafe: default createParserOptions returning null and createHTML returning undefined reports two violations in report-only mode
+Document.parseHTMLUnsafe: default createParserOptions returning null with TrustedHTML does not throw in report-only mode and reports violation
+Document.parseHTMLUnsafe: default createParserOptions returning undefined and createHTML returning null reports two violations in report-only mode
+Document.parseHTMLUnsafe: default createParserOptions returning undefined and createHTML returning undefined reports two violations in report-only mode
+Document.parseHTMLUnsafe: default createParserOptions returning undefined with TrustedHTML does not throw in report-only mode and reports violation
+Document.parseHTMLUnsafe: default policy createParserOptions with sanitizer does not report violation
+Document.parseHTMLUnsafe: without default policy, report-only does not throw and reports violation
+Element.appendHTMLUnsafe: JS exception in createParserOptions is rethrown in report-only mode
+Element.appendHTMLUnsafe: caller-provided TrustedHTMLParserOptions without sanitizer does not report violation
+Element.appendHTMLUnsafe: default createParserOptions returning null and createHTML returning null reports two violations in report-only mode
+Element.appendHTMLUnsafe: default createParserOptions returning null and createHTML returning undefined reports two violations in report-only mode
+Element.appendHTMLUnsafe: default createParserOptions returning null does not throw in report-only mode and reports violation
+Element.appendHTMLUnsafe: default createParserOptions returning null with TrustedHTML does not throw in report-only mode and reports violation
+Element.appendHTMLUnsafe: default createParserOptions returning undefined and createHTML returning null reports two violations in report-only mode
+Element.appendHTMLUnsafe: default createParserOptions returning undefined and createHTML returning undefined reports two violations in report-only mode
+Element.appendHTMLUnsafe: default createParserOptions returning undefined does not throw in report-only mode and reports violation
+Element.appendHTMLUnsafe: default createParserOptions returning undefined with TrustedHTML does not throw in report-only mode and reports violation
+Element.appendHTMLUnsafe: default policy createParserOptions with sanitizer does not report violation
+Element.appendHTMLUnsafe: default policy createParserOptions without sanitizer does not report violation
+Element.appendHTMLUnsafe: without default policy, report-only does not throw and reports violation
+Element.innerHTML: default createParserOptions returning null and createHTML returning null reports two violations in report-only mode
+Element.innerHTML: default createParserOptions returning null and createHTML returning undefined reports two violations in report-only mode
+Element.innerHTML: default createParserOptions returning null with TrustedHTML does not throw in report-only mode and reports violation
+Element.innerHTML: default createParserOptions returning undefined and createHTML returning null reports two violations in report-only mode
+Element.innerHTML: default createParserOptions returning undefined and createHTML returning undefined reports two violations in report-only mode
+Element.innerHTML: default createParserOptions returning undefined with TrustedHTML does not throw in report-only mode and reports violation
+Element.innerHTML: default policy createParserOptions with sanitizer does not report violation
+Element.innerHTML: without default policy, report-only does not throw and reports violation
+Element.prependHTMLUnsafe: JS exception in createParserOptions is rethrown in report-only mode
+Element.prependHTMLUnsafe: caller-provided TrustedHTMLParserOptions without sanitizer does not report violation
+Element.prependHTMLUnsafe: default createParserOptions returning null and createHTML returning null reports two violations in report-only mode
+Element.prependHTMLUnsafe: default createParserOptions returning null and createHTML returning undefined reports two violations in report-only mode
+Element.prependHTMLUnsafe: default createParserOptions returning null does not throw in report-only mode and reports violation
+Element.prependHTMLUnsafe: default createParserOptions returning null with TrustedHTML does not throw in report-only mode and reports violation
+Element.prependHTMLUnsafe: default createParserOptions returning undefined and createHTML returning null reports two violations in report-only mode
+Element.prependHTMLUnsafe: default createParserOptions returning undefined and createHTML returning undefined reports two violations in report-only mode
+Element.prependHTMLUnsafe: default createParserOptions returning undefined does not throw in report-only mode and reports violation
+Element.prependHTMLUnsafe: default createParserOptions returning undefined with TrustedHTML does not throw in report-only mode and reports violation
+Element.prependHTMLUnsafe: default policy createParserOptions with sanitizer does not report violation
+Element.prependHTMLUnsafe: default policy createParserOptions without sanitizer does not report violation
+Element.prependHTMLUnsafe: without default policy, report-only does not throw and reports violation
+Element.setHTMLUnsafe: JS exception in createParserOptions is rethrown in report-only mode
+Element.setHTMLUnsafe: caller-provided TrustedHTMLParserOptions without sanitizer does not report violation
+Element.setHTMLUnsafe: default createParserOptions returning null and createHTML returning null reports two violations in report-only mode
+Element.setHTMLUnsafe: default createParserOptions returning null and createHTML returning undefined reports two violations in report-only mode
+Element.setHTMLUnsafe: default createParserOptions returning null does not throw in report-only mode and reports violation
+Element.setHTMLUnsafe: default createParserOptions returning null with TrustedHTML does not throw in report-only mode and reports violation
+Element.setHTMLUnsafe: default createParserOptions returning undefined and createHTML returning null reports two violations in report-only mode
+Element.setHTMLUnsafe: default createParserOptions returning undefined and createHTML returning undefined reports two violations in report-only mode
+Element.setHTMLUnsafe: default createParserOptions returning undefined does not throw in report-only mode and reports violation
+Element.setHTMLUnsafe: default createParserOptions returning undefined with TrustedHTML does not throw in report-only mode and reports violation
+Element.setHTMLUnsafe: default policy createParserOptions with sanitizer does not report violation
+Element.setHTMLUnsafe: default policy createParserOptions without sanitizer does not report violation
+Element.setHTMLUnsafe: without default policy, report-only does not throw and reports violation
+Initialize default policy
+Node.afterHTMLUnsafe: JS exception in createParserOptions is rethrown in report-only mode
+Node.afterHTMLUnsafe: caller-provided TrustedHTMLParserOptions without sanitizer does not report violation
+Node.afterHTMLUnsafe: default createParserOptions returning null and createHTML returning null reports two violations in report-only mode
+Node.afterHTMLUnsafe: default createParserOptions returning null and createHTML returning undefined reports two violations in report-only mode
+Node.afterHTMLUnsafe: default createParserOptions returning null does not throw in report-only mode and reports violation
+Node.afterHTMLUnsafe: default createParserOptions returning null with TrustedHTML does not throw in report-only mode and reports violation
+Node.afterHTMLUnsafe: default createParserOptions returning undefined and createHTML returning null reports two violations in report-only mode
+Node.afterHTMLUnsafe: default createParserOptions returning undefined and createHTML returning undefined reports two violations in report-only mode
+Node.afterHTMLUnsafe: default createParserOptions returning undefined does not throw in report-only mode and reports violation
+Node.afterHTMLUnsafe: default createParserOptions returning undefined with TrustedHTML does not throw in report-only mode and reports violation
+Node.afterHTMLUnsafe: default policy createParserOptions with sanitizer does not report violation
+Node.afterHTMLUnsafe: default policy createParserOptions without sanitizer does not report violation
+Node.afterHTMLUnsafe: without default policy, report-only does not throw and reports violation
+Node.beforeHTMLUnsafe: JS exception in createParserOptions is rethrown in report-only mode
+Node.beforeHTMLUnsafe: caller-provided TrustedHTMLParserOptions without sanitizer does not report violation
+Node.beforeHTMLUnsafe: default createParserOptions returning null and createHTML returning null reports two violations in report-only mode
+Node.beforeHTMLUnsafe: default createParserOptions returning null and createHTML returning undefined reports two violations in report-only mode
+Node.beforeHTMLUnsafe: default createParserOptions returning null does not throw in report-only mode and reports violation
+Node.beforeHTMLUnsafe: default createParserOptions returning null with TrustedHTML does not throw in report-only mode and reports violation
+Node.beforeHTMLUnsafe: default createParserOptions returning undefined and createHTML returning null reports two violations in report-only mode
+Node.beforeHTMLUnsafe: default createParserOptions returning undefined and createHTML returning undefined reports two violations in report-only mode
+Node.beforeHTMLUnsafe: default createParserOptions returning undefined does not throw in report-only mode and reports violation
+Node.beforeHTMLUnsafe: default createParserOptions returning undefined with TrustedHTML does not throw in report-only mode and reports violation
+Node.beforeHTMLUnsafe: default policy createParserOptions with sanitizer does not report violation
+Node.beforeHTMLUnsafe: default policy createParserOptions without sanitizer does not report violation
+Node.beforeHTMLUnsafe: without default policy, report-only does not throw and reports violation
+Node.replaceWithHTMLUnsafe: JS exception in createParserOptions is rethrown in report-only mode
+Node.replaceWithHTMLUnsafe: caller-provided TrustedHTMLParserOptions without sanitizer does not report violation
+Node.replaceWithHTMLUnsafe: default createParserOptions returning null and createHTML returning null reports two violations in report-only mode
+Node.replaceWithHTMLUnsafe: default createParserOptions returning null and createHTML returning undefined reports two violations in report-only mode
+Node.replaceWithHTMLUnsafe: default createParserOptions returning null does not throw in report-only mode and reports violation
+Node.replaceWithHTMLUnsafe: default createParserOptions returning null with TrustedHTML does not throw in report-only mode and reports violation
+Node.replaceWithHTMLUnsafe: default createParserOptions returning undefined and createHTML returning null reports two violations in report-only mode
+Node.replaceWithHTMLUnsafe: default createParserOptions returning undefined and createHTML returning undefined reports two violations in report-only mode
+Node.replaceWithHTMLUnsafe: default createParserOptions returning undefined does not throw in report-only mode and reports violation
+Node.replaceWithHTMLUnsafe: default createParserOptions returning undefined with TrustedHTML does not throw in report-only mode and reports violation
+Node.replaceWithHTMLUnsafe: default policy createParserOptions with sanitizer does not report violation
+Node.replaceWithHTMLUnsafe: default policy createParserOptions without sanitizer does not report violation
+Node.replaceWithHTMLUnsafe: without default policy, report-only does not throw and reports violation
+ShadowRoot.appendHTMLUnsafe: JS exception in createParserOptions is rethrown in report-only mode
+ShadowRoot.appendHTMLUnsafe: caller-provided TrustedHTMLParserOptions without sanitizer does not report violation
+ShadowRoot.appendHTMLUnsafe: default createParserOptions returning null and createHTML returning null reports two violations in report-only mode
+ShadowRoot.appendHTMLUnsafe: default createParserOptions returning null and createHTML returning undefined reports two violations in report-only mode
+ShadowRoot.appendHTMLUnsafe: default createParserOptions returning null does not throw in report-only mode and reports violation
+ShadowRoot.appendHTMLUnsafe: default createParserOptions returning null with TrustedHTML does not throw in report-only mode and reports violation
+ShadowRoot.appendHTMLUnsafe: default createParserOptions returning undefined and createHTML returning null reports two violations in report-only mode
+ShadowRoot.appendHTMLUnsafe: default createParserOptions returning undefined and createHTML returning undefined reports two violations in report-only mode
+ShadowRoot.appendHTMLUnsafe: default createParserOptions returning undefined does not throw in report-only mode and reports violation
+ShadowRoot.appendHTMLUnsafe: default createParserOptions returning undefined with TrustedHTML does not throw in report-only mode and reports violation
+ShadowRoot.appendHTMLUnsafe: default policy createParserOptions with sanitizer does not report violation
+ShadowRoot.appendHTMLUnsafe: default policy createParserOptions without sanitizer does not report violation
+ShadowRoot.appendHTMLUnsafe: without default policy, report-only does not throw and reports violation
+ShadowRoot.prependHTMLUnsafe: JS exception in createParserOptions is rethrown in report-only mode
+ShadowRoot.prependHTMLUnsafe: caller-provided TrustedHTMLParserOptions without sanitizer does not report violation
+ShadowRoot.prependHTMLUnsafe: default createParserOptions returning null and createHTML returning null reports two violations in report-only mode
+ShadowRoot.prependHTMLUnsafe: default createParserOptions returning null and createHTML returning undefined reports two violations in report-only mode
+ShadowRoot.prependHTMLUnsafe: default createParserOptions returning null does not throw in report-only mode and reports violation
+ShadowRoot.prependHTMLUnsafe: default createParserOptions returning null with TrustedHTML does not throw in report-only mode and reports violation
+ShadowRoot.prependHTMLUnsafe: default createParserOptions returning undefined and createHTML returning null reports two violations in report-only mode
+ShadowRoot.prependHTMLUnsafe: default createParserOptions returning undefined and createHTML returning undefined reports two violations in report-only mode
+ShadowRoot.prependHTMLUnsafe: default createParserOptions returning undefined does not throw in report-only mode and reports violation
+ShadowRoot.prependHTMLUnsafe: default createParserOptions returning undefined with TrustedHTML does not throw in report-only mode and reports violation
+ShadowRoot.prependHTMLUnsafe: default policy createParserOptions with sanitizer does not report violation
+ShadowRoot.prependHTMLUnsafe: default policy createParserOptions without sanitizer does not report violation
+ShadowRoot.prependHTMLUnsafe: without default policy, report-only does not throw and reports violation
+ShadowRoot.setHTMLUnsafe: JS exception in createParserOptions is rethrown in report-only mode
+ShadowRoot.setHTMLUnsafe: caller-provided TrustedHTMLParserOptions without sanitizer does not report violation
+ShadowRoot.setHTMLUnsafe: default createParserOptions returning null and createHTML returning null reports two violations in report-only mode
+ShadowRoot.setHTMLUnsafe: default createParserOptions returning null and createHTML returning undefined reports two violations in report-only mode
+ShadowRoot.setHTMLUnsafe: default createParserOptions returning null does not throw in report-only mode and reports violation
+ShadowRoot.setHTMLUnsafe: default createParserOptions returning null with TrustedHTML does not throw in report-only mode and reports violation
+ShadowRoot.setHTMLUnsafe: default createParserOptions returning undefined and createHTML returning null reports two violations in report-only mode
+ShadowRoot.setHTMLUnsafe: default createParserOptions returning undefined and createHTML returning undefined reports two violations in report-only mode
+ShadowRoot.setHTMLUnsafe: default createParserOptions returning undefined does not throw in report-only mode and reports violation
+ShadowRoot.setHTMLUnsafe: default createParserOptions returning undefined with TrustedHTML does not throw in report-only mode and reports violation
+ShadowRoot.setHTMLUnsafe: default policy createParserOptions with sanitizer does not report violation
+ShadowRoot.setHTMLUnsafe: default policy createParserOptions without sanitizer does not report violation
+ShadowRoot.setHTMLUnsafe: without default policy, report-only does not throw and reports violation

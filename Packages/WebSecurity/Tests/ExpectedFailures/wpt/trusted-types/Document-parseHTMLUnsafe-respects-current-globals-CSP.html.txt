@@ -1,1 +1,0 @@
-The helper frame's Document.parseHTMLUnsafe() does not enforce Trusted Types when called from this document.

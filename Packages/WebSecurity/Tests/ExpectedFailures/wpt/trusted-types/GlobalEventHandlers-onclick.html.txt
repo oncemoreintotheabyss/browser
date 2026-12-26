@@ -1,1 +1,2 @@
 (harness)
+a.setAttribute('onclick') sets a trusted script.

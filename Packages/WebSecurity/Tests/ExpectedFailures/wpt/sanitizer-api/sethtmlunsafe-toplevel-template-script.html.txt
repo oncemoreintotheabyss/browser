@@ -1,3 +1,2 @@
 Top-level <script> parsed through setHTMLUnsafe() with runScripts: true executes
-Top-level <script> parsed through setHTMLUnsafe() without runScripts does not execute
 Top-level template and script testcases from sub.dat

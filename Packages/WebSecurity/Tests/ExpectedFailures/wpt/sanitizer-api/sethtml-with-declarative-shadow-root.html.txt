@@ -7,4 +7,3 @@ template with shadowrootmode should be processed as a normal template when the s
 template with shadowrootmode should be removed by safe default
 template with shadowrootmode should create a shadow root in unsafe mode with an empty sanitizer config
 template with shadowrootmode should not be processed when <template> is forbidden
-template with shadowrootmode should not be removed in unsafe mode

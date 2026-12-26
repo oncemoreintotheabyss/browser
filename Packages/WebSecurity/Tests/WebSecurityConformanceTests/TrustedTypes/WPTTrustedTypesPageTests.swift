@@ -44,7 +44,7 @@ import WPTTestharness
     let page = TestharnessPage(path: path, root: suiteFolder, origin: origin)
     let headers = suiteFolder.appending(path: path + ".headers")
     let results = try page.run(
-      engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
+      engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
       computedStyle: NoPageComputedStyle(), urls: PageURLs(),
       trustedTypes: PageTrustedTypes(headersFile: headers))
     let file = WPTTestFile(

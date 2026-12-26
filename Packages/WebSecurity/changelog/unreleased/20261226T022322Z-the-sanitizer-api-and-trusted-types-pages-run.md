@@ -1,0 +1,1 @@
+- The sanitizer-api and trusted-types pages run setHTML() and parseHTML() through the parser sanitizer, and query their documents with real selectors.

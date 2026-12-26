@@ -1,4 +1,0 @@
-setHTML parses in quirks mode
-setHTML with a config parses in quirks mode
-setHTMLUnsafe parses in quirks mode
-setHTMLUnsafe with a config parses in quirks mode

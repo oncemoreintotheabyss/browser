@@ -1,1 +1,4 @@
-(harness)
+setAttribute and setAttributeNode respect the element's node document's global's CSP;\u{A} Element=iframe; Parent=div; Attribute=srcdoc
+setAttribute and setAttributeNode respect the element's node document's global's CSP;\u{A} Element=script; Parent=div; Attribute=src
+setAttribute and setAttributeNode respect the element's node document's global's CSP;\u{A} Element=script; Parent=svg; Attribute=href
+setAttribute and setAttributeNode respect the element's node document's global's CSP;\u{A} Element=script; Parent=svg; Attribute=xlink:href

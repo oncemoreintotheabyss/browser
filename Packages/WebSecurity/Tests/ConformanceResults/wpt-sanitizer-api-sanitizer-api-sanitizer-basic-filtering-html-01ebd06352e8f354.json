@@ -1,11 +1,11 @@
 {
   "area" : "Networking",
   "errata" : 0,
-  "errors" : 1,
-  "expectedFailures" : 1,
+  "errors" : 0,
+  "expectedFailures" : 118,
   "name" : "wpt sanitizer-api",
   "package" : "WebSecurity",
-  "passing" : 0,
+  "passing" : 236,
   "path" : "sanitizer-api/sanitizer-basic-filtering.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
@@ -14,6 +14,6 @@
   "skipped" : 0,
   "spec" : "sanitizer-api",
   "suite" : "wpt",
-  "total" : 1,
-  "upstreamTotal" : 1
+  "total" : 354,
+  "upstreamTotal" : 354
 }

@@ -1,1 +1,1 @@
-(harness)
+outerHTML with html assigned via policy (successful HTML transformation).

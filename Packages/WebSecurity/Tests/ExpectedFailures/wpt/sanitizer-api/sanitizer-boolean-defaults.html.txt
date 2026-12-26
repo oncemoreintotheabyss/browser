@@ -1,3 +1,0 @@
-comments
-data attributes
-javascript URLs

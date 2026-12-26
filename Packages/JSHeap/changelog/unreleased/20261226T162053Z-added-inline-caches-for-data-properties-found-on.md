@@ -1,0 +1,1 @@
+- Added inline caches for data properties found on a receiver's prototype or one link further.

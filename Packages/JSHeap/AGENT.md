@@ -48,6 +48,7 @@ Exposed to other packages (the interpreter, built-ins, and Bindings):
 - Inline caches: `shapeID(of:)`, `cacheableProperty(_:_:)` gives a `CachedProperty`, and `cachedValue(of:_:)` and `setCachedValue(_:of:_:)` read and write it, returning nil or false on a miss.
   The validity rule is on `CachedProperty`: same shape means same slot and attributes for an own data property.
   An object in dictionary mode (the global object, with more than 64 properties) is cached by the key's position in its dictionary, and a hit checks the key and attributes there.
+  `cacheableInheritedProperty(_:_:)` caches a data property found on the receiver's prototype or one link further, never writable; `cachedValue` then also checks the receiver's shape and kind and each prototype link.
 - The register file: `pushRegisters`, `truncateRegisters(to:)`, `registerCount`, `heap[register:]`, all inlinable, over the root stack.
 - Host data and tracing for Bindings: `setHostData(_:of:)`, `hostData(of:)`, the `HostTracer` protocol and `HostMarker`, and `collectGarbage(hostTracer:)`.
 - Internal slots of built-in objects: `InternalSlots` (a `kind` the interpreter numbers, strong `values`, untraced `positions` for Map and Set lookups, weak-keyed `ephemerons` for WeakMap, WeakSet, and WeakRef, FinalizationRegistry `weakCells` of `WeakCell`, and the `finalized` held values a collection moved out of them), with `internalSlots(of:)`, `setInternalSlots(_:of:)`, and `withInternalSlots(of:_:)` to change them in place.

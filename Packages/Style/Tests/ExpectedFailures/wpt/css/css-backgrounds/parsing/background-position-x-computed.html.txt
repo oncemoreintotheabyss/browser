@@ -1,0 +1,2 @@
+Property background-position-x value 'x-end'
+Property background-position-x value 'x-start'

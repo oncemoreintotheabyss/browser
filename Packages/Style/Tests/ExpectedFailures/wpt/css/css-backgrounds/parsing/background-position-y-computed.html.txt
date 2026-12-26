@@ -1,0 +1,2 @@
+Property background-position-y value 'y-end'
+Property background-position-y value 'y-start'

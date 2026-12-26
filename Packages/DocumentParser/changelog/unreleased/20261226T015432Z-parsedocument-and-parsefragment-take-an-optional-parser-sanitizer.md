@@ -1,0 +1,1 @@
+- parseDocument and parseFragment take an optional parser sanitizer configuration, which the HTML tree builder sanitizes with as it parses.

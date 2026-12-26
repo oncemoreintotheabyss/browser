@@ -1,0 +1,1 @@
+- A grid sized by its contents counts auto-fill and auto-fit columns against a percentage max-width or min-width of a known containing block.

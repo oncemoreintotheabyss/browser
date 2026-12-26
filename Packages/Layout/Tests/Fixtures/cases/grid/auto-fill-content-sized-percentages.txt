@@ -1,0 +1,9 @@
+viewport 400x600
+block node=0 (0,0) 400x60
+  block node=1 (0,0) 200x40
+    block node=2 (0,0) 100x20
+    block node=3 (100,0) 100x20
+    block node=4 (0,20) 100x20
+  block node=5 (0,40) 300x20
+    block node=6 (0,40) 100x20
+    block node=7 (100,40) 100x20

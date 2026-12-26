@@ -16,7 +16,9 @@ extension IntrinsicWidths {
   func flexItemContribution(of item: Box) -> IntrinsicSizes {
     let style = item.style
     let outside = Self.outside(of: item)
-    let contents = contentSizes(of: item)
+    // The item's containing block is not the one `containingBlockWidth` is the width of.
+    let contents = IntrinsicWidths(measurer: measurer, definiteHeight: definiteHeight)
+      .contentSizes(of: item)
     let preferred = Self.outerPreferredWidth(of: item, outside: outside) ?? 0
     let base = outerFlexBaseSize(of: item, contents: contents, outside: outside)
     let limits = mainSizeLimits(of: item, contents: contents, outside: outside)

@@ -32,6 +32,11 @@ struct IntrinsicWidths {
   /// boxes it contains resolve against it. Boxes further down are measured
   /// without it.
   var definiteHeight: Double?
+  /// The width of the containing block of the box whose content sizes are asked for, when its
+  /// layout knows it: a grid container counts its `auto-fill` and `auto-fit` columns against a
+  /// percentage `max-width` or `min-width` of it (CSS Grid Layout 2, section 7.2.3.2). Boxes
+  /// further down are measured without it.
+  var containingBlockWidth: Double?
 
   /// The widths of a block container's content box.
   func contentSizes(of box: Box) -> IntrinsicSizes {

@@ -48,13 +48,15 @@ extension IntrinsicWidths {
   /// container has a definite min size in the relevant axis, the number of repetitions is the
   /// smallest possible positive integer that fulfills that minimum requirement." A `width` or
   /// `max-width` length is the first, raised to the `min-width` (CSS 2, section 10.4); a
-  /// `min-width` length alone the second. Percentages count as none here, as everywhere in
+  /// `min-width` length alone the second. A percentage resolves against `containingBlockWidth`
+  /// when the layout of this box knows it, and counts as none otherwise, as everywhere in
   /// intrinsic widths.
   private func repetitionLimits(of style: ComputedStyle) -> (maximum: Double?, minimum: Double?) {
-    let edges = BoxEdges(style: style, containingBlockWidth: 0)
+    let edges = BoxEdges(style: style, containingBlockWidth: containingBlockWidth ?? 0)
     func contentWidth(_ value: LengthPercentage?) -> Double? {
-      guard let value, !value.hasPercentage else { return nil }
-      let width = value.resolved(against: 0)
+      guard let value else { return nil }
+      if value.hasPercentage, containingBlockWidth == nil { return nil }
+      let width = value.resolved(against: containingBlockWidth ?? 0)
       return max(0, style.boxSizing == .borderBox ? width - edges.horizontal : width)
     }
     let minimum = contentWidth(style.minWidth.lengthPercentage).flatMap { $0 > 0 ? $0 : nil }

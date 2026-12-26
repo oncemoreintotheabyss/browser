@@ -32,8 +32,17 @@ final class RecordingPage: Page {
 
   func load(_ url: URL) {
     lastNavigationFailure = nil
+    html = nil
     currentURL = url
     title = url.host() ?? ""
+  }
+
+  /// The HTML last loaded, if that is what was loaded last.
+  private(set) var html: String?
+
+  func load(html: String, baseURL: URL) {
+    load(baseURL)
+    self.html = html
   }
 
   /// Ends the navigation in progress the way an engine would when it fails.

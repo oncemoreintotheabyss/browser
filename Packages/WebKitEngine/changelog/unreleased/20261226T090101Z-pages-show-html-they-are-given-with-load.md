@@ -1,0 +1,1 @@
+- Pages show HTML they are given with `load(html:baseURL:)`.

@@ -104,6 +104,20 @@ struct DocumentFetcher: Sendable {
     }
   }
 
+  /// The document that `html` is, as if `url` had answered with it.
+  @concurrent
+  func resource(html: String, at url: WebURL) async throws(LoadFailure) -> FetchedResource {
+    let response = TransportResponse(
+      url: url, contentType: "text/html;charset=utf-8", body: Array(html.utf8))
+    do {
+      let document = try DocumentLoader(transport: transport).document(
+        from: response, isLocal: url.scheme == "file")
+      return .document(FetchedDocument(document: document, body: response.body))
+    } catch {
+      throw LoadFailure(loadingError: error)
+    }
+  }
+
   /// The document made to show an image of `type`, from `ImageDocument`'s response for it.
   /// The document's type is the image's, as HTML says.
   private func imageResource(

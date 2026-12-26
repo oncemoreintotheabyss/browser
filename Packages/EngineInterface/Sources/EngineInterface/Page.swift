@@ -81,6 +81,14 @@ public protocol Page: AnyObject, Observable {
   /// Starts loading the given URL, adding it to this page's history.
   func load(_ url: URL)
 
+  /// Shows `html` as a document whose address is `baseURL`, without fetching
+  /// that address. The rest of the page's state follows as for any document,
+  /// and what it links to and loads is resolved against `baseURL`.
+  ///
+  /// It is for a page the app makes for this. What it does to the page's
+  /// back and forward history, and what reloading shows, is left open.
+  func load(html: String, baseURL: URL)
+
   /// Loads the current content again.
   func reload()
 

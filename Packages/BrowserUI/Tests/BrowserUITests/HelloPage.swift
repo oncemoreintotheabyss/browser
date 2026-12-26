@@ -34,6 +34,10 @@ final class HelloPage: Page {
     currentURL = url
   }
 
+  func load(html: String, baseURL: URL) {
+    currentURL = baseURL
+  }
+
   func find(_ text: String, direction: FindDirection) async -> FindResult {
     .none
   }

@@ -54,6 +54,14 @@ final class FakePage: Page {
     startLoading()
   }
 
+  /// The HTML the page was last given to show, if any.
+  private(set) var loadedHTML: String?
+
+  func load(html: String, baseURL: URL) {
+    loadedHTML = html
+    load(baseURL)
+  }
+
   private func addToHistory(_ url: URL) {
     history = Array(history.prefix(historyIndex + 1)) + [url]
     historyIndex = history.count - 1

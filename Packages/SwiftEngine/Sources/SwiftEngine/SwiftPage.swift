@@ -145,12 +145,14 @@ final class SwiftPage: Page {
   }
 
   func load(_ url: URL) {
-    guard let webURL = WebURL(url.absoluteString) else {
-      lastNavigationFailure = NavigationFailure(
-        reason: .other, url: url, description: "\(url.absoluteString) is not a valid address")
-      return
-    }
+    guard let webURL = WebURL(url.absoluteString) else { return refuse(url) }
     navigate(to: webURL, kind: .push)
+  }
+
+  /// Reports that `url` is no address this engine can load.
+  func refuse(_ url: URL) {
+    lastNavigationFailure = NavigationFailure(
+      reason: .other, url: url, description: "\(url.absoluteString) is not a valid address")
   }
 
   func reload() {
@@ -195,6 +197,15 @@ final class SwiftPage: Page {
     if kind == .push, isFragmentNavigation(to: url) {
       return navigateToFragment(url)
     }
+    startNavigation(to: url, kind: kind) { [fetcher] in try await fetcher.resource(at: url) }
+  }
+
+  /// Starts a navigation to what `resource` gives, whose address is `url` unless it was
+  /// redirected.
+  func startNavigation(
+    to url: WebURL, kind: NavigationKind,
+    resource: @escaping @Sendable () async throws -> FetchedResource
+  ) {
     navigation?.task.cancel()
     lateStylesheets?.cancel()
     lateStylesheets = nil
@@ -204,9 +215,9 @@ final class SwiftPage: Page {
     isLoading = true
     estimatedProgress = 0.1
     let source = history.current?.url
-    let task = Task { [weak self, fetcher, preparation, scripting] in
+    let task = Task { [weak self, preparation, scripting] in
       do {
-        let resource = try await fetcher.resource(at: url)
+        let resource = try await resource()
         guard let self, self.isCurrentNavigation(number) else { return }
         guard case .document(let fetched) = resource else {
           if case .file(let response, _) = resource {

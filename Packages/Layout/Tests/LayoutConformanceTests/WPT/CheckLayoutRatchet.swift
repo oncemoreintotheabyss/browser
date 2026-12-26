@@ -38,6 +38,7 @@ struct CheckLayoutRatchet: SuiteAdapter {
     "css/css-exclusions",
     "css/css-flexbox",
     "css/css-gaps",
+    "css/css-grid",
     "css/css-inline",
     "css/css-lists",
     "css/css-logical",

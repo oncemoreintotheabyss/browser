@@ -1,0 +1,1 @@
+- The web-platform-tests pages resolve their URLs against their base elements.

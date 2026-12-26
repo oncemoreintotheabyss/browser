@@ -1,1 +1,0 @@
-XMLHttpRequest: send() - non same-origin (folder.txt)

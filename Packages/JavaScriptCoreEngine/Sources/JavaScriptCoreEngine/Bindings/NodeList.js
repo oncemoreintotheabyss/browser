@@ -8,12 +8,15 @@
 (function (native, bindings) {
   "use strict";
 
+  // Each collection's function that gives its nodes: the same array for a snapshot, the
+  // nodes it holds now for a live collection.
   const contents = new WeakMap();
   const items = (list) => {
-    const nodes = contents.get(list);
-    if (nodes === undefined) throw new TypeError("Illegal invocation");
-    return nodes;
+    const nodesOf = contents.get(list);
+    if (nodesOf === undefined) throw new TypeError("Illegal invocation");
+    return nodesOf();
   };
+  bindings.collectionItems = items;
 
   // A property name that is an array index, as a number; undefined for any other name.
   // https://webidl.spec.whatwg.org/#dfn-array-index-property-name
@@ -49,31 +52,34 @@
     return names;
   }
 
-  // A legacy platform object over `nodes`, with named properties when `named` is true.
-  function collection(prototype, nodes, named) {
+  // A legacy platform object over the nodes `nodesOf` gives, with named properties when
+  // `namedItemOf` is a function that finds the item a name names among them.
+  function collection(prototype, nodesOf, namedItemOf) {
     const target = Object.create(prototype);
     // The named property visibility algorithm: a supported name the object and its prototype
     // chain do not have already.
     // https://webidl.spec.whatwg.org/#legacy-platform-object-property-visibility
     const namedProperty = (name) => {
-      if (!named || typeof name !== "string" || index(name) !== undefined) return null;
+      if (namedItemOf === null || typeof name !== "string" || index(name) !== undefined) return null;
       if (Reflect.has(target, name)) return null;
-      return namedItem(nodes, name);
+      return namedItemOf(nodesOf(), name);
     };
     const proxy = new Proxy(target, {
       get(target, name, receiver) {
         const position = index(name);
-        if (position !== undefined) return nodes[position];
+        if (position !== undefined) return nodesOf()[position];
         return namedProperty(name) ?? Reflect.get(target, name, receiver);
       },
       has(target, name) {
         const position = index(name);
-        if (position !== undefined) return position < nodes.length;
+        if (position !== undefined) return position < nodesOf().length;
         return namedProperty(name) !== null || Reflect.has(target, name);
       },
       // https://webidl.spec.whatwg.org/#legacy-platform-object-ownpropertykeys
       ownKeys(target) {
-        const names = named ? supportedNames(nodes).filter((name) => namedProperty(name) !== null) : [];
+        const nodes = nodesOf();
+        const names = namedItemOf === null
+          ? [] : supportedNames(nodes).filter((name) => namedProperty(name) !== null);
         return [...nodes.keys()].map(String).concat(names, Reflect.ownKeys(target));
       },
       // Indices are read-only and enumerable; named properties are read-only and, as
@@ -82,6 +88,7 @@
       getOwnPropertyDescriptor(target, name) {
         const position = index(name);
         if (position !== undefined) {
+          const nodes = nodesOf();
           if (position >= nodes.length) return undefined;
           return { value: nodes[position], writable: false, enumerable: true, configurable: true };
         }
@@ -104,16 +111,17 @@
       // https://webidl.spec.whatwg.org/#legacy-platform-object-delete
       deleteProperty(target, name) {
         const position = index(name);
-        if (position !== undefined) return position >= nodes.length;
+        if (position !== undefined) return position >= nodesOf().length;
         if (namedProperty(name) !== null) return false;
         return Reflect.deleteProperty(target, name);
       },
       // https://webidl.spec.whatwg.org/#legacy-platform-object-preventextensions
       preventExtensions() { return false; },
     });
-    contents.set(proxy, nodes);
+    contents.set(proxy, nodesOf);
     return proxy;
   }
+  bindings.legacyCollection = collection;
 
   class NodeList {
     constructor() { bindings.illegalConstructor(); }
@@ -138,9 +146,14 @@
     [Symbol.iterator]() { return items(this).values(); }
   }
 
-  bindings.nodeList = (handles) => collection(NodeList.prototype, handles.map(bindings.wrap), false);
-  bindings.htmlCollection = (handles) =>
-    collection(HTMLCollection.prototype, handles.map(bindings.wrap), true);
+  bindings.nodeList = (handles) => {
+    const nodes = handles.map(bindings.wrap);
+    return collection(NodeList.prototype, () => nodes, null);
+  };
+  bindings.htmlCollection = (handles) => {
+    const nodes = handles.map(bindings.wrap);
+    return collection(HTMLCollection.prototype, () => nodes, namedItem);
+  };
   bindings.expose("NodeList", NodeList);
   bindings.expose("HTMLCollection", HTMLCollection);
 })

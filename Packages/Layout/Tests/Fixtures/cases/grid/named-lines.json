@@ -1,5 +1,5 @@
 {
-  "description": "Line names are not resolved yet (#871): a named line places as auto and a named span as a span of its count. In three 100 columns, an item at column line 2 to 3 goes to (100, 0), an item named header everywhere is auto-placed after it at (200, 0), and an item spanning 2 to a named line is 200 wide on the second row.",
+  "description": "Named lines (CSS Grid Layout 2, section 8.3). Columns [a] 100 [b] 100 [a] 100 with 50 implicit columns, each item on its own row. The second line named a is line 3, so an item there is at 200. An item from b to the last a spans the second column, at 100. A span to the second a from line 1 finds only one a after it and counts the implicit lines past the explicit grid as named a, so it reaches line 5: 350 wide. A name no line has is the first implicit line, line 5, leaving the implicit column before it empty: at 350. A span back to the nearest a before line 4 starts at line 3. A named span with no definite line beside it is a span of 1: 100 wide.",
   "source": "own",
   "viewport": {
     "width": 400,
@@ -16,15 +16,16 @@
           "node": 2,
           "style": {
             "display": "grid",
-            "grid-template-columns": [100, 100, 100]
+            "grid-auto-columns": [50],
+            "grid-template-columns": [{ "names": ["a"] }, 100, { "names": ["b"] }, 100, { "names": ["a"] }, 100]
           },
           "children": [
             {
               "node": 3,
               "style": {
                 "display": "block",
-                "grid-column-end": 3,
-                "grid-column-start": 2,
+                "grid-column-start": { "name": "a", "line": 2 },
+                "grid-row-start": 1,
                 "height": 20
               }
             },
@@ -32,10 +33,9 @@
               "node": 4,
               "style": {
                 "display": "block",
-                "grid-column-end": { "name": "header" },
-                "grid-column-start": { "name": "header" },
-                "grid-row-end": { "name": "header" },
-                "grid-row-start": { "name": "header", "line": 2 },
+                "grid-column-end": { "name": "a", "line": -1 },
+                "grid-column-start": { "name": "b" },
+                "grid-row-start": 2,
                 "height": 20
               }
             },
@@ -43,7 +43,37 @@
               "node": 5,
               "style": {
                 "display": "block",
-                "grid-column-end": { "name": "side", "span": 2 },
+                "grid-column-end": { "name": "a", "span": 2 },
+                "grid-column-start": 1,
+                "grid-row-start": 3,
+                "height": 20
+              }
+            },
+            {
+              "node": 6,
+              "style": {
+                "display": "block",
+                "grid-column-start": { "name": "nowhere" },
+                "grid-row-start": 4,
+                "height": 20
+              }
+            },
+            {
+              "node": 7,
+              "style": {
+                "display": "block",
+                "grid-column-end": 4,
+                "grid-column-start": { "name": "a", "span": 1 },
+                "grid-row-start": 5,
+                "height": 20
+              }
+            },
+            {
+              "node": 8,
+              "style": {
+                "display": "block",
+                "grid-column-end": { "name": "b", "span": 3 },
+                "grid-row-start": 6,
                 "height": 20
               }
             }

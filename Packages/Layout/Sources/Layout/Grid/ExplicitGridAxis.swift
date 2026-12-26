@@ -19,4 +19,43 @@ struct ExplicitGridAxis {
     sizes = template.sizes(autoRepetitions: repetitions)
     lineNames = template.lineNames(autoRepetitions: repetitions)
   }
+
+  /// The line a line number names, counted from 0: a positive number from the start, a
+  /// negative one from the end of the explicit grid, before which it is negative.
+  func line(_ number: Int) -> Int {
+    number > 0 ? number - 1 : count + 1 + number
+  }
+
+  /// The `number`th line named `name`, from the end when negative. "If not enough lines with
+  /// that name exist, all implicit grid lines are assumed to have that name for the purpose of
+  /// finding this position" (section 8.3), past the end or before the start.
+  func line(_ number: Int, named name: String) -> Int {
+    let named = lines(named: name)
+    if number > 0 {
+      return number <= named.count ? named[number - 1] : count + number - named.count
+    }
+    let back = -number
+    return back <= named.count ? named[named.count - back] : named.count - back
+  }
+
+  /// The `count`th line named `name` after `start`, implicit lines past the explicit grid
+  /// taking the name when there are not enough.
+  func line(after start: Int, count: Int, named name: String) -> Int {
+    let named = lines(named: name).filter { $0 > start }
+    if count <= named.count { return named[count - 1] }
+    return max(start, self.count) + count - named.count
+  }
+
+  /// The `count`th line named `name` before `end`, implicit lines before the explicit grid
+  /// taking the name when there are not enough, which makes it negative.
+  func line(before end: Int, count: Int, named name: String) -> Int {
+    let named = lines(named: name).filter { $0 < end }
+    if count <= named.count { return named[named.count - count] }
+    return min(end, 0) - (count - named.count)
+  }
+
+  /// The explicit lines named `name`, in order.
+  private func lines(named name: String) -> [Int] {
+    lineNames.indices.filter { lineNames[$0].contains(name) }
+  }
 }

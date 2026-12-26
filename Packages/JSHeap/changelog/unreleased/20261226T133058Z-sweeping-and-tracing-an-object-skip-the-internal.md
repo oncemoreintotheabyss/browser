@@ -1,0 +1,1 @@
+- Sweeping and tracing an object skip the internal slot and host data lookups unless it has some.

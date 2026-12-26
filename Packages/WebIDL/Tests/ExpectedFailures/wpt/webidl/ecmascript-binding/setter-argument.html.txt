@@ -7,6 +7,3 @@ String attribute setter should treat no arguments as undefined
 [LegacyLenientSetter] setter called with undefined should behave in the same way as no arguments
 [LegacyLenientSetter] setter should treat no arguments as undefined
 [LegacyLenientThis] setter should not throw even if this value is invalid, regardless of the arguments count
-[Replaceable] setter called with other value should just work
-[Replaceable] setter called with undefined should behave in the same way as no arguments
-[Replaceable] setter should treat no arguments as undefined

@@ -72,6 +72,7 @@ enum NativeResult {
   case nodes([NodeID])
   case nothing
   case number(Int)
+  case numbers([Double])
   /// A native object, which the script holds as an opaque wrapper that keeps it alive; nil
   /// is `null`.
   case object(NSObject?)
@@ -80,4 +81,31 @@ enum NativeResult {
   case range(StaticRange, NodeID?)
   case string(String?)
   case strings([String])
+}
+
+extension DOMBindings {
+  /// A native function's result as the JavaScript value the binding scripts get.
+  func value(of result: NativeResult) -> JSValue {
+    switch result {
+    case .attribute(let attribute):
+      attribute.map { JSValue(int32: Int32(attributeHandles.handle(for: $0)), in: context) } ?? null
+    case .boolean(let boolean): JSValue(bool: boolean, in: context)
+    case .node(let node): node.map { JSValue(int32: Int32(handle(for: $0)), in: context) } ?? null
+    case .nodes(let nodes): JSValue(object: nodes.map { handle(for: $0) }, in: context)
+    case .nothing: JSValue(undefinedIn: context)
+    case .number(let number): JSValue(int32: Int32(clamping: number), in: context)
+    case .numbers(let numbers): JSValue(object: numbers, in: context)
+    case .object(let object): object.map { JSValue(object: $0, in: context) } ?? null
+    case .range(let range, let node):
+      JSValue(
+        object: [
+          handle(for: range.start.node), range.start.offset, handle(for: range.end.node),
+          range.end.offset, node.map { handle(for: $0) } ?? NSNull(),
+        ] as [Any], in: context)
+    case .string(let string): string.map { JSValue(object: $0, in: context) } ?? null
+    case .strings(let strings): JSValue(object: strings, in: context)
+    }
+  }
+
+  private var null: JSValue { JSValue(nullIn: context) }
 }

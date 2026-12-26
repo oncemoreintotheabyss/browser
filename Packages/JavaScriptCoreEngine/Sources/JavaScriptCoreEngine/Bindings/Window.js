@@ -66,6 +66,17 @@
   // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-length
   bindings.defineReplaceable("length", () => native.frameCount?.() ?? 0);
 
+  // [Replaceable] readonly attribute USVString origin: the window's document's origin,
+  // serialized.
+  // https://html.spec.whatwg.org/multipage/webappapis.html#dom-origin
+  bindings.defineReplaceable("origin", () => native.windowOrigin());
+
+  // [Replaceable] readonly attribute (Event or undefined) event: the event the window's
+  // listeners are handling, which EventTarget.js sets around each listener it calls.
+  // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-window-event
+  bindings.currentEvent = undefined;
+  bindings.defineReplaceable("event", () => bindings.currentEvent);
+
   // https://drafts.csswg.org/cssom/#dom-window-getcomputedstyle
   Object.defineProperty(globalThis, "getComputedStyle", {
     value: function getComputedStyle(element, pseudoElement) {

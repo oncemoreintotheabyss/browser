@@ -39,4 +39,14 @@ import Testing
     #expect(!content.contains("Elsewhere"))
     #expect(!content.contains("Published on"))
   }
+
+  @Test func keepsThePictureThatStandsUnderTheTitle() throws {
+    let content = try #require(
+      try FixturePage("Clearing/picture-under-the-title").article?.content)
+    #expect(content.hasPrefix("<figure>"))
+    #expect(content.contains("river.jpg"))
+    #expect(content.contains("The lower town on Tuesday morning."))
+    #expect(!content.contains("Elsewhere"))
+    #expect(!content.contains("Empty:"))
+  }
 }

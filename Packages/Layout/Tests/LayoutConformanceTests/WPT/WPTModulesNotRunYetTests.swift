@@ -11,7 +11,7 @@ import WPTSubtests
 /// `css/css-contain`, which Style's "wpt css-contain" row reports whole;
 /// `css/css-flexbox`, which `FlexboxConformanceTests` and `WPTNotRunYetTests` report; and
 /// the directories whose check-layout ratchets count the rest of them (`countsTheRest`:
-/// `css/css-align`, `css/css-grid`, and `css/css-sizing`); and
+/// `css/css-align`, `css/css-grid`, `css/css-sizing`, and `css/css-tables`); and
 /// `css/css-zoom`, whose one test is a crash test, which WPTSubtests does not count yet (#2935);
 /// and `css/css-gcpm` and `css/css-round-display`, whose files are all manual tests, which
 /// web-platform-tests' manifest does not count.
@@ -38,7 +38,6 @@ import WPTSubtests
     "css/css-rhythm": "css-rhythm-1",
     "css/css-ruby": "css-ruby-1",
     "css/css-shapes": "css-shapes-1",
-    "css/css-tables": "css-tables-3",
     "css/css-viewport": "css-viewport-1",
     "css/css-writing-modes": "css-writing-modes-4",
     "css/printing": nil,

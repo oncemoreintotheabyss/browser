@@ -110,6 +110,8 @@ extension DOMBindings {
       return "HTMLBaseElement"
     case "canvas":
       return "HTMLCanvasElement"
+    case "datalist":
+      return "HTMLDataListElement"
     case "form":
       return "HTMLFormElement"
     case "iframe":
@@ -120,9 +122,15 @@ extension DOMBindings {
     case "link":
       noteLinkElement()
       return "HTMLLinkElement"
+    case "optgroup":
+      return "HTMLOptGroupElement"
+    case "option":
+      return "HTMLOptionElement"
     case "script":
       noteScriptElement()
       return "HTMLScriptElement"
+    case "select":
+      return "HTMLSelectElement"
     case "template":
       return "HTMLTemplateElement"
     case "video":

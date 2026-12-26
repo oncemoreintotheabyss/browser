@@ -8,6 +8,14 @@
 #
 #   ../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt <commit> url encoding
 #
+# That also fetches the files at the top of the repository and those beside
+# each folder. To fetch the folders and nothing around them:
+#
+#   ../../script/fetch-suite --only-folders readability https://github.com/mozilla/readability <commit> test/test-pages
+#
+# Every package that fetches a suite at one commit must fetch it the same way,
+# since they share one checkout.
+#
 # Suites live in a cache shared by every clone and worktree on the machine, so
 # each one is downloaded once. Suites/ is gitignored; never commit a suite.
 #
@@ -19,10 +27,19 @@
 # (a suite not forked yet, or a pin newer than the last sync).
 set -e
 
-if [ "$#" -lt 3 ]; then
+usage() {
   echo "usage: script/fetch-suite <name> <git-url> <commit> [folder...]" >&2
+  echo "       script/fetch-suite --only-folders <name> <git-url> <commit> <folder...>" >&2
   exit 1
+}
+
+only_folders=false
+if [ "$1" = "--only-folders" ]; then
+  only_folders=true
+  shift
+  [ "$#" -ge 4 ] || usage
 fi
+[ "$#" -ge 3 ] || usage
 
 name="$1"
 upstream="$2"
@@ -51,11 +68,28 @@ if [ ! -d .git ]; then
   git remote add origin "$fork"
 fi
 
+# Git's cone mode takes folders and brings the files around them; without it,
+# git takes patterns, and one like /test/pages/ brings that folder alone.
+cone=true
+if [ "$only_folders" = true ]; then
+  cone=false
+  for folder in "$@"; do
+    shift
+    set -- "$@" "/$folder/"
+  done
+fi
+
 if [ "$#" -gt 0 ]; then
   if [ "$(git config --get core.sparseCheckout)" = "true" ]; then
+    if [ "$(git config --type=bool --default=true --get core.sparseCheckoutCone)" != "$cone" ]; then
+      echo "fetch-suite: $suite was fetched the other way: use --only-folders in every package that fetches it, or in none" >&2
+      exit 1
+    fi
     git sparse-checkout add "$@"
-  else
+  elif [ "$cone" = true ]; then
     git sparse-checkout set "$@"
+  else
+    git sparse-checkout set --no-cone "$@"
   fi
 fi
 

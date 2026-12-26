@@ -1,0 +1,1 @@
+- Added `--only-folders` to `script/fetch-suite`, which fetches the named folders of a suite and nothing around them.

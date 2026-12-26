@@ -55,14 +55,14 @@ extension JSRuntime {
   }
 
   /// Temporal.ZonedDateTime.prototype.toLocaleString ( [ locales [ ,
-  /// options ] ] ), without ECMA-402: the same string as toJSON.
+  /// options ] ] ), through Intl.DateTimeFormat in its own time zone.
   ///
   /// Temporal: <https://tc39.es/proposal-temporal/#sec-temporal.zoneddatetime.prototype.tolocalestring>
   static func zonedDateTimeToLocaleString(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
     let zoned = try runtime.thisZonedDateTime(call, "toLocaleString")
-    return runtime.stringValue(zoned.string(digits: nil, ZonedStringOptions()).utf16)
+    return try runtime.zonedLocaleString(zoned, call)
   }
 }
 

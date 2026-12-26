@@ -12,11 +12,13 @@ extension JSRuntime {
     defineMethod(intl, "supportedValuesOf", 1, context, Self.intlSupportedValuesOf)
     installCollatorBuiltins(&context, on: intl)
     installDateTimeFormatBuiltins(&context, on: intl)
+    installDisplayNamesBuiltins(&context, on: intl)
     installListFormatBuiltins(&context, on: intl)
     installLocaleBuiltins(&context, on: intl)
     installNumberFormatBuiltins(&context, on: intl)
     installPluralRulesBuiltins(&context, on: intl)
     installRelativeTimeFormatBuiltins(&context, on: intl)
+    installSegmenterBuiltins(&context, on: intl)
   }
 
   /// Intl.getCanonicalLocales ( locales ), ECMA-402 section 8.3.1.

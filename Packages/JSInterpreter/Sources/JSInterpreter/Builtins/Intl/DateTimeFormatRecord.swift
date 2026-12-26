@@ -3,44 +3,58 @@ import JSHeap
 
 /// The internal slots of an Intl.DateTimeFormat: [[Locale]] and the Intl
 /// package's options, which hold [[Calendar]], [[NumberingSystem]],
-/// [[TimeZone]], the hour cycle, the components asked for, [[DateStyle]],
-/// and [[TimeStyle]].
+/// [[TimeZone]], the hour cycle, the components shown, [[DateStyle]], and
+/// [[TimeStyle]]; and the components the options asked for, before the
+/// defaults, which choose the formats of Temporal objects.
 struct DateTimeFormatRecord {
   var locale: String
   var options: DateTimeFormatOptions
+  var requested: DateTimeComponents
 
   /// The slots as optional strings, in the order they are stored, with
   /// `fractionalSecondDigits` written as a string.
   var strings: [String?] {
     let options = options
-    let components = options.components
     return [
       locale, options.locale, options.calendar, options.numberingSystem, options.timeZone,
       options.hourCycle, options.dateStyle?.rawValue, options.timeStyle?.rawValue,
+    ] + Self.strings(of: options.components) + Self.strings(of: requested)
+  }
+
+  static let stringCount = 30
+
+  init(locale: String, options: DateTimeFormatOptions, requested: DateTimeComponents) {
+    self.locale = locale
+    self.options = options
+    self.requested = requested
+  }
+
+  init(strings text: [String?]) {
+    let options = DateTimeFormatOptions(
+      locale: text[1] ?? "", calendar: text[2] ?? "gregory", numberingSystem: text[3] ?? "latn",
+      timeZone: text[4] ?? "UTC", hourCycle: text[5], components: Self.components(text[8..<19]),
+      dateStyle: text[6].flatMap(DateTimeStyle.init(rawValue:)),
+      timeStyle: text[7].flatMap(DateTimeStyle.init(rawValue:)))
+    self.init(
+      locale: text[0] ?? "", options: options, requested: Self.components(text[19..<30]))
+  }
+
+  /// A component record's eleven slots.
+  static func strings(of components: DateTimeComponents) -> [String?] {
+    [
       components.weekday, components.era, components.year, components.month, components.day,
       components.dayPeriod, components.hour, components.minute, components.second,
       components.fractionalSecondDigits.map(String.init), components.timeZoneName,
     ]
   }
 
-  static let stringCount = 19
-
-  init(locale: String, options: DateTimeFormatOptions) {
-    self.locale = locale
-    self.options = options
-  }
-
-  init(strings text: [String?]) {
-    let components = DateTimeComponents(
-      weekday: text[8], era: text[9], year: text[10], month: text[11], day: text[12],
-      dayPeriod: text[13], hour: text[14], minute: text[15], second: text[16],
-      fractionalSecondDigits: text[17].flatMap { Int($0) }, timeZoneName: text[18])
-    let options = DateTimeFormatOptions(
-      locale: text[1] ?? "", calendar: text[2] ?? "gregory", numberingSystem: text[3] ?? "latn",
-      timeZone: text[4] ?? "UTC", hourCycle: text[5], components: components,
-      dateStyle: text[6].flatMap(DateTimeStyle.init(rawValue:)),
-      timeStyle: text[7].flatMap(DateTimeStyle.init(rawValue:)))
-    self.init(locale: text[0] ?? "", options: options)
+  /// The component record of eleven slots.
+  static func components(_ slots: ArraySlice<String?>) -> DateTimeComponents {
+    let text = Array(slots)
+    return DateTimeComponents(
+      weekday: text[0], era: text[1], year: text[2], month: text[3], day: text[4],
+      dayPeriod: text[5], hour: text[6], minute: text[7], second: text[8],
+      fractionalSecondDigits: text[9].flatMap { Int($0) }, timeZoneName: text[10])
   }
 }
 

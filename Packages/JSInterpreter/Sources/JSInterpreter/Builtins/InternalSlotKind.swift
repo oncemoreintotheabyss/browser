@@ -69,6 +69,10 @@ enum InternalSlotKind: UInt8 {
   /// An Intl.DateTimeFormat: its slots as `DateTimeFormatRecord` stores
   /// them, then [[BoundFormat]].
   case intlDateTimeFormat
+  /// An Intl.DisplayNames: [[Locale]], the data locale, [[Style]],
+  /// [[Type]], [[Fallback]], and [[LanguageDisplay]] (undefined unless the
+  /// type is `language`).
+  case intlDisplayNames
   /// An Intl.ListFormat: [[Locale]], the data locale, [[Type]], and
   /// [[Style]], as strings.
   case intlListFormat
@@ -83,6 +87,15 @@ enum InternalSlotKind: UInt8 {
   /// An Intl.RelativeTimeFormat: [[Locale]], the data locale,
   /// [[NumberingSystem]], [[Style]], and [[Numeric]], as strings.
   case intlRelativeTimeFormat
+  /// A Segment Iterator: its Segments object and the ordinal of the next
+  /// segment.
+  case intlSegmentIterator
+  /// An Intl.Segmenter: [[Locale]], the data locale, and
+  /// [[SegmenterGranularity]], as strings.
+  case intlSegmenter
+  /// A Segments object: its string, whether it splits words, then each
+  /// segment's start, end, and whether it is word-like.
+  case intlSegments
   /// [[IsRawJSON]] of an object JSON.rawJSON made: no values.
   case isRawJSON
   /// An Iterator Helper: `IteratorHelperRecord.values`.

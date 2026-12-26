@@ -47,7 +47,7 @@ extension JSRuntime {
   /// ECMA-402 section 11.1.2: <https://tc39.es/ecma402/#sec-createdatetimeformat>
   mutating func createDateTimeFormat(
     locales: JSValue, options value: JSValue, required: DateTimeFormatNeed,
-    defaults: DateTimeFormatNeed
+    defaults: DateTimeFormatNeed, toLocaleStringTimeZone: String? = nil
   ) throws(JSThrow) -> DateTimeFormatRecord {
     let requested = try canonicalizeLocaleList(locales)
     let options = try coerceOptionsToObject(value)
@@ -69,7 +69,7 @@ extension JSRuntime {
       localeData: Self.dateTimeFormatLocaleData)
     let hourCycleResolved = Self.resolvedHourCycle(
       hour12: hour12, requested: resolved.values["hc"], dataLocale: resolved.dataLocale)
-    let timeZone = try dateTimeFormatTimeZone(options)
+    let timeZone = try dateTimeFormatTimeZone(options, toLocaleStringTimeZone)
     let (components, explicit) = try dateTimeComponentOptions(options)
     _ = try stringOption(options, "formatMatcher", allowed: ["basic", "best fit"])
     let styles = DateTimeStyle.allCases.map(\.rawValue)
@@ -89,7 +89,8 @@ extension JSRuntime {
         : Self.withDefaults(components, required: required, defaults: defaults),
       dateStyle: dateStyle.flatMap(DateTimeStyle.init(rawValue:)),
       timeStyle: timeStyle.flatMap(DateTimeStyle.init(rawValue:)))
-    return DateTimeFormatRecord(locale: resolved.locale, options: formatOptions)
+    return DateTimeFormatRecord(
+      locale: resolved.locale, options: formatOptions, requested: components)
   }
 
   /// [[LocaleData]] for `ca`, `hc`, and `nu`: the Intl package's calendars
@@ -101,10 +102,20 @@ extension JSRuntime {
 
   /// The `timeZone` option: the system's time zone when it is undefined,
   /// else an offset or an available named time zone, as Temporal reads one.
+  /// A ZonedDateTime's `toLocaleString` gives its own time zone, and the
+  /// option must then be undefined.
   ///
   /// ECMA-402 section 11.1.2 steps 27 to 32: <https://tc39.es/ecma402/#sec-createdatetimeformat>
-  mutating func dateTimeFormatTimeZone(_ options: JSObject) throws(JSThrow) -> String {
+  mutating func dateTimeFormatTimeZone(_ options: JSObject, _ toLocaleStringTimeZone: String?)
+    throws(JSThrow) -> String
+  {
     let value = try get(options, heap.propertyKey("timeZone"), receiver: .object(options))
+    if let toLocaleStringTimeZone {
+      guard value.isUndefined else {
+        throw makeError(.typeError, "A ZonedDateTime is formatted in its own time zone")
+      }
+      return toLocaleStringTimeZone
+    }
     if value.isUndefined { return systemTimeZone.identifier }
     let name = heap.repairedSwiftString(of: try toString(value))
     guard let timeZone = TemporalTimeZone(identifier: name) else {

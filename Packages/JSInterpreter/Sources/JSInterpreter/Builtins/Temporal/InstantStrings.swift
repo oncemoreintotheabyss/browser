@@ -45,14 +45,14 @@ extension JSRuntime {
   }
 
   /// Temporal.Instant.prototype.toLocaleString ( [ locales [ , options ] ]
-  /// ), without ECMA-402: the same string as toJSON.
+  /// ), through Intl.DateTimeFormat.
   ///
   /// Temporal section 8.3.12: <https://tc39.es/proposal-temporal/#sec-temporal.instant.prototype.tolocalestring>
   static func instantToLocaleString(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
-    let nanoseconds = try runtime.thisInstant(call, "toLocaleString")
-    return runtime.stringValue(Self.isoString(nanoseconds, digits: nil).utf16)
+    _ = try runtime.thisInstant(call, "toLocaleString")
+    return try runtime.temporalLocaleString(call.this, call, required: .any, defaults: .all)
   }
 
   /// TemporalInstantToString: the date and time in `timeZone`, then its

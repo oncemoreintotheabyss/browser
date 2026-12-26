@@ -30,9 +30,7 @@ struct NumberFormatRecord {
 
   static let stringCount = 13
 
-  /// What PartitionNumberPattern formats by: the unit style and the
-  /// notations it does not write yet are written as the decimal style in
-  /// standard notation (#2726).
+  /// What PartitionNumberPattern formats by.
   var formatOptions: NumberFormatOptions {
     let grouping: NumberGrouping =
       switch useGrouping {
@@ -44,12 +42,27 @@ struct NumberFormatRecord {
     return NumberFormatOptions(
       locale: dataLocale, numberingSystem: numberingSystem, style: numberStyle,
       signDisplay: NumberSignDisplay(rawValue: signDisplay) ?? .auto, grouping: grouping,
-      digitOptions: digitSlots.digits)
+      digitOptions: digitSlots.digits, notation: numberNotation)
   }
 
-  /// The style PartitionNumberPattern writes, with the currency's slots.
+  /// The notation, with the compact display for the compact notation.
+  var numberNotation: NumberNotation {
+    switch notation {
+    case "compact": .compact(CompactDisplay(rawValue: compactDisplay) ?? .short)
+    case "engineering": .engineering
+    case "scientific": .scientific
+    default: .standard
+    }
+  }
+
+  /// The style PartitionNumberPattern writes, with the currency's or the
+  /// unit's slots.
   var numberStyle: NumberStyle {
     if style == "percent" { return .percent }
+    if style == "unit", let unit {
+      return .unit(
+        UnitFormatOptions(unit: unit, display: UnitDisplay(rawValue: unitDisplay) ?? .short))
+    }
     guard style == "currency", let currency else { return .decimal }
     let options = CurrencyFormatOptions(
       code: currency, display: CurrencyDisplay(rawValue: currencyDisplay) ?? .symbol,

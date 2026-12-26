@@ -1,0 +1,1 @@
+- Intl.DateTimeFormat formats Temporal objects, and Temporal's toLocaleString methods go through it.

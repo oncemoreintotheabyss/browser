@@ -1,0 +1,22 @@
+{
+  "description": "float and clear's inline-start and inline-end are sides of the containing block's inline axis (CSS Logical Properties 1, section 2.1), whatever the floated or cleared box's own direction: in a right-to-left container, a left-to-right float to inline-start goes right, a float to inline-end goes left, and a left-to-right block clearing inline-start clears only the right float.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "direction": "rtl", "display": "block", "width": 200 },
+          "children": [
+            { "node": 3, "style": { "direction": "ltr", "display": "block", "float": "inline-start", "height": 20, "width": 50 } },
+            { "node": 4, "style": { "direction": "rtl", "display": "block", "float": "inline-end", "height": 40, "width": 30 } },
+            { "node": 5, "style": { "clear": "inline-start", "direction": "ltr", "display": "block", "height": 10 } }
+          ]
+        }
+      ]
+    }
+  }
+}

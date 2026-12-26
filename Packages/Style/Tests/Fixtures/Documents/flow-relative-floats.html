@@ -1,4 +1,4 @@
 <!DOCTYPE html>
-<!-- float and clear's inline-start and inline-end: CSS Logical Properties 1, section 2.1. Each element's title says what they must compute to. -->
-<div style="float: inline-start; clear: inline-end" title="float left, clear right: the sides of the left-to-right inline axis"></div>
-<div style="direction: rtl; float: inline-start; clear: inline-end" title="float right, clear left: right to left"></div>
+<!-- float and clear's inline-start and inline-end: CSS Logical Properties 1, section 2.1. They compute as specified; layout makes them physical by the containing block's direction. -->
+<div style="float: inline-start; clear: inline-end" title="float inline-start, clear inline-end"></div>
+<div style="direction: rtl; float: inline-start; clear: inline-end" title="float inline-start, clear inline-end: direction does not change the computed value"></div>

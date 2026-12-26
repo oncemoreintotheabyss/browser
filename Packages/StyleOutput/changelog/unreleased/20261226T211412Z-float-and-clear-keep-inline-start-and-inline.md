@@ -1,0 +1,1 @@
+- float and clear keep inline-start and inline-end as computed values.

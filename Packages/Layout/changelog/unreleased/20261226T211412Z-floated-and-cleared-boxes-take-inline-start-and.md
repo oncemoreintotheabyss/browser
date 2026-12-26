@@ -1,0 +1,1 @@
+- Floated and cleared boxes take inline-start and inline-end from the containing block's direction.

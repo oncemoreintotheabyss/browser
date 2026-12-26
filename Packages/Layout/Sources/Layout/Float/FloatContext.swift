@@ -73,7 +73,7 @@ struct FloatContext: Sendable {
       case .right where float.left < band.right:
         band.right = float.left
         band.isShortened = true
-      case .left, .none, .right:
+      case .inlineEnd, .inlineStart, .left, .none, .right:
         continue
       }
     }

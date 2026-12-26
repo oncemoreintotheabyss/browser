@@ -9,13 +9,13 @@ html
     margin-right: 8px;
     margin-top: 8px;
     div
-      clear: right;
+      clear: inline-end;
       display: block;
-      float: left;
+      float: inline-start;
     "\n"
     div
-      clear: left;
+      clear: inline-end;
       direction: rtl;
       display: block;
-      float: right;
+      float: inline-start;
     "\n"

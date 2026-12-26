@@ -185,7 +185,9 @@ struct IntrinsicWidths {
         )
       },
       layoutFloat: { float in
-        LaidOutFloat(measuring: float, width: contribution(of: float)[keyPath: size])
+        LaidOutFloat(
+          measuring: float, width: contribution(of: float)[keyPath: size],
+          direction: box.style.direction)
       }
     )
     let content = builder.build(box.children, container: box.style)

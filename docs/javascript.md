@@ -23,11 +23,11 @@ These run:
 
 How many pass is on [the conformance site's JavaScript page](https://oncemoreintotheabyss.github.io/spec/javascript/).
 
-The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). The built-ins run leaves out two RegExp folders that sweep every code point and take minutes in a debug build. Temporal runs in the ISO 8601 calendar, with named time zones from Foundation; `intl402` runs; most of what fails there is Temporal's other calendars. Intl has `Intl.Locale`, `Collator`, `DateTimeFormat` (Dates and Temporal objects), `DisplayNames`, `ListFormat`, `NumberFormat` (every style and notation), `PluralRules`, `RelativeTimeFormat`, and `Segmenter`, over the Intl package's CLDR data and Foundation.
+The parse failures are all proposals not in ECMA-262 (decorators, `import defer`, `import source`). The built-ins run leaves out two RegExp folders that sweep every code point and take minutes in a debug build. Temporal runs in the ISO 8601 calendar, with named time zones from Foundation; `intl402` runs; most of what fails there is Temporal's other calendars. Intl has `Intl.Locale`, `Collator`, `DateTimeFormat` (Dates and Temporal objects, and ranges), `DisplayNames`, `DurationFormat`, `ListFormat`, `NumberFormat` (every style and notation, and ranges), `PluralRules`, `RelativeTimeFormat`, and `Segmenter`, over the Intl package's CLDR data and Foundation.
 
 ## What does not work yet
 
-- **The rest of the standard library.** Atomics' `wait`, `waitAsync`, and `notify`, Temporal's calendars other than ISO 8601 and the transitions of named time zones, and Intl's `DurationFormat` and the `formatRange` methods. FinalizationRegistry callbacks run only when the embedder calls `runFinalizationCleanup()`, a seam for the event loop.
+- **The rest of the standard library.** Atomics' `wait`, `waitAsync`, and `notify`, and Temporal's calendars other than ISO 8601 and the transitions of named time zones. FinalizationRegistry callbacks run only when the embedder calls `runFinalizationCleanup()`, a seam for the event loop.
 - **Pages.** The engine is not connected to the DOM. `WebIDL` parses the web platform's interface definitions (1,173 interfaces) for a binding generator that does not exist yet, and `EventLoop` models the HTML event loop with a seam for the interpreter that is not wired yet.
 - **Speed.** About 54 ns per iteration of a simple loop and 195 ns per call in a release build. Call setup and closure creation are the known costs. There is no JIT. The interpreter has to be fast on its own, since iOS does not allow third-party JITs today, but nothing in the design rules one out.
 

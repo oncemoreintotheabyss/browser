@@ -1,0 +1,1 @@
+- Added Intl.NumberFormat's formatRange and formatRangeToParts, and Intl.DurationFormat with format, formatToParts, resolvedOptions, and supportedLocalesOf, over the Intl package.

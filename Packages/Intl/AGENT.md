@@ -17,6 +17,7 @@ What exists:
 - Locale negotiation (`AvailableLocales`): BestAvailableLocale, LookupMatcher (which BestFitMatcher is too), ResolveLocale, and LookupSupportedLocales, over Foundation's available locales with the host's current locale as DefaultLocale.
 - Locale info (`LocaleInfo`), for `Intl.Locale`'s `get` methods: calendars, collations, hour cycles, numbering systems, time zones, text direction, and week info.
 - The value lists of `Intl.supportedValuesOf` (`SupportedValues`) and each numbering system's digits (`NumberingSystems`).
+- The calendars other than ISO 8601 that Temporal reckons in (`CalendarSystem`), by the Intl era and monthCode proposal: their dates, eras, and month codes, adding and differencing dates, and a month and day's reference date, over Foundation's calendars.
 
 - PartitionNumberPattern for Intl.NumberFormat's decimal and percent styles: each locale's CLDR number symbols, minimum grouping digits, and decimal and percent patterns (`LocaleNumberFormat`), patterns parsed (`NumberPattern`), and digits grouped by `useGrouping` (`NumberGrouping`).
 - The currency style: ISO 4217's minor units (`currencyDigits(_:)`), each locale's standard and accounting currency patterns, currency spacing, and unit patterns (`LocaleCurrencyFormat`), and its currency symbols, narrow symbols, and names (`CurrencyNames`).
@@ -69,6 +70,9 @@ The script fetches each locale's files on several threads at a time.
   The tag's `ca`, `co`, `hc`, `nu`, and `fw` keywords replace the data, and its `rg` and `sd` keywords choose the region as RegionPreference says.
 - `SupportedValues` lists `calendars`, `collations`, `currencies`, `numberingSystems`, and `units`, each sorted; time zones are JSInterpreter's, from Temporal's.
   `NumberingSystems.digits(of:)` gives a numbering system's ten digits, from `numbering-system-digits.txt`, or nil for an algorithmic one.
+- `CalendarSystem(_:)` takes a canonical calendar name other than `iso8601` (`CalendarSystem.aliases` maps the two aliases); days are counted since 1970-01-01, years are arithmetic years, and months are ordinal, with `MonthCode`s beside them.
+  `date(epochDays:)` is CalendarISOToDate (a `CalendarDate`), `epochDays(year:month:day:)` CalendarIntegersToISO, `epochDays(year:month:monthCode:day:overflow:)` NonISOCalendarDateToISO, `referenceEpochDays` NonISOMonthDayToISOReferenceDate, `adding(_:to:overflow:)` NonISODateAdd without its ISO limits, and `difference(from:to:largestUnit:)` NonISODateUntil; each nil where the proposal throws a RangeError.
+  The era and month code operations (`canonicalEra`, `arithmeticYear(era:eraYear:)`, `isValidMonthCode`, `yearContains`, `constrained`, `ordinal(of:year:)`) are the proposal's; resolving fields is the JavaScript side's.
 - `PluralOperands(formatted:)` reads the digits of a number as FormatNumericToString writes it; `PluralRules.select(locale:type:operands:)` is PluralRuleSelect, `categories(locale:type:)` lists a locale's categories in ECMA-402's order, and `locales` is Intl.PluralRules's available locales.
   A locale without rules of its own takes its longest prefix's, and with none has only `other`.
 - `DecimalValue(parsing:)` reads a finite number as Number::toString writes it, sign and negative zero kept; `DecimalValue(exactly:)` is a finite Double's exact value, every digit of its binary fraction.

@@ -1,3 +1,5 @@
+import StyleOutput
+
 extension IntrinsicWidths {
   /// A grid container's min-content and max-content widths: its columns
   /// sized with no definite space from its items' min-content and
@@ -7,7 +9,9 @@ extension IntrinsicWidths {
     let items = GridLayout.items(of: box)
     guard !items.isEmpty else { return .zero }
     let gap = GridLayout.gap(box.style.columnGap, basis: nil)
-    let explicitColumns = ExplicitGridAxis.columns(of: box.style, available: nil, gap: gap)
+    let limits = repetitionLimits(of: box.style)
+    let explicitColumns = ExplicitGridAxis.columns(
+      of: box.style, available: limits.maximum, minimum: limits.minimum, gap: gap)
     let explicitRows = ExplicitGridAxis.rows(
       of: box.style, available: nil, heights: nil, gap: 0)
     let placement = GridPlacement(
@@ -32,5 +36,32 @@ extension IntrinsicWidths {
       .resolve(narrowed).total
     }
     return IntrinsicSizes(minimum: width(\.minimum), maximum: width(\.maximum))
+  }
+
+  /// The content-box widths an `auto-fill` or `auto-fit` column repetition is counted against
+  /// when the grid's width comes from its contents.
+  ///
+  /// [CSS Grid Layout 2, section 7.2.3.2](https://drafts.csswg.org/css-grid-2/#auto-repeat):
+  /// "if the grid container has a definite size or max size in the relevant axis, then the
+  /// number of repetitions is the largest possible positive integer that does not cause the
+  /// grid to overflow the content box of its grid container [...] Otherwise, if the grid
+  /// container has a definite min size in the relevant axis, the number of repetitions is the
+  /// smallest possible positive integer that fulfills that minimum requirement." A `width` or
+  /// `max-width` length is the first, raised to the `min-width` (CSS 2, section 10.4); a
+  /// `min-width` length alone the second. Percentages count as none here, as everywhere in
+  /// intrinsic widths.
+  private func repetitionLimits(of style: ComputedStyle) -> (maximum: Double?, minimum: Double?) {
+    let edges = BoxEdges(style: style, containingBlockWidth: 0)
+    func contentWidth(_ value: LengthPercentage?) -> Double? {
+      guard let value, !value.hasPercentage else { return nil }
+      let width = value.resolved(against: 0)
+      return max(0, style.boxSizing == .borderBox ? width - edges.horizontal : width)
+    }
+    let minimum = contentWidth(style.minWidth.lengthPercentage).flatMap { $0 > 0 ? $0 : nil }
+    guard
+      let maximum = contentWidth(style.width.lengthPercentage)
+        ?? contentWidth(style.maxWidth.lengthPercentage)
+    else { return (nil, minimum) }
+    return (max(maximum, minimum ?? 0), nil)
   }
 }

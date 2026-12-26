@@ -79,7 +79,6 @@ grid-definition/grid-auto-repeat-intrinsic-001.html
 grid-definition/grid-auto-repeat-max-size-001.tentative.html
 grid-definition/grid-auto-repeat-max-size-002.html
 grid-definition/grid-auto-repeat-min-max-size-001.html
-grid-definition/grid-auto-repeat-min-size-001.html
 grid-definition/grid-auto-repeat-min-size-004.html
 grid-definition/grid-percentage-max-size-flex-rows-001.html
 grid-definition/grid-percentage-max-size-flex-rows-002.html

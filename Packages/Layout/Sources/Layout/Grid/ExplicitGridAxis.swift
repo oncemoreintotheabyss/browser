@@ -61,14 +61,17 @@ struct ExplicitGridAxis {
     return start..<(start + repeated.sizes(autoRepetitions: autoRepetitions).count)
   }
 
-  /// The explicit columns of a grid container's style, in a content box `available` wide.
-  static func columns(of style: ComputedStyle, available: Double?, gap: Double) -> Self {
+  /// The explicit columns of a grid container's style, in a content box `available` wide, or
+  /// when that is not definite, at least `minimum` wide.
+  static func columns(
+    of style: ComputedStyle, available: Double?, minimum: Double? = nil, gap: Double
+  ) -> Self {
     let areas = style.gridTemplateAreas
     let template = style.gridTemplateColumns
     return Self(
       template: template, areas: areas.namedAreas.mapValues(\.columns),
       areaTracks: areas.rows.first?.count ?? 0,
-      repetitions: template.autoRepetitions(available: available, gap: gap))
+      repetitions: template.autoRepetitions(available: available, minimum: minimum, gap: gap))
   }
 
   /// The explicit rows of a grid container's style, in a content box `available` tall, or

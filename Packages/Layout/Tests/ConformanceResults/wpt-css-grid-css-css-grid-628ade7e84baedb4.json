@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 189,
+  "expectedFailures" : 188,
   "name" : "wpt css-grid",
   "package" : "Layout",
-  "passing" : 42,
+  "passing" : 43,
   "path" : "css/css-grid",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

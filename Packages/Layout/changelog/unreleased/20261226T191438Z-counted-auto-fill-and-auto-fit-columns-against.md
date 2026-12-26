@@ -1,0 +1,1 @@
+- Counted auto-fill and auto-fit columns against a max-width or min-width length in a grid sized by its contents.

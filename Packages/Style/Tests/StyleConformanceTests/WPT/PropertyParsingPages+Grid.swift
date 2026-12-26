@@ -1,7 +1,7 @@
 extension PropertyParsingPages {
   /// The files of `css/css-grid/parsing` that `ComputedStylePageTests` runs: those of the grid
   /// properties Style has.
-  /// The files of `grid-template` and `grid` wait for those properties,
+  /// The files of `grid` wait for that property,
   /// since their invalid cases would pass only because Style rejects every value; so do the
   /// files that need a grid laid out (implicit tracks, intrinsic `repeat()`), none of whose
   /// subtests pass.
@@ -39,5 +39,12 @@ extension PropertyParsingPages {
     "css/css-grid/parsing/grid-template-rows-computed.html",
     "css/css-grid/parsing/grid-template-rows-invalid.html",
     "css/css-grid/parsing/grid-template-rows-valid.html",
+    "css/css-grid/parsing/grid-template-important.html",
+    "css/css-grid/parsing/grid-template-node-not-connected.html",
+    "css/css-grid/parsing/grid-template-shorthand-areas-valid.html",
+    "css/css-grid/parsing/grid-template-shorthand-composition.html",
+    "css/css-grid/parsing/grid-template-shorthand-invalid.html",
+    "css/css-grid/parsing/grid-template-shorthand-valid.html",
+    "css/css-grid/parsing/grid-template-shorthand.html",
   ]
 }

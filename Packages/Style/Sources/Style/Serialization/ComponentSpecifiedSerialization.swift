@@ -31,6 +31,7 @@ public enum ComponentSpecifiedSerialization {
     switch name {
     case "background": return BackgroundSpecifiedShorthand.longhandValues(of: components)
     case "border-radius": return BorderRadiusSpecifiedSerialization.longhandValues(components)
+    case "grid-template": return parsedValues(of: name, components)
     case "text-decoration": return TextDecorationSpecifiedSerialization.longhandValues(components)
     case "vertical-align": return VerticalAlignSpecifiedSerialization.longhandValues(of: components)
     default: break
@@ -93,10 +94,19 @@ public enum ComponentSpecifiedSerialization {
 
   /// A longhand's value as `SpecifiedValueSerialization` writes it once parsed.
   private static func parsedValue(of name: String, _ components: [CSSComponentValue]) -> String? {
+    guard let values = parsedValues(of: name, components), values.count == 1 else { return nil }
+    return values[0]
+  }
+
+  /// Each longhand's value as `SpecifiedValueSerialization` writes it once parsed.
+  private static func parsedValues(
+    of name: String, _ components: [CSSComponentValue]
+  ) -> [String]? {
     guard let definition = PropertyRegistry.definition(named: name),
-      let parsed = DeclarationParser.parseValue(components, as: definition), parsed.count == 1
+      let parsed = DeclarationParser.parseValue(components, as: definition)
     else { return nil }
-    return SpecifiedValueSerialization.value(of: parsed[0])
+    let values = parsed.compactMap(SpecifiedValueSerialization.value(of:))
+    return values.count == parsed.count ? values : nil
   }
 
   /// `grid-auto-flow`: the direction, then `dense`, with `row` left out beside `dense`, as

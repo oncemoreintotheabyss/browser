@@ -46,6 +46,7 @@ public enum SpecifiedValueSerialization {
     case "font-variant": return fontVariant(values)
     case "grid-area", "grid-column", "grid-row":
       return GridLineSpecifiedSerialization.shorthandValue(values)
+    case "grid-template": return GridTemplateSpecifiedSerialization.shorthandValue(values)
     case "text-decoration":
       return TextDecorationSpecifiedSerialization.shorthandValue(
         line: values[0], thickness: values[1], style: values[2], color: values[3])
@@ -78,6 +79,7 @@ public enum SpecifiedValueSerialization {
     case "font-variant": FontVariantShorthand.longhands.map(\.rawValue)
     case "grid-area", "grid-column", "grid-row":
       GridLineSpecifiedSerialization.longhandNames(of: name)
+    case "grid-template": GridTemplateSpecifiedSerialization.longhandNames
     case "text-decoration":
       [
         "text-decoration-line", "text-decoration-thickness", "text-decoration-style",

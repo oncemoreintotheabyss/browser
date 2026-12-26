@@ -26,13 +26,19 @@ enum GridSerialization {
 
   /// `grid-row`, `grid-column`, and `grid-area` from their longhands, in
   /// the shortest form that reads back the same, as
-  /// `GridLineSpecifiedSerialization` writes it.
+  /// `GridLineSpecifiedSerialization` writes it; `grid-template` as
+  /// `GridTemplateSpecifiedSerialization` writes it.
   static func shorthandValue(of name: String, in style: ComputedStyle) -> String? {
     switch name {
     case "grid-area":
       lines([style.gridRowStart, style.gridColumnStart, style.gridRowEnd, style.gridColumnEnd])
     case "grid-column": lines([style.gridColumnStart, style.gridColumnEnd])
     case "grid-row": lines([style.gridRowStart, style.gridRowEnd])
+    case "grid-template":
+      GridTemplateSpecifiedSerialization.shorthandValue([
+        trackList(style.gridTemplateRows, in: style),
+        trackList(style.gridTemplateColumns, in: style), areas(style.gridTemplateAreas),
+      ])
     default: nil
     }
   }

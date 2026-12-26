@@ -26,6 +26,14 @@ enum GridTrackListGrammar {
     return components
   }
 
+  /// `<explicit-track-list>`: `[ <line-names>? <track-size> ]+ <line-names>?`, no `repeat()`.
+  static func explicitTrackList(_ cursor: inout ValueCursor) -> [SpecifiedTrackListComponent]? {
+    guard let components = components(&cursor, allowsRepetition: false),
+      components.contains(where: { !$0.sizes.isEmpty })
+    else { return nil }
+    return components
+  }
+
   /// `[ <line-names>? [ <track-size> | <track-repeat> ] ]* <line-names>?` to the end of the
   /// cursor, with no two sets of line names side by side; nil when anything else is there.
   private static func components(
@@ -81,7 +89,7 @@ enum GridTrackListGrammar {
   }
 
   /// The names in a `[ <custom-ident>* ]`, or nil when one is not a line name.
-  private static func lineNames(in block: CSSSimpleBlock) -> [String]? {
+  static func lineNames(in block: CSSSimpleBlock) -> [String]? {
     var cursor = ValueCursor(block.value)
     var names: [String] = []
     while !cursor.isAtEnd {

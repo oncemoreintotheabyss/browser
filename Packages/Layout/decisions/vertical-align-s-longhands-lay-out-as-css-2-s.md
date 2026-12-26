@@ -5,5 +5,6 @@ Layout reads `alignment-baseline` and `baseline-shift`, the longhands of `vertic
 The baselines Layout has no font metrics for take the nearest CSS 2 value: `alphabetic`, `hanging`, and `mathematical` are `baseline`, `central` is `middle`, and `ideographic` is `text-bottom`.
 A percentage of `baseline-shift` is resolved here against the box's own `line-height`, since the contract keeps it a percentage.
 A table cell is aligned to the middle of its row for `alignment-baseline: middle` or `central` or `baseline-shift: center`, and to the bottom for `baseline-shift: bottom`.
-`baseline-source` and `dominant-baseline` are not read: an inline-block is aligned by its last line's baseline, and every box by the alphabetic baseline.
+`baseline-source` picks an inline-block's first or last line's baseline (`AtomicBaseline`); with `first` or `last` the box sits by that line even when its `overflow` is not `visible`, as css/css-inline's baseline-source tests expect, and only `auto` keeps CSS 2's bottom margin edge.
+`dominant-baseline` is not read: every box is aligned by the alphabetic baseline.
 Rejected: a CSS 2 `vertical-align` value worked out in Style, which would hide the longhands' parts from Layout and lose `vertical-align: middle 10px`.

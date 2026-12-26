@@ -1,0 +1,1 @@
+- Time zone identifiers are IANA's alone, matched whatever their case, and a Link equals its zone.

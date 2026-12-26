@@ -1,6 +1,0 @@
-legacy-non-iana.js sloppy
-legacy-non-iana.js strict
-links.js sloppy
-links.js strict
-timezone-case-insensitive.js sloppy
-timezone-case-insensitive.js strict

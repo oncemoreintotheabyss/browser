@@ -1,4 +1,2 @@
 argument-at-limits.js sloppy
 argument-at-limits.js strict
-canonicalize-iana-identifiers-before-comparing.js sloppy
-canonicalize-iana-identifiers-before-comparing.js strict

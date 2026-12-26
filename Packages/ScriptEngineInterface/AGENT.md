@@ -47,6 +47,9 @@ Exposed, all plain data or `@MainActor` protocols:
   `SanitizerItem` is an element or attribute name, a string or a dictionary with its namespace; `SanitizerElementDictionary` adds an element's own attribute lists; a processing instruction is its target.
   The page runs the configuration's algorithms (WebSecurity's `SanitizerConfig`); the engine only converts dictionaries and orders `get()`'s members.
 - `ImageDecoding`, which a `DocumentHost` optionally carries as `images` (for the images `img` elements fetch, #2435): the natural size, an `ImageNaturalSize` in CSS pixels, of the image a response's body holds, sniffed with its `Content-Type`, or nil when it does not decode, which fires `error`; and its pixels (#2507), `ImagePixels`: width, height, and 8-bit sRGB RGBA, not premultiplied, rows packed, as a 2D canvas that draws the image reads them back.
+- `WebSocketConnecting`, which a `DocumentHost` optionally carries as `webSockets` (for the `WebSocket` class, #3280): the engine runs the constructor's steps and hands the page a `WebSocketRequest` (the `ws:` or `wss:` URL, the subprotocols, and the client), with the document whose Content Security Policy the connection's fetch is checked against, and a `WebSocketClient`; the page returns a `WebSocketConnection` to send a `WebSocketMessage` (text or binary) on and to close.
+  The page tells the client when the connection is established, each message, a failure, the close (code, reason, and whether it was clean), and the `SecurityPolicyViolation`s its fetch found; the engine queues a task for each, so the page may call it at any time, even before `connect` returns.
+  Without one, every connection fails.
 
 Consumed: `DOMTree`, `NodeID`, `DOMError`, and `ElementSelector` from `DOM`; `DocumentTree` from `DocumentParser`; `HTMLSanitizerConfiguration` from `HTMLParser`.
 

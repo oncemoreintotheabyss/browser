@@ -7,6 +7,7 @@ extension PropertyRegistry {
     "-webkit-align-content": FlexProperties.alignContent,
     "-webkit-align-items": FlexProperties.alignItems,
     "-webkit-align-self": FlexProperties.alignSelf,
+    "-webkit-background-clip": BackgroundProperties.backgroundClip,
     "-webkit-flex": FlexShorthands.flex,
     "-webkit-flex-basis": FlexProperties.flexBasis,
     "-webkit-flex-direction": FlexProperties.flexDirection,

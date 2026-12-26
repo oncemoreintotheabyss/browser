@@ -1,0 +1,1 @@
+- background-clip and the background shorthand accept border-area and text, as CSS Backgrounds 4 has them.

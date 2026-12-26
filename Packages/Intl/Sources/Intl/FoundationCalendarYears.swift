@@ -7,12 +7,6 @@ struct FoundationCalendarYears: CalendarYears {
   enum Reckoning: Sendable {
     /// Foundation's year is the arithmetic year, in era 0.
     case plain
-    /// Era 1 from year 1, and era 0 counting back from 1 at the
-    /// arithmetic year 0, as Foundation's Coptic calendar counts.
-    case backwardEra
-    /// Era 1 from year 1, and era 0 counting on to `offset` at the
-    /// arithmetic year 0, as Foundation's Ethiopian calendar counts.
-    case forwardEra(offset: Int)
     /// Sixty-year cycles as eras, cycle 1 starting in 2637 BCE, as
     /// Foundation's Chinese calendars count.
     case cycles
@@ -66,8 +60,6 @@ struct FoundationCalendarYears: CalendarYears {
     let eraAndYear: (era: Int, year: Int)
     switch reckoning {
     case .plain, .hebrew: eraAndYear = (0, year)
-    case .backwardEra: eraAndYear = year >= 1 ? (1, year) : (0, 1 - year)
-    case .forwardEra(let offset): eraAndYear = year >= 1 ? (1, year) : (0, year + offset)
     case .cycles:
       eraAndYear = (Self.floorDivide(year + 2636, 60) + 1, Self.modulo(year + 2636, 60) + 1)
     }
@@ -77,8 +69,6 @@ struct FoundationCalendarYears: CalendarYears {
   private func arithmeticYear(era: Int, year: Int) -> Int {
     switch reckoning {
     case .plain, .hebrew: year
-    case .backwardEra: era == 1 ? year : 1 - year
-    case .forwardEra(let offset): era == 1 ? year : year - offset
     case .cycles: (era - 1) * 60 + year - 2637
     }
   }

@@ -27,7 +27,7 @@ import Testing
 
     for command in try fixture.displayList().commands {
       switch command {
-      case .pushClip, .pushRoundedClip: open.append(.popClip)
+      case .pushClip, .pushGlyphClip, .pushRoundedClip: open.append(.popClip)
       case .pushOpacity: open.append(.popOpacity)
       case .pushTransform: open.append(.popTransform)
       case .popClip, .popOpacity, .popTransform: #expect(open.popLast() == command)

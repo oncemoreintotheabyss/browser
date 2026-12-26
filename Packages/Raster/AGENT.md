@@ -53,7 +53,8 @@ What the CoreGraphics backend does with each command:
   CSS's blur radius is CoreGraphics' blur amount, as in WebKit.
 - `drawImage`: the source part scaled to the destination with CoreGraphics' default interpolation.
   An image missing from the resources draws nothing.
-- `pushClip`, `pushRoundedClip`, `pushTransform`, `pushOpacity` and their pops: one stack.
+- `pushClip`, `pushRoundedClip`, `pushGlyphClip`, `pushTransform`, `pushOpacity` and their pops: one stack.
+  `pushGlyphClip` clips to one path of every glyph's outline (`CTFontCreatePathForGlyph`), slanted and stroked as the run's synthesized styles draw it, by the nonzero rule; with no outline it clips to nothing.
   A pop closes the innermost push whatever its kind, a pop with nothing open is ignored, and pushes left open are closed at the end.
 - Culling: a drawing command whose bounds (`CommandBounds`) miss what the open transforms and clips leave of the surface is skipped.
   Pixels do not change.

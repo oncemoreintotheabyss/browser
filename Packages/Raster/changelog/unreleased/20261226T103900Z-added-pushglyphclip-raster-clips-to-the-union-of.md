@@ -1,0 +1,1 @@
+- Added pushGlyphClip: Raster clips to the union of the runs' glyph outlines.

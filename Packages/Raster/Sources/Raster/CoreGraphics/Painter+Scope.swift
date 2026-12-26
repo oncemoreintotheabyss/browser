@@ -9,6 +9,7 @@ extension Painter {
     switch command {
     case .popClip, .popOpacity, .popTransform: closeScope()
     case .pushClip(let rectangle): pushClip(rectangle)
+    case .pushGlyphClip(let glyphRuns): pushClip(glyphRuns)
     case .pushOpacity(let opacity): pushOpacity(opacity)
     case .pushRoundedClip(let roundedRectangle): pushClip(roundedRectangle)
     case .pushTransform(let transform): pushTransform(transform)

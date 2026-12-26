@@ -1,0 +1,1 @@
+- Added pushGlyphClip, which clips to the outlines of glyph runs until its popClip, for background-clip: text.

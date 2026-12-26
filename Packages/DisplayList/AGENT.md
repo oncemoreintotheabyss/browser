@@ -21,7 +21,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
   `commands`, `append(_:)`, `append(contentsOf:)`, `reserveCapacity(_:)`.
 - `Command`: one step.
   Drawing: `fillRectangle`, `fillRoundedRectangle`, `fillGradient`, `drawBorder`, `drawBoxShadow`, `drawGlyphRun`, `drawTextShadow`, `drawImage`.
-  State: `pushClip`, `pushRoundedClip`, `popClip`, `pushTransform`, `popTransform`, `pushOpacity`, `popOpacity`.
+  State: `pushClip`, `pushRoundedClip`, `pushGlyphClip` (the union of glyph runs' outlines, for `background-clip: text`), `popClip`, `pushTransform`, `popTransform`, `pushOpacity`, `popOpacity`.
 - Geometry: `Point`, `Size`, `Rectangle`, `RoundedRectangle`, `AffineTransform`.
 - Color: `Color`, `ColorSpace`.
 - Borders: `Border`, `BorderEdge`, `BorderStyle`.

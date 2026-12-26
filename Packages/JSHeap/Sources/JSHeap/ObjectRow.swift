@@ -62,6 +62,11 @@ struct ObjectRow {
   var elements = SideTable<ElementStore>.none
   /// The internal slots of a function of any kind, or `SideTable.none`.
   var callable = SideTable<CallableSlots>.none
+  /// Whether `JSHeap.internalSlots` has an entry for the object, so reading,
+  /// tracing, or sweeping one without skips the dictionary.
+  var hasInternalSlots = false
+  /// Whether `JSHeap.hostData` has an entry for the object.
+  var hasHostData = false
   var slots = InlineArray<4, JSValue>(repeating: .undefined)
 
   var isDictionaryMode: Bool { dictionary != SideTable<PropertyDictionary>.none }
@@ -92,12 +97,14 @@ extension JSHeap {
   /// Data the embedder attaches to an object, such as the `NodeID` a DOM
   /// wrapper stands for. The collector shows it to the embedder's tracer.
   public func hostData(of object: JSObject) -> UInt64? {
-    hostData[object.index]
+    guard objects[object.index].hasHostData else { return nil }
+    return hostData[object.index]
   }
 
   public mutating func setHostData(_ data: UInt64?, of object: JSObject) {
     precondition(objects.isLive(object.index), "Host data for a dead object")
     hostData[object.index] = data
+    objects[object.index].hasHostData = data != nil
   }
 
   /// The one place every store of a reference into an object passes. Empty

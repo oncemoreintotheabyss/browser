@@ -29,7 +29,7 @@ extension JSHeap {
       worklist.append(contentsOf: callables[row.callable].referencedValues)
     }
     appendExoticReferences(of: object, row.kind, to: &worklist)
-    if !internalSlots.isEmpty, let slots = internalSlots[object.index] {
+    if objects[object.index].hasInternalSlots, let slots = internalSlots[object.index] {
       worklist.append(contentsOf: slots.values)
       worklist.append(contentsOf: slots.weakCells.map(\.heldValue))
       worklist.append(contentsOf: slots.finalized)
@@ -62,8 +62,8 @@ extension JSHeap {
     if row.overflow != SideTable<[JSValue]>.none { overflowSlots.remove(row.overflow) }
     if row.elements != SideTable<ElementStore>.none { elementStores.remove(row.elements) }
     if row.callable != SideTable<CallableSlots>.none { callables.remove(row.callable) }
-    hostData[index] = nil
-    internalSlots[index] = nil
+    if row.hasHostData { hostData[index] = nil }
+    if row.hasInternalSlots { internalSlots[index] = nil }
     if !arrayBuffers.isEmpty { arrayBuffers[index] = nil }
     if row.kind == .typedArray { typedArrays[index] = nil }
     if row.kind.isProxy { proxies[index] = nil }

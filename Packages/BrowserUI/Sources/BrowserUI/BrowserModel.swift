@@ -163,6 +163,7 @@ public final class BrowserModel {
     }
     // Only now, so that restoring a window is not taken for changing it.
     window.drawers.changed = { [weak self] in self?.rememberDrawers($0) }
+    window.readerZoomChanged = { [weak self] in self?.setReaderZoom($0) }
     windows.append(window)
     return window
   }
@@ -173,6 +174,13 @@ public final class BrowserModel {
 
     var newSettings = settings
     newSettings.drawers.lastUsed = drawers
+    updateSettings(newSettings)
+  }
+
+  /// Draws the articles in every window at `zoom`, and remembers it.
+  private func setReaderZoom(_ zoom: Double) {
+    var newSettings = settings
+    newSettings.reader.zoom = zoom
     updateSettings(newSettings)
   }
 

@@ -44,6 +44,8 @@ public enum SpecifiedValueSerialization {
       return FontShorthandSerialization.shorthandValue(
         longhands: Dictionary(uniqueKeysWithValues: zip(names, values)))
     case "font-variant": return fontVariant(values)
+    case "grid-area", "grid-column", "grid-row":
+      return GridLineSpecifiedSerialization.shorthandValue(values)
     case "text-decoration":
       return TextDecorationSpecifiedSerialization.shorthandValue(
         line: values[0], thickness: values[1], style: values[2], color: values[3])
@@ -70,6 +72,8 @@ public enum SpecifiedValueSerialization {
     case "flex-flow": ["flex-direction", "flex-wrap"]
     case "font": FontShorthand.longhands.map(\.rawValue)
     case "font-variant": FontVariantShorthand.longhands.map(\.rawValue)
+    case "grid-area", "grid-column", "grid-row":
+      GridLineSpecifiedSerialization.longhandNames(of: name)
     case "text-decoration":
       [
         "text-decoration-line", "text-decoration-thickness", "text-decoration-style",
@@ -105,6 +109,7 @@ public enum SpecifiedValueSerialization {
   private static func value(of value: SpecifiedValue) -> String? {
     switch value {
     case .display(let display): display.keyword
+    case .gridLine(let line): GridSerialization.line(line)
     case .integer(let integer): String(integer)
     case .keyword(let keyword): keyword
     case .keywords(let keywords): keywords.joined(separator: " ")

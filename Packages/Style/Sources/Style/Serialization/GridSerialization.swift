@@ -62,7 +62,7 @@ enum GridSerialization {
     }
   }
 
-  private static func line(_ line: GridLine) -> String {
+  static func line(_ line: GridLine) -> String {
     switch line {
     case .auto: "auto"
     case .line(let number): String(number)

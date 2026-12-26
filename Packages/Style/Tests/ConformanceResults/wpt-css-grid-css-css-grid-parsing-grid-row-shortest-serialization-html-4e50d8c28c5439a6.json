@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 13,
+  "expectedFailures" : 7,
   "name" : "wpt css-grid",
   "package" : "Style",
-  "passing" : 2,
+  "passing" : 8,
   "path" : "css/css-grid/parsing/grid-row-shortest-serialization.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

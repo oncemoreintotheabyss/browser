@@ -1,0 +1,1 @@
+- element.style writes grid-row, grid-column, and grid-area from their lines, leaving out the lines they would fill in.

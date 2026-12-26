@@ -79,7 +79,8 @@ public struct TestharnessPage: Sendable {
     styleDeclarations: (any StyleDeclarationParsing)? = nil,
     baseURLs: (any DocumentBaseURLs)? = nil,
     trustedTypes: (any TrustedTypesEnforcement)? = nil,
-    sanitizing: (any HTMLSanitizing)? = nil
+    sanitizing: (any HTMLSanitizing)? = nil,
+    webSockets: (any WebSocketConnecting)? = nil
   ) throws -> TestharnessResults {
     let html = try html()
     let scripts = try PageScriptFiles(page: self).sources(for: html)
@@ -91,7 +92,7 @@ public struct TestharnessPage: Sendable {
       mimeTypes: mimeTypes, encodings: encodings, base64: base64,
       styleDeclarations: styleDeclarations, frames: frames,
       scripts: PageScriptElements(page: self, timers: timers), baseURLs: baseURLs,
-      trustedTypes: trustedTypes, sanitizing: sanitizing)
+      trustedTypes: trustedTypes, sanitizing: sanitizing, webSockets: webSockets)
     let run = PageRun(url: url, engine: engine, host: host)
     // Weak: the run keeps the host, which keeps the timers, and a cycle would keep the realm
     // and its JavaScript heap after the run (#2878).
@@ -114,7 +115,8 @@ public struct TestharnessPage: Sendable {
   /// the page's own requests. `images`, when given, decodes what its `img` elements fetch.
   /// `baseURLs`, when given, answers the document base URL its URLs resolve against.
   /// `trustedTypes`, when given, answers its Content Security Policy checks for Trusted Types.
-  /// `sanitizing`, when given, configures its `Sanitizer` objects.
+  /// `sanitizing`, when given, configures its `Sanitizer` objects. `webSockets`, when given,
+  /// connects its `WebSocket` objects.
   @MainActor
   public func run(
     engine: any PageScriptEngine,
@@ -134,6 +136,7 @@ public struct TestharnessPage: Sendable {
     baseURLs: (any DocumentBaseURLs)? = nil,
     trustedTypes: (any TrustedTypesEnforcement)? = nil,
     sanitizing: (any HTMLSanitizing)? = nil,
+    webSockets: (any WebSocketConnecting)? = nil,
     referrerPolicy: String = "",
     fetcher: any ResourceFetching
   ) async throws -> TestharnessResults {
@@ -150,7 +153,8 @@ public struct TestharnessPage: Sendable {
       cookieStore: cookies, documentCookies: documentCookies,
       styleDeclarations: styleDeclarations, frames: frames,
       scripts: PageScriptElements(page: self, timers: timers, fetches: fetches), images: images,
-      baseURLs: baseURLs, trustedTypes: trustedTypes, sanitizing: sanitizing)
+      baseURLs: baseURLs, trustedTypes: trustedTypes, sanitizing: sanitizing,
+      webSockets: webSockets)
     let run = PageRun(url: url, engine: engine, host: host)
     let offset = PageClockOffset()
     // Weak: the run keeps the host, which keeps the timers and the fetches, which keep the

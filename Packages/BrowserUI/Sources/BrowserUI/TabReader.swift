@@ -14,8 +14,13 @@ final class TabReader {
   /// Whether the tab is saying that no article was found.
   private(set) var isNoticeShown = false
 
-  /// How articles are drawn.
-  var settings = ReaderSettings()
+  /// How articles are drawn. The one showing takes a new zoom at once.
+  var settings = ReaderSettings() {
+    didSet { article?.zoom = settings.zoom }
+  }
+
+  /// Called when the zoom is changed in this tab, to change it everywhere.
+  @ObservationIgnored var zoomChanged: ((Double) -> Void)?
 
   /// How long the notice shows.
   @ObservationIgnored var noticeDuration = Duration.seconds(4)
@@ -52,6 +57,12 @@ final class TabReader {
   func show(_ article: any Page, of html: String) {
     self.article = article
     self.html = html
+  }
+
+  /// Draws every article at `zoom`, from now on.
+  func setZoom(_ zoom: Double) {
+    settings.zoom = zoom
+    zoomChanged?(zoom)
   }
 
   func removeArticle() {

@@ -3,3 +3,4 @@
 Each tab follows the host of its page's address and, when it changes, gives the page that site's remembered zoom, or 1.
 Switching engines keeps the zoom.
 Actual Size saves 1, which the store takes as forgetting the site.
+While an article shows they change the size of articles instead (Reader mode's decision).

@@ -50,6 +50,9 @@ final class BrowserWindowViewModel: Identifiable {
     }
   }
 
+  /// Called when a tab changes the zoom of articles.
+  @ObservationIgnored var readerZoomChanged: ((Double) -> Void)?
+
   /// Where the window's tabs find bookmarks and history, or `nil` for none.
   private let store: (any BrowserDataStore)?
 
@@ -138,6 +141,7 @@ final class BrowserWindowViewModel: Identifiable {
     if let pageActions {
       tab.coverPages(flaggedIn: pageActions)
       tab.reader.settings = readerSettings
+      tab.reader.zoomChanged = { [weak self] in self?.readerZoomChanged?($0) }
       tab.watchReaderMode()
     }
     return tab

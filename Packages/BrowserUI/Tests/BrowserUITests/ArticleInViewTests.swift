@@ -58,21 +58,15 @@ struct ArticleInViewTests {
   }
 
   @Test
-  func `the article follows the page's zoom and place in the window`() async throws {
-    let article = try await reader.showArticle()
-
-    tab.zoomIn()
+  func `the article keeps clear of what covers the top of the page`() async throws {
     tab.setTopInset(20)
-    #expect(article.zoom == 1.1)
-    #expect(page.zoom == 1.1)
+    let article = try await reader.showArticle()
     #expect(article.topInset == 20)
 
-    await reader.actions.toggle(.readerMode)
-    #expect(await eventually { tab.reader.article == nil })
-    let nextArticle = try await reader.showArticle()
+    tab.setTopInset(30)
 
-    #expect(nextArticle.zoom == 1.1)
-    #expect(nextArticle.topInset == 20)
+    #expect(article.topInset == 30)
+    #expect(page.topInset == 30)
   }
 
   @Test

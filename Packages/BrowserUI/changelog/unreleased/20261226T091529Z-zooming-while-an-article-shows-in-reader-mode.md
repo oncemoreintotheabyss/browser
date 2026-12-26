@@ -1,0 +1,1 @@
+- Zooming while an article shows in Reader mode changes the size of every article, and leaves the site's own zoom alone.

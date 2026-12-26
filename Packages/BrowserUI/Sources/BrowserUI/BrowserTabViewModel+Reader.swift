@@ -9,7 +9,7 @@ import ReaderMode
 /// stays loaded underneath.
 extension BrowserTabViewModel {
   /// The page in view: the article while one shows, else the tab's own.
-  /// Find, snapshots, and zoom are of this one; the address, the title, the
+  /// Find and snapshots are of this one; the address, the title, the
   /// icon, and history stay the tab's own page's.
   var shownPage: any Page {
     reader.article ?? page
@@ -82,7 +82,7 @@ extension BrowserTabViewModel {
     downloads?.connect(article)
     article.linkFollowed = { [weak self] in self?.load($0) }
     article.topInset = page.topInset
-    article.zoom = page.zoom
+    article.zoom = reader.settings.zoom
     article.load(html: html, baseURL: url)
     reader.show(article, of: html)
   }

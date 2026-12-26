@@ -1,0 +1,1 @@
+- GridLine carries a line name: a named line, alone or with its number, and a named span.

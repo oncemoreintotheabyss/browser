@@ -1,0 +1,55 @@
+{
+  "description": "Line names are not resolved yet (#871): a named line places as auto and a named span as a span of its count. In three 100 columns, an item at column line 2 to 3 goes to (100, 0), an item named header everywhere is auto-placed after it at (200, 0), and an item spanning 2 to a named line is 200 wide on the second row.",
+  "source": "own",
+  "viewport": {
+    "width": 400,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 2,
+          "style": {
+            "display": "grid",
+            "grid-template-columns": [100, 100, 100]
+          },
+          "children": [
+            {
+              "node": 3,
+              "style": {
+                "display": "block",
+                "grid-column-end": 3,
+                "grid-column-start": 2,
+                "height": 20
+              }
+            },
+            {
+              "node": 4,
+              "style": {
+                "display": "block",
+                "grid-column-end": { "name": "header" },
+                "grid-column-start": { "name": "header" },
+                "grid-row-end": { "name": "header" },
+                "grid-row-start": { "name": "header", "line": 2 },
+                "height": 20
+              }
+            },
+            {
+              "node": 5,
+              "style": {
+                "display": "block",
+                "grid-column-end": { "name": "side", "span": 2 },
+                "height": 20
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

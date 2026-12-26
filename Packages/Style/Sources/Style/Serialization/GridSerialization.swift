@@ -1,3 +1,4 @@
+import CSSParser
 import StyleOutput
 
 /// The grid properties as CSS text, `repeat()` written out.
@@ -80,6 +81,10 @@ enum GridSerialization {
     case .auto: "auto"
     case .line(let number): String(number)
     case .span(let count): "span \(count)"
+    case .named(let name, nil): CSSSerialization.identifier(name)
+    case .named(let name, let number?): "\(number) \(CSSSerialization.identifier(name))"
+    case .namedSpan(let name, 1): "span \(CSSSerialization.identifier(name))"
+    case .namedSpan(let name, let count): "span \(count) \(CSSSerialization.identifier(name))"
     }
   }
 }

@@ -3,8 +3,9 @@ import Layout
 import StyleOutput
 
 /// Shapes a text fragment where it is on the page: in its parent element's
-/// font and `color`, with its origin `baseline` below the top of its
-/// rectangle.
+/// font and `-webkit-text-fill-color` (Compat), which is `color` unless set,
+/// with its origin `baseline` below the top of its rectangle. Shadows and
+/// decorations take their own colors, not this one.
 ///
 /// The baseline is snapped to a device pixel, the horizontal position is
 /// not (Raster keeps glyphs at fractional positions, so they stay where
@@ -35,7 +36,7 @@ struct TextFragmentShaper {
       of: text.text,
       style: style,
       origin: origin(of: text, parentOrigin: parentOrigin),
-      color: Color(style.color),
+      color: Color(style.webkitTextFillColor.resolved(currentColor: style.color)),
       direction: text.isRightToLeft ? .rightToLeft : .leftToRight
     ).filter { !$0.glyphs.isEmpty }
   }

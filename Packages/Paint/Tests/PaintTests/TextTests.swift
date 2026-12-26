@@ -104,6 +104,26 @@ import Testing
     #expect(page.paint(root) == [whiteCanvas, fill(0, 10, 100, 20, red), run("A", 0, 15, .black)])
   }
 
+  @Test func textFillColorFillsTheGlyphs() {
+    var page = TestPage()
+    let filled = page.element(
+      style {
+        $0.color = AbsoluteColor(blue)
+        $0.webkitTextFillColor = .absolute(AbsoluteColor(red))
+      })
+    let filledText = page.text("A", in: filled)
+    let current = page.element(style { $0.color = AbsoluteColor(blue) })
+    let currentText = page.text("B", in: current)
+    let root = block(
+      page.root, 0, 0, 100, 40,
+      children: [
+        .box(block(filled, 0, 0, 100, 20, children: [line(0, [text(filledText, 0, "A")])])),
+        .box(block(current, 0, 20, 100, 20, children: [line(0, [text(currentText, 0, "B")])])),
+      ]
+    )
+    #expect(page.paint(root) == [whiteCanvas, run("A", 0, 15, red), run("B", 0, 35, blue)])
+  }
+
   @Test func hiddenTextAndWhiteSpaceDrawNothing() {
     var page = TestPage()
     let hidden = page.element(style { $0.visibility = .hidden })

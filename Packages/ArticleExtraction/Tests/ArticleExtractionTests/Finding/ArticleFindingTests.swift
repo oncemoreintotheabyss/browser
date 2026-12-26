@@ -5,7 +5,7 @@ import Testing
   @Test(arguments: ["article-element", "main-role", "no-landmark", "small-article-beside-the-text"])
   func findsThePartWithTheText(page: String) throws {
     let article = try #require(try FixturePage("Finding/\(page)").article)
-    #expect(article.content.contains("id=\"story\""))
+    #expect(article.content.contains("The river rose in the night"))
     #expect(article.content.contains("counted what was lost"))
     #expect(!article.content.contains("Example News"))
     #expect(!article.content.contains("Weather"))
@@ -15,8 +15,8 @@ import Testing
 
   @Test func keepsTheElementsOfASplitArticleTogether() throws {
     let content = try #require(try FixturePage("Finding/split-with-same-class").article?.content)
-    #expect(content.hasPrefix("<div class=\"part\">\n<p>The river rose"))
-    #expect(content.ranges(of: "class=\"part\"").count == 2)
+    #expect(content.ranges(of: "The river rose in the night").count == 3)
+    #expect(content.ranges(of: "<p>").count == 8)
     #expect(!content.contains("Boots"))
   }
 
@@ -24,7 +24,7 @@ import Testing
     let content = try #require(
       try FixturePage("Finding/paragraph-before-the-rest").article?.content)
     #expect(content.hasPrefix("<h2>In short</h2><p id=\"first\">"))
-    #expect(content.contains("id=\"rest\""))
+    #expect(content.contains("counted what was lost"))
   }
 
   @Test func findsAPoemByItsShortLines() throws {

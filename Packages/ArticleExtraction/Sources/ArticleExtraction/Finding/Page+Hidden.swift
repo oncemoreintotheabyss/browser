@@ -11,6 +11,7 @@ extension Page {
     var next = tree.dom.following(body, within: body)
     while let node = next {
       let isHidden = tree.dom.kind(of: node) == .element && tree.dom.isHidden(node)
+        && !tree.dom.isOnlyFormula(node)
       next =
         isHidden
         ? tree.dom.followingSkippingDescendants(node, within: body)
@@ -34,6 +35,18 @@ extension DOMTree {
     }
     if attribute("aria-hidden", of: element) == "true" { return true }
     return attribute("style", of: element)?.isHidingStyle ?? false
+  }
+
+  /// Whether `element` holds a formula and nothing else. Pages hide it where they show a
+  /// picture of it instead, but it is the formula itself.
+  fileprivate func isOnlyFormula(_ element: NodeID) -> Bool {
+    var node = element
+    while !isElement(node, namedOneOf: ["math"]) {
+      let shown = children(of: node).filter { textContent(of: $0)?.nonEmptyText != nil }
+      guard shown.count == 1, kind(of: shown[0]) == .element else { return false }
+      node = shown[0]
+    }
+    return true
   }
 }
 

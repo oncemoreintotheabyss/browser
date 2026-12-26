@@ -34,7 +34,7 @@ import Testing
     #expect(!content.localizedCaseInsensitiveContains("remove"))
     #expect(!content.contains("<p></p>"))
     #expect(!content.contains("<div>"))
-    #expect(content.contains("<p>Keep <em>this</em><span> </span>space.</p>"))
+    #expect(content.contains("<p>Keep <em>this</em> space.</p>"))
     #expect(content.contains("<a id=\"note\"></a>"))
     #expect(content.contains("<hr>"))
   }

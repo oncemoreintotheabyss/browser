@@ -55,18 +55,21 @@ public struct Article: Hashable, Sendable {
     let markedAuthor = BylineFinder(page: page).firstMarkedAuthor
     page.removeClutter()
     guard let body = page.body,
-      var parts = ArticleFinder.parts(of: body, in: page.tree.dom), let first = parts.first
+      let parts = ArticleFinder.parts(of: body, in: page.tree.dom), let first = parts.first
     else { return nil }
     let byline = page.takeByline(of: parts, stated: metadata.byline) ?? markedAuthor
-    parts = page.opening(of: parts, metadata: metadata) + parts
-    page.removeRepeatedTitle(metadata.title, from: parts)
-    page.removeEmptyElements(in: parts)
+    let opening = page.opening(of: parts, metadata: metadata)
+    page.removeRepeatedTitle(metadata.title, from: opening + parts)
+    let direction = page.direction(of: first)
+    let language = page.language(of: first)
+    let article = page.gather(opening + parts)
+    page.cleanUp(article)
     self.init(
       byline: byline,
-      content: page.html(of: parts),
-      direction: page.direction(of: first),
+      content: page.tree.serializeHTMLFragment(of: article),
+      direction: direction,
       excerpt: metadata.excerpt,
-      language: page.language(of: first),
+      language: language,
       publishedTime: metadata.publishedTime,
       siteName: metadata.siteName,
       title: metadata.title

@@ -28,6 +28,10 @@ public struct ShapeID: Hashable, Sendable, BitwiseCopyable {
 /// Neither says anything about the prototype chain, and needs to say
 /// nothing: an own property is found before any inherited one, for [[Get]]
 /// and for [[Set]] alike.
+///
+/// A property found on a prototype (`cacheableInheritedProperty`) adds an
+/// `Inheritance`, and the rules above then apply to the prototype holding
+/// it. Such an entry is never writable: [[Set]] would make an own property.
 public struct CachedProperty: Hashable, Sendable, BitwiseCopyable {
   public let shape: ShapeID
   let slot: UInt32
@@ -35,6 +39,9 @@ public struct CachedProperty: Hashable, Sendable, BitwiseCopyable {
   /// The key of a property of an object in dictionary mode; nil for one of
   /// an object of some shape.
   let dictionaryKey: PropertyKey?
+  /// How the receiver reaches the prototype holding the property; nil for
+  /// an own property.
+  var inheritance: Inheritance?
 }
 
 extension JSHeap {
@@ -74,7 +81,14 @@ extension JSHeap {
   /// The cached property's value, or nil on a miss: the object's shape is
   /// not the cached one, or for a property of an object in dictionary mode,
   /// the object keeps no data property with the key at the cached position.
-  public func cachedValue(of object: JSObject, _ property: CachedProperty) -> JSValue? {
+  /// For a property found on a prototype, a miss also when the receiver no
+  /// longer inherits it from the same prototype.
+  public func cachedValue(of receiver: JSObject, _ property: CachedProperty) -> JSValue? {
+    var object = receiver
+    if let inheritance = property.inheritance {
+      guard let holder = holder(of: receiver, inheritance) else { return nil }
+      object = holder
+    }
     if let key = property.dictionaryKey {
       return cachedDictionaryProperty(of: object, property, key)?.value
     }

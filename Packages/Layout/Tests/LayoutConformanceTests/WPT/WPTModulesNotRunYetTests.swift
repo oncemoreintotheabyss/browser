@@ -11,7 +11,8 @@ import WPTSubtests
 /// `css/css-contain`, which Style's "wpt css-contain" row reports whole;
 /// `css/css-flexbox`, which `FlexboxConformanceTests` and `WPTNotRunYetTests` report; and
 /// the directories whose check-layout ratchets count the rest of them (`countsTheRest`:
-/// `css/css-align`, `css/css-grid`, `css/css-sizing`, and `css/css-tables`); and
+/// `css/css-align`, `css/css-grid`, `css/css-overflow`, `css/css-sizing`, and `css/css-tables`);
+/// and
 /// `css/css-zoom`, whose one test is a crash test, which WPTSubtests does not count yet (#2935);
 /// and `css/css-gcpm` and `css/css-round-display`, whose files are all manual tests, which
 /// web-platform-tests' manifest does not count.
@@ -31,7 +32,6 @@ import WPTSubtests
     "css/css-lists": "css-lists-3",
     "css/css-logical": "css-logical-1",
     "css/css-multicol": "css-multicol-1",
-    "css/css-overflow": "css-overflow-3",
     "css/css-page": "css-page-3",
     "css/css-position": "css-position-3",
     "css/css-pseudo": "css-pseudo-4",
@@ -51,7 +51,6 @@ import WPTSubtests
     "css/css-inline/parsing/",
     "css/css-lists/parsing/",
     "css/css-logical/parsing/",
-    "css/css-overflow/parsing/",
     "css/css-position/parsing/",
     "css/css-writing-modes/parsing/",
   ]

@@ -1,0 +1,1 @@
+- element.style writes background's longhands from a background declaration, and background from its longhands.

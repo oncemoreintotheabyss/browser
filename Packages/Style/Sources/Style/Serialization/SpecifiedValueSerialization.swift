@@ -17,7 +17,7 @@ public enum SpecifiedValueSerialization {
   }
 
   /// A shorthand from its longhands' serialized values, by longhand name, as CSSOM's
-  /// `getPropertyValue()` gives it: `border-radius`, `flex`, `flex-flow`, `font`,
+  /// `getPropertyValue()` gives it: `background`, `border-radius`, `flex`, `flex-flow`, `font`,
   /// `font-variant`, `text-decoration`, `text-wrap`, `vertical-align`, `white-space`, the
   /// shorthands of four sides
   /// (`margin`, `padding`, `inset`, `border-width`, `border-style`, `border-color`), and those
@@ -33,6 +33,7 @@ public enum SpecifiedValueSerialization {
       return values.allSatisfy { $0 == first } ? first : nil
     }
     switch name {
+    case "background": return BackgroundSpecifiedShorthand.shorthandValue(values)
     case "background-position":
       return BackgroundSpecifiedSerialization.shorthandPosition(
         horizontal: values[0], vertical: values[1])
@@ -62,6 +63,7 @@ public enum SpecifiedValueSerialization {
 
   private static func longhandNames(of name: String) -> [String]? {
     switch name {
+    case "background": BackgroundProperties.shorthandLonghands.map(\.rawValue)
     case "background-position": ["background-position-x", "background-position-y"]
     case "border-radius": BorderRadiusProperties.corners.map(\.rawValue)
     case "flex": ["flex-grow", "flex-shrink", "flex-basis"]

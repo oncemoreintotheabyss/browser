@@ -37,19 +37,34 @@ extension JSRuntime {
     return try get(primitivePrototype(of: base, currentRealm), key, receiver: base)
   }
 
-  /// `object.name`, through the instruction's inline cache.
+  /// `object.name`, through the instruction's inline cache: an own data
+  /// property, one found on a prototype (`array.push`, a class's method),
+  /// or for a string, one of String.prototype's (`string.slice`).
   @inline(__always)
   mutating func getProperty(_ base: JSValue, _ name: NameIndex, _ state: ExecutionState)
     throws(JSThrow) -> JSValue
   {
     let cache = state.cacheBase + state.next - 1
-    if let object = base.object, let cached = caches[cache],
-      let value = heap.cachedValue(of: object, cached)
-    {
-      return value
+    if let cached = caches[cache] {
+      if let object = base.object {
+        if let value = heap.cachedValue(of: object, cached) { return value }
+      } else if base.isString, key(name, state) != keys.length,
+        let value = heap.cachedValue(of: realms[state.realm].stringPrototype, cached)
+      {
+        return value
+      }
     }
     let key = key(name, state)
-    if let object = base.object { caches[cache] = heap.cacheableProperty(object, key) }
+    if let object = base.object {
+      caches[cache] =
+        heap.cacheableProperty(object, key) ?? heap.cacheableInheritedProperty(object, key)
+    } else if base.isString, key != keys.length {
+      // A string's own properties are its length and indices; any other
+      // name is String.prototype's or inherited by it.
+      let prototype = realms[state.realm].stringPrototype
+      caches[cache] =
+        heap.cacheableProperty(prototype, key) ?? heap.cacheableInheritedProperty(prototype, key)
+    }
     return try getValue(base, key)
   }
 

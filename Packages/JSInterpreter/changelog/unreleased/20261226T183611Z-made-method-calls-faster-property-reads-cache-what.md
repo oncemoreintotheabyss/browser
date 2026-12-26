@@ -1,0 +1,1 @@
+- Made method calls faster: property reads cache what they find on a prototype, and on String.prototype for a string.

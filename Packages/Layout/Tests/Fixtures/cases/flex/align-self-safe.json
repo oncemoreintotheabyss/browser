@@ -1,0 +1,64 @@
+{
+  "description": "align-self with safe (CSS Box Alignment 3, section 4.4): an 80-tall item in a 50-tall row flex container overflows it, so safe center and safe end align it at the start (top 0), while unsafe center puts it 15 above and end 30 above. A 20-tall item that fits is centered either way, at 15. In a grid of two 100 columns, a 150-wide item with justify-self: safe end starts at its area's left (0), where end puts it 50 to the left.",
+  "source": "own",
+  "viewport": {
+    "width": 400,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 2,
+          "style": {
+            "display": "flex",
+            "height": 50
+          },
+          "children": [
+            {
+              "node": 3,
+              "style": { "align-self": "safe center", "display": "block", "height": 80, "width": 50 }
+            },
+            {
+              "node": 4,
+              "style": { "align-self": "safe end", "display": "block", "height": 80, "width": 50 }
+            },
+            {
+              "node": 5,
+              "style": { "align-self": "unsafe center", "display": "block", "height": 80, "width": 50 }
+            },
+            {
+              "node": 6,
+              "style": { "align-self": "end", "display": "block", "height": 80, "width": 50 }
+            },
+            {
+              "node": 7,
+              "style": { "align-self": "safe center", "display": "block", "height": 20, "width": 50 }
+            }
+          ]
+        },
+        {
+          "node": 8,
+          "style": {
+            "display": "grid",
+            "grid-template-columns": [100, 100]
+          },
+          "children": [
+            {
+              "node": 9,
+              "style": { "display": "block", "height": 20, "justify-self": "safe end", "width": 150 }
+            },
+            {
+              "node": 10,
+              "style": { "display": "block", "height": 20, "justify-self": "end", "width": 150 }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

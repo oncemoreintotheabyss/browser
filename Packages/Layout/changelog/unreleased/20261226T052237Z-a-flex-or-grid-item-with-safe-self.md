@@ -1,0 +1,1 @@
+- A flex or grid item with safe self-alignment that overflows its line or area is aligned at the start.

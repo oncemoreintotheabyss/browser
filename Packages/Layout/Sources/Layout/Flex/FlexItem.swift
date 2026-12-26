@@ -79,11 +79,19 @@ struct FlexItem {
   }
 
   /// `align-self`, with `auto` the container's `align-items` and `normal`
-  /// as `stretch` (CSS Box Alignment 3, section 6.1). `safe` and `unsafe`
-  /// are not applied yet.
+  /// as `stretch` (CSS Box Alignment 3, section 6.1).
   func alignment(container: ComputedStyle) -> ItemAlignmentKeyword {
-    let own = box.style.alignSelf.keyword
-    let resolved = own == .auto ? container.alignItems.keyword : own
+    let resolved = resolvedAlignSelf(container: container).keyword
     return resolved == .normal ? .stretch : resolved
+  }
+
+  /// Whether `align-self` is `safe`, which aligns an item that overflows
+  /// its line at the start (CSS Box Alignment 3, section 4.4).
+  func isSafelyAligned(container: ComputedStyle) -> Bool {
+    resolvedAlignSelf(container: container).overflow == .safe
+  }
+
+  private func resolvedAlignSelf(container: ComputedStyle) -> ItemAlignment {
+    box.style.alignSelf.keyword == .auto ? container.alignItems : box.style.alignSelf
   }
 }

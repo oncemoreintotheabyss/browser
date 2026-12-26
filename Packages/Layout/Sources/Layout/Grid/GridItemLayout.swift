@@ -78,11 +78,14 @@ struct GridItemLayout {
     }
     guard var placed = fragment else { return }
     let size = placed.borderBox.size
-    let horizontal = Self.alignment(style.justifySelf, layout.container.style.justifyItems)
+    let containerStyle = layout.container.style
+    let horizontal = Self.alignment(style.justifySelf, containerStyle.justifyItems)
     let left = Self.offset(
-      horizontal, free: areaWidth - size.width, start: margins.left, end: margins.right)
+      horizontal, free: areaWidth - size.width, start: margins.left, end: margins.right,
+      isSafe: Self.isSafe(style.justifySelf, containerStyle.justifyItems))
     let top = Self.offset(
-      vertical, free: areaHeight - size.height, start: margins.top, end: margins.bottom)
+      vertical, free: areaHeight - size.height, start: margins.top, end: margins.bottom,
+      isSafe: Self.isSafe(style.alignSelf, containerStyle.alignItems))
     placed.borderBox.origin = Point(
       x: origin.x + areaLeft + left, y: origin.y + areaTop + top)
     fragment = placed
@@ -103,14 +106,16 @@ struct GridItemLayout {
   }
 
   /// Where a box goes across free space: `auto` margins take it first,
-  /// then the alignment.
+  /// then the alignment, which is the start for a `safe` one when the box
+  /// overflows its area (CSS Box Alignment 3, section 4.4).
   private static func offset(
-    _ alignment: ItemAlignmentKeyword, free: Double, start: Double?, end: Double?
+    _ alignment: ItemAlignmentKeyword, free: Double, start: Double?, end: Double?, isSafe: Bool
   ) -> Double {
     let used = free - (start ?? 0) - (end ?? 0)
     if start == nil, end == nil { return max(0, used) / 2 }
     if start == nil { return max(0, used) + (end == nil ? 0 : 0) }
     let margin = start ?? 0
+    if isSafe, used < 0 { return margin }
     switch alignment {
     case .center: return margin + used / 2
     case .end, .flowEnd, .lastBaseline, .right, .selfEnd: return margin + used
@@ -120,11 +125,15 @@ struct GridItemLayout {
 
   /// A self-alignment's keyword with `auto` resolved to the container's
   /// items value and `normal` to `stretch`. `left` and `right` are `start`
-  /// and `end`, as grids are laid out left to right; `safe` and `unsafe`
-  /// are not applied yet.
+  /// and `end`, as grids are laid out left to right.
   static func alignment(_ own: ItemAlignment, _ items: ItemAlignment) -> ItemAlignmentKeyword {
     let resolved = own.keyword == .auto ? items.keyword : own.keyword
     return resolved == .normal ? .stretch : resolved
+  }
+
+  /// Whether a self-alignment, `auto` resolved to the container's items value, is `safe`.
+  static func isSafe(_ own: ItemAlignment, _ items: ItemAlignment) -> Bool {
+    (own.keyword == .auto ? items : own).overflow == .safe
   }
 
   static func start(of tracks: Range<Int>, in sizes: [Double], gap: Double) -> Double {

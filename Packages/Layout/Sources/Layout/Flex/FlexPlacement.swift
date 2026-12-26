@@ -114,7 +114,8 @@ struct FlexPlacement {
     if let baseline = item.lastBaseline, let lineBaseline = lineBaselines.last {
       return lineCross - (lineBaseline - baseline) - item.outerCross(axes) + marginStart
     }
-    switch item.alignment(container: style) {
+    let isOverflowingSafely = free < 0 && item.isSafelyAligned(container: style)
+    switch isOverflowingSafely ? .start : item.alignment(container: style) {
     case .center: return marginStart + free / 2
     case .flowEnd: return marginStart + free
     // `start` and `end` follow the writing mode, whose start on the cross

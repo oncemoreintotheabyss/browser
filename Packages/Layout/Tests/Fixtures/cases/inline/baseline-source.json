@@ -1,0 +1,37 @@
+{
+  "description": "baseline-source (CSS Inline 3) picks which line's baseline an inline-block sits by. With first, the inline-block of two lines sits with its first line's baseline on the line's baseline. With last, an inline-block with overflow: hidden sits by its last line's baseline rather than its bottom margin edge, which only auto keeps.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10 },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": 300 },
+          "children": [
+            { "node": 3, "text": "x" },
+            {
+              "node": 4,
+              "style": {
+                "baseline-source": "first",
+                "display": "inline-block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "width": 20
+              },
+              "children": [{ "node": 5, "text": "a b" }]
+            },
+            {
+              "node": 6,
+              "style": {
+                "baseline-source": "last",
+                "display": "inline-block", "font-family": [{ "name": "Ahem" }], "font-size": 10,
+                "overflow-x": "hidden", "overflow-y": "hidden", "width": 20
+              },
+              "children": [{ "node": 7, "text": "c d" }]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

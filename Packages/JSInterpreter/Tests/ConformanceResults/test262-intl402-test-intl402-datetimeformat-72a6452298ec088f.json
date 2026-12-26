@@ -2,10 +2,10 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 10,
+  "expectedFailures" : 6,
   "name" : "test262 intl402",
   "package" : "JSInterpreter",
-  "passing" : 106,
+  "passing" : 110,
   "path" : "test/intl402/DateTimeFormat",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {

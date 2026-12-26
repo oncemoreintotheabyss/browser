@@ -65,7 +65,7 @@ extension JSRuntime {
   /// locale, the Intl package's DisplayNames, and whether a code without a
   /// name falls back to itself.
   mutating func thisDisplayNames(_ call: HostCall, _ method: String)
-    throws(JSThrow) -> (locale: String, names: DisplayNames, fallsBackToCode: Bool)
+    throws(JSThrow) -> DisplayNamesRecord
   {
     guard hasSlots(call.this, .intlDisplayNames), let object = call.this.object,
       let values = heap.internalSlots(of: object)?.values, values.count == 6
@@ -78,7 +78,8 @@ extension JSRuntime {
       locale: strings[1] ?? "", style: DisplayNamesStyle(rawValue: strings[2] ?? "") ?? .long,
       type: DisplayNamesType(rawValue: strings[3] ?? "") ?? .language,
       languageDisplay: DisplayNamesLanguageDisplay(rawValue: strings[5] ?? "") ?? .dialect)
-    return (strings[0] ?? "", names, strings[4] == "code")
+    return DisplayNamesRecord(
+      locale: strings[0] ?? "", names: names, fallsBackToCode: strings[4] == "code")
   }
 
   /// Intl.DisplayNames.prototype.of ( code ).
@@ -87,13 +88,14 @@ extension JSRuntime {
   static func displayNamesOf(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
-    let (_, names, fallsBackToCode) = try runtime.thisDisplayNames(call, "of")
+    let record = try runtime.thisDisplayNames(call, "of")
+    let names = record.names
     let code = runtime.heap.repairedSwiftString(of: try runtime.toString(runtime.argument(call, 0)))
     guard let canonical = DisplayNames.canonicalCode(code, type: names.type) else {
       throw runtime.makeError(.rangeError, "\(code) is not a valid \(names.type.rawValue) code")
     }
     if let name = names.name(of: canonical) { return .string(runtime.heap.makeString(name)) }
-    return fallsBackToCode ? .string(runtime.heap.makeString(canonical)) : .undefined
+    return record.fallsBackToCode ? .string(runtime.heap.makeString(canonical)) : .undefined
   }
 
   /// Intl.DisplayNames.prototype.resolvedOptions ( ), in Table 9's order.
@@ -102,12 +104,13 @@ extension JSRuntime {
   static func displayNamesResolvedOptions(_ runtime: inout JSRuntime, _ call: HostCall)
     throws(JSThrow) -> JSValue
   {
-    let (locale, names, fallsBackToCode) = try runtime.thisDisplayNames(call, "resolvedOptions")
+    let record = try runtime.thisDisplayNames(call, "resolvedOptions")
+    let names = record.names
     let object = runtime.heap.makeObject(prototype: runtime.currentRealm.objectPrototype)
     _ = runtime.heap.root(.object(object))
     var options = [
-      ("locale", locale), ("style", names.style.rawValue), ("type", names.type.rawValue),
-      ("fallback", fallsBackToCode ? "code" : "none"),
+      ("locale", record.locale), ("style", names.style.rawValue), ("type", names.type.rawValue),
+      ("fallback", record.fallsBackToCode ? "code" : "none"),
     ]
     if names.type == .language {
       options.append(("languageDisplay", names.languageDisplay.rawValue))
@@ -118,4 +121,12 @@ extension JSRuntime {
     }
     return .object(object)
   }
+}
+
+/// The slots of an Intl.DisplayNames: [[Locale]], the Intl package's
+/// DisplayNames, and whether [[Fallback]] is `code`.
+struct DisplayNamesRecord {
+  let locale: String
+  let names: DisplayNames
+  let fallsBackToCode: Bool
 }

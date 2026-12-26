@@ -98,6 +98,7 @@ final class DOMBindings {
     "ChildNode",
     "CharacterData",
     "Element",
+    "HTMLBaseElement",
     "HTMLCanvasElement",
     "HTMLIFrameElement",
     "HTMLImageElement",

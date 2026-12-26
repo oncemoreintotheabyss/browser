@@ -58,6 +58,7 @@ final class SwiftPage: Page {
   @ObservationIgnored var viewSize: Size?
   @ObservationIgnored var displayScale = 1.0
   @ObservationIgnored var downloadStarted: ((any Download) -> Void)?
+  @ObservationIgnored var linkFollowed: ((URL) -> Void)?
 
   /// What the content view draws: the current document for the current
   /// viewport, or nil before anything has loaded. Set through `show`.

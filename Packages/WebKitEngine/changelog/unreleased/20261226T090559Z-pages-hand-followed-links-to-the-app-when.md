@@ -1,0 +1,1 @@
+- Pages hand followed links to the app when it sets `linkFollowed`.

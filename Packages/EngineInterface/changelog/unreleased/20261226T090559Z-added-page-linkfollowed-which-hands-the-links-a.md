@@ -1,0 +1,1 @@
+- Added `Page.linkFollowed`, which hands the links a person follows to the app.

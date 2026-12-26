@@ -21,6 +21,7 @@ Exposed:
 - `Page`: a `@MainActor`, observable object made by an engine.
   State: `currentURL`, `title`, `isLoading`, `estimatedProgress`, `canGoBack`, `canGoForward`, `lastNavigationFailure`, `icon`.
   Downloads: `downloadsFolder` and `downloadStarted`, both set by the app.
+  Links: `linkFollowed`, set by an app that follows them itself.
   Zoom: `zoom`, set by the app.
   Sound and video: `isMediaSuspended`, set by the app.
   Place in the window: `topInset`, set by the app.

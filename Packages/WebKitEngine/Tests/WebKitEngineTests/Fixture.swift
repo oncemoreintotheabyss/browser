@@ -7,6 +7,7 @@ enum Fixture: String {
   case first
   case given
   case icons
+  case links
   case media
   case otherMedia = "other-media"
   case second
@@ -19,6 +20,7 @@ enum Fixture: String {
     case .first: "First fixture"
     case .given: "Given fixture"
     case .icons: "Icons fixture"
+    case .links: "Links fixture"
     case .media: "Media fixture"
     case .otherMedia: "Other media fixture"
     case .second: "Second fixture"

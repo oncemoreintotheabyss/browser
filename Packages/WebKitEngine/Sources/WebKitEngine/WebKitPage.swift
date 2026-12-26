@@ -14,6 +14,7 @@ import WebKit
 @Observable
 final class WebKitPage: Page {
   @ObservationIgnored private let downloads = WebKitDownloadStarter()
+  @ObservationIgnored private let links = WebKitLinkFollower()
   @ObservationIgnored private let webPage: WebPage
   @ObservationIgnored private let scrollMemory = WebKitScrollMemory()
 
@@ -59,8 +60,15 @@ final class WebKitPage: Page {
     set { downloads.started = newValue }
   }
 
+  var linkFollowed: ((URL) -> Void)? {
+    get { links.followed }
+    set { links.followed = newValue }
+  }
+
   init() {
-    webPage = WebPage(navigationDecider: WebKitNavigationDecider(downloads: downloads))
+    webPage = WebPage(
+      navigationDecider: WebKitNavigationDecider(downloads: downloads, links: links))
+    links.webPage = webPage
     navigationWatcher = Task { [weak self, webPage] in
       await Self.watchNavigations(
         of: webPage,

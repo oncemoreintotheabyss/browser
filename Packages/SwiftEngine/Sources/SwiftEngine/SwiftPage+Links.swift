@@ -1,14 +1,19 @@
 import DisplayList
+import Foundation
 import WebURL
 
 extension SwiftPage {
   /// Follows the link at `point`, in the page's coordinates, if there is one
   /// this page follows, or saves its target when it has a `download`
-  /// attribute.
+  /// attribute. The page's owner follows it instead when it asks to, unless it leads to a
+  /// place in the shown document.
   func activateLink(at point: Point) {
     guard let link = followableLink(at: point) else { return }
     if let name = rendered?.downloadName(at: point) {
       return downloadLink(link, suggestedName: name)
+    }
+    if let linkFollowed, !isFragmentNavigation(to: link), let url = URL(string: link.serialized) {
+      return linkFollowed(url)
     }
     navigate(to: link, kind: .push)
   }

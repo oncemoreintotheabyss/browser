@@ -39,6 +39,7 @@ document.createElement("p").textContent = "not a sink";
 document.createElement("p").innerText = "not a sink";
 const replaced = div.appendChild(document.createElement("i"));
 console.log(outcome(() => { replaced.outerHTML = "<b>x</b>"; }), replaced.parentNode === div);
+console.log(outcome(() => document.createRange().createContextualFragment("<b>x</b>")));
 
 trustedTypes.createPolicy("default", { createHTML: (input, type, sink) => `${input} via ${type} at ${sink}` });
 div.innerHTML = "defaulted";

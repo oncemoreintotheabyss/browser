@@ -200,6 +200,25 @@
     },
   });
 
+  // createContextualFragment() with parser options parses with them, its scripts running
+  // only when they say so; otherwise its scripts run once inserted, as they always do.
+  const { Range } = bindings.interfaces;
+  const originalCreateContextualFragment = Range.prototype.createContextualFragment;
+  Object.defineProperty(Range.prototype, "createContextualFragment", {
+    ...Object.getOwnPropertyDescriptor(Range.prototype, "createContextualFragment"),
+    value: function createContextualFragment(string) {
+      if (checked || arguments.length < 1) {
+        return alreadyChecked(() => Reflect.apply(originalCreateContextualFragment, this, arguments));
+      }
+      const document = bindings.rangeDocument(this);
+      const input = legacyCompliantInput(document, string, "Range createContextualFragment", String);
+      if (input.options === undefined) {
+        return alreadyChecked(() => Reflect.apply(originalCreateContextualFragment, this, [input.html]));
+      }
+      return alreadyChecked(() => bindings.contextualFragment(this, input.html, input.options));
+    },
+  });
+
   // insertAdjacentHTML() with parser options parses as the insertion method for its
   // position does; a position it would reject, or a missing parent, it handles itself.
   const adjacentMethods = {

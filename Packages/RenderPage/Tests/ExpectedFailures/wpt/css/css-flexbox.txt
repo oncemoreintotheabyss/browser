@@ -6,8 +6,6 @@ abspos/abspos-autopos-vrl-ltr.html
 abspos/abspos-autopos-vrl-rtl.html
 abspos/flex-abspos-align-self-safe-outer-cb-001.tentative.html
 abspos/flex-abspos-align-self-safe-outer-cb-002.tentative.html
-abspos/flex-abspos-staticpos-align-self-safe-001.html
-abspos/flex-abspos-staticpos-align-self-safe-002.html
 abspos/flexbox_inline-abspos.html
 abspos/position-absolute-006.html
 abspos/position-absolute-007.html
@@ -272,7 +270,6 @@ flexbox-overflow-padding-002.html
 flexbox-paint-ordering-001.xhtml
 flexbox-paint-ordering-002.xhtml
 flexbox-paint-ordering-003.html
-flexbox-safe-overflow-position-001.html
 flexbox-safe-overflow-position-002.html
 flexbox-safe-overflow-position-003.html
 flexbox-safe-overflow-position-004.html

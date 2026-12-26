@@ -30,6 +30,8 @@
       iterator.isActive = false;
     }
   }
+  // For TreeWalker, whose state has the same members.
+  bindings.filterNode = filtered;
 
   function following(node, root) {
     if (node.firstChild !== null) return node.firstChild;

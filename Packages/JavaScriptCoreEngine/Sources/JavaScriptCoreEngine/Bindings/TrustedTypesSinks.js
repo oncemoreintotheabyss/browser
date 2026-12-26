@@ -109,14 +109,17 @@
   // vets the options; options that need vetting without it are a mismatch. A method whose
   // options have no `runScripts` (Document's parseHTMLUnsafe()) ignores it.
   // https://w3c.github.io/trusted-types/dist/spec/#get-trusted-type-compliant-parser-options
-  function compliantParserOptions(input, sink, hasRunScripts = true) {
+  function compliantParserOptions(input, sink, { defaults = {}, hasRunScripts = true } = {}) {
     if (parserOptionsOf(input) !== undefined) return input;
     if (!native.trustedTypesRequired(true)) return input;
     const options = setHTMLUnsafeOptions(input);
     if (!hasRunScripts) delete options.runScripts;
     const callback = defaultParserOptionsCallback();
     if (callback === undefined) return needsVetting(options) ? parserOptionsMismatch(sink, input) : input;
-    const value = callback.call(undefined, parserOptionsArgument(options), "TrustedHTMLParserOptions", sink);
+    // The sink's own defaults, such as createContextualFragment()'s runScripts, are not the
+    // author's, so they need no vetting, but the policy sees them.
+    const argument = parserOptionsArgument({ ...defaults, ...options });
+    const value = callback.call(undefined, argument, "TrustedHTMLParserOptions", sink);
     if (value === null || value === undefined) return parserOptionsMismatch(sink, input);
     return makeParserOptions(value);
   }
@@ -130,7 +133,7 @@
     const wrapper = {
       [name](...args) {
         if (checked || args.length < 1) return alreadyChecked(() => Reflect.apply(original, this, args));
-        const options = compliantParserOptions(args[1], sink, hasRunScripts);
+        const options = compliantParserOptions(args[1], sink, { hasRunScripts });
         const html = parserOptionsOf(options) !== undefined
           ? (isTrusted(args[0], "TrustedHTML") ? dataOf(args[0]) : `${args[0]}`)
           : compliantString("TrustedHTML", args[0], sink);
@@ -161,10 +164,9 @@
   // the default policy's parser options, with the markup as it is, when it gives some, and
   // otherwise the compliant string.
   // https://w3c.github.io/trusted-types/dist/spec/#get-trusted-type-compliant-input-algorithm
-  function legacyCompliantInput(element, input, sink, stringify) {
-    const document = element.ownerDocument;
+  function legacyCompliantInput(document, input, sink, stringify, defaults = {}) {
     if (document !== null && document.contentType === "text/html") {
-      const options = compliantParserOptions(undefined, sink);
+      const options = compliantParserOptions(undefined, sink, { defaults });
       if (parserOptionsOf(options) !== undefined) {
         return { html: isTrusted(input, "TrustedHTML") ? dataOf(input) : stringify(input), options };
       }
@@ -177,7 +179,7 @@
     ...innerHTMLDescriptor,
     set: function innerHTML(value) {
       if (checked) return Reflect.apply(innerHTMLDescriptor.set, this, [value]);
-      const input = legacyCompliantInput(this, value, "Element innerHTML", nullIsEmpty);
+      const input = legacyCompliantInput(this.ownerDocument, value, "Element innerHTML", nullIsEmpty);
       if (input.options === undefined) {
         return alreadyChecked(() => Reflect.apply(innerHTMLDescriptor.set, this, [input.html]));
       }
@@ -192,12 +194,32 @@
     ...outerHTMLDescriptor,
     set: function outerHTML(value) {
       if (checked) return Reflect.apply(outerHTMLDescriptor.set, this, [value]);
-      const input = legacyCompliantInput(this, value, "Element outerHTML", nullIsEmpty);
+      const input = legacyCompliantInput(this.ownerDocument, value, "Element outerHTML", nullIsEmpty);
       if (input.options === undefined) {
         return alreadyChecked(() => Reflect.apply(outerHTMLDescriptor.set, this, [input.html]));
       }
       return alreadyChecked(() => bindings.replaceWithMarkup(
         this, (context) => bindings.parseHTMLForInsertion(context, input.html, input.options)));
+    },
+  });
+
+  // createContextualFragment() with parser options parses with them, its scripts running
+  // only when they say so; otherwise its scripts run once inserted, as they always do.
+  const { Range } = bindings.interfaces;
+  const originalCreateContextualFragment = Range.prototype.createContextualFragment;
+  Object.defineProperty(Range.prototype, "createContextualFragment", {
+    ...Object.getOwnPropertyDescriptor(Range.prototype, "createContextualFragment"),
+    value: function createContextualFragment(string) {
+      if (checked || arguments.length < 1) {
+        return alreadyChecked(() => Reflect.apply(originalCreateContextualFragment, this, arguments));
+      }
+      const document = bindings.rangeDocument(this);
+      const input = legacyCompliantInput(
+        document, string, "Range createContextualFragment", String, { runScripts: true });
+      if (input.options === undefined) {
+        return alreadyChecked(() => Reflect.apply(originalCreateContextualFragment, this, [input.html]));
+      }
+      return alreadyChecked(() => bindings.contextualFragment(this, input.html, input.options));
     },
   });
 
@@ -215,7 +237,7 @@
         return alreadyChecked(() => Reflect.apply(originalInsertAdjacentHTML, this, arguments));
       }
       const where = String(position);
-      const input = legacyCompliantInput(this, string, "Element insertAdjacentHTML", String);
+      const input = legacyCompliantInput(this.ownerDocument, string, "Element insertAdjacentHTML", String);
       const method = adjacentMethods[where.replace(/[A-Z]/g, (letter) => letter.toLowerCase())];
       const parent = this.parentNode;
       const isSibling = method === "beforeHTMLUnsafe" || method === "afterHTMLUnsafe";

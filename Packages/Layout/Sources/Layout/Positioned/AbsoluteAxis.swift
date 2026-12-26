@@ -39,6 +39,11 @@ struct AbsoluteAxis {
   /// container, wherever the container would align its only item.
   var staticAlignment = StaticAlignment.start
 
+  /// For `safe` alignment, where a box whose insets are both `auto` goes instead when it
+  /// overflows the space `staticAlignment` leaves it: the start of the alignment's axis, which
+  /// may be its physical end. Nil otherwise.
+  var staticOverflowAlignment: StaticAlignment?
+
   /// Whether the end inset gives way when the equation is over-constrained,
   /// rather than the start inset: always down, and across when the
   /// containing block is left to right.
@@ -92,6 +97,31 @@ struct AbsoluteAxis {
     max(0, min(staticCenter, containingBlockSize - staticCenter))
   }
 
+  /// The space a box whose insets are both `auto` is aligned in, its inset-modified containing
+  /// block (CSS Positioned Layout 3, section 4.1): from the static position to the containing
+  /// block's far edge, or around the static-position rectangle's center.
+  private var staticRegion: (start: Double, size: Double) {
+    switch staticAlignment {
+    case .start: (staticStart, containingBlockSize - staticStart)
+    case .end: (0, containingBlockSize - staticEnd)
+    case .center: (staticCenter - staticHalfDistance, 2 * staticHalfDistance)
+    }
+  }
+
+  /// Where a box of outer size `outer` with `safe` alignment starts when it overflows the space
+  /// it is aligned in: at `staticOverflowAlignment` in that space (CSS Box Alignment 3, section
+  /// 4.4). Nil when the alignment is not `safe` or the box fits.
+  private func safeStart(outer: Double) -> Double? {
+    guard let fallback = staticOverflowAlignment else { return nil }
+    let region = staticRegion
+    guard outer > region.size else { return nil }
+    switch fallback {
+    case .start: return region.start
+    case .center: return region.start + (region.size - outer) / 2
+    case .end: return region.start + region.size - outer
+    }
+  }
+
   /// The start inset and margins of a box of content size `size`.
   func solved(size: Double) -> Solution {
     guard let startInset, let endInset else {
@@ -103,6 +133,9 @@ struct AbsoluteAxis {
       let marginEnd = marginEnd ?? 0
       if let startInset {
         return Solution(start: startInset, marginStart: marginStart, marginEnd: marginEnd)
+      }
+      if endInset == nil, let start = safeStart(outer: marginStart + edges + size + marginEnd) {
+        return Solution(start: start, marginStart: marginStart, marginEnd: marginEnd)
       }
       if endInset == nil, staticAlignment == .center {
         let outer = marginStart + edges + size + marginEnd

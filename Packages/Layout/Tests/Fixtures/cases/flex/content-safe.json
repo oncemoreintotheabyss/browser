@@ -1,0 +1,78 @@
+{
+  "description": "justify-content and align-content with safe (CSS Box Alignment 3, section 4.4): content that overflows its container is aligned at the start instead. Two 80-wide items in a 100-wide row overflow it, so safe center puts them at 0 and 80 where center would start them at -30. In a 100-wide row-reverse container, a 150-wide item with safe flow-start goes to the start of the writing mode, the left (0), where flow-start, the main start, puts it at the right (-50). Two 40-tall lines in a 50-tall wrapping container overflow it, so align-content: safe center puts them at 0 and 40, where center would start them at -15. A 20-wide item that fits is centered either way.",
+  "source": "own",
+  "viewport": {
+    "width": 400,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "flex", "height": 10, "justify-content": "safe center", "width": 100 },
+          "children": [
+            {
+              "node": 3,
+              "style": { "display": "block", "flex-shrink": 0, "height": 10, "width": 80 }
+            },
+            {
+              "node": 4,
+              "style": { "display": "block", "flex-shrink": 0, "height": 10, "width": 80 }
+            }
+          ]
+        },
+        {
+          "node": 5,
+          "style": {
+            "display": "flex",
+            "flex-direction": "row-reverse",
+            "height": 10,
+            "justify-content": "safe flow-start",
+            "width": 100
+          },
+          "children": [
+            {
+              "node": 6,
+              "style": { "display": "block", "flex-shrink": 0, "height": 10, "width": 150 }
+            }
+          ]
+        },
+        {
+          "node": 7,
+          "style": {
+            "align-content": "safe center",
+            "display": "flex",
+            "flex-wrap": "wrap",
+            "height": 50,
+            "width": 100
+          },
+          "children": [
+            {
+              "node": 8,
+              "style": { "display": "block", "height": 40, "width": 80 }
+            },
+            {
+              "node": 9,
+              "style": { "display": "block", "height": 40, "width": 80 }
+            }
+          ]
+        },
+        {
+          "node": 10,
+          "style": { "display": "flex", "height": 10, "justify-content": "safe center", "width": 100 },
+          "children": [
+            {
+              "node": 11,
+              "style": { "display": "block", "height": 10, "width": 20 }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

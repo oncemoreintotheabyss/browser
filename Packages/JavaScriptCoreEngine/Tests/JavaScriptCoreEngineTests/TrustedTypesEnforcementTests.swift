@@ -22,8 +22,9 @@ import Testing
         "b.js 2",
         "TypeError TypeError",
         "TypeError true",
+        "TypeError",
         "defaulted via TrustedHTML at Element innerHTML",
-        "11",
+        "12",
       ])
   }
 
@@ -52,6 +53,8 @@ import Testing
         "<u>10</u><b>7</b>",
         "TrustedHTMLParserOptions Element outerHTML false undefined",
         "NoModificationAllowedError",
+        "TrustedHTMLParserOptions Range createContextualFragment true undefined",
+        "1",
       ])
     #expect(scripts.preparations.count == 1)
   }

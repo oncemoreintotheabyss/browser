@@ -1,2 +1,0 @@
-nanoseconds-subtracted-or-added-at-dst-transition.js sloppy
-nanoseconds-subtracted-or-added-at-dst-transition.js strict

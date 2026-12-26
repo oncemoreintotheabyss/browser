@@ -1,0 +1,1 @@
+- TimeZoneIdentifiers lists IANA's time zone identifiers with their primary identifiers, from CLDR.

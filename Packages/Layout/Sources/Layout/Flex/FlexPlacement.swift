@@ -22,7 +22,7 @@ struct FlexPlacement {
     let crossSize = layout.crossSpace ?? linesSize
     let (lineStart, lineBetween) = ContentPlacement(
       value: style.alignContent, free: crossSize - linesSize, count: crossSizes.count,
-      isFlexEnd: ContentPlacement.isFlexEnd(style.alignContent, reversed: isWrapReverse, axes: axes)
+      reversed: isWrapReverse, axes: axes
     ).offsets
     var cross = lineStart
     var contents = BlockContents()
@@ -73,8 +73,7 @@ struct FlexPlacement {
       ? (0, 0)
       : ContentPlacement(
         value: style.justifyContent, free: free, count: line.items.count,
-        isFlexEnd: ContentPlacement.isFlexEnd(
-          style.justifyContent, reversed: isDirectionReverse, axes: axes)
+        reversed: isDirectionReverse, axes: axes
       ).offsets
     var position = start
     return line.items.map { index in

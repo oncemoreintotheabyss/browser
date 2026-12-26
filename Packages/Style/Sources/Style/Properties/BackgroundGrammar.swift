@@ -138,6 +138,23 @@ enum BackgroundGrammar {
     return .box(box)
   }
 
+  /// `<bg-clip> = <visual-box> | border-area || text` (CSS Backgrounds 4).
+  static func clip(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
+    if case .box(let box)? = cursor.attempt(Self.box) {
+      return BackgroundClip(rawValue: box.rawValue).map { .clip($0) }
+    }
+    guard let first = clipShape(&cursor) else { return nil }
+    let second = cursor.attempt { clipShape(&$0).flatMap { $0 == first ? nil : $0 } }
+    return .clip(second == nil ? first : .borderAreaText)
+  }
+
+  /// `border-area` or `text`, alone.
+  static func clipShape(_ cursor: inout ValueCursor) -> BackgroundClip? {
+    if cursor.consumeKeyword("border-area") { return .borderArea }
+    if cursor.consumeKeyword("text") { return .text }
+    return nil
+  }
+
   /// `<repeat-style> = repeat-x | repeat-y | <repetition>{1,2}`.
   static func repeatStyle(_ cursor: inout ValueCursor) -> BackgroundLayerValue? {
     if cursor.consumeKeyword("repeat-x") {

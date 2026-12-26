@@ -16,7 +16,7 @@ extension StyleComputer {
     switch property {
     case .backgroundAttachment:
       style.update(\.backgroundAttachment, to: values.compactMap(Self.attachment))
-    case .backgroundClip: style.update(\.backgroundClip, to: values.compactMap(Self.box))
+    case .backgroundClip: style.update(\.backgroundClip, to: values.compactMap(Self.clip))
     case .backgroundImage:
       style.update(\.backgroundImage, to: values.compactMap { Self.image($0, context) })
     case .backgroundOrigin: style.update(\.backgroundOrigin, to: values.compactMap(Self.box))
@@ -46,6 +46,11 @@ extension StyleComputer {
   private static func box(_ value: BackgroundLayerValue) -> BackgroundBox? {
     guard case .box(let box) = value else { return nil }
     return box
+  }
+
+  private static func clip(_ value: BackgroundLayerValue) -> BackgroundClip? {
+    guard case .clip(let clip) = value else { return nil }
+    return clip
   }
 
   private static func image(_ value: BackgroundLayerValue, _ context: LengthContext)

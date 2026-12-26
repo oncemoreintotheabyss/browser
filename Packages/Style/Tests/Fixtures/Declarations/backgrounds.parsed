@@ -53,6 +53,12 @@ background-origin: content-box, border-box
   background-origin: content-box, border-box
 background-clip: padding-box
   background-clip: padding-box
+background-clip: text border-area, border-area, text
+  background-clip: border-area text, border-area, text
+background-clip: padding-box text
+  invalid
+background-clip: text text
+  invalid
 background: url(a.png) no-repeat right 10px top / 50% auto content-box red
   background-color: rgba(255, 0, 0, 1)
   background-image: url(a.png)
@@ -95,3 +101,25 @@ background: none
   background-attachment: scroll
   background-origin: padding-box
   background-clip: border-box
+background: border-area padding-box
+  background-color: initial
+  background-image: none
+  background-position-x: 0%
+  background-position-y: 0%
+  background-size: auto auto
+  background-repeat: repeat repeat
+  background-attachment: scroll
+  background-origin: padding-box
+  background-clip: border-area
+background: text red
+  background-color: rgba(255, 0, 0, 1)
+  background-image: none
+  background-position-x: 0%
+  background-position-y: 0%
+  background-size: auto auto
+  background-repeat: repeat repeat
+  background-attachment: scroll
+  background-origin: border-box
+  background-clip: text
+background: border-area padding-box content-box
+  invalid

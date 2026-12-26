@@ -34,7 +34,9 @@ struct BackgroundImagePainter {
       guard let source = LayerSource(images[layer], in: styledTree, area: area.size) else {
         continue
       }
-      let clip = paintingArea ?? boxes.rectangle(of: Self.value(style.backgroundClip, layer))
+      guard
+        let clip = paintingArea ?? boxes.rectangle(of: Self.value(style.backgroundClip, layer))
+      else { continue }
       let tiling = BackgroundTiling(
         area: area,
         clip: clip,

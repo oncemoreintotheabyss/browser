@@ -120,6 +120,25 @@ import Testing
 
     #expect(page.paint(root) == [whiteCanvas, fill(0, 2, 30, 8, red)])
   }
+
+  @Test func aLayerClippedToTextOrTheBorderAreaPaintsNothingYet() {
+    var page = TestPage()
+    let node = page.element(
+      style {
+        $0.backgroundColor = .absolute(AbsoluteColor(red))
+        $0.backgroundClip = [.text]
+      })
+    let other = page.element(
+      style {
+        $0.backgroundColor = .absolute(AbsoluteColor(red))
+        $0.backgroundClip = [.borderArea]
+      })
+    let root = block(
+      page.root, 0, 0, 100, 50,
+      children: [.box(block(node, 0, 0, 30, 10)), .box(block(other, 0, 10, 30, 10))])
+
+    #expect(page.paint(root) == [whiteCanvas])
+  }
 }
 
 /// A root element's background image belongs to the canvas.

@@ -46,7 +46,7 @@ extension JSRuntime {
     throws(JSThrow) -> JSValue
   {
     let cache = state.cacheBase + state.next - 1
-    if let cached = caches[cache] {
+    if let cached = caches[cache]?.property {
       if let object = base.object {
         if let value = heap.cachedValue(of: object, cached) { return value }
         if cached.isAccessor, let getter = heap.cachedGetter(of: object, cached) {
@@ -60,15 +60,17 @@ extension JSRuntime {
     }
     let key = key(name, state)
     if let object = base.object {
-      caches[cache] =
+      let found =
         heap.cacheableProperty(object, key) ?? heap.cacheableInheritedProperty(object, key)
         ?? heap.cacheableInheritedAccessor(object, key)
+      caches[cache] = found.map(InlineCache.property)
     } else if base.isString, key != keys.length {
       // A string's own properties are its length and indices; any other
       // name is String.prototype's or inherited by it.
       let prototype = realms[state.realm].stringPrototype
-      caches[cache] =
+      let found =
         heap.cacheableProperty(prototype, key) ?? heap.cacheableInheritedProperty(prototype, key)
+      caches[cache] = found.map(InlineCache.property)
     }
     return try getValue(base, key)
   }
@@ -120,7 +122,7 @@ extension JSRuntime {
     _ state: ExecutionState
   ) throws(JSThrow) {
     let cache = state.cacheBase + state.next - 1
-    if let object = base.object, let cached = caches[cache], cached.isWritable,
+    if let object = base.object, let cached = caches[cache]?.property, cached.isWritable,
       heap.setCachedValue(value, of: object, cached)
     {
       return
@@ -129,7 +131,7 @@ extension JSRuntime {
     try putValue(base, key, value, isStrict: isStrict(state))
     if let object = base.object, let cached = heap.cacheableProperty(object, key), cached.isWritable
     {
-      caches[cache] = cached
+      caches[cache] = .property(cached)
     }
   }
 

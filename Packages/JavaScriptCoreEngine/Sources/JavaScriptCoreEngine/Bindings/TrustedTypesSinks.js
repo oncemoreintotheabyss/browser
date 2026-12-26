@@ -183,6 +183,22 @@
     },
   });
 
+  // outerHTML with parser options parses in its parent's context as the unsafe insertion
+  // methods do, and otherwise as it always does.
+  const outerHTMLDescriptor = Object.getOwnPropertyDescriptor(Element.prototype, "outerHTML");
+  Object.defineProperty(Element.prototype, "outerHTML", {
+    ...outerHTMLDescriptor,
+    set: function outerHTML(value) {
+      if (checked) return Reflect.apply(outerHTMLDescriptor.set, this, [value]);
+      const input = legacyCompliantInput(this, value, "Element outerHTML", nullIsEmpty);
+      if (input.options === undefined) {
+        return alreadyChecked(() => Reflect.apply(outerHTMLDescriptor.set, this, [input.html]));
+      }
+      return alreadyChecked(() => bindings.replaceWithMarkup(
+        this, (context) => bindings.parseHTMLForInsertion(context, input.html, input.options)));
+    },
+  });
+
   // insertAdjacentHTML() with parser options parses as the insertion method for its
   // position does; a position it would reject, or a missing parent, it handles itself.
   const adjacentMethods = {
@@ -221,6 +237,9 @@
   });
   wrapSetter(HTMLScriptElement.prototype, "text", "TrustedScript", "HTMLScriptElement text");
   wrapSetter(Node.prototype, "textContent", "TrustedScript", "HTMLScriptElement textContent", {
+    applies: isHTMLScript, stringify: nullIsEmpty,
+  });
+  wrapSetter(bindings.interfaces.HTMLElement.prototype, "innerText", "TrustedScript", "HTMLScriptElement innerText", {
     applies: isHTMLScript, stringify: nullIsEmpty,
   });
 

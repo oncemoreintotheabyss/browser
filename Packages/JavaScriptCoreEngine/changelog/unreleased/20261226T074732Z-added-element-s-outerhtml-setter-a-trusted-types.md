@@ -1,0 +1,1 @@
+- Added Element's outerHTML setter, a Trusted Types sink that asks the default policy for parser options.

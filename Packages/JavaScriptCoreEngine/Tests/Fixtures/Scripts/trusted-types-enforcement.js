@@ -29,13 +29,16 @@ loose.value = "loose()";
 console.log(outcome(() => div.setAttributeNode(loose)), div.getAttribute("onclick"));
 
 const script = document.createElement("script");
-console.log(outcome(() => { script.src = "a.js"; }), outcome(() => { script.text = "1"; }), outcome(() => { script.textContent = "1"; }));
+console.log(outcome(() => { script.src = "a.js"; }), outcome(() => { script.text = "1"; }), outcome(() => { script.textContent = "1"; }), outcome(() => { script.innerText = "1"; }));
 script.src = policy.createScriptURL("b.js");
 script.text = policy.createScript("2");
 console.log(script.getAttribute("src"), script.textContent);
 const iframe = document.createElement("iframe");
 console.log(outcome(() => { iframe.srcdoc = "<p>"; }), outcome(() => iframe.setAttribute("srcdoc", "<p>")));
 document.createElement("p").textContent = "not a sink";
+document.createElement("p").innerText = "not a sink";
+const replaced = div.appendChild(document.createElement("i"));
+console.log(outcome(() => { replaced.outerHTML = "<b>x</b>"; }), replaced.parentNode === div);
 
 trustedTypes.createPolicy("default", { createHTML: (input, type, sink) => `${input} via ${type} at ${sink}` });
 div.innerHTML = "defaulted";

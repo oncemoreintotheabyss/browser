@@ -1,0 +1,1 @@
+- Added HTMLElement's innerText and outerText.

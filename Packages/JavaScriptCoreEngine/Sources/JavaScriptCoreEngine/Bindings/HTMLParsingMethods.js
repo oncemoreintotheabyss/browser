@@ -123,6 +123,8 @@
     while (parsed.firstChild !== null) fragment.appendChild(parsed.firstChild);
     return fragment;
   }
+  // For the outerHTML setter given parser options by a Trusted Types policy.
+  bindings.parseHTMLForInsertion = (context, markup, options) => parseForInsertion(context, markup, options, false);
 
   // Filter and pre-insert HTML.
   // https://html.spec.whatwg.org/#filter-and-pre-insert-html

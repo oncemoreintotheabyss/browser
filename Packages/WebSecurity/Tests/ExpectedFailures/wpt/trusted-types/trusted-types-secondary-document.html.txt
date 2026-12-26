@@ -1,5 +1,4 @@
 Document execCommand works with a TrustedHTML
-HTMLScriptElement innerText throws with a plain string
 ShadowRoot innerHTML throws with a plain string
 ShadowRoot innerHTML works with a TrustedHTML
 ShadowRoot setHTMLUnsafe throws with a plain string

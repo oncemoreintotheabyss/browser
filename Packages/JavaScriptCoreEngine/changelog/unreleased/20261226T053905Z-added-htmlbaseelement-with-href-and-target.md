@@ -1,0 +1,1 @@
+- Added HTMLBaseElement, with href and target.

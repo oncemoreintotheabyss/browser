@@ -42,6 +42,8 @@ final class HelloPage: Page {
 
   func snapshot(of region: CGRect, width: Double) async -> CGImage? { nil }
 
+  func markup() async -> String? { nil }
+
   func reload() {}
 
   func stopLoading() {}

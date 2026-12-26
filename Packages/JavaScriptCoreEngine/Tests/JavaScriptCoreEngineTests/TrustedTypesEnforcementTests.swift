@@ -18,11 +18,12 @@ import Testing
         "go()",
         "TypeError go()",
         "TypeError go()",
-        "TypeError TypeError TypeError",
+        "TypeError TypeError TypeError TypeError",
         "b.js 2",
         "TypeError TypeError",
+        "TypeError true",
         "defaulted via TrustedHTML at Element innerHTML",
-        "9",
+        "11",
       ])
   }
 
@@ -38,7 +39,7 @@ import Testing
       page.messages == [
         "true 0",
         "<b>2</b><script>3</script>",
-        "TypeError TypeError TypeError TypeError TypeError",
+        "TypeError TypeError TypeError TypeError TypeError none",
         "TrustedHTMLParserOptions Element appendHTMLUnsafe true object",
         "<b>2</b><script>3</script><i>4</i>",
         "TrustedHTMLParserOptions Node afterHTMLUnsafe false undefined",
@@ -47,6 +48,10 @@ import Testing
         "TrustedHTMLParserOptions Element insertAdjacentHTML false undefined",
         "TrustedHTMLParserOptions Element insertAdjacentHTML false undefined",
         "<i>8</i><b>7</b> <i>9</i>",
+        "TrustedHTMLParserOptions Element outerHTML false undefined",
+        "<u>10</u><b>7</b>",
+        "TrustedHTMLParserOptions Element outerHTML false undefined",
+        "NoModificationAllowedError",
       ])
     #expect(scripts.preparations.count == 1)
   }

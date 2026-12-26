@@ -1,2 +1,0 @@
-arithmetic-year.js sloppy
-arithmetic-year.js strict

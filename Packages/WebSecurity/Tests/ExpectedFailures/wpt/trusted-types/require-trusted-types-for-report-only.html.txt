@@ -1,5 +1,0 @@
-(harness)
-Require trusted types for 'script' block create HTML.
-Require trusted types for 'script' block create script URL.
-Require trusted types for 'script' block create script.
-Set require trusted types for 'script' without CSP for trusted types don't block policy creation and using.

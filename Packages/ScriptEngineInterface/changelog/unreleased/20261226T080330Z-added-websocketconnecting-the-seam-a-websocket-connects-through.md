@@ -1,0 +1,1 @@
+- Added WebSocketConnecting, the seam a WebSocket connects through, as DocumentHost's webSockets.

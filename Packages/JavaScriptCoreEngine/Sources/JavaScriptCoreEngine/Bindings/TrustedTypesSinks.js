@@ -106,12 +106,14 @@
 
   // Get Trusted Type compliant parser options: a TrustedHTMLParserOptions as it is, and
   // otherwise, when trusted types are required, the default policy's createParserOptions
-  // vets the options; options that need vetting without it are a mismatch.
+  // vets the options; options that need vetting without it are a mismatch. A method whose
+  // options have no `runScripts` (Document's parseHTMLUnsafe()) ignores it.
   // https://w3c.github.io/trusted-types/dist/spec/#get-trusted-type-compliant-parser-options
-  function compliantParserOptions(input, sink) {
+  function compliantParserOptions(input, sink, hasRunScripts = true) {
     if (parserOptionsOf(input) !== undefined) return input;
     if (!native.trustedTypesRequired(true)) return input;
     const options = setHTMLUnsafeOptions(input);
+    if (!hasRunScripts) delete options.runScripts;
     const callback = defaultParserOptionsCallback();
     if (callback === undefined) return needsVetting(options) ? parserOptionsMismatch(sink, input) : input;
     const value = callback.call(undefined, parserOptionsArgument(options), "TrustedHTMLParserOptions", sink);
@@ -122,13 +124,13 @@
   // Wraps the HTML parsing method `name` on `target`, whose markup and options are checked
   // together: get Trusted Type compliant input. Options a policy made let any string through.
   // https://w3c.github.io/trusted-types/dist/spec/#get-trusted-type-compliant-input-algorithm
-  function wrapParsingMethod(target, name, sink) {
+  function wrapParsingMethod(target, name, sink, hasRunScripts = true) {
     const original = target[name];
     if (typeof original !== "function") return;
     const wrapper = {
       [name](...args) {
         if (checked || args.length < 1) return alreadyChecked(() => Reflect.apply(original, this, args));
-        const options = compliantParserOptions(args[1], sink);
+        const options = compliantParserOptions(args[1], sink, hasRunScripts);
         const html = parserOptionsOf(options) !== undefined
           ? (isTrusted(args[0], "TrustedHTML") ? dataOf(args[0]) : `${args[0]}`)
           : compliantString("TrustedHTML", args[0], sink);
@@ -183,6 +185,22 @@
     },
   });
 
+  // outerHTML with parser options parses in its parent's context as the unsafe insertion
+  // methods do, and otherwise as it always does.
+  const outerHTMLDescriptor = Object.getOwnPropertyDescriptor(Element.prototype, "outerHTML");
+  Object.defineProperty(Element.prototype, "outerHTML", {
+    ...outerHTMLDescriptor,
+    set: function outerHTML(value) {
+      if (checked) return Reflect.apply(outerHTMLDescriptor.set, this, [value]);
+      const input = legacyCompliantInput(this, value, "Element outerHTML", nullIsEmpty);
+      if (input.options === undefined) {
+        return alreadyChecked(() => Reflect.apply(outerHTMLDescriptor.set, this, [input.html]));
+      }
+      return alreadyChecked(() => bindings.replaceWithMarkup(
+        this, (context) => bindings.parseHTMLForInsertion(context, input.html, input.options)));
+    },
+  });
+
   // insertAdjacentHTML() with parser options parses as the insertion method for its
   // position does; a position it would reject, or a missing parent, it handles itself.
   const adjacentMethods = {
@@ -208,7 +226,7 @@
     },
   });
   wrapParsingMethod(Element.prototype, "setHTMLUnsafe", "Element setHTMLUnsafe");
-  wrapParsingMethod(bindings.interfaces.Document, "parseHTMLUnsafe", "Document parseHTMLUnsafe");
+  wrapParsingMethod(bindings.interfaces.Document, "parseHTMLUnsafe", "Document parseHTMLUnsafe", false);
   wrapParsingMethod(Element.prototype, "appendHTMLUnsafe", "Element appendHTMLUnsafe");
   wrapParsingMethod(Element.prototype, "prependHTMLUnsafe", "Element prependHTMLUnsafe");
   for (const name of ["beforeHTMLUnsafe", "afterHTMLUnsafe", "replaceWithHTMLUnsafe"]) {
@@ -221,6 +239,9 @@
   });
   wrapSetter(HTMLScriptElement.prototype, "text", "TrustedScript", "HTMLScriptElement text");
   wrapSetter(Node.prototype, "textContent", "TrustedScript", "HTMLScriptElement textContent", {
+    applies: isHTMLScript, stringify: nullIsEmpty,
+  });
+  wrapSetter(bindings.interfaces.HTMLElement.prototype, "innerText", "TrustedScript", "HTMLScriptElement innerText", {
     applies: isHTMLScript, stringify: nullIsEmpty,
   });
 

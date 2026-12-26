@@ -48,7 +48,7 @@ import WPTTestharness
       computedStyle: NoPageComputedStyle(), headerRules: PermissiveHeaderRules(),
       urls: PageURLs(), encodings: PageEncodings(),
       trustedTypes: PageTrustedTypes(headersFile: headers), sanitizing: PageSanitizing(),
-      fetcher: CheckoutFetcher(page: page))
+      webSockets: PageWebSockets(headersFile: headers), fetcher: CheckoutFetcher(page: page))
     let file = WPTTestFile(
       path: path, suiteFolder: suiteFolder, fetchedFolders: WPTNotRunYetTests.fetchedFolders)
     let counted = try WPTSubtestCounter().count(file)

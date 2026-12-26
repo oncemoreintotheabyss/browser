@@ -1,4 +1,3 @@
-(harness)
 No violation reported (paste command).
 No violation reported for TrustedHTML.
 Violation report for plain string (insertHTML command).

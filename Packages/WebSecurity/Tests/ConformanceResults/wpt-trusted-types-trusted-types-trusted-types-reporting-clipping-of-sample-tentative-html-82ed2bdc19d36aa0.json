@@ -1,11 +1,11 @@
 {
   "area" : "Networking",
   "errata" : 0,
-  "errors" : 9,
-  "expectedFailures" : 9,
+  "errors" : 0,
+  "expectedFailures" : 4,
   "name" : "wpt trusted-types",
   "package" : "WebSecurity",
-  "passing" : 0,
+  "passing" : 4,
   "path" : "trusted-types/trusted-types-reporting-clipping-of-sample.tentative.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
@@ -15,12 +15,12 @@
   "spec" : "trusted-types",
   "standings" : {
     "tentative" : {
-      "passing" : 0,
-      "total" : 9,
-      "upstreamTotal" : 9
+      "passing" : 4,
+      "total" : 8,
+      "upstreamTotal" : 8
     }
   },
   "suite" : "wpt",
-  "total" : 9,
-  "upstreamTotal" : 9
+  "total" : 8,
+  "upstreamTotal" : 8
 }

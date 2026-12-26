@@ -1,0 +1,1 @@
+- Pages give their HTML with `markup()`; a page made to show an image has the image's type.

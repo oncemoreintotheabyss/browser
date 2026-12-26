@@ -1,0 +1,1 @@
+- Pages give their HTML with `markup()`.

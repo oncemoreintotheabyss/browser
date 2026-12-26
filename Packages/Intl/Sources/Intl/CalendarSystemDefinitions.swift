@@ -16,14 +16,13 @@ extension CalendarSystem {
     "chinese": Definition(
       years: FoundationCalendarYears(.chinese, .cycles), isLunisolar: true),
     "coptic": Definition(
-      years: FoundationCalendarYears(.coptic, .backwardEra), eras: [CalendarEra("am", .epoch)]),
+      years: CopticCalendarYears(yearsAfterCoptic: 0), eras: [CalendarEra("am", .epoch)]),
     "dangi": Definition(
       years: FoundationCalendarYears(.dangi, .cycles), isLunisolar: true),
     "ethioaa": Definition(
-      years: FoundationCalendarYears(.ethiopicAmeteAlem, .plain),
-      eras: [CalendarEra("aa", .epoch)]),
+      years: CopticCalendarYears(yearsAfterCoptic: 5776), eras: [CalendarEra("aa", .epoch)]),
     "ethiopic": Definition(
-      years: FoundationCalendarYears(.ethiopicAmeteMihret, .forwardEra(offset: 5500)),
+      years: CopticCalendarYears(yearsAfterCoptic: 276),
       eras: [CalendarEra("am", .epoch), CalendarEra("aa", .offset(-5499))]),
     "gregory": Definition(
       years: ISOCalendarYears(epochYear: 0),

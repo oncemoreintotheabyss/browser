@@ -2,5 +2,3 @@ createContextualFragment on XML document executes createHTML and does not call c
 createContextualFragment on XML document throws TypeError without calling createParserOptions if default policy provides only a sanitizer without createHTML
 innerHTML on XML document from XHR response executes createHTML and does not call createParserOptions when default policy provides both
 innerHTML on XML document from XHR response throws TypeError without calling createParserOptions if default policy provides only a sanitizer without createHTML
-outerHTML on XML document executes createHTML and does not call createParserOptions when default policy provides both
-outerHTML on XML document throws TypeError without calling createParserOptions if default policy provides only a sanitizer without createHTML

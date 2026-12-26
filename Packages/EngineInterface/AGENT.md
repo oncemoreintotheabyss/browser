@@ -25,7 +25,7 @@ Exposed:
   Sound and video: `isMediaSuspended`, set by the app.
   Place in the window: `topInset`, set by the app.
   Commands: `load(_:)`, `reload()`, `stopLoading()`, `goBack()`, `goForward()`, `find(_:direction:)` (async, returns a `FindResult`), `endFind()`.
-  Content: `contentView`, and `snapshot(of:width:)` (async, a `CGImage` of a region of the page, for tab thumbnails).
+  Content: `contentView`, `snapshot(of:width:)` (async, a `CGImage` of a region of the page, for tab thumbnails), and `markup()` (async, the shown document as HTML, or `nil` when it is not an HTML page).
 - `Download`: a `@MainActor`, observable object an engine makes for a file it saves instead of showing: `sourceURL`, `fileURL`, `bytesReceived`, `expectedBytes`, `state` (`DownloadState`: `inProgress`, `finished`, `failed(String)`, `cancelled`), `cancel()`, `retry()`.
 - `DownloadFilename`: the name a download is saved under (`Content-Disposition` per RFC 6266 and 8187, else the URL), `isAttachment(contentDisposition:)`, and `uniqueFileURL(in:)`.
 - `PageZoom`: `range` (0.25 to 5) and `limited(_:)`.

@@ -1,4 +1,3 @@
-(harness)
 No violation reported for write() with TrustedHTML arguments.
 No violation reported for writeln() with TrustedHTML arguments.
 Violation report for plain string for write() with at least one plain string argument.

@@ -48,6 +48,7 @@ struct ProgramMeasurement {
           run()
           """,
         expected: ""),
+    ] + methodPrograms(calls: calls) + [
       Program(
         title: "loop at the top level of a script", unit: "iteration", count: loops,
         source: "let s = 0; for (let i = 0; i < \(loops); i++) { s = (s + i * 3) % 1000003 } s",
@@ -56,6 +57,36 @@ struct ProgramMeasurement {
         title: "recursive calls (fib)", unit: "call", count: fibonacciCalls(25),
         source: "function fib(n) { return n < 2 ? n : fib(n - 1) + fib(n - 2) } fib(25)",
         expected: "75025"),
+    ]
+  }
+
+  /// Calls of methods found on a prototype: a class's, and an array's.
+  static func methodPrograms(calls: Int) -> [Program] {
+    [
+      Program(
+        title: "method calls on a class instance", unit: "call", count: calls,
+        source: """
+          class Counter { constructor() { this.n = 0 } add(i) { this.n = (this.n + i) % 1000003 } }
+          function run() {
+            const counter = new Counter(); for (let i = 0; i < \(calls); i++) counter.add(i)
+            return counter.n
+          }
+          run()
+          """,
+        expected: ""),
+      Program(
+        title: "array push", unit: "call", count: calls,
+        source: """
+          function run() {
+            let list = []; let s = 0
+            for (let i = 0; i < \(calls); i++) {
+              list.push(i); if (list.length === 1000) { s += list.length; list = [] }
+            }
+            return s
+          }
+          run()
+          """,
+        expected: ""),
     ]
   }
 

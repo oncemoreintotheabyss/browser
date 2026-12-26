@@ -152,6 +152,8 @@ extension JSRuntime {
       throw makeError(.typeError, "\(describeForError(constructor)) is not a constructor")
     }
     guard case .function(let function) = heap.callableSlots(of: constructor) else {
+      // Saved for the stack trace of an error the constructor makes.
+      frames[frames.count - 1].next = state.next
       let arguments = (0..<count).map { heap[register: base + 2 + $0] }
       set(destination, state, try constructFunction(constructor, arguments: arguments))
       return

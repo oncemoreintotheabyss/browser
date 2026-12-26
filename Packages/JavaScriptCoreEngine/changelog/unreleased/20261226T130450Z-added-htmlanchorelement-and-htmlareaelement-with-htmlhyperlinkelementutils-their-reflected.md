@@ -1,0 +1,1 @@
+- Added HTMLAnchorElement and HTMLAreaElement, with HTMLHyperlinkElementUtils, their reflected attributes, and relList.

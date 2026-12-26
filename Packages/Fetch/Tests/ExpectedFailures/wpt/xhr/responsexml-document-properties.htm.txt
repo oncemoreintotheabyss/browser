@@ -1,4 +1,3 @@
-Test document URL properties of document with <base> after redirect
 lastModified set to related HTTP header if provided
 lastModified set to time of response if no HTTP header provided
 styleSheets should be an object

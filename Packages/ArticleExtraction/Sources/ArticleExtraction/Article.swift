@@ -49,14 +49,18 @@ public struct Article: Hashable, Sendable {
   ///
   /// It works from the HTML alone and runs no JavaScript.
   public init?(extractedFrom html: String, url: WebURL) {
-    let page = Page(html: html, url: url)
+    var page = Page(html: html, url: url)
     let metadata = PageMetadata(of: page)
+    page.removeHiddenElements()
+    guard let body = page.body,
+      let parts = ArticleFinder(body: body, in: page.tree.dom).parts, let first = parts.first
+    else { return nil }
     self.init(
       byline: metadata.byline,
-      content: "",
-      direction: page.direction,
+      content: page.html(of: parts),
+      direction: page.direction(of: first),
       excerpt: metadata.excerpt,
-      language: page.language,
+      language: page.language(of: first),
       publishedTime: metadata.publishedTime,
       siteName: metadata.siteName,
       title: metadata.title

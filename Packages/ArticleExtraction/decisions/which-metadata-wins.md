@@ -25,3 +25,5 @@ JSON-LD counts only when its context is schema.org and its type is `Article` or 
 - Twitter's `creator` and `site` are account names, and are not read.
 - Text that the page escaped twice is decoded once more.
   The test page `msn` expects its `&nbsp;` to stay.
+- Language and direction are the nearest `lang` and `dir` at or above the article, as HTML defines them.
+  The test page `rtl-4` expects no direction although its article states one.

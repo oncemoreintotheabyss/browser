@@ -24,6 +24,11 @@ It works from the HTML alone, runs no JavaScript, and loads nothing, so it is th
 
 How an article looks is not here, and neither is turning one into Markdown.
 
+## How it works
+
+`Article(extractedFrom:url:)` parses the page into a `Page`, reads its `PageMetadata`, takes out what the page hides, and gives the rest to `ArticleFinder`, which returns the parts to keep.
+`RunningText` is the one place that measures text.
+
 ## Contract
 
 - `Article`: `title`, `byline`, `siteName`, `publishedTime`, `excerpt`, `language`, `direction`, and `content`, which is HTML.

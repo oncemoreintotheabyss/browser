@@ -1,1 +1,6 @@
+byline
 content
+dir
+publishedTime
+siteName
+title

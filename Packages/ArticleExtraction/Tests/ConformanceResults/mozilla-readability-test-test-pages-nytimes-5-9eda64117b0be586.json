@@ -2,17 +2,18 @@
   "area" : "HTML",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 8,
+  "expectedFailures" : 0,
   "name" : "mozilla readability",
   "package" : "ArticleExtraction",
   "passing" : 0,
   "path" : "test/test-pages/nytimes-5",
   "revision" : "ab4027a8b37669745016869a37a504727992b2ba",
   "skipReasons" : {
+    "not supported, as decided in decisions/a-section-front-is-not-an-article.md" : 8,
     "not supported, as decided in decisions/no-guess-whether-a-page-has-an-article.md" : 1
   },
-  "skipped" : 1,
+  "skipped" : 9,
   "suite" : "readability",
-  "total" : 8,
+  "total" : 0,
   "upstreamTotal" : 9
 }

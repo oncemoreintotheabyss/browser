@@ -1,8 +1,0 @@
-byline
-content
-dir
-excerpt
-lang
-publishedTime
-siteName
-title

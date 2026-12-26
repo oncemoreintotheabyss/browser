@@ -1,7 +1,47 @@
 [
   {
+    "id": "byline",
+    "supported": false,
+    "decision": "decisions/a-section-front-is-not-an-article.md"
+  },
+  {
+    "id": "content",
+    "supported": false,
+    "decision": "decisions/a-section-front-is-not-an-article.md"
+  },
+  {
+    "id": "dir",
+    "supported": false,
+    "decision": "decisions/a-section-front-is-not-an-article.md"
+  },
+  {
+    "id": "excerpt",
+    "supported": false,
+    "decision": "decisions/a-section-front-is-not-an-article.md"
+  },
+  {
+    "id": "lang",
+    "supported": false,
+    "decision": "decisions/a-section-front-is-not-an-article.md"
+  },
+  {
+    "id": "publishedTime",
+    "supported": false,
+    "decision": "decisions/a-section-front-is-not-an-article.md"
+  },
+  {
     "id": "readerable",
     "supported": false,
     "decision": "decisions/no-guess-whether-a-page-has-an-article.md"
+  },
+  {
+    "id": "siteName",
+    "supported": false,
+    "decision": "decisions/a-section-front-is-not-an-article.md"
+  },
+  {
+    "id": "title",
+    "supported": false,
+    "decision": "decisions/a-section-front-is-not-an-article.md"
   }
 ]

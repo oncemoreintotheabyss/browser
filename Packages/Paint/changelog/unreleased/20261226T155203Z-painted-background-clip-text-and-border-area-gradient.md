@@ -1,0 +1,1 @@
+- Painted background-clip text and border-area: gradient text and backgrounds in the border only.

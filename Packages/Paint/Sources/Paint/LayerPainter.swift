@@ -188,14 +188,11 @@ struct LayerPainter {
   /// appendix E: "the text"). A text node's style is its parent element's,
   /// so its parent's `visibility` decides.
   ///
-  /// Text that is only spaces and tabs draws no ink and is skipped: Layout
-  /// gives a preserved tab a fragment of its own whose `text` is a tab, and
-  /// says it draws nothing. The baseline is snapped to a device pixel, the
-  /// horizontal position is not (Raster keeps glyphs at fractional
-  /// positions, so they stay where Layout measured them). Selected text has
-  /// its highlight painted first, behind it, spaces included. Underlines
-  /// and overlines go between the highlight and the text, line-throughs
-  /// over the text, spaces included (`TextDecorationPainter`).
+  /// Text that is only spaces and tabs draws no ink and is skipped
+  /// (`TextFragmentShaper`). Selected text has its highlight painted first,
+  /// behind it, spaces included. Underlines and overlines go between the
+  /// highlight and the text, line-throughs over the text, spaces included
+  /// (`TextDecorationPainter`).
   private mutating func paintText(_ text: TextFragment, parentOrigin: Point) {
     let style = styledTree.style(of: text.node)
     guard style.visibility == .visible else { return }
@@ -204,23 +201,14 @@ struct LayerPainter {
     {
       commands.append(.fillRectangle(rectangle: snapping.snap(highlight), color: color))
     }
-    let origin = Point(
-      x: parentOrigin.x + text.rectangle.origin.x,
-      y: snapping.snap(parentOrigin.y + text.rectangle.origin.y + text.baseline)
-    )
+    let shaper = TextFragmentShaper(
+      styledTree: styledTree, textShaper: textShaper, snapping: snapping)
+    let origin = shaper.origin(of: text, parentOrigin: parentOrigin)
     let decorations = TextDecorationPainter(
       styledTree: styledTree, textShaper: textShaper, snapping: snapping)
     let decorating = decorations.decoratingStyles(of: text.node)
     let rectangle = Rectangle(origin: origin, size: text.rectangle.size)
-    var runs: [GlyphRun] = []
-    if text.text.contains(where: { $0 != " " && $0 != "\t" }) {
-      // A right-to-left fragment's text is in logical order (Layout's
-      // contract): shaping it right to left puts its glyphs in visual order.
-      runs = textShaper.glyphRuns(
-        of: text.text, style: style, origin: origin, color: Color(style.color),
-        direction: text.isRightToLeft ? .rightToLeft : .leftToRight
-      ).filter { !$0.glyphs.isEmpty }
-    }
+    let runs = shaper.glyphRuns(of: text, parentOrigin: parentOrigin)
     commands += textShadows(of: runs, style: style)
     commands += decorations.commands(
       for: decorating, rectangle: rectangle, baseline: origin.y, layer: .underText)
@@ -241,7 +229,12 @@ struct LayerPainter {
     let style = styledTree.style(of: node)
     guard style.visibility == .visible else { return }
     let decorations = BoxDecorations(
-      placed: placed, style: style, snapping: snapping, styledTree: styledTree)
+      placed: placed,
+      style: style,
+      snapping: snapping,
+      styledTree: styledTree,
+      textShaper: textShaper
+    )
     commands.append(
       contentsOf: decorations.commands(paintsBackground: !propagatedBackgrounds.contains(node))
     )

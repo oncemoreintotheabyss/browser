@@ -15,7 +15,8 @@ import WPTPageFetching
 /// srcdoc document's inherited from the page, and send each request from it. The other kinds
 /// need workers.
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(30)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"),
+  .timeLimit(WPTPageSlots.suiteTimeLimit))
 struct WPTReferrerPolicyFrameTests {
   static let folders = [
     "referrer-policy/gen/iframe.http-rp",

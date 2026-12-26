@@ -8,7 +8,8 @@ import WPTPageFetching
 /// whose every subtest needs workers or popups are not run yet
 /// (`WPTNotRunYetTests` counts them).
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(30)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"),
+  .timeLimit(WPTPageSlots.suiteTimeLimit))
 struct WPTFileAPITests {
   static let files = [
     "FileAPI/Blob-methods-from-detached-frame.html",

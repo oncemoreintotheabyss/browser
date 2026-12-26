@@ -8,7 +8,8 @@ import WPTPageFetching
 /// runs too (#2487): its style cases that expect a sheet to load fail until a page applies the
 /// stylesheets its `link` elements load (#2504).
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(30)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"),
+  .timeLimit(WPTPageSlots.suiteTimeLimit))
 struct WPTSubresourceIntegrityTests {
   static let files = [
     "subresource-integrity/signatures/tentative/accept-signature.window.js",

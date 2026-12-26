@@ -1,0 +1,1 @@
+- A WPT page run again after an unexpected failure has wptserve to itself, and the page suites' time limit no longer fails pages that waited for a slot.

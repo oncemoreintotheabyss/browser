@@ -8,7 +8,8 @@ import WPTPageFetching
 /// ends while a test page's fetch answers with the body whole (#1911), are not run yet
 /// (`WPTNotRunYetTests` counts them).
 @Suite(
-  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"), .timeLimit(.minutes(30)))
+  .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"),
+  .timeLimit(WPTPageSlots.suiteTimeLimit))
 struct WPTEventSourceTests {
   static let files = [
     "eventsource/eventsource-close.window.js",

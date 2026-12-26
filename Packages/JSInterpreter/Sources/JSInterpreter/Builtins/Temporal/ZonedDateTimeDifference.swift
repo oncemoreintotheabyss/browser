@@ -72,7 +72,7 @@ extension JSRuntime {
     let rounding = RelativeRounding(
       origin: start.date, originTime: start.time.nanosecondsSinceMidnight,
       destination: destination, settings: settings, timeZone: zoned.timeZone,
-      calendar: zoned.calendar)
+      calendar: zoned.calendar, originEpochNanoseconds: zoned.epochNanoseconds)
     guard let rounded = rounding.round(duration) else {
       throw makeError(.rangeError, "The rounded duration is out of range")
     }
@@ -96,7 +96,7 @@ extension JSRuntime {
     let rounding = RelativeRounding(
       origin: start.date, originTime: start.time.nanosecondsSinceMidnight,
       destination: destination, settings: settings, timeZone: zoned.timeZone,
-      calendar: zoned.calendar)
+      calendar: zoned.calendar, originEpochNanoseconds: zoned.epochNanoseconds)
     guard let total = rounding.total(duration) else {
       throw makeError(.rangeError, "The duration is out of range")
     }

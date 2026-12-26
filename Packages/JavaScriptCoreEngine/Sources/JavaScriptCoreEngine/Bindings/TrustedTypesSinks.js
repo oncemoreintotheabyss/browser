@@ -161,8 +161,7 @@
   // the default policy's parser options, with the markup as it is, when it gives some, and
   // otherwise the compliant string.
   // https://w3c.github.io/trusted-types/dist/spec/#get-trusted-type-compliant-input-algorithm
-  function legacyCompliantInput(element, input, sink, stringify) {
-    const document = element.ownerDocument;
+  function legacyCompliantInput(document, input, sink, stringify) {
     if (document !== null && document.contentType === "text/html") {
       const options = compliantParserOptions(undefined, sink);
       if (parserOptionsOf(options) !== undefined) {
@@ -177,7 +176,7 @@
     ...innerHTMLDescriptor,
     set: function innerHTML(value) {
       if (checked) return Reflect.apply(innerHTMLDescriptor.set, this, [value]);
-      const input = legacyCompliantInput(this, value, "Element innerHTML", nullIsEmpty);
+      const input = legacyCompliantInput(this.ownerDocument, value, "Element innerHTML", nullIsEmpty);
       if (input.options === undefined) {
         return alreadyChecked(() => Reflect.apply(innerHTMLDescriptor.set, this, [input.html]));
       }
@@ -192,7 +191,7 @@
     ...outerHTMLDescriptor,
     set: function outerHTML(value) {
       if (checked) return Reflect.apply(outerHTMLDescriptor.set, this, [value]);
-      const input = legacyCompliantInput(this, value, "Element outerHTML", nullIsEmpty);
+      const input = legacyCompliantInput(this.ownerDocument, value, "Element outerHTML", nullIsEmpty);
       if (input.options === undefined) {
         return alreadyChecked(() => Reflect.apply(outerHTMLDescriptor.set, this, [input.html]));
       }
@@ -215,7 +214,7 @@
         return alreadyChecked(() => Reflect.apply(originalInsertAdjacentHTML, this, arguments));
       }
       const where = String(position);
-      const input = legacyCompliantInput(this, string, "Element insertAdjacentHTML", String);
+      const input = legacyCompliantInput(this.ownerDocument, string, "Element insertAdjacentHTML", String);
       const method = adjacentMethods[where.replace(/[A-Z]/g, (letter) => letter.toLowerCase())];
       const parent = this.parentNode;
       const isSibling = method === "beforeHTMLUnsafe" || method === "afterHTMLUnsafe";

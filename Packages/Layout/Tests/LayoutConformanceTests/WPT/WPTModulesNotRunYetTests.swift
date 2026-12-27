@@ -10,12 +10,11 @@ import WPTSubtests
 /// Not here: the `parsing` folders Style reports (`styleFolders`);
 /// `css/css-contain`, which Style's "wpt css-contain" row reports whole;
 /// `css/css-flexbox`, which `FlexboxConformanceTests` and `WPTNotRunYetTests` report; and
-/// the directories whose check-layout ratchets count the rest of them (`countsTheRest`:
-/// `css/css-align`, `css/css-grid`, `css/css-overflow`, `css/css-sizing`, and `css/css-tables`);
-/// and
-/// `css/css-zoom`, whose one test is a crash test, which WPTSubtests does not count yet (#2935);
-/// and `css/css-gcpm` and `css/css-round-display`, whose files are all manual tests, which
-/// web-platform-tests' manifest does not count.
+/// the directories whose check-layout ratchets count the rest of them (`countsTheRest`), each
+/// in a `<Module>ConformanceTests` of its own; and `css/css-zoom`, whose one test is a crash
+/// test, which WPTSubtests does not count yet (#2935); and `css/css-gcpm` and
+/// `css/css-round-display`, whose files are all manual tests, which web-platform-tests'
+/// manifest does not count.
 @Suite struct WPTModulesNotRunYetTests {
   /// Each directory with the browser-specs shortname of the spec it measures: the current
   /// level of the spec's series.
@@ -28,7 +27,6 @@ import WPTSubtests
     "css/css-display": "css-display-3",
     "css/css-exclusions": "css-exclusions-1",
     "css/css-gaps": "css-gaps-1",
-    "css/css-inline": "css-inline-3",
     "css/css-lists": "css-lists-3",
     "css/css-logical": "css-logical-1",
     "css/css-multicol": "css-multicol-1",
@@ -48,7 +46,6 @@ import WPTSubtests
     "css/css-box/parsing/",
     "css/css-content/parsing/",
     "css/css-display/parsing/",
-    "css/css-inline/parsing/",
     "css/css-lists/parsing/",
     "css/css-logical/parsing/",
     "css/css-position/parsing/",

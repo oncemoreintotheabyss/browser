@@ -1,0 +1,18 @@
+{
+  "spec": {
+    "title": "HTML Standard",
+    "url": "https://html.spec.whatwg.org/multipage/"
+  },
+  "elements": [
+    {
+      "name": "a",
+      "href": "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element",
+      "interface": "HTMLAnchorElement"
+    },
+    {
+      "name": "div",
+      "href": "https://html.spec.whatwg.org/multipage/grouping-content.html#the-div-element",
+      "interface": "HTMLDivElement"
+    }
+  ]
+}

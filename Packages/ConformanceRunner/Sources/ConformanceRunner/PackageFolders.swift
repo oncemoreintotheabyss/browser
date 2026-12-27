@@ -17,12 +17,18 @@ public struct PackageFolders: Sendable {
   public var results: URL
   /// `Tests/Fixtures/`, where a home-grown row's tests are, at `<suite>/<path>`.
   public var fixtures: URL
+  /// `Tests/CoverageGaps/`: a coverage check's gap lists, at `<check>/<module>.txt`.
+  public var coverageGaps: URL
+  /// `decisions/`, the package's design and support decisions, which a gap list may name.
+  public var decisions: URL
 
   /// The folders as given. The errata default to `UpstreamErrata/`, the support decisions to
-  /// `SupportDecisions/`, and the fixtures to `Fixtures/`, beside the expected failures.
+  /// `SupportDecisions/`, the fixtures to `Fixtures/`, and the coverage gaps to `CoverageGaps/`,
+  /// beside the expected failures; the decisions to `decisions/`, beside `Tests/`.
   public init(
     packageName: String, suites: URL, expectedFailures: URL, upstreamErrata: URL? = nil,
-    supportDecisions: URL? = nil, results: URL, fixtures: URL? = nil
+    supportDecisions: URL? = nil, results: URL, fixtures: URL? = nil, coverageGaps: URL? = nil,
+    decisions: URL? = nil
   ) {
     self.packageName = packageName
     self.suites = suites
@@ -34,6 +40,11 @@ public struct PackageFolders: Sendable {
       supportDecisions ?? tests.appending(path: "SupportDecisions", directoryHint: .isDirectory)
     self.results = results
     self.fixtures = fixtures ?? tests.appending(path: "Fixtures", directoryHint: .isDirectory)
+    self.coverageGaps =
+      coverageGaps ?? tests.appending(path: "CoverageGaps", directoryHint: .isDirectory)
+    self.decisions =
+      decisions
+      ?? tests.deletingLastPathComponent().appending(path: "decisions", directoryHint: .isDirectory)
   }
 
   /// The folders of the package at `folder`.

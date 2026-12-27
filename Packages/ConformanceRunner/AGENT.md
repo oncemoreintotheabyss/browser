@@ -63,6 +63,21 @@ The public API is kept small on purpose; adapters elsewhere (the WPT testharness
   `CONFORMANCE_VERBOSE=1` prints every failure with its details.
 - A case that needs web-platform-tests' server returns `.skip(.needsTestServer)` when the server is not reachable; the ratchet turns that into an error where the server is required.
 
+### Coverage checks
+
+A coverage check holds what a package implements to an upstream list of what exists, so a gap cannot go quiet (#3437).
+It is new measurement, not a ratchet: it writes no record and changes no pass count.
+
+- `Webref(folders:)` reads w3c/webref's curated data at `Suites/webref/ed/`.
+  A package with a coverage check pins it in its `script/bootstrap` at the commit and folders this package's bootstrap does, so the shared cache holds one copy.
+  `cssProperties()` is every CSS property with the spec that defines it, as `ed/css.json` links it; `elements()` every element of `ed/elements/` with its spec and interface; `elementAttributes(inSpec:)` a spec's `element-attr` definitions in `ed/dfns/`, with what each is `for` (elements, or a set such as `global`); `interfaces(exposedOn:)` every interface, namespace, and callback interface with constants that `ed/idlparsed/` exposes on a global, with its named members from its partials and included mixins, each with the spec that declares it.
+  Specs are named by their file in `ed/`, which is the shortname, such as `css-text-4`, `html`, `SVG2`.
+- `CoverageFeature(id:module:)`: one feature upstream defines and the spec module whose gap list names it.
+- `CoverageCheck(name:upstream:implemented:)` (for the package of the calling file) or `CoverageCheck(name:upstream:implemented:folders:environment:)`; `check()` records a Swift Testing issue per `CoverageProblem`, and `problems()` returns them.
+- Gap lists are `Tests/CoverageGaps/<name>/<module>.txt` (`PackageFolders.coverageGaps`), one `CoverageGap` per line: the feature, a space, and an issue (`#3432`) or a support decision in the package's `decisions/` (`decisions/<file>.md`, `PackageFolders.decisions`).
+- A problem is a feature neither implemented nor listed, a listed feature that is implemented, not upstream, or in another module's list, a feature listed twice, an entry with neither an issue nor a decision, and a decision file that does not exist.
+- `CONFORMANCE_RATCHET=tighten` drops the entries that no longer belong; `CONFORMANCE_RATCHET=record` also moves entries to their module's list and adds each unlisted gap with no reference, which still fails until someone names its issue or decision.
+
 ### The record
 
 One JSON file per row and path in `Tests/ConformanceResults/`, committed, named after the row's name and path with a digest of both, as the retired `ConformanceResult` template named it.
@@ -73,7 +88,9 @@ Every run writes it, so a check whose results changed fails and leaves the updat
 
 ## Conformance
 
-None of its own: its tests run hand-written fixtures in `Tests/Fixtures/`, where `LinkedSuites/sample` is a symbolic link to `Checkouts/0123abc` as `script/fetch-suite` links a pinned suite.
+None of its own: its tests run hand-written fixtures in `Tests/Fixtures/`, where `LinkedSuites/sample` is a symbolic link to `Checkouts/0123abc` as `script/fetch-suite` links a pinned suite, and `Webref/` holds a few files in webref's layout.
+`script/bootstrap` pins webref so that `PinnedWebrefTests` can check the readers against the real data.
+webref has no fork under the project's organization yet, so `script/fetch-suite` fetches it from w3c/webref.
 
 ## Decisions
 

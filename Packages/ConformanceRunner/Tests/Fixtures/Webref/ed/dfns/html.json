@@ -1,0 +1,44 @@
+{
+  "spec": {
+    "title": "HTML Standard",
+    "url": "https://html.spec.whatwg.org/multipage/"
+  },
+  "dfns": [
+    {
+      "id": "classes",
+      "href": "https://html.spec.whatwg.org/multipage/dom.html#classes",
+      "linkingText": ["class"],
+      "localLinkingText": [],
+      "type": "element-attr",
+      "for": ["global"],
+      "access": "public",
+      "informative": false,
+      "definedIn": "prose",
+      "links": []
+    },
+    {
+      "id": "concept-tree-order",
+      "href": "https://html.spec.whatwg.org/multipage/infrastructure.html#concept-tree-order",
+      "linkingText": ["tree order"],
+      "localLinkingText": [],
+      "type": "dfn",
+      "for": [],
+      "access": "public",
+      "informative": false,
+      "definedIn": "prose",
+      "links": []
+    },
+    {
+      "id": "attr-hyperlink-href",
+      "href": "https://html.spec.whatwg.org/multipage/links.html#attr-hyperlink-href",
+      "linkingText": ["href"],
+      "localLinkingText": [],
+      "type": "element-attr",
+      "for": ["a", "area"],
+      "access": "public",
+      "informative": false,
+      "definedIn": "prose",
+      "links": []
+    }
+  ]
+}

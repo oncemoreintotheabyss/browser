@@ -1,0 +1,81 @@
+{
+  "spec": {
+    "title": "HTML Standard",
+    "url": "https://html.spec.whatwg.org/multipage/"
+  },
+  "idlparsed": {
+    "idlNames": {
+      "Window": {
+        "type": "interface",
+        "name": "Window",
+        "partial": false,
+        "extAttrs": [
+          {"type": "extended-attribute", "name": "Global", "rhs": {"type": "identifier", "value": "Window"}, "arguments": []},
+          {"type": "extended-attribute", "name": "Exposed", "rhs": {"type": "identifier", "value": "Window"}, "arguments": []}
+        ],
+        "members": [
+          {"type": "attribute", "name": "document", "special": "", "extAttrs": []},
+          {
+            "type": "attribute",
+            "name": "workerOnly",
+            "special": "",
+            "extAttrs": [
+              {"type": "extended-attribute", "name": "Exposed", "rhs": {"type": "identifier", "value": "Worker"}, "arguments": []}
+            ]
+          }
+        ]
+      },
+      "console": {
+        "type": "namespace",
+        "name": "console",
+        "partial": false,
+        "extAttrs": [
+          {
+            "type": "extended-attribute",
+            "name": "Exposed",
+            "rhs": {"type": "identifier-list", "value": [{"value": "Window"}, {"value": "Worker"}]},
+            "arguments": []
+          }
+        ],
+        "members": [
+          {"type": "operation", "name": "log", "special": "", "extAttrs": []}
+        ]
+      }
+    },
+    "idlExtendedNames": {
+      "Element": [
+        {
+          "type": "interface",
+          "name": "Element",
+          "partial": true,
+          "extAttrs": [],
+          "members": [
+            {"type": "attribute", "name": "innerHTML", "special": "", "extAttrs": []}
+          ]
+        },
+        {
+          "type": "interface",
+          "name": "Element",
+          "partial": true,
+          "extAttrs": [
+            {"type": "extended-attribute", "name": "Exposed", "rhs": {"type": "identifier", "value": "Worker"}, "arguments": []}
+          ],
+          "members": [
+            {"type": "attribute", "name": "workerOnly", "special": "", "extAttrs": []}
+          ]
+        }
+      ],
+      "ParentNode": [
+        {
+          "type": "interface mixin",
+          "name": "ParentNode",
+          "partial": true,
+          "extAttrs": [],
+          "members": [
+            {"type": "operation", "name": "moveBefore", "special": "", "extAttrs": []}
+          ]
+        }
+      ]
+    }
+  }
+}

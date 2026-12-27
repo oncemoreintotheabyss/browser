@@ -1,0 +1,18 @@
+{
+  "spec": {
+    "title": "Scalable Vector Graphics (SVG) 2",
+    "url": "https://w3c.github.io/svgwg/svg2-draft/"
+  },
+  "elements": [
+    {
+      "name": "rect",
+      "href": "https://w3c.github.io/svgwg/svg2-draft/shapes.html#elementdef-rect",
+      "interface": "SVGRectElement"
+    },
+    {
+      "name": "svg",
+      "href": "https://w3c.github.io/svgwg/svg2-draft/struct.html#elementdef-svg",
+      "interface": "SVGSVGElement"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "atrules": [
+    {
+      "name": "@media",
+      "href": "https://drafts.csswg.org/css-conditional-3/#at-ruledef-media",
+      "descriptors": [],
+      "extended": []
+    }
+  ],
+  "functions": [],
+  "properties": [
+    {
+      "name": "background-color",
+      "href": "https://drafts.csswg.org/css-backgrounds-4/#propdef-background-color",
+      "initial": "transparent",
+      "extended": []
+    },
+    {
+      "name": "text-transform",
+      "href": "https://drafts.csswg.org/css-text-3/#propdef-text-transform",
+      "initial": "none",
+      "extended": []
+    }
+  ],
+  "selectors": [],
+  "types": []
+}

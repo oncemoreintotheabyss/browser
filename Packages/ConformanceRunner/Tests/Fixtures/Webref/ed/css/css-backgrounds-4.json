@@ -1,0 +1,13 @@
+{
+  "spec": {
+    "title": "CSS Backgrounds Module Level 4",
+    "url": "https://drafts.csswg.org/css-backgrounds-4/"
+  },
+  "properties": [
+    {
+      "name": "background-color",
+      "href": "https://drafts.csswg.org/css-backgrounds-4/#propdef-background-color",
+      "initial": "transparent"
+    }
+  ]
+}

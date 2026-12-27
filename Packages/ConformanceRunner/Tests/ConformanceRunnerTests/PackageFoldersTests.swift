@@ -22,6 +22,13 @@ struct PackageFoldersTests {
     #expect(try folders.listedPaths(inSuite: "none").isEmpty)
   }
 
+  @Test func aPackageKeepsItsCoverageGapListsInItsTestsAndItsDecisionsBesideThem() {
+    let package = URL(filePath: "/Packages/Style", directoryHint: .isDirectory)
+    let folders = PackageFolders(package: package)
+    #expect(folders.coverageGaps.path() == "/Packages/Style/Tests/CoverageGaps/")
+    #expect(folders.decisions.path() == "/Packages/Style/decisions/")
+  }
+
   @Test func keepingListsApartLeavesTheOtherFoldersAlone() {
     let folders = Fixtures.packageFolders()
     let tokenize = folders.keepingLists(under: "Tokenize")

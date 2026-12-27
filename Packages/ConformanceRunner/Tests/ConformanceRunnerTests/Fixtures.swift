@@ -20,7 +20,9 @@ enum Fixtures {
       expectedFailures: folder.appending(path: "ExpectedFailures"),
       upstreamErrata: folder.appending(path: errata),
       supportDecisions: folder.appending(path: decisions),
-      results: results
+      results: results,
+      coverageGaps: folder.appending(path: "CoverageGaps"),
+      decisions: folder.appending(path: "Decisions")
     )
   }
 

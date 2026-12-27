@@ -9,3 +9,9 @@
 # It appears at Suites/html5lib-tests in this package.
 set -e
 cd "$(dirname "$0")/.."
+
+# webref: a commit of its curated branch, whose ed/ folders the Webref readers
+# read for the coverage checks (PinnedWebrefTests reads them here). Every
+# package with a coverage check pins the same commit and the same folders, so
+# the shared cache holds one copy.
+../../script/fetch-suite webref https://github.com/w3c/webref 671d4e49443183e6d0f6beef4e0b6e85a4c5a385 ed/css ed/dfns ed/elements ed/idlparsed

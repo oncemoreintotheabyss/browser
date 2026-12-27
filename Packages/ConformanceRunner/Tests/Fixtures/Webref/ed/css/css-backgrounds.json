@@ -1,0 +1,13 @@
+{
+  "spec": {
+    "title": "CSS Backgrounds and Borders Module Level 3",
+    "url": "https://drafts.csswg.org/css-backgrounds-3/"
+  },
+  "properties": [
+    {
+      "name": "background-color",
+      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-background-color",
+      "initial": "transparent"
+    }
+  ]
+}

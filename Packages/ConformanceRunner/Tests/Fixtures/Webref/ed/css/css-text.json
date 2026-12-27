@@ -1,0 +1,13 @@
+{
+  "spec": {
+    "title": "CSS Text Module Level 3",
+    "url": "https://drafts.csswg.org/css-text-3/"
+  },
+  "properties": [
+    {
+      "name": "text-transform",
+      "href": "https://drafts.csswg.org/css-text-3/#propdef-text-transform",
+      "initial": "none"
+    }
+  ]
+}

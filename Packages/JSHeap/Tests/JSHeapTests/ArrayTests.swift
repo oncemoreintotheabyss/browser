@@ -60,6 +60,27 @@ import Testing
     #expect(heap.keyNames(array) == ["0", "1", "length"])
   }
 
+  @Test(arguments: policies)
+  func shrinkingKeepsWhatIsBelowTheNewLength(_ policy: CollectionPolicy) throws {
+    var heap = JSHeap(policy: policy)
+    let array = try heap.rootedArray()
+    for index in [0, 1, 4, 5, 7] {
+      try heap.createDataProperty(array, .index(UInt32(index)), heap.rootedString("x"))
+    }
+    try heap.defineOwnProperty(array, .index(2), .data(.number(2), writable: false))
+    let lengthKey = heap.propertyKey("length")
+    #expect(try heap.set(array, lengthKey, .number(5)) == .completed(true))
+    heap.collectGarbageIfDue()
+    #expect(heap.length(ofArray: array) == 5)
+    #expect(heap.keyNames(array) == ["0", "1", "2", "4", "length"])
+    #expect(try heap.set(array, .index(5), .number(5)) == .completed(true))
+    #expect(heap.keyNames(array) == ["0", "1", "2", "4", "5", "length"])
+    #expect(try heap.set(array, lengthKey, .number(3)) == .completed(true))
+    #expect(heap.keyNames(array) == ["0", "1", "2", "length"])
+    #expect(try heap.set(array, lengthKey, .number(0)) == .completed(true))
+    #expect(heap.keyNames(array) == ["length"])
+  }
+
   @Test func aNonConfigurableElementStopsTheShrink() throws {
     var heap = JSHeap()
     let array = try heap.rootedArray()

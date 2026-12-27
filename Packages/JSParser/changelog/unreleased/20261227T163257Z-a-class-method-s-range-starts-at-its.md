@@ -1,0 +1,1 @@
+- A class method's range starts at its MethodDefinition, after any decorators and static, so it is the method's source text.

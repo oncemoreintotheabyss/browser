@@ -42,7 +42,7 @@ script/run --display-list list.json --output list.png
 The viewport is the picture: `--width` by `--height` CSS pixels, drawn at `--scale` device pixels per CSS pixel.
 A fragment tree keeps the viewport it was laid out for; the picture is still the size the arguments give.
 
-`--html` reads the file as a local file (UTF-8 detection on, no `Content-Type`), styles it for a viewport of `--width` by `--height` with the user agent style sheet, the page's `style` elements, and the stylesheets it links to (`<link rel=stylesheet>`) and imports (`@import`), read from the file system relative to the HTML file, and goes on as `--styled-tree` does.
+`--html` reads the file as a local file (UTF-8 detection on, no `Content-Type` but `application/xhtml+xml` for a `.xht` or `.xhtml` file, which is parsed as XML), styles it for a viewport of `--width` by `--height` with the user agent style sheet, the page's `style` elements, and the stylesheets it links to (`<link rel=stylesheet>`) and imports (`@import`), read from the file system relative to the HTML file, and goes on as `--styled-tree` does.
 Font-relative units (`ex`, `ch`, `cap`, `ic`) use the system's font metrics.
 Each `img` element's `src` is resolved against the file's URL and read when it names a local file, decoded with `Images`, and handed to Raster (`LocalImages`); an image that is not a file, missing, or undecodable stays an empty box sized by its attributes.
 An `object` element's `data` is read the same way and shows its image as an `img` would; when it is not a file or not an image, the `object` keeps its fallback content (nested documents are not shown).
@@ -107,7 +107,8 @@ The tests expected to fail are listed one per line, by path from the folder, in 
 A page that never finishes rendering cannot be timed out inside the process, so `<folder>.hangs.txt` lists such pages with their issue; they are not run and count as errors, so they are on the folder's list too (in css-flexbox, #1301 and #1307).
 A page with a script is skipped as needing scripting.
 Results go to the conformance report under CSS, in the row of the folder's spec ("wpt CSS2", "wpt css-flexbox"), which adds up with the other packages' rows of the same name ([the conformance site's CSS page](https://oncemoreintotheabyss.github.io/browser/spec/css/)); the two folders take about two minutes together in a debug build.
-Pages are read as HTML even when they are `.xht` or `.xhtml` (#1308), and rendered without images and in no-quirks mode (#1258); many expected failures are for those reasons.
+Pages named `.xht` or `.xhtml` are read as XHTML, as `--html` reads them.
+Pages are rendered without images and in no-quirks mode (#1258); many expected failures are for those reasons.
 `css/CSS2/margin-padding-clear` (684 tests, 16 passing, three minutes) was tried first and left out until rendering is faster; most of its references draw with tables and images.
 Add folders one at a time, watching the run's length.
 

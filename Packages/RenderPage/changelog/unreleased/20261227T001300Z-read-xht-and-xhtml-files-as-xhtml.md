@@ -1,0 +1,1 @@
+- Read .xht and .xhtml files as XHTML.

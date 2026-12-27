@@ -13,6 +13,7 @@ extension JSHeap {
     _ value: JSValue,
     receiver: JSValue
   ) throws(ObjectOperationError) -> SetResult {
+    if receiver == .object(object), appendElement(object, key, value) { return .completed(true) }
     let found = ownPropertyOnChain(from: object, key)
     if case .proxy(let proxy) = found { return .proxy(proxy) }
     if case .typedArray(let typedArray, let index) = found {

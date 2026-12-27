@@ -1,0 +1,1 @@
+- Added DOMTree.mutationCount, raised by every mutation, for readers that cache what they computed from the tree.

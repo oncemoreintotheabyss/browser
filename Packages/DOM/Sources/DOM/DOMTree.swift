@@ -52,6 +52,10 @@ public struct DOMTree: Sendable {
   var recordsChanges = false
   /// The change log, oldest first. See `ChangeLog.swift`.
   var changes: [DOMChange] = []
+  /// How many insertions, removals, attribute changes, and character data
+  /// changes the tree has had, recording on or off: a reader that keeps
+  /// something it computed from the tree knows it is stale once this moved.
+  public internal(set) var mutationCount: UInt64 = 0
 
   /// Creates a tree with no nodes.
   public init() {}

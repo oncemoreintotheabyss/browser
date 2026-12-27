@@ -34,6 +34,7 @@ extension DOMTree {
     namespace: String?,
     oldValue: String?
   ) {
+    mutationCount &+= 1
     guard recordsChanges else { return }
     changes.append(
       .attributeSet(element, localName: localName, namespace: namespace, oldValue: oldValue)
@@ -42,6 +43,7 @@ extension DOMTree {
 
   /// Records that `attribute` was removed from `element`.
   mutating func attributeRemoved(_ attribute: Attribute, from element: NodeID) {
+    mutationCount &+= 1
     guard recordsChanges else { return }
     changes.append(
       .attributeRemoved(

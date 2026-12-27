@@ -34,6 +34,18 @@ import WPTSubtests
     #expect(count.isExact)
   }
 
+  @Test func namesLoneSurrogatesAsTestharnessDoes() throws {
+    let count = try count("names/lone-surrogates.any.js")
+    #expect(
+      count.names == [
+        "lead U+d834 alone",
+        "trail U+df06 alone",
+        "U+d834AU+df06A pair broken",
+        "\u{1D306} paired",
+        "two leads U+d800U+d801 then a trail U+dc00",
+      ])
+  }
+
   @Test func aReftestIsOneTest() throws {
     let count = try count("example/reftest.html")
     #expect(count.names == ["example/reftest.html"])

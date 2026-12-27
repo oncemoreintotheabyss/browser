@@ -1,0 +1,5 @@
+box-decoration-break #2774
+break-after #3536
+break-before #3536
+break-inside #3536
+margin-break #3536

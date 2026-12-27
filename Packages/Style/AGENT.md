@@ -100,7 +100,7 @@ They add up with the other `css/selectors` rows (`WPTRow.selectorsInvalidation`)
 **Pages of the other directories that check the cascade and computed values run the same way.** `ComputedStylePageTests` runs the `css-cascade`, `css-color`, `css-contain`, and `css-values` files it lists, and those of the `parsing` folders of `css-align`, `css-backgrounds`, `css-borders`, `css-box`, `css-color-adjust`, `css-content`, `css-display`, `css-flexbox`, `css-fonts`, `css-images`, `css-inline`, `css-lists`, `css-logical`, `css-overflow`, `css-position`, `css-sizing`, `css-text`, `css-text-decor`, `css-ui`, and `css-writing-modes`, through `WPTTestharness`, each reported to its directory's row.
 The rest of `css-color-adjust` is `WPTModulesNotRunYetTests`' record of the directory, which leaves its `parsing` folder out.
 A file is listed when its page runs and its passes test something `Style` does; a file whose subtests would pass only because a feature is missing (a custom property or an unsupported function reading as empty, an invalid value rejected only because its function is unknown) waits for the feature.
-So the files of properties Style does not have wait: `margin-trim`, `stretch()`, the `size`, `min-size`, and `max-size` shorthands, `text-overflow`, `line-clamp`, and the scrolling properties of `css-overflow`, the `font-variant` shorthand, `font-variant-alternates`, and the other font properties Style does not parse, `text-transform`, `text-indent`, `hyphens`, `outline`, `cursor`, `caret-color`, and `list-style-image`, among others; the `.sub.` files of `css-lists` wait for wptserve's substitution.
+So the files of properties Style does not have wait, and every such property is in the checked gap lists of the CSS property coverage check (see "Coverage"), each with its issue; the `stretch` sizing keyword waits for #3603, and the `.sub.` files of `css-lists` for wptserve's substitution (#1482).
 The `-valid` files of the properties Style has run too, listed in `PropertyParsingPages+Valid.swift` apart from those of `css-flexbox` and `css-fonts`.
 Their `element.style` and `CSS.supports()` are answered by `PageStyleDeclarations`, over `DeclarationParser`: a value that is one math function is written by `MathFunctionSerialization`, a `transform` by `TransformListSerialization`, and what it can write by `ComponentSpecifiedSerialization`; a longhand of one simple token, and the longhands of a shorthand `SpecifiedValueSerialization.writesShorthand(_:)` names, when written without functions, by `SpecifiedValueSerialization`; Style has no serializer of the other specified values (#2084), so any other declaration keeps the text it was written with, and a check of its specified value passes only where that text is already canonical.
 `cssText` writes the grid longhands back as `grid` or, failing that, `grid-template` when they are all there and the shorthand writes them, as CSSOM's "serialize a CSS declaration block" does; other shorthands are written only when a declaration set them.
@@ -145,6 +145,12 @@ The failures are `color_functions_5.json`'s `light-dark()`, which is known only 
 **web-platform-tests' `contain` parsing files are run through the cascade.** `ContainParsingTests` reads the `test_computed_value`, `test_valid_value`, and `test_invalid_value` calls of `css/css-contain/parsing/contain-computed.html`, `-valid.html`, and `-invalid.html` with `MathScriptScanner`: a computed case passes when `ComputedValueSerialization` writes the expected value (`strict` and `content` for the kinds they stand for), a valid case when the declaration is kept, an invalid one when it is dropped.
 All cases pass.
 Style only computes `contain`; what size containment does to a box is Layout's.
+
+## Coverage
+
+`CSSPropertyCoverageTests` holds Style to every CSS property webref lists (#3439), on ConformanceRunner's `CoverageCheck`, with webref pinned in `script/bootstrap` at ConformanceRunner's commit.
+A property `DeclarationParser` does not accept must be in `Tests/CoverageGaps/css-properties/<spec>.txt`, the file of the spec webref says defines it, with its issue or a support decision.
+A property Style starts to parse fails the check until its line is removed, and a property a spec adds fails it until it is listed.
 
 ## Benchmark
 

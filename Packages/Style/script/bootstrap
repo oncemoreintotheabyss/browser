@@ -39,3 +39,8 @@ cd "$(dirname "$0")/.."
 # css-parsing-tests: its color_*.json files test the <color> grammar, which
 # is Style's. The same commit as CSSParser, so the shared cache holds one copy.
 ../../script/fetch-suite css-parsing-tests https://github.com/CourtBouillon/css-parsing-tests 203ce36bffd617db7f118c551e32794561fb273d
+
+# webref: the CSS properties every spec defines, for CSSPropertyCoverageTests.
+# The commit and folders ConformanceRunner pins, so the shared cache holds one
+# copy.
+../../script/fetch-suite webref https://github.com/w3c/webref 671d4e49443183e6d0f6beef4e0b6e85a4c5a385 ed/css ed/dfns ed/elements ed/idlparsed

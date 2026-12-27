@@ -1,0 +1,11 @@
+font-kerning #2772
+font-language-override #3546
+font-optical-sizing #3546
+font-palette #3546
+font-synthesis #3546
+font-synthesis-position #3546
+font-synthesis-small-caps #3546
+font-synthesis-style #3546
+font-synthesis-weight #3546
+font-variant-alternates #3546
+font-variation-settings #3546

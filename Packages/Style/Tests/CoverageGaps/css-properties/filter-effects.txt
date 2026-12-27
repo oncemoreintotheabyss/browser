@@ -1,0 +1,5 @@
+color-interpolation-filters #3597
+filter #2768
+flood-color #3597
+flood-opacity #3597
+lighting-color #3597

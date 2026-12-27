@@ -1,0 +1,2 @@
+image-resolution #3553
+object-fit #471

@@ -1,0 +1,2 @@
+shape-inside #3579
+shape-padding #3579

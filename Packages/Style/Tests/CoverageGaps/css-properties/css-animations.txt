@@ -1,0 +1,6 @@
+animation #2835
+animation-direction #2835
+animation-fill-mode #2835
+animation-iteration-count #2835
+animation-name #2835
+animation-play-state #2835

@@ -1,0 +1,1 @@
+- Added a coverage check of CSS properties: every property webref lists is one Style parses, or is in Tests/CoverageGaps/css-properties/ with its issue.

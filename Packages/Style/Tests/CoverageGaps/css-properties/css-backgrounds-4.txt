@@ -1,0 +1,6 @@
+background-position-block #3533
+background-position-inline #3533
+background-repeat-block #3533
+background-repeat-inline #3533
+background-repeat-x #3533
+background-repeat-y #3533

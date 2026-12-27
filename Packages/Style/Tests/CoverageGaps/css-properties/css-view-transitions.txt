@@ -1,0 +1,4 @@
+view-transition-class #3592
+view-transition-group #3592
+view-transition-name #3592
+view-transition-scope #3592

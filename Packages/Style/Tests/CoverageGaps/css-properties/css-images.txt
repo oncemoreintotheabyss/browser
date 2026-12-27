@@ -1,0 +1,2 @@
+image-orientation #3555
+image-rendering #404

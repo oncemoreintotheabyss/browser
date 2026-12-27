@@ -1,0 +1,3 @@
+color-adjust #3537
+forced-color-adjust #3537
+print-color-adjust #3537

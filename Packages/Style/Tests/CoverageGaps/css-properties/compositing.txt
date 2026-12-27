@@ -1,0 +1,3 @@
+background-blend-mode #3530
+isolation #3530
+mix-blend-mode #3530

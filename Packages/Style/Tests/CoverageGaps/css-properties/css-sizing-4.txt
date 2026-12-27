@@ -1,0 +1,12 @@
+aspect-ratio #472
+contain-intrinsic-block-size #3582
+contain-intrinsic-height #3582
+contain-intrinsic-inline-size #3582
+contain-intrinsic-size #3582
+contain-intrinsic-width #3582
+frame-sizing #3582
+interpolate-size #3582
+max-size #3582
+min-intrinsic-sizing #3582
+min-size #3582
+size #3582

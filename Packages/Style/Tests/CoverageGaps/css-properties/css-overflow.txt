@@ -1,0 +1,2 @@
+scroll-behavior #3565
+scrollbar-gutter #3565

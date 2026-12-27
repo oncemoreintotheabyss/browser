@@ -56,7 +56,9 @@ extension JSHeap {
     }
   }
 
-  /// Frees the side-table entries and host data of an object being swept.
+  /// Frees the side-table entries and host data of an object being swept,
+  /// which `holdsSideTables` says it has. An ArrayBuffer's data is not
+  /// marked in its row, so `releaseDeadArrayBuffers` frees it.
   mutating func releaseSideTables(of row: ObjectRow, index: UInt32) {
     if row.isDictionaryMode { dictionaries.remove(row.dictionary) }
     if row.overflow != SideTable<[JSValue]>.none { overflowSlots.remove(row.overflow) }
@@ -64,9 +66,26 @@ extension JSHeap {
     if row.callable != SideTable<CallableSlots>.none { callables.remove(row.callable) }
     if row.hasHostData { hostData[index] = nil }
     if row.hasInternalSlots { internalSlots[index] = nil }
-    if !arrayBuffers.isEmpty { arrayBuffers[index] = nil }
     if row.kind == .typedArray { typedArrays[index] = nil }
     if row.kind.isProxy { proxies[index] = nil }
     if row.kind == .mappedArguments { parameterMaps[index] = nil }
+  }
+
+  /// Frees the data of every ArrayBuffer the sweep freed.
+  mutating func releaseDeadArrayBuffers() {
+    guard !arrayBuffers.isEmpty else { return }
+    arrayBuffers = arrayBuffers.filter { objects.isLive($0.key) }
+  }
+}
+
+extension ObjectRow {
+  /// Whether the object has an entry in a side table for a sweep to free.
+  /// Most dead objects have none: a plain object with a few properties
+  /// keeps them all in its row.
+  var holdsSideTables: Bool {
+    isDictionaryMode || overflow != SideTable<[JSValue]>.none
+      || elements != SideTable<ElementStore>.none || callable != SideTable<CallableSlots>.none
+      || hasHostData || hasInternalSlots || kind == .typedArray || kind.isProxy
+      || kind == .mappedArguments
   }
 }

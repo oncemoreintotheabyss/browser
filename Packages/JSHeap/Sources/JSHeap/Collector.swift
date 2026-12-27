@@ -110,8 +110,13 @@ extension JSHeap {
     var deadBigInts: [BigInteger] = []
     bigInts.arena.sweep(deadRow: .dead) { _, row in deadBigInts.append(row.value) }
     for value in deadBigInts { bigInts.table[value] = nil }
+    // Only the rows with side-table entries are kept, since copying every
+    // dead row into a growing array was a sizable part of a collection.
     var deadObjects: [(UInt32, ObjectRow)] = []
-    objects.sweep(deadRow: .dead) { index, row in deadObjects.append((index, row)) }
+    objects.sweep(deadRow: .dead) { index, row in
+      if row.holdsSideTables { deadObjects.append((index, row)) }
+    }
     for (index, row) in deadObjects { releaseSideTables(of: row, index: index) }
+    releaseDeadArrayBuffers()
   }
 }

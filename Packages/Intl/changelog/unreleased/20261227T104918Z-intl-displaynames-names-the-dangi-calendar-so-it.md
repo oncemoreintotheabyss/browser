@@ -1,0 +1,1 @@
+- Intl.DisplayNames names the Dangi calendar, so it names every calendar Intl.supportedValuesOf lists.

@@ -1,0 +1,1 @@
+- Compiled delete through an optional chain, which deletes the property and is true when the chain short-circuits.

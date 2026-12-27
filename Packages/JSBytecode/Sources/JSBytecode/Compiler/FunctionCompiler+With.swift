@@ -134,9 +134,13 @@ extension FunctionCompiler {
   }
 
   /// `delete name` past any `with`: a binding cannot be deleted, a global
-  /// may be.
+  /// may be. A caller's variable that eval code declared lives in the
+  /// caller's eval-variables object, which a dynamic delete has already
+  /// asked, so here it is gone and the name goes on outward.
   mutating func compileStaticDelete(_ node: JSNodeID, into destination: Register) {
-    if analysis.reference(at: node)?.binding == nil, outerBinding(ofIdentifier: node) == nil {
+    let binding = analysis.reference(at: node)?.binding
+    let isOuter = binding.map { unit.placement(of: $0) == .callerVariable } ?? true
+    if isOuter, outerBinding(ofIdentifier: node) == nil {
       emit(.deleteGlobal(destination, name(ofIdentifier: node)))
     } else {
       emit(.loadBoolean(destination, false))

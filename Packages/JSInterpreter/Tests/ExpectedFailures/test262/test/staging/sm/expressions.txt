@@ -1,4 +1,2 @@
-nested-delete-name-in-evalcode.js sloppy
 nullish-coalescing.js sloppy
 nullish-coalescing.js strict
-optional-chain.js sloppy

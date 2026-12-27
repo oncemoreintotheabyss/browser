@@ -1,0 +1,42 @@
+script "" [usesThis] length 0 parameters 0 registers 7
+  0 nop
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 newObject(r4)
+  4 loadInteger(r5, 0)
+  5 defineField(r4, n1, r5)
+  6 newObject(r5)
+  7 loadInteger(r6, 1)
+  8 defineField(r5, n2, r6)
+  9 defineField(r4, n3, r5)
+  10 setGlobal(n0, r4)
+  11 getGlobal(r4, n0)
+  12 jumpIfNullish(r4, @15)
+  13 deleteProperty(r3, r4, n1)
+  14 jump(@16)
+  15 loadBoolean(r3, true)
+  16 getGlobal(r4, n0)
+  17 jumpIfNullish(r4, @21)
+  18 loadConstant(r5, c0)
+  19 deleteIndexed(r3, r4, r5)
+  20 jump(@22)
+  21 loadBoolean(r3, true)
+  22 getGlobal(r5, n0)
+  23 getProperty(r4, r5, n3)
+  24 jumpIfNullish(r4, @27)
+  25 deleteProperty(r3, r4, n2)
+  26 jump(@28)
+  27 loadBoolean(r3, true)
+  28 getGlobal(r5, n0)
+  29 jumpIfNullish(r5, @33)
+  30 getProperty(r4, r5, n3)
+  31 deleteProperty(r3, r4, n2)
+  32 jump(@34)
+  33 loadBoolean(r3, true)
+  34 return(r3)
+  c0 = "y"
+  n0 = o
+  n1 = x
+  n2 = z
+  n3 = y
+  global var n0

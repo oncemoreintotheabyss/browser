@@ -158,13 +158,18 @@ extension FunctionCompiler {
     var inner = argument
     while case .parenthesizedExpression(let expression) = tree[inner].kind { inner = expression }
     switch tree[inner].kind {
-    case .memberExpression(let object, let property, let isComputed, _):
+    case .chainExpression(let expression):
+      try compileChainDelete(expression, into: destination)
+    case .memberExpression(let object, let property, let isComputed, let isOptional):
       if case .superExpression = tree[object].kind {
         try compileSuperDelete(property, isComputed: isComputed)
         return
       }
       let mark = nextRegister
       let base = try compileOperand(object)
+      if isOptional {
+        chainExits[chainExits.count - 1].append(emitJump { .jumpIfNullish(base, $0) })
+      }
       if isComputed {
         let key = try compileOperand(property)
         emit(.deleteIndexed(destination, base, key))
@@ -182,5 +187,21 @@ extension FunctionCompiler {
       try compileDiscarded(argument)
       emit(.loadBoolean(destination, true))
     }
+  }
+
+  /// `delete` of an optional chain: the chain's last reference is deleted,
+  /// and a short-circuit anywhere in the chain makes the result true
+  /// (OptionalChain's evaluation gives undefined, which is not a reference).
+  private mutating func compileChainDelete(_ expression: JSNodeID, into destination: Register)
+    throws(JSCompileError)
+  {
+    chainExits.append([])
+    try compileDelete(expression, into: destination)
+    let exits = chainExits.removeLast()
+    guard !exits.isEmpty else { return }
+    let toEnd = emitJump { .jump($0) }
+    bind(exits, to: here)
+    emit(.loadBoolean(destination, true))
+    bind(toEnd, to: here)
   }
 }

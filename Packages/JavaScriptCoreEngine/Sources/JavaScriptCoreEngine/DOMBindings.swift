@@ -102,6 +102,8 @@ final class DOMBindings {
     "ChildNode",
     "CharacterData",
     "Element",
+    "MathMLElement",
+    "SVGElement",
     "HTMLHyperlinkElementUtils",
     "HTMLAnchorElement",
     "HTMLAreaElement",

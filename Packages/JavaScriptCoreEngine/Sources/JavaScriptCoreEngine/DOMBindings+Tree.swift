@@ -92,8 +92,12 @@ extension DOMBindings {
     case .processingInstruction: return "ProcessingInstruction"
     case .text: return "Text"
     case .element:
-      guard dom.namespaceURI(of: node) == .htmlNamespace else { return "Element" }
-      return htmlInterfaceName(of: dom.localName(of: node))
+      switch dom.namespaceURI(of: node) {
+      case .htmlNamespace?: return htmlInterfaceName(of: dom.localName(of: node))
+      case .mathMLNamespace?: return "MathMLElement"
+      case .svgNamespace?: return "SVGElement"
+      default: return "Element"
+      }
     }
   }
 

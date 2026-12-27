@@ -1,0 +1,1 @@
+- SVG and MathML elements' wrappers are SVGElement and MathMLElement, under Element.

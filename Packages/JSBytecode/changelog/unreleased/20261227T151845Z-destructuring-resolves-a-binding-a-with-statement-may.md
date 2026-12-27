@@ -1,0 +1,1 @@
+- Destructuring resolves a binding a with statement may intercept before it reads the value, as ResolveBinding comes first.

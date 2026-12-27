@@ -1,0 +1,1 @@
+- Added TestharnessPage.servedHeaders, the headers wptserve would send with a page, .sub.headers substituted.

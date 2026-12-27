@@ -66,6 +66,10 @@ final class DOMBindings {
   /// links it connected.
   var mayHaveInsertedLinks = false
 
+  /// The HTML, SVG, and MathML elements connected to the document when the bindings last
+  /// looked for nonces to hide.
+  var connectedNonceables: Set<NodeID> = []
+
   private var nodes: [NodeID] = []
   private var handles: [NodeID: Int] = [:]
 
@@ -249,11 +253,13 @@ final class DOMBindings {
   }
 
   /// Called before each page script runs: gives the iframes the parser inserted their
-  /// windows, and brings the window's named elements up to date.
+  /// windows, hides the nonces of the elements it inserted, and brings the window's named
+  /// elements up to date.
   func willRunScript() {
     markParserInsertedScriptsStarted()
     markParserInsertedLinksConnected()
     updateParserInsertedFrames()
+    hideConnectedNonces()
     shared.invokeMethod("refreshNamedElements", withArguments: [])
   }
 

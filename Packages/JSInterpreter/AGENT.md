@@ -155,12 +155,12 @@ JSONTestSuite's `test_parsing`, pinned to its latest commit, is fetched into `Su
 `JSONTestSuiteTests` reads every file as bytes (some are not UTF-8), decodes it as UTF-8 (`JSONTestRun`), and calls `JSON.parse` with it in a fresh runtime: a `y_` file passes if it parses, an `n_` file if it throws a SyntaxError ([its row](https://oncemoreintotheabyss.github.io/browser/spec/javascript/jsontestsuite/)).
 Failures go in `Tests/ExpectedFailures/JSONTestSuite/test_parsing.txt`, one file name per line, under the same ratchet and switches as test262.
 
-WebAssembly has no package yet (J13), so its suites are reported here as skipped, in the JavaScript area.
+WebAssembly has no package yet (milestone J-12), so its suites are reported here as skipped, in the JavaScript area.
 `WebAssemblySpecTests` reports each `.wast` script of the specification's `test/core` (fetched into `Suites/wasm-spec`) under "WebAssembly spec core", a case per top-level `assert_*` command as `WastAssertionCounter` reads them, named by its number.
 `WPTNotRunYetTests` reports each test file of web-platform-tests' `wasm` under "wpt wasm", a case per subtest `WPTSubtestCases` finds.
 
 The same test reports web-platform-tests' `js`, `ecmascript`, and `import-maps` (JavaScript in a browser host) as "wpt js", "wpt ecmascript", and "wpt import-maps", not run yet.
-`import-maps` belongs to JSModules (J10), which has no package yet; its row moves there when it does.
+`import-maps` belongs to the package that loads module scripts in pages (#473); its row moves there with #985.
 Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTNotRunYetTests.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
 
 ## Benchmark

@@ -156,36 +156,37 @@ This file has ✅⚠️❌ statuses, not spec conformance numbers.
 
 ### E: Rendering engine
 
-| Package        | Does                                                                               |     |
-| -------------- | ---------------------------------------------------------------------------------- | --- |
-| Infra          | WHATWG Infra standard, shared by many packages: code points, strings, JSON, base64 | ✅  |
-| WebURL         | WHATWG URL parsing and serialization, IDNA                                         | ✅  |
-| URLPattern     | The URL Pattern standard                                                           | ✅  |
-| TextEncoding   | WHATWG Encoding: decoding and encoding every legacy encoding                       | ✅  |
-| FormEncoding   | `application/x-www-form-urlencoded`, `URLSearchParams`                             | ✅  |
-| HTMLParser     | HTML tokenizer                                                                     | ✅  |
-| DocumentParser | HTML tree builder into the DOM                                                     | ✅  |
-| DocumentLoader | Bytes to document: sniffing, decoding, parsing                                     | ⚠️  |
-| DOM            | Node tree, mutation, events, ranges                                                | ⚠️  |
-| HTMLElements   | Element-specific behavior: links, forms, iframes, and the rest                     | ⚠️  |
-| CSSParser      | CSS Syntax: tokenizer, rules, declarations, values                                 | ⚠️  |
-| Selectors      | Selector parsing, matching, specificity                                            | ⚠️  |
-| Style          | Cascade, inheritance, computed values, custom properties, media queries            | ⚠️  |
-| StyleOutput    | Contract: computed style and the styled tree                                       | ✅  |
-| Layout         | Box tree, then block, inline, flex, grid, table, positioned, floats                | ⚠️  |
-| Typesetting    | Text: font matching, shaping on CoreText, bidi, line breaking                      | ⚠️  |
-| Paint          | Display list from the layout tree: painting order, stacking contexts               | ⚠️  |
-| DisplayList    | Contract: drawing commands as plain data                                           | ✅  |
-| Raster         | Display list to pixels on CoreGraphics (Metal later)                               | ⚠️  |
-| Images         | Image sniffing and decoding through ImageIO                                        | ⚠️  |
-| EventLoop      | HTML event loop, task queues, microtasks, timers                                   | ⚠️  |
-| PageScripts    | Which `script` elements run, when, and in which realm                              | ⚠️  |
-| Compositor     | Layers, scrolling, animations, hit testing                                         | ❌  |
-| SVG            | SVG parsing and rendering                                                          | ❌  |
-| Accessibility  | Accessibility tree exposed through SwiftUI accessibility                           | ❌  |
-| Media          | `<audio>` and `<video>` on AVFoundation                                            | ❌  |
-| Canvas         | 2D canvas on CoreGraphics (WebGL and WebGPU later)                                 | ❌  |
-| MathML         | MathML Core layout and rendering                                                   | ❌  |
+| Package          | Does                                                                                  |     |
+| ---------------- | ------------------------------------------------------------------------------------- | --- |
+| Infra            | WHATWG Infra standard, shared by many packages: code points, strings, JSON, base64    | ✅  |
+| WebURL           | WHATWG URL parsing and serialization, IDNA                                            | ✅  |
+| URLPattern       | The URL Pattern standard                                                              | ✅  |
+| TextEncoding     | WHATWG Encoding: decoding and encoding every legacy encoding                          | ✅  |
+| FormEncoding     | `application/x-www-form-urlencoded`, `URLSearchParams`                                | ✅  |
+| HTMLParser       | HTML tokenizer                                                                        | ✅  |
+| DocumentParser   | HTML tree builder into the DOM                                                        | ✅  |
+| DocumentDecoding | Bytes and `Content-Type` to document: MIME type, encoding sniffing, decoding, parsing | ❌  |
+| DocumentLoader   | Loading a document: fetching it, its origin and parent; DocumentDecoding makes it     | ⚠️  |
+| DOM              | Node tree, mutation, events, ranges                                                   | ⚠️  |
+| HTMLElements     | Element-specific behavior: links, forms, iframes, and the rest                        | ⚠️  |
+| CSSParser        | CSS Syntax: tokenizer, rules, declarations, values                                    | ⚠️  |
+| Selectors        | Selector parsing, matching, specificity                                               | ⚠️  |
+| Style            | Cascade, inheritance, computed values, custom properties, media queries               | ⚠️  |
+| StyleOutput      | Contract: computed style and the styled tree                                          | ✅  |
+| Layout           | Box tree, then block, inline, flex, grid, table, positioned, floats                   | ⚠️  |
+| Typesetting      | Text: font matching, shaping on CoreText, bidi, line breaking                         | ⚠️  |
+| Paint            | Display list from the layout tree: painting order, stacking contexts                  | ⚠️  |
+| DisplayList      | Contract: drawing commands as plain data                                              | ✅  |
+| Raster           | Display list to pixels on CoreGraphics (Metal later)                                  | ⚠️  |
+| Images           | Image sniffing and decoding through ImageIO                                           | ⚠️  |
+| EventLoop        | HTML event loop, task queues, microtasks, timers                                      | ⚠️  |
+| PageScripts      | Which `script` elements run, when, and in which realm                                 | ⚠️  |
+| Compositor       | Layers, scrolling, animations, hit testing                                            | ❌  |
+| SVG              | SVG parsing and rendering                                                             | ❌  |
+| Accessibility    | Accessibility tree exposed through SwiftUI accessibility                              | ❌  |
+| Media            | `<audio>` and `<video>` on AVFoundation                                               | ❌  |
+| Canvas           | 2D canvas on CoreGraphics (WebGL and WebGPU later)                                    | ❌  |
+| MathML           | MathML Core layout and rendering                                                      | ❌  |
 
 | #    | Milestone                                              | Demo                                           |     |
 | ---- | ------------------------------------------------------ | ---------------------------------------------- | --- |
@@ -313,7 +314,7 @@ Contracts first:
   EngineInterface, StyleOutput, DisplayList, ScriptEngineInterface
 
 Pipeline, bytes to pixels:
-  Fetch ─> DocumentLoader ─> HTMLParser ─> DocumentParser ─> DOM
+  Fetch ─> DocumentLoader ─> DocumentDecoding ─> HTMLParser ─> DocumentParser ─> DOM
   CSSParser ─> Selectors ─> Style ─> Layout (+ Typesetting) ─> Paint ─> Raster
 
 Script:
@@ -408,7 +409,7 @@ Each would be its own package, so any of them can be picked up independently, an
 | Page archiving                     | Saving a page as a single self-contained file                        | Fetch, DocumentLoader                     |
 | Translation                        | Translating a page in place                                          | Apple's Translation framework             |
 | Text to speech                     | Reading a page or reader-mode article aloud                          | Reader mode, AVFoundation                 |
-| JSON, XML, and plain-text viewers  | Readable rendering of non-HTML responses                             | DocumentLoader                            |
+| JSON, XML, and plain-text viewers  | Readable rendering of non-HTML responses                             | DocumentDecoding                          |
 
 ### Optional features, built in or as extensions
 

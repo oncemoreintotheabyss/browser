@@ -21,7 +21,7 @@ extension Test262 {
   /// in a release build.
   static let slowDirectories = [
     "built-ins/RegExp/CharacterClassEscapes",
-    "built-ins/RegExp/property-escapes",
+    "built-ins/RegExp/property-escapes/generated",
   ]
 
   /// Whether `directory` is in the selection.

@@ -29,7 +29,7 @@ extension JSRuntime {
     let cache = state.cacheBase + state.next - 1
     let lexicals = realms[state.realm].lexicals
     let global = realms[state.realm].globalObject
-    if let cached = caches[cache] {
+    if let cached = caches[cache]?.property {
       if let value = heap.cachedValue(of: lexicals, cached) {
         if value.isEmpty { throw uninitialized(name, state) }
         return value
@@ -40,11 +40,11 @@ extension JSRuntime {
     if let lexical = heap.getOwnProperty(lexicals, key) {
       let value = lexical.value ?? .undefined
       if value.isEmpty { throw uninitialized(name, state) }
-      caches[cache] = heap.cacheableProperty(lexicals, key)
+      caches[cache] = heap.cacheableProperty(lexicals, key).map(InlineCache.property)
       return value
     }
     if try hasProperty(global, key) {
-      caches[cache] = heap.cacheableProperty(global, key)
+      caches[cache] = heap.cacheableProperty(global, key).map(InlineCache.property)
       return try get(global, key, receiver: .object(global))
     }
     if orUndefined { return .undefined }
@@ -64,7 +64,7 @@ extension JSRuntime {
     let cache = state.cacheBase + state.next - 1
     let lexicals = realms[state.realm].lexicals
     let global = realms[state.realm].globalObject
-    if let cached = caches[cache], cached.isWritable {
+    if let cached = caches[cache]?.property, cached.isWritable {
       if let current = heap.cachedValue(of: lexicals, cached), !current.isEmpty {
         _ = heap.setCachedValue(value, of: lexicals, cached)
         return
@@ -78,14 +78,14 @@ extension JSRuntime {
         throw makeError(.typeError, "Assignment to constant variable '\(nameText(name, state))'")
       }
       _ = try? heap.set(lexicals, key, value)
-      caches[cache] = heap.cacheableProperty(lexicals, key)
+      caches[cache] = heap.cacheableProperty(lexicals, key).map(InlineCache.property)
       return
     }
     if state.isStrict, try !hasProperty(global, key) {
       throw makeError(.referenceError, "\(nameText(name, state)) is not defined")
     }
     try putValue(.object(global), key, value, isStrict: state.isStrict)
-    caches[cache] = heap.cacheableProperty(global, key)
+    caches[cache] = heap.cacheableProperty(global, key).map(InlineCache.property)
   }
 
   mutating func initializeGlobalLexical(

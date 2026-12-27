@@ -16,7 +16,7 @@ public struct JSRuntime: ~Copyable {
   var codes: [LoadedCode] = []
   /// One inline cache per instruction of every loaded code, from each
   /// code's `cacheBase`.
-  var caches: [CachedProperty?] = []
+  var caches: [InlineCache?] = []
   var hostFunctions: [HostFunction] = []
   /// The frames of the running calls, innermost last.
   var frames: [Frame] = []

@@ -1,0 +1,1 @@
+- Function.prototype.toString names a built-in with its [[InitialName]], as in function Array() { [native code] }.

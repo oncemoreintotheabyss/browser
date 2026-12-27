@@ -1,0 +1,1 @@
+- A strict assignment to a name no binding declares throws a ReferenceError if the name was unresolvable before the right-hand side ran, with the new hasGlobalBinding instruction.

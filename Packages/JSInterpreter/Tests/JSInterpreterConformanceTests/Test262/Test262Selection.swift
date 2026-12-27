@@ -20,8 +20,7 @@ extension Test262 {
   /// debug build. JSRegExp runs the generated property escape tests itself,
   /// in a release build.
   static let slowDirectories = [
-    "built-ins/RegExp/CharacterClassEscapes",
-    "built-ins/RegExp/property-escapes/generated",
+    "built-ins/RegExp/property-escapes/generated"
   ]
 
   /// Directories JSRegExp's `test262 generated RegExp` row reports: a full

@@ -1,0 +1,3 @@
+(harness)
+`eval` is allowed but reported by a report-only policy without `trusted-types-eval`.
+`new Function` is allowed but reported by a report-only policy without `trusted-types-eval`.

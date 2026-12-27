@@ -1,0 +1,5 @@
+(harness)
+Direct `eval` is allowed but reported by both checks.
+Indirect `eval` is allowed but reported by both checks.
+`new Function` is allowed but reported by both checks.
+`setTimeout` is allowed but reported by both checks.

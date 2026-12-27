@@ -1,0 +1,2 @@
+Dedicated worker delivers its own CSP
+Shared worker delivers its own CSP

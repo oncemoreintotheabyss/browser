@@ -1,0 +1,3 @@
+(harness)
+Document-written script executes.
+Nonces leak via CSS side-channels.

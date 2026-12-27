@@ -1,0 +1,2 @@
+Module script injected via `appendChild` is allowed with `strict-dynamic`, even if it carries an incorrect nonce.
+Module script injected via `appendChild` is allowed with `strict-dynamic`.

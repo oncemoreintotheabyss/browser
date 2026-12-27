@@ -1,0 +1,3 @@
+Dedicated worker is allowed via 'strict-dynamic'
+Service worker is allowed via 'strict-dynamic'
+Shared worker is allowed via 'strict-dynamic'

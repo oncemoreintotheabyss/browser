@@ -1,0 +1,4 @@
+(harness)
+A `modulepreload` for a different URL does not allow a parser-inserted external module script with `strict-dynamic`.
+Parser-inserted external module script that is also `modulepreload`ed is not allowed with `strict-dynamic`.
+Parser-inserted external module script with only a `<link rel=preload as=script>` is not allowed with `strict-dynamic`.

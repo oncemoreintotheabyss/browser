@@ -1,0 +1,8 @@
+Parser-inserted async script via `document.write` with a correct nonce is allowed with `strict-dynamic`.
+Parser-inserted async script via `document.writeln` with a correct nonce is allowed with `strict-dynamic`.
+Parser-inserted deferred async script via `document.write` with a correct nonce is allowed with `strict-dynamic`.
+Parser-inserted deferred async script via `document.writeln` with a correct nonce is allowed with `strict-dynamic`.
+Parser-inserted deferred script via `document.write` with a correct nonce is allowed with `strict-dynamic`.
+Parser-inserted deferred script via `document.writeln` with a correct nonce is allowed with `strict-dynamic`.
+Parser-inserted script via `document.write` with a correct nonce is allowed with `strict-dynamic`.
+Parser-inserted script via `document.writeln` with a correct nonce is allowed with `strict-dynamic`.

@@ -1,0 +1,3 @@
+(harness)
+Test that securitypolicyviolation event is fired
+Unsafe eval ran in Function() constructor.

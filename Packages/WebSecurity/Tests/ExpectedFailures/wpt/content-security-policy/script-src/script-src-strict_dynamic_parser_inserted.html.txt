@@ -1,0 +1,11 @@
+(harness)
+Parser-inserted async script via `document.write` without a correct nonce is not allowed with `strict-dynamic`.
+Parser-inserted async script via `document.writeln` without a correct nonce is not allowed with `strict-dynamic`.
+Parser-inserted deferred async script via `document.write` without a correct nonce is not allowed with `strict-dynamic`.
+Parser-inserted deferred async script via `document.writeln` without a correct nonce is not allowed with `strict-dynamic`.
+Parser-inserted deferred script via `document.write` without a correct nonce is not allowed with `strict-dynamic`.
+Parser-inserted deferred script via `document.writeln` without a correct nonce is not allowed with `strict-dynamic`.
+Parser-inserted script via `document.write` without a correct nonce is not allowed with `strict-dynamic`.
+Parser-inserted script via `document.writeln` without a correct nonce is not allowed with `strict-dynamic`.
+Script injected via `innerHTML` is not allowed with `strict-dynamic`.
+Script injected via `insertAdjacentHTML` is not allowed with `strict-dynamic`.

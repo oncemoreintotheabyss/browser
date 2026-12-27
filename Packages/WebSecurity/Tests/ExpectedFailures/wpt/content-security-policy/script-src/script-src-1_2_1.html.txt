@@ -1,0 +1,2 @@
+(harness)
+DOM manipulation inline tests

@@ -1,0 +1,4 @@
+(harness)
+Parser-inserted external module script in markup without a correct nonce is not allowed with `strict-dynamic`.
+Parser-inserted external module script via `document.write` without a correct nonce is not allowed with `strict-dynamic`.
+Parser-inserted external module script via `document.writeln` without a correct nonce is not allowed with `strict-dynamic`.

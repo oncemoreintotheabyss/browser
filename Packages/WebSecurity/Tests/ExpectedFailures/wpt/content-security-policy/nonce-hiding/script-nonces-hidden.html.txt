@@ -1,0 +1,4 @@
+(harness)
+Custom elements expose the correct events.
+Document-written script executes.
+Nonces don't leak via CSS side-channels.

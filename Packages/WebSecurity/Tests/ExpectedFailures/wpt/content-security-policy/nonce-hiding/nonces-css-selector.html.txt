@@ -1,0 +1,9 @@
+Nonce on BODY tag don't leak via CSS side-channels.
+Nonce on DIV tag don't leak via CSS side-channels.
+Nonce on SCRIPT tag don't leak via CSS side-channels.
+Nonce on g tag don't leak via CSS side-channels.
+Nonce on math tag don't leak via CSS side-channels.
+Nonce on mrow tag don't leak via CSS side-channels.
+Nonce on mtext tag don't leak via CSS side-channels.
+Nonce on script tag don't leak via CSS side-channels.
+Nonce on svg tag don't leak via CSS side-channels.

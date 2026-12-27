@@ -1,0 +1,1 @@
+Direct `eval` is allowed when every policy allows it.

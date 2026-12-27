@@ -1,0 +1,3 @@
+(harness)
+Only matching content runs even with NFC normalization.
+Should fire securitypolicyviolation

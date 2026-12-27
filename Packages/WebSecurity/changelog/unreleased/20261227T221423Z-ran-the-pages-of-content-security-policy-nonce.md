@@ -1,0 +1,1 @@
+- Ran the pages of content-security-policy/nonce-hiding/, script-src/, and script-src-attr-elem/ with each script checked against the page's Content Security Policy.

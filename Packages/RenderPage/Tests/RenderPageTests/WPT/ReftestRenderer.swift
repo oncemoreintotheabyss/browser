@@ -3,7 +3,8 @@ import Foundation
 import Raster
 import RenderPage
 
-/// Renders the pages of reference tests, each reference once. Stylesheets and images are read
+/// Renders the pages of reference tests, each reference once, with their images and in their
+/// document's mode, as `render-page --html` renders a page. Stylesheets and images are read
 /// only from the folders the package fetched: the shared suite cache may hold others because
 /// another package fetched them, and a ratchet must give the same result on every machine.
 struct ReftestRenderer {
@@ -40,8 +41,8 @@ struct ReftestRenderer {
 
   private mutating func render(_ file: URL) async -> Bitmap? {
     if let known = rendered[file] { return known }
-    guard let tree = try? await pipeline.styledTree(ofHTMLFile: file),
-      let bitmap = await Self.onDeepStack({ [pipeline] in try? pipeline.bitmap(of: tree) })
+    guard let page = try? await pipeline.styledPage(ofHTMLFile: file),
+      let bitmap = await Self.onDeepStack({ [pipeline] in try? pipeline.bitmap(of: page) })
     else { return nil }
     rendered[file] = bitmap
     return bitmap

@@ -46,11 +46,16 @@ extension JSRuntime {
     }
     // Compiled without its name, which a function expression would bind
     // in its own scope; the name is set afterwards, as SetFunctionName does.
-    let code: CodeBlock
+    var code: CodeBlock
     do {
       code = try Self.compile("(\(prefix) (\(parameters)\n) {\(bodyText)})")
     } catch {
       throw makeError(.syntaxError, "\(error)")
+    }
+    // Its [[SourceText]] is the text with the name, which was not compiled.
+    let sourceText = Array("\(prefix) anonymous(\(parameters)\n) {\(bodyText)}".utf16)
+    if !code.functions.isEmpty {
+      code.functions[0].sourceText = SourceText(source: sourceText, range: 0..<sourceText.count)
     }
     let function = try runNested(code, realm: currentRealmIndex)
     guard let object = function.object else { return function }

@@ -1,4 +1,2 @@
-runtime.js sloppy
-runtime.js strict
 yield-star-throw-htmldda.js sloppy
 yield-star-throw-htmldda.js strict

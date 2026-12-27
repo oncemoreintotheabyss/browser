@@ -1,2 +1,0 @@
-toString.js sloppy
-toString.js strict

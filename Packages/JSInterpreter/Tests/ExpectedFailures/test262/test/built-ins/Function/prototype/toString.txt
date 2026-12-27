@@ -1,2 +1,0 @@
-method-computed-property-name.js sloppy
-method-computed-property-name.js strict

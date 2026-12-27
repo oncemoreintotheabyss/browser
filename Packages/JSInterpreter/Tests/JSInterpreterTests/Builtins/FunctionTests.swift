@@ -57,4 +57,22 @@ import Testing
   func builtinToString(_ source: String, _ expected: String) {
     #expect(evaluate(source) == expected)
   }
+
+  /// A script's function gives its [[SourceText]].
+  @Test(arguments: [
+    ("String(function f(a, b) { return a; })", "function f(a, b) { return a; }"),
+    ("String(async (x) => x)", "async (x) => x"),
+    ("String({ get 'c d'() { return 1; } }.__lookupGetter__('c d'))", "get 'c d'() { return 1; }"),
+    ("var k = 'm'; String({ [k]() {} }[k])", "[k]() {}"),
+    ("String(class A { static m() {} }.m)", "m() {}"),
+    ("String(class A { constructor() {} })", "class A { constructor() {} }"),
+    ("String((class {}))", "class {}"),
+    ("var s = 'é 😀'; String(function g() {})", "function g() {}"),
+    ("String(function 𝒻() {})", "function 𝒻() {}"),
+    ("String(Function('a', 'b', 'return a'))", "function anonymous(a,b\n) {\nreturn a\n}"),
+    ("String(Function())", "function anonymous(\n) {\n\n}"),
+  ])
+  func sourceText(_ source: String, _ expected: String) {
+    #expect(evaluate(source) == expected)
+  }
 }

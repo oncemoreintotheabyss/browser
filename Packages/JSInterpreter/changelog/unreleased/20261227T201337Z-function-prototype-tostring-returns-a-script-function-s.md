@@ -1,0 +1,1 @@
+- Function.prototype.toString returns a script function's source text, and a dynamic function's synthesized text.

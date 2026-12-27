@@ -298,14 +298,14 @@ This file has ✅⚠️❌ statuses, not spec conformance numbers.
 | VisualDiff        | Renders a page in WebKitEngine and SwiftEngine, diffs the images            | ❌  |
 | DevTools          | Inspector, console, network panel                                           | ❌  |
 
-| #   | Milestone                          | Demo                                                                                                                       |     |
-| --- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | --- |
-| T-1 | Conformance site, whole suites     | Every spec's row counts its whole upstream suite and drills down to each test by name, with its status and reason          | ⚠️  |
-| T-2 | Spec standing                      | Each row and test shows its standing (standard, draft, proposal, tentative) and our support decision                       | ⚠️  |
-| T-3 | Trustworthy CI                     | A green pull request means green: local-ci and the backstop catch every break, with no flaky tests and no compiler warnings | ⚠️  |
-| T-4 | Every testharness page runs        | WPTTestharness and WPTSubtests run or count every testharness page, `.sub.` and `.xhtml` included, on either engine         | ⚠️  |
-| T-5 | VisualDiff                         | A page renders in WebKitEngine and SwiftEngine side by side, with the pixel diff                                           | ❌  |
-| T-6 | DevTools                           | An inspector, console, and network panel on a live page                                                                    | ❌  |
+| #   | Milestone                      | Demo                                                                                                                        |     |
+| --- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------- | --- |
+| T-1 | Conformance site, whole suites | Every spec's row counts its whole upstream suite and drills down to each test by name, with its status and reason           | ⚠️  |
+| T-2 | Spec standing                  | Each row and test shows its standing (standard, draft, proposal, tentative) and our support decision                        | ⚠️  |
+| T-3 | Trustworthy CI                 | A green pull request means green: local-ci and the backstop catch every break, with no flaky tests and no compiler warnings | ⚠️  |
+| T-4 | Every testharness page runs    | WPTTestharness and WPTSubtests run or count every testharness page, `.sub.` and `.xhtml` included, on either engine         | ⚠️  |
+| T-5 | VisualDiff                     | A page renders in WebKitEngine and SwiftEngine side by side, with the pixel diff                                            | ❌  |
+| T-6 | DevTools                       | An inspector, console, and network panel on a live page                                                                     | ❌  |
 
 ## Dependency shape
 
@@ -478,11 +478,3 @@ Use these only where they are not the thing being built. An XML parser for feeds
 - **CI is the only reviewer.** With auto-merge, anything the checks do not cover is unchecked. Conformance ratchets and contract changes limited to their own PRs carry the weight a human reviewer would.
 - **Contributor drift.** Many contributors means many small design decisions made in isolation. Contracts, fixtures, and conformance suites are the guard rails. Each package's `AGENT.md` and `decisions/` state its scope and choices.
 - **Naming.** The browser, the rendering engine, and the JavaScript engine are all unnamed.
-
-## Order from here
-
-1. **Our JavaScript engine behind the seam (J-8):** the embedding API and generated bindings, so WPT pages run on our engine as well as JavaScriptCore.
-2. **Real pages render (E-7, E-11, E-10):** inline layout, images, backgrounds, then Acid1 and flexbox, measured by reftests and a fixed set of real sites.
-3. **Conformance where it is lowest:** CSS properties Style does not know yet, `Intl`, workers… which unlock much of WPT.
-4. **A daily-driver app (A-4, A-5, A-7)** on WebKitEngine, in parallel, so the browser is usable while the engines mature.
-5. **Later:** Metal compositor and smooth scrolling (E-14), performance, multiple processes, the iOS target (A-3).

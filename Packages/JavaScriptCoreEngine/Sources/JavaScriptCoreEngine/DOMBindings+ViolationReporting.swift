@@ -6,9 +6,17 @@ import ScriptEngineInterface
 /// The bindings are their host's `violationReporting` once installed.
 extension DOMBindings: SecurityPolicyViolationReporting {
   /// Fires a `securitypolicyviolation` event at the document for each of `violations`, in a
-  /// task, or at once in a realm with no timers.
+  /// task, or at once in a realm with no timers. Nothing reads the tree before the task, so
+  /// the page may report while the parser holds it.
   func report(_ violations: [SecurityPolicyViolation]) {
-    shared.invokeMethod("reportViolations", withArguments: [Self.violationObjects(violations)])
+    guard !violations.isEmpty, let fire = shared.forProperty("fireViolations") else { return }
+    let arguments: [Any] = [Self.violationObjects(violations)]
+    guard let timers = host.timers else {
+      return callFromHost(fire, withArguments: arguments)
+    }
+    _ = timers.startTimer(timeout: 0, isRepeating: false) { [weak self] in
+      self?.callFromHost(fire, withArguments: arguments)
+    }
   }
 
   /// `violations` as the objects `bindings.reportViolations` and `bindings.fireViolations`

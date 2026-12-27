@@ -1,0 +1,1 @@
+- Fired the violations the page reports in a task without reading the document first, so the page may report while it parses.

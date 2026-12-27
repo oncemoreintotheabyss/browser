@@ -1,0 +1,1 @@
+- Shrinking an array's length cuts its dense elements at once when no sparse element is past the new length.

@@ -4,7 +4,8 @@ import PageScripts
 import ScriptEngineInterface
 
 /// The run's Content Security Policy checks of a document's `script` elements, through the
-/// caller's `ScriptPolicyChecking`; without one, every script runs.
+/// caller's `ScriptPolicyChecking`, each check's violations reported to the document's
+/// host, whose engine fires them at the document; without one, every script runs.
 ///
 /// https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
 @MainActor
@@ -13,31 +14,36 @@ struct PageScriptPolicy {
 
   /// Whether the inline script `element`, whose text is `text`, may run.
   func allowsInline(
-    _ element: NodeID, text: String, isParserInserted: Bool, in tree: DOMTree
+    _ element: NodeID, text: String, isParserInserted: Bool, in tree: DOMTree,
+    reportingTo host: DocumentHost?
   ) -> Bool {
     guard let checking else { return true }
-    return !checking.inlineScript(
-      element, text: text, isParserInserted: isParserInserted, in: tree
-    ).isBlocked
+    let check = checking.inlineScript(
+      element, text: text, isParserInserted: isParserInserted, in: tree)
+    return Self.allows(check, reportingTo: host)
   }
 
-  /// Whether the external script `element` may be fetched, from `url`, by `client`.
+  /// Whether the external script `element` may be fetched, from `url`. A script a script
+  /// inserted names its host's document as the request's client; the parser's names none,
+  /// as the host does not hold the tree while it is parsed.
   func allowsRequest(
-    for element: NodeID, url: String, isParserInserted: Bool, client: ResourceClient?,
-    in tree: DOMTree
+    for element: NodeID, url: String, isParserInserted: Bool, in tree: DOMTree,
+    reportingTo host: DocumentHost?
   ) -> Bool {
     guard let checking else { return true }
+    let client = isParserInserted ? nil : host?.resourceClient
     let request = ScriptRequest(element, url: url, in: tree, client: client)
-    return !checking.scriptRequest(
-      request.resourceRequest, element: element, isParserInserted: isParserInserted, in: tree
-    ).isBlocked
+    let check = checking.scriptRequest(
+      request.resourceRequest, element: element, isParserInserted: isParserInserted, in: tree)
+    return Self.allows(check, reportingTo: host)
   }
 
   /// Whether the parser's `script` element `element` may run: an inline one by its text is
   /// asked by the runner, an external one here, by its `src` resolved against its document's
-  /// URL as the page's scripts are read. The request names no client: the host does not
-  /// hold the tree while it is parsed.
-  func allowsParserScript(_ element: NodeID, in tree: DOMTree) -> Bool {
+  /// URL as the page's scripts are read.
+  func allowsParserScript(
+    _ element: NodeID, in tree: DOMTree, reportingTo host: DocumentHost?
+  ) -> Bool {
     guard checking != nil, case .external(let source) = InsertedScript(element, in: tree)
     else { return true }
     let documentURL = URL(string: tree.url(of: tree.nodeDocument(of: element)))
@@ -45,6 +51,11 @@ struct PageScriptPolicy {
       return true
     }
     return allowsRequest(
-      for: element, url: url, isParserInserted: true, client: nil, in: tree)
+      for: element, url: url, isParserInserted: true, in: tree, reportingTo: host)
+  }
+
+  private static func allows(_ check: ScriptPolicyCheck, reportingTo host: DocumentHost?) -> Bool {
+    if !check.violations.isEmpty { host?.violationReporting?.report(check.violations) }
+    return !check.isBlocked
   }
 }

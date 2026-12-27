@@ -34,14 +34,24 @@ final class MarkerScriptPolicy: ScriptPolicyChecking {
   ) -> ScriptPolicyCheck {
     let isBlocked = text.hasPrefix("/* block */")
     if isBlocked { blockedInline.append((text, isParserInserted)) }
-    return ScriptPolicyCheck(isBlocked: isBlocked)
+    return Self.check(isBlocked: isBlocked, blockedURI: "inline")
   }
 
   func scriptRequest(
     _ request: ResourceRequest, element: NodeID, isParserInserted: Bool, in tree: DOMTree
   ) -> ScriptPolicyCheck {
     requests.append((request.url, isParserInserted))
-    return ScriptPolicyCheck(isBlocked: request.url.hasSuffix("/blocked-script.js"))
+    let isBlocked = request.url.hasSuffix("/blocked-script.js")
+    return Self.check(isBlocked: isBlocked, blockedURI: request.url)
+  }
+
+  /// A blocked script's check carries one violation of `script-src`.
+  private static func check(isBlocked: Bool, blockedURI: String) -> ScriptPolicyCheck {
+    guard isBlocked else { return ScriptPolicyCheck(isBlocked: false) }
+    let violation = SecurityPolicyViolation(
+      effectiveDirective: "script-src-elem", blockedURI: blockedURI,
+      originalPolicy: "script-src 'self'", isReportOnly: false)
+    return ScriptPolicyCheck(isBlocked: true, violations: [violation])
   }
 }
 
@@ -62,7 +72,7 @@ final class MarkerScriptPolicy: ScriptPolicyChecking {
 
     #expect(results.harnessStatus == .completed)
     #expect(
-      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 3),
+      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 4),
       "\(results.caseResults)")
   }
 
@@ -74,7 +84,7 @@ final class MarkerScriptPolicy: ScriptPolicyChecking {
       fetcher: fetcher)
 
     #expect(
-      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 3),
+      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 4),
       "\(results.caseResults)")
     #expect(!fetcher.requests.contains { $0.url.hasSuffix("/blocked-script.js") })
   }

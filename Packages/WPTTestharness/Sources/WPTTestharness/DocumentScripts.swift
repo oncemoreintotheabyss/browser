@@ -34,7 +34,7 @@ struct DocumentScripts: ScriptElementHandling {
 
   mutating func runScript(_ script: NodeID, startLine: Int?, in tree: inout DocumentTree) {
     prepare(tree.dom.nodeDocument(of: script), in: &tree)
-    guard policy.allowsParserScript(script, in: tree.dom) else { return }
+    guard policy.allowsParserScript(script, in: tree.dom, reportingTo: host) else { return }
     runner.runScript(script, startLine: startLine, in: &tree)
   }
 

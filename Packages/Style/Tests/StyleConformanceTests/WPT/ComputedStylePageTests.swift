@@ -156,7 +156,8 @@ struct ComputedStylePageTests {
     let page = TestharnessPage(path: path, root: ConformanceRatchet.suite)
     let results = try page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
-      computedStyle: PageComputedStyle(), styleDeclarations: PageStyleDeclarations())
+      computedStyle: PageComputedStyle(), styleDeclarations: PageStyleDeclarations(),
+      windowGeometry: PageWindowGeometry())
     let counted = try WPTSubtestCounter().count(
       WPTTestFile(
         path: path, suiteFolder: ConformanceRatchet.suite,

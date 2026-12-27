@@ -1,0 +1,1 @@
+- ComputedStylePageTests gives its pages an 800 by 600 window, so viewport-units-css2-001.html's expected values are no longer NaN.

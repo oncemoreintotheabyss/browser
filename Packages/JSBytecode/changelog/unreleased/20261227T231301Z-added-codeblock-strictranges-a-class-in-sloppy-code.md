@@ -1,0 +1,1 @@
+- Added CodeBlock.strictRanges: a class in sloppy code compiles as strict, its instructions listed as strict.

@@ -1,0 +1,1 @@
+- Fixed a class's heritage and computed keys in sloppy code to run as strict mode code.

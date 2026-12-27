@@ -1,0 +1,1 @@
+- A delete in eval code of a variable that eval code declared in a function goes on outward once the variable is gone, instead of giving false.

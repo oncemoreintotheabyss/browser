@@ -1,0 +1,31 @@
+script "" [usesThis] length 0 parameters 0 registers 5
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 evalVariables(r4, r2, 0, 2)
+  3 declareEvalVariable(r4, n0)
+  4 createClosure(r3, f0, r2)
+  5 createClosure(r3, f1, r2)
+  6 return(r3)
+  n0 = added
+  indirect eval
+  f0:
+    normal "" [constructor] length 0 parameters 0 registers 7
+      0 loadClosureEnvironment(r2)
+      1 loadUndefined(r5)
+      2 getSlot(r6, r2, 0, 2)
+      3 resolveWithBinding(r5, r6, n0)
+      4 jumpIfUndefined(r5, @7)
+      5 deleteProperty(r4, r5, n0)
+      6 jump(@8)
+      7 deleteGlobal(r4, n0)
+      8 return(r4)
+      9 loadUndefined(r3)
+      10 return(r3)
+      n0 = added
+  f1:
+    normal "" [constructor] length 0 parameters 0 registers 5
+      0 nop
+      1 loadBoolean(r4, false)
+      2 return(r4)
+      3 loadUndefined(r3)
+      4 return(r3)

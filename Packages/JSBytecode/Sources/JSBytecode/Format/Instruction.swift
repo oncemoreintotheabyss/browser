@@ -146,6 +146,8 @@ public enum Instruction: Hashable, Sendable {
   case getGlobal(Register, NameIndex)
   /// The same, but undefined for an unresolvable name: `typeof name`.
   case getGlobalOrUndefined(Register, NameIndex)
+  /// HasBinding of the global environment, before a strict assignment's value: destination, name.
+  case hasGlobalBinding(Register, NameIndex)
   /// PutValue to a name no scope declares.
   case setGlobal(NameIndex, Register)
   /// InitializeBinding of a script's `let`, `const`, or `class`.

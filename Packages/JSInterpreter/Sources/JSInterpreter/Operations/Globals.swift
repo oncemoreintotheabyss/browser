@@ -88,6 +88,17 @@ extension JSRuntime {
     caches[cache] = heap.cacheableProperty(global, key).map(InlineCache.property)
   }
 
+  /// HasBinding of the global environment: the declarative record's
+  /// binding, or a property of the global object.
+  ///
+  /// ECMA-262 section 9.1.1.4.1: <https://tc39.es/ecma262/#sec-global-environment-records-hasbinding-n>
+  mutating func hasGlobalBinding(_ key: PropertyKey, _ state: ExecutionState) throws(JSThrow)
+    -> Bool
+  {
+    if heap.getOwnProperty(realms[state.realm].lexicals, key) != nil { return true }
+    return try hasProperty(realms[state.realm].globalObject, key)
+  }
+
   mutating func initializeGlobalLexical(
     _ key: PropertyKey, _ value: JSValue, _ state: ExecutionState
   ) {

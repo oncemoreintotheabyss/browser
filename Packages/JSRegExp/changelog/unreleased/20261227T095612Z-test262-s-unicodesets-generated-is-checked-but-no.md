@@ -1,0 +1,1 @@
+- test262's `unicodeSets/generated` is checked but no longer reported here, since JSInterpreter's row counts it.

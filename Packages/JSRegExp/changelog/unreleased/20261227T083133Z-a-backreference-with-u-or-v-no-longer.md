@@ -1,0 +1,1 @@
+- A backreference with `u` or `v` no longer matches half of a surrogate pair.

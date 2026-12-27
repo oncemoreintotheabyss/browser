@@ -1,0 +1,3 @@
+%AsyncFromSyncIteratorPrototype%.next decisions/built-ins-no-script-can-reach-are-not-checked.md
+%AsyncFromSyncIteratorPrototype%.return decisions/built-ins-no-script-can-reach-are-not-checked.md
+%AsyncFromSyncIteratorPrototype%.throw decisions/built-ins-no-script-can-reach-are-not-checked.md

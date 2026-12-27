@@ -1,3 +1,4 @@
+import DocumentParser
 import ScriptEngineInterface
 import Testing
 
@@ -28,5 +29,21 @@ import Testing
         "true script-src-elem script-src-elem http://a.test/x.js  script-src 'self' report",
       ]
     )
+  }
+
+  /// The page reports a parser script's violations while it parses, when the parser holds the
+  /// tree and the host an empty one: nothing is read from the tree until the task runs.
+  @Test func thePageMayReportWhileTheHostHoldsNoTree() throws {
+    let timers = ManualTimers()
+    let page = DocumentPage("bindings.html", timers: timers)
+    var parsed = DocumentTree()
+    swap(&page.host.tree, &parsed)
+
+    page.host.violationReporting?.report(violations)
+    swap(&page.host.tree, &parsed)
+    try page.run("violation-reporting.js")
+    timers.runAll()
+
+    #expect(page.messages.count == 3)
   }
 }

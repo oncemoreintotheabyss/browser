@@ -1,0 +1,1 @@
+- Added coverage checks: Webref reads webref's CSS properties, elements, element attributes, and interfaces exposed on a global, and CoverageCheck holds a package to them through gap lists in Tests/CoverageGaps/ that name an issue or a support decision for each gap.

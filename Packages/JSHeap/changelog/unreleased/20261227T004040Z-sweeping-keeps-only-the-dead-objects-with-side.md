@@ -1,0 +1,1 @@
+- Sweeping keeps only the dead objects with side-table entries to free, instead of copying every dead row.

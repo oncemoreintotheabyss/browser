@@ -1,0 +1,1 @@
+- The specified value of content writes a predefined counter style in lowercase, and leaves out decimal, the default.

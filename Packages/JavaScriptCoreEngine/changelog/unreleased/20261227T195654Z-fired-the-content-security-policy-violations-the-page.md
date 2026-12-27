@@ -1,0 +1,1 @@
+- Fired the Content Security Policy violations the page reports through its host at the document.

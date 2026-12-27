@@ -115,6 +115,7 @@
       }
     }
     state.path = path;
+    const preActivation = activationTarget === null ? null : bindings.legacyPreActivation(activationTarget);
     for (let index = path.length - 1; index > 0 && !state.stopPropagation; index -= 1) {
       state.eventPhase = 1;
       yield* invoke(path[index], event, 1);
@@ -133,7 +134,11 @@
     state.dispatching = false;
     state.stopPropagation = false;
     state.stopImmediatePropagation = false;
-    if (activationTarget !== null && !state.canceled) bindings.runActivationBehavior(activationTarget, event);
+    if (activationTarget !== null && !state.canceled) {
+      bindings.runActivationBehavior(activationTarget, event, preActivation);
+    } else if (activationTarget !== null) {
+      bindings.legacyCanceledActivation(preActivation);
+    }
     return !state.canceled;
   }
   bindings.dispatchSteps = dispatchSteps;

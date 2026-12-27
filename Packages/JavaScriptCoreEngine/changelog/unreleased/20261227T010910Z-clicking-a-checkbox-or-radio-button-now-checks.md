@@ -1,0 +1,1 @@
+- Clicking a checkbox or radio button now checks it, fires input and change, and a canceled click undoes it.

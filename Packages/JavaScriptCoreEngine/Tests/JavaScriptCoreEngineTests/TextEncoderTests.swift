@@ -11,6 +11,7 @@ import Testing
         "utf-8 true 104,195,169,240,159,152,128,239,191,189 0 [object TextEncoder]",
         "2 3 97,195,169,0",
         "TypeError",
+        "0 0",
       ]
     )
   }

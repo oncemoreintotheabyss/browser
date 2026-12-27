@@ -33,6 +33,35 @@
   // A `long` attribute's value.
   const long = (value) => Math.trunc(value);
 
+  const html = "http://www.w3.org/1999/xhtml";
+  const isHTML = (element, localName) =>
+    element !== null && element.localName === localName && element.namespaceURI === html;
+
+  // The HTML body element: the root `html` element's first `body` child.
+  // https://html.spec.whatwg.org/multipage/dom.html#the-body-element-2
+  function bodyElement(root) {
+    if (!isHTML(root, "html")) return null;
+    for (const child of root.children) {
+      if (isHTML(child, "body")) return child;
+    }
+    return null;
+  }
+
+  // The client area of the element that stands for the viewport, the window document's root
+  // (or, in quirks mode, its body element), which `clientWidth` and `clientHeight` read
+  // (Element.js): the viewport's size with no scrollbar to take off, needing no layout. Null
+  // for every other element.
+  // https://drafts.csswg.org/cssom-view/#dom-element-clientwidth
+  bindings.viewportClientSize = function (element) {
+    const document = globalThis.document;
+    if (element.ownerDocument !== document) return null;
+    const root = document.documentElement;
+    const viewportElement = document.compatMode === "BackCompat" ? bodyElement(root) : root;
+    if (element !== viewportElement) return null;
+    const { viewportWidth, viewportHeight } = geometry();
+    return { width: long(viewportWidth), height: long(viewportHeight) };
+  };
+
   // https://drafts.csswg.org/cssom-view/#the-screen-interface
   class Screen {
     constructor() { bindings.illegalConstructor(); }

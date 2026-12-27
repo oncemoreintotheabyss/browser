@@ -1,0 +1,1 @@
+- PageStyleDeclarations, the StyleDeclarationParsing conformer for a page's scripts, is public in a PageStyle library.

@@ -17,6 +17,12 @@ let package = Package(
       name: "Style",
       targets: ["Style"]
     ),
+    // `element.style` and `CSS.supports()` for a page's scripts: Style behind
+    // ScriptEngineInterface's `StyleDeclarationParsing`.
+    .library(
+      name: "PageStyle",
+      targets: ["PageStyle"]
+    ),
   ],
   dependencies: [
     // For the tests: the conformance ratchets.
@@ -35,13 +41,21 @@ let package = Package(
     .package(path: "../WPTSubtests"),
     // For the tests: css/selectors pages run in JavaScriptCore with testharness.js.
     .package(path: "../JavaScriptCoreEngine"),
-    .package(path: "../ScriptEngineInterface"),
     .package(path: "../WPTTestharness"),
+    // For PageStyle: the seam a page's scripts reach style declarations through.
+    .package(path: "../ScriptEngineInterface"),
   ],
   targets: [
     .target(
       name: "Style",
       dependencies: ["CSSParser", "DOM", "Infra", "Selectors", "StyleOutput", "Typesetting"],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    .target(
+      name: "PageStyle",
+      dependencies: ["CSSParser", "ScriptEngineInterface", "Style"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
@@ -64,8 +78,8 @@ let package = Package(
     .testTarget(
       name: "StyleTests",
       dependencies: [
-        "CSSParser", "DocumentParser", "DOM", "Selectors", "Style", "StyleOutput", "StyleTool",
-        "Typesetting",
+        "CSSParser", "DocumentParser", "DOM", "PageStyle", "ScriptEngineInterface", "Selectors",
+        "Style", "StyleOutput", "StyleTool", "Typesetting",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
@@ -76,7 +90,7 @@ let package = Package(
       name: "StyleConformanceTests",
       dependencies: [
         "ConformanceRunner", "CSSParser", "DocumentParser", "DOM", "Infra", "JavaScriptCoreEngine",
-        "ScriptEngineInterface", "Selectors", "Style", "StyleOutput", "WPTSubtests",
+        "PageStyle", "ScriptEngineInterface", "Selectors", "Style", "StyleOutput", "WPTSubtests",
         "WPTTestharness",
       ],
       swiftSettings: [

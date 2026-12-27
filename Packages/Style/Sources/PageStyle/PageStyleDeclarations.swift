@@ -3,8 +3,8 @@ import Foundation
 import ScriptEngineInterface
 import Style
 
-/// `element.style` and `CSS.supports()` for a page run through `WPTTestharness`, answered by
-/// this package's `DeclarationParser`.
+/// `element.style` and `CSS.supports()` for a page's scripts, ScriptEngineInterface's
+/// `StyleDeclarationParsing` answered by Style's `DeclarationParser`.
 ///
 /// Style has no serializer of most specified values, so a declaration's value is kept as it
 /// was written, trimmed, unless it is one math function, a `transform`, or a font property
@@ -13,7 +13,7 @@ import Style
 /// serialization. A longhand set by a shorthand keeps the
 /// shorthand's text, and the block serializes it back as the shorthand while all of its
 /// longhands still have it, so that the `style` attribute keeps what was set.
-final class PageStyleDeclarations: StyleDeclarationParsing {
+public final class PageStyleDeclarations: StyleDeclarationParsing {
   /// The shorthand each longhand and value came from, as parsed so far.
   private var shorthands: [Key: String] = [:]
 
@@ -22,7 +22,9 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
     var value: String
   }
 
-  func declarations(in text: String) -> [StyleDeclaration] {
+  public init() {}
+
+  public func declarations(in text: String) -> [StyleDeclaration] {
     var parser = CSSSyntaxParser(text)
     var result: [StyleDeclaration] = []
     for declaration in parser.parseDeclarationList() {
@@ -41,7 +43,7 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
     return result
   }
 
-  func declarations(setting property: String, to value: String) -> [StyleDeclaration]? {
+  public func declarations(setting property: String, to value: String) -> [StyleDeclaration]? {
     let text = "\(property): \(value)"
     var parser = CSSSyntaxParser(text)
     let parsed = parser.parseDeclarationList()
@@ -52,7 +54,7 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
     return declarations.isEmpty ? nil : declarations
   }
 
-  func longhands(of property: String) -> [String] {
+  public func longhands(of property: String) -> [String] {
     if property.hasPrefix("--") { return [property] }
     var parser = CSSSyntaxParser("\(property): initial")
     let parsed = parser.parseDeclarationList()
@@ -62,7 +64,7 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
     return DeclarationParser.parse(declaration).map(\.property.name)
   }
 
-  func value(of property: String, in declarations: [StyleDeclaration]) -> String {
+  public func value(of property: String, in declarations: [StyleDeclaration]) -> String {
     let longhands = longhands(of: property)
     let found = longhands.compactMap { longhand in
       declarations.first { $0.property == longhand }
@@ -89,7 +91,7 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
     return first.value
   }
 
-  func serialize(_ declarations: [StyleDeclaration]) -> String {
+  public func serialize(_ declarations: [StyleDeclaration]) -> String {
     var written: Set<String> = []
     var items: [String] = []
     for declaration in declarations where !written.contains(declaration.property) {
@@ -139,13 +141,13 @@ final class PageStyleDeclarations: StyleDeclarationParsing {
     return nil
   }
 
-  func supports(property: String, value: String) -> Bool {
+  public func supports(property: String, value: String) -> Bool {
     declarations(setting: property, to: value) != nil
   }
 
   /// `CSS.supports(conditionText)`: the condition as an `@supports` rule's, or, failing
   /// that, inside parentheses, as CSS Conditional 4 allows a bare declaration.
-  func supports(condition: String) -> Bool {
+  public func supports(condition: String) -> Bool {
     Self.ruleApplies(condition) || Self.ruleApplies("(\(condition))")
   }
 

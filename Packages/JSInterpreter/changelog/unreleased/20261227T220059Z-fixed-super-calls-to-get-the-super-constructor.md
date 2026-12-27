@@ -1,0 +1,1 @@
+- Fixed super calls to get the super constructor before evaluating the arguments.

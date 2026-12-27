@@ -19,12 +19,13 @@ script "" [usesThis] length 0 parameters 0 registers 10
     classConstructor "Derived" [strict, constructor, usesThis, derived] length 0 parameters 0 registers 9
       0 nop
       1 checkInitialized(r1, n0)
-      2 superCall(r6, r7, 0)
-      3 loadConstant(r6, c0)
-      4 getSuperBase(r5)
-      5 throwReferenceError(c1)
-      6 loadUndefined(r3)
-      7 return(r3)
+      2 getSuperConstructor(r7)
+      3 superCall(r6, r7, 0)
+      4 loadConstant(r6, c0)
+      5 getSuperBase(r5)
+      6 throwReferenceError(c1)
+      7 loadUndefined(r3)
+      8 return(r3)
       c0 = "key"
       c1 = "Cannot delete a super property"
       n0 = this

@@ -81,8 +81,8 @@ extension FunctionCompiler {
     block.instructions =
       isDerived
       ? [
-        .superCallWithSpread(Register(2), Register(2)), .loadUndefined(Register(2)),
-        .return(Register(2)),
+        .getSuperConstructor(Register(2)), .superCallWithSpread(Register(2), Register(2)),
+        .loadUndefined(Register(2)), .return(Register(2)),
       ]
       : [.initializeFields, .loadUndefined(Register(2)), .return(Register(2))]
     code.functions.append(block)

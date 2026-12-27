@@ -48,4 +48,28 @@ import Testing
   func inheritance(_ source: String, _ expected: String) {
     #expect(evaluate(source) == expected)
   }
+
+  /// SuperCall gets the super constructor before it evaluates the
+  /// arguments, and checks that it is a constructor after.
+  @Test(arguments: [
+    (
+      "function A() { this.a = 'A' } class B extends A { constructor() { super(Object.setPrototypeOf(B, null)) } } "
+        + "new B().a", "A"
+    ),
+    (
+      "class A {} class B extends A { constructor(...xs) { super(...xs, Object.setPrototypeOf(B, null)) } } "
+        + "new B() instanceof A", "true"
+    ),
+    (
+      "class A {} class B extends A { constructor() { super(f()) } } function f() { throw 'arguments first' } "
+        + "Object.setPrototypeOf(B, Math.sin); try { new B() } catch (e) { e }", "arguments first"
+    ),
+    (
+      "class A {} class B extends A {} Object.setPrototypeOf(B, Math.sin); new B()",
+      "Uncaught TypeError: Super constructor is not a constructor"
+    ),
+  ])
+  func superCallOrder(_ source: String, _ expected: String) {
+    #expect(evaluate(source) == expected)
+  }
 }

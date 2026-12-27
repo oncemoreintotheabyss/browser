@@ -3,28 +3,46 @@ import JSHeap
 
 /// `super(...)`, `super.name`, and the end of a derived constructor.
 extension JSRuntime {
-  /// SuperCall: Construct the constructor's [[Prototype]] with the frame's
+  /// GetSuperConstructor: the active function's [[Prototype]], an object or
+  /// null. In an arrow function or eval code, the active function is the
+  /// constructor in the this cell it shares.
+  ///
+  /// ECMA-262 section 13.3.7.2: <https://tc39.es/ecma262/#sec-getsuperconstructor>
+  func superConstructor(_ state: ExecutionState) -> JSValue {
+    guard let function = activeFunction(state).object,
+      let prototype = heap.getPrototypeOf(function)
+    else { return .null }
+    return .object(prototype)
+  }
+
+  /// The function whose `super` a SuperCall calls: the running
+  /// constructor, or the one whose this cell the frame shares.
+  private func activeFunction(_ state: ExecutionState) -> JSValue {
+    let cell = thisCell(of: frames[frames.count - 1])
+    return cell.map { heap.environmentSlot(Self.thisCellConstructorSlot, of: $0) }
+      ?? value(.callee, state)
+  }
+
+  /// SuperCall, once GetSuperConstructor has given `superConstructor` and
+  /// the arguments are evaluated: Construct it with the frame's
   /// `new.target`, bind `this` to the result, and initialize the fields.
   /// In an arrow function or eval code, the constructor and its `this` are
   /// in the this cell it shares.
   ///
   /// ECMA-262 section 13.3.7.1: <https://tc39.es/ecma262/#sec-super-keyword-runtime-semantics-evaluation>
-  mutating func superCall(_ arguments: [JSValue], _ state: ExecutionState) throws(JSThrow)
-    -> JSValue
-  {
-    let cell = thisCell(of: frames[frames.count - 1])
-    let activeFunction =
-      cell.map { heap.environmentSlot(Self.thisCellConstructorSlot, of: $0) }
-      ?? value(.callee, state)
-    guard let function = activeFunction.object,
-      let superConstructor = heap.getPrototypeOf(function),
-      heap.isConstructor(.object(superConstructor))
-    else {
+  mutating func superCall(
+    _ superConstructor: JSValue,
+    _ arguments: [JSValue],
+    _ state: ExecutionState
+  ) throws(JSThrow) -> JSValue {
+    guard heap.isConstructor(superConstructor) else {
       throw makeError(.typeError, "Super constructor is not a constructor")
     }
+    let cell = thisCell(of: frames[frames.count - 1])
+    let activeFunction = activeFunction(state)
     let newTarget = frames[frames.count - 1].newTarget
     let result = try constructFunction(
-      .object(superConstructor), arguments: arguments, newTarget: newTarget)
+      superConstructor, arguments: arguments, newTarget: newTarget)
     let boundThis = cell.map { thisValue(in: $0) } ?? value(.this, state)
     if !boundThis.isEmpty {
       throw makeError(.referenceError, "Super constructor may only be called once")

@@ -35,9 +35,10 @@ script "" [usesThis] length 0 parameters 0 registers 16
   f0:
     classConstructor "Point" [strict, constructor, usesThis, derived] length 0 parameters 0 registers 7
       0 nop
-      1 superCall(r4, r5, 0)
-      2 loadUndefined(r3)
-      3 return(r3)
+      1 getSuperConstructor(r5)
+      2 superCall(r4, r5, 0)
+      3 loadUndefined(r3)
+      4 return(r3)
   f1:
     method "" [strict] length 0 parameters 0 registers 4
       0 nop

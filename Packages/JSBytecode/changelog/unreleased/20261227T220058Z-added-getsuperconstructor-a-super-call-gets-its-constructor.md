@@ -1,0 +1,1 @@
+- Added getSuperConstructor: a super call gets its constructor before evaluating its arguments.

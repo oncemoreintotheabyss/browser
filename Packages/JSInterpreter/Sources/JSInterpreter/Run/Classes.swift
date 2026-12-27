@@ -20,13 +20,15 @@ extension JSRuntime {
       }
     case .initializeFields:
       try initializeFields(of: value(.callee, state), on: value(.this, state))
+    case .getSuperConstructor(let destination):
+      set(destination, state, superConstructor(state))
     case .superCall(let destination, let first, let count):
       let base = state.base + Int(first.index)
       let arguments = (0..<Int(count)).map { heap[register: base + 2 + $0] }
-      set(destination, state, try superCall(arguments, state))
+      set(destination, state, try superCall(value(first, state), arguments, state))
     case .superCallWithSpread(let destination, let first):
       let arguments = try arrayElements(heap[register: state.base + Int(first.index) + 2])
-      set(destination, state, try superCall(arguments, state))
+      set(destination, state, try superCall(value(first, state), arguments, state))
     case .getSuperBase(let destination):
       set(destination, state, try superBase(state))
     case .getSuperProperty(let destination, let base, let key):

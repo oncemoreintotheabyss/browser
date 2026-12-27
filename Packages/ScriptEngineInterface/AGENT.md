@@ -55,6 +55,8 @@ Exposed, all plain data or `@MainActor` protocols:
   The engine asks on each read, so a resize or a scroll counts at once.
 - `ContentSecurityPolicyDelivery`, which a `DocumentHost` optionally carries as `policyDelivery` (for HTML's nonce hiding, #3634): whether a document's CSP list contains a header-delivered policy, which the engine asks when an element with a `nonce` is inserted into it.
   Without one, no policy came in a header, and no nonce is hidden.
+- `SecurityPolicyViolationReporting`, which the engine gives a `DocumentHost` as its weak `violationReporting` (#3676): the page reports the `SecurityPolicyViolation`s it finds outside the engine (preparing the document's `script` elements, #3660), and the engine fires a `securitypolicyviolation` event at the document for each, in a task.
+  Until the engine sets it, the page has nowhere to report them.
 
 Consumed: `DOMTree`, `NodeID`, `DOMError`, and `ElementSelector` from `DOM`; `DocumentTree` from `DocumentParser`; `HTMLSanitizerConfiguration` from `HTMLParser`.
 

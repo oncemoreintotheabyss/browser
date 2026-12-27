@@ -1,0 +1,1 @@
+- Subtest names write each lone surrogate as U+ and its code unit in hex, as testharness.js reports them.

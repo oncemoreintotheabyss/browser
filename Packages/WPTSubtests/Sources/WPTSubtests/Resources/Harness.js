@@ -22,6 +22,21 @@
     }
   }
 
+  // Writes each lone surrogate in a subtest's name as `U+` and its code unit in hex, as
+  // testharness.js's `sanitize_unpaired_surrogates` does before it reports, so the names match
+  // those a page run reports.
+  function sanitizeUnpairedSurrogates(name) {
+    return name.replace(
+      /([\ud800-\udbff]+)(?![\udc00-\udfff])|(^|[^\ud800-\udbff])([\udc00-\udfff]+)/g,
+      (_, leads, prefix, trails) => {
+        let output = prefix || "";
+        for (const unit of leads || trails) {
+          output += "U+" + unit.charCodeAt(0).toString(16);
+        }
+        return output;
+      });
+  }
+
   // Notes a `ReferenceError` so the Swift side can stand in for the global and run again.
   function noteError(error) {
     const prefix = "Can't find variable: ";
@@ -175,7 +190,7 @@
         lowerBound("a promise test was still waiting");
       }
       // An object, not JSON: subtest names can hold lone surrogates, which JSON cannot carry.
-      return { names, reasons, missingGlobals };
+      return { names: names.map(sanitizeUnpairedSurrogates), reasons, missingGlobals };
     },
   };
 })(this);

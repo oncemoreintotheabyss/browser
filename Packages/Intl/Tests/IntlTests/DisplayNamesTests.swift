@@ -29,6 +29,11 @@ import Testing
     #expect(names(.currency, style: .short).name(of: "USD") == "$")
   }
 
+  @Test(arguments: SupportedValues.calendars)
+  func everySupportedCalendarIsNamed(calendar: String) {
+    #expect(names(.calendar).name(of: calendar) != nil)
+  }
+
   @Test(arguments: [
     (DisplayNamesType.language, "EN-latn-us", "en-Latn-US"),
     (.language, "iw", "he"),

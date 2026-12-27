@@ -1,4 +1,2 @@
-calendars-accepted-by-DisplayNames.js sloppy
-calendars-accepted-by-DisplayNames.js strict
 currencies-accepted-by-DisplayNames.js sloppy
 currencies-accepted-by-DisplayNames.js strict

@@ -53,6 +53,7 @@ public struct DisplayNames: Sendable {
     "buddhist": .buddhist,
     "chinese": .chinese,
     "coptic": .coptic,
+    "dangi": .dangi,
     "ethioaa": .ethiopicAmeteAlem,
     "ethiopic": .ethiopicAmeteMihret,
     "gregory": .gregorian,

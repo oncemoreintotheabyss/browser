@@ -1,0 +1,1 @@
+- Ran content-security-policy/nonce-hiding/nonces.html with its header-delivered policy, so the bindings hide its nonces.

@@ -24,9 +24,11 @@ import WPTTestharness
   func file(path: String) throws {
     let suiteFolder = WPTNotRunYetTests.suiteFolder
     let page = TestharnessPage(path: path, root: suiteFolder)
+    let headers = suiteFolder.appending(path: path + ".headers")
     let results = try page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
-      computedStyle: NoPageComputedStyle())
+      computedStyle: NoPageComputedStyle(),
+      policyDelivery: PagePolicyDelivery(headersFile: headers))
     let file = WPTTestFile(
       path: path, suiteFolder: suiteFolder, fetchedFolders: WPTNotRunYetTests.fetchedFolders)
     let counted = try WPTSubtestCounter().count(file)

@@ -1,2 +1,0 @@
-function-toString-builtin-name.js sloppy
-function-toString-builtin-name.js strict

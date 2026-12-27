@@ -22,6 +22,7 @@ Names are descriptive placeholders, not final names.
 - Lean on Apple-provided frameworks for everything that is not the engine itself: `CoreText`, `CoreGraphics`, `Metal`, `ImageIO`, `Network`, `Security`, `Compression`, `AVFoundation`, `SQLite`, ...
 - Swift 6 strict concurrency from day one. Swift Testing. SwiftUI only.
 - Interpreter before JIT. Correct before fast. Single process before multi-process.
+- Every pixel of app UI must fight for and earn its place on screen, and keep proving its value to stay there.
 
 ## Repo layout and parallel work
 

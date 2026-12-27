@@ -1,0 +1,1 @@
+- Checked a page's scripts against its Content Security Policy through the caller's ScriptPolicyChecking.

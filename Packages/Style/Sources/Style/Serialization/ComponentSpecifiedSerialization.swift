@@ -62,6 +62,7 @@ public enum ComponentSpecifiedSerialization {
       BackgroundSpecifiedSerialization.value(of: name, components)
     case "box-shadow", "text-shadow": ShadowSpecifiedSerialization.value(of: components)
     case "color-scheme": colorScheme(components)
+    case "content": ContentSpecifiedSerialization.value(of: components)
     case "grid-auto-flow": gridAutoFlow(components)
     case "grid-template-areas", "grid-template-columns", "grid-template-rows":
       parsedValue(of: name, components)

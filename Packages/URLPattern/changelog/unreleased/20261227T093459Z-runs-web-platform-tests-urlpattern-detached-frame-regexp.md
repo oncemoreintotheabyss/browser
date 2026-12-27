@@ -1,0 +1,1 @@
+- Runs web-platform-tests' urlpattern-detached-frame-regexp.html whole.

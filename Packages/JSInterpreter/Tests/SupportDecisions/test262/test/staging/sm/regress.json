@@ -1,0 +1,42 @@
+[
+  {
+    "id": "regress-577648-1.js sloppy",
+    "supported": false,
+    "decision": "decisions/a-sloppy-function-has-an-own-caller-that-is-null.md"
+  },
+  {
+    "id": "regress-577648-2.js sloppy",
+    "supported": false,
+    "decision": "decisions/a-sloppy-function-has-an-own-caller-that-is-null.md"
+  },
+  {
+    "id": "regress-584355.js sloppy",
+    "supported": false,
+    "decision": "decisions/a-sloppy-function-has-an-own-caller-that-is-null.md"
+  },
+  {
+    "id": "regress-584355.js strict",
+    "supported": false,
+    "decision": "decisions/a-sloppy-function-has-an-own-caller-that-is-null.md"
+  },
+  {
+    "id": "regress-586482-1.js sloppy",
+    "supported": false,
+    "decision": "decisions/a-sloppy-function-has-an-own-caller-that-is-null.md"
+  },
+  {
+    "id": "regress-586482-2.js sloppy",
+    "supported": false,
+    "decision": "decisions/a-sloppy-function-has-an-own-caller-that-is-null.md"
+  },
+  {
+    "id": "regress-586482-3.js sloppy",
+    "supported": false,
+    "decision": "decisions/a-sloppy-function-has-an-own-caller-that-is-null.md"
+  },
+  {
+    "id": "regress-586482-4.js sloppy",
+    "supported": false,
+    "decision": "decisions/a-sloppy-function-has-an-own-caller-that-is-null.md"
+  }
+]

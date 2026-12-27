@@ -28,10 +28,19 @@ extension Backtracker {
     let captured = slots[captureStartSlot(group)]..<slots[captureEndSlot(group)]
     let start = isBackward ? position - captured.count : position
     guard start >= 0, start + captured.count <= input.count,
+      isCharacterBoundary(start), isCharacterBoundary(start + captured.count),
       textMatches(captured, at: start, caseMode: caseMode)
     else { return .failure }
     position = isBackward ? start : start + captured.count
     return .next(address + 1)
+  }
+
+  /// Whether `position` is between two characters: with `u` or `v` the input is code points, so
+  /// not between the halves of a surrogate pair.
+  private func isCharacterBoundary(_ position: Int) -> Bool {
+    guard isUnicodeMode, position > 0, position < input.count else { return true }
+    let isLeading = (0xD800...0xDBFF).contains(input[position - 1])
+    return !(isLeading && (0xDC00...0xDFFF).contains(input[position]))
   }
 
   /// Whether the input at `start` is the text of `captured`, character by character after

@@ -53,7 +53,8 @@ final class PageRun {
       runner: PageScriptRunner(
         realm: realm, documentURL: url, externalScripts: scripts,
         reportError: { [weak self] in self?.errors.append($0) },
-        allowsInlineScript: { policy.allowsInline($0, text: $1, in: $2) }, document: host),
+        allowsInlineScript: { policy.allowsInline($0, text: $1, isParserInserted: true, in: $2) },
+        document: host),
       aboutBaseURL: nil, origin: URLOrigin.origin(of: url, urls: host.urls), host: host,
       referrerPolicy: referrerPolicy, documentURL: url, policy: policy)
     var tree = DocumentTree()

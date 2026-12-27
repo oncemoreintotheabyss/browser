@@ -27,9 +27,14 @@ private struct NoComputedStyle: ComputedStyleReading {
 @MainActor
 final class MarkerScriptPolicy: ScriptPolicyChecking {
   private(set) var requests: [(url: String, isParserInserted: Bool)] = []
+  private(set) var blockedInline: [(text: String, isParserInserted: Bool)] = []
 
-  func inlineScript(_ element: NodeID, text: String, in tree: DOMTree) -> ScriptPolicyCheck {
-    ScriptPolicyCheck(isBlocked: text.hasPrefix("/* block */"))
+  func inlineScript(
+    _ element: NodeID, text: String, isParserInserted: Bool, in tree: DOMTree
+  ) -> ScriptPolicyCheck {
+    let isBlocked = text.hasPrefix("/* block */")
+    if isBlocked { blockedInline.append((text, isParserInserted)) }
+    return ScriptPolicyCheck(isBlocked: isBlocked)
   }
 
   func scriptRequest(
@@ -89,5 +94,6 @@ final class MarkerScriptPolicy: ScriptPolicyChecking {
         "\(origin)/support/allowed-script.js true",
         "\(origin)/support/blocked-script.js false",
       ])
+    #expect(policy.blockedInline.map(\.isParserInserted) == [true, false])
   }
 }

@@ -39,7 +39,9 @@ final class PageScriptElements: ScriptElementLoading {
         runAsTask { preparation.fireError() }
       }
     case .inline(let text):
-      guard policy.allowsInline(element, text: text, in: dom) else { return }
+      guard policy.allowsInline(element, text: text, isParserInserted: false, in: dom) else {
+        return
+      }
       let documentURL = dom.url(of: dom.nodeDocument(of: element))
       preparation.run(ScriptSource(text: text, url: documentURL))
     case .emptySource:

@@ -12,9 +12,13 @@ struct PageScriptPolicy {
   let checking: (any ScriptPolicyChecking)?
 
   /// Whether the inline script `element`, whose text is `text`, may run.
-  func allowsInline(_ element: NodeID, text: String, in tree: DOMTree) -> Bool {
+  func allowsInline(
+    _ element: NodeID, text: String, isParserInserted: Bool, in tree: DOMTree
+  ) -> Bool {
     guard let checking else { return true }
-    return !checking.inlineScript(element, text: text, in: tree).isBlocked
+    return !checking.inlineScript(
+      element, text: text, isParserInserted: isParserInserted, in: tree
+    ).isBlocked
   }
 
   /// Whether the external script `element` may be fetched, from `url`, by `client`.

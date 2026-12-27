@@ -13,10 +13,13 @@ import ScriptEngineInterface
 @MainActor
 public protocol ScriptPolicyChecking: AnyObject {
   /// "Should element's inline behavior be blocked by Content Security Policy?" for the inline
-  /// `script` element `element`, whose source text is `text`, type "script".
+  /// `script` element `element`, whose source text is `text`, type "script", which the
+  /// parser inserted when `isParserInserted` is true.
   ///
   /// https://w3c.github.io/webappsec-csp/#should-block-inline
-  func inlineScript(_ element: NodeID, text: String, in tree: DOMTree) -> ScriptPolicyCheck
+  func inlineScript(
+    _ element: NodeID, text: String, isParserInserted: Bool, in tree: DOMTree
+  ) -> ScriptPolicyCheck
 
   /// "Report Content Security Policy violations for request" and "should request be blocked
   /// by Content Security Policy?" for the request of the external `script` element

@@ -38,7 +38,7 @@ struct FrameDocument {
     var runner = DocumentScripts(
       runner: PageScriptRunner(
         realm: window.realm, documentURL: url, externalScripts: scripts, reportError: { _ in },
-        allowsInlineScript: { policy.allowsInline($0, text: $1, in: $2) },
+        allowsInlineScript: { policy.allowsInline($0, text: $1, isParserInserted: true, in: $2) },
         document: window.host),
       aboutBaseURL: url == "about:srcdoc" ? baseURL : nil,
       origin: navigation.sandboxesOrigin

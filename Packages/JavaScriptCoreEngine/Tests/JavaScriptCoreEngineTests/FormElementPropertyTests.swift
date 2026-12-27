@@ -19,7 +19,7 @@ import Testing
         "[\(indices)]",
         "[\(indices),\(names)] false true",
         #"post multipart/form-data multipart/form-data _blank sign-in true on """#,
-        "red true false",
+        "red true false true",
       ])
   }
 

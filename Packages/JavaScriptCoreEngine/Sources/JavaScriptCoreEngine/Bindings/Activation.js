@@ -1,7 +1,8 @@
 // Activation behavior, which dispatch runs for a `click` MouseEvent that was not canceled, at
 // the element or its nearest ancestor that has one, and HTMLElement's click(), a synthetic
 // `click` at the element. The activation behaviors so far are a hyperlink's, which navigates
-// its window, and a submit button's, which submits its form owner (HTMLFormElement.js); an
+// its window, a submit button's, which submits its form owner (HTMLFormElement.js), and a
+// reset button's, which resets it; an
 // image button's selected coordinate is (0, 0), as for any click without a pointer. click()'s
 // event is a `MouseEvent` (HTML's is a `PointerEvent`, which is not here yet).
 // https://html.spec.whatwg.org/multipage/interaction.html#dom-click
@@ -44,8 +45,14 @@
     if (bindings.isWindow(target) || !(target instanceof bindings.interfaces.Node)) return false;
     const handle = bindings.handle(target);
     if (native.nodeType(handle) !== 1) return false;
-    return bindings.isSubmitButton(handle) || isHyperlink(handle);
+    return bindings.isSubmitButton(handle) || isResetButton(handle) || isHyperlink(handle);
   };
+
+  // https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-type-reset
+  // https://html.spec.whatwg.org/multipage/input.html#reset-button-state-(type=reset)
+  const isResetButton = (handle) => native.namespaceURI(handle) === htmlNamespace &&
+    ((native.localName(handle) === "button" && /^reset$/i.test(native.getAttribute(handle, "type") ?? "")) ||
+      (native.localName(handle) === "input" && bindings.inputType(handle) === "reset"));
 
   // Whether dispatching the event runs activation behavior: a `click` MouseEvent.
   // https://dom.spec.whatwg.org/#concept-event-dispatch
@@ -108,7 +115,9 @@
     if (isHyperlink(handle)) return followHyperlink(bindings.wrap(handle));
     if (bindings.isDisabledFormControl(handle)) return;
     const form = bindings.formOwner(handle);
-    if (form !== null) bindings.submitForm(form, handle, false);
+    if (form === null) return;
+    if (isResetButton(handle)) bindings.resetForm(form);
+    else bindings.submitForm(form, handle, false);
   }
 
   bindings.click = function (element) {

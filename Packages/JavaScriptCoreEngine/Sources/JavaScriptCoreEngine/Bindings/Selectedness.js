@@ -129,6 +129,18 @@
     settle(select, options);
   };
 
+  // Each option back to its `selected` attribute and not dirty, then the selectedness setting
+  // algorithm.
+  // https://html.spec.whatwg.org/multipage/form-elements.html#the-select-element:concept-form-reset-control
+  bindings.resetSelect = function (select) {
+    const options = sync(select);
+    for (const option of options) {
+      const attribute = native.hasAttribute(option, "selected");
+      Object.assign(stateOf(option), { selectedness: attribute, dirty: false, attribute });
+    }
+    settle(select, options);
+  };
+
   // A new option's selectedness, as `new Option()` sets it, apart from its attribute.
   bindings.initializeSelectedness = (option, selected) => { stateOf(option).selectedness = selected; };
 

@@ -2,7 +2,7 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 29,
+  "expectedFailures" : 28,
   "name" : "wpt css-color",
   "package" : "Style",
   "passing" : 34,
@@ -14,6 +14,6 @@
   "skipped" : 0,
   "spec" : "css-color-4",
   "suite" : "wpt",
-  "total" : 63,
-  "upstreamTotal" : 63
+  "total" : 62,
+  "upstreamTotal" : 62
 }

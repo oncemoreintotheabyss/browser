@@ -1,4 +1,4 @@
-// HTMLFormElement's submit() and requestSubmit(), and the form submission algorithm up to
+// HTMLFormElement's submit(), requestSubmit(), and reset(), and the form submission algorithm up to
 // building the form's entry list: the `submit` event, unless submit() asked, then the entry
 // list and its `formdata` event. The navigation that would send the entries is not made yet
 // (#2276), and no constraint validation runs.
@@ -33,6 +33,31 @@
     bindings.constructEntryList(form, submitter === form ? null : submitter);
   };
 
+  // The forms being reset: their locked for reset flags.
+  const lockedForReset = new Set();
+
+  // Resets `form`: a cancelable `reset` event, then each control's reset algorithm.
+  // https://html.spec.whatwg.org/multipage/forms.html#dom-form-reset
+  // https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#concept-form-reset
+  bindings.resetForm = function (form) {
+    if (lockedForReset.has(form)) return;
+    lockedForReset.add(form);
+    try {
+      const event = new bindings.interfaces.Event("reset", { bubbles: true, cancelable: true });
+      if (!bindings.wrap(form).dispatchEvent(bindings.trusted(event))) return;
+      for (const control of bindings.formControls(form)) resetControl(control);
+    } finally {
+      lockedForReset.delete(form);
+    }
+  };
+
+  // https://html.spec.whatwg.org/multipage/forms.html#category-reset
+  function resetControl(control) {
+    const name = native.localName(control);
+    if (name === "select") bindings.resetSelect(control);
+    else if (name === "input" || name === "textarea") bindings.resetControl(control);
+  }
+
   // https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#reflecting-content-attributes-in-idl-attributes
   function reflectString(prototype, property, attribute) {
     Object.defineProperty(prototype, property, {
@@ -42,6 +67,7 @@
       configurable: true
     });
   }
+  bindings.reflectString = reflectString;
 
   // An enumerated attribute's keyword, ASCII case-insensitively, or its default for a missing
   // or invalid value.
@@ -57,6 +83,7 @@
       configurable: true
     });
   }
+  bindings.reflectEnumerated = reflectEnumerated;
 
   // https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fs-enctype
   const encodingTypes = ["application/x-www-form-urlencoded", "multipart/form-data", "text/plain"];
@@ -96,6 +123,8 @@
     submit() {
       bindings.submitForm(node(this), node(this), true);
     }
+
+    reset() { bindings.resetForm(node(this)); }
 
     // https://html.spec.whatwg.org/multipage/forms.html#dom-form-requestsubmit
     requestSubmit(submitter = null) {

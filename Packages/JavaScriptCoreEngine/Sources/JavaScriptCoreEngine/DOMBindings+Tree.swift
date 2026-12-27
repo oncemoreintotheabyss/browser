@@ -108,6 +108,8 @@ extension DOMBindings {
       return "HTMLAudioElement"
     case "base":
       return "HTMLBaseElement"
+    case "button":
+      return "HTMLButtonElement"
     case "canvas":
       return "HTMLCanvasElement"
     case "datalist":
@@ -119,6 +121,8 @@ extension DOMBindings {
       return "HTMLIFrameElement"
     case "img":
       return "HTMLImageElement"
+    case "input":
+      return "HTMLInputElement"
     case "link":
       noteLinkElement()
       return "HTMLLinkElement"
@@ -133,6 +137,8 @@ extension DOMBindings {
       return "HTMLSelectElement"
     case "template":
       return "HTMLTemplateElement"
+    case "textarea":
+      return "HTMLTextAreaElement"
     case "video":
       return "HTMLVideoElement"
     default:

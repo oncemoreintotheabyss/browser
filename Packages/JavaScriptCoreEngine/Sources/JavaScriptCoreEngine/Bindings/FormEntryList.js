@@ -1,7 +1,6 @@
 // Constructing the entry list of a form, for `new FormData(form, submitter)`: the form's
-// submittable elements in tree order, read from their attributes, since this engine keeps no
-// control state of its own yet (no value or checkedness a script set apart from them), but for
-// the options' selectedness, which `Selectedness.js` keeps. An image
+// submittable elements in tree order, with the values and checkedness `ControlState.js` keeps
+// and the options' selectedness `Selectedness.js` keeps. An image
 // button submitter's coordinates are always 0.
 // https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-form-data-set
 (function (native, bindings) {
@@ -23,6 +22,7 @@
     const type = asciiLowercase(native.getAttribute(handle, "type") ?? "");
     return inputTypes.includes(type) ? type : "text";
   }
+  bindings.inputType = inputType;
 
   // https://html.spec.whatwg.org/multipage/input.html#radio-button-state-(type=radio)
   bindings.isRadioButton = (handle) => isHTML(handle, "input") && inputType(handle) === "radio";
@@ -105,7 +105,7 @@
     if (hasDatalistAncestor(handle) || isDisabled(handle)) return true;
     if (isButton(handle)) return handle !== submitter;
     if (isHTML(handle, "input") && ["checkbox", "radio"].includes(inputType(handle))) {
-      return !native.hasAttribute(handle, "checked");
+      return !bindings.checkedness(handle);
     }
     return false;
   }
@@ -157,8 +157,7 @@
       return;
     }
     if (isHTML(field, "textarea")) {
-      const value = (native.textContent(field) ?? "").replace(/\r\n?/g, "\n");
-      append(name, bindings.usvString(value));
+      append(name, bindings.usvString(bindings.textareaValue(field)));
       appendDirname(field, append);
       return;
     }
@@ -179,7 +178,7 @@
     } else if (type === "hidden" && asciiLowercase(name) === "_charset_") {
       append(name, "UTF-8");
     } else {
-      append(name, bindings.usvString(bindings.sanitizedInputValue(type, value ?? "")));
+      append(name, bindings.usvString(bindings.inputValue(field)));
       appendDirname(field, append);
     }
   }

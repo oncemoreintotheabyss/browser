@@ -10,6 +10,7 @@ enum WPTFilesRun {
     "encoding/api-surrogates-utf8.any.js",
     "encoding/big5-encoder.html",
     "encoding/encodeInto-tail-unmodified.any.js",
+    "encoding/encodeInto.any.js",
     "encoding/iso-2022-jp-decoder.any.js",
     "encoding/iso-2022-jp-encoder.html",
     "encoding/legacy-mb-japanese/euc-jp/eucjp-decode-cseucpkdfmtjapanese.html",

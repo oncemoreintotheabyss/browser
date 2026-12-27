@@ -2,18 +2,18 @@
   "area" : "Encoding",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 56,
   "name" : "wpt encoding",
   "package" : "TextEncoding",
-  "passing" : 0,
+  "passing" : 55,
   "path" : "encoding/encodeInto.any.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "needs scripting" : 111
+
   },
-  "skipped" : 111,
+  "skipped" : 0,
   "spec" : "encoding",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 111,
   "upstreamTotal" : 111
 }

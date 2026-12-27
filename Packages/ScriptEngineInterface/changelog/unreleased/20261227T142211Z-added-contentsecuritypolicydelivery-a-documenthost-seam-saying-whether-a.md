@@ -1,0 +1,1 @@
+- Added ContentSecurityPolicyDelivery, a DocumentHost seam saying whether a document's Content Security Policy came in a header.

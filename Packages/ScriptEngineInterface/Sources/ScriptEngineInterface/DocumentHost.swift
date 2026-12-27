@@ -102,6 +102,10 @@ public final class DocumentHost {
   /// nothing requires trusted types and every policy may be created.
   public let trustedTypes: (any TrustedTypesEnforcement)?
 
+  /// Answers how the document's Content Security Policies were delivered. Without it, no
+  /// policy came in a header, so no element's nonce is hidden.
+  public let policyDelivery: (any ContentSecurityPolicyDelivery)?
+
   /// Configures HTML sanitizers. Without it, the realm has no `Sanitizer` class.
   public let sanitizing: (any HTMLSanitizing)?
 
@@ -134,6 +138,7 @@ public final class DocumentHost {
     images: (any ImageDecoding)? = nil,
     baseURLs: (any DocumentBaseURLs)? = nil,
     trustedTypes: (any TrustedTypesEnforcement)? = nil,
+    policyDelivery: (any ContentSecurityPolicyDelivery)? = nil,
     sanitizing: (any HTMLSanitizing)? = nil,
     webSockets: (any WebSocketConnecting)? = nil,
     windowGeometry: (any WindowGeometryReading)? = nil
@@ -159,6 +164,7 @@ public final class DocumentHost {
     self.images = images
     self.baseURLs = baseURLs
     self.trustedTypes = trustedTypes
+    self.policyDelivery = policyDelivery
     self.sanitizing = sanitizing
     self.webSockets = webSockets
     self.windowGeometry = windowGeometry

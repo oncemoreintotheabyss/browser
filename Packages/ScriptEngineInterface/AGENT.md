@@ -53,6 +53,8 @@ Exposed, all plain data or `@MainActor` protocols:
   Without one, every connection fails.
 - `WindowGeometryReading`, which a `DocumentHost` optionally carries as `windowGeometry` (for the window's `innerWidth`, `scrollY`, `outerHeight`, `screenX`, `screen`, `devicePixelRatio`, and their kin, #3344): the `WindowGeometry` of a document's window as it is now, in CSS pixels: its `ViewportGeometry` (size with scrollbars, and scroll position), its `WindowFrame` on the screen, its `ScreenGeometry` (size, available size, color depth), and its device pixel ratio.
   The engine asks on each read, so a resize or a scroll counts at once.
+- `ContentSecurityPolicyDelivery`, which a `DocumentHost` optionally carries as `policyDelivery` (for HTML's nonce hiding, #3634): whether a document's CSP list contains a header-delivered policy, which the engine asks when an element with a `nonce` is inserted into it.
+  Without one, no policy came in a header, and no nonce is hidden.
 
 Consumed: `DOMTree`, `NodeID`, `DOMError`, and `ElementSelector` from `DOM`; `DocumentTree` from `DocumentParser`; `HTMLSanitizerConfiguration` from `HTMLParser`.
 

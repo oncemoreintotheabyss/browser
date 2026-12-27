@@ -87,6 +87,8 @@ script "" [usesThis] length 0 parameters 0 registers 16
   n9 = x
   n10 = Object
   n11 = B
+  strict [34, 65)
+  strict [66, 70)
   global var n1 n2 n3
   global function n0
   global let n4

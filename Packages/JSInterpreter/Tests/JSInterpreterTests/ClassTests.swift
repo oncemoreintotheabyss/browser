@@ -72,4 +72,32 @@ import Testing
   func superCallOrder(_ source: String, _ expected: String) {
     #expect(evaluate(source) == expected)
   }
+
+  /// Every part of a class is strict mode code, its heritage and computed
+  /// keys too, even in a sloppy function; the code around it stays sloppy.
+  @Test(arguments: [
+    (
+      "function f() { class C { [Object.preventExtensions({}).p = 4]() {} } } try { f() } catch (e) { e.name }",
+      "TypeError"
+    ),
+    (
+      "function f() { var C = class extends (Object.preventExtensions({}).p = Object) {} } try { f() } catch (e) { e.name }",
+      "TypeError"
+    ),
+    (
+      "function f() { class C { [undeclared = 1]() {} } } try { f() } catch (e) { e.name }",
+      "ReferenceError"
+    ),
+    (
+      "function f() { class C { [delete Object.prototype]() {} } } try { f() } catch (e) { e.name }",
+      "TypeError"
+    ),
+    (
+      "function f() { class C { ['k']() {} } Object.freeze({}).q = 5; return 'sloppy after' } f()",
+      "sloppy after"
+    ),
+  ])
+  func classCodeIsStrict(_ source: String, _ expected: String) {
+    #expect(evaluate(source) == expected)
+  }
 }

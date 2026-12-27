@@ -14,6 +14,7 @@ script "" [usesThis] length 0 parameters 0 registers 10
   c0 = "method"
   n0 = Derived
   n1 = Object
+  strict [3, 10)
   global let n0
   f0:
     classConstructor "Derived" [strict, constructor, usesThis, derived] length 1 parameters 1 registers 9

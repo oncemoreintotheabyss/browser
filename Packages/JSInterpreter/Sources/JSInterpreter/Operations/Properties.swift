@@ -195,8 +195,10 @@ extension JSRuntime {
     return try toNumber(value)
   }
 
+  /// Whether the running instruction is strict mode code: all of strict
+  /// code, or a class in sloppy code.
   func isStrict(_ state: ExecutionState) -> Bool {
-    state.isStrict
+    state.isStrict || state.code.strictRanges.contains { $0.contains(state.next - 1) }
   }
 
   mutating func cannotSet(_ base: JSValue, _ key: JSValue) -> JSThrow {

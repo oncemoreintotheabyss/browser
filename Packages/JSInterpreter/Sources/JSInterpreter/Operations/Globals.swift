@@ -81,10 +81,11 @@ extension JSRuntime {
       caches[cache] = heap.cacheableProperty(lexicals, key).map(InlineCache.property)
       return
     }
-    if state.isStrict, try !hasProperty(global, key) {
+    let isStrict = isStrict(state)
+    if isStrict, try !hasProperty(global, key) {
       throw makeError(.referenceError, "\(nameText(name, state)) is not defined")
     }
-    try putValue(.object(global), key, value, isStrict: state.isStrict)
+    try putValue(.object(global), key, value, isStrict: isStrict)
     caches[cache] = heap.cacheableProperty(global, key).map(InlineCache.property)
   }
 

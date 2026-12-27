@@ -22,6 +22,7 @@ script "" [usesThis] length 0 parameters 0 registers 11
   c0 = "arrow"
   n0 = key
   n1 = C
+  strict [5, 18)
   global let n0, let n1
   f0:
     classConstructor "C" [strict, constructor] length 0 parameters 0 registers 5

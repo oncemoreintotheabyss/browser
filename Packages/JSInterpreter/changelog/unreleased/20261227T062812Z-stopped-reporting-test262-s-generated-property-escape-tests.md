@@ -1,0 +1,1 @@
+- Stopped reporting test262's generated property escape tests as skipped: JSRegExp's row already counts them.

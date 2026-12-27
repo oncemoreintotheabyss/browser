@@ -21,8 +21,19 @@ extension Test262 {
   /// in a release build.
   static let slowDirectories = [
     "built-ins/RegExp/CharacterClassEscapes",
-    "built-ins/RegExp/property-escapes",
+    "built-ins/RegExp/property-escapes/generated",
   ]
+
+  /// Directories JSRegExp's `test262 generated RegExp` row reports: a full
+  /// run leaves them out rather than count their files twice.
+  static let directoriesJSRegExpReports = [
+    "built-ins/RegExp/property-escapes/generated"
+  ]
+
+  /// Whether a full run leaves `directory` out of the results.
+  static func isReportedByJSRegExp(_ directory: String) -> Bool {
+    directoriesJSRegExpReports.contains { isPath(directory, below: $0) }
+  }
 
   /// Whether `directory` is in the selection.
   static func isSelected(_ directory: String) -> Bool {

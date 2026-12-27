@@ -35,11 +35,13 @@ import Testing
   }
 
   /// Runs every selected directory in `folder` and checks each against its
-  /// expected failures. A full run reports the slow directories as skipped.
+  /// expected failures. A full run reports the slow directories as skipped,
+  /// but for those JSRegExp reports.
   private func run(folder: String) throws {
     var results = Test262.scoreDirectories(in: folder)
     if !Test262.isPartial {
-      for directory in Test262.directories(in: folder) where !Test262.isSelected(directory) {
+      for directory in Test262.directories(in: folder)
+      where !Test262.isSelected(directory) && !Test262.isReportedByJSRegExp(directory) {
         results[directory] = Test262.skipped(
           directory, reason: .other("slow in a debug build: run by naming it to script/test"))
       }

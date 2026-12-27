@@ -144,8 +144,9 @@ The tests are two targets: `JSInterpreterTests` holds the unit tests, and `JSInt
 - While working, run one directory at a time: `script/test built-ins/Array built-ins/JSON` runs only the test262 tests below those directories (it sets `JSINTERPRETER_TEST262`), checks only their lists, and records only them.
   A partial run reports no conformance numbers.
   `CONFORMANCE_VERBOSE=1` prints why each failing run failed.
-- `built-ins/RegExp/CharacterClassEscapes` and `built-ins/RegExp/property-escapes` run only when named (`Test262.slowDirectories`): they match every code point through the interpreter, minutes in a debug build.
-  JSRegExp runs the generated property escape tests itself in a release build.
+- `built-ins/RegExp/CharacterClassEscapes` and `built-ins/RegExp/property-escapes/generated` run only when named (`Test262.slowDirectories`): they build strings of every code point through the interpreter, minutes in a debug build.
+  The rest of `built-ins/RegExp/property-escapes`, syntax errors and two small tests, runs with everything else.
+  JSRegExp runs and reports the generated property escape tests itself in a release build, so a full run here leaves them out rather than report them as skipped (`Test262.directoriesJSRegExpReports`).
 
 How many pass is on the conformance site: [`test/built-ins`](https://oncemoreintotheabyss.github.io/browser/spec/javascript/test262-built-ins/), [`test/language`](https://oncemoreintotheabyss.github.io/browser/spec/javascript/test262-language/), and [`test/annexB`](https://oncemoreintotheabyss.github.io/browser/spec/javascript/test262-annexb/).
 

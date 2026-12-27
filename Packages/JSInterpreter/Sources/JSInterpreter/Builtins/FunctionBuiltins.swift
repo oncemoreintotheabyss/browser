@@ -1,5 +1,6 @@
 import JSHeap
 import JSNumerics
+import JSParser
 
 /// %Function.prototype%'s methods, the Function constructor, and
 /// %ThrowTypeError% (ECMA-262 section 20.2).
@@ -59,13 +60,35 @@ extension JSRuntime {
     return try runtime.callFunction(call.this, this: runtime.argument(call, 0), arguments: list)
   }
 
+  /// Function.prototype.toString ( ): the NativeFunction form, which names
+  /// a built-in with its [[InitialName]].
+  ///
+  /// ECMA-262 section 20.2.3.5: <https://tc39.es/ecma262/#sec-function.prototype.tostring>
   static func functionToString(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
     -> JSValue
   {
     guard runtime.heap.isCallable(call.this) else {
       throw runtime.makeError(.typeError, "Function.prototype.toString requires a function")
     }
-    return .string(runtime.heap.makeString("function () { [native code] }"))
+    var name = ""
+    if case .host(let host) = runtime.heap.callableSlots(of: call.this) {
+      name = nativeFunctionName(runtime.hostFunctionNames[Int(host.function)])
+    }
+    return .string(runtime.heap.makeString("function \(name)() { [native code] }"))
+  }
+
+  /// The [[InitialName]] as NativeFunction's `NativeFunctionAccessor?
+  /// PropertyName`, or empty when it is not one: RegExp's legacy `$&` has
+  /// no such form.
+  private static func nativeFunctionName(_ initialName: String) -> String {
+    var propertyName = Substring(initialName)
+    if propertyName.hasPrefix("get ") || propertyName.hasPrefix("set ") {
+      propertyName = propertyName.dropFirst(4)
+    }
+    guard !propertyName.isEmpty,
+      (try? JSParser(source: "({ \(propertyName)() {} })", sourceType: .script).parse()) != nil
+    else { return "" }
+    return initialName
   }
 
   /// %ThrowTypeError%.

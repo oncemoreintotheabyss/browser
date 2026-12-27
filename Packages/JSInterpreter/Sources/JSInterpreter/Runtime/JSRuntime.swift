@@ -18,6 +18,9 @@ public struct JSRuntime: ~Copyable {
   /// code's `cacheBase`.
   var caches: [InlineCache?] = []
   var hostFunctions: [HostFunction] = []
+  /// The [[InitialName]] of the built-in with each host function's number,
+  /// empty for an anonymous one.
+  var hostFunctionNames: [String] = []
   /// The frames of the running calls, innermost last.
   var frames: [Frame] = []
   /// The running calls of built-in functions, innermost last, so that a

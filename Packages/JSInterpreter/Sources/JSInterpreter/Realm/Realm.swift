@@ -199,9 +199,11 @@ extension JSRuntime {
     installIntlBuiltins(&context)
   }
 
-  /// Adds a host function to the table and returns its number.
-  mutating func register(_ function: @escaping HostFunction) -> UInt32 {
+  /// Adds a host function to the table and returns its number. `name` is
+  /// the [[InitialName]] of the one built-in made with it, if there is one.
+  mutating func register(_ function: @escaping HostFunction, name: String = "") -> UInt32 {
     hostFunctions.append(function)
+    hostFunctionNames.append(name)
     return UInt32(hostFunctions.count - 1)
   }
 
@@ -216,7 +218,7 @@ extension JSRuntime {
     _ body: @escaping HostFunction
   ) -> JSObject {
     let slots = HostFunctionSlots(
-      function: register(body), realm: realm, isConstructor: isConstructor, data: data)
+      function: register(body, name: name), realm: realm, isConstructor: isConstructor, data: data)
     let function = heap.makeHostFunction(slots, prototype: prototype)
     defineFunctionProperties(function, length: length, name: .string(heap.makeString(name)))
     return function

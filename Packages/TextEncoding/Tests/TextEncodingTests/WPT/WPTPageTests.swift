@@ -11,6 +11,7 @@ import WPTTestharness
   static let files = [
     "api-surrogates-utf8.any.js",
     "encodeInto-tail-unmodified.any.js",
+    "encodeInto.any.js",
     "streams/backpressure.any.js",
     "streams/decode-attributes.any.js",
     "streams/decode-bad-chunks.any.js",

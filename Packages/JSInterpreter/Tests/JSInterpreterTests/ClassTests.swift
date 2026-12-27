@@ -81,7 +81,8 @@ import Testing
       "TypeError"
     ),
     (
-      "function f() { var C = class extends (Object.preventExtensions({}).p = Object) {} } try { f() } catch (e) { e.name }",
+      "function f() { var C = class extends (Object.preventExtensions({}).p = Object) {} } "
+        + "try { f() } catch (e) { e.name }",
       "TypeError"
     ),
     (

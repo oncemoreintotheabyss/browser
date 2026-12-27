@@ -1,0 +1,1 @@
+- test262's `built-ins/RegExp/CharacterClassEscapes` runs and counts with the rest of `built-ins`, now that building its strings is fast enough.

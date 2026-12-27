@@ -39,15 +39,16 @@ extension JSRuntime {
     }
     let parameters = parameterTexts.joined(separator: ",")
     let bodyText = "\n\(body ?? "")\n"
-    let source = "\(prefix) anonymous(\(parameters)\n) {\(bodyText)}"
     guard Self.isOneFunctionExpression("(\(prefix) (\(parameters)\n) {})"),
       Self.isOneFunctionExpression("(\(prefix) () {\(bodyText)})")
     else {
       throw makeError(.syntaxError, "Invalid function parameters or body")
     }
+    // Compiled without its name, which a function expression would bind
+    // in its own scope; the name is set afterwards, as SetFunctionName does.
     let code: CodeBlock
     do {
-      code = try Self.compile("(\(source))")
+      code = try Self.compile("(\(prefix) (\(parameters)\n) {\(bodyText)})")
     } catch {
       throw makeError(.syntaxError, "\(error)")
     }
@@ -56,6 +57,11 @@ extension JSRuntime {
     let scope = heap.openRootScope()
     defer { heap.closeRootScope(scope) }
     _ = heap.root(function)
+    _ = try? heap.defineOwnProperty(
+      object, keys.name,
+      .data(
+        .string(heap.makeString("anonymous")), writable: false, enumerable: false,
+        configurable: true))
     let prototype = try self.prototype(from: newTarget, default: fallbackPrototype)
     _ = heap.setPrototypeOf(object, to: prototype)
     return function

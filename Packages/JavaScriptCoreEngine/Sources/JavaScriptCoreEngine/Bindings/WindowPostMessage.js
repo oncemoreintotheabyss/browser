@@ -1,14 +1,13 @@
 // window.postMessage(): a structured clone of the message, delivered as a `message` event at
 // the window in a task of its own (one of the page's timers due now), from the entry window
 // (`agent.entryWindow`, which stands for the incumbent one) and its origin. A window's origin
-// is its document's base URL's: about:blank and srcdoc windows take their creator's. No
-// ports are transferred.
+// is its document's base URL's: about:blank and srcdoc windows take their creator's. The
+// MessagePorts it transfers become the event's `ports`.
 // https://html.spec.whatwg.org/multipage/web-messaging.html#dom-window-postmessage
 (function (native, bindings) {
   "use strict";
 
   const origins = bindings.sharedWeakMap("windowOrigins");
-  const clone = globalThis.structuredClone;
 
   function ownOrigin() {
     if (!native.hasURLParsing()) return "null";
@@ -48,11 +47,12 @@
       if (parsed.length === 0) throw bindings.makeDOMException("SyntaxError", `${targetOrigin} is not a valid origin`);
       targetOrigin = parsed[1];
     }
-    const data = clone(message, { transfer });
+    const { value: data, transferred } = bindings.serializeWithTransfer(message, transfer);
+    const ports = transferred.filter((object) => bindings.isMessagePort(object));
     if (!native.hasTimers()) return;
     native.startTimer(0, false, () => {
       if (targetOrigin !== "*" && targetOrigin !== ownOrigin()) return;
-      const init = { data, origin: sourceOrigin, source };
+      const init = { data, origin: sourceOrigin, source, ports };
       globalThis.dispatchEvent(bindings.trusted(new bindings.interfaces.MessageEvent("message", init)));
     });
   }

@@ -1,0 +1,16 @@
+-webkit-line-clamp #3563
+block-ellipsis #3563
+continue #3563
+line-clamp #3563
+overflow-clip-margin #3563
+overflow-clip-margin-block #3563
+overflow-clip-margin-block-end #3563
+overflow-clip-margin-block-start #3563
+overflow-clip-margin-bottom #3563
+overflow-clip-margin-inline #3563
+overflow-clip-margin-inline-end #3563
+overflow-clip-margin-inline-start #3563
+overflow-clip-margin-left #3563
+overflow-clip-margin-right #3563
+overflow-clip-margin-top #3563
+text-overflow #3523

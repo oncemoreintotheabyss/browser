@@ -1,0 +1,2 @@
+footnote-display #3550
+footnote-policy #3550

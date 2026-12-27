@@ -1,0 +1,5 @@
+border-collapse #527
+border-spacing #527
+caption-side #527
+empty-cells #527
+table-layout #527

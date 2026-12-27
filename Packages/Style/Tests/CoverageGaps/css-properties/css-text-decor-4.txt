@@ -1,0 +1,12 @@
+text-decoration-inset #3588
+text-decoration-skip #3588
+text-decoration-skip-box #3588
+text-decoration-skip-ink #3588
+text-decoration-skip-self #3588
+text-decoration-skip-spaces #3588
+text-emphasis #3588
+text-emphasis-color #3588
+text-emphasis-position #3588
+text-emphasis-skip #3588
+text-emphasis-style #3588
+text-underline-position #2777

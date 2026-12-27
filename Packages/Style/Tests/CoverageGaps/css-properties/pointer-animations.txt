@@ -1,0 +1,4 @@
+animation-range-center #3600
+pointer-timeline #3600
+pointer-timeline-axis #3600
+pointer-timeline-name #3600

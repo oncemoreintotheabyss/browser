@@ -1,0 +1,3 @@
+glyph-orientation-vertical #3595
+text-orientation #3595
+unicode-bidi #390

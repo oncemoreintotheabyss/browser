@@ -1,4 +1,2 @@
-era.js sloppy
-era.js strict
 temporal-objects-no-time-clip.js sloppy
 temporal-objects-no-time-clip.js strict

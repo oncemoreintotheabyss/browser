@@ -36,18 +36,13 @@ extension DOMBindings {
     define("setAttribute") { [unowned self] arguments throws(DOMError) in
       guard let element = arguments.node(0) else { return .nothing }
       try self.host.tree.dom.setAttribute(arguments.string(1), arguments.string(2), on: element)
-      self.frameAttributeChanged(arguments.string(1), of: element, isRemoval: false)
-      self.imageAttributeChanged(arguments.string(1), of: element)
-      self.mediaAttributeChanged(arguments.string(1), of: element)
-      self.linkAttributeChanged(arguments.string(1), of: element)
+      self.attributeChanged(arguments.string(1), of: element)
       return .nothing
     }
     define("removeAttribute") { [unowned self] arguments in
       guard let element = arguments.node(0) else { return .nothing }
       if self.host.tree.dom.removeAttribute(arguments.string(1), from: element) != nil {
-        self.frameAttributeChanged(arguments.string(1), of: element, isRemoval: true)
-        self.imageAttributeChanged(arguments.string(1), of: element)
-        self.linkAttributeChanged(arguments.string(1), of: element)
+        self.attributeChanged(arguments.string(1), of: element, isRemoval: true)
       }
       return .nothing
     }

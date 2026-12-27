@@ -36,7 +36,8 @@ extension BlockWidth {
   ) {
     self.init(style: box.style, edges: edges, containingBlock: containingBlock)
     guard needsContents || box.style.hasIntrinsicWidthKeyword else { return }
-    let sizes = IntrinsicWidths(measurer: measurer).contentSizes(of: box)
+    let sizes = IntrinsicWidths(measurer: measurer, containingBlockWidth: containingBlock.width)
+      .contentSizes(of: box)
     contents = { sizes }
   }
 }

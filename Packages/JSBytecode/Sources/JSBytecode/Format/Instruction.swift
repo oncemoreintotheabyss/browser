@@ -126,8 +126,7 @@ public enum Instruction: Hashable, Sendable {
   /// destination if the binding is there; otherwise the destination keeps
   /// its value.
   case resolveWithBinding(Register, Register, NameIndex)
-  /// GetBindingValue of a `with` statement's object: destination, object,
-  /// name.
+  /// GetBindingValue of a `with` statement's object: destination, object, name.
   case getWithBinding(Register, Register, NameIndex)
   /// SetMutableBinding of a `with` statement's object: object, name, value.
   case setWithBinding(Register, NameIndex, Register)
@@ -135,9 +134,8 @@ public enum Instruction: Hashable, Sendable {
   /// destination, environment, how many parents to go up, slot. Made (with
   /// no prototype) and stored in the slot the first time.
   case evalVariables(Register, Register, UInt16, UInt16)
-  /// EvalDeclarationInstantiation's CreateMutableBinding(name, true) and
-  /// InitializeBinding to undefined in an eval variables object, unless it
-  /// has the name already: object, name.
+  /// EvalDeclarationInstantiation's CreateMutableBinding(name, true) and InitializeBinding to
+  /// undefined in an eval variables object, unless it has the name already: object, name.
   case declareEvalVariable(Register, NameIndex)
 
   // MARK: Globals

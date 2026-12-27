@@ -108,7 +108,7 @@ A page that never finishes rendering cannot be timed out inside the process, so 
 A page with a script is skipped as needing scripting.
 Results go to the conformance report under CSS, in the row of the folder's spec ("wpt CSS2", "wpt css-flexbox"), which adds up with the other packages' rows of the same name ([the conformance site's CSS page](https://oncemoreintotheabyss.github.io/browser/spec/css/)); the two folders take about two minutes together in a debug build.
 Pages named `.xht` or `.xhtml` are read as XHTML, as `--html` reads them.
-Pages are rendered without images and in no-quirks mode (#1258); many expected failures are for those reasons.
+Pages are rendered as `--html` renders them, with their images and in their document's mode.
 `css/CSS2/margin-padding-clear` (684 tests, 16 passing, three minutes) was tried first and left out until rendering is faster; most of its references draw with tables and images.
 Add folders one at a time, watching the run's length.
 

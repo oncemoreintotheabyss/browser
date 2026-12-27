@@ -1,0 +1,1 @@
+- Rendered reftest pages with their images and in their document's mode.

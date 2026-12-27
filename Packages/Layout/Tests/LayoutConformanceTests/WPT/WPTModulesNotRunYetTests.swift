@@ -21,7 +21,6 @@ import WPTSubtests
   /// `css/printing` tests printing across several specs, so it names none.
   static let directories: [String: String?] = [
     "css/css-anchor-position": "css-anchor-position-1",
-    "css/css-box": "css-box-3",
     "css/css-break": "css-break-3",
     "css/css-content": "css-content-3",
     "css/css-display": "css-display-3",
@@ -43,7 +42,6 @@ import WPTSubtests
 
   /// The folders of property files Style runs and reports in its rows of the same names.
   static let styleFolders = [
-    "css/css-box/parsing/",
     "css/css-content/parsing/",
     "css/css-display/parsing/",
     "css/css-lists/parsing/",

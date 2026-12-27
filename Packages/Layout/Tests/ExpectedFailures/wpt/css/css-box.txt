@@ -1,0 +1,7 @@
+margin-trim/block-container-block-end-last-child-with-border.html
+margin-trim/block-container-block-end-nested-last-child-with-border.html
+margin-trim/block-container-block-end-self-collapsing-children-nested-at-bottom.html
+margin-trim/block-container-block-end-self-collapsing-children-nested-margin-trim.html
+margin-trim/block-container-block-end-self-collapsing-children-offsets-nested-multiple-times.html
+margin-trim/block-container-block-end-self-collapsing-children-offsets-nested-once.html
+margin-trim/block-container-block-end-self-collapsing-children-offsets.html

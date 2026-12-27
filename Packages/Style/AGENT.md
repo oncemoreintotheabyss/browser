@@ -50,6 +50,10 @@ Exposed:
 - `ColorSerialization.serialization(of:)`: a `<color>` component value as CSS Color 4, section 15, serializes its declared value, in its own space before gamut mapping; nil when it is not a color or is known only when computed (`currentcolor`, `light-dark()`).
 - `FontMetrics`: the font metrics font-relative units use, as multiples of the font size, and `FontMetrics.fallback`.
 
+### `PageStyle`
+
+A library of its own, so that the `Style` library does not depend on ScriptEngineInterface: `PageStyleDeclarations()`, ScriptEngineInterface's `StyleDeclarationParsing` (`element.style` and `CSS.supports()`) answered by `DeclarationParser`, for any package's page tests and the app's page.
+
 ### `print-styles`
 
 The command-line tool of milestone E-3: an HTML file in, every element with its computed style out.

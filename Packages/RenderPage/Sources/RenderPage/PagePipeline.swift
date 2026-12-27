@@ -56,7 +56,7 @@ public struct PagePipeline: Sendable {
     }
     let response = TransportResponse(
       url: webURL,
-      contentType: nil,
+      contentType: LocalFileContentType.of(url),
       body: Array(try Data(contentsOf: url))
     )
     let documentLoader = DocumentLoader(isScriptingEnabled: Self.scripting != .none)

@@ -22,6 +22,21 @@ extension DateTimeFormat {
 
   /// The locale's own hour cycle, the first of its preferred ones.
   public static func defaultHourCycle(locale: String) -> String {
-    LanguageTag(parsing: locale).flatMap { LocaleInfo.hourCycles(of: $0).first } ?? "h23"
+    hourCycles(locale: locale).first ?? "h23"
+  }
+
+  /// [[HourCycle12]]: the locale's preferred 12-hour cycle, `h11` or `h12`.
+  public static func hourCycle12(locale: String) -> String {
+    hourCycles(locale: locale).first { $0 == "h11" || $0 == "h12" } ?? "h12"
+  }
+
+  /// [[HourCycle24]]: the locale's preferred 24-hour cycle, `h23` or `h24`.
+  public static func hourCycle24(locale: String) -> String {
+    hourCycles(locale: locale).first { $0 == "h23" || $0 == "h24" } ?? "h23"
+  }
+
+  /// The hour cycles CLDR allows in the locale, most preferred first.
+  private static func hourCycles(locale: String) -> [String] {
+    LanguageTag(parsing: locale).map(LocaleInfo.hourCycles(of:)) ?? []
   }
 }

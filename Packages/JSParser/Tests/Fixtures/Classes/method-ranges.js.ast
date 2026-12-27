@@ -1,0 +1,46 @@
+program [0..<130] sourceType=script isStrict=false
+  body:
+    classDeclaration [0..<129]
+      name: identifier [6..<7] name=A
+      body:
+        methodDefinition [27..<33] kind=method flags=[static]
+          key: identifier [27..<28] name=f
+          value: functionExpression [28..<33] flags=[simpleParameters, strict]
+            parameters: []
+            body: blockStatement [31..<33]
+              body: []
+        methodDefinition [43..<58] kind=method flags=[computed, static]
+          key: identifier [51..<52] name=k
+          value: functionExpression [53..<58] flags=[async, generator, simpleParameters, strict]
+            parameters: []
+            body: blockStatement [56..<58]
+              body: []
+        methodDefinition [68..<78] kind=getter flags=[static]
+          key: identifier [72..<73] name=g
+          value: functionExpression [73..<78] flags=[simpleParameters, strict]
+            parameters: []
+            body: blockStatement [76..<78]
+              body: []
+        methodDefinition [86..<92] kind=method flags=[]
+          decorators:
+            identifier [82..<85] name=dec
+          key: identifier [86..<87] name=m
+          value: functionExpression [87..<92] flags=[simpleParameters, strict]
+            parameters: []
+            body: blockStatement [90..<92]
+              body: []
+        methodDefinition [107..<118] kind=setter flags=[static]
+          decorators:
+            identifier [96..<99] name=dec
+          key: identifier [111..<112] name=s
+          value: functionExpression [112..<118] flags=[simpleParameters, strict]
+            parameters:
+              identifier [113..<114] name=v
+            body: blockStatement [116..<118]
+              body: []
+        methodDefinition [121..<127] kind=method flags=[]
+          key: identifier [121..<122] name=n
+          value: functionExpression [122..<127] flags=[simpleParameters, strict]
+            parameters: []
+            body: blockStatement [125..<127]
+              body: []

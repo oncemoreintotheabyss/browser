@@ -54,6 +54,7 @@ The differences:
 - **A directive** is an `expressionStatement` with `isDirective`.
 - **`export` of a declaration** is `exportDeclaration`; `exportNamedDeclaration` is only the `export { ... }` form.
 - **A shorthand property** (`{ a }`) has two `identifier` nodes with the same range, one as key and one as value.
+- **A class method** (`methodDefinition`) spans its MethodDefinition, without decorators or `static`, so its range is the source text Function.prototype.toString gives; ESTree's starts at the class element.
 - **`using`** and **`await using`** are `variableDeclaration` kinds.
 - **`superExpression`** and **`thisExpression`** are named as expressions; `metaProperty` carries which of the two it is.
 - **Patterns**: a pattern that was parsed as an expression (the left of `=`, arrow parameters, the head of `for-in` and `for-of`) is rewritten in place to `arrayPattern`, `objectPattern`, `assignmentPattern`, and `restElement`.

@@ -49,7 +49,7 @@ extension JSLexer {
     var raw: [UInt16] = []
     raw.reserveCapacity(offset - start)
     var isAfterCarriageReturn = false
-    for codeUnit in text(from: start, to: offset).utf16 {
+    for codeUnit in codeUnits(from: start, to: offset) {
       let isLineFeedOfPair = isAfterCarriageReturn && codeUnit == UInt16(ASCII.lineFeed)
       isAfterCarriageReturn = codeUnit == UInt16(ASCII.carriageReturn)
       if !isLineFeedOfPair {

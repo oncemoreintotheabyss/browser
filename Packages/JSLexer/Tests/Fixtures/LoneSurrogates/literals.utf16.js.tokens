@@ -1,0 +1,13 @@
+1:0 stringLiteral "a\uD800b"
+1:8 punctuator +
+1:10 stringLiteral "\uDC00"
+1:16 punctuator +
+1:18 template head cooked "x\uDBFF" raw "x\uDBFF"
+1:25 identifierName y
+1:26 template tail cooked "\uDFFF" raw "\uDFFF"
+1:32 punctuator +
+1:34 regularExpressionLiteral /\uD800+/u
+1:41 punctuator ;
+2:0 newline stringLiteral "\uD83D\uDE00"
+2:6 punctuator ;
+3:0 newline endOfFile

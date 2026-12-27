@@ -47,12 +47,12 @@ extension JSLexer {
 
   /// Consumes the code point at `offset` and appends it to `codeUnits` as UTF-16.
   mutating func appendSourceCharacter(to codeUnits: inout [UInt16]) {
-    guard let (scalar, length) = peekScalar() else { return }
+    guard let (codePoint, length) = peekCodePoint() else { return }
     // <LS> and <PS> may appear in string literals and templates, and still end a line.
     if !consumeLineTerminatorSequence() {
       offset += length
     }
-    Self.append(codePoint: scalar.value, to: &codeUnits)
+    Self.append(codePoint: codePoint, to: &codeUnits)
   }
 
   /// Appends a code point, which may be a lone surrogate, as one or two UTF-16 code units.

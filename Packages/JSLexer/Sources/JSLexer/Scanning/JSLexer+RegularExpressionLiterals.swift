@@ -11,7 +11,7 @@ extension JSLexer {
     while let byte = peek(), lineTerminatorSequenceLength() == nil {
       switch byte {
       case ASCII.slash where !isInClass:
-        let body = text(from: bodyStart, to: offset)
+        let body = codeUnits(from: bodyStart, to: offset)
         offset += 1
         return JSRegularExpressionLiteral(body: body, flags: scanRegularExpressionFlags())
       case ASCII.backslash:

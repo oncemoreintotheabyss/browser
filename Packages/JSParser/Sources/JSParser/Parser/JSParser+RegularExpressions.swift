@@ -16,7 +16,7 @@ extension JSParser {
   ) throws(JSSyntaxError) {
     do {
       let flags = try JSRegExpFlags(source: literal.flags.utf16)
-      _ = try JSRegExpPattern(source: literal.body.utf16, flags: flags)
+      _ = try JSRegExpPattern(source: literal.body, flags: flags)
     } catch {
       throw JSSyntaxError(message: error.message, utf8Offset: offset)
     }

@@ -21,15 +21,14 @@ import Testing
   }
 
   /// Source text cut off anywhere, scanned under any goal, gives tokens or a lexical error: the lexer
-  /// never reads past the end, never loops, and always moves forward.
+  /// never reads past the end, never loops, and always moves forward. The source is cut by code
+  /// units, so a cut through a surrogate pair leaves a lone surrogate at the end.
   @Test(arguments: Fixture.all(in: ""))
   func everyPrefixIsScannedToTheEnd(fixture: Fixture) throws {
-    let scalars = Array(try fixture.source().unicodeScalars)
-    for length in 0...scalars.count {
-      var prefix = String.UnicodeScalarView()
-      prefix.append(contentsOf: scalars[..<length])
+    let codeUnits = try fixture.codeUnits()
+    for length in 0...codeUnits.count {
       for goal in JSLexicalGoal.allCases {
-        var lexer = JSLexer(source: String(prefix), sourceType: .script)
+        var lexer = JSLexer(codeUnits: codeUnits[..<length], sourceType: .script)
         var previousEnd = 0
         while let token = try? lexer.nextToken(goal: goal), token.kind != .endOfFile {
           #expect(token.endOffset > previousEnd, "\(fixture.path) cut at \(length) under \(goal)")

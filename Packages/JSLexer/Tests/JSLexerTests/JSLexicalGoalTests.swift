@@ -15,7 +15,7 @@ import Testing
 
   @Test(arguments: [JSLexicalGoal.inputElementRegExp, .inputElementRegExpOrTemplateTail])
   func slashStartsARegularExpression(goal: JSLexicalGoal) throws {
-    let expected = JSRegularExpressionLiteral(body: "=a", flags: "g")
+    let expected = JSRegularExpressionLiteral(body: Array("=a".utf16), flags: "g")
     #expect(try firstToken(of: "Goals/slash.js", goal: goal) == .regularExpressionLiteral(expected))
   }
 

@@ -1,0 +1,5 @@
+hyphens #7
+hyphens #8
+text-align #5
+text-transform
+word-spacing decisions/not-on-file.md

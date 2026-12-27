@@ -106,6 +106,17 @@ import Testing
     #expect(try exec("", "gu", "\u{1D306}", lastIndex: 1) == [""])
   }
 
+  @Test func unicodeBackreferenceDoesNotMatchHalfOfAPair() throws {
+    let forward = JSRegExpMatcher(pattern: try parse("foo(.+)bar\\1", "u"))
+    let foo: [UInt16] = Array("foo".utf16)
+    let bar: [UInt16] = Array("bar".utf16)
+    #expect(try forward.exec(foo + [0xD834] + bar + [0xD834, 0xDC00], lastIndex: 0) == nil)
+    #expect(try forward.exec(foo + [0xD834] + bar + [0xD834, 0x41], lastIndex: 0) != nil)
+    let backward = JSRegExpMatcher(pattern: try parse("(?<=\\1bar(.+))$", "u"))
+    #expect(try backward.exec([0xD834, 0xDC00] + bar + [0xDC00], lastIndex: 0) == nil)
+    #expect(try backward.exec([0x41, 0xDC00] + bar + [0xDC00], lastIndex: 0) != nil)
+  }
+
   @Test func namedGroupsWithTheSameName() throws {
     let matcher = JSRegExpMatcher(pattern: try parse("(?<a>x)|(?<a>y)"))
     let match = try #require(try matcher.exec(Array("y".utf16), lastIndex: 0))

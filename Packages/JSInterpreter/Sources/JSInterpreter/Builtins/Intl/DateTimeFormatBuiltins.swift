@@ -56,7 +56,7 @@ extension JSRuntime {
     let options = try coerceOptionsToObject(value)
     _ = heap.root(.object(options))
     _ = try localeMatcherOption(options)
-    var requestedValues: [String: String] = [:]
+    var requestedValues: [String: String?] = [:]
     if let calendar = try typeOption(options, "calendar", key: "ca") {
       requestedValues["ca"] = calendar.value.joined(separator: "-")
     }
@@ -66,7 +66,12 @@ extension JSRuntime {
     let hour12 = try booleanOption(options, "hour12")
     let hourCycles = ["h11", "h12", "h23", "h24"]
     let hourCycle = try stringOption(options, "hourCycle", allowed: hourCycles)
-    if hour12 == nil, let hourCycle { requestedValues["hc"] = hourCycle }
+    // hour12 makes [[hc]] null, which drops a -u-hc- keyword.
+    if hour12 != nil {
+      requestedValues.updateValue(nil, forKey: "hc")
+    } else if let hourCycle {
+      requestedValues["hc"] = hourCycle
+    }
     let resolved = DateTimeFormat.availableLocales.resolveLocale(
       requested, options: requestedValues, relevantExtensionKeys: ["ca", "hc", "nu"],
       localeData: Self.dateTimeFormatLocaleData)

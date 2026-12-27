@@ -1,4 +1,0 @@
-hourCycle-default.js sloppy
-hourCycle-default.js strict
-resolved-locale-with-hc-unicode.js sloppy
-resolved-locale-with-hc-unicode.js strict

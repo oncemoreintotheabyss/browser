@@ -25,6 +25,13 @@ struct CompilationUnit {
   let tree: JSSyntaxTree
   let analysis: JSScopeAnalysis
   let lines: SourceLines
+  /// The source's UTF-16 code units, which every function's source text
+  /// shares.
+  let sourceCodeUnits: [UInt16]
+  /// The range of each function whose source text is not its own node's:
+  /// a method's is its MethodDefinition, and a class constructor's the
+  /// whole class.
+  var sourceRanges: [JSNodeID: JSSourceRange] = [:]
   var placements: [BindingPlacement]
   /// The number of slots of each scope's environment; zero for a scope that
   /// needs none.
@@ -68,9 +75,11 @@ struct CompilationUnit {
     self.isEval = isEval || directEvalSite != nil
     self.directEvalSite = directEvalSite
     lines = SourceLines(source)
+    sourceCodeUnits = Array(source.utf16)
     placements = Array(repeating: .register, count: analysis.bindings.count)
     slotCounts = Array(repeating: 0, count: analysis.scopes.count)
     indexNodes()
+    indexSourceRanges()
     placeBindings()
     findCheckedReferences()
   }

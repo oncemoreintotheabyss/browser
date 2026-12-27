@@ -10,6 +10,10 @@ public struct CodeBlock: Hashable, Sendable {
   /// The function's name as SetFunctionName would give it, when it is known
   /// at compile time; empty otherwise.
   public var name: [UInt16]
+  /// The function's [[SourceText]]; nil for a Script, a Module, eval code,
+  /// and a class's field initializers and static blocks, whose source text
+  /// no script can ask for.
+  public var sourceText: SourceText?
   public var flags: CodeFlags
   /// ExpectedArgumentCount: the function's `length`.
   public var length: Int

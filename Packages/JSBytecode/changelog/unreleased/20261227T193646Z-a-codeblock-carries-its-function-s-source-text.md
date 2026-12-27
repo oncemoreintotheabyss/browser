@@ -1,0 +1,1 @@
+- A CodeBlock carries its function's source text, a UTF-16 range of the source it was compiled from.

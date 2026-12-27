@@ -1,0 +1,187 @@
+script "" [usesThis] length 0 parameters 0 registers 16
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 declareGlobals
+  3 createClosure(r4, f0, r2)
+  4 defineGlobalFunction(n0, r4)
+  5 loadConstant(r3, c0)
+  6 createClosure(r4, f1, r2)
+  7 setGlobal(n1, r4)
+  8 createClosure(r4, f2, r2)
+  9 setGlobal(n2, r4)
+  10 newObject(r4)
+  11 createClosure(r5, f3, r2)
+  12 setHomeObject(r5, r4)
+  13 defineField(r4, n5, r5)
+  14 createClosure(r5, f4, r2)
+  15 setHomeObject(r5, r4)
+  16 defineField(r4, n6, r5)
+  17 loadConstant(r5, c1)
+  18 createClosure(r6, f5, r2)
+  19 setHomeObject(r6, r4)
+  20 defineGetter(r4, r5, r6)
+  21 loadConstant(r5, c2)
+  22 createClosure(r6, f6, r2)
+  23 setHomeObject(r6, r4)
+  24 defineSetter(r4, r5, r6)
+  25 getGlobal(r5, n7)
+  26 toPropertyKey(r5, r5)
+  27 createClosure(r6, f7, r2)
+  28 setFunctionName(r6, r5)
+  29 setHomeObject(r6, r4)
+  30 defineIndexedField(r4, r5, r6)
+  31 createClosure(r5, f8, r2)
+  32 defineField(r4, n8, r5)
+  33 setGlobal(n3, r4)
+  34 createEnvironment(r6, r2, 1)
+  35 newPrivateName(r7, c3)
+  36 setSlot(r6, 0, 0, r7)
+  37 getGlobal(r8, n10)
+  38 createClass(r7, f9, r6)
+  39 getSlot(r9, r6, 0, 0)
+  40 createClosure(r10, f10, r6)
+  41 definePrivateMethod(r8, r9, r10, 0)
+  42 newArray(r9)
+  43 getSlot(r10, r6, 0, 0)
+  44 loadUndefined(r11)
+  45 appendElement(r9, r10)
+  46 appendElement(r9, r11)
+  47 getGlobal(r10, n7)
+  48 toPropertyKey(r10, r10)
+  49 createClosure(r11, f11, r6)
+  50 setFunctionName(r11, r10)
+  51 defineClassMethod(r7, r10, r11, 0)
+  52 loadConstant(r10, c4)
+  53 createClosure(r11, f12, r6)
+  54 setHomeObject(r11, r8)
+  55 appendElement(r9, r10)
+  56 appendElement(r9, r11)
+  57 createClosure(r12, f13, r6)
+  58 setClassFields(r7, r9)
+  59 move(r5, r7)
+  60 setHomeObject(r12, r7)
+  61 move(r14, r12)
+  62 move(r15, r7)
+  63 call(r13, r14, 0)
+  64 move(r4, r7)
+  65 initializeGlobalLexical(n4, r4)
+  66 loadEmpty(r6)
+  67 createClass(r5, f14, r2)
+  68 move(r4, r5)
+  69 move(r3, r5)
+  70 return(r3)
+  c0 = "é 😀"
+  c1 = "c d"
+  c2 = "s"
+  c3 = "#x"
+  c4 = "field"
+  n0 = f
+  n1 = g
+  n2 = h
+  n3 = o
+  n4 = A
+  n5 = m
+  n6 = n
+  n7 = k
+  n8 = p
+  n9 = x
+  n10 = Object
+  n11 = B
+  global var n1 n2 n3
+  global function n0
+  global let n4
+  f0:
+    normal "f" [constructor] length 2 parameters 2 registers 7
+      0 nop
+      1 add(r6, r2, r3)
+      2 return(r6)
+      3 loadUndefined(r5)
+      4 return(r5)
+  f1:
+    normal "𝒻" [constructor] length 0 parameters 0 registers 4
+      0 nop
+      1 loadUndefined(r3)
+      2 return(r3)
+  f2:
+    arrow "h" [async] length 1 parameters 1 registers 7
+      0 nop
+      1 asyncFunctionStart(r4)
+      2 move(r5, r2)
+      3 asyncFunctionResolve(r4, r5)
+      4 asyncFunctionReject(r4, r6)
+      n0 = x
+      handler [2, 4) -> @4 in r6
+  f3:
+    method "m" [] length 0 parameters 0 registers 4
+      0 nop
+      1 loadUndefined(r3)
+      2 return(r3)
+  f4:
+    generator "n" [async] length 0 parameters 0 registers 6
+      0 nop
+      1 generatorStart(r4)
+      2 loadUndefined(r3)
+      3 asyncFunctionResolve(r4, r3)
+      4 asyncFunctionReject(r4, r5)
+      handler [2, 4) -> @4 in r5
+  f5:
+    getter "get c d" [] length 0 parameters 0 registers 5
+      0 nop
+      1 loadInteger(r4, 1)
+      2 return(r4)
+      3 loadUndefined(r3)
+      4 return(r3)
+  f6:
+    setter "set s" [] length 1 parameters 1 registers 5
+      0 nop
+      1 loadUndefined(r4)
+      2 return(r4)
+  f7:
+    method "" [] length 0 parameters 0 registers 4
+      0 nop
+      1 loadUndefined(r3)
+      2 return(r3)
+  f8:
+    normal "p" [constructor] length 0 parameters 0 registers 4
+      0 nop
+      1 loadUndefined(r3)
+      2 return(r3)
+  f9:
+    classConstructor "A" [strict, constructor, usesThis, derived] length 0 parameters 0 registers 7
+      0 nop
+      1 superCall(r4, r5, 0)
+      2 loadUndefined(r3)
+      3 return(r3)
+  f10:
+    method "#x" [strict] length 0 parameters 0 registers 4
+      0 nop
+      1 loadUndefined(r3)
+      2 return(r3)
+  f11:
+    generator "" [strict, async] length 0 parameters 0 registers 6
+      0 nop
+      1 generatorStart(r4)
+      2 loadUndefined(r3)
+      3 asyncFunctionResolve(r4, r3)
+      4 asyncFunctionReject(r4, r5)
+      handler [2, 4) -> @4 in r5
+  f12:
+    method "" [strict] length 0 parameters 0 registers 4
+      0 loadClosureEnvironment(r2)
+      1 createClosure(r3, f0, r2)
+      2 return(r3)
+      f0:
+        arrow "field" [strict] length 0 parameters 0 registers 4
+          0 nop
+          1 loadInteger(r3, 1)
+          2 return(r3)
+  f13:
+    method "" [strict] length 0 parameters 0 registers 4
+      0 nop
+      1 loadUndefined(r3)
+      2 return(r3)
+  f14:
+    classConstructor "B" [strict, constructor] length 0 parameters 0 registers 5
+      0 initializeFields
+      1 loadUndefined(r2)
+      2 return(r2)

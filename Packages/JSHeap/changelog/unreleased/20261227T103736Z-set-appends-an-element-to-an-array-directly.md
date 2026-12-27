@@ -1,0 +1,1 @@
+- [[Set]] appends an element to an array directly when nothing on its prototype chain has index properties.

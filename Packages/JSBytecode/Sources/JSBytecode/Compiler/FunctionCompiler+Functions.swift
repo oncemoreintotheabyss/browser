@@ -85,10 +85,12 @@ extension FunctionCompiler {
     try initializeFunctionScope(isSimple: isSimple)
     if isSimple { mapArguments(positional) }
     isCompilingParameters = !isSimple
+    // The rest array is in its register from the start of the call, so the
+    // register is taken before the other parameters' defaults use any.
+    let rest = hasRest ? allocate() : nil
+    code.restRegister = rest
     if !isSimple { try bindParameters(Array(positional)) }
-    if hasRest, case .restElement(let target) = tree[parameters[parameters.count - 1]].kind {
-      let rest = allocate()
-      code.restRegister = rest
+    if let rest, case .restElement(let target) = tree[parameters[parameters.count - 1]].kind {
       try bindPattern(target, from: rest, mode: .initialize)
     }
     isCompilingParameters = false

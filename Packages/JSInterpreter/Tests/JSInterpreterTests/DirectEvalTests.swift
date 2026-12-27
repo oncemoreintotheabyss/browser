@@ -15,4 +15,26 @@ import Testing
   func spreadArguments(_ source: String, _ expected: String) {
     #expect(evaluate(source) == expected)
   }
+
+  /// A sloppy `var` that eval declares in a parameter's default lives in
+  /// the environment every parameter expression closes over
+  /// (FunctionDeclarationInstantiation step 20), a rest element's too.
+  @Test(
+    arguments: [
+      (
+        "var x = 'outside'; var p1, p2; (function (_ = p1 = function () { return x },"
+          + " __ = (eval('var x = \"inside\"'), p2 = function () { return x })) {})();"
+          + " p1() + ' ' + p2()",
+        "inside inside"
+      ),
+      (
+        "var x = 'outside'; var p1, p2; (function (_ = p1 = function () { return x },"
+          + " ...[__ = (eval('var x = \"inside\"'), p2 = function () { return x })]) {})();"
+          + " p1() + ' ' + p2()",
+        "inside inside"
+      ),
+    ] as [(String, String)])
+  func variablesDeclaredInParameters(_ source: String, _ expected: String) {
+    #expect(evaluate(source) == expected)
+  }
 }

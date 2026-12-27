@@ -1,2 +1,0 @@
-scope-gen-meth-param-rest-elem-var-open.js sloppy
-scope-meth-param-rest-elem-var-open.js sloppy

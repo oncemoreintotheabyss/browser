@@ -1,0 +1,1 @@
+- A rest parameter's register is no longer reused by an earlier parameter's default with a sloppy direct eval.

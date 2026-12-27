@@ -42,6 +42,8 @@
         && bindings.formOwner(other) === form));
   }
 
+  bindings.radioGroup = groupOf;
+
   // A checkedness set to true unchecks the other radio buttons of the group.
   function uncheckOthers(control) {
     if (!bindings.isRadioButton(control)) return;

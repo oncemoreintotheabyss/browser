@@ -45,4 +45,19 @@ import Testing
         "x@example.com",
       ])
   }
+
+  @Test func clickingACheckboxOrRadioButtonChecksItUnlessTheClickIsCanceled() throws {
+    let page = DocumentPage("controls.html")
+    try page.run("checkable-clicks.js")
+
+    #expect(
+      page.messages == [
+        "false false false newsletter:input:true:true:false newsletter:change:true:true:false",
+        "false true 0",
+        "true false basic:input:true:true:true basic:change:true:true:true",
+        "true 0",
+        "true false 0",
+        "true 0",
+      ])
+  }
 }

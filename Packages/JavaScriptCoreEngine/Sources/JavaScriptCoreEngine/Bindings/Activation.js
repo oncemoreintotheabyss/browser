@@ -45,8 +45,21 @@
     if (bindings.isWindow(target) || !(target instanceof bindings.interfaces.Node)) return false;
     const handle = bindings.handle(target);
     if (native.nodeType(handle) !== 1) return false;
-    return bindings.isSubmitButton(handle) || isResetButton(handle) || isHyperlink(handle);
+    return bindings.isSubmitButton(handle) || isResetButton(handle) || bindings.isCheckable(handle) ||
+      isHyperlink(handle);
   };
+
+  // Runs the activation target's legacy pre-activation behavior, before the event's
+  // listeners, and gives what its activation or canceled activation needs; null for an
+  // element without one.
+  // https://dom.spec.whatwg.org/#eventtarget-legacy-pre-activation-behavior
+  bindings.legacyPreActivation = function (target) {
+    const handle = bindings.handle(target);
+    return bindings.isCheckable(handle) ? bindings.preActivateCheckable(handle) : null;
+  };
+
+  // https://dom.spec.whatwg.org/#eventtarget-legacy-canceled-activation-behavior
+  bindings.legacyCanceledActivation = (preActivation) => preActivation?.undo();
 
   // https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-type-reset
   // https://html.spec.whatwg.org/multipage/input.html#reset-button-state-(type=reset)
@@ -59,7 +72,11 @@
   bindings.isActivationEvent = (event) =>
     event instanceof bindings.interfaces.MouseEvent && event.type === "click";
 
-  bindings.runActivationBehavior = (target) => activate(bindings.handle(target));
+  bindings.runActivationBehavior = function (target, event, preActivation) {
+    const handle = bindings.handle(target);
+    if (bindings.isCheckable(handle)) bindings.activateCheckable(handle, preActivation);
+    else activate(handle);
+  };
 
   // Follows a hyperlink: its `href` parsed against the document's base URL navigates the
   // window its `target` chooses. No target, or `_self`, chooses the element's own window,

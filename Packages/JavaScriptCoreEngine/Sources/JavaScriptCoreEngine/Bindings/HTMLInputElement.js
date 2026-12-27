@@ -16,6 +16,11 @@
 
   // The indeterminate IDL attribute's flag, which no content attribute keeps.
   const indeterminate = new WeakSet();
+  bindings.isIndeterminate = (input) => indeterminate.has(bindings.wrap(input));
+  bindings.setIndeterminate = function (input, value) {
+    if (value) indeterminate.add(bindings.wrap(input));
+    else indeterminate.delete(bindings.wrap(input));
+  };
 
   class HTMLInputElement extends bindings.interfaces.HTMLElement {
     constructor() { bindings.illegalConstructor(); }

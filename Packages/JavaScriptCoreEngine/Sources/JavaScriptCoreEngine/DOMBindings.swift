@@ -162,6 +162,7 @@ final class DOMBindings {
     "HTMLInputElement",
     "HTMLTextAreaElement",
     "Activation",
+    "CheckableActivation",
     "Forms",
     "URLSearchParams",
     "URL",

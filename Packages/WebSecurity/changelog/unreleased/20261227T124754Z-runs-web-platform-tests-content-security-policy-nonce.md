@@ -1,0 +1,1 @@
+- Runs web-platform-tests' content-security-policy/nonce-hiding/nonces.html whole.

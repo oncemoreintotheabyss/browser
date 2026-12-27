@@ -166,6 +166,8 @@ A file whose helper lies outside them counts as a lower bound, as if the helper 
 "wpt sanitizer-api" runs every page of `sanitizer-api/` the same way (`WPTSanitizerPageTests`, #3198), JavaScriptCore's `Sanitizer` class configured by this package's `SanitizerConfig` (`PageSanitizing`, through ScriptEngineInterface's `HTMLSanitizing`).
 `setHTML()` and `parseHTML()` parse with this package's configuration as the HTML parser asks it (`ParserSanitizerConfiguration`, from `SanitizerConfig.forParsing`).
 Their `fetch()` is answered from the checkout with wptserve's substitutions (WPTTestharness's `CheckoutFetcher`), so the tree-construction pages read their `.sub.dat` cases; the test target's header rules forbid nothing, since it cannot depend on Fetch.
+`WPTCSPPageTests` runs the `content-security-policy` pages that need only the bindings the same way: `nonce-hiding/nonces.html`, whose basic cases fail until the bindings hide nonces (#3635).
+The pages that check what a policy blocks do not run yet: the page enforces no Content Security Policy on its own scripts.
 
 ## Decisions
 

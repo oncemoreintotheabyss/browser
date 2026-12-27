@@ -48,8 +48,9 @@ script "" [usesThis] length 0 parameters 0 registers 8
       f0:
         arrow "bind" [strict, usesThis, sharesThis] length 0 parameters 0 registers 6
           0 nop
-          1 superCall(r3, r4, 0)
-          2 return(r3)
+          1 getSuperConstructor(r4)
+          2 superCall(r3, r4, 0)
+          3 return(r3)
       f1:
         arrow "read" [strict, usesThis, sharesThis] length 0 parameters 0 registers 4
           0 loadClosureEnvironment(r2)

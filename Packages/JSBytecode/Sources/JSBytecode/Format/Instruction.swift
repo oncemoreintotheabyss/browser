@@ -230,11 +230,9 @@ public enum Instruction: Hashable, Sendable {
 
   // MARK: Classes
 
-  /// ClassDefinitionEvaluation's two objects. On entry the register after
-  /// the first holds the superclass, or empty for a class without
-  /// `extends`; the constructor made from the function goes in the first
-  /// and its prototype in the one after. The last operand is the
-  /// environment.
+  /// ClassDefinitionEvaluation's two objects. On entry the register after the first holds the
+  /// superclass, or empty for a class without `extends`; the constructor made from the function
+  /// goes in the first and its prototype in the one after. The last operand is the environment.
   case createClass(Register, FunctionIndex, Register)
   /// A class method (kind 0), getter (1), or setter (2): object, key,
   /// function, kind. Not enumerable; sets the function's [[HomeObject]].
@@ -244,9 +242,11 @@ public enum Instruction: Hashable, Sendable {
   case setClassFields(Register, Register)
   /// InitializeInstanceElements: defines the callee's fields on `this`.
   case initializeFields
-  /// `super(...)`: destination, the first of three registers before the
-  /// arguments, and the argument count. Binds `this` and initializes the
-  /// fields.
+  /// GetSuperConstructor, before a `super(...)`'s arguments are evaluated: destination gets the
+  /// active function's [[Prototype]].
+  case getSuperConstructor(Register)
+  /// `super(...)`: destination, the first of three registers before the arguments, which holds
+  /// the super constructor, and the argument count. Binds `this` and initializes the fields.
   case superCall(Register, Register, UInt16)
   case superCallWithSpread(Register, Register)
   /// GetSuperBase: the [[Prototype]] of the running method's

@@ -74,6 +74,7 @@ extension FunctionCompiler {
     let hasSpread = tree[arguments].contains { Self.isSpread(tree[$0].kind) }
     let first = allocate(hasSpread ? 3 : 2 + Int(arguments.count))
     if Self.isSuper(tree[callee].kind) {
+      emit(.getSuperConstructor(first))
       try compileArguments(arguments, from: first.advanced(by: 2), spread: hasSpread)
       noteLocation(of: node)
       emit(

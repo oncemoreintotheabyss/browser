@@ -82,6 +82,14 @@ import Testing
     #expect(resolved.values["co"] == collation)
   }
 
+  @Test func aNullOptionReplacesTheExtensionsValue() {
+    let resolved = available.resolveLocale(
+      ["de-u-co-phonebk"], options: ["co": String?.none], relevantExtensionKeys: ["co"]
+    ) { _, _ in [nil, "phonebk"] }
+    #expect(resolved.values["co"] == nil)
+    #expect(resolved.locale == "de")
+  }
+
   @Test func theSystemsLocalesAreCanonicalAndIncludeTheDefault() {
     let system = AvailableLocales.system
     #expect(system.tags.contains("en"))

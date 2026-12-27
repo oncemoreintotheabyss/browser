@@ -13,7 +13,8 @@ extension AvailableLocales {
   /// relevantExtensionKeys, localeData ), with LookupMatcher as the matcher
   /// for both `lookup` and `best fit`.
   ///
-  /// `options` holds the string value of each key an option gave.
+  /// `options` holds the value of each key an option gave: a string, or nil
+  /// for null, as Intl.DateTimeFormat's `hour12` gives [[hc]].
   /// `localeData(locale, key)` lists the values a locale supports for a
   /// key, its default first; an empty list is a default of null, and so is
   /// a nil, which [[co]]'s lists begin with.
@@ -21,7 +22,7 @@ extension AvailableLocales {
   /// ECMA-402 section 9.2.7: <https://tc39.es/ecma402/#sec-resolvelocale>
   public func resolveLocale(
     _ requestedLocales: [String],
-    options: [String: String],
+    options: [String: String?],
     relevantExtensionKeys: [String],
     localeData: (_ locale: String, _ key: String) -> [String?]
   ) -> ResolvedLocale {
@@ -44,7 +45,7 @@ extension AvailableLocales {
         }
       }
       if let option = options[key] {
-        let optionValue = Self.canonicalizedValue(key: key, value: option)
+        let optionValue = option.map { Self.canonicalizedValue(key: key, value: $0) }
         if optionValue != value, keyLocaleData.contains(optionValue) {
           value = optionValue
           supportedKeyword = nil

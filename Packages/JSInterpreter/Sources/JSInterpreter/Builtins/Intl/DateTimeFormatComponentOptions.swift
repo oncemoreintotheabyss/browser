@@ -77,11 +77,10 @@ extension JSRuntime {
   static func resolvedHourCycle(hour12: Bool?, requested: String?, dataLocale: String)
     -> String
   {
-    let localeCycle = DateTimeFormat.defaultHourCycle(locale: dataLocale)
     switch hour12 {
-    case true?: return localeCycle == "h11" ? "h11" : "h12"
-    case false?: return localeCycle == "h24" ? "h24" : "h23"
-    case nil: return requested ?? localeCycle
+    case true?: return DateTimeFormat.hourCycle12(locale: dataLocale)
+    case false?: return DateTimeFormat.hourCycle24(locale: dataLocale)
+    case nil: return requested ?? DateTimeFormat.defaultHourCycle(locale: dataLocale)
     }
   }
 }

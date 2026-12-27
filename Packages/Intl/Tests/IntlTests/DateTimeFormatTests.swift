@@ -90,6 +90,16 @@ import Testing
     #expect(DateTimeFormat.defaultHourCycle(locale: "de-DE") == "h23")
   }
 
+  @Test(arguments: [
+    ("en-US", "h12", "h23"),
+    ("de-DE", "h12", "h23"),
+    ("ja", "h11", "h23"),
+  ])
+  func theTwelveAndTwentyFourHourCycles(locale: String, twelve: String, twentyFour: String) {
+    #expect(DateTimeFormat.hourCycle12(locale: locale) == twelve)
+    #expect(DateTimeFormat.hourCycle24(locale: locale) == twentyFour)
+  }
+
   @Test func styles() {
     let format = DateTimeFormat(
       DateTimeFormatOptions(

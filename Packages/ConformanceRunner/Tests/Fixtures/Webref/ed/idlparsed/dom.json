@@ -1,0 +1,84 @@
+{
+  "spec": {
+    "title": "DOM Standard",
+    "url": "https://dom.spec.whatwg.org/"
+  },
+  "idlparsed": {
+    "idlNames": {
+      "AbortSignal": {
+        "type": "interface",
+        "name": "AbortSignal",
+        "partial": false,
+        "extAttrs": [
+          {"type": "extended-attribute", "name": "Exposed", "rhs": {"type": "*", "value": null}, "arguments": []}
+        ],
+        "members": [
+          {"type": "operation", "name": "abort", "special": "static", "extAttrs": []},
+          {"type": "attribute", "name": "aborted", "special": "", "extAttrs": []}
+        ]
+      },
+      "Element": {
+        "type": "interface",
+        "name": "Element",
+        "partial": false,
+        "extAttrs": [
+          {"type": "extended-attribute", "name": "Exposed", "rhs": {"type": "identifier", "value": "Window"}, "arguments": []}
+        ],
+        "members": [
+          {"type": "attribute", "name": "id", "special": "", "extAttrs": []}
+        ]
+      },
+      "ElementCreationOptions": {
+        "type": "dictionary",
+        "name": "ElementCreationOptions",
+        "partial": false,
+        "extAttrs": [],
+        "members": [
+          {"type": "field", "name": "is", "extAttrs": []}
+        ]
+      },
+      "Node": {
+        "type": "interface",
+        "name": "Node",
+        "partial": false,
+        "extAttrs": [
+          {"type": "extended-attribute", "name": "Exposed", "rhs": {"type": "identifier", "value": "Window"}, "arguments": []}
+        ],
+        "members": [
+          {"type": "const", "name": "ELEMENT_NODE", "extAttrs": []},
+          {"type": "attribute", "name": "nodeName", "special": "", "extAttrs": []},
+          {"type": "operation", "name": "appendChild", "special": "", "extAttrs": []},
+          {"type": "operation", "name": "appendChild", "special": "", "extAttrs": []},
+          {"type": "operation", "name": "", "special": "getter", "extAttrs": []},
+          {"type": "constructor", "extAttrs": []},
+          {"type": "iterable", "extAttrs": []}
+        ]
+      },
+      "ParentNode": {
+        "type": "interface mixin",
+        "name": "ParentNode",
+        "partial": false,
+        "extAttrs": [],
+        "members": [
+          {"type": "operation", "name": "append", "special": "", "extAttrs": []}
+        ]
+      },
+      "WorkerOnly": {
+        "type": "interface",
+        "name": "WorkerOnly",
+        "partial": false,
+        "extAttrs": [
+          {"type": "extended-attribute", "name": "Exposed", "rhs": {"type": "identifier", "value": "Worker"}, "arguments": []}
+        ],
+        "members": [
+          {"type": "attribute", "name": "unseen", "special": "", "extAttrs": []}
+        ]
+      }
+    },
+    "idlExtendedNames": {
+      "Element": [
+        {"type": "includes", "target": "Element", "includes": "ParentNode", "extAttrs": []}
+      ]
+    }
+  }
+}

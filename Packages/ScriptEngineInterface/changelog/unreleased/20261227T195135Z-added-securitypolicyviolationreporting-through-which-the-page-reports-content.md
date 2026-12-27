@@ -1,0 +1,1 @@
+- Added SecurityPolicyViolationReporting, through which the page reports Content Security Policy violations for the engine to fire at a document.

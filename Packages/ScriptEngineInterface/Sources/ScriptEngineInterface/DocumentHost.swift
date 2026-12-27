@@ -106,6 +106,11 @@ public final class DocumentHost {
   /// policy came in a header, so no element's nonce is hidden.
   public let policyDelivery: (any ContentSecurityPolicyDelivery)?
 
+  /// Fires the Content Security Policy violations the page reports at the document. The
+  /// engine whose bindings reach the page through this host sets it; it is held weakly, as
+  /// those bindings hold the host.
+  public weak var violationReporting: (any SecurityPolicyViolationReporting)?
+
   /// Configures HTML sanitizers. Without it, the realm has no `Sanitizer` class.
   public let sanitizing: (any HTMLSanitizing)?
 

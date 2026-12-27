@@ -208,8 +208,10 @@ final class DOMBindings {
     shared = JSValue(newObjectIn: context)
   }
 
-  /// Defines the native functions, then runs the binding scripts.
+  /// Defines the native functions, runs the binding scripts, and becomes the host's
+  /// `violationReporting`.
   func install() {
+    defer { host.violationReporting = self }
     installTreeFunctions()
     installNodeComparisonFunctions()
     installRangeFunctions()

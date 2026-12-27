@@ -35,6 +35,7 @@ extension JSHeap {
     let newWritable = newLengthDescriptor.writable ?? true
     newLengthDescriptor.writable = true
     guard ordinaryDefineOwnProperty(array, lengthKey, newLengthDescriptor) else { return false }
+    truncateDenseElements(of: elements, to: newLength)
     for index in elementIndices(of: array).reversed() where index >= newLength {
       if !delete(array, .index(index)) {
         newLengthDescriptor.value = .number(Double(index) + 1)
@@ -47,5 +48,19 @@ extension JSHeap {
       _ = ordinaryDefineOwnProperty(array, lengthKey, PropertyDescriptor(writable: false))
     }
     return true
+  }
+
+  /// Deletes at once the dense elements at or past `newLength`, when no
+  /// sparse element is there: they are all configurable data properties, so
+  /// deleting them one by one from the end would succeed for each.
+  private mutating func truncateDenseElements(of elements: UInt32, to newLength: UInt32) {
+    let start = Int(newLength)
+    guard start < elementStores[elements].dense.count,
+      !elementStores[elements].sparse.keys.contains(where: { $0 >= newLength })
+    else { return }
+    elementStores[elements].dense.removeSubrange(start...)
+    while elementStores[elements].dense.last?.isEmpty == true {
+      elementStores[elements].dense.removeLast()
+    }
   }
 }

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "10.6-13-a-2.js sloppy",
+    "supported": false,
+    "decision": "decisions/a-sloppy-function-has-an-own-caller-that-is-null.md"
+  },
+  {
+    "id": "10.6-13-a-3.js sloppy",
+    "supported": false,
+    "decision": "decisions/a-sloppy-function-has-an-own-caller-that-is-null.md"
+  }
+]

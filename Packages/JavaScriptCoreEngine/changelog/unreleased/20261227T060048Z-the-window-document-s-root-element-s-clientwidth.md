@@ -1,0 +1,1 @@
+- The window document's root element's clientWidth and clientHeight, or in quirks mode its body element's, are the viewport's size.

@@ -18,6 +18,10 @@
     return string === "" ? null : string;
   }
 
+  // An element's client area as far as it is known without layout, or null.
+  const clientSize = (element) =>
+    bindings.viewportClientSize?.(element) ?? bindings.renderedSize?.(element) ?? null;
+
   // The descendants of `root` with `localName` in `namespace`, either "*" for any, for
   // Document's and Element's getElementsByTagNameNS().
   // https://dom.spec.whatwg.org/#concept-getelementsbytagnamens
@@ -98,11 +102,12 @@
       bindings.replaceWithMarkup(this, (context) => adjacentFragment(context, markup));
     }
 
-    // With no layout, no element has a box, so its client area is 0 by 0, except an `img`,
-    // whose rendered size the image bindings give (`bindings.renderedSize`).
+    // With no layout, no element has a box, so its client area is 0 by 0, except the one that
+    // stands for the viewport, whose size the window gives (`bindings.viewportClientSize`), and
+    // an `img`, whose rendered size the image bindings give (`bindings.renderedSize`).
     // https://drafts.csswg.org/cssom-view/#dom-element-clientwidth
-    get clientWidth() { return bindings.renderedSize?.(this)?.width ?? 0; }
-    get clientHeight() { return bindings.renderedSize?.(this)?.height ?? 0; }
+    get clientWidth() { return clientSize(this)?.width ?? 0; }
+    get clientHeight() { return clientSize(this)?.height ?? 0; }
 
     // https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-insertadjacenthtml
     insertAdjacentHTML(position, string) {

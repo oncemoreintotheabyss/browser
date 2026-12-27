@@ -2,7 +2,8 @@
 // attribute is the element's [[CryptographicNonce]] slot, not its content attribute: setting
 // the `nonce` attribute sets the slot (removing it empties it), setting the IDL attribute
 // sets only the slot, and cloning copies it. An element no change has reached, such as one the
-// parser made, has the nonce its content attribute holds.
+// parser made, has the nonce its content attribute holds, until nonce hiding empties the
+// attribute (DOMBindings+Nonces.swift).
 // https://html.spec.whatwg.org/multipage/urls-and-fetching.html#nonce-attributes
 (function (native, bindings) {
   "use strict";
@@ -27,6 +28,14 @@
   bindings.nonceAttributeChanged = function (handle) {
     const element = bindings.wrap(handle);
     setSlot(element, element.getAttributeNS(null, "nonce") ?? "");
+  };
+
+  // Nonce hiding keeps the slot while the content attribute is emptied: one the parser set
+  // is the attribute's value until a change reaches it.
+  // https://html.spec.whatwg.org/multipage/urls-and-fetching.html#nonce-attributes
+  bindings.keepNonce = function (handle) {
+    const element = bindings.wrap(handle);
+    setSlot(element, nonces.get(element) ?? element.getAttributeNS(null, "nonce") ?? "");
   };
 
   // The cloning steps, for `copy`, the clone of `node` and of its subtree, if it has one.

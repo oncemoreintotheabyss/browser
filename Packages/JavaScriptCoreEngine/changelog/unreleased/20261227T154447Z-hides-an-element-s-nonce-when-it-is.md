@@ -1,0 +1,1 @@
+- Hides an element's nonce when it is inserted into a document whose Content Security Policy came in a header.

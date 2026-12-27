@@ -25,6 +25,7 @@ final class DocumentPage {
     scripts: (any ScriptElementLoading)? = nil, images: (any ImageDecoding)? = nil,
     baseURLs: (any DocumentBaseURLs)? = nil,
     trustedTypes: (any TrustedTypesEnforcement)? = nil,
+    policyDelivery: (any ContentSecurityPolicyDelivery)? = nil,
     sanitizing: (any HTMLSanitizing)? = nil,
     webSockets: (any WebSocketConnecting)? = nil,
     windowGeometry: (any WindowGeometryReading)? = nil
@@ -39,7 +40,8 @@ final class DocumentPage {
       encodings: encodings, base64: base64, cookieStore: cookieStore,
       documentCookies: documentCookies, styleDeclarations: styleDeclarations, frames: frames,
       scripts: scripts, images: images, baseURLs: baseURLs, trustedTypes: trustedTypes,
-      sanitizing: sanitizing, webSockets: webSockets, windowGeometry: windowGeometry)
+      policyDelivery: policyDelivery, sanitizing: sanitizing, webSockets: webSockets,
+      windowGeometry: windowGeometry)
     realm = JavaScriptCoreEngine().makeWindowRealm(
       console: { [unowned self] in self.messages.append($0.text) }, document: host)
   }

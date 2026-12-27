@@ -1,0 +1,15 @@
+const element = document.createElement("div");
+element.setAttribute("nonce", "x");
+document.body.appendChild(element);
+const other = document.implementation.createHTMLDocument("");
+const elsewhere = other.createElement("div");
+elsewhere.setAttribute("nonce", "y");
+other.body.appendChild(elsewhere);
+const parsed = document.getElementById("parsed");
+const circle = parsed.firstChild.firstChild;
+const connected = document.createElement("p");
+document.body.appendChild(connected);
+connected.setAttribute("nonce", "z");
+document.body.appendChild(document.createElement("span"));
+const read = (node) => `${node.nonce}/${node.getAttribute("nonce")}`;
+console.log([element, elsewhere, parsed, circle, connected].map(read).join(" "));

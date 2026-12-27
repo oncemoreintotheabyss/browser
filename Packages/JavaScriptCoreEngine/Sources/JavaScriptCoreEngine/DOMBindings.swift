@@ -66,6 +66,10 @@ final class DOMBindings {
   /// links it connected.
   var mayHaveInsertedLinks = false
 
+  /// The HTML, SVG, and MathML elements connected to the document when the bindings last
+  /// looked for nonces to hide.
+  var connectedNonceables: Set<NodeID> = []
+
   private var nodes: [NodeID] = []
   private var handles: [NodeID: Int] = [:]
 
@@ -247,21 +251,6 @@ final class DOMBindings {
     for name in Self.scripts {
       runBindingScript(named: name)
     }
-  }
-
-  /// Called before each page script runs: gives the iframes the parser inserted their
-  /// windows, and brings the window's named elements up to date.
-  func willRunScript() {
-    markParserInsertedScriptsStarted()
-    markParserInsertedLinksConnected()
-    updateParserInsertedFrames()
-    shared.invokeMethod("refreshNamedElements", withArguments: [])
-  }
-
-  /// Reports a page script's uncaught exception: an `error` event at the window. The
-  /// console is left to whoever ran the script, who gets the exception thrown.
-  func report(_ exception: JSValue) {
-    shared.invokeMethod("reportException", withArguments: [exception, true])
   }
 
   func handle(for node: NodeID) -> Int {

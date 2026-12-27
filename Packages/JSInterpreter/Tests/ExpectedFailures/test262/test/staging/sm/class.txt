@@ -1,7 +1,3 @@
-newTargetDefaults.js sloppy
-newTargetDefaults.js strict
-parenExprToString.js sloppy
-parenExprToString.js strict
 strictExecution.js sloppy
 superCallOrder.js sloppy
 superCallOrder.js strict

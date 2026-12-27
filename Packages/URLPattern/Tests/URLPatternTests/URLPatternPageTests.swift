@@ -13,6 +13,7 @@ import WPTTestharness
 @Suite struct URLPatternPageTests {
   static let files = [
     "urlpattern-constructor.any.js",
+    "urlpattern-detached-frame-regexp.html",
     "urlpattern-empty-regexp-group.html",
     "urlpattern-hasregexpgroups.any.js",
   ]

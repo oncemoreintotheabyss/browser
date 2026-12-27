@@ -12,6 +12,7 @@ import WPTSubtests
     "urlpattern/urlpattern-compare.tentative.any.js",
     "urlpattern/urlpattern-compare.tentative.https.any.js",
     "urlpattern/urlpattern-constructor.any.js",
+    "urlpattern/urlpattern-detached-frame-regexp.html",
     "urlpattern/urlpattern-empty-regexp-group.html",
     "urlpattern/urlpattern-generate.tentative.any.js",
     "urlpattern/urlpattern-hasregexpgroups.any.js",

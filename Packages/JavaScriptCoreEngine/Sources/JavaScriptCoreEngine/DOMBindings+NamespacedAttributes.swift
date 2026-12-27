@@ -51,5 +51,16 @@ extension DOMBindings {
     imageAttributeChanged(name, of: element)
     if !isRemoval { mediaAttributeChanged(name, of: element) }
     linkAttributeChanged(name, of: element)
+    nonceAttributeChanged(name, of: element)
+  }
+
+  /// Sets the [[CryptographicNonce]] slot of an HTML, SVG, or MathML element whose `nonce`
+  /// attribute changed, which `Bindings/HTMLOrSVGElement.js` keeps.
+  private func nonceAttributeChanged(_ name: String, of element: NodeID) {
+    let namespaces: [String?] = [.htmlNamespace, .mathMLNamespace, .svgNamespace]
+    guard name.asciiLowercased() == "nonce",
+      namespaces.contains(host.tree.dom.namespaceURI(of: element))
+    else { return }
+    shared.invokeMethod("nonceAttributeChanged", withArguments: [handle(for: element)])
   }
 }

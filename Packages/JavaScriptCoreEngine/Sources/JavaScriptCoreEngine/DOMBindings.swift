@@ -104,6 +104,7 @@ final class DOMBindings {
     "Element",
     "MathMLElement",
     "SVGElement",
+    "HTMLOrSVGElement",
     "HTMLHyperlinkElementUtils",
     "HTMLAnchorElement",
     "HTMLAreaElement",

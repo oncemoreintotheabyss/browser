@@ -1,0 +1,1 @@
+- HTML, SVG, and MathML elements have the nonce IDL attribute, a slot the nonce attribute sets and cloning copies.

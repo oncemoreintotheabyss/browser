@@ -134,7 +134,11 @@
     isDefaultNamespace(namespace) {
       return native.isDefaultNamespace(node(this), stringOrNull(namespace));
     }
-    cloneNode(subtree = false) { return wrap(native.cloneNode(node(this), Boolean(subtree))); }
+    cloneNode(subtree = false) {
+      const copy = wrap(native.cloneNode(node(this), Boolean(subtree)));
+      bindings.nonceCloningSteps(this, copy);
+      return copy;
+    }
     appendChild(child) { return wrap(native.insertBefore(node(this), node(child), null)); }
     insertBefore(child, reference) {
       return wrap(native.insertBefore(node(this), node(child), bindings.handleOrNull(reference)));

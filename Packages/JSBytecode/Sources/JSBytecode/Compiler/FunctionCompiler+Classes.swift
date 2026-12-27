@@ -34,7 +34,7 @@ extension FunctionCompiler {
     }
     let className =
       parts.name.map { Array(tree[$0].nameText(in: tree).utf16) } ?? explicitName ?? []
-    let constructor = try compileConstructor(parts, name: className)
+    let constructor = try compileConstructor(node, parts, name: className)
     emit(.createClass(first, constructor, currentEnvironment()))
     var statics: [StaticElement] = []
     let fields = try compileElements(parts.body, first, &statics)
@@ -58,7 +58,7 @@ extension FunctionCompiler {
   }
 
   /// The constructor's code: the `constructor` method, or a default one.
-  private mutating func compileConstructor(_ parts: JSClass, name: [UInt16])
+  private mutating func compileConstructor(_ node: JSNodeID, _ parts: JSClass, name: [UInt16])
     throws(JSCompileError) -> FunctionIndex
   {
     let isDerived = parts.superclass != nil
@@ -71,6 +71,7 @@ extension FunctionCompiler {
     }
     var block = CodeBlock(kind: .classConstructor)
     block.name = name
+    block.sourceText = unit.sourceText(of: node)
     block.flags = isDerived ? [.strict, .constructor, .derived] : [.strict, .constructor]
     // A default derived constructor passes its arguments on as a list, not
     // through the array iterator: they arrive as a rest array in r4, the

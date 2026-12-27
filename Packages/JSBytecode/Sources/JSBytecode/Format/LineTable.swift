@@ -58,6 +58,8 @@ public struct LineTable: Hashable, Sendable {
 public struct SourceLines: Sendable {
   /// The UTF-8 offset where each line starts.
   private var lineStarts: [Int] = [0]
+  /// The UTF-16 offset where each line starts.
+  private var lineStartsUTF16: [Int] = []
   private let utf8: [UInt8]
 
   public init(_ source: String) {
@@ -78,6 +80,7 @@ public struct SourceLines: Sendable {
       }
       offset += 1
     }
+    lineStartsUTF16 = Self.utf16Starts(of: lineStarts, in: utf8)
   }
 
   /// The line and UTF-16 column of a UTF-8 offset.
@@ -97,6 +100,28 @@ public struct SourceLines: Sendable {
       position += 1
     }
     return SourceLocation(line: UInt32(low), column: UInt32(column))
+  }
+
+  /// The UTF-16 offset of a UTF-8 offset.
+  public func utf16Offset(of offset: Int) -> Int {
+    let location = location(of: offset)
+    return lineStartsUTF16[Int(location.line) - 1] + Int(location.column) - 1
+  }
+
+  /// The UTF-16 offset where each line starts.
+  private static func utf16Starts(of lineStarts: [Int], in utf8: [UInt8]) -> [Int] {
+    var starts: [Int] = []
+    var units = 0
+    var position = 0
+    for lineStart in lineStarts {
+      while position < lineStart {
+        let byte = utf8[position]
+        if byte & 0xC0 != 0x80 { units += byte >= 0xF0 ? 2 : 1 }
+        position += 1
+      }
+      starts.append(units)
+    }
+    return starts
   }
 
   /// Up to `count` bytes of the source's UTF-8 from `offset`.

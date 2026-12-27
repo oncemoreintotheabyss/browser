@@ -38,6 +38,7 @@ extension FunctionCompiler {
       isStrict: function.flags.contains(.strict) || kind == .classConstructor)
     compiler.code.name =
       function.name.map { Array(tree[$0].nameText(in: tree).utf16) } ?? explicitName ?? []
+    compiler.code.sourceText = unit.sourceText(of: node)
     if isDerived { compiler.code.flags.insert(.derived) }
     if isAsync { compiler.code.flags.insert(.async) }
     compiler.isDerivedConstructor = isDerived || (kind == .arrow && isDerivedConstructor)

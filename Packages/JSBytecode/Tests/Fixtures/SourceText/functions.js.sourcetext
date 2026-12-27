@@ -1,0 +1,57 @@
+script script ""
+(none)
+
+script.0 normal "f"
+function f(a, b) { return a + b; }
+
+script.1 normal "𝒻"
+function 𝒻 () {}
+
+script.2 arrow "h"
+async (x) => x
+
+script.3 method "m"
+m() {}
+
+script.4 generator "n"
+async *n() {}
+
+script.5 getter "get c d"
+get 'c d'() { return 1; }
+
+script.6 setter "set s"
+set s(v) {}
+
+script.7 method ""
+[k]() {}
+
+script.8 normal "p"
+function () {}
+
+script.9 classConstructor "A"
+class A extends Object {
+  static async *[k]() {}
+  #x() {}
+  field = () => 1;
+  static { }
+  constructor() { super(); }
+}
+
+script.10 method "#x"
+#x() {}
+
+script.11 generator ""
+async *[k]() {}
+
+script.12 method ""
+(none)
+
+script.12.0 arrow "field"
+() => 1
+
+script.13 method ""
+(none)
+
+script.14 classConstructor "B"
+class B {}
+

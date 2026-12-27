@@ -1,0 +1,1 @@
+- TestharnessPage.run takes the page's window geometry.

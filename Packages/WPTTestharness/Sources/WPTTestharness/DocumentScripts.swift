@@ -24,15 +24,27 @@ struct DocumentScripts: ScriptElementHandling {
   /// which its `<meta name="referrer">` elements replace.
   var referrerPolicy = ""
 
+  /// The document's URL, which it has before its first script is checked and runs; nil to
+  /// leave it to the runner.
+  var documentURL: String?
+
+  /// The Content Security Policy checks of its external scripts; the runner asks its own of
+  /// the inline ones.
+  var policy = PageScriptPolicy(checking: nil)
+
   mutating func runScript(_ script: NodeID, startLine: Int?, in tree: inout DocumentTree) {
     prepare(tree.dom.nodeDocument(of: script), in: &tree)
+    guard policy.allowsParserScript(script, in: tree.dom, reportingTo: host) else { return }
     runner.runScript(script, startLine: startLine, in: &tree)
   }
 
-  /// Gives `document` its origin and, when it is a srcdoc document, its about base URL, when
-  /// it does not have them yet, and its host the referrer policy its `<meta>` elements
-  /// parsed so far set.
+  /// Gives `document` its URL and its origin and, when it is a srcdoc document, its about
+  /// base URL, when it does not have them yet, and its host the referrer policy its `<meta>`
+  /// elements parsed so far set.
   func prepare(_ document: NodeID, in tree: inout DocumentTree) {
+    if let documentURL, tree.dom.url(of: document) == "about:blank" {
+      tree.dom.setURL(documentURL, of: document)
+    }
     host?.referrerPolicy = DocumentReferrerPolicy.applyingMetaElements(
       in: document, of: tree.dom, to: referrerPolicy)
     if let origin, tree.dom.origin(of: document) != origin {

@@ -29,7 +29,8 @@ struct FrameDocument {
   /// A navigation abandoned since only finishes. The window's own script errors are its
   /// window's: the harness of the page does not see them. Nor does it see the window's own
   /// `testharnessreport.js`, which is not run, so that only the page reports results.
-  func load(into navigation: FrameNavigation, page: TestharnessPage) {
+  /// `policy` checks its scripts against its Content Security Policy.
+  func load(into navigation: FrameNavigation, page: TestharnessPage, policy: PageScriptPolicy) {
     guard let window = navigation.makeWindow() else { return navigation.finish() }
     window.host.referrer = referrer
     let scripts = ((try? PageScriptFiles(page: scriptPage(of: page)).sources(for: html)) ?? [:])
@@ -37,11 +38,14 @@ struct FrameDocument {
     var runner = DocumentScripts(
       runner: PageScriptRunner(
         realm: window.realm, documentURL: url, externalScripts: scripts, reportError: { _ in },
+        allowsInlineScript: { [host = window.host] in
+          policy.allowsInline($0, text: $1, isParserInserted: true, in: $2, reportingTo: host)
+        },
         document: window.host),
       aboutBaseURL: url == "about:srcdoc" ? baseURL : nil,
       origin: navigation.sandboxesOrigin
         ? .opaque(OpaqueOriginID()) : URLOrigin.origin(of: originURL, urls: window.host.urls),
-      host: window.host, referrerPolicy: referrerPolicy)
+      host: window.host, referrerPolicy: referrerPolicy, documentURL: url, policy: policy)
     var tree = DocumentTree()
     let document = markup.parse(html, into: &tree, scripts: &runner)
     tree.dom.setURL(url, of: document)

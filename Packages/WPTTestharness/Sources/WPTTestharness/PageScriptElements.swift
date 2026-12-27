@@ -13,11 +13,19 @@ final class PageScriptElements: ScriptElementLoading {
   private let page: TestharnessPage
   private let timers: any TimerScheduling
   private let fetches: PageFetches?
+  private let policy: PageScriptPolicy
 
-  init(page: TestharnessPage, timers: any TimerScheduling, fetches: PageFetches? = nil) {
+  /// `policy` checks each script against its document's Content Security Policy: a blocked
+  /// inline one does not run, and a blocked external one fires `error`, as its fetch's
+  /// network error would.
+  init(
+    page: TestharnessPage, timers: any TimerScheduling, fetches: PageFetches? = nil,
+    policy: PageScriptPolicy = PageScriptPolicy(checking: nil)
+  ) {
     self.page = page
     self.timers = timers
     self.fetches = fetches
+    self.policy = policy
   }
 
   func prepareScript(_ preparation: ScriptElementPreparation, in host: DocumentHost) {
@@ -31,12 +39,19 @@ final class PageScriptElements: ScriptElementLoading {
         runAsTask { preparation.fireError() }
       }
     case .inline(let text):
+      guard
+        policy.allowsInline(
+          element, text: text, isParserInserted: false, in: dom, reportingTo: host)
+      else { return }
       let documentURL = dom.url(of: dom.nodeDocument(of: element))
       preparation.run(ScriptSource(text: text, url: documentURL))
     case .emptySource:
       runAsTask { preparation.fireError() }
     case .external:
-      guard let url = preparation.sourceURL else { return runAsTask { preparation.fireError() } }
+      guard let url = preparation.sourceURL,
+        policy.allowsRequest(
+          for: element, url: url, isParserInserted: false, in: dom, reportingTo: host)
+      else { return runAsTask { preparation.fireError() } }
       if let fetches {
         let request = ScriptRequest(element, url: url, in: dom, client: host.resourceClient)
           .resourceRequest

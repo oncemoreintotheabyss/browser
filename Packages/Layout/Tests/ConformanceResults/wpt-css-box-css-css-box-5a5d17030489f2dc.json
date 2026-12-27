@@ -2,18 +2,18 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 7,
   "name" : "wpt css-box",
   "package" : "Layout",
-  "passing" : 0,
+  "passing" : 1,
   "path" : "css/css-box",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: most are reftests, which need rendering" : 754
+    "not run yet: reftests, scripted pages, and crash tests" : 746
   },
-  "skipped" : 754,
+  "skipped" : 746,
   "spec" : "css-box-3",
   "suite" : "wpt",
-  "total" : 0,
+  "total" : 8,
   "upstreamTotal" : 754
 }

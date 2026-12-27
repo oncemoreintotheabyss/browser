@@ -42,18 +42,20 @@ final class PageRun {
 
   /// Parses `html` as `markup` says, running its scripts, and returns the tree.
   /// `referrerPolicy` is the one the page's response gave its policy container, which its
-  /// `<meta name="referrer">` elements replace.
+  /// `<meta name="referrer">` elements replace. `policy` checks its scripts against its
+  /// Content Security Policy.
   func parse(
     _ html: String, as markup: PageMarkup, scripts: [String: ScriptSource],
-    referrerPolicy: String = ""
+    referrerPolicy: String = "", policy: PageScriptPolicy = PageScriptPolicy(checking: nil)
   ) -> DocumentTree {
     guard let realm else { return DocumentTree() }
     var runner = DocumentScripts(
       runner: PageScriptRunner(
         realm: realm, documentURL: url, externalScripts: scripts,
-        reportError: { [weak self] in self?.errors.append($0) }, document: host),
+        reportError: { [weak self] in self?.errors.append($0) },
+        allowsInlineScript: { policy.allowsInline($0, text: $1, in: $2) }, document: host),
       aboutBaseURL: nil, origin: URLOrigin.origin(of: url, urls: host.urls), host: host,
-      referrerPolicy: referrerPolicy)
+      referrerPolicy: referrerPolicy, documentURL: url, policy: policy)
     var tree = DocumentTree()
     let document = markup.parse(html, into: &tree, scripts: &runner)
     runner.prepare(document, in: &tree)

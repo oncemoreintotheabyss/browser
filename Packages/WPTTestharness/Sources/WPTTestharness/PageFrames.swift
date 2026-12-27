@@ -10,11 +10,17 @@ final class PageFrames: FrameLoading {
   private let page: TestharnessPage
   private let timers: any TimerScheduling
   private let fetches: PageFetches?
+  private let policy: PageScriptPolicy
 
-  init(page: TestharnessPage, timers: any TimerScheduling, fetches: PageFetches? = nil) {
+  /// `policy` checks each document's scripts against its Content Security Policy.
+  init(
+    page: TestharnessPage, timers: any TimerScheduling, fetches: PageFetches? = nil,
+    policy: PageScriptPolicy = PageScriptPolicy(checking: nil)
+  ) {
     self.page = page
     self.timers = timers
     self.fetches = fetches
+    self.policy = policy
   }
 
   /// How many documents are still to load.
@@ -74,7 +80,7 @@ final class PageFrames: FrameLoading {
   }
 
   private func load(_ document: FrameDocument, into navigation: FrameNavigation) {
-    document.load(into: navigation, page: page)
+    document.load(into: navigation, page: page, policy: policy)
     pending -= 1
     guard pending == 0 else { return }
     let actions = idleActions

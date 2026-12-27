@@ -82,25 +82,27 @@ public struct TestharnessPage: Sendable {
     policyDelivery: (any ContentSecurityPolicyDelivery)? = nil,
     sanitizing: (any HTMLSanitizing)? = nil,
     webSockets: (any WebSocketConnecting)? = nil,
-    windowGeometry: (any WindowGeometryReading)? = nil
+    windowGeometry: (any WindowGeometryReading)? = nil,
+    scriptPolicy: (any ScriptPolicyChecking)? = nil
   ) throws -> TestharnessResults {
     let html = try html()
     let scripts = try PageScriptFiles(page: self).sources(for: html)
     let timers = VirtualTimers()
-    let frames = PageFrames(page: self, timers: timers)
+    let policy = PageScriptPolicy(checking: scriptPolicy)
+    let frames = PageFrames(page: self, timers: timers, policy: policy)
     let host = DocumentHost(
       selectors: selectors, computedStyle: computedStyle, timers: timers,
       headerRules: headerRules, urls: urls, urlPatterns: urlPatterns, forms: forms,
       mimeTypes: mimeTypes, encodings: encodings, base64: base64,
       styleDeclarations: styleDeclarations, frames: frames,
-      scripts: PageScriptElements(page: self, timers: timers), baseURLs: baseURLs,
+      scripts: PageScriptElements(page: self, timers: timers, policy: policy), baseURLs: baseURLs,
       trustedTypes: trustedTypes, policyDelivery: policyDelivery, sanitizing: sanitizing,
       webSockets: webSockets, windowGeometry: windowGeometry)
     let run = PageRun(url: url, engine: engine, host: host)
     // Weak: the run keeps the host, which keeps the timers, and a cycle would keep the realm
     // and its JavaScript heap after the run (#2878).
     timers.onAdvance = { [weak run] in run?.advanceClock(to: $0) }
-    var tree = run.parse(html, as: markup, scripts: scripts)
+    var tree = run.parse(html, as: markup, scripts: scripts, policy: policy)
     host.lending(&tree) {
       run.fireLoadEvents(waitingFor: frames)
       timers.run(until: { run.isFinished }, limit: Self.timeLimit)
@@ -121,7 +123,8 @@ public struct TestharnessPage: Sendable {
   /// and `policyDelivery` whether its documents' policies came in a header, for nonce hiding.
   /// `sanitizing`, when given, configures its `Sanitizer` objects. `webSockets`, when given,
   /// connects its `WebSocket` objects. `windowGeometry`, when given, is its window's viewport,
-  /// frame, and screen.
+  /// frame, and screen. `scriptPolicy`, when given, checks its documents' scripts against
+  /// their Content Security Policy.
   @MainActor
   public func run(
     engine: any PageScriptEngine,
@@ -144,6 +147,7 @@ public struct TestharnessPage: Sendable {
     sanitizing: (any HTMLSanitizing)? = nil,
     webSockets: (any WebSocketConnecting)? = nil,
     windowGeometry: (any WindowGeometryReading)? = nil,
+    scriptPolicy: (any ScriptPolicyChecking)? = nil,
     referrerPolicy: String = "",
     fetcher: any ResourceFetching
   ) async throws -> TestharnessResults {
@@ -152,14 +156,16 @@ public struct TestharnessPage: Sendable {
     let timers = VirtualTimers()
     let fetches = PageFetches(fetcher: fetcher)
     let cookies = cookieStore.map(PageCookies.init)
-    let frames = PageFrames(page: self, timers: timers, fetches: fetches)
+    let policy = PageScriptPolicy(checking: scriptPolicy)
+    let frames = PageFrames(page: self, timers: timers, fetches: fetches, policy: policy)
+    let scriptElements = PageScriptElements(
+      page: self, timers: timers, fetches: fetches, policy: policy)
     let host = DocumentHost(
       selectors: selectors, computedStyle: computedStyle, timers: timers,
       headerRules: headerRules, urls: urls, urlPatterns: urlPatterns, fetcher: fetches,
       forms: forms, mimeTypes: mimeTypes, encodings: encodings, base64: base64,
       cookieStore: cookies, documentCookies: documentCookies,
-      styleDeclarations: styleDeclarations, frames: frames,
-      scripts: PageScriptElements(page: self, timers: timers, fetches: fetches), images: images,
+      styleDeclarations: styleDeclarations, frames: frames, scripts: scriptElements, images: images,
       baseURLs: baseURLs, trustedTypes: trustedTypes, policyDelivery: policyDelivery,
       sanitizing: sanitizing, webSockets: webSockets, windowGeometry: windowGeometry)
     let run = PageRun(url: url, engine: engine, host: host)
@@ -173,7 +179,7 @@ public struct TestharnessPage: Sendable {
     // The host keeps the tree from here on: answers come between awaits, where no one else
     // could lend it.
     host.tree = run.parse(
-      html, as: markup, scripts: scripts, referrerPolicy: referrerPolicy)
+      html, as: markup, scripts: scripts, referrerPolicy: referrerPolicy, policy: policy)
     run.fireLoadEvents(waitingFor: frames)
     while !run.isFinished {
       guard await runNextTask(timers: timers, fetches: fetches, cookies: cookies) else { break }

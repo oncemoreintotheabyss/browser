@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<title>Scripts under the page's Content Security Policy</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>window.ran = [];</script>
+<script>/* block */ window.ran.push("blocked inline");</script>
+<script src="support/blocked-script.js"></script>
+<script src="support/allowed-script.js"></script>
+<script>window.ran.push("allowed inline");</script>
+<script>
+test(() => {
+  assert_array_equals(window.ran, ["allowed external", "allowed inline"]);
+}, "the parser's blocked scripts do not run");
+
+test(() => {
+  const script = document.createElement("script");
+  script.textContent = "/* block */ window.ran.push('inserted blocked inline');";
+  document.head.appendChild(script);
+  assert_false(window.ran.includes("inserted blocked inline"));
+}, "a blocked inline script a script inserts does not run");
+
+promise_test(async () => {
+  const script = document.createElement("script");
+  script.src = "support/blocked-script.js";
+  const event = await new Promise((resolve) => {
+    script.onload = () => resolve("load");
+    script.onerror = () => resolve("error");
+    document.head.appendChild(script);
+  });
+  assert_equals(event, "error");
+  assert_false(window.ran.includes("blocked external"));
+}, "a blocked external script a script inserts fires error and does not run");
+</script>

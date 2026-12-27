@@ -1,0 +1,1 @@
+- The Function constructor no longer binds `anonymous` in the function's scope.

@@ -7,6 +7,13 @@ import Testing
     ("new Function('return this')() === globalThis", "true"),
     ("Function('a,b', 'return b')(1, 2)", "2"),
     ("Function().name", "anonymous"),
+    ("Function('return typeof anonymous')()", "undefined"),
+    ("Function('return function () { eval(\"\"); return typeof anonymous }')()()", "undefined"),
+    (
+      "var d = Object.getOwnPropertyDescriptor(Function(), 'name');"
+        + " [d.writable, d.enumerable, d.configurable].join()",
+      "false,false,true"
+    ),
     ("try { Function('}); (function(){', '') } catch (e) { e instanceof SyntaxError }", "true"),
     ("try { Function('', '}); (function(){') } catch (e) { e instanceof SyntaxError }", "true"),
     ("try { Function('/*', '*/){') } catch (e) { e instanceof SyntaxError }", "true"),

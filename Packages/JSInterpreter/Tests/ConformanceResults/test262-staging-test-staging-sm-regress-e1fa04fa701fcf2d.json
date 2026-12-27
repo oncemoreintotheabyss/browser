@@ -2,19 +2,20 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 13,
+  "expectedFailures" : 5,
   "name" : "test262 staging",
   "package" : "JSInterpreter",
   "passing" : 165,
   "path" : "test/staging/sm/regress",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {
+    "not supported, as decided in decisions/a-sloppy-function-has-an-own-caller-that-is-null.md" : 8,
     "runs for minutes: a script of 2^21 empty blocks (#2418)" : 2,
     "runs for minutes: ephemeron marking is quadratic (#2416)" : 2
   },
-  "skipped" : 4,
+  "skipped" : 12,
   "spec" : "ecmascript",
   "suite" : "test262",
-  "total" : 178,
+  "total" : 170,
   "upstreamTotal" : 182
 }

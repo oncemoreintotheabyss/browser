@@ -1,0 +1,10 @@
+const channel = new MessageChannel();
+const seen = [];
+channel.port1.onmessage = (event) => seen.push(`port1 ${event.data}`);
+channel.port2.onmessage = (event) => seen.push(`port2 ${event.data}`);
+channel.port1.postMessage("before");
+channel.port2.postMessage("dropped");
+channel.port1.close();
+channel.port1.postMessage("after");
+channel.port2.postMessage("after");
+window.report = () => console.log(seen.join(", "));

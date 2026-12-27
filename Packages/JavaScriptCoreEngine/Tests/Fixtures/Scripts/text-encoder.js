@@ -14,3 +14,8 @@ try {
   error = thrown.constructor.name;
 }
 console.log(error);
+
+const detached = new Uint8Array(new ArrayBuffer(4));
+structuredClone(detached.buffer, { transfer: [detached.buffer] });
+const intoDetached = encoder.encodeInto("test", detached);
+console.log(intoDetached.read, intoDetached.written);

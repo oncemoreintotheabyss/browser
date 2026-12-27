@@ -1,0 +1,1 @@
+- TextEncoder.encodeInto() into a detached buffer returns read 0 and written 0 instead of throwing.

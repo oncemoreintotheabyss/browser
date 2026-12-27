@@ -43,7 +43,8 @@
         written += length;
         read += length === 4 ? 2 : 1;
       }
-      destination.set(bytes.subarray(0, written));
+      // A detached destination has no room, and copying even nothing into it throws.
+      if (written > 0) destination.set(bytes.subarray(0, written));
       return { read, written };
     }
   }

@@ -67,6 +67,7 @@ The script fetches each locale's files on several threads at a time.
 - `AvailableLocales.system` holds Foundation's locales, canonicalized and without extensions, and `defaultLocale`; `AvailableLocales(_:defaultLocale:)` makes another set, for tests.
   `bestAvailableLocale(_:)`, `lookupMatcher(_:)` (a `LocaleMatch`), `lookupSupportedLocales(_:)`, and `resolveLocale(_:options:relevantExtensionKeys:localeData:)` (a `ResolvedLocale`) take requested locales already canonicalized by CanonicalizeLocaleList.
   A service's locale data is a function from a locale and a key to the values it supports, default first; nil, or an empty list, is a default of null.
+  An option given as nil is null, as Intl.DateTimeFormat's `hour12` makes [[hc]].
 - `LanguageIdentifier.addingLikelySubtags` and `removingLikelySubtags` are UTS 35's Add Likely Subtags and Remove Likely Subtags (favoring the region), keeping the variants; an identifier with no likely subtags comes back unchanged.
 - `LocaleInfo`'s functions take a canonical tag: `calendars(of:)`, `collations(of:)`, `hourCycles(of:)`, `numberingSystems(of:)`, `timeZones(of:)` (nil without a region subtag), `textDirection(of:)` (nil where unknown), and `weekInfo(of:)` (a `WeekInfo`, days 1 for Monday to 7 for Sunday).
   The tag's `ca`, `co`, `hc`, `nu`, and `fw` keywords replace the data, and its `rg` and `sd` keywords choose the region as RegionPreference says.
@@ -104,7 +105,7 @@ The script fetches each locale's files on several threads at a time.
 - `DateTimeFormat(_:)` takes `DateTimeFormatOptions` (data locale without extensions, calendar and numbering system by BCP 47 name, an IANA time zone or an offset such as `+05:30`, an hour cycle or nil for the locale's, the `DateTimeComponents` asked for, and the `DateTimeStyle`s).
   `pattern` is the UTS 35 pattern chosen, `resolvedComponents` and `resolvedHourCycle` what it shows, and `parts(ofEpochMilliseconds:)` is FormatDateTimePattern for a time value already clipped, giving `DateTimeFormatPart`s whose `type` raw values are `formatToParts`'s.
   `rangeParts(fromEpochMilliseconds:to:)` is PartitionDateTimeRangePattern for two time values already clipped, giving `DateTimeRangePart`s with a `RangeSource`.
-  `DateTimeFormat.localeData(locale:key:)` is [[LocaleData]] for `ca` and `hc`, and `defaultHourCycle(locale:)` the locale's own.
+  `DateTimeFormat.localeData(locale:key:)` is [[LocaleData]] for `ca` and `hc`, `defaultHourCycle(locale:)` the locale's own, and `hourCycle12(locale:)` and `hourCycle24(locale:)` its [[HourCycle12]] and [[HourCycle24]].
 
 ## Conformance
 

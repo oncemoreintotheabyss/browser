@@ -1,0 +1,42 @@
+program [0..<101] sourceType=script isStrict=false
+  body:
+    expressionStatement [0..<48] isDirective=false
+      expression: parenthesizedExpression [0..<47]
+        expression: objectExpression [1..<46]
+          properties:
+            property [3..<16] kind=initializer flags=[method]
+              key: identifier [10..<11] name=m
+              value: functionExpression [11..<16] flags=[async, generator, simpleParameters]
+                parameters: []
+                body: blockStatement [14..<16]
+                  body: []
+            property [18..<34] kind=getter flags=[]
+              key: stringLiteral [22..<29] value="c d e"
+              value: functionExpression [29..<34] flags=[simpleParameters]
+                parameters: []
+                body: blockStatement [32..<34]
+                  body: []
+            property [36..<44] kind=initializer flags=[computed, method]
+              key: identifier [37..<38] name=k
+              value: functionExpression [39..<44] flags=[simpleParameters]
+                parameters: []
+                body: blockStatement [42..<44]
+                  body: []
+    expressionStatement [49..<66] isDirective=false
+      expression: parenthesizedExpression [49..<65]
+        expression: arrowFunctionExpression [50..<64] flags=[async, expressionBody, simpleParameters]
+          parameters:
+            identifier [57..<58] name=a
+          body: identifier [63..<64] name=a
+    expressionStatement [67..<80] isDirective=false
+      expression: parenthesizedExpression [67..<79]
+        expression: parenthesizedExpression [68..<78]
+          expression: classExpression [69..<77]
+            body: []
+    expressionStatement [81..<100] isDirective=false
+      expression: parenthesizedExpression [81..<99]
+        expression: functionExpression [82..<98] flags=[generator, simpleParameters]
+          name: identifier [92..<93] name=g
+          parameters: []
+          body: blockStatement [96..<98]
+            body: []

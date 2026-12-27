@@ -45,7 +45,7 @@ program [0..<205] sourceType=script isStrict=false
               identifier [137..<138] name=v
             body: blockStatement [140..<142]
               body: []
-        methodDefinition [145..<167] kind=method flags=[computed, static]
+        methodDefinition [152..<167] kind=method flags=[computed, static]
           key: identifier [160..<161] name=k
           value: functionExpression [162..<167] flags=[async, generator, simpleParameters, strict]
             parameters: []

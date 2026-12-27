@@ -16,7 +16,7 @@ program [0..<94] sourceType=script isStrict=false
             identifier [18..<19] name=g
       name: identifier [27..<28] name=A
       body:
-        methodDefinition [33..<42] kind=method flags=[]
+        methodDefinition [36..<42] kind=method flags=[]
           decorators:
             identifier [34..<35] name=h
           key: identifier [36..<37] name=m
@@ -28,7 +28,7 @@ program [0..<94] sourceType=script isStrict=false
           decorators:
             identifier [46..<47] name=i
           key: privateName [55..<57] name=n
-        methodDefinition [61..<77] kind=getter flags=[]
+        methodDefinition [67..<77] kind=getter flags=[]
           decorators:
             memberExpression [62..<66] isComputed=false isOptional=false
               object: identifier [62..<63] name=A

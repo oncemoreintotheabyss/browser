@@ -65,12 +65,16 @@ extension JSParser {
       tree.setDecorators(decorators, of: element)
       return element
     }
+    // A method's range is its MethodDefinition, without decorators or `static`: the source
+    // text Function.prototype.toString gives.
+    let methodStart = startOffset
     let modifiers = try parseMethodModifiers()
     let key = try parsePropertyKey(allowsPrivateNames: true)
     if key.isComputed { flags.insert(.computed) }
     let element: JSNodeID
     if !modifiers.isPlain || isPunctuator(.leftParenthesis) {
-      element = try parseClassMethod(key: key, modifiers: modifiers, flags: flags, from: start)
+      element = try parseClassMethod(
+        key: key, modifiers: modifiers, flags: flags, from: methodStart)
       if case .methodDefinition(_, _, .constructor, _) = kind(of: element), !decorators.isEmpty {
         throw syntaxError("A constructor cannot be decorated", at: start)
       }

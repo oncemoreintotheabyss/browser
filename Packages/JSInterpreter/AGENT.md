@@ -144,7 +144,8 @@ The tests are two targets: `JSInterpreterTests` holds the unit tests, and `JSInt
 - While working, run one directory at a time: `script/test built-ins/Array built-ins/JSON` runs only the test262 tests below those directories (it sets `JSINTERPRETER_TEST262`), checks only their lists, and records only them.
   A partial run reports no conformance numbers.
   `CONFORMANCE_VERBOSE=1` prints why each failing run failed.
-- `built-ins/RegExp/CharacterClassEscapes` and `built-ins/RegExp/property-escapes/generated` run only when named (`Test262.slowDirectories`): they build strings of every code point through the interpreter, minutes in a debug build.
+- `built-ins/RegExp/property-escapes/generated` runs only when named (`Test262.slowDirectories`): it builds strings of every code point through the interpreter, minutes in a debug build.
+  `built-ins/RegExp/CharacterClassEscapes` does the same in about a minute and a half on one thread, and runs with everything else.
   The rest of `built-ins/RegExp/property-escapes`, syntax errors and two small tests, runs with everything else.
   JSRegExp runs and reports the generated property escape tests itself in a release build, so a full run here leaves them out rather than report them as skipped (`Test262.directoriesJSRegExpReports`).
 

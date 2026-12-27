@@ -79,16 +79,7 @@ final class WebSocketListener: WebSocketClient {
   }
 
   func report(_ violations: [SecurityPolicyViolation]) {
-    let objects = violations.map { violation in
-      [
-        "effectiveDirective": violation.effectiveDirective,
-        "blockedURI": violation.blockedURI,
-        "sample": violation.sample,
-        "originalPolicy": violation.originalPolicy,
-        "disposition": violation.isReportOnly ? "report" : "enforce",
-      ] as NSDictionary
-    }
-    queue(["violations", objects])
+    queue(["violations", DOMBindings.violationObjects(violations)])
   }
 
   /// Calls the listener in a task of its own, or at once for a realm with no timers.

@@ -72,7 +72,9 @@ public struct DateTimeFormat: Sendable {
         parts.append(DateTimeFormatPart(type: .literal, value: text))
       case .field(let letter, let count):
         formatter.dateFormat = String(repeating: letter, count: count)
-        let value = formatter.string(from: date)
+        let value =
+          proposalEraFieldText(letter: letter, count: count, at: date, formatter: formatter)
+          ?? formatter.string(from: date)
         let type = DateTimeFormatPartType(patternLetter: letter) ?? .literal
         parts.append(DateTimeFormatPart(type: type, value: value))
       }

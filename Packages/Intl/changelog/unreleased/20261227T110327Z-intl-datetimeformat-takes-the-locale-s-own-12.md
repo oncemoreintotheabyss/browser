@@ -1,0 +1,1 @@
+- Intl.DateTimeFormat takes the locale's own 12-hour cycle for hour12 (h11 in Japanese), and hour12 drops a -u-hc- keyword from the resolved locale.

@@ -3,7 +3,8 @@
 // (Blob, File, DOMException). Any other platform object, a function, a symbol, or a
 // SharedArrayBuffer throws a DataCloneError DOMException, as does anything that cannot be
 // told apart from an ordinary object without a brand check it lacks. An ArrayBuffer in the
-// transfer list is detached once the clone has a copy of it.
+// transfer list is detached once the clone has a copy of it, and a MessagePort in it hands
+// its entanglement to a new port of this realm (MessageChannel.js).
 // https://html.spec.whatwg.org/multipage/structured-data.html#structured-cloning
 (function (native, bindings) {
   "use strict";
@@ -107,6 +108,7 @@
       return remember(memory, value, bindings.makeDOMException(value.name, value.message));
     }
     if (bindings.isWindow(value)) throw dataCloneError("The Window object");
+    if (bindings.isMessagePort?.(value)) throw dataCloneError("A MessagePort that is not transferred");
     const name = interfaceOf(value);
     if (name === null) return null;
     if (name === "File" || name === "Blob") {
@@ -212,29 +214,50 @@
     return list;
   }
 
-  // Checks the transfer list, and gives each ArrayBuffer in it a copy that the value's clone
-  // uses wherever the value refers to it. ArrayBuffers are the only transferables there are.
+  // Checks the transfer list, and gives each ArrayBuffer and MessagePort in it a new one of
+  // this realm that the value's clone uses wherever the value refers to it: a copy of the
+  // buffer, a port not yet entangled. They are the only transferables there are.
   // https://html.spec.whatwg.org/multipage/structured-data.html#structuredserializewithtransfer
   function prepareTransfers(list, memory) {
     for (const transferable of list) {
+      if (memory.has(transferable)) throw dataCloneError("An object listed twice");
+      if (bindings.isMessagePort?.(transferable)) {
+        if (bindings.isDetachedMessagePort(transferable)) throw dataCloneError("A detached MessagePort");
+        remember(memory, transferable, bindings.makeMessagePort());
+        continue;
+      }
       if (has(sharedBufferLength, transferable)) throw dataCloneError("A SharedArrayBuffer");
       if (!has(bufferLength, transferable)) throw dataCloneError("An object that is not transferable");
-      if (memory.has(transferable)) throw dataCloneError("A buffer listed twice");
       if (bufferDetached.call(transferable)) throw dataCloneError("A detached ArrayBuffer");
       cloneBuffer(transferable, memory);
     }
   }
 
-  // https://html.spec.whatwg.org/multipage/structured-data.html#dom-structuredclone
-  function structuredClone(value, options = undefined) {
-    if (arguments.length < 1) throw new TypeError("structuredClone needs a value");
-    const list = transferList(options);
+  // Transferring detaches the original: what it held is the clone's now.
+  function detachTransfers(list, memory) {
+    for (const transferable of list) {
+      if (bindings.isMessagePort?.(transferable)) {
+        bindings.moveMessagePort(transferable, memory.get(transferable));
+      } else {
+        bufferTransfer.call(transferable);
+      }
+    }
+  }
+
+  // The value cloned into this realm with the transfer list's objects moved, and what each
+  // of them became, in the list's order: what posting a message delivers.
+  bindings.serializeWithTransfer = function (value, list) {
     const memory = new Map();
     prepareTransfers(list, memory);
     const copy = clone(value, memory);
-    // Transferring detaches the original: what it held is the clone's now.
-    for (const transferable of list) bufferTransfer.call(transferable);
-    return copy;
+    detachTransfers(list, memory);
+    return { value: copy, transferred: list.map((transferable) => memory.get(transferable)) };
+  };
+
+  // https://html.spec.whatwg.org/multipage/structured-data.html#dom-structuredclone
+  function structuredClone(value, options = undefined) {
+    if (arguments.length < 1) throw new TypeError("structuredClone needs a value");
+    return bindings.serializeWithTransfer(value, transferList(options)).value;
   }
 
   Object.defineProperty(globalThis, "structuredClone", {

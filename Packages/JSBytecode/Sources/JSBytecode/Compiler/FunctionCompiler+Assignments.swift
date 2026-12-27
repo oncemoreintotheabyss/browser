@@ -17,6 +17,10 @@ enum AssignmentTarget {
   /// ReferenceError: nothing after it runs, so reading and writing it
   /// emit nothing.
   case call
+  /// A name no binding declares, written in strict mode code: the register
+  /// holds whether the global environment had it when it was resolved,
+  /// before the value was evaluated.
+  case strictGlobal(JSNodeID, resolved: Register)
 }
 
 /// Assignments and updates (13.15.2, 13.4).
@@ -52,6 +56,34 @@ extension FunctionCompiler {
     }
   }
 
+  /// The target of an assignment that writes without reading first. In
+  /// strict mode code, a name no binding declares is resolved before the
+  /// value is evaluated: PutValue throws a ReferenceError if it was
+  /// unresolvable then, even if the value's evaluation has since made it.
+  ///
+  /// ECMA-262 section 6.2.5.6: <https://tc39.es/ecma262/#sec-putvalue>
+  mutating func evaluateWrittenTarget(_ node: JSNodeID) throws(JSCompileError)
+    -> AssignmentTarget
+  {
+    var target = node
+    while case .parenthesizedExpression(let inner) = tree[target].kind { target = inner }
+    guard try isStrictGlobal(target) else { return try evaluateTarget(node) }
+    let resolved = allocate()
+    emit(.hasGlobalBinding(resolved, name(ofIdentifier: target)))
+    return .strictGlobal(target, resolved: resolved)
+  }
+
+  /// Whether `node` is a name no binding declares, in strict mode code.
+  func isStrictGlobal(_ node: JSNodeID) throws(JSCompileError) -> Bool {
+    guard isStrict, case .identifier = tree[node].kind,
+      let reference = analysis.reference(at: node)
+    else { return false }
+    if let binding = reference.binding, unit.placement(of: binding) != .callerVariable {
+      return false
+    }
+    return try withScopes(of: node) == nil && outerBinding(ofIdentifier: node) == nil
+  }
+
   /// A call as an assignment target, which the parser accepts only in
   /// sloppy mode: the call is made, and then the assignment throws a
   /// ReferenceError, before anything on its right is evaluated.
@@ -84,6 +116,7 @@ extension FunctionCompiler {
       emit(.getSuperProperty(destination, base, key))
     case .privateMember(let object, let name): emit(.getPrivate(destination, object, name))
     case .call: break
+    case .strictGlobal(let node, _): try compileIdentifier(node, into: destination)
     }
   }
 
@@ -99,6 +132,13 @@ extension FunctionCompiler {
     case .superProperty(let base, let key): emit(.setSuperProperty(base, key, value))
     case .privateMember(let object, let name): emit(.setPrivate(object, name, value))
     case .call: break
+    case .strictGlobal(let node, let resolved):
+      let toWrite = emitJump { .jumpIfTrue(resolved, $0) }
+      let text = (namingName(of: node) ?? []) + Array(" is not defined".utf16)
+      let message = constant(.string(text))
+      emit(.throwReferenceError(message))
+      bind(toWrite, to: here)
+      emit(.setGlobal(name(ofIdentifier: node), value))
     }
   }
 
@@ -117,7 +157,7 @@ extension FunctionCompiler {
     default: break
     }
     let mark = nextRegister
-    let target = try evaluateTarget(left)
+    let target = try operation == .assign ? evaluateWrittenTarget(left) : evaluateTarget(left)
     let naming = namingName(of: left)
     if operation == .assign {
       try compileValue(right, named: naming, into: destination)

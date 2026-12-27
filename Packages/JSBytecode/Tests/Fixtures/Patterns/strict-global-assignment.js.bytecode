@@ -1,0 +1,27 @@
+script "" [strict, usesThis] length 0 parameters 0 registers 6
+  0 nop
+  1 loadUndefined(r3)
+  2 loadConstant(r3, c0)
+  3 hasGlobalBinding(r4, n0)
+  4 move(r5, r1)
+  5 loadInteger(r3, 5)
+  6 setProperty(r5, n0, r3)
+  7 jumpIfTrue(r4, @9)
+  8 throwReferenceError(c1)
+  9 setGlobal(n0, r3)
+  10 hasGlobalBinding(r4, n1)
+  11 loadInteger(r3, 1)
+  12 jumpIfTrue(r4, @14)
+  13 throwReferenceError(c2)
+  14 setGlobal(n1, r3)
+  15 getGlobal(r3, n2)
+  16 loadInteger(r4, 1)
+  17 add(r3, r3, r4)
+  18 setGlobal(n2, r3)
+  19 return(r3)
+  c0 = "use strict"
+  c1 = "undeclared is not defined"
+  c2 = "parenthesized is not defined"
+  n0 = undeclared
+  n1 = parenthesized
+  n2 = counter

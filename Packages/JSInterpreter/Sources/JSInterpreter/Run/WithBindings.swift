@@ -23,6 +23,9 @@ extension JSRuntime {
       set(destination, state, evalVariables(value(environment, state), hops: hops, slot: slot))
     case .declareEvalVariable(let object, let name):
       try declareEvalVariable(value(object, state), key(name, state))
+    // The global environment's HasBinding, asked as a `with` object's is.
+    case .hasGlobalBinding(let destination, let name):
+      set(destination, state, .boolean(try hasGlobalBinding(key(name, state), state)))
     default: try executeModuleInstruction(instruction, &state)
     }
   }

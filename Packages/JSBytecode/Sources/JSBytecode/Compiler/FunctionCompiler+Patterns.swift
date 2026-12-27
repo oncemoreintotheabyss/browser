@@ -32,15 +32,23 @@ extension FunctionCompiler {
   /// Evaluates the object and key of `element`'s target when the target is
   /// a property reference, before its value is read: 13.15.5.5 and
   /// 13.15.5.6 evaluate a DestructuringAssignmentTarget that is not a
-  /// pattern first. Nil for any other target.
+  /// pattern first. An identifier a `with` may intercept is resolved
+  /// first too, as ResolveBinding is the first step of SingleNameBinding
+  /// (8.6.3, 14.3.3.3) and of the assignment forms. Nil for any other
+  /// target.
   private mutating func evaluateReference(of element: JSNodeID) throws(JSCompileError)
     -> AssignmentTarget?
   {
     var target = element
     if case .assignmentPattern(let left, _) = tree[element].kind { target = left }
     while case .parenthesizedExpression(let inner) = tree[target].kind { target = inner }
-    guard case .memberExpression = tree[target].kind else { return nil }
-    return try evaluateTarget(target)
+    switch tree[target].kind {
+    case .memberExpression: return try evaluateTarget(target)
+    case .identifier:
+      guard try withScopes(of: target) != nil else { return nil }
+      return try evaluateTarget(target)
+    default: return nil
+    }
   }
 
   /// Gives `element` its part of the source, writing to `reference` when

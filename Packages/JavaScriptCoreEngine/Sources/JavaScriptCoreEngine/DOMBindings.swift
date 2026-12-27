@@ -191,6 +191,7 @@ final class DOMBindings {
     "CookieStore",
     "DocumentCookie",
     "StructuredClone",
+    "MessageChannel",
     "WindowPostMessage",
     "Sanitizer",
     "HTMLParsingMethods",

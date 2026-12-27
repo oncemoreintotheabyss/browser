@@ -1,0 +1,1 @@
+- Auto-accessor class fields (`accessor x = 1;`, the decorators proposal) parse, flagged `isAutoAccessor` on their `propertyDefinition`.

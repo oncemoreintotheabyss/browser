@@ -1,0 +1,33 @@
+program [0..<173] sourceType=script isStrict=false
+  body:
+    classDeclaration [0..<172]
+      name: identifier [6..<7] name=A
+      body:
+        propertyDefinition [12..<23] flags=[accessor]
+          key: identifier [21..<22] name=a
+        propertyDefinition [26..<41] flags=[accessor]
+          key: identifier [35..<36] name=b
+          value: numberLiteral [39..<40] value=1.0
+        propertyDefinition [44..<63] flags=[static, accessor]
+          key: privateName [60..<62] name=c
+        propertyDefinition [66..<82] flags=[computed, accessor]
+          decorators:
+            identifier [67..<68] name=d
+          key: identifier [79..<80] name=e
+        propertyDefinition [85..<103] flags=[accessor]
+          key: identifier [94..<102] name=accessor
+        propertyDefinition [106..<115] flags=[]
+          key: identifier [106..<114] name=accessor
+        propertyDefinition [118..<131] flags=[]
+          key: identifier [118..<126] name=accessor
+          value: numberLiteral [129..<130] value=2.0
+        methodDefinition [134..<147] kind=method flags=[]
+          key: identifier [134..<142] name=accessor
+          value: functionExpression [142..<147] flags=[simpleParameters, strict]
+            parameters: []
+            body: blockStatement [145..<147]
+              body: []
+        propertyDefinition [150..<165] flags=[static]
+          key: identifier [157..<165] name=accessor
+        propertyDefinition [168..<170] flags=[]
+          key: identifier [168..<169] name=f

@@ -182,7 +182,7 @@ extension JSParser {
     return modifiers
   }
 
-  private static func startsPropertyName(_ token: JSToken) -> Bool {
+  static func startsPropertyName(_ token: JSToken) -> Bool {
     switch token.kind {
     case .identifierName, .numericLiteral, .privateIdentifier, .stringLiteral: true
     case .punctuator(.leftBracket): true

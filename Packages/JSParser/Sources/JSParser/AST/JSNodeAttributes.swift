@@ -65,10 +65,14 @@ public struct JSClassElementFlags: OptionSet, Sendable, Hashable, CustomStringCo
   /// The element is `static`.
   public static let isStatic = JSClassElementFlags(rawValue: 1 << 1)
 
+  /// The field is an auto-accessor, written with `accessor` (the decorators proposal).
+  public static let isAutoAccessor = JSClassElementFlags(rawValue: 1 << 2)
+
   public var description: String {
     var names: [String] = []
     if contains(.computed) { names.append("computed") }
     if contains(.isStatic) { names.append("static") }
+    if contains(.isAutoAccessor) { names.append("accessor") }
     return "[" + names.joined(separator: ", ") + "]"
   }
 }

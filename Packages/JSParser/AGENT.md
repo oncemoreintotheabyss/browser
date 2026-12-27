@@ -11,7 +11,8 @@ It turns the source text of a Script or a Module into a syntax tree, and reports
 It does not evaluate anything.
 Regular expression literals are checked by JSRegExp (J7), which `Parser/JSParser+RegularExpressions.swift` calls: their flags and their pattern are early errors, but the tree keeps the literal's text, not JSRegExp's pattern tree.
 It does not implement proposals that are not in ECMA-262 (the `import source` declaration), with three exceptions: `import.source(specifier)`, an `importExpression` whose `phase` is `source`; deferred import evaluation, `import defer * as ns from "module"` and `import.defer(specifier, options)`, whose `importDeclaration` and `importExpression` have the phase `defer`; and decorators, before a class (declared, exported, or an expression) and before a class element other than a static block or the constructor.
-A class's or element's decorators are kept beside the nodes, in `JSSyntaxTree.decorators(of:)`, not in the node; the `accessor` keyword is not parsed.
+A class's or element's decorators are kept beside the nodes, in `JSSyntaxTree.decorators(of:)`, not in the node.
+An auto-accessor (`accessor x = 1;`, the proposal's FieldDefinition) is a `propertyDefinition` with the `isAutoAccessor` flag; `accessor` written with an escape, or followed by a line break, `;`, `=`, or `(`, is an element named `accessor`.
 It resolves names for the compiler (`JSScopeAnalysis`): see "Scope analysis".
 
 ## Contract

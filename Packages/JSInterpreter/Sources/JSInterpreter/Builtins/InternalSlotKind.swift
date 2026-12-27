@@ -182,24 +182,27 @@ enum InternalSlotKind: UInt8 {
   case temporalDuration
   /// A Temporal.Instant: its epoch nanoseconds, a BigInt, in `values[0]`.
   case temporalInstant
-  /// A Temporal.PlainDate: its ISO year, month, and day, as Numbers; its
-  /// calendar is always "iso8601".
+  /// A Temporal.PlainDate: its ISO year, month, and day, as Numbers, then
+  /// its calendar's identifier, a String, in `values[3]`.
   case temporalPlainDate
   /// A Temporal.PlainDateTime: its ISO year, month, and day, then its
-  /// hour to nanosecond, as Numbers; its calendar is always "iso8601".
+  /// hour to nanosecond, as Numbers, then its calendar's identifier, a
+  /// String, in `values[9]`.
   case temporalPlainDateTime
   /// A Temporal.PlainMonthDay: its ISO reference year, then its month and
-  /// day, as Numbers; its calendar is always "iso8601".
+  /// day, as Numbers, then its calendar's identifier, a String, in
+  /// `values[3]`.
   case temporalPlainMonthDay
   /// A Temporal.PlainTime: its hour, minute, second, millisecond,
   /// microsecond, and nanosecond, as Numbers (`TimeRecord.values`).
   case temporalPlainTime
   /// A Temporal.PlainYearMonth: its year and month, then its ISO
-  /// reference day, as Numbers; its calendar is always "iso8601".
+  /// reference day, as Numbers, then its calendar's identifier, a String,
+  /// in `values[3]`.
   case temporalPlainYearMonth
   /// A Temporal.ZonedDateTime: its epoch nanoseconds, a BigInt, in
-  /// `values[0]`, and its time zone's identifier, a String, in
-  /// `values[1]`; its calendar is always "iso8601".
+  /// `values[0]`, its time zone's identifier, a String, in `values[1]`,
+  /// and its calendar's identifier, a String, in `values[2]`.
   case temporalZonedDateTime
   /// [[WeakMapData]]: the entries are `ephemerons`.
   case weakMap

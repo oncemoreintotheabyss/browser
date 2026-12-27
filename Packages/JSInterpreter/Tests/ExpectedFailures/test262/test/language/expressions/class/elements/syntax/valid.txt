@@ -1,2 +1,0 @@
-grammar-field-accessor.js sloppy
-grammar-field-accessor.js strict

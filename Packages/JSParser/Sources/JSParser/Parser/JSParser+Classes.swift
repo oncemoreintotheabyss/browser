@@ -60,6 +60,11 @@ extension JSParser {
       }
       flags.insert(.isStatic)
     }
+    if isAutoAccessorModifier {
+      let element = try parseAutoAccessor(flags: flags, from: start)
+      tree.setDecorators(decorators, of: element)
+      return element
+    }
     let modifiers = try parseMethodModifiers()
     let key = try parsePropertyKey(allowsPrivateNames: true)
     if key.isComputed { flags.insert(.computed) }
@@ -85,6 +90,29 @@ extension JSParser {
     default:
       true
     }
+  }
+
+  /// Whether `token` is the `accessor` of an auto-accessor (the decorators proposal's
+  /// FieldDefinition: `accessor [no LineTerminator here] ClassElementName Initializer?`), not an
+  /// element named `accessor`.
+  private var isAutoAccessorModifier: Bool {
+    guard case .identifierName(let name) = token.kind, name.name == "accessor",
+      !name.containsEscape, let next = peekToken(), !next.isPrecededByLineTerminator
+    else { return false }
+    return Self.startsPropertyName(next)
+  }
+
+  /// An auto-accessor field. `token` is `accessor`.
+  private mutating func parseAutoAccessor(
+    flags elementFlags: JSClassElementFlags, from start: Int
+  ) throws(JSSyntaxError) -> JSNodeID {
+    try advance()
+    var flags = elementFlags
+    flags.insert(.isAutoAccessor)
+    let key = try parsePropertyKey(allowsPrivateNames: true)
+    if key.isComputed { flags.insert(.computed) }
+    if isPunctuator(.leftParenthesis) { throw syntaxError("An auto-accessor cannot be a method") }
+    return try parseClassField(key: key, flags: flags, from: start)
   }
 
   private mutating func parseClassMethod(

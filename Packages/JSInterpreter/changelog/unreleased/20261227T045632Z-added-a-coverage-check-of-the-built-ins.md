@@ -1,0 +1,1 @@
+- Added a coverage check of the built-ins: every one ECMA-262 and ECMA-402 define, read from their pinned ecmarkup biblios, is in a fresh realm or listed in Tests/CoverageGaps/ with an issue or a support decision.

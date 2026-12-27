@@ -163,6 +163,13 @@ The same test reports web-platform-tests' `js`, `ecmascript`, and `import-maps` 
 `import-maps` belongs to the package that loads module scripts in pages (#473); its row moves there with #985.
 Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTNotRunYetTests.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
 
+## Coverage
+
+`BuiltinsCoverageTests` holds the built-ins to the lists ECMA-262 and ECMA-402 make of them (#3443), on ConformanceRunner's `CoverageCheck`.
+The lists are the specs' ecmarkup biblios, `@tc39/ecma262-biblio` and `@tc39/ecma402-biblio`, which `script/bootstrap` downloads as pinned tarballs into `Suites/`.
+Every clause titled by a property path (`Array.prototype.map`, `get RegExp.prototype.flags`, `Math.PI`), and every `built-in function` entry, is a built-in, and a fresh realm is asked from script whether it has each (`Tests/Fixtures/BuiltinsCoverage/implemented.js`).
+One that it does not have must be in `Tests/CoverageGaps/ecma262/` or `ecma402/`, in the file of its section, with an issue or a support decision; ConformanceRunner's `AGENT.md` says how the lists are checked and rewritten.
+
 ## Benchmark
 
 `script/benchmark` builds and runs `JSInterpreterBenchmark` in release mode; it is not part of the test run.

@@ -1,0 +1,24 @@
+{
+  "location": "https://tc39.es/ecma262/",
+  "entries": [
+    {"type": "clause", "id": "sec-type-conversion", "aoid": null, "title": "Type Conversion", "titleHTML": "Type Conversion", "number": "7.1"},
+    {"type": "clause", "id": "sec-tonumber", "aoid": "ToNumber", "title": "ToNumber ( argument )", "titleHTML": "ToNumber ( <var>argument</var> )", "number": "7.1.4"},
+    {"type": "op", "aoid": "ToNumber", "refId": "sec-tonumber", "kind": "abstract operation"},
+    {"type": "term", "term": "realm", "refId": "realm"},
+    {"type": "clause", "id": "sec-global-object", "aoid": null, "title": "The Global Object", "titleHTML": "The Global Object", "number": "19"},
+    {"type": "clause", "id": "sec-value-properties-of-the-global-object", "aoid": null, "title": "Value Properties of the Global Object", "titleHTML": "Value Properties of the Global Object", "number": "19.1"},
+    {"type": "clause", "id": "sec-globalthis", "aoid": null, "title": "globalThis", "titleHTML": "globalThis", "number": "19.1.1"},
+    {"type": "clause", "id": "sec-function-properties-of-the-global-object", "aoid": null, "title": "Function Properties of the Global Object", "titleHTML": "Function Properties of the Global Object", "number": "19.2"},
+    {"type": "clause", "id": "sec-parseint-string-radix", "aoid": null, "title": "parseInt ( string, radix )", "titleHTML": "parseInt ( <var>string</var>, <var>radix</var> )", "number": "19.2.5"},
+    {"type": "built-in function", "name": "parseInt", "params": {"type": "normal", "required": ["string", "radix"], "optional": [], "rest": null}, "clause": "sec-parseint-string-radix"},
+    {"type": "clause", "id": "sec-fundamental-objects", "aoid": null, "title": "Fundamental Objects", "titleHTML": "Fundamental Objects", "number": "20"},
+    {"type": "clause", "id": "sec-error-objects", "aoid": null, "title": "Error Objects", "titleHTML": "Error Objects", "number": "20.5"},
+    {"type": "clause", "id": "sec-nativeerror", "aoid": null, "title": "NativeError ( message [ , options ] )", "titleHTML": "<var>NativeError</var> ( <var>message</var> [ , <var>options</var> ] )", "number": "20.5.6.1.1"},
+    {"type": "built-in function", "name": "_NativeError_", "params": {"type": "normal", "required": ["message"], "optional": ["options"], "rest": null}, "clause": "sec-nativeerror"},
+    {"type": "clause", "id": "sec-nativeerror.prototype.message", "aoid": null, "title": "NativeError.prototype.message", "titleHTML": "<var>NativeError</var>.prototype.message", "number": "20.5.6.3.2"},
+    {"type": "clause", "id": "sec-text-processing", "aoid": null, "title": "Text Processing", "titleHTML": "Text Processing", "number": "22"},
+    {"type": "clause", "id": "sec-regexp-regular-expression-objects", "aoid": null, "title": "RegExp (Regular Expression) Objects", "titleHTML": "RegExp (Regular Expression) Objects", "number": "22.2"},
+    {"type": "clause", "id": "sec-get-regexp.prototype.flags", "aoid": null, "title": "get RegExp.prototype.flags", "titleHTML": "get RegExp.prototype.flags", "number": "22.2.6.4"},
+    {"type": "built-in function", "name": "get RegExp.prototype.flags", "params": {"type": "normal", "required": [], "optional": [], "rest": null}, "clause": "sec-get-regexp.prototype.flags"}
+  ]
+}

@@ -35,3 +35,32 @@ cd "$(dirname "$0")/.."
   js \
   resources \
   wasm
+
+# The ecmarkup biblios of ECMA-262 and ECMA-402: every clause of each spec,
+# which BuiltinsCoverageTests reads for the built-ins they define. TC39
+# publishes them only as npm packages, so each is downloaded as the package's
+# tarball, checked against a pinned SHA-256, and unpacked into the shared
+# suite cache, which links it at Suites/<name>. No npm runs.
+cache="${BROWSER_SUITE_CACHE:-$HOME/Library/Caches/oncemoreintotheabyss/browser/suites}"
+fetch_biblio() {
+  name="$1"
+  version="$2"
+  sha256="$3"
+  suite="$cache/$name/$version"
+  if [ ! -f "$suite/package/biblio.json" ]; then
+    mkdir -p "$cache/$name"
+    download="$(mktemp -d "$cache/$name/download.XXXXXX")"
+    curl --fail --silent --show-error --location --output "$download/biblio.tgz" \
+      "https://registry.npmjs.org/@tc39/$name/-/$name-$version.tgz"
+    echo "$sha256  $download/biblio.tgz" | shasum -a 256 --check --quiet
+    mkdir -p "$download/unpacked"
+    tar -xzf "$download/biblio.tgz" -C "$download/unpacked"
+    rm -rf "$suite"
+    mv "$download/unpacked" "$suite"
+    rm -rf "$download"
+  fi
+  mkdir -p Suites
+  ln -sfn "$suite" "Suites/$name"
+}
+fetch_biblio ecma262-biblio 2.2.3278 fc71ae7d7152821dbf893d27fa25ac098e0e4b8020ab86551ec8fb6f69d31c92
+fetch_biblio ecma402-biblio 2.1.1292 bb71647a6b348f268d36e5465289fefb12c70c96830b81b6769d886d5db7ad40

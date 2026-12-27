@@ -1,0 +1,1 @@
+%ForInIteratorPrototype%.next decisions/built-ins-no-script-can-reach-are-not-checked.md

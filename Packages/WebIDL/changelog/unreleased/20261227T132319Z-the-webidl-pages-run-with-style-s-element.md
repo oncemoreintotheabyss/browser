@@ -1,0 +1,1 @@
+- The webidl pages run with Style's element.style, so put-forwards.html's style subtests reach the forwarding.

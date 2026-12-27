@@ -1,7 +1,0 @@
-Does not throw when setter of [PutForwards] attribute returns false
-Exception propagation from getter of [PutForwards] attribute
-Exception propagation from setter of [PutForwards] target attribute
-Overriding getter of [PutForwards] attribute
-Overriding setter of [PutForwards] target attribute
-Overriding target of [PutForwards] attribute
-TypeError when getter of [PutForwards] attribute returns non-object

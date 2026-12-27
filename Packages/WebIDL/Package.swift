@@ -26,6 +26,8 @@ let package = Package(
     .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../ScriptEngineInterface"),
     .package(path: "../WPTTestharness"),
+    // Tests only: the pages' `element.style`, Style's PageStyle.
+    .package(path: "../Style"),
   ],
   targets: [
     .target(
@@ -46,7 +48,8 @@ let package = Package(
       name: "WebIDLConformanceTests",
       dependencies: [
         "ConformanceRunner", "DocumentParser", "DOM", "JavaScriptCoreEngine",
-        "ScriptEngineInterface", "WPTSubtests", "WPTTestharness",
+        .product(name: "PageStyle", package: "Style"), "ScriptEngineInterface", "WPTSubtests",
+        "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

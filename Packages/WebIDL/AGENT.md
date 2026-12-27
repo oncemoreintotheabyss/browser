@@ -26,7 +26,7 @@ Each validation rule in `Sources/WebIDL/Validation/` quotes the sentence of the 
 - `Lexer` and `Token` are public for tools that want the tokens.
 
 It consumes nothing from other packages.
-Its tests use `WPTSubtests` to count web-platform-tests' subtests, and its conformance tests (`WebIDLConformanceTests`) run pages through `WPTTestharness` in `JavaScriptCoreEngine` (test-only dependencies).
+Its tests use `WPTSubtests` to count web-platform-tests' subtests, and its conformance tests (`WebIDLConformanceTests`) run pages through `WPTTestharness` in `JavaScriptCoreEngine` with Style's `PageStyle` (test-only dependencies).
 
 ## Conformance
 
@@ -39,7 +39,8 @@ Its tests use `WPTSubtests` to count web-platform-tests' subtests, and its confo
   Errors rather than files are listed so that one known error in `html.idl` cannot hide a new one.
 - web-platform-tests' `webidl/`, at the same commit: the ECMAScript binding rules (exceptions, conversions, legacy extended attributes).
   `WPTWebIDLPageTests` runs every page whole through `WPTTestharness`, in JavaScriptCore with its hand-written DOM bindings, judged by upstream's `testharness.js`, in the "wpt webidl" row (#950); the generated bindings (#444) will be measured the same way.
-  Nothing is served and the page has no URL parser, selector engine, or style, so subtests that need them, and cross-realm and worklet pages, are expected failures; a subtest the page does not register is skipped.
+  The page's `element.style` is Style's `PageStyleDeclarations` (its `PageStyle` library).
+  Nothing is served and the page has no URL parser, selector engine, or computed style, so subtests that need them, and cross-realm and worklet pages, are expected failures; a subtest the page does not register is skipped.
   Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTWebIDLPageTests.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
   `common/` and `resources/` are fetched so the counter can load their helpers.
 - [webidl2.js](https://github.com/w3c/webidl2.js) (MIT licensed) at `f4ceaded`, its `test/syntax` and `test/invalid` folders.

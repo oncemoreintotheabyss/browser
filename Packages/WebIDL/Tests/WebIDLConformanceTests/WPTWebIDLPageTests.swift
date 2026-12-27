@@ -1,6 +1,7 @@
 import ConformanceRunner
 import Foundation
 import JavaScriptCoreEngine
+import PageStyle
 import Testing
 import WPTSubtests
 import WPTTestharness
@@ -10,7 +11,8 @@ import WPTTestharness
 /// would: through `WPTTestharness`, in JavaScriptCore with its hand-written DOM bindings, judged
 /// by upstream's `testharness.js`. The generated bindings (#444) will be measured the same way.
 ///
-/// Nothing is served, and the page has no URL parser, selector engine, or style, so subtests
+/// Its `element.style` is Style's (`PageStyleDeclarations`). Nothing is served, and the page
+/// has no URL parser, selector engine, or computed style, so subtests
 /// that need them fail and are on the expected-failure lists. A subtest the page does not
 /// register is skipped, and the harness's own case is added when it did not complete cleanly.
 @Suite struct WPTWebIDLPageTests {
@@ -44,7 +46,7 @@ import WPTTestharness
     let page = TestharnessPage(path: path, root: Self.suiteFolder, origin: origin)
     let results = try page.run(
       engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
-      computedStyle: NoPageComputedStyle())
+      computedStyle: NoPageComputedStyle(), styleDeclarations: PageStyleDeclarations())
     let file = WPTTestFile(
       path: path, suiteFolder: Self.suiteFolder, fetchedFolders: Self.fetchedFolders)
     let counted = try WPTSubtestCounter().count(file)

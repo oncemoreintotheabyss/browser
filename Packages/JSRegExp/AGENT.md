@@ -61,7 +61,8 @@ JSRegExp's own conformance runs in `script/test` (a release build with testing e
   Failures are listed per upstream directory or fixture in `Tests/ExpectedFailures/test262/` (`test/<directory>.txt`, `matches.txt`, `syntax-errors.txt`), one test (or `file #n` case) per line; an unlisted failure and a listed pass both fail the run.
   The lists are empty today, so there are no files.
   `CONFORMANCE_RATCHET=record script/test` writes them; ConformanceRunner's `AGENT.md` has the other switches.
-- **Report**: `GeneratedTest262Tests` reports each directory as `test262 generated RegExp`.
+- **Report**: `GeneratedTest262Tests` reports `property-escapes/generated` and its `strings` folder as `test262 generated RegExp`.
+  It checks `unicodeSets/generated` without reporting it: JSInterpreter runs those files end to end through the real harness and its `test262 built-ins` row counts them (`ConformanceRows.generatedReportedByJSInterpreter`).
   The ported tests are not reported: they are extracts of upstream files, not the files themselves.
 - Everything else in `built-ins/RegExp` exercises the `RegExp` object, its prototype, `lastIndex`, and the symbol methods, and waits for the interpreter.
 

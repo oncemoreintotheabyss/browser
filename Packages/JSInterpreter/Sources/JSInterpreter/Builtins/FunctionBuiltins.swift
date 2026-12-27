@@ -60,8 +60,9 @@ extension JSRuntime {
     return try runtime.callFunction(call.this, this: runtime.argument(call, 0), arguments: list)
   }
 
-  /// Function.prototype.toString ( ): the NativeFunction form, which names
-  /// a built-in with its [[InitialName]].
+  /// Function.prototype.toString ( ): a script's function's
+  /// [[SourceText]], or else the NativeFunction form, which names a
+  /// built-in with its [[InitialName]].
   ///
   /// ECMA-262 section 20.2.3.5: <https://tc39.es/ecma262/#sec-function.prototype.tostring>
   static func functionToString(_ runtime: inout JSRuntime, _ call: HostCall) throws(JSThrow)
@@ -71,8 +72,13 @@ extension JSRuntime {
       throw runtime.makeError(.typeError, "Function.prototype.toString requires a function")
     }
     var name = ""
-    if case .host(let host) = runtime.heap.callableSlots(of: call.this) {
-      name = nativeFunctionName(runtime.hostFunctionNames[Int(host.function)])
+    switch runtime.heap.callableSlots(of: call.this) {
+    case .function(let slots):
+      if let sourceText = runtime.codes[Int(slots.code)].block.sourceText {
+        return .string(runtime.heap.makeString(sourceText.codeUnits))
+      }
+    case .host(let host): name = nativeFunctionName(runtime.hostFunctionNames[Int(host.function)])
+    default: break
     }
     return .string(runtime.heap.makeString("function \(name)() { [native code] }"))
   }

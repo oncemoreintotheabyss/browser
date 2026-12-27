@@ -1,5 +1,5 @@
-// NodeList and HTMLCollection, as snapshots of the nodes they held when made. Each is a
-// legacy platform object: a proxy gives it the indexed properties of its nodes, and an
+// NodeList and HTMLCollection, live or a static snapshot of the nodes they held when made.
+// Each is a legacy platform object: a proxy gives it the indexed properties of its nodes, and an
 // HTMLCollection the named properties of its elements, with Web IDL's internal methods for an
 // object that has getters for them and no setters.
 // https://dom.spec.whatwg.org/#interface-nodelist
@@ -171,6 +171,8 @@
     [Symbol.iterator]() { return items(this).values(); }
   }
 
+  // Static collections, of the nodes `handles` holds: `querySelectorAll()`'s, and the named
+  // items of an HTMLAllCollection.
   bindings.nodeList = (handles) => {
     const nodes = handles.map(bindings.wrap);
     return collection(NodeList.prototype, () => nodes, null);
@@ -178,6 +180,40 @@
   bindings.htmlCollection = (handles) => {
     const nodes = handles.map(bindings.wrap);
     return collection(HTMLCollection.prototype, () => nodes, namedItem);
+  };
+
+  // The nodes `handlesOf` gives, found again only once the tree has changed since the last
+  // read, so that indexing a collection in a loop does not run its query each time (see
+  // Decisions).
+  function followingTheTree(handlesOf) {
+    let count = null;
+    let nodes = [];
+    return () => {
+      const now = native.mutationCount();
+      if (now !== count) {
+        nodes = handlesOf().map(bindings.wrap);
+        count = now;
+      }
+      return nodes;
+    };
+  }
+
+  // Live collections over the handles `handlesOf` gives, which depend on nothing but the tree.
+  bindings.treeNodeList = (handlesOf) => collection(NodeList.prototype, followingTheTree(handlesOf), null);
+  bindings.treeHTMLCollection = (handlesOf) =>
+    collection(HTMLCollection.prototype, followingTheTree(handlesOf), namedItem);
+
+  // The collection `make` makes for `object`, made once and the same object after: an
+  // attribute that is [SameObject].
+  const sameObjects = new WeakMap();
+  bindings.sameObject = function (object, key, make) {
+    let made = sameObjects.get(object);
+    if (made === undefined) {
+      made = new Map();
+      sameObjects.set(object, made);
+    }
+    if (!made.has(key)) made.set(key, make());
+    return made.get(key);
   };
   bindings.expose("NodeList", NodeList);
   bindings.expose("HTMLCollection", HTMLCollection);

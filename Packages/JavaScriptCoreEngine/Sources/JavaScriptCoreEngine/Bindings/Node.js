@@ -86,7 +86,10 @@
       const parent = this.parentNode;
       return parent !== null && parent.nodeType === 1 ? parent : null;
     }
-    get childNodes() { return bindings.nodeList(native.children(node(this))); }
+    get childNodes() {
+      const parent = node(this);
+      return bindings.sameObject(this, "childNodes", () => bindings.treeNodeList(() => native.children(parent)));
+    }
     get firstChild() { return wrap(native.firstChild(node(this))); }
     get lastChild() { return wrap(native.lastChild(node(this))); }
     get previousSibling() { return wrap(native.previousSibling(node(this))); }

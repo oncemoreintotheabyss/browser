@@ -20,11 +20,13 @@
     return null;
   }
 
-  // The document's HTML elements, in tree order, that `test` accepts, as an HTMLCollection.
-  function htmlElements(document, test) {
-    const elements = native.getElementsByTagName(node(document), "*").filter((handle) =>
-      native.namespaceURI(handle) === htmlNamespace && test(handle));
-    return bindings.htmlCollection(elements);
+  // The document's HTML elements, in tree order, that `test` accepts, as a live
+  // HTMLCollection, the same one for each `key`.
+  function htmlElements(document, key, test) {
+    const handle = node(document);
+    return bindings.sameObject(document, key, () => bindings.treeHTMLCollection(() =>
+      native.getElementsByTagName(handle, "*").filter((element) =>
+        native.namespaceURI(element) === htmlNamespace && test(element))));
   }
 
   class Document extends bindings.interfaces.Node {
@@ -90,30 +92,26 @@
       }
     }
     // https://html.spec.whatwg.org/multipage/dom.html#dom-document-images
-    get images() { return htmlElements(this, (handle) => native.localName(handle) === "img"); }
+    get images() { return htmlElements(this, "images", (handle) => native.localName(handle) === "img"); }
     // https://html.spec.whatwg.org/multipage/dom.html#dom-document-forms
-    get forms() { return htmlElements(this, (handle) => native.localName(handle) === "form"); }
+    get forms() { return htmlElements(this, "forms", (handle) => native.localName(handle) === "form"); }
     // The `a` and `area` elements with an `href`.
     // https://html.spec.whatwg.org/multipage/dom.html#dom-document-links
     get links() {
-      return htmlElements(this, (handle) => ["a", "area"].includes(native.localName(handle)) &&
+      return htmlElements(this, "links", (handle) => ["a", "area"].includes(native.localName(handle)) &&
         native.getAttribute(handle, "href") !== null);
     }
 
     getElementById(id) { return wrap(native.getElementById(node(this), String(id))); }
-    getElementsByTagName(name) {
-      return bindings.htmlCollection(native.getElementsByTagName(node(this), String(name)));
-    }
-    getElementsByClassName(names) {
-      return bindings.htmlCollection(native.getElementsByClassName(node(this), String(names)));
-    }
+    getElementsByTagName(name) { return bindings.elementsByTagName(this, name); }
+    getElementsByClassName(names) { return bindings.elementsByClassName(this, names); }
     // https://html.spec.whatwg.org/multipage/dom.html#dom-document-getelementsbyname
     getElementsByName(elementName) {
       if (arguments.length < 1) throw new TypeError("getElementsByName needs 1 argument");
       const name = String(elementName);
-      const named = native.getElementsByTagName(node(this), "*").filter((handle) =>
-        native.namespaceURI(handle) === "http://www.w3.org/1999/xhtml" && native.getAttribute(handle, "name") === name);
-      return bindings.nodeList(named);
+      const document = node(this);
+      return bindings.treeNodeList(() => native.getElementsByTagName(document, "*").filter((handle) =>
+        native.namespaceURI(handle) === "http://www.w3.org/1999/xhtml" && native.getAttribute(handle, "name") === name));
     }
     createElement(localName) { return wrap(native.createElement(node(this), String(localName))); }
     createElementNS(namespace, qualifiedName) {

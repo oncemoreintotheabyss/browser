@@ -1,0 +1,1 @@
+- Made childNodes, children, the getElementsBy methods, and the document's forms, images, and links live collections.

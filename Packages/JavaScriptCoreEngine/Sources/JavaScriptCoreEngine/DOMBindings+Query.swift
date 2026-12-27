@@ -32,6 +32,11 @@ extension DOMBindings {
       guard let root = arguments.node(0) else { return .node(nil) }
       return .node(try self.scopeMatch(arguments.string(1), in: root, firstOnly: true).first)
     }
+    // `mutationCount()`: the tree's count of mutations, which a live collection compares to
+    // keep its nodes until the tree changes.
+    define("mutationCount") { [unowned self] _ in
+      .number(Int(truncatingIfNeeded: self.host.tree.dom.mutationCount))
+    }
     installMatchingFunctions()
   }
 

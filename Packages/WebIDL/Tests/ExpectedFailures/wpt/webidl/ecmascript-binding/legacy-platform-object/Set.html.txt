@@ -1,4 +1,2 @@
-must allow assigning to a symbol property on an object which implements an indexed property getter but not a setter in strict mode
-must allow assigning to a symbol property on an object which implements an indexed property getter but not a setter when not in strict mode
 must allow assigning to a symbol property on an object which implements indexed and named property getters and setters in strict mode
 must allow assigning to a symbol property on an object which implements indexed and named property getters and setters when not in strict mode

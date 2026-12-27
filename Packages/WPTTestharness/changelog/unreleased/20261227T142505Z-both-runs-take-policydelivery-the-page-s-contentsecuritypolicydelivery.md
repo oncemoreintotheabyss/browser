@@ -1,0 +1,1 @@
+- Both runs take policyDelivery, the page's ContentSecurityPolicyDelivery, which says whether a document's policies came in a header.

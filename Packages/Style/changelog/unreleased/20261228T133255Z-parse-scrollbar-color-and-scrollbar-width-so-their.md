@@ -1,0 +1,1 @@
+- Parse scrollbar-color and scrollbar-width, so their declarations are kept; StyleOutput does not carry them yet.

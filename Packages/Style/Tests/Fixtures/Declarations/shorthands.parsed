@@ -384,6 +384,8 @@ all: initial
   overflow-anchor: initial
   scroll-timeline-axis: initial
   scroll-timeline-name: initial
+  scrollbar-color: initial
+  scrollbar-width: initial
   text-size-adjust: initial
   timeline-scope: initial
   view-timeline-axis: initial

@@ -1,0 +1,26 @@
+scrollbar-color: auto
+  scrollbar-color: auto
+scrollbar-color: red blue
+  scrollbar-color: [rgba(255, 0, 0, 1), rgba(0, 0, 255, 1)]
+scrollbar-color: currentcolor transparent
+  scrollbar-color: [currentcolor, rgba(0, 0, 0, 0)]
+scrollbar-color: red
+  invalid
+scrollbar-color: red blue green
+  invalid
+scrollbar-color: auto red
+  invalid
+scrollbar-color: initial
+  scrollbar-color: initial
+scrollbar-width: auto
+  scrollbar-width: auto
+scrollbar-width: THIN
+  scrollbar-width: thin
+scrollbar-width: none
+  scrollbar-width: none
+scrollbar-width: thick
+  invalid
+scrollbar-width: 10px
+  invalid
+scrollbar-width: inherit
+  scrollbar-width: inherit

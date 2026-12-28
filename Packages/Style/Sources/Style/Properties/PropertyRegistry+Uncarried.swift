@@ -15,7 +15,7 @@ extension PropertyRegistry {
     "math-depth": MathDepthProperty.definition,
     "math-shift": MathShiftProperty.definition,
     "math-style": MathStyleProperty.definition,
-    "offset":OffsetShorthand.definition,
+    "offset": OffsetShorthand.definition,
     "offset-anchor": OffsetAnchorProperty.definition,
     "offset-distance": OffsetDistanceProperty.definition,
     "offset-path": OffsetPathProperty.definition,

@@ -24,6 +24,7 @@ extension PropertyRegistry {
     "scroll-timeline": ScrollTimelineProperties.scrollTimeline,
     "scroll-timeline-axis": ScrollTimelineProperties.scrollTimelineAxis,
     "scroll-timeline-name": ScrollTimelineProperties.scrollTimelineName,
+    "text-size-adjust": TextSizeAdjustProperty.definition,
     "timeline-scope": TimelineScopeProperty.definition,
     "view-timeline": ViewTimelineProperties.viewTimeline,
     "view-timeline-axis": ViewTimelineProperties.viewTimelineAxis,

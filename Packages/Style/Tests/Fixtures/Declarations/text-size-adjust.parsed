@@ -1,0 +1,20 @@
+text-size-adjust: auto
+  text-size-adjust: auto
+text-size-adjust: NONE
+  text-size-adjust: none
+text-size-adjust: 150%
+  text-size-adjust: 150%
+text-size-adjust: 0%
+  text-size-adjust: 0%
+text-size-adjust: -10%
+  invalid
+text-size-adjust: calc(50% + 10%)
+  text-size-adjust: 60%
+text-size-adjust: 1.5
+  invalid
+text-size-adjust: 10px
+  invalid
+text-size-adjust: auto none
+  invalid
+text-size-adjust: initial
+  text-size-adjust: initial

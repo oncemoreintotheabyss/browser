@@ -1,0 +1,1 @@
+- Parse overscroll-behavior, its longhands, and overscroll-container-type, so their declarations are kept; StyleOutput does not carry them yet.

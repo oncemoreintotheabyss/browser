@@ -1,0 +1,15 @@
+overscroll-behavior: auto;
+overscroll-behavior: contain none;
+overscroll-behavior: Chain;
+overscroll-behavior: none none none;
+overscroll-behavior: scroll;
+overscroll-behavior-x: contain;
+overscroll-behavior-y: chain;
+overscroll-behavior-inline: none;
+overscroll-behavior-block: auto;
+overscroll-behavior-block: auto contain;
+overscroll-container-type: push;
+overscroll-container-type: Overlay;
+overscroll-container-type: none;
+overscroll-container-type: chain;
+overscroll-container-type: initial;

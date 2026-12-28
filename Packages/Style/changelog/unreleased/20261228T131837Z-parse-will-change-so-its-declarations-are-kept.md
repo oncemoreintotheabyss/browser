@@ -1,0 +1,1 @@
+- Parse will-change, so its declarations are kept; StyleOutput does not carry it yet.

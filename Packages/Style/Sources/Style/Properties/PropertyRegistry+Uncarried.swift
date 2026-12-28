@@ -29,6 +29,7 @@ extension PropertyRegistry {
     "view-timeline-axis": ViewTimelineProperties.viewTimelineAxis,
     "view-timeline-inset": ViewTimelineProperties.viewTimelineInset,
     "view-timeline-name": ViewTimelineProperties.viewTimelineName,
+    "will-change": WillChangeProperty.definition,
   ]
 
   /// The longhands of `uncarriedDefinitions`, by name, for `all`.

@@ -1,0 +1,15 @@
+will-change: auto;
+will-change: AUTO;
+will-change: scroll-position;
+will-change: Contents, transform;
+will-change: opacity, --custom, someUnknownName;
+will-change: transform opacity;
+will-change: auto, transform;
+will-change: transform, none;
+will-change: will-change;
+will-change: all;
+will-change: default;
+will-change: inherit, transform;
+will-change: 10px;
+will-change: transform,;
+will-change: initial;

@@ -1,0 +1,30 @@
+will-change: auto
+  will-change: auto
+will-change: AUTO
+  will-change: auto
+will-change: scroll-position
+  will-change: [scroll-position]
+will-change: Contents, transform
+  will-change: [contents, ident transform]
+will-change: opacity, --custom, someUnknownName
+  will-change: [ident opacity, ident --custom, ident someUnknownName]
+will-change: transform opacity
+  invalid
+will-change: auto, transform
+  invalid
+will-change: transform, none
+  invalid
+will-change: will-change
+  invalid
+will-change: all
+  invalid
+will-change: default
+  invalid
+will-change: inherit, transform
+  invalid
+will-change: 10px
+  invalid
+will-change: transform,
+  invalid
+will-change: initial
+  will-change: initial

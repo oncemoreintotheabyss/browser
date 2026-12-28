@@ -120,7 +120,9 @@ extension FunctionCompiler {
 
   /// The function was made when its scope was entered. In sloppy mode a
   /// function declared in a block is also assigned to the `var` of the
-  /// same name when its declaration is evaluated (Annex B.3.2.1).
+  /// same name when its declaration is evaluated (Annex B.3.2.1). The
+  /// variable environment's binding is set itself, as a declaration's is,
+  /// not looked up through a `with` around a direct eval (B.3.2.3).
   private mutating func compileFunctionDeclarationStatement(_ node: JSNodeID)
     throws(JSCompileError)
   {
@@ -131,7 +133,7 @@ extension FunctionCompiler {
     let mark = nextRegister
     let value = allocate()
     try readBinding(binding, into: value, checked: false, at: nameNode)
-    try writeBinding(variable, from: value, mode: .assign, at: nameNode)
+    try writeBinding(variable, from: value, mode: .initialize, at: nameNode)
     release(to: mark)
   }
 

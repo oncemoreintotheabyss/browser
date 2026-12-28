@@ -87,14 +87,19 @@ extension FunctionCompiler {
 
   /// PutValue to a sloppy direct eval's `var` or function in its caller's
   /// variable environment: the eval variables object if it has the name,
-  /// else the caller's binding, else the global.
-  mutating func writeCallerVariable(_ node: JSNodeID, from value: Register)
+  /// else the caller's binding, else the global. A declaration
+  /// (`.initialize`: a function's instantiation, or Annex B's copy of a
+  /// block function) sets the variable environment's binding itself, past
+  /// the caller's `with` objects (B.3.2.3).
+  mutating func writeCallerVariable(_ node: JSNodeID, from value: Register, mode: WriteMode)
     throws(JSCompileError)
   {
     guard case .identifier(let nameID) = tree[node].kind else {
       throw error("A caller variable that is not an identifier", at: node)
     }
-    let scopes = outerWithScopes(named: Array(tree.name(nameID).utf16))
+    let scopes = outerWithScopes(named: Array(tree.name(nameID).utf16)).filter {
+      mode == .assign || !$0.isWith
+    }
     guard !scopes.isEmpty else {
       writeOuterOrGlobal(node, from: value)
       return

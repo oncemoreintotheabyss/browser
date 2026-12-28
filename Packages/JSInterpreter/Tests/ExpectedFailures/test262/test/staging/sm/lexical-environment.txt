@@ -1,4 +1,3 @@
 block-scoped-functions-annex-b-arguments.js sloppy
-block-scoped-functions-annex-b-eval.js sloppy
 block-scoped-functions-annex-b-label.js sloppy
 block-scoped-functions-deprecated-redecl.js sloppy

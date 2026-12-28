@@ -9,7 +9,7 @@ JSParser implements the syntactic grammar of ECMAScript ([ECMA-262, "ECMAScript 
 It turns the source text of a Script or a Module into a syntax tree, and reports the early errors: the static semantics rules that make a text a `SyntaxError` before any of it runs.
 
 It does not evaluate anything.
-Regular expression literals are checked by JSRegExp (J7), which `Parser/JSParser+RegularExpressions.swift` calls: their flags and their pattern are early errors, but the tree keeps the literal's text, not JSRegExp's pattern tree.
+Regular expression literals are checked by JSRegExp, which `Parser/JSParser+RegularExpressions.swift` calls: their flags and their pattern are early errors, but the tree keeps the literal's text, not JSRegExp's pattern tree.
 It does not implement proposals that are not in ECMA-262 (the `import source` declaration), with three exceptions: `import.source(specifier)`, an `importExpression` whose `phase` is `source`; deferred import evaluation, `import defer * as ns from "module"` and `import.defer(specifier, options)`, whose `importDeclaration` and `importExpression` have the phase `defer`; and decorators, before a class (declared, exported, or an expression) and before a class element other than a static block or the constructor.
 A class's or element's decorators are kept beside the nodes, in `JSSyntaxTree.decorators(of:)`, not in the node.
 An auto-accessor (`accessor x = 1;`, the proposal's FieldDefinition) is a `propertyDefinition` with the `isAutoAccessor` flag; `accessor` written with an escape, or followed by a line break, `;`, `=`, or `(`, is an element named `accessor`.
@@ -18,8 +18,8 @@ It resolves names for the compiler (`JSScopeAnalysis`): see "Scope analysis".
 ## Contract
 
 Everything public is in `Sources/JSParser/` and is a `Sendable` value type.
-JSBytecode (J3) is the consumer.
-JSParser consumes JSLexer (J1), JSRegExp (J7) for the early errors of regular expression literals, and Infra for the scalar value string check (ECMA-262's IsStringWellFormedUnicode).
+JSBytecode is the consumer.
+JSParser consumes JSLexer, JSRegExp for the early errors of regular expression literals, and Infra for the scalar value string check (ECMA-262's IsStringWellFormedUnicode).
 
 - `JSParser(source:sourceType:).parse()` returns a `JSSyntaxTree` or throws a `JSSyntaxError` for the first error.
   `JSParser(codeUnits:sourceType:)` parses source given as UTF-16 code units, which may hold lone surrogates (the source of `eval`); its offsets count the bytes of its generalized UTF-8, three for a lone surrogate as for U+FFFD in UTF-8.

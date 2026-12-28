@@ -112,6 +112,8 @@ extension DOMBindings {
       return "HTMLAudioElement"
     case "base":
       return "HTMLBaseElement"
+    case "body":
+      return "HTMLBodyElement"
     case "button":
       return "HTMLButtonElement"
     case "canvas":
@@ -120,6 +122,8 @@ extension DOMBindings {
       return "HTMLDataListElement"
     case "form":
       return "HTMLFormElement"
+    case "frameset":
+      return "HTMLFrameSetElement"
     case "iframe":
       childWindows.mayHaveFrames = true
       return "HTMLIFrameElement"

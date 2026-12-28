@@ -1,7 +1,7 @@
 // GlobalEventHandlers on HTMLElement, Document, and Window, and WindowEventHandlers on Window:
-// each `on<type>` attribute, once set, adds one listener that calls its handler. Content
-// attributes (`onclick="..."`) are not compiled. The window's `onerror` keeps its handler
-// for `bindings.reportException`, which calls it with the error's five arguments.
+// each `on<type>` attribute, once set, adds one listener that calls its handler. The
+// window's `onerror` keeps its handler for `bindings.reportException`, which calls it with
+// the error's five arguments. The body and frameset elements stand in for the window's.
 // https://html.spec.whatwg.org/multipage/webappapis.html#globaleventhandlers
 // https://html.spec.whatwg.org/multipage/webappapis.html#windoweventhandlers
 (function (native, bindings) {
@@ -140,13 +140,59 @@
 
   // [LegacyTreatNonObjectAsNull] attribute OnErrorEventHandler onerror.
   // https://html.spec.whatwg.org/multipage/webappapis.html#handler-onerror
+  // A body's or frameset's `onerror` content attribute gives its text, compiled with the
+  // element in scope the first time the handler is asked for.
+  // https://html.spec.whatwg.org/multipage/webappapis.html#getting-the-current-value-of-the-event-handler
+  const errorParameters = ["event", "source", "lineno", "colno", "error"];
   let errorHandler = null;
+  let uncompiledError = null;
   Object.defineProperty(globalThis, "onerror", {
-    get() { return errorHandler; },
+    get() {
+      if (uncompiledError !== null) {
+        const { element, text } = uncompiledError;
+        uncompiledError = null;
+        errorHandler = bindings.compileEventHandler(element, "error", text, errorParameters);
+      }
+      return errorHandler;
+    },
     set(value) {
+      uncompiledError = null;
       errorHandler = typeof value === "function" || (typeof value === "object" && value !== null) ? value : null;
     },
     enumerable: true,
     configurable: true
   });
+
+  // The window's `onerror` set from the content attribute of `element`, or cleared (`text` null).
+  bindings.setWindowErrorText = function (element, text) {
+    errorHandler = null;
+    uncompiledError = text === null ? null : { element, text };
+  };
+
+  // The handlers a body or frameset element stands in for its window with: the window
+  // reflecting body element event handler set and WindowEventHandlers.
+  // https://html.spec.whatwg.org/multipage/webappapis.html#window-reflecting-body-element-event-handler-set
+  const windowReflecting = ["blur", "error", "focus", "load", "resize", "scroll"];
+  bindings.windowHandlerTypes = new Set([...windowReflecting, ...windowTypes]);
+
+  // Defines those handlers on the prototype of `constructor`, an element interface, as the
+  // window's own when the element's document has a window, and null when it has none.
+  // https://html.spec.whatwg.org/multipage/webappapis.html#determining-the-target-of-an-event-handler
+  bindings.defineWindowHandlers = function (constructor) {
+    const hasWindow = (object) => {
+      if (!isNode(object) || !(object instanceof constructor)) throw new TypeError("Illegal invocation");
+      return object.ownerDocument.defaultView !== null;
+    };
+    for (const type of bindings.windowHandlerTypes) {
+      const name = `on${type}`;
+      const windowHandler = Object.getOwnPropertyDescriptor(globalThis, name);
+      const accessors = {
+        get [name]() { return hasWindow(this) ? windowHandler.get.call(globalThis) : null; },
+        set [name](value) { if (hasWindow(this)) windowHandler.set.call(globalThis, value); },
+      };
+      Object.defineProperty(constructor.prototype, name, {
+        ...Object.getOwnPropertyDescriptor(accessors, name), enumerable: true, configurable: true,
+      });
+    }
+  };
 })

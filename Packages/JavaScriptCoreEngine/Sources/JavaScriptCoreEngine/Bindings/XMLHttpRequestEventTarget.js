@@ -31,7 +31,7 @@
     if (slot.uncompiled !== undefined) {
       const text = slot.uncompiled;
       slot.uncompiled = undefined;
-      slot.callback = bindings.compileEventHandler(target, type, text);
+      slot.callback = bindings.compileEventHandler(slot.element, type, text);
     }
     return slot.callback;
   }
@@ -58,15 +58,17 @@
     slots.delete(type);
   }
 
-  // An event handler content attribute set to `text`, or removed (`text` null): the
-  // attribute change steps of event handler content attributes.
+  // An event handler content attribute of `element` set to `text`, or removed (`text` null),
+  // for the handler of `target`, the element itself but its window for a body's or frameset's
+  // window handlers: the attribute change steps of event handler content attributes.
   // https://html.spec.whatwg.org/multipage/webappapis.html#event-handler-attributes:concept-element-attributes-change-ext
-  bindings.setEventHandlerText = function (target, type, text) {
+  bindings.setEventHandlerText = function (target, type, text, element = target) {
     if (text === null) return deactivate(target, type);
     const slot = slotsOf(target).get(type);
-    if (slot === undefined) return activate(target, type, { callback: null, uncompiled: text, listener: null });
+    if (slot === undefined) return activate(target, type, { callback: null, uncompiled: text, element, listener: null });
     slot.callback = null;
     slot.uncompiled = text;
+    slot.element = element;
   };
 
   // Defines the `on<type>` attribute on an interface's prototype, its accessors named as Web

@@ -35,6 +35,6 @@ import Testing
 
     try page.run("event-handler-body.js")
 
-    #expect(page.messages == ["body clicked", "done"])
+    #expect(page.messages == ["body clicked", "done", "not the body's"])
   }
 }

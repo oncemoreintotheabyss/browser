@@ -90,7 +90,9 @@ Run whole, as a browser would, by `WPTPageTests`: `api-surrogates-utf8.any.js`, 
 They go through WPTTestharness, in JavaScriptCore, whose `TextDecoder` and `TextEncoder` reach this package through ScriptEngineInterface's `TextEncodings` seam (`PageEncodings`), judged by upstream's `testharness.js`.
 `WPTPageRatchet` matches their subtests to WPTSubtests' names.
 
-Not run yet: `idlharness.any.js`, and `streams/realms.window.js` and `streams/invalid-realm.window.js`, which need frames.
+`WPTFramePageTests` runs the files that load frames the same way, through the asynchronous run, whose iframes load their documents from the checkout (`CheckoutFetcher`): `unsupported-labels.window.js`, `streams/invalid-realm.window.js`, and `sharedarraybuffer.https.html`, which fails because the page's JavaScriptCore has no `SharedArrayBuffer` (#3780).
+
+Not run yet, each skipped with what it needs: `idlharness.any.js`; `single-byte-decoder-iframe.window.js` and `json-document-utf8.html`, whose frames load wptserve's Python handlers; `streams/realms.window.js`, which sets `element.style`; and the four `eof-*.html` files, which are reftests.
 The attribute defaults are covered in `TextDecoderTests.swift`.
 
 Not used, because they need a document loader or a network stack, which this package does not have: `bom-handling.html`, `remove-only-one-bom.html`, `sniffing.html`, `utf-32.html`, `utf-32-from-win1252.html`, `json-document-utf8.html`, the `eof-*.html` reftests, `unsupported-encodings.any.js` (the fallback it tests is `XMLHttpRequest`'s), `single-byte-decoder-iframe.window.js`, and `unsupported-labels.window.js`.

@@ -1,0 +1,1 @@
+- Added markHTMLDDA(_:) and isHTMLDDA(_:), Annex B's [[IsHTMLDDA]] slot; typeOf answers "undefined" for such an object.

@@ -367,5 +367,9 @@ all: initial
   writing-mode: initial
   z-index: initial
   content: initial
+  color-interpolation-filters: initial
+  flood-color: initial
+  flood-opacity: initial
+  lighting-color: initial
 all: red
   invalid

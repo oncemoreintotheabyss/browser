@@ -7,13 +7,15 @@ import StyleOutput
 /// element's `writing-mode` and `direction` are known; `content` is read
 /// by Style itself to generate `::before` and `::after`, and so is
 /// `color-scheme` for the colors that depend on it; custom properties
-/// carry their names.
+/// carry their names; and the uncarried ones are parsed and cascaded with
+/// nowhere in `StyleOutput` to go yet.
 public enum PropertyID: Sendable, Hashable {
   case colorScheme
   case content
   case custom(String)
   case logical(LogicalProperty)
   case physical(StyleProperty)
+  case uncarried(UncarriedProperty)
 
   /// The property's CSS name.
   public var name: String {
@@ -23,6 +25,7 @@ public enum PropertyID: Sendable, Hashable {
     case .custom(let name): name
     case .logical(let property): property.name
     case .physical(let property): property.rawValue
+    case .uncarried(let property): property.name
     }
   }
 
@@ -36,6 +39,7 @@ public enum PropertyID: Sendable, Hashable {
     case .custom: true
     case .logical: false
     case .physical(let property): property.isInherited
+    case .uncarried(let property): property.isInherited
     }
   }
 }

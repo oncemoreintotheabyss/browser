@@ -17,6 +17,7 @@ Exposed:
 
 - `DeclarationParser.parse(_:)`: a `CSSDeclaration` to the longhands it sets (`PropertyDeclaration`: a `PropertyID` and a `DeclaredValue`), empty when the declaration is invalid.
 - `PropertyID`, `LogicalProperty`, `LogicalSide`, `SpecifiedValue`, `SpecifiedLength`, `LengthUnit`, `GeneratedContent`, `CSSWideKeyword`, `UnparsedValue`: the specified values, as plain data.
+  `UncarriedProperty`: a longhand parsed and cascaded with no place in `StyleOutput` yet (`PropertyID.uncarried`), registered in `PropertyRegistry.uncarriedDefinitions`.
 - `CalculationNode`: a math function's calculation tree, as plain data, for the parts of a `SpecifiedLength` (`calculations`) that are resolved when computed.
 
 - `Stylesheet(parsing:origin:)`: a stylesheet's style rules flattened in order (`StylesheetItem`: `StyleRule` or a `@layer` statement), each `StyleRule` with resolved `SelectorList` (forgiven items of `:is()` and `:where()` keep their text from the stylesheet), `CascadeDeclaration`s, `LayerName`, and `@media` conditions; `imports` (`ImportRule`, with its `position` among the items) when not loaded.

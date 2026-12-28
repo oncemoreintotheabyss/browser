@@ -38,6 +38,16 @@ struct PropertyDefinition: Sendable {
     }
   }
 
+  /// A longhand `StyleOutput` does not carry yet, whose grammar is `parse`.
+  static func uncarried(
+    _ property: UncarriedProperty,
+    _ parse: @escaping @Sendable (inout ValueCursor) -> SpecifiedValue?
+  ) -> Self {
+    Self(longhands: [.uncarried(property)]) { cursor in
+      parse(&cursor).map { [.specified($0)] }
+    }
+  }
+
   /// A longhand whose grammar is one of `keywords`.
   static func keyword(_ property: StyleProperty, _ keywords: Set<String>) -> Self {
     longhand(property) { cursor in

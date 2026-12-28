@@ -1,0 +1,14 @@
+flood-color: red;
+flood-color: currentcolor;
+flood-color: 3px;
+flood-opacity: 0.5;
+flood-opacity: 50%;
+flood-opacity: 2;
+flood-opacity: none;
+lighting-color: #00ff00;
+lighting-color: auto;
+color-interpolation-filters: auto;
+color-interpolation-filters: sRGB;
+color-interpolation-filters: linearrgb;
+color-interpolation-filters: srgb linearRGB;
+color-interpolation-filters: initial;

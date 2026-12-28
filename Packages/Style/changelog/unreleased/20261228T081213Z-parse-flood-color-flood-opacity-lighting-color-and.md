@@ -1,0 +1,1 @@
+- Parse flood-color, flood-opacity, lighting-color, and color-interpolation-filters, so their declarations are kept; StyleOutput does not carry them yet.

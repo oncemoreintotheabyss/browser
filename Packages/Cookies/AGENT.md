@@ -92,12 +92,12 @@ The `value.html` result counts its transcribed cases; its two size cases pass in
 A `Set-Cookie` value a test server sends is first read the way `Fetch`'s HTTP/1.1 parser reads it (`SetCookieField`): a bare LF ends the field line, and CR and NUL become spaces.
 That is why "Set cookie but ignore value after LF" passes: the store sees `test=13`, not the whole string, which draft 22 5.6 step 1 would ignore.
 
-The control-character files expect three things draft 22 and `Fetch` do otherwise, kept as expected failures:
+The control-character files expect three things draft 22 and `Fetch` do otherwise, and no shipping engine does either, so they are upstream errata in `Tests/UpstreamErrata/wpt/cookies/`, each corrected to what `document.cookie` should read (`WPTControlCharacterTests` checks them; the upstream report is drafted in #3513):
 
 - "Cookie with %xa in name is rejected or modified (HTTP).", in both `name-ctl.html` and `value-ctl.html`: the server sends `Set-Cookie: test10` LF `name=10`.
-  The test accepts a failed fetch or `test10 name=10`; `Fetch` takes the bare LF as the end of the line (RFC 9112 2.2) and ignores `name=10`, a line with no colon, so the store gets `test10`, a cookie with an empty name (draft 22 5.6 step 3).
+  The test accepts a failed fetch or `test10 name=10`; `Fetch` takes the bare LF as the end of the line (RFC 9112 2.2) and ignores `name=10`, a line with no colon, so the store gets `test10`, a cookie with an empty name (draft 22 5.6 step 3), corrected to `test10`.
 - "Cookie with %x9 after Secure attribute is handled correctly." expects `Secure` followed by a tab to set the cookie from an `http` page.
-  Draft 22 5.6 trims the tab, so the attribute is `Secure`, and 5.7 step 13 ignores a secure cookie set from a non-secure page.
+  Draft 22 5.6 trims the tab, so the attribute is `Secure`, and 5.7 step 13 ignores a secure cookie set from a non-secure page, corrected to no cookie.
 
 One more expected failure is draft 22 against a newer draft: `domain.sub.html`, "No cookie returned for domain with single dot ('.') value.".
 Draft 22 5.6.3 strips the leading dot of `Domain=.`, leaving an empty domain, which 5.7 makes a host-only cookie, so it is set.

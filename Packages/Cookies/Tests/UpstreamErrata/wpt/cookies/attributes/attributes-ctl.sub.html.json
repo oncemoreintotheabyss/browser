@@ -1,0 +1,9 @@
+[
+  {
+    "id": "Cookie with %x9 after Secure attribute is handled correctly.",
+    "upstreamExpects": "document.cookie = \"test9secure2=t; Secure\\t;\" on the http page sets the cookie, read as \"test9secure2=t\"",
+    "correct": "The tab is trimmed, so the attribute is Secure and the cookie is secure-only, which a page on http (not a secure connection) cannot set: document.cookie reads \"\".",
+    "evidence": "draft-ietf-httpbis-rfc6265bis-22 5.6: \"Remove any leading or trailing WSP characters from the attribute-name string and the attribute-value string\", WSP being SP or HTAB (RFC 5234 B.1); 5.7 step 13 ignores a cookie whose secure-only-flag is true when \"the request-uri does not denote a 'secure' connection\". attributes-ctl.sub.html is served over http. In wpt.fyi's stable runs of 2026-12-28, Chrome 159, Firefox 162, and Safari 27.3 all read \"\".",
+    "corrected": ""
+  }
+]

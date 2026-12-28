@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html>
+<head><title>Event handlers</title></head>
+<body onclick="console.log('body clicked')" onload="console.log('not the body\'s')">
+<form id="form"><input id="input" onclick="console.log(this.id, event.type, tagName, doctype.name, elements.length); return false;"></form>
+<div id="plain" onclick="console.log(typeof elements)"></div>
+<div id="broken" onclick="}"></div>
+<div id="later"></div>
+</body>
+</html>

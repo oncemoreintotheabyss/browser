@@ -109,6 +109,9 @@
   // Every event handler's type, for the names of their content attributes.
   bindings.eventHandlerTypes = [...globalTypes, "error", ...windowTypes];
 
+  // The types of an HTML element's event handlers.
+  bindings.elementEventHandlerTypes = [...globalTypes, "error"];
+
   const isNode = (object) => {
     try {
       bindings.handle(object);

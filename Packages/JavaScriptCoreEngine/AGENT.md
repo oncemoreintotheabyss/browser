@@ -172,9 +172,11 @@ No `close` event, and no `messageerror`, since a clone made at posting cannot fa
 An `HTMLElement`'s `style` when the host has `StyleDeclarationParsing` (#2070): a writable `CSSStyleDeclaration` whose declarations live only in the `style` attribute, read through the page's parser on each access and written back as its serialization after each change; named properties, indices, and `in` come from a proxy, as they do for `getComputedStyle()`.
 The `CSS` namespace with `supports()`, both forms, when the host has `StyleDeclarationParsing` (#1671); `CSS.escape()` is not here yet.
 Event handler IDL attributes (#2248): GlobalEventHandlers on `HTMLElement`, `Document`, and the window, and WindowEventHandlers on the window, each adding one listener once set (`EventHandlers.js`); the window's `onerror` only keeps its handler, which `reportException` calls with the error's arguments.
+Event handler content attributes on HTML elements (#3708, `EventHandlerAttributes.js`): an `on<type>` attribute the parser set is read when the element's wrapper is made, before a script can add a listener, and one a script sets or removes through the attribute change steps; its text is compiled when the handler is first asked for, in the element's, its form owner's, and its document's scopes, and a syntax error is reported and leaves the handler null.
+The `body` and `frameset` attributes that set the window's handlers are not read yet (#3716).
 `[SecureContext]` is the page's to keep, by giving no `CookieStoreAccess` to a non-secure context; `onchange` is kept, but no change event is fired yet.
 
-Not here yet: the element interfaces (#1385), live collections (#1384), the DOM members the first bindings leave out (#1388), freeing unreachable nodes (#1386), the events the engine fires (`load`, input, focus: #421), event handler content attributes (`onclick="..."`), `requestAnimationFrame()`, and the app's event loop behind `TimerScheduling` (#422).
+Not here yet: the element interfaces (#1385), live collections (#1384), the DOM members the first bindings leave out (#1388), freeing unreachable nodes (#1386), the events the engine fires (`load`, input, focus: #421), `requestAnimationFrame()`, and the app's event loop behind `TimerScheduling` (#422).
 Not here ever: choosing which scripts run, or fetching them; that is the page glue's, which the bindings only tell when a `script` element a script inserted becomes connected.
 
 ## Contract

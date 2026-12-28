@@ -1,0 +1,80 @@
+// Event handler content attributes (`onclick="..."`) on HTML elements: an attribute's text is
+// its handler's internal raw uncompiled handler, set when the parser or a script sets the
+// attribute and compiled when the handler is first asked for, with the element, its form
+// owner, and its document in scope. The body's and frameset's attributes that stand for the
+// window's handlers are not read yet.
+// https://html.spec.whatwg.org/multipage/webappapis.html#event-handler-content-attributes
+(function (native, bindings) {
+  "use strict";
+
+  // The constructor as it is now, before anything a page runs can replace it.
+  const FunctionConstructor = Function;
+  const { HTMLElement } = bindings.interfaces;
+  const elementTypes = new Set(bindings.elementEventHandlerTypes);
+
+  // https://html.spec.whatwg.org/multipage/webappapis.html#window-reflecting-body-element-event-handler-set
+  const windowReflecting = new Set(["blur", "error", "focus", "load", "resize", "scroll"]);
+
+  // https://html.spec.whatwg.org/multipage/forms.html#form-associated-element
+  const formAssociated = new Set(["button", "fieldset", "img", "input", "object", "output", "select", "textarea"]);
+
+  // The type of the event handler the content attribute `name` of `element` sets, or null.
+  function typeOf(element, name) {
+    if (!name.startsWith("on")) return null;
+    const type = name.slice(2);
+    if (!elementTypes.has(type)) return null;
+    const localName = element.localName;
+    if ((localName === "body" || localName === "frameset") && windowReflecting.has(type)) return null;
+    return type;
+  }
+
+  function attributeChanged(element, handle, name) {
+    const type = typeOf(element, name);
+    if (type !== null) bindings.setEventHandlerText(element, type, native.getAttribute(handle, name));
+  }
+
+  // The attribute change steps, which the native side calls after a script set or removed an
+  // attribute whose name starts with "on".
+  bindings.eventHandlerAttributeChanged = function (handle, name) {
+    const element = bindings.wrap(handle);
+    if (element instanceof HTMLElement) attributeChanged(element, handle, name);
+  };
+
+  // The parser sets an element's attributes before it has a wrapper, so a new wrapper reads
+  // them, before any script can add a listener of its own.
+  const makeWrapper = bindings.makeWrapper;
+  bindings.makeWrapper = function (prototype, handle) {
+    const wrapper = makeWrapper(prototype, handle);
+    if (wrapper instanceof HTMLElement) {
+      for (const name of native.getAttributeNames(handle)) attributeChanged(wrapper, handle, name);
+    }
+    return wrapper;
+  };
+
+  // The element's form owner, for a form-associated element that has one, or null.
+  function formOwnerOf(element) {
+    if (!formAssociated.has(element.localName)) return null;
+    return bindings.wrap(bindings.formOwner(bindings.handle(element)));
+  }
+
+  // Compiles the text of `element`'s content attribute for `type` into its handler, or
+  // reports the syntax error and gives null; null too when scripting is disabled for the
+  // element's document, which has no window.
+  // https://html.spec.whatwg.org/multipage/webappapis.html#getting-the-current-value-of-the-event-handler
+  bindings.compileEventHandler = function (element, type, body) {
+    const document = element.ownerDocument;
+    if (document === null || document.defaultView === null) return null;
+    const form = formOwnerOf(element) ?? Object.create(null);
+    try {
+      // A SyntaxError unless the text is a function body on its own.
+      FunctionConstructor("event", body);
+      // The scopes come in as `arguments`, so that no name of the wrapper's shadows a global.
+      const scoped = FunctionConstructor(
+        `with (arguments[0]) with (arguments[1]) with (arguments[2]) return function on${type}(event) {\n${body}\n};`);
+      return scoped(document, form, element);
+    } catch (error) {
+      bindings.reportException(error);
+      return null;
+    }
+  };
+})

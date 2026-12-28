@@ -34,13 +34,26 @@ import WPTSubtests
     #expect(Self.filesDocumentLoaderRuns.subtracting(paths).isEmpty)
   }
 
-  /// Each subtest is a skip: these files need their scripts run. A file the counter finds no
-  /// subtest in still holds one test (`WPTSubtestCases` names it by its path).
+  /// What the files that run whole elsewhere would need here, by path.
+  static let missing: [String: SkipReason] = [
+    "encoding/eof-shift_jis.html": .needsFeature("reftests"),
+    "encoding/eof-utf-8-one.html": .needsFeature("reftests"),
+    "encoding/eof-utf-8-three.html": .needsFeature("reftests"),
+    "encoding/eof-utf-8-two.html": .needsFeature("reftests"),
+    "encoding/json-document-utf8.html": .needsFeature("wptserve's Python handlers"),
+    "encoding/single-byte-decoder-iframe.window.js": .needsFeature("wptserve's Python handlers"),
+    "encoding/streams/realms.window.js": .needsFeature("element.style"),
+  ]
+
+  /// Each subtest is a skip: these files need their scripts run, or what `missing` names. A
+  /// file the counter finds no subtest in still holds one test (`WPTSubtestCases` names it by
+  /// its path).
   @Test func reportsEveryOtherTestFile() async throws {
     let filesRun = WPTFilesRun.paths.union(Self.filesDocumentLoaderRuns)
     for file in try Self.directory.testFiles() where !filesRun.contains(file.path) {
       let ratchet = Ratchet(row: ConformanceRatchet.row(file.path))
-      try await ratchet.run(WPTSubtestCases(file: file)) { _ in .skip(.needsScripting) }
+      let reason = Self.missing[file.path] ?? .needsScripting
+      try await ratchet.run(WPTSubtestCases(file: file)) { _ in .skip(reason) }
     }
   }
 }

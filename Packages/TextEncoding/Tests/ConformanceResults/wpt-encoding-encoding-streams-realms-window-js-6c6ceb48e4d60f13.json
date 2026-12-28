@@ -9,7 +9,7 @@
   "path" : "encoding/streams/realms.window.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "needs scripting" : 1
+    "needs element.style" : 1
   },
   "skipped" : 1,
   "spec" : "encoding",

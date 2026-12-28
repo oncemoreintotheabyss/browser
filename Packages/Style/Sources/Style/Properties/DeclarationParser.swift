@@ -70,7 +70,7 @@ public enum DeclarationParser {
     guard let keyword = CSSWideKeyword(value) else { return [] }
     let properties =
       StyleProperty.allCases.filter { $0 != .direction }.map(PropertyID.physical)
-      + [.content]
+      + [.content] + PropertyRegistry.uncarriedLonghands
     return properties.map { PropertyDeclaration(property: $0, value: .cssWide(keyword)) }
   }
 

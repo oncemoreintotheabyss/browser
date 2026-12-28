@@ -6,7 +6,7 @@
 /// One entry per line, in alphabetical order.
 enum PropertyRegistry {
   static func definition(named name: String) -> PropertyDefinition? {
-    definitions[name] ?? legacyAliases[name]
+    definitions[name] ?? uncarriedDefinitions[name] ?? legacyAliases[name]
   }
 
   private static let definitions: [String: PropertyDefinition] = [

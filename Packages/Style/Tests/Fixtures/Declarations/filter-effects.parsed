@@ -1,0 +1,28 @@
+flood-color: red
+  flood-color: rgba(255, 0, 0, 1)
+flood-color: currentcolor
+  flood-color: currentcolor
+flood-color: 3px
+  invalid
+flood-opacity: 0.5
+  flood-opacity: number 0.5
+flood-opacity: 50%
+  flood-opacity: number 0.5
+flood-opacity: 2
+  flood-opacity: number 2
+flood-opacity: none
+  invalid
+lighting-color: #00ff00
+  lighting-color: rgba(0, 255, 0, 1)
+lighting-color: auto
+  invalid
+color-interpolation-filters: auto
+  color-interpolation-filters: auto
+color-interpolation-filters: sRGB
+  color-interpolation-filters: srgb
+color-interpolation-filters: linearrgb
+  color-interpolation-filters: linearrgb
+color-interpolation-filters: srgb linearRGB
+  invalid
+color-interpolation-filters: initial
+  color-interpolation-filters: initial

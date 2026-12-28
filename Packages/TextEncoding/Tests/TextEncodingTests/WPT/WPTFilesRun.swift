@@ -118,6 +118,7 @@ enum WPTFilesRun {
     "encoding/legacy-mb-tchinese/big5/big5-encode-href-errors-misc.html",
     "encoding/legacy-mb-tchinese/big5/big5-encode-href.html",
     "encoding/replacement-encodings.any.js",
+    "encoding/sharedarraybuffer.https.html",
     "encoding/single-byte-decoder.any.js",
     "encoding/streams/backpressure.any.js",
     "encoding/streams/decode-attributes.any.js",
@@ -129,6 +130,7 @@ enum WPTFilesRun {
     "encoding/streams/decode-utf8.any.js",
     "encoding/streams/encode-bad-chunks.any.js",
     "encoding/streams/encode-utf8.any.js",
+    "encoding/streams/invalid-realm.window.js",
     "encoding/streams/readable-writable-properties.any.js",
     "encoding/textdecoder-arguments.any.js",
     "encoding/textdecoder-byte-order-marks.any.js",
@@ -144,5 +146,6 @@ enum WPTFilesRun {
     "encoding/textdecoder-utf16-surrogates.any.js",
     "encoding/textencoder-constructor-non-utf.any.js",
     "encoding/textencoder-utf16-surrogates.any.js",
+    "encoding/unsupported-labels.window.js",
   ]
 }

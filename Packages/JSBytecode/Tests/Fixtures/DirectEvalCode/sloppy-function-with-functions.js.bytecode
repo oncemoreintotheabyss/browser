@@ -1,0 +1,37 @@
+script "" [usesThis] length 0 parameters 0 registers 7
+  0 loadClosureEnvironment(r2)
+  1 loadUndefined(r3)
+  2 createClosure(r4, f0, r2)
+  3 setSlot(r2, 1, 0, r4)
+  4 createClosure(r5, f1, r2)
+  5 move(r4, r5)
+  6 move(r5, r4)
+  7 setSlot(r2, 1, 1, r5)
+  8 loadUndefined(r4)
+  9 getSlot(r5, r2, 0, 0)
+  10 resolveWithBinding(r4, r5, n0)
+  11 loadUndefined(r5)
+  12 getSlot(r6, r2, 0, 0)
+  13 resolveWithBinding(r5, r6, n1)
+  14 jumpIfUndefined(r5, @17)
+  15 getWithBinding(r3, r5, n1)
+  16 jump(@18)
+  17 getSlot(r3, r2, 1, 1)
+  18 jumpIfUndefined(r4, @21)
+  19 setWithBinding(r4, n0, r3)
+  20 jump(@22)
+  21 setSlot(r2, 1, 0, r3)
+  22 return(r3)
+  n0 = f
+  n1 = g
+  indirect eval
+  f0:
+    normal "f" [constructor] length 0 parameters 0 registers 4
+      0 nop
+      1 loadUndefined(r3)
+      2 return(r3)
+  f1:
+    normal "g" [constructor] length 0 parameters 0 registers 4
+      0 nop
+      1 loadUndefined(r3)
+      2 return(r3)

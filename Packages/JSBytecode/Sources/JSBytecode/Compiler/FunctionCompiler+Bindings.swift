@@ -157,7 +157,7 @@ extension FunctionCompiler {
       if isStrict { emit(.throwConstantAssignment(bindingName)) }
       return
     case .callerVariable:
-      try writeCallerVariable(node, from: value)
+      try writeCallerVariable(node, from: value, mode: mode)
       return
     case .register, .slot: break
     }

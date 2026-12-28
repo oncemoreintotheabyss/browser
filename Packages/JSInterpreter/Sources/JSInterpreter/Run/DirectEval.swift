@@ -61,8 +61,7 @@ extension JSRuntime {
     _ state: ExecutionState
   ) throws(JSThrow) -> JSValue {
     guard let string = argument.string else { return argument }
-    let source = heap.repairedSwiftString(of: string)
-    let code = try compileDirectEval(source, site: site)
+    let code = try compileDirectEval(heap.codeUnits(of: string), site: site)
     let codeID = load(code, realm: UInt32(state.realm), referrer: codes[state.codeID].referrer)
     var slots = FunctionSlots(
       code: UInt32(codeID), realm: UInt32(state.realm),
@@ -78,12 +77,14 @@ extension JSRuntime {
       newTarget: .undefined)
   }
 
-  /// Parses and compiles direct eval code against its site. A syntax error
-  /// is a SyntaxError; a construct the compiler does not support yet is an
-  /// Error, so that it is never taken for one.
-  private mutating func compileDirectEval(_ source: String, site: DirectEvalSite)
-    throws(JSThrow) -> CodeBlock
-  {
+  /// Parses and compiles direct eval code, given as the string's code units
+  /// so a lone surrogate in a literal stays one, against its site. A syntax
+  /// error is a SyntaxError; a construct the compiler does not support yet
+  /// is an Error, so that it is never taken for one.
+  private mutating func compileDirectEval(
+    _ codeUnits: ContiguousArray<UInt16>,
+    site: DirectEvalSite
+  ) throws(JSThrow) -> CodeBlock {
     let allowances = site.allowances
     let options = JSEvalOptions(
       isStrict: site.isStrict, allowsNewTarget: allowances.contains(.newTarget),
@@ -93,10 +94,13 @@ extension JSRuntime {
       privateNames: Self.privateNames(visibleAt: site))
     let tree: JSSyntaxTree
     do {
-      tree = try JSParser(source: source, sourceType: .script, evalOptions: options).parse()
+      tree = try JSParser(codeUnits: codeUnits, sourceType: .script, evalOptions: options).parse()
     } catch {
       throw makeError(.syntaxError, error.message)
     }
+    // The source text of its functions: its UTF-8 has U+FFFD's three bytes
+    // where the parser's offsets counted three for a lone surrogate.
+    let source = String(decoding: codeUnits, as: UTF16.self)
     do {
       return try JSCompiler.compileDirectEval(
         tree, analysis: JSScopeAnalysis(tree: tree), source: source, site: site)

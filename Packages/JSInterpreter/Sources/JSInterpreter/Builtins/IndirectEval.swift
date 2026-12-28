@@ -23,27 +23,31 @@ extension JSRuntime {
   /// ECMA-262 section 19.2.1.1: <https://tc39.es/ecma262/#sec-performeval>
   mutating func performIndirectEval(_ argument: JSValue) throws(JSThrow) -> JSValue {
     guard let string = argument.string else { return argument }
-    let source = heap.repairedSwiftString(of: string)
-    let code = try Self.compileIndirectEval(source) { (kind, message) throws(JSThrow) in
+    let code = try Self.compileIndirectEval(heap.codeUnits(of: string)) {
+      (kind, message) throws(JSThrow) in
       throw makeError(kind, message)
     }
     return try runNested(code, realm: currentRealmIndex)
   }
 
-  /// Parses and compiles eval code. A syntax error is a SyntaxError; a
-  /// construct the compiler does not support yet is an Error, so that it is
-  /// never taken for one. ShadowRealm's evaluate compiles its code this way
-  /// too.
+  /// Parses and compiles eval code, given as the string's code units, so a
+  /// lone surrogate in a literal stays one. A syntax error is a SyntaxError;
+  /// a construct the compiler does not support yet is an Error, so that it
+  /// is never taken for one. ShadowRealm's evaluate compiles its code this
+  /// way too.
   static func compileIndirectEval(
-    _ source: String,
+    _ codeUnits: ContiguousArray<UInt16>,
     _ fail: (ErrorKind, String) throws(JSThrow) -> Never
   ) throws(JSThrow) -> CodeBlock {
     let tree: JSSyntaxTree
     do {
-      tree = try JSParser(source: source, sourceType: .script).parse()
+      tree = try JSParser(codeUnits: codeUnits, sourceType: .script).parse()
     } catch {
       try fail(.syntaxError, error.message)
     }
+    // The source text of its functions: its UTF-8 has U+FFFD's three bytes
+    // where the parser's offsets counted three for a lone surrogate.
+    let source = String(decoding: codeUnits, as: UTF16.self)
     do {
       return try JSCompiler.compileIndirectEval(
         tree, analysis: JSScopeAnalysis(tree: tree), source: source)

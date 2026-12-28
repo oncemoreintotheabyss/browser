@@ -37,4 +37,17 @@ import Testing
   func variablesDeclaredInParameters(_ source: String, _ expected: String) {
     #expect(evaluate(source) == expected)
   }
+
+  /// Eval code is the string's code points (StringToCodePoints), so a lone
+  /// surrogate in a literal stays one, not U+FFFD.
+  @Test(
+    arguments: [
+      "var s = String.fromCharCode(0xD800); eval(\"'\" + s + \"'\").charCodeAt(0)",
+      "var s = String.fromCharCode(0xD800); eval('/' + s + '/').source.charCodeAt(0)",
+      "var s = String.fromCharCode(0xD800); (0, eval)(\"'\" + s + \"'\").charCodeAt(0)",
+      "var s = String.fromCharCode(0xD800); (0, eval)('`' + s + '`').charCodeAt(0)",
+    ])
+  func loneSurrogates(_ source: String) {
+    #expect(evaluate(source) == "55296")
+  }
 }

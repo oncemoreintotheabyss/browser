@@ -45,7 +45,7 @@ extension JSRuntime {
       throw runtime.makeError(.typeError, "ShadowRealm.prototype.evaluate needs a string")
     }
     return try runtime.performShadowRealmEval(
-      runtime.heap.repairedSwiftString(of: source), callerRealm: runtime.currentRealmIndex,
+      runtime.heap.codeUnits(of: source), callerRealm: runtime.currentRealmIndex,
       evalRealm: evalRealm)
   }
 
@@ -55,9 +55,11 @@ extension JSRuntime {
   /// as a TypeError of the caller's realm.
   ///
   /// ShadowRealm proposal: <https://tc39.es/proposal-shadowrealm/#sec-performshadowrealmeval>
-  mutating func performShadowRealmEval(_ source: String, callerRealm: Int, evalRealm: Int)
-    throws(JSThrow) -> JSValue
-  {
+  mutating func performShadowRealmEval(
+    _ source: ContiguousArray<UInt16>,
+    callerRealm: Int,
+    evalRealm: Int
+  ) throws(JSThrow) -> JSValue {
     let code = try Self.compileIndirectEval(source) { (kind, message) throws(JSThrow) in
       throw makeError(kind, message)
     }

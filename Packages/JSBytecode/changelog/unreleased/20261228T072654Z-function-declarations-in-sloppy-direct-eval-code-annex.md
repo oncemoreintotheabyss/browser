@@ -1,0 +1,1 @@
+- Function declarations in sloppy direct eval code, Annex B's block functions included, set the caller's variable environment past any with object around the eval.

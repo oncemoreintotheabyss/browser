@@ -2,18 +2,18 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 3,
+  "expectedFailures" : 0,
   "name" : "test262 staging",
   "package" : "JSInterpreter",
   "passing" : 115,
   "path" : "test/staging/sm/extensions",
   "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
   "skipReasons" : {
-
+    "not supported, as decided in decisions/a-sloppy-function-has-an-own-caller-that-is-null.md" : 3
   },
-  "skipped" : 0,
+  "skipped" : 3,
   "spec" : "ecmascript",
   "suite" : "test262",
-  "total" : 118,
+  "total" : 115,
   "upstreamTotal" : 118
 }

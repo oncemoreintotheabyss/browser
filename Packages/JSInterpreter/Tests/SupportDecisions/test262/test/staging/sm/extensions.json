@@ -1,0 +1,17 @@
+[
+  {
+    "id": "arguments-property-access-in-function.js sloppy",
+    "supported": false,
+    "decision": "decisions/a-sloppy-function-has-an-own-caller-that-is-null.md"
+  },
+  {
+    "id": "function-caller-skips-eval-frames.js sloppy",
+    "supported": false,
+    "decision": "decisions/a-sloppy-function-has-an-own-caller-that-is-null.md"
+  },
+  {
+    "id": "function-properties.js sloppy",
+    "supported": false,
+    "decision": "decisions/a-sloppy-function-has-an-own-caller-that-is-null.md"
+  }
+]

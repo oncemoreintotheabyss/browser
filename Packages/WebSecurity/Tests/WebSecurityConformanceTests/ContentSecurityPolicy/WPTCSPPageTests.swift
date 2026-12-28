@@ -12,9 +12,9 @@ import WPTTestharness
 /// (`PagePolicyDelivery`).
 ///
 /// The directories listed are those whose pages check what a policy does to scripts and
-/// nonces, less the files `PortedFiles` reports. A page whose headers come from a
-/// `.sub.headers` file is left out: its policy needs wptserve's substitutions, which are not
-/// applied to headers, and without it the page would pass or fail for the wrong reason (#3684).
+/// nonces, less the files `PortedFiles` reports. A page's header policies are those of the
+/// headers served with it, a `.sub.headers` file's with wptserve's substitutions applied
+/// (`TestharnessPage.servedHeaders`). A page in another encoding than UTF-8 is left out.
 @Suite struct WPTCSPPageTests {
   static let directories = [
     "content-security-policy/nonce-hiding",
@@ -29,20 +29,26 @@ import WPTTestharness
       fetchedFolders: WPTNotRunYetTests.fetchedFolders
     ).testFiles()
     return (files ?? []).map(\.path).filter { path in
-      !PortedFiles.paths.contains(path) && !hasSubstitutedHeaders(path)
+      !PortedFiles.paths.contains(path) && isUTF8(path)
     }
   }
 
   /// The files run here, which `WPTNotRunYetTests` leaves out.
   static var paths: Set<String> { Set(files) }
 
-  private static func hasSubstitutedHeaders(_ path: String) -> Bool {
-    let headers = WPTNotRunYetTests.suiteFolder.appending(path: path + ".sub.headers")
-    return FileManager.default.fileExists(atPath: headers.path())
+  /// Whether the page is UTF-8: `TestharnessPage` reads no other encoding yet (#3704).
+  private static func isUTF8(_ path: String) -> Bool {
+    let page = WPTNotRunYetTests.suiteFolder.appending(path: path)
+    guard let data = try? Data(contentsOf: page) else { return false }
+    return String(data: data, encoding: .utf8) != nil
   }
 
   @Test func findsTheTestFiles() {
     #expect(Self.files.contains("content-security-policy/nonce-hiding/nonces.html"))
+    let substituted =
+      "content-security-policy/script-src/"
+      + "script-src-multiple-policies-one-using-hashing-algorithms.html"
+    #expect(Self.files.contains(substituted))
     #expect(Self.files.count > 50)
   }
 

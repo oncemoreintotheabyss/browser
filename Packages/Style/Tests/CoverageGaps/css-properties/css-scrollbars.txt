@@ -1,2 +1,0 @@
-scrollbar-color #3578
-scrollbar-width #3578

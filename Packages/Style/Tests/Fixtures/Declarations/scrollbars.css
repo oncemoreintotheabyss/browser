@@ -1,0 +1,13 @@
+scrollbar-color: auto;
+scrollbar-color: red blue;
+scrollbar-color: currentcolor transparent;
+scrollbar-color: red;
+scrollbar-color: red blue green;
+scrollbar-color: auto red;
+scrollbar-color: initial;
+scrollbar-width: auto;
+scrollbar-width: THIN;
+scrollbar-width: none;
+scrollbar-width: thick;
+scrollbar-width: 10px;
+scrollbar-width: inherit;

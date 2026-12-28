@@ -1,0 +1,10 @@
+overflow-anchor: auto
+  overflow-anchor: auto
+overflow-anchor: None
+  overflow-anchor: none
+overflow-anchor: visible
+  invalid
+overflow-anchor: auto none
+  invalid
+overflow-anchor: initial
+  overflow-anchor: initial

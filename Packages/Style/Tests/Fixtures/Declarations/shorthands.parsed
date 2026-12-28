@@ -381,6 +381,7 @@ all: initial
   offset-path: initial
   offset-position: initial
   offset-rotate: initial
+  overflow-anchor: initial
   scroll-timeline-axis: initial
   scroll-timeline-name: initial
   text-size-adjust: initial

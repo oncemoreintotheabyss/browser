@@ -1,0 +1,1 @@
+- Added EventHandlerAttributeChecking, the page's Content Security Policy check of an event handler content attribute.

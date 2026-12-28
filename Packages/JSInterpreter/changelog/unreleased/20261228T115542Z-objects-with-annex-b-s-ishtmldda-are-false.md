@@ -1,0 +1,1 @@
+- Objects with Annex B's [[IsHTMLDDA]] are false to ToBoolean and loosely equal to null and undefined, and test262's $262 has IsHTMLDDA.

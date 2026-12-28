@@ -62,6 +62,7 @@ script "" [usesThis] length 0 parameters 0 registers 17
   n2 = made
   n3 = double
   n4 = bump
+  strict [3, 50)
   global let n0
   f0:
     classConstructor "Counter" [strict, constructor] length 0 parameters 0 registers 5

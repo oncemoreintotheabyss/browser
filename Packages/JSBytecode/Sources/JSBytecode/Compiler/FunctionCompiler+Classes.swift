@@ -23,6 +23,26 @@ extension FunctionCompiler {
     if isDecorated(node, parts) {
       throw error("Decorators are not supported yet", at: node)
     }
+    guard !isStrict else {
+      try compileClassBody(node, parts, name: explicitName, into: destination)
+      return
+    }
+    // All parts of a class are strict mode code (11.2.2), the heritage and
+    // computed keys compiled here among them.
+    let start = UInt32(code.instructions.count)
+    isStrict = true
+    try compileClassBody(node, parts, name: explicitName, into: destination)
+    isStrict = false
+    code.strictRanges.append(
+      InstructionRange(start: start, end: UInt32(code.instructions.count)))
+  }
+
+  private mutating func compileClassBody(
+    _ node: JSNodeID,
+    _ parts: JSClass,
+    name explicitName: [UInt16]?,
+    into destination: Register
+  ) throws(JSCompileError) {
     let mark = nextRegister
     let scopes = enterScopes(openedBy: node)
     try createPrivateNames(of: node)

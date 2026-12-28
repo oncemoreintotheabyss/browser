@@ -23,6 +23,8 @@ final class LoadedCode {
   let registerCount: Int
   let parameterCount: Int
   let isStrict: Bool
+  /// The strict instructions of sloppy code: its classes'.
+  let strictRanges: [InstructionRange]
   let usesThis: Bool
   let isConstructor: Bool
   /// A derived class's constructor: `super()` binds its `this`.
@@ -53,6 +55,7 @@ final class LoadedCode {
     registerCount = block.registerCount
     parameterCount = block.parameterCount
     isStrict = block.flags.contains(.strict)
+    strictRanges = block.strictRanges
     usesThis = block.flags.contains(.usesThis)
     isConstructor = block.flags.contains(.constructor)
     isDerived = block.flags.contains(.derived)

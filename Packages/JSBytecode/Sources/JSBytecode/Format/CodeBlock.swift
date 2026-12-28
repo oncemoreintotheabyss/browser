@@ -34,6 +34,10 @@ public struct CodeBlock: Hashable, Sendable {
   /// Innermost first, so the first handler that covers a position is the
   /// one to use.
   public var handlers: [ExceptionHandler]
+  /// The instructions that are strict mode code in sloppy mode code: a
+  /// class's, whose every part is strict, compiled into the code around
+  /// it. Empty when `flags` has `strict`.
+  public var strictRanges: [InstructionRange]
   public var lineTable: LineTable
   /// Where the interpreter puts the arguments object when the frame starts.
   public var argumentsRegister: Register?
@@ -64,6 +68,7 @@ public struct CodeBlock: Hashable, Sendable {
     templates = []
     functions = []
     handlers = []
+    strictRanges = []
     lineTable = LineTable()
     globals = GlobalDeclarations()
     directEvalSites = []

@@ -31,6 +31,7 @@ script "" [usesThis] length 0 parameters 0 registers 16
   c2 = "length"
   n0 = Point
   n1 = Object
+  strict [3, 25)
   global let n0
   f0:
     classConstructor "Point" [strict, constructor, usesThis, derived] length 0 parameters 0 registers 7

@@ -30,6 +30,9 @@ extension CodeBlock {
         "\(indent)  handler [\(handler.start), \(handler.end)) -> \(handler.handler) in "
           + "\(handler.register)")
     }
+    for range in strictRanges {
+      lines.append("\(indent)  strict [\(range.start), \(range.end))")
+    }
     for (index, site) in directEvalSites.enumerated() {
       lines.append("\(indent)  e\(index) = \(Self.text(of: site))")
     }

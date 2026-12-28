@@ -50,6 +50,13 @@
     }
   }
 
+  // The [[CryptographicNonce]] of the element with this handle, or null when it has no
+  // wrapper or no change reached its slot. It reads no tree.
+  bindings.cryptographicNonce = function (handle) {
+    const element = bindings.existingWrapper(handle);
+    return element === undefined ? null : (nonces.get(element) ?? null);
+  };
+
   bindings.nonceCloningSteps = function (node, copy) {
     if (hasSlots) copySlots(node, copy);
   };

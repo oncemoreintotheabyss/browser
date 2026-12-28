@@ -59,6 +59,8 @@ Exposed, all plain data or `@MainActor` protocols:
   Until the engine sets it, the page has nowhere to report them.
 - `ScriptElementEvents`, which the engine gives a `DocumentHost` as its weak `scriptElementEvents` (#3707): the page fires `error` at a `script` element the parser inserted and the page runs, when its result is null (a failed fetch, or one the page's Content Security Policy blocked), and the engine fires it in a task.
   A script a script inserts has its `ScriptElementPreparation` for this instead.
+- `CryptographicNonces`, which the engine gives a `DocumentHost` as its weak `cryptographicNonces` (#3686): the page reads an element's [[CryptographicNonce]] for its Content Security Policy checks, since nonce hiding empties the `nonce` attribute; nil when no change reached the slot, so the attribute still holds it.
+  It reads no tree, so the page may ask while the parser holds it.
 
 Consumed: `DOMTree`, `NodeID`, `DOMError`, and `ElementSelector` from `DOM`; `DocumentTree` from `DocumentParser`; `HTMLSanitizerConfiguration` from `HTMLParser`.
 

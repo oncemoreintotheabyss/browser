@@ -116,6 +116,11 @@ public final class DocumentHost {
   /// those bindings hold the host.
   public weak var scriptElementEvents: (any ScriptElementEvents)?
 
+  /// Answers the [[CryptographicNonce]] of the document's elements, which nonce hiding keeps
+  /// out of their `nonce` attributes. The engine whose bindings reach the page through this
+  /// host sets it; it is held weakly, as those bindings hold the host.
+  public weak var cryptographicNonces: (any CryptographicNonces)?
+
   /// Configures HTML sanitizers. Without it, the realm has no `Sanitizer` class.
   public let sanitizing: (any HTMLSanitizing)?
 

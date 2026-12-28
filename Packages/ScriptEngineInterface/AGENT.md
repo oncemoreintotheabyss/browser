@@ -55,6 +55,8 @@ Exposed, all plain data or `@MainActor` protocols:
   The engine asks on each read, so a resize or a scroll counts at once.
 - `ContentSecurityPolicyDelivery`, which a `DocumentHost` optionally carries as `policyDelivery` (for HTML's nonce hiding, #3634): whether a document's CSP list contains a header-delivered policy, which the engine asks when an element with a `nonce` is inserted into it.
   Without one, no policy came in a header, and no nonce is hidden.
+- `EventHandlerAttributeChecking`, which a `DocumentHost` optionally carries as `eventHandlerAttributes` (#3687): Content Security Policy's "should element's inline behavior be blocked" for an event handler content attribute, type "script attribute", which the engine asks in the attribute's change steps with the element, the attribute's name, and its value, giving an `InlineBehaviorCheck` (blocked, and the violations the engine fires in a task).
+  A blocked attribute leaves the handler as it was; without one, every handler's text is taken.
 - `SecurityPolicyViolationReporting`, which the engine gives a `DocumentHost` as its weak `violationReporting` (#3676): the page reports the `SecurityPolicyViolation`s it finds outside the engine (preparing the document's `script` elements, #3660), and the engine fires a `securitypolicyviolation` event at the document for each, in a task.
   Until the engine sets it, the page has nowhere to report them.
 - `ScriptElementEvents`, which the engine gives a `DocumentHost` as its weak `scriptElementEvents` (#3707): the page fires `error` at a `script` element the parser inserted and the page runs, when its result is null (a failed fetch, or one the page's Content Security Policy blocked), and the engine fires it in a task.

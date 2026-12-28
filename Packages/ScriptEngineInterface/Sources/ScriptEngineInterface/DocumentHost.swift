@@ -106,6 +106,10 @@ public final class DocumentHost {
   /// policy came in a header, so no element's nonce is hidden.
   public let policyDelivery: (any ContentSecurityPolicyDelivery)?
 
+  /// Checks an event handler content attribute against the document's Content Security
+  /// Policy. Without it, every handler's text is taken.
+  public let eventHandlerAttributes: (any EventHandlerAttributeChecking)?
+
   /// Fires the Content Security Policy violations the page reports at the document. The
   /// engine whose bindings reach the page through this host sets it; it is held weakly, as
   /// those bindings hold the host.
@@ -154,6 +158,7 @@ public final class DocumentHost {
     baseURLs: (any DocumentBaseURLs)? = nil,
     trustedTypes: (any TrustedTypesEnforcement)? = nil,
     policyDelivery: (any ContentSecurityPolicyDelivery)? = nil,
+    eventHandlerAttributes: (any EventHandlerAttributeChecking)? = nil,
     sanitizing: (any HTMLSanitizing)? = nil,
     webSockets: (any WebSocketConnecting)? = nil,
     windowGeometry: (any WindowGeometryReading)? = nil
@@ -180,6 +185,7 @@ public final class DocumentHost {
     self.baseURLs = baseURLs
     self.trustedTypes = trustedTypes
     self.policyDelivery = policyDelivery
+    self.eventHandlerAttributes = eventHandlerAttributes
     self.sanitizing = sanitizing
     self.webSockets = webSockets
     self.windowGeometry = windowGeometry

@@ -249,6 +249,7 @@ final class DOMBindings {
     installCookieStoreFunctions()
     installDocumentCookieFunctions()
     installDocumentPropertyFunctions()
+    installEventHandlerAttributeFunctions()
     installDocumentNodeFunctions()
     installDOMImplementationFunctions()
     installSanitizerFunctions()

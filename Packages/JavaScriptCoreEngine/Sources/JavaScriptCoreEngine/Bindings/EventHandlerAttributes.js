@@ -28,9 +28,13 @@
     return type;
   }
 
+  // A text the page's Content Security Policy blocks leaves the handler as it was.
   function attributeChanged(element, handle, name) {
     const type = typeOf(element, name);
-    if (type !== null) bindings.setEventHandlerText(element, type, native.getAttribute(handle, name));
+    if (type === null) return;
+    const text = native.getAttribute(handle, name);
+    if (text !== null && native.isEventHandlerAttributeBlocked(handle, name, text)) return;
+    bindings.setEventHandlerText(element, type, text);
   }
 
   // The attribute change steps, which the native side calls after a script set or removed an

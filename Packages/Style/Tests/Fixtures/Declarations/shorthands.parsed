@@ -417,5 +417,6 @@ all: initial
   view-timeline-inset: initial
   view-timeline-name: initial
   will-change: initial
+  zoom: initial
 all: red
   invalid

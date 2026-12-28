@@ -1,0 +1,26 @@
+zoom: normal
+  zoom: normal
+zoom: 1.5
+  zoom: number 1.5
+zoom: 0
+  zoom: number 0
+zoom: 150%
+  zoom: 150%
+zoom: 0%
+  zoom: 0%
+zoom: calc(1 - 0.5)
+  zoom: number 0.5
+zoom: calc(100% - 50%)
+  zoom: 50%
+zoom: -1
+  invalid
+zoom: -100%
+  invalid
+zoom: auto
+  invalid
+zoom: reset
+  invalid
+zoom: 2px
+  invalid
+zoom: initial
+  zoom: initial

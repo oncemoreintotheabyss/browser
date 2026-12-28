@@ -186,6 +186,10 @@ extension JSRuntime {
   ///
   /// ECMA-262 section 7.2.14: <https://tc39.es/ecma262/#sec-islooselyequal>
   mutating func isLooselyEqual(_ left: JSValue, _ right: JSValue) throws(JSThrow) -> Bool {
+    // An object with [[IsHTMLDDA]] equals null and undefined (B.3.6.2).
+    if left.isNullish && heap.isHTMLDDA(right) || right.isNullish && heap.isHTMLDDA(left) {
+      return true
+    }
     if heap.typeOf(left) == heap.typeOf(right) || (left.isObject && right.isObject) {
       return heap.isStrictlyEqual(left, right)
     }

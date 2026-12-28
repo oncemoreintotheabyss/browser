@@ -4,7 +4,8 @@ import JSNumerics
 /// The type conversions of ECMA-262 section 7.1 that may run user code, so
 /// that live here rather than in the heap.
 extension JSRuntime {
-  /// ToBoolean ( argument ).
+  /// ToBoolean ( argument ). An object with [[IsHTMLDDA]] is false
+  /// (B.3.6.1).
   ///
   /// ECMA-262 section 7.1.2: <https://tc39.es/ecma262/#sec-toboolean>
   @inline(__always)
@@ -14,7 +15,7 @@ extension JSRuntime {
     if value.isNullish { return false }
     if let string = value.string { return heap.length(of: string) != 0 }
     if let bigInt = value.bigInt { return !heap.value(of: bigInt).isZero }
-    return true
+    return !heap.isHTMLDDA(value)
   }
 
   enum PreferredType {

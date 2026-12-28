@@ -1,2 +1,0 @@
-emulates-undefined.js sloppy
-emulates-undefined.js strict

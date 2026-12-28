@@ -1,8 +1,0 @@
-S7.8.5_A1.1_T2.js sloppy
-S7.8.5_A1.1_T2.js strict
-S7.8.5_A1.4_T2.js sloppy
-S7.8.5_A1.4_T2.js strict
-S7.8.5_A2.1_T2.js sloppy
-S7.8.5_A2.1_T2.js strict
-S7.8.5_A2.4_T2.js sloppy
-S7.8.5_A2.4_T2.js strict

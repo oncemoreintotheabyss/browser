@@ -36,7 +36,9 @@ enum BorderRadiusProperties {
     return .lengthPair(horizontal, vertical)
   }
 
-  private static func shorthand(_ cursor: inout ValueCursor) -> [DeclaredValue]? {
+  /// The corners' values, top-left first, when the rest of `cursor` is a
+  /// `border-radius`; basic shapes' `round` takes one too.
+  static func shorthand(_ cursor: inout ValueCursor) -> [DeclaredValue]? {
     guard let horizontal = lengths(&cursor) else { return nil }
     var vertical = horizontal
     if cursor.consumeDelimiter("/") {

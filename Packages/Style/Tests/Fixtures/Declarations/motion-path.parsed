@@ -1,0 +1,120 @@
+offset-distance: 10px
+  offset-distance: 10px
+offset-distance: 50%
+  offset-distance: 50%
+offset-distance: -20px
+  offset-distance: -20px
+offset-distance: auto
+  invalid
+offset-rotate: auto
+  offset-rotate: matched auto
+offset-rotate: reverse 30deg
+  offset-rotate: matched reverse 30deg
+offset-rotate: 0.5turn auto
+  offset-rotate: matched 0.5turn auto
+offset-rotate: 30deg 40deg
+  invalid
+offset-rotate: 0
+  invalid
+offset-position: normal
+  offset-position: normal
+offset-position: auto
+  offset-position: auto
+offset-position: left 10px top 20%
+  offset-position: 10px 20%
+offset-position: center bottom
+  offset-position: 50% 100%
+offset-position: left top 10px
+  invalid
+offset-anchor: auto
+  offset-anchor: auto
+offset-anchor: 10px 20px
+  offset-anchor: 10px 20px
+offset-anchor: normal
+  invalid
+offset-path: none
+  offset-path: matched none
+offset-path: ray(45deg)
+  offset-path: matched ray(45deg)
+offset-path: ray(closest-side contain 0.25turn at 10px 20px)
+  offset-path: matched ray(closest-side contain 0.25turn at 10px 20px)
+offset-path: ray(sides)
+  invalid
+offset-path: ray(45deg 90deg)
+  invalid
+offset-path: url(#path)
+  offset-path: matched url(#path)
+offset-path: url("shapes.svg#star") padding-box
+  offset-path: matched url("shapes.svg#star") padding-box
+offset-path: border-box
+  offset-path: matched border-box
+offset-path: fill-box circle(50%)
+  offset-path: matched fill-box circle(50%)
+offset-path: circle()
+  offset-path: matched circle()
+offset-path: circle(closest-side at left top)
+  offset-path: matched circle(closest-side at left top)
+offset-path: circle(10px 20px)
+  invalid
+offset-path: ellipse(10px farthest-corner at center)
+  offset-path: matched ellipse(10px farthest-corner at center)
+offset-path: ellipse(10px)
+  invalid
+offset-path: inset(10px 20% round 5px / 3px)
+  offset-path: matched inset(10px 20% round 5px / 3px)
+offset-path: inset()
+  invalid
+offset-path: rect(0 auto 10px auto round 4px)
+  offset-path: matched rect(0 auto 10px auto round 4px)
+offset-path: xywh(1px 2px 3px 4px)
+  offset-path: matched xywh(1px 2px 3px 4px)
+offset-path: xywh(1px 2px -3px 4px)
+  invalid
+offset-path: polygon(evenodd, 0 0, 100% 0, 50% 100%)
+  offset-path: matched polygon(evenodd, 0 0, 100% 0, 50% 100%)
+offset-path: polygon(round 2px, 0 0, 10px 10px)
+  offset-path: matched polygon(round 2px, 0 0, 10px 10px)
+offset-path: polygon(0 0 10px)
+  invalid
+offset-path: path("M 0 0 L 10 10")
+  offset-path: matched path("M 0 0 L 10 10")
+offset-path: path(nonzero, "M 0 0 L 10 10")
+  offset-path: matched path(nonzero, "M 0 0 L 10 10")
+offset-path: path(10)
+  invalid
+offset-path: none padding-box
+  invalid
+offset-path: shape(from 0 0, line to 10px 10px)
+  invalid
+offset: 10px 20px
+  offset-position: 10px 20px
+  offset-path: initial
+  offset-distance: initial
+  offset-rotate: initial
+  offset-anchor: initial
+offset: auto ray(45deg) 30px reverse / left top
+  offset-position: auto
+  offset-path: matched ray(45deg)
+  offset-distance: 30px
+  offset-rotate: matched reverse
+  offset-anchor: 0% 0%
+offset: ray(45deg) 10deg 50%
+  offset-position: initial
+  offset-path: matched ray(45deg)
+  offset-distance: 50%
+  offset-rotate: matched 10deg
+  offset-anchor: initial
+offset: none
+  offset-position: initial
+  offset-path: matched none
+  offset-distance: initial
+  offset-rotate: initial
+  offset-anchor: initial
+offset: / center
+  invalid
+offset: 10px 20px / auto
+  offset-position: 10px 20px
+  offset-path: initial
+  offset-distance: initial
+  offset-rotate: initial
+  offset-anchor: auto

@@ -374,5 +374,10 @@ all: initial
   math-depth: initial
   math-shift: initial
   math-style: initial
+  offset-anchor: initial
+  offset-distance: initial
+  offset-path: initial
+  offset-position: initial
+  offset-rotate: initial
 all: red
   invalid

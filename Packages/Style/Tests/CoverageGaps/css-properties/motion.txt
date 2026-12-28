@@ -1,6 +1,0 @@
-offset #3599
-offset-anchor #3599
-offset-distance #3599
-offset-path #3599
-offset-position #3599
-offset-rotate #3599

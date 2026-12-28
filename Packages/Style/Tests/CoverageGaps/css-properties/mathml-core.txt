@@ -1,3 +1,0 @@
-math-depth #3598
-math-shift #3598
-math-style #3598

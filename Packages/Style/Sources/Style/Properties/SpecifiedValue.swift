@@ -50,6 +50,8 @@ public enum SpecifiedValue: Sendable, Hashable {
   /// Two lengths, horizontal then vertical: an elliptical corner's radii.
   case lengthPair(SpecifiedLength, SpecifiedLength)
   case listStyleType(ListStyleType)
+  /// `math-depth: add(<integer>)`: the parent's depth plus the integer.
+  case mathDepthAddition(Int)
   case number(Double)
   /// `scale`: as computed, since it depends on nothing but itself.
   case scale(Scale)

@@ -1,0 +1,36 @@
+math-style: normal
+  math-style: normal
+math-style: COMPACT
+  math-style: compact
+math-style: inline
+  invalid
+math-shift: normal
+  math-shift: normal
+math-shift: compact
+  math-shift: compact
+math-shift: 0
+  invalid
+math-depth: auto-add
+  math-depth: auto-add
+math-depth: 3
+  math-depth: integer 3
+math-depth: -2
+  math-depth: integer -2
+math-depth: calc(1.4)
+  math-depth: integer 1
+math-depth: add(2)
+  math-depth: add(2)
+math-depth: ADD(-1)
+  math-depth: add(-1)
+math-depth: add(calc(1 + 1))
+  math-depth: add(2)
+math-depth: add(1.5)
+  invalid
+math-depth: add()
+  invalid
+math-depth: add(1) 2
+  invalid
+math-depth: 1.5
+  invalid
+math-depth: auto
+  invalid

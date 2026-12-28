@@ -9,6 +9,9 @@ extension PropertyRegistry {
     "flood-color": FloodProperties.floodColor,
     "flood-opacity": FloodProperties.floodOpacity,
     "lighting-color": LightingColorProperty.definition,
+    "math-depth": MathDepthProperty.definition,
+    "math-shift": MathShiftProperty.definition,
+    "math-style": MathStyleProperty.definition,
   ]
 
   /// The longhands of `uncarriedDefinitions`, by name, for `all`.

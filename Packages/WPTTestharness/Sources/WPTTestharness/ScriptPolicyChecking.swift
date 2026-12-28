@@ -7,28 +7,31 @@ import ScriptEngineInterface
 ///
 /// The run asks before it runs an inline script, parser-inserted or inserted by a script, and
 /// before it reads or fetches an external one, and reports each check's violations at the
-/// document.
+/// document. Each check is given the element's cryptographic nonce, which nonce hiding may
+/// have emptied its `nonce` attribute of.
 ///
 /// https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
 @MainActor
 public protocol ScriptPolicyChecking: AnyObject {
   /// "Should element's inline behavior be blocked by Content Security Policy?" for the inline
-  /// `script` element `element`, whose source text is `text`, type "script", which the
-  /// parser inserted when `isParserInserted` is true.
+  /// `script` element `element`, whose source text is `text` and whose cryptographic nonce
+  /// is `nonce`, type "script", which the parser inserted when `isParserInserted` is true.
   ///
   /// https://w3c.github.io/webappsec-csp/#should-block-inline
   func inlineScript(
-    _ element: NodeID, text: String, isParserInserted: Bool, in tree: DOMTree
+    _ element: NodeID, text: String, nonce: String, isParserInserted: Bool, in tree: DOMTree
   ) -> ScriptPolicyCheck
 
   /// "Report Content Security Policy violations for request" and "should request be blocked
   /// by Content Security Policy?" for the request of the external `script` element
-  /// `element`, which the parser inserted when `isParserInserted` is true.
+  /// `element`, whose cryptographic nonce is `nonce`, which the parser inserted when
+  /// `isParserInserted` is true.
   ///
   /// https://w3c.github.io/webappsec-csp/#report-for-request
   /// https://w3c.github.io/webappsec-csp/#should-block-request
   func scriptRequest(
-    _ request: ResourceRequest, element: NodeID, isParserInserted: Bool, in tree: DOMTree
+    _ request: ResourceRequest, element: NodeID, nonce: String, isParserInserted: Bool,
+    in tree: DOMTree
   ) -> ScriptPolicyCheck
 }
 

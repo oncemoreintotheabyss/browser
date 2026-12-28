@@ -1,0 +1,1 @@
+- CSP page checks use the nonce WPTTestharness hands them, so a hidden nonce counts.

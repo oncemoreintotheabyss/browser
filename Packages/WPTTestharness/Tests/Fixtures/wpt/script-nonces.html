@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<title>Script checks see a nonce that nonce hiding emptied the attribute of</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+test(() => {
+  const script = document.createElement("script");
+  script.setAttribute("nonce", "inserted-nonce");
+  script.textContent = "window.ran = true;";
+  document.head.appendChild(script);
+  assert_equals(script.getAttribute("nonce"), "");
+  assert_true(window.ran);
+}, "an inserted script's nonce is hidden before it is prepared");
+</script>

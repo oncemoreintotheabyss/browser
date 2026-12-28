@@ -19,8 +19,18 @@ struct PageScriptPolicy {
   ) -> Bool {
     guard let checking else { return true }
     let check = checking.inlineScript(
-      element, text: text, isParserInserted: isParserInserted, in: tree)
+      element, text: text, nonce: Self.nonce(of: element, in: tree, host: host),
+      isParserInserted: isParserInserted, in: tree)
     return Self.allows(check, reportingTo: host)
+  }
+
+  /// The element's cryptographic nonce: the slot the engine keeps, which nonce hiding leaves
+  /// it in, or its `nonce` attribute when no change reached the slot.
+  ///
+  /// https://html.spec.whatwg.org/multipage/urls-and-fetching.html#nonce-attributes
+  static func nonce(of element: NodeID, in tree: DOMTree, host: DocumentHost?) -> String {
+    host?.cryptographicNonces?.cryptographicNonce(of: element)
+      ?? tree.attribute(localName: "nonce", namespace: nil, of: element) ?? ""
   }
 
   /// Whether the external script `element` may be fetched, from `url`. A script a script
@@ -34,7 +44,9 @@ struct PageScriptPolicy {
     let client = isParserInserted ? nil : host?.resourceClient
     let request = ScriptRequest(element, url: url, in: tree, client: client)
     let check = checking.scriptRequest(
-      request.resourceRequest, element: element, isParserInserted: isParserInserted, in: tree)
+      request.resourceRequest, element: element,
+      nonce: Self.nonce(of: element, in: tree, host: host), isParserInserted: isParserInserted,
+      in: tree)
     return Self.allows(check, reportingTo: host)
   }
 

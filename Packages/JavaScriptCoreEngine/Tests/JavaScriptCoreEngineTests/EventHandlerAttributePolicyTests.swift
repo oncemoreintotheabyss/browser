@@ -28,4 +28,16 @@ import Testing
 
     #expect(policy.asked == ["onclick", "onclick", "onclick"])
   }
+
+  @Test func aChildWindowAsksThePagesCheck() throws {
+    let policy = MarkerHandlerPolicy()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), url: "https://example.org/a/",
+      eventHandlerAttributes: policy)
+
+    try page.run("child-window-event-handler-policy.js")
+
+    #expect(policy.asked == ["onclick"])
+    #expect(page.messages == ["null"])
+  }
 }

@@ -1,0 +1,1 @@
+- Parse the CSS Speech properties (speak, speak-as, voice-family, the other voice properties, pause, rest, cue, and their longhands), so their declarations are kept; StyleOutput does not carry them yet.

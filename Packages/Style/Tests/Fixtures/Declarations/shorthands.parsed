@@ -370,6 +370,8 @@ all: initial
   animation-range-end: initial
   animation-range-start: initial
   color-interpolation-filters: initial
+  cue-after: initial
+  cue-before: initial
   flood-color: initial
   flood-opacity: initial
   lighting-color: initial
@@ -387,6 +389,10 @@ all: initial
   overscroll-behavior-x: initial
   overscroll-behavior-y: initial
   overscroll-container-type: initial
+  pause-after: initial
+  pause-before: initial
+  rest-after: initial
+  rest-before: initial
   scroll-initial-target: initial
   scroll-margin-block-end: initial
   scroll-margin-block-start: initial
@@ -411,11 +417,21 @@ all: initial
   scroll-timeline-name: initial
   scrollbar-color: initial
   scrollbar-width: initial
+  speak: initial
+  speak-as: initial
   text-size-adjust: initial
   timeline-scope: initial
   view-timeline-axis: initial
   view-timeline-inset: initial
   view-timeline-name: initial
+  voice-balance: initial
+  voice-duration: initial
+  voice-family: initial
+  voice-pitch: initial
+  voice-range: initial
+  voice-rate: initial
+  voice-stress: initial
+  voice-volume: initial
   will-change: initial
   zoom: initial
 all: red

@@ -1,0 +1,1 @@
+- Parse math-style, math-shift, and math-depth, so their declarations are kept; StyleOutput does not carry them yet.

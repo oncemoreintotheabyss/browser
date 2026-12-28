@@ -57,6 +57,8 @@ Exposed, all plain data or `@MainActor` protocols:
   Without one, no policy came in a header, and no nonce is hidden.
 - `SecurityPolicyViolationReporting`, which the engine gives a `DocumentHost` as its weak `violationReporting` (#3676): the page reports the `SecurityPolicyViolation`s it finds outside the engine (preparing the document's `script` elements, #3660), and the engine fires a `securitypolicyviolation` event at the document for each, in a task.
   Until the engine sets it, the page has nowhere to report them.
+- `ScriptElementEvents`, which the engine gives a `DocumentHost` as its weak `scriptElementEvents` (#3707): the page fires `error` at a `script` element the parser inserted and the page runs, when its result is null (a failed fetch, or one the page's Content Security Policy blocked), and the engine fires it in a task.
+  A script a script inserts has its `ScriptElementPreparation` for this instead.
 
 Consumed: `DOMTree`, `NodeID`, `DOMError`, and `ElementSelector` from `DOM`; `DocumentTree` from `DocumentParser`; `HTMLSanitizerConfiguration` from `HTMLParser`.
 

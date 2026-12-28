@@ -32,10 +32,7 @@ enum ValueDescription {
     case .display(let display): display.keyword ?? "\(display)"
     case .easingFunctions(let functions): "easing \(functions)"
     case .fontFamily(let families): families.map(family).joined(separator: ", ")
-    case .fontFeatureSettings(let settings):
-      settings.isEmpty
-        ? "features normal"
-        : "features " + settings.map { "\($0.tag)=\($0.value)" }.joined(separator: " ")
+    case .fontFeatureSettings(let settings): fontFeatureSettings(settings)
     case .fontSize(let size): fontSize(size)
     case .fontStyle(let style): fontStyle(style)
     case .fontWeight(let weight): fontWeight(weight)

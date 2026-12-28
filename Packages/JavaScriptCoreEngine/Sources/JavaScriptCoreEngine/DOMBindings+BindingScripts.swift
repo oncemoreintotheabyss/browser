@@ -57,6 +57,8 @@ extension DOMBindings {
     "Window",
     "EventHandlers",
     "EventHandlerAttributes",
+    "HTMLBodyElement",
+    "HTMLFrameSetElement",
     "WindowGeometry",
     "UnloadDocument",
     "Performance",

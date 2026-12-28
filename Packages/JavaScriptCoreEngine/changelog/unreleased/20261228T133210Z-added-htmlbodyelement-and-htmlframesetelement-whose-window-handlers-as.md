@@ -1,0 +1,1 @@
+- Added HTMLBodyElement and HTMLFrameSetElement, whose window handlers, as IDL and content attributes, are their window's.

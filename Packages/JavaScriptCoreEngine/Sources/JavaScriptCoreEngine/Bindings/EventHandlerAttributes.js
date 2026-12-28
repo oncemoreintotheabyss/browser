@@ -1,8 +1,8 @@
 // Event handler content attributes (`onclick="..."`) on HTML elements: an attribute's text is
 // its handler's internal raw uncompiled handler, set when the parser or a script sets the
 // attribute and compiled when the handler is first asked for, with the element, its form
-// owner, and its document in scope. The body's and frameset's attributes that stand for the
-// window's handlers are not read yet.
+// owner, and its document in scope. The body's and frameset's attributes for the window's
+// handlers set the window's.
 // https://html.spec.whatwg.org/multipage/webappapis.html#event-handler-content-attributes
 (function (native, bindings) {
   "use strict";
@@ -12,29 +12,30 @@
   const { HTMLElement } = bindings.interfaces;
   const elementTypes = new Set(bindings.elementEventHandlerTypes);
 
-  // https://html.spec.whatwg.org/multipage/webappapis.html#window-reflecting-body-element-event-handler-set
-  const windowReflecting = new Set(["blur", "error", "focus", "load", "resize", "scroll"]);
-
   // https://html.spec.whatwg.org/multipage/forms.html#form-associated-element
   const formAssociated = new Set(["button", "fieldset", "img", "input", "object", "output", "select", "textarea"]);
 
-  // The type of the event handler the content attribute `name` of `element` sets, or null.
-  function typeOf(element, name) {
-    if (!name.startsWith("on")) return null;
-    const type = name.slice(2);
-    if (!elementTypes.has(type)) return null;
+  // Whether the content attribute of `element` for `type` sets its window's handler.
+  function isWindowHandler(element, type) {
     const localName = element.localName;
-    if ((localName === "body" || localName === "frameset") && windowReflecting.has(type)) return null;
-    return type;
+    return (localName === "body" || localName === "frameset") && bindings.windowHandlerTypes.has(type);
   }
 
-  // A text the page's Content Security Policy blocks leaves the handler as it was.
+  // The attribute's text sets the handler of the event handler's target: the element, or
+  // for a body's or frameset's window handler its window, which a document with no window
+  // lacks. A text the page's Content Security Policy blocks leaves the handler as it was.
+  // https://html.spec.whatwg.org/multipage/webappapis.html#determining-the-target-of-an-event-handler
   function attributeChanged(element, handle, name) {
-    const type = typeOf(element, name);
-    if (type === null) return;
+    if (!name.startsWith("on")) return;
+    const type = name.slice(2);
+    const forWindow = isWindowHandler(element, type);
+    if (!forWindow && !elementTypes.has(type)) return;
+    if (forWindow && element.ownerDocument.defaultView === null) return;
     const text = native.getAttribute(handle, name);
     if (text !== null && native.isEventHandlerAttributeBlocked(handle, name, text)) return;
-    bindings.setEventHandlerText(element, type, text);
+    if (!forWindow) return bindings.setEventHandlerText(element, type, text);
+    if (type === "error") return bindings.setWindowErrorText(element, text);
+    bindings.setEventHandlerText(globalThis, type, text, element);
   }
 
   // The attribute change steps, which the native side calls after a script set or removed an
@@ -63,18 +64,19 @@
 
   // Compiles the text of `element`'s content attribute for `type` into its handler, or
   // reports the syntax error and gives null; null too when scripting is disabled for the
-  // element's document, which has no window.
+  // element's document, which has no window. The window's `onerror` takes the error's five
+  // `parameters`; every other handler takes the event.
   // https://html.spec.whatwg.org/multipage/webappapis.html#getting-the-current-value-of-the-event-handler
-  bindings.compileEventHandler = function (element, type, body) {
+  bindings.compileEventHandler = function (element, type, body, parameters = ["event"]) {
     const document = element.ownerDocument;
     if (document === null || document.defaultView === null) return null;
     const form = formOwnerOf(element) ?? Object.create(null);
     try {
       // A SyntaxError unless the text is a function body on its own.
-      FunctionConstructor("event", body);
+      FunctionConstructor(...parameters, body);
       // The scopes come in as `arguments`, so that no name of the wrapper's shadows a global.
       const scoped = FunctionConstructor(
-        `with (arguments[0]) with (arguments[1]) with (arguments[2]) return function on${type}(event) {\n${body}\n};`);
+        `with (arguments[0]) with (arguments[1]) with (arguments[2]) return function on${type}(${parameters.join(", ")}) {\n${body}\n};`);
       return scoped(document, form, element);
     } catch (error) {
       bindings.reportException(error);

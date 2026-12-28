@@ -1,0 +1,1 @@
+- Parse text-size-adjust, so its declarations are kept; StyleOutput does not carry it yet.

@@ -383,6 +383,7 @@ all: initial
   offset-rotate: initial
   scroll-timeline-axis: initial
   scroll-timeline-name: initial
+  text-size-adjust: initial
   timeline-scope: initial
   view-timeline-axis: initial
   view-timeline-inset: initial

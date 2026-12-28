@@ -54,20 +54,36 @@ struct Ratchet {
     }
   }
 
-  /// Checks every case's outcome and reports the counts.
-  func check(_ outcomes: [Outcome], sourceLocation: SourceLocation = #_sourceLocation) throws {
+  /// The report row of `path`.
+  var row: ReportRow {
+    // A tentative web-platform-tests file is left out of the site's Standard percentage.
+    let standing = suite == "wpt" ? CaseStanding(webPlatformTestPath: path) : nil
+    return ReportRow(
+      name: name ?? "not reported", area: .networking, suite: suite, path: path, spec: spec,
+      standing: standing)
+  }
+
+  /// Checks every case's outcome and reports the counts, `errata` of the outcomes being of a
+  /// case an upstream erratum corrects.
+  func check(
+    _ outcomes: [Outcome], errata: Int = 0, sourceLocation: SourceLocation = #_sourceLocation
+  ) throws {
     let missing = max(0, (upstreamTotal ?? outcomes.count) - outcomes.count)
     let skipped = (0..<missing).map { index in
       CaseResult(id: "not ported \(index + 1)", outcome: .skip(.other("not ported")))
     }
-    // A tentative web-platform-tests file is left out of the site's Standard percentage.
-    let standing = suite == "wpt" ? CaseStanding(webPlatformTestPath: path) : nil
-    let row = ReportRow(
-      name: name ?? "not reported", area: .networking, suite: suite, path: path, spec: spec,
-      standing: standing)
     var ratchet = ConformanceRunner.Ratchet(row: row, folders: Self.folders)
     ratchet.isReported = name != nil
-    try ratchet.check(Self.numbered(outcomes) + skipped, sourceLocation: sourceLocation)
+    try ratchet.check(
+      Self.numbered(outcomes) + skipped, errata: errata, sourceLocation: sourceLocation)
+  }
+
+  /// The errata of `path` by case ID, from `Tests/UpstreamErrata/`: none when it has no list.
+  func errata() throws -> [String: Erratum] {
+    let file = Self.folders.upstreamErrataList(for: row)
+    guard FileManager.default.fileExists(atPath: file.path) else { return [:] }
+    let list = try JSONDecoder().decode([Erratum].self, from: Data(contentsOf: file))
+    return Dictionary(list.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
   }
 
   /// The outcomes as cases, a repeated name numbered as `WPTSubtestCases` numbers a repeated

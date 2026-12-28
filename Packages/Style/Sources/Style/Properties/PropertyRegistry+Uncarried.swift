@@ -21,6 +21,7 @@ extension PropertyRegistry {
     "offset-path": OffsetPathProperty.definition,
     "offset-position": OffsetPositionProperty.definition,
     "offset-rotate": OffsetRotateProperty.definition,
+    "overflow-anchor": OverflowAnchorProperty.definition,
     "scroll-timeline": ScrollTimelineProperties.scrollTimeline,
     "scroll-timeline-axis": ScrollTimelineProperties.scrollTimelineAxis,
     "scroll-timeline-name": ScrollTimelineProperties.scrollTimelineName,

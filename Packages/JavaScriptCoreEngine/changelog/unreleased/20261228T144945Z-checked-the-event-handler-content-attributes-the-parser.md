@@ -1,0 +1,1 @@
+- Checked the event handler content attributes the parser set against the page's policy before the next script runs.

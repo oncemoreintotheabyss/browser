@@ -29,6 +29,21 @@ import Testing
     #expect(policy.asked == ["onclick", "onclick", "onclick"])
   }
 
+  @Test func theParsersAttributesAreCheckedBeforeTheNextScriptEvenWhenNoScriptReachesThem()
+    throws
+  {
+    let timers = ManualTimers()
+    let policy = MarkerHandlerPolicy()
+    let page = DocumentPage(
+      "event-handler-policy.html", timers: timers, eventHandlerAttributes: policy)
+
+    try page.run("parser-event-handler-policy.js")
+    #expect(policy.asked == ["onclick"])
+    timers.runAll()
+
+    #expect(page.messages == ["violation script-src-attr console.log('parsed blocked ran')"])
+  }
+
   @Test func aChildWindowAsksThePagesCheck() throws {
     let policy = MarkerHandlerPolicy()
     let page = DocumentPage(

@@ -3,13 +3,14 @@ import JavaScriptCore
 /// What the bindings do around each page script the realm runs.
 extension DOMBindings {
   /// Called before each page script runs: gives the iframes the parser inserted their
-  /// windows, hides the nonces of the elements it inserted, and brings the window's named
-  /// elements up to date.
+  /// windows, hides the nonces of the elements it inserted, checks their event handler
+  /// content attributes, and brings the window's named elements up to date.
   func willRunScript() {
     markParserInsertedScriptsStarted()
     markParserInsertedLinksConnected()
     updateParserInsertedFrames()
     hideConnectedNonces()
+    readParserEventHandlerAttributes()
     shared.invokeMethod("refreshNamedElements", withArguments: [])
   }
 

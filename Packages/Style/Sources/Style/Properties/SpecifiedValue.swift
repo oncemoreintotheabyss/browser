@@ -18,6 +18,8 @@ public enum SpecifiedValue: Sendable, Hashable {
   /// `counter-reset`, `counter-increment`, or `counter-set`: the counters
   /// named, in order; empty for `none`. A value left out is nil.
   case counterChanges([CounterChange])
+  /// A `<custom-ident>` or `<dashed-ident>`, case-sensitive, as written.
+  case customIdent(String)
   case display(Display)
   /// `animation-timing-function` or `transition-timing-function`: one per
   /// animation or transition.
@@ -49,6 +51,10 @@ public enum SpecifiedValue: Sendable, Hashable {
   case length(SpecifiedLength)
   /// Two lengths, horizontal then vertical: an elliptical corner's radii.
   case lengthPair(SpecifiedLength, SpecifiedLength)
+  /// A list of values: one per item of a comma-separated list, or the
+  /// parts of one item, for the uncarried properties whose values are
+  /// lists.
+  case list([SpecifiedValue])
   case listStyleType(ListStyleType)
   /// The value of an uncarried property with no typed form here: its
   /// component values as written, once they match its grammar.

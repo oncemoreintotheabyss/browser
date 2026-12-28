@@ -1,0 +1,1 @@
+- Parse scroll-timeline, view-timeline, timeline-scope, animation-range, and their longhands, so their declarations are kept; StyleOutput does not carry them yet.

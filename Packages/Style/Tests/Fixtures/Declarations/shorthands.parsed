@@ -367,6 +367,8 @@ all: initial
   writing-mode: initial
   z-index: initial
   content: initial
+  animation-range-end: initial
+  animation-range-start: initial
   color-interpolation-filters: initial
   flood-color: initial
   flood-opacity: initial
@@ -379,5 +381,11 @@ all: initial
   offset-path: initial
   offset-position: initial
   offset-rotate: initial
+  scroll-timeline-axis: initial
+  scroll-timeline-name: initial
+  timeline-scope: initial
+  view-timeline-axis: initial
+  view-timeline-inset: initial
+  view-timeline-name: initial
 all: red
   invalid

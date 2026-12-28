@@ -5,6 +5,9 @@ extension PropertyRegistry {
   ///
   /// One entry per line, in alphabetical order.
   static let uncarriedDefinitions: [String: PropertyDefinition] = [
+    "animation-range": AnimationRangeProperties.animationRange,
+    "animation-range-end": AnimationRangeProperties.animationRangeEnd,
+    "animation-range-start": AnimationRangeProperties.animationRangeStart,
     "color-interpolation-filters": ColorInterpolationFiltersProperty.definition,
     "flood-color": FloodProperties.floodColor,
     "flood-opacity": FloodProperties.floodOpacity,
@@ -18,6 +21,14 @@ extension PropertyRegistry {
     "offset-path": OffsetPathProperty.definition,
     "offset-position": OffsetPositionProperty.definition,
     "offset-rotate": OffsetRotateProperty.definition,
+    "scroll-timeline": ScrollTimelineProperties.scrollTimeline,
+    "scroll-timeline-axis": ScrollTimelineProperties.scrollTimelineAxis,
+    "scroll-timeline-name": ScrollTimelineProperties.scrollTimelineName,
+    "timeline-scope": TimelineScopeProperty.definition,
+    "view-timeline": ViewTimelineProperties.viewTimeline,
+    "view-timeline-axis": ViewTimelineProperties.viewTimelineAxis,
+    "view-timeline-inset": ViewTimelineProperties.viewTimelineInset,
+    "view-timeline-name": ViewTimelineProperties.viewTimelineName,
   ]
 
   /// The longhands of `uncarriedDefinitions`, by name, for `all`.

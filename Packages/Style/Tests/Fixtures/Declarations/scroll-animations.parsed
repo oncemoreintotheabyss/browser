@@ -1,0 +1,71 @@
+scroll-timeline-name: none
+  scroll-timeline-name: [none]
+scroll-timeline-name: --Main, none
+  scroll-timeline-name: [ident --Main, none]
+scroll-timeline-name: main
+  invalid
+scroll-timeline-axis: block
+  scroll-timeline-axis: [block]
+scroll-timeline-axis: x, Y, inline
+  scroll-timeline-axis: [x, y, inline]
+scroll-timeline-axis: z
+  invalid
+scroll-timeline: --a
+  scroll-timeline-name: [ident --a]
+  scroll-timeline-axis: [block]
+scroll-timeline: --a x, --b
+  scroll-timeline-name: [ident --a, ident --b]
+  scroll-timeline-axis: [x, block]
+scroll-timeline: --a x y
+  invalid
+scroll-timeline: x
+  invalid
+view-timeline-name: --v
+  view-timeline-name: [ident --v]
+view-timeline-axis: inline
+  view-timeline-axis: [inline]
+view-timeline-inset: auto
+  view-timeline-inset: [[auto]]
+view-timeline-inset: 10px 20%, auto 5px
+  view-timeline-inset: [[10px, 20%], [auto, 5px]]
+view-timeline-inset: 1px 2px 3px
+  invalid
+view-timeline: --v
+  view-timeline-name: [ident --v]
+  view-timeline-axis: [block]
+  view-timeline-inset: [[auto]]
+view-timeline: --v 10px x, --w y auto 20%
+  view-timeline-name: [ident --v, ident --w]
+  view-timeline-axis: [x, y]
+  view-timeline-inset: [[10px], [auto, 20%]]
+view-timeline: --v x y
+  invalid
+timeline-scope: none
+  timeline-scope: none
+timeline-scope: all
+  timeline-scope: all
+timeline-scope: --a, --b
+  timeline-scope: [ident --a, ident --b]
+timeline-scope: --a, none
+  invalid
+animation-range-start: normal
+  animation-range-start: [normal]
+animation-range-start: 20%, entry 10px
+  animation-range-start: [20%, [entry, 10px]]
+animation-range-start: exit-crossing
+  animation-range-start: [exit-crossing]
+animation-range-start: auto
+  invalid
+animation-range-end: cover 100%
+  animation-range-end: [[cover, 100%]]
+animation-range: entry
+  animation-range-start: [entry]
+  animation-range-end: [[entry, 100%]]
+animation-range: entry 10% exit 90%
+  animation-range-start: [[entry, 10%]]
+  animation-range-end: [[exit, 90%]]
+animation-range: 10px, contain
+  animation-range-start: [10px, contain]
+  animation-range-end: [normal, [contain, 100%]]
+animation-range: normal 50% normal
+  invalid

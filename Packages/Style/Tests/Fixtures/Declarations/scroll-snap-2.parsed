@@ -1,0 +1,10 @@
+scroll-initial-target: none
+  scroll-initial-target: none
+scroll-initial-target: Nearest
+  scroll-initial-target: nearest
+scroll-initial-target: auto
+  invalid
+scroll-initial-target: nearest none
+  invalid
+scroll-initial-target: initial
+  scroll-initial-target: initial

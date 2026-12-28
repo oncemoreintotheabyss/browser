@@ -1,0 +1,9 @@
+[
+  {
+    "id": "Cookie with %xa in name is rejected or modified (HTTP).",
+    "upstreamExpects": "document.cookie reads \"test10 name=10\" (the LF replaced by a space), or the fetch fails",
+    "correct": "A bare LF ends the Set-Cookie field line, so the field value is \"test10\", a cookie with an empty name that document.cookie reads as \"test10\"; the next line, \"name=10\", has no colon and is not a field. Failing the fetch is also correct.",
+    "evidence": "RFC 9112 2.2: \"a recipient MAY recognize a single LF as a line terminator and ignore any preceding CR\", so the LF is not within the field value and RFC 9110 5.5's rule for CR, LF, and NUL within field values does not apply. draft-ietf-httpbis-rfc6265bis-22 5.6 step 3: \"If the name-value-pair string lacks a %x3D (\"=\") character, then the name string is empty\", and 5.8.3 outputs such a cookie as its value alone. No shipping engine reads \"test10 name=10\": in wpt.fyi's stable runs of 2026-12-28, Chrome 159 reads \"test10\", Firefox 162 \"test10=\", and Safari 27.3 \"\".",
+    "corrected": "test10"
+  }
+]

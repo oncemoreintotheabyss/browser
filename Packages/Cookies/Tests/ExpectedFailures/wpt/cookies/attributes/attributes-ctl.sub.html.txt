@@ -1,1 +1,0 @@
-Cookie with %x9 after Secure attribute is handled correctly.

@@ -1,0 +1,1 @@
+- Recorded the three WPT cookie control-character cases as upstream errata.

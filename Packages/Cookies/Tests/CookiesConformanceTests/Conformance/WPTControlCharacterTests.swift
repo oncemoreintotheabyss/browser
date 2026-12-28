@@ -104,19 +104,32 @@ struct WPTControlCharacterTests {
     String(code, radix: 16)
   }
 
+  /// Runs the cases and checks them. A case with an upstream erratum must fail as upstream
+  /// states it, and its outcome is against the erratum's corrected value of what
+  /// `document.cookie` reads.
   private func check(_ cases: [Case], upstreamFile: String) async throws {
     let page = WebURL("\(Self.origin)/\(upstreamFile)")!
+    let ratchet = Ratchet(
+      name: WPTNotRunYetTests.row, suite: "wpt", path: upstreamFile,
+      upstreamTotal: try WPTNotRunYetTests.upstreamTotal(of: upstreamFile))
+    var errata = try ratchet.errata()
     var outcomes: [Outcome] = []
+    var corrected = 0
     for testCase in cases {
+      let name = Suite.escaped(testCase.name)
       let actual =
         testCase.isHTTP ? try await http(testCase) : try await dom(testCase, page: page)
-      outcomes.append(
-        Outcome(name: Suite.escaped(testCase.name), passed: actual == testCase.expected))
+      guard let erratum = errata.removeValue(forKey: name) else {
+        outcomes.append(Outcome(name: name, passed: actual == testCase.expected))
+        continue
+      }
+      #expect(actual != testCase.expected, "\(name) passes as upstream states it")
+      let expected = try #require(try erratum.corrected(as: String.self))
+      outcomes.append(Outcome(name: name, passed: actual == expected))
+      corrected += 1
     }
-    try Ratchet(
-      name: WPTNotRunYetTests.row, suite: "wpt", path: upstreamFile,
-      upstreamTotal: try WPTNotRunYetTests.upstreamTotal(of: upstreamFile)
-    ).check(outcomes)
+    #expect(errata.isEmpty, "Errata that name no case: \(errata.keys.sorted())")
+    try ratchet.check(outcomes, errata: corrected)
   }
 
   /// `domCookieTest`: `document.cookie = cookie`, then `document.cookie`, in the test page.

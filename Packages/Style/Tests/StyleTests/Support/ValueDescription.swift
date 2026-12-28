@@ -1,3 +1,4 @@
+import CSSParser
 import Foundation
 import Style
 import StyleOutput
@@ -49,6 +50,8 @@ enum ValueDescription {
     case .lengthPair(let horizontal, let vertical):
       self.length(horizontal) + " " + self.length(vertical)
     case .listStyleType(let type): listStyleType(type)
+    case .matched(let values):
+      "matched " + values.map { CSSSerialization.componentValues([$0]) }.joined(separator: " ")
     case .mathDepthAddition(let addition): "add(\(addition))"
     case .number(let number): "number \(self.number(number))"
     case .scale(.none): "scale none"

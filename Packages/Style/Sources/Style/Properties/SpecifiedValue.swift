@@ -50,6 +50,9 @@ public enum SpecifiedValue: Sendable, Hashable {
   /// Two lengths, horizontal then vertical: an elliptical corner's radii.
   case lengthPair(SpecifiedLength, SpecifiedLength)
   case listStyleType(ListStyleType)
+  /// The value of an uncarried property with no typed form here: its
+  /// component values as written, once they match its grammar.
+  case matched([CSSComponentValue])
   /// `math-depth: add(<integer>)`: the parent's depth plus the integer.
   case mathDepthAddition(Int)
   case number(Double)

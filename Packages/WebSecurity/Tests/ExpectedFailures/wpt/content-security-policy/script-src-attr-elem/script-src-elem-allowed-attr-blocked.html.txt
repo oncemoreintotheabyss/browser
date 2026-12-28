@@ -1,2 +1,0 @@
-(harness)
-Should fire a security policy violation for the attribute

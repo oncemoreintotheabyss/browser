@@ -1,2 +1,0 @@
-(harness)
-Should fire policy violation events

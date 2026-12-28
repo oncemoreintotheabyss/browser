@@ -1,0 +1,1 @@
+- Event handler content attributes are checked against the page's Content Security Policy before their text is taken.

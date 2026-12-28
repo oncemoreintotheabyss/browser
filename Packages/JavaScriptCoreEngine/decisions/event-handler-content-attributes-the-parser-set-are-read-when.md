@@ -4,4 +4,5 @@ The parser sets an element's attributes in the tree with no word to the bindings
 Every listener and every dispatch goes through a wrapper, so the handler's listener is added before any listener a script adds to the element, as HTML orders them.
 Rejected: having the parser tell the bindings about each attribute, because the page parses outside the engine and the host does not hold the tree while it does.
 Rejected: looking for the attributes at each dispatch, because the listener would then come after the script's own listeners.
+The page's Content Security Policy check of such an attribute (#3687) is asked then too, so the violation of an attribute on an element no script reaches is never fired, where HTML fires it as the parser sets the attribute.
 The compiled function is made with JavaScriptCore's `Function` constructor, kept before a page can replace it, after the text is checked to be a function body on its own, so the text cannot close the wrapper's function early.

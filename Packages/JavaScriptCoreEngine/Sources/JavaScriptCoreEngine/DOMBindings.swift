@@ -209,11 +209,12 @@ final class DOMBindings {
   }
 
   /// Defines the native functions, runs the binding scripts, and becomes the host's
-  /// `violationReporting` and `scriptElementEvents`.
+  /// `violationReporting`, `scriptElementEvents`, and `cryptographicNonces`.
   func install() {
     defer {
       host.violationReporting = self
       host.scriptElementEvents = self
+      host.cryptographicNonces = self
     }
     installTreeFunctions()
     installNodeComparisonFunctions()
@@ -264,6 +265,9 @@ final class DOMBindings {
     handles[node] = nodes.count - 1
     return nodes.count - 1
   }
+
+  /// The handle the scripts already know `node` by, or nil when they have never met it.
+  func existingHandle(for node: NodeID) -> Int? { handles[node] }
 
   func node(for value: JSValue) -> NodeID? {
     guard value.isNumber else { return nil }

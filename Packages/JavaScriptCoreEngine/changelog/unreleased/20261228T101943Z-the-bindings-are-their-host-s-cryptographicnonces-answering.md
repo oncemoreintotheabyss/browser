@@ -1,0 +1,1 @@
+- The bindings are their host's CryptographicNonces, answering an element's hidden nonce.

@@ -13,7 +13,10 @@
     return handle;
   };
 
-  bindings.handleOrNull = (object) => (object === null || object === undefined ? null : bindings.handle(object));
+  // The wrapper of the node with this handle when it has one, without making one.
+  bindings.existingWrapper = (handle) => wrappers.get(handle);
+
+  bindings.handleOrNull =(object) => (object === null || object === undefined ? null : bindings.handle(object));
 
   // The wrapper of the node with this handle: the same object every time.
   bindings.wrap = function (handle) {

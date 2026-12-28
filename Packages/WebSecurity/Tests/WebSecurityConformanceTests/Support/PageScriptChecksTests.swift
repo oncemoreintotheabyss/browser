@@ -24,16 +24,28 @@ import WPTTestharness
     let (tree, scripts) = try page()
 
     let check = checks.inlineScript(
-      scripts[0], text: "allowed();", isParserInserted: true, in: tree)
+      scripts[0], text: "allowed();", nonce: "abc", isParserInserted: true, in: tree)
 
     #expect(check == ScriptPolicyCheck(isBlocked: false))
+  }
+
+  @Test func theNonceItIsGivenCountsNotItsAttribute() throws {
+    let (tree, scripts) = try page()
+
+    let hidden = checks.inlineScript(
+      scripts[4], text: "hidden();", nonce: "abc", isParserInserted: true, in: tree)
+    let emptied = checks.inlineScript(
+      scripts[0], text: "allowed();", nonce: "", isParserInserted: true, in: tree)
+
+    #expect(!hidden.isBlocked)
+    #expect(emptied.isBlocked)
   }
 
   @Test func anInlineScriptWithoutItIsBlockedWithAViolation() throws {
     let (tree, scripts) = try page()
 
     let check = checks.inlineScript(
-      scripts[1], text: "blocked();", isParserInserted: true, in: tree)
+      scripts[1], text: "blocked();", nonce: "", isParserInserted: true, in: tree)
 
     #expect(check.isBlocked)
     #expect(
@@ -49,10 +61,10 @@ import WPTTestharness
 
     let allowed = checks.scriptRequest(
       ResourceRequest(url: "http://web-platform.test:8000/allowed.js", destination: "script"),
-      element: scripts[2], isParserInserted: true, in: tree)
+      element: scripts[2], nonce: "abc", isParserInserted: true, in: tree)
     let blocked = checks.scriptRequest(
       ResourceRequest(url: "http://web-platform.test:8000/blocked.js", destination: "script"),
-      element: scripts[3], isParserInserted: true, in: tree)
+      element: scripts[3], nonce: "", isParserInserted: true, in: tree)
 
     #expect(allowed == ScriptPolicyCheck(isBlocked: false))
     #expect(blocked.isBlocked)

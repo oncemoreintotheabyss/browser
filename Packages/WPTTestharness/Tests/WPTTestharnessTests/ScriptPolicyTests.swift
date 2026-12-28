@@ -28,18 +28,22 @@ private struct NoComputedStyle: ComputedStyleReading {
 final class MarkerScriptPolicy: ScriptPolicyChecking {
   private(set) var requests: [(url: String, isParserInserted: Bool)] = []
   private(set) var blockedInline: [(text: String, isParserInserted: Bool)] = []
+  private(set) var nonces: [String] = []
 
   func inlineScript(
-    _ element: NodeID, text: String, isParserInserted: Bool, in tree: DOMTree
+    _ element: NodeID, text: String, nonce: String, isParserInserted: Bool, in tree: DOMTree
   ) -> ScriptPolicyCheck {
+    if !nonce.isEmpty { nonces.append(nonce) }
     let isBlocked = text.hasPrefix("/* block */")
     if isBlocked { blockedInline.append((text, isParserInserted)) }
     return Self.check(isBlocked: isBlocked, blockedURI: "inline")
   }
 
   func scriptRequest(
-    _ request: ResourceRequest, element: NodeID, isParserInserted: Bool, in tree: DOMTree
+    _ request: ResourceRequest, element: NodeID, nonce: String, isParserInserted: Bool,
+    in tree: DOMTree
   ) -> ScriptPolicyCheck {
+    if !nonce.isEmpty { nonces.append(nonce) }
     requests.append((request.url, isParserInserted))
     let isBlocked = request.url.hasSuffix("/blocked-script.js")
     return Self.check(isBlocked: isBlocked, blockedURI: request.url)

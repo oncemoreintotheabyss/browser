@@ -1,0 +1,1 @@
+- Script checks are handed each element's cryptographic nonce, which nonce hiding may have emptied its attribute of.

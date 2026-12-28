@@ -1,0 +1,1 @@
+- Ran CSP's script-src pages whose headers come from a .sub.headers file, under the policies those headers give.

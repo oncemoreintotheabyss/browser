@@ -52,6 +52,16 @@ extension DOMBindings {
     if !isRemoval { mediaAttributeChanged(name, of: element) }
     linkAttributeChanged(name, of: element)
     nonceAttributeChanged(name, of: element)
+    eventHandlerAttributeChanged(name, of: element)
+  }
+
+  /// Sets or clears the event handler of an HTML element whose `on<type>` attribute changed,
+  /// which `Bindings/EventHandlerAttributes.js` compiles when it is first asked for.
+  private func eventHandlerAttributeChanged(_ name: String, of element: NodeID) {
+    guard name.hasPrefix("on"), host.tree.dom.namespaceURI(of: element) == .htmlNamespace
+    else { return }
+    shared.invokeMethod(
+      "eventHandlerAttributeChanged", withArguments: [handle(for: element), name])
   }
 
   /// Sets the [[CryptographicNonce]] slot of an HTML, SVG, or MathML element whose `nonce`

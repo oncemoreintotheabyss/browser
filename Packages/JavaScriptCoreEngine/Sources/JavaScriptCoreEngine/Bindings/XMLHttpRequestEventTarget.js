@@ -10,7 +10,8 @@
   const addListener = bindings.interfaces.EventTarget.prototype.addEventListener;
   const removeListener = bindings.interfaces.EventTarget.prototype.removeEventListener;
 
-  // Each target's event handlers by type: the handler and the listener that calls it,
+  // Each target's event handlers by type: the handler, or the text of the content attribute
+  // not compiled yet (its internal raw uncompiled handler), and the listener that calls it,
   // added when a handler is first set and removed when it is set to null.
   const handlers = new WeakMap();
 
@@ -22,6 +23,51 @@
     }
     return slots;
   }
+
+  // "Get the current value of the event handler": a content attribute's text is compiled
+  // the first time it is asked for, and a handler that does not compile is null.
+  // https://html.spec.whatwg.org/multipage/webappapis.html#getting-the-current-value-of-the-event-handler
+  function currentValue(target, type, slot) {
+    if (slot.uncompiled !== undefined) {
+      const text = slot.uncompiled;
+      slot.uncompiled = undefined;
+      slot.callback = bindings.compileEventHandler(target, type, text);
+    }
+    return slot.callback;
+  }
+
+  // "Activate an event handler": adds the listener that calls the handler.
+  // https://html.spec.whatwg.org/multipage/webappapis.html#activate-an-event-handler
+  function activate(target, type, slot) {
+    slot.listener = function (event) {
+      const callback = currentValue(target, type, slot);
+      if (typeof callback !== "function") return;
+      const returned = callback.call(target, event);
+      if (returned === false) event.preventDefault();
+    };
+    slotsOf(target).set(type, slot);
+    addListener.call(target, type, slot.listener);
+  }
+
+  // "Deactivate an event handler": removes the listener and forgets the handler.
+  // https://html.spec.whatwg.org/multipage/webappapis.html#deactivate-an-event-handler
+  function deactivate(target, type) {
+    const slots = slotsOf(target);
+    const slot = slots.get(type);
+    if (slot !== undefined) removeListener.call(target, type, slot.listener);
+    slots.delete(type);
+  }
+
+  // An event handler content attribute set to `text`, or removed (`text` null): the
+  // attribute change steps of event handler content attributes.
+  // https://html.spec.whatwg.org/multipage/webappapis.html#event-handler-attributes:concept-element-attributes-change-ext
+  bindings.setEventHandlerText = function (target, type, text) {
+    if (text === null) return deactivate(target, type);
+    const slot = slotsOf(target).get(type);
+    if (slot === undefined) return activate(target, type, { callback: null, uncompiled: text, listener: null });
+    slot.callback = null;
+    slot.uncompiled = text;
+  };
 
   // Defines the `on<type>` attribute on an interface's prototype, its accessors named as Web
   // IDL names them and throwing for an object `isInstance` does not accept. `targetOf` gives
@@ -35,31 +81,18 @@
     };
     const accessors = {
       get [name]() {
-        const slot = slotsOf(checked(this)).get(type);
-        return slot === undefined ? null : slot.callback;
+        const target = checked(this);
+        const slot = slotsOf(target).get(type);
+        return slot === undefined ? null : currentValue(target, type, slot);
       },
       set [name](value) {
         const target = checked(this);
-        const slots = slotsOf(target);
         const callback = typeof value === "function" || (typeof value === "object" && value !== null) ? value : null;
-        const slot = slots.get(type);
-        if (callback === null) {
-          if (slot !== undefined) removeListener.call(target, type, slot.listener);
-          slots.delete(type);
-          return;
-        }
-        if (slot !== undefined) {
-          slot.callback = callback;
-          return;
-        }
-        const created = { callback, listener: null };
-        created.listener = function (event) {
-          if (typeof created.callback !== "function") return;
-          const returned = created.callback.call(target, event);
-          if (returned === false) event.preventDefault();
-        };
-        slots.set(type, created);
-        addListener.call(target, type, created.listener);
+        if (callback === null) return deactivate(target, type);
+        const slot = slotsOf(target).get(type);
+        if (slot === undefined) return activate(target, type, { callback, uncompiled: undefined, listener: null });
+        slot.callback = callback;
+        slot.uncompiled = undefined;
       },
     };
     Object.defineProperty(constructor.prototype, name, {

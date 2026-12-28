@@ -1,0 +1,1 @@
+- Compiled event handler content attributes on HTML elements.

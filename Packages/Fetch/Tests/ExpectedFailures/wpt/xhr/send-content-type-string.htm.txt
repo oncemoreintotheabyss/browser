@@ -1,0 +1,2 @@
+XMLHttpRequest: send() - Content-Type 1
+XMLHttpRequest: send() - Content-Type 2

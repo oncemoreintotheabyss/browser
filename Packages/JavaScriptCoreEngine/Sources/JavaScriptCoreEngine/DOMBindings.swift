@@ -133,6 +133,7 @@ final class DOMBindings {
     "CSS",
     "Window",
     "EventHandlers",
+    "EventHandlerAttributes",
     "WindowGeometry",
     "UnloadDocument",
     "Performance",

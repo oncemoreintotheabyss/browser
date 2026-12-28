@@ -1,4 +1,2 @@
-Use the hash of a non-empty event handler content attribute (<div> element).
-Use the hash of a non-empty event handler content attribute (<script> element).
 Use the hash of an empty event handler content attribute (<div> element).
 Use the hash of an empty event handler content attribute (<script> element).

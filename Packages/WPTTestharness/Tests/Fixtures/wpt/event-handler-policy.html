@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<title>Event handler content attributes under the page's Content Security Policy</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<div id="blocked" onclick="window.blockedRan = true"></div>
+<div id="allowed" onclick="window.allowedRan = true"></div>
+<script>
+test(() => {
+  document.getElementById("blocked").dispatchEvent(new Event("click"));
+  document.getElementById("allowed").dispatchEvent(new Event("click"));
+  assert_equals(window.blockedRan, undefined);
+  assert_true(window.allowedRan);
+}, "the handler the policy blocks does not run");
+</script>

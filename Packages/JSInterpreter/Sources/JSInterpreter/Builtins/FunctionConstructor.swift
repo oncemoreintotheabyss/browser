@@ -30,17 +30,24 @@ extension JSRuntime {
     newTarget: JSValue,
     fallbackPrototype: (Realm) -> JSObject = { $0.functionPrototype }
   ) throws(JSThrow) -> JSValue {
-    var parameterTexts: [String] = []
+    // Code units, not Swift strings, so a lone surrogate stays one.
+    var parameterTexts: [[UInt16]] = []
     for argument in arguments.dropLast() {
-      parameterTexts.append(heap.repairedSwiftString(of: try toString(argument)))
+      parameterTexts.append(Array(heap.codeUnits(of: try toString(argument))))
     }
     let body = try arguments.last.map { value throws(JSThrow) in
-      heap.repairedSwiftString(of: try toString(value))
+      Array(heap.codeUnits(of: try toString(value)))
     }
-    let parameters = parameterTexts.joined(separator: ",")
-    let bodyText = "\n\(body ?? "")\n"
-    guard Self.isOneFunctionExpression("(\(prefix) (\(parameters)\n) {})"),
-      Self.isOneFunctionExpression("(\(prefix) () {\(bodyText)})")
+    let parameters = Array(parameterTexts.joined(separator: [UInt16](",".utf16)))
+    let bodyText = Self.utf16("\n") + (body ?? []) + Self.utf16("\n")
+    let prefixText = Self.utf16(prefix)
+    let parametersEnd = Self.utf16("\n) {")
+    guard
+      Self.isOneFunctionExpression(
+        Self.utf16("(") + prefixText + Self.utf16(" (") + parameters + parametersEnd
+          + Self.utf16("})")),
+      Self.isOneFunctionExpression(
+        Self.utf16("(") + prefixText + Self.utf16(" () {") + bodyText + Self.utf16("})"))
     else {
       throw makeError(.syntaxError, "Invalid function parameters or body")
     }
@@ -48,12 +55,16 @@ extension JSRuntime {
     // in its own scope; the name is set afterwards, as SetFunctionName does.
     var code: CodeBlock
     do {
-      code = try Self.compile("(\(prefix) (\(parameters)\n) {\(bodyText)})")
+      code = try Self.compileDynamicFunction(
+        Self.utf16("(") + prefixText + Self.utf16(" (") + parameters + parametersEnd + bodyText
+          + Self.utf16("})"))
     } catch {
       throw makeError(.syntaxError, "\(error)")
     }
     // Its [[SourceText]] is the text with the name, which was not compiled.
-    let sourceText = Array("\(prefix) anonymous(\(parameters)\n) {\(bodyText)}".utf16)
+    let sourceText =
+      prefixText + Self.utf16(" anonymous(") + parameters + parametersEnd + bodyText
+      + Self.utf16("}")
     if !code.functions.isEmpty {
       code.functions[0].sourceText = SourceText(source: sourceText, range: 0..<sourceText.count)
     }
@@ -72,10 +83,34 @@ extension JSRuntime {
     return function
   }
 
+  private static func utf16(_ text: String) -> [UInt16] { Array(text.utf16) }
+
+  /// Parses and compiles a dynamic function's source, given as code units,
+  /// as a Script.
+  private static func compileDynamicFunction(_ codeUnits: [UInt16])
+    throws(JSEvaluationError) -> CodeBlock
+  {
+    let tree: JSSyntaxTree
+    do {
+      tree = try JSParser(codeUnits: codeUnits, sourceType: .script).parse()
+    } catch {
+      throw .syntax(error.message)
+    }
+    // The source text of its functions: its UTF-8 has U+FFFD's three bytes
+    // where the parser's offsets counted three for a lone surrogate.
+    let source = String(decoding: codeUnits, as: UTF16.self)
+    do {
+      return try JSCompiler.compileScript(
+        tree, analysis: JSScopeAnalysis(tree: tree), source: source)
+    } catch {
+      throw .unsupported(error.message)
+    }
+  }
+
   /// Whether `source` parses as a Script that is exactly one parenthesized
   /// function expression.
-  static func isOneFunctionExpression(_ source: String) -> Bool {
-    guard let tree = try? JSParser(source: source, sourceType: .script).parse(),
+  static func isOneFunctionExpression(_ source: [UInt16]) -> Bool {
+    guard let tree = try? JSParser(codeUnits: source, sourceType: .script).parse(),
       case .program(let body, _, _) = tree[tree.root].kind, body.count == 1,
       let statement = tree[body].first,
       case .expressionStatement(let expression, _) = tree[statement].kind,

@@ -387,5 +387,6 @@ all: initial
   view-timeline-axis: initial
   view-timeline-inset: initial
   view-timeline-name: initial
+  will-change: initial
 all: red
   invalid

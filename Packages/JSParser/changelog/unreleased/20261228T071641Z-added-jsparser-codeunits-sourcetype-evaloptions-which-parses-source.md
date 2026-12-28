@@ -1,0 +1,1 @@
+- Added JSParser(codeUnits:sourceType:evalOptions:), which parses source that holds lone surrogates, and kept regular expression patterns as UTF-16 code units in the tree.

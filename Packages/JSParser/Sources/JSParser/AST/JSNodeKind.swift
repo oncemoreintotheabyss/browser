@@ -119,8 +119,9 @@ public enum JSNodeKind: Sendable, Hashable {
   case booleanLiteral(value: Bool)
   case nullLiteral
   case numberLiteral(value: Double)
-  /// Pattern and flags are in `JSSyntaxTree.names`, as written.
-  case regularExpressionLiteral(pattern: JSNameID, flags: JSNameID)
+  /// The pattern is in `JSSyntaxTree.strings`, as written, lone surrogates included; the flags are
+  /// in `JSSyntaxTree.names`.
+  case regularExpressionLiteral(pattern: JSStringID, flags: JSNameID)
   case stringLiteral(value: JSStringID)
 
   // MARK: Patterns

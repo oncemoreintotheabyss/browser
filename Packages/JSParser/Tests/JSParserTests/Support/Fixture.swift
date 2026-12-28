@@ -5,7 +5,8 @@ import Testing
 
 /// A source file in `Tests/Fixtures/` and the listing expected for it.
 ///
-/// `name.js` is parsed as a Script and `name.mjs` as a Module. The expected listing is the file next
+/// `name.js` is parsed as a Script and `name.mjs` as a Module; `name.utf16.js` holds UTF-16 code
+/// units, little-endian, so that it can hold lone surrogates. The expected listing is the file next
 /// to it with the listing's extension appended to the name, or the syntax error.
 struct Fixture: Sendable, CustomTestStringConvertible {
   /// What a fixture's listing shows.
@@ -45,9 +46,23 @@ struct Fixture: Sendable, CustomTestStringConvertible {
       .map { Fixture(path: folder.isEmpty ? $0 : "\(folder)/\($0)", listing: listing) }
   }
 
-  /// The source text, byte for byte.
+  /// Whether the source is UTF-16 code units, little-endian, which may hold lone surrogates: a
+  /// `name.utf16.js` file, parsed with `JSParser(codeUnits:)`.
+  var isCodeUnits: Bool { path.hasSuffix(".utf16.js") }
+
+  /// The source text, byte for byte. A `.utf16.js` source has its lone surrogates repaired.
   func source() throws -> String {
-    try #require(String(validating: try Data(contentsOf: sourceURL), as: UTF8.self))
+    guard !isCodeUnits else { return String(decoding: try codeUnits(), as: UTF16.self) }
+    return try #require(String(validating: try Data(contentsOf: sourceURL), as: UTF8.self))
+  }
+
+  /// The source as UTF-16 code units: a `.utf16.js` file's, or the UTF-8 source's.
+  func codeUnits() throws -> [UInt16] {
+    guard isCodeUnits else { return Array(try source().utf16) }
+    let bytes = Array(try Data(contentsOf: sourceURL))
+    return stride(from: 0, to: bytes.count - 1, by: 2).map {
+      UInt16(bytes[$0]) | UInt16(bytes[$0 + 1]) << 8
+    }
   }
 
   func expectedListing() throws -> String {
@@ -57,8 +72,11 @@ struct Fixture: Sendable, CustomTestStringConvertible {
   /// The listing the parser actually produces for the source.
   func actualListing() throws -> String {
     let source = try source()
-    let parser = JSParser(
-      source: source, sourceType: sourceType, evalOptions: Self.evalOptions(of: source, at: path))
+    let evalOptions = Self.evalOptions(of: source, at: path)
+    let parser =
+      isCodeUnits
+      ? JSParser(codeUnits: try codeUnits(), sourceType: sourceType, evalOptions: evalOptions)
+      : JSParser(source: source, sourceType: sourceType, evalOptions: evalOptions)
     do throws(JSSyntaxError) {
       let tree = try parser.parse()
       switch listing {

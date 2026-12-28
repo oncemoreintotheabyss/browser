@@ -176,11 +176,8 @@ extension JSParser {
     let start = startOffset
     try validateRegularExpression(literal, at: start)
     try advance()
-    // The tree keeps the pattern as a `String` for now, which turns a lone surrogate into U+FFFD
-    // (#3695).
-    let pattern = String(decoding: literal.body, as: UTF16.self)
     let kind = JSNodeKind.regularExpressionLiteral(
-      pattern: tree.appendName(pattern), flags: tree.appendName(literal.flags))
+      pattern: tree.appendString(literal.body), flags: tree.appendName(literal.flags))
     return makeNode(kind, from: start)
   }
 

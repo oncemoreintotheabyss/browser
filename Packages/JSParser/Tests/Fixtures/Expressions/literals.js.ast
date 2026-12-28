@@ -10,7 +10,7 @@ program [0..<165] sourceType=script isStrict=false
           stringLiteral [17..<22] value="s\u000A"
           nullLiteral [24..<28]
           booleanLiteral [30..<34] value=true
-          regularExpressionLiteral [36..<45] pattern=re[/] flags=gi
+          regularExpressionLiteral [36..<45] pattern="re[/]" flags=gi
           templateLiteral [47..<61]
             quasis:
               templateElement [47..<51] cooked="a" raw="a" isTail=false

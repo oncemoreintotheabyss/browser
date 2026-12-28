@@ -1,0 +1,1 @@
+- Compiled regular expression literals from patterns kept as UTF-16 code units, lone surrogates included.

@@ -3,9 +3,9 @@ import Testing
 import WPTSubtests
 
 /// Web-platform-tests' `cookiestore` directory, for the Cookie Store API: the files that run in a
-/// window run in `WPTCookieStoreTests`; the rest (service worker files and pages that need frames
-/// or the server's substitutions) are reported as not run yet with their subtests counted, so the
-/// "wpt cookiestore" row measures the whole suite.
+/// window run in `WPTCookieStoreTests`; the rest (the files only a service worker runs) are
+/// reported as not run yet with their subtests counted, so the "wpt cookiestore" row measures
+/// the whole suite.
 @Suite struct WPTCookieStoreNotRunYetTests {
   @Test func reportsEveryTestFileNotRun() throws {
     let files = try WPTTestDirectory(

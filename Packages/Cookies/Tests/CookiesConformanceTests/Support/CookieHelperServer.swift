@@ -8,23 +8,34 @@ import WebURL
 /// `Cookie` header in the body as `cookie=` and its bytes percent-encoded, and a POST sends
 /// each `set-cookie` parameter of its query and form body as a `Set-Cookie` header, echoing
 /// them as `set-cookie=` lines. The body is `text/plain` in the `charset` parameter's
-/// encoding (UTF-8 unless it names ISO-8859-1). Anything else is a 404.
+/// encoding (UTF-8 unless it names ISO-8859-1). Anything else is a 404, except a document's
+/// navigation (a page's frame or popup), which goes to `files`, serving the checkout as the
+/// server would.
 ///
-/// The cookiestore pages only reach the server through this handler, to set and read
-/// cookies over HTTP, so this stands in for wptserve; requests are same-site and credentialed.
+/// The cookiestore pages only reach the server's cookies through this handler, to set and read
+/// them over HTTP, so this stands in for wptserve; requests are same-site and credentialed.
 @MainActor
 final class CookieHelperServer: ResourceFetching {
   static let path = "/cookiestore/resources/cookie_helper.py"
 
-  let store: any CookieStore
+  /// The destinations of a document's navigation: a popup's and an iframe's.
+  static let navigationDestinations: Set = ["document", "iframe"]
 
-  init(store: any CookieStore) {
+  let store: any CookieStore
+  let files: any ResourceFetching
+
+  init(store: any CookieStore, files: any ResourceFetching) {
     self.store = store
+    self.files = files
   }
 
   func fetch(
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
   ) {
+    guard !Self.navigationDestinations.contains(request.destination) else {
+      files.fetch(request, completion: completion)
+      return
+    }
     let store = store
     Task { @MainActor in
       completion(try? await Self.respond(to: request, store: store))

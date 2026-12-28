@@ -1,0 +1,4 @@
+(harness)
+cookieStore.set with domain on IDNA host
+cookieStore.set with mixed casing domain
+cookieStore.set with public suffix domain

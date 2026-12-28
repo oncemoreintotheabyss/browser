@@ -1,0 +1,3 @@
+cookieStore in non-sandboxed iframe should not throw
+cookieStore in sandboxed iframe --- listener access
+cookieStore in sandboxed iframe should throw SecurityError

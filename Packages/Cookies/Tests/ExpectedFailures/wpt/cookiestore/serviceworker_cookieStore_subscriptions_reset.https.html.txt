@@ -1,0 +1,2 @@
+cookiechange subscriptions persist across service worker updates
+cookiechange subscriptions reset across service worker unregistrations

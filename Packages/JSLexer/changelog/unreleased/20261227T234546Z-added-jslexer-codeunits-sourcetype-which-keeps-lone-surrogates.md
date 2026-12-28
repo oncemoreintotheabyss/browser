@@ -1,0 +1,1 @@
+- Added JSLexer(codeUnits:sourceType:), which keeps lone surrogates in string, template, and regular expression literals; a regular expression body is now UTF-16 code units.

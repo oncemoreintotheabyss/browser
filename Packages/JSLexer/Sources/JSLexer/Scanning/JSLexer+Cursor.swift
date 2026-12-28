@@ -15,21 +15,48 @@ extension JSLexer {
     return true
   }
 
-  /// The code point at `offset` and how many bytes encode it, or `nil` at the end.
+  /// The code point at `offset` and how many bytes encode it, or `nil` at the end. A surrogate code
+  /// point is U+FFFD, which is in no token but a string literal, template, or regular expression.
   func peekScalar() -> (scalar: Unicode.Scalar, length: Int)? {
-    guard let first = peek() else { return nil }
-    if first < 0x80 { return (Unicode.Scalar(first), 1) }
+    guard let (codePoint, length) = peekCodePoint() else { return nil }
+    return (Unicode.Scalar(codePoint) ?? "\u{FFFD}", length)
+  }
+
+  /// The code point at `offset`, which may be a surrogate, and how many bytes encode it, or `nil`
+  /// at the end.
+  func peekCodePoint() -> (codePoint: UInt32, length: Int)? {
+    codePoint(at: offset)
+  }
+
+  /// The code point whose first byte is at `index`, and how many bytes encode it.
+  private func codePoint(at index: Int) -> (codePoint: UInt32, length: Int)? {
+    guard index < source.count else { return nil }
+    let first = source[index]
+    if first < 0x80 { return (UInt32(first), 1) }
     let length = first < 0xE0 ? 2 : first < 0xF0 ? 3 : 4
     var value = UInt32(first) & (0xFF >> (length + 1))
     for distance in 1..<length {
-      value = value << 6 | UInt32(peek(distance) ?? 0) & 0x3F
+      let byte = index + distance < source.count ? source[index + distance] : 0
+      value = value << 6 | UInt32(byte) & 0x3F
     }
-    return (Unicode.Scalar(value) ?? "\u{FFFD}", length)
+    return (value, length)
   }
 
   /// The source text between two offsets.
   func text(from start: Int, to end: Int) -> String {
     String(validating: source[start..<end], as: UTF8.self) ?? ""
+  }
+
+  /// The source text between two offsets as UTF-16 code units, lone surrogates included.
+  func codeUnits(from start: Int, to end: Int) -> [UInt16] {
+    var codeUnits: [UInt16] = []
+    var position = start
+    while position < end {
+      guard let (codePoint, length) = codePoint(at: position) else { break }
+      Self.append(codePoint: codePoint, to: &codeUnits)
+      position += length
+    }
+    return codeUnits
   }
 
   /// Records that the code point just consumed ended a line.

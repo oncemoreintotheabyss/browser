@@ -41,7 +41,7 @@ enum TokenListing {
     case .regularExpressionLiteral(let literal):
       [
         "regularExpressionLiteral",
-        "/\(escaped(Array(literal.body.utf16)))/\(escaped(Array(literal.flags.utf16)))",
+        "/\(escaped(literal.body))/\(escaped(Array(literal.flags.utf16)))",
       ]
     case .stringLiteral(let literal):
       ["stringLiteral", quoted(literal.value)] + flags(for: literal)

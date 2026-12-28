@@ -8,7 +8,8 @@
 /// A lexer is a value. To look ahead, or to scan the same text again under another goal, copy it and
 /// throw the copy away; copying does not copy the source text.
 public struct JSLexer: Sendable {
-  /// The source text as UTF-8. Always well formed, because it comes from a `String`.
+  /// The source text as generalized UTF-8 (WTF-8): UTF-8, except that a lone surrogate in source
+  /// given as code units is encoded as its own three bytes.
   let source: [UInt8]
 
   /// Whether the source is a Script or a Module.
@@ -28,6 +29,14 @@ public struct JSLexer: Sendable {
 
   public init(source: String, sourceType: JSSourceType) {
     self.source = Array(source.utf8)
+    self.sourceType = sourceType
+  }
+
+  /// A lexer over source text given as UTF-16 code units, which may hold lone surrogates: the
+  /// source of `eval` and of a function made at run time, whose code points (StringToCodePoints)
+  /// may be surrogates. Offsets and columns count the bytes of the source's generalized UTF-8.
+  public init(codeUnits: some Collection<UInt16>, sourceType: JSSourceType) {
+    self.source = GeneralizedUTF8.encode(codeUnits)
     self.sourceType = sourceType
   }
 

@@ -30,6 +30,10 @@ struct ContextTrackingTokenizer {
     lexer = JSLexer(source: source, sourceType: sourceType)
   }
 
+  init(lexer: JSLexer) {
+    self.lexer = lexer
+  }
+
   mutating func nextToken() throws(JSLexicalError) -> JSToken {
     let token = try lexer.nextToken(goal: goal)
     update(after: token.kind)

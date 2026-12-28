@@ -19,13 +19,15 @@ Everything public is in `Sources/JSLexer/` and is a `Sendable` value type.
 JSParser is the consumer.
 
 - `JSLexer(source:sourceType:)` holds the source and a position.
+  `JSLexer(codeUnits:sourceType:)` takes the source as UTF-16 code units, which may hold lone surrogates (the source of `eval`); it keeps them as generalized UTF-8, so offsets are still byte offsets, three for a lone surrogate.
+  A lone surrogate is kept in string literal values, template cooked and raw strings, and regular expression bodies, and is an `unexpectedCharacter` anywhere a token starts.
   `nextToken(goal:)` returns the next `JSToken` or throws a `JSLexicalError`.
   `position` is where it will look next.
 - `JSLexicalGoal` is the goal symbol the parser passes for each token: `inputElementDiv`, `inputElementRegExp`, `inputElementRegExpOrTemplateTail`, `inputElementTemplateTail`.
 - `JSSourceType` is `script` or `module`.
   It only switches HTML-like comments on or off.
 - `JSToken` is a `JSTokenKind`, a start `JSSourcePosition`, an end offset, and `isPrecededByLineTerminator`.
-- `JSTokenKind` cases carry decoded values: `JSIdentifierName` (with an optional `JSKeyword`), `JSPunctuator`, `JSNumericLiteral`, `JSStringLiteral`, `JSTemplateElement`, `JSRegularExpressionLiteral`.
+- `JSTokenKind` cases carry decoded values: `JSIdentifierName` (with an optional `JSKeyword`), `JSPunctuator`, `JSNumericLiteral`, `JSStringLiteral`, `JSTemplateElement`, `JSRegularExpressionLiteral` (its `body` as UTF-16 code units).
 - `JSLexicalError` is a `Kind` and a `JSSourcePosition`.
   Every lexical error is an ECMAScript `SyntaxError`.
 

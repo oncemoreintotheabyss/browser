@@ -1,0 +1,1 @@
+- Changed to read a regular expression literal's body as UTF-16 code units from JSLexer.

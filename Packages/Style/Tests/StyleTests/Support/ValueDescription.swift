@@ -54,15 +54,7 @@ enum ValueDescription {
     case .scale(.none): "scale none"
     case .scale(.factors(let scaleX, let scaleY, let scaleZ)):
       "scale " + [scaleX, scaleY, scaleZ].map(number).joined(separator: " ")
-    case .shadows(let shadows):
-      shadows.isEmpty
-        ? "none"
-        : shadows.map { shadow in
-          ([shadow.isInset ? "inset" : nil, shadow.color.map(color)]
-            + [shadow.offsetX, shadow.offsetY].map(length)
-            + [shadow.blur.map(length), shadow.spread.map(length)])
-            .compactMap(\.self).joined(separator: " ")
-        }.joined(separator: ", ")
+    case .shadows(let shadows): self.shadows(shadows)
     case .textDecorationLine(let line): textDecorationLine(line)
     case .times(let times): "times " + times.map { number($0) + "s" }.joined(separator: ", ")
     case .tokens(let tokens): "tokens(\(tokens.count))"

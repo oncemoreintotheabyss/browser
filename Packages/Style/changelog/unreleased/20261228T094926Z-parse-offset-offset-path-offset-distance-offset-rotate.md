@@ -1,0 +1,1 @@
+- Parse offset, offset-path, offset-distance, offset-rotate, offset-position, and offset-anchor, so their declarations are kept; StyleOutput does not carry them yet.

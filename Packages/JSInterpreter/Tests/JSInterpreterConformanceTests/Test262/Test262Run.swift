@@ -126,7 +126,7 @@ enum Test262Harness {
 
 /// The host-defined `$262` object (INTERPRETING.md), as far as the engine
 /// can support it: `global`, `gc`, `evalScript`, `createRealm`,
-/// `detachArrayBuffer`, and `agent` (`Test262Agent`).
+/// `detachArrayBuffer`, `IsHTMLDDA`, and `agent` (`Test262Agent`).
 enum Test262Host {
   /// Defines `$262` on the realm's global object and returns it.
   @discardableResult
@@ -154,6 +154,15 @@ enum Test262Host {
       try runtime.detachArrayBuffer(runtime.argument(call, 0))
       return .null
     }
+    // An object with [[IsHTMLDDA]] that returns null when called with no
+    // arguments or with "".
+    let htmlDDA = runtime.defineFunction("IsHTMLDDA", length: 0, on: host, realm: realm) {
+      runtime, call throws(JSThrow) in
+      if runtime.arguments(call).isEmpty { return .null }
+      guard let string = runtime.argument(call, 0).string else { return .undefined }
+      return runtime.heap.length(of: string) == 0 ? .null : .undefined
+    }
+    runtime.heap.markHTMLDDA(htmlDDA)
     Test262Agent.install(on: host, in: &runtime, realm: realm, group: group)
     return host
   }

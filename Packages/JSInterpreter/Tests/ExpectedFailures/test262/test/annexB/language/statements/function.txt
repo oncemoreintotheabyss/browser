@@ -1,2 +1,0 @@
-default-parameters-emulates-undefined.js sloppy
-default-parameters-emulates-undefined.js strict

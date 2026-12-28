@@ -1,2 +1,0 @@
-yield-star-throw-htmldda.js sloppy
-yield-star-throw-htmldda.js strict

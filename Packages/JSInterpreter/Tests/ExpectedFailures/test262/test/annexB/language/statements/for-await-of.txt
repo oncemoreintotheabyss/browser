@@ -1,2 +1,0 @@
-iterator-close-return-emulates-undefined-throws-when-called.js sloppy
-iterator-close-return-emulates-undefined-throws-when-called.js strict

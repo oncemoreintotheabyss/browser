@@ -1,0 +1,1 @@
+- A blocked external script the parser inserted fires error.

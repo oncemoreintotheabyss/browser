@@ -8,9 +8,13 @@ window.violations = [];
 document.addEventListener("securitypolicyviolation", (event) => {
   window.violations.push(event.blockedURI);
 });
+window.parserScriptErrors = [];
+document.addEventListener("error", (event) => {
+  if (event.target.id === "parser-blocked") window.parserScriptErrors.push(event.isTrusted);
+}, true);
 </script>
 <script>/* block */ window.ran.push("blocked inline");</script>
-<script src="support/blocked-script.js"></script>
+<script id="parser-blocked" src="support/blocked-script.js"></script>
 <script src="support/allowed-script.js"></script>
 <script>window.ran.push("allowed inline");</script>
 <script>
@@ -36,6 +40,11 @@ promise_test(async () => {
   assert_equals(event, "error");
   assert_false(window.ran.includes("blocked external"));
 }, "a blocked external script a script inserts fires error and does not run");
+
+promise_test(async () => {
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert_array_equals(window.parserScriptErrors, [true]);
+}, "a blocked external script the parser inserted fires error");
 
 promise_test(async () => {
   await new Promise((resolve) => setTimeout(resolve, 0));

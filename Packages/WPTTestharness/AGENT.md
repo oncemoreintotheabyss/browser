@@ -49,7 +49,7 @@ Not here yet: serving pages (wptserve, issue 1003), so pages that need the serve
   Both `run`s also take `windowGeometry:`, the page's `WindowGeometryReading`, so its scripts see the viewport the caller styles it at (#3607); without one the window has no viewport.
   And `policyDelivery:`, the page's `ContentSecurityPolicyDelivery`, saying whether a document's policies came in a header, for nonce hiding (#3634).
   And `scriptPolicy:`, the page's `ScriptPolicyChecking` (#3660), which the caller backs with WebSecurity's `CSPList`: each `script` element of the page and its frames, the parser's and those a script inserts, is checked before it runs, an inline one by its text and an external one by its request (a `ScriptRequest`, the parser's with no client, since the host does not hold the tree while it is parsed), before it is read or fetched.
-  A blocked script does not run, and a blocked external one a script inserted fires `error`; a `ScriptPolicyCheck`'s violations are reported at the document.
+  A blocked script does not run, and a blocked external one fires `error`, through the engine's `ScriptElementEvents` for the parser's (#3678); a `ScriptPolicyCheck`'s violations are reported at the document.
   Without one, every script runs.
   The caller backs `baseURLs` with `HTMLElements`' `DOMTree.baseURL(of:)`: this package cannot depend on `HTMLElements`, which depends on `TextEncoding`, whose tests depend on this package.
 - `run(engine:selectors:computedStyle:headerRules:urls:urlPatterns:forms:mimeTypes:encodings:base64:cookieStore:documentCookies:styleDeclarations:images:baseURLs:referrerPolicy:fetcher:) async`: the same, with the page's `fetch()` going to the caller's `ResourceFetching` (Fetch's tests back it with Fetch against wptserve).

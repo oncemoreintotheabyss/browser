@@ -72,7 +72,7 @@ final class MarkerScriptPolicy: ScriptPolicyChecking {
 
     #expect(results.harnessStatus == .completed)
     #expect(
-      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 4),
+      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 5),
       "\(results.caseResults)")
   }
 
@@ -84,7 +84,7 @@ final class MarkerScriptPolicy: ScriptPolicyChecking {
       fetcher: fetcher)
 
     #expect(
-      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 4),
+      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 5),
       "\(results.caseResults)")
     #expect(!fetcher.requests.contains { $0.url.hasSuffix("/blocked-script.js") })
   }

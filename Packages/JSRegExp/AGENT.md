@@ -12,7 +12,7 @@ Not here: the `RegExp` constructor and prototype methods, `lastIndex` on objects
 ## Contract
 
 Everything public is a `Sendable` value type: the pattern in `Sources/JSRegExp/Pattern/`, the matcher's three types at the top of `Sources/JSRegExp/`.
-JSParser (J2) consumes it to report pattern errors in regular expression literals; the `RegExp` built-ins will consume it later.
+JSParser consumes it to report pattern errors in regular expression literals; the `RegExp` built-ins will consume it later.
 JSRegExp consumes nothing from other packages.
 It uses the system's ICU for character properties.
 

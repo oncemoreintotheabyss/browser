@@ -11,7 +11,7 @@ It skips white space, line terminators, and comments, and reports whether a line
 
 It does not decide anything that needs syntactic context.
 It does not know strict mode, does not decide whether a word is reserved, does not validate regular expression patterns or flags, and does not choose the goal symbol.
-Those belong to JSParser (J2) and JSRegExp (J7).
+Those belong to JSParser and JSRegExp.
 
 ## Contract
 

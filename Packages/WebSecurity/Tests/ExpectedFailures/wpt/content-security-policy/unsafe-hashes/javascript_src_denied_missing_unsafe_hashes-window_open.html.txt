@@ -1,0 +1,2 @@
+(harness)
+Test that the javascript: src is not allowed to run

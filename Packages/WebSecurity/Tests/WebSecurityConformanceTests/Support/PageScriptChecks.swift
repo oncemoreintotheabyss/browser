@@ -54,7 +54,8 @@ final class PageScriptChecks: ScriptPolicyChecking {
     ScriptPolicyCheck(isBlocked: result.isBlocked, violations: result.violations.map(violation))
   }
 
-  private static func violation(_ violation: CSPViolation) -> SecurityPolicyViolation {
+  /// The violation as a page's `securitypolicyviolation` event reports it.
+  static func violation(_ violation: CSPViolation) -> SecurityPolicyViolation {
     let report = CSPViolationReport(violation)
     return SecurityPolicyViolation(
       effectiveDirective: report.effectiveDirective, blockedURI: report.blockedURL,

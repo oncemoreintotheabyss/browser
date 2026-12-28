@@ -30,6 +30,7 @@ Exposed to other packages (the interpreter, built-ins, and Bindings):
   Atoms: `atom`, `atomize`, `isAtom`.
   Symbols: `makeSymbol(description:)`, `description(of:)`.
 - Equality and types: `sameValue`, `sameValueZero`, `isStrictlyEqual`, `typeOf`, and `toNumber` for every value but an object.
+  `markHTMLDDA(_:)` gives an object Annex B's [[IsHTMLDDA]] slot (`document.all`'s quirk), which `isHTMLDDA(_:)` reads and `typeOf` answers "undefined" for; ToBoolean and IsLooselyEqual are the interpreter's.
 - Property keys: `PropertyKey`, made from a string with `propertyKey(_:)` (which turns array indices into `.index` keys and everything else into atoms), or `.index(_:)` and `.symbol(_:)`.
 - Objects: `makeObject(prototype:)` (OrdinaryObjectCreate), `makeArray(length:prototype:)` (ArrayCreate), `isArray`, `length(ofArray:)`, and the internal methods: `getPrototypeOf`, `setPrototypeOf`, `isExtensible`, `preventExtensions`, `getOwnProperty`, `defineOwnProperty`, `hasProperty`, `get`, `set`, `delete`, `ownPropertyKeys`, plus `createDataProperty`.
   `PropertyDescriptor` is the spec's descriptor with optional fields.

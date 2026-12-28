@@ -67,6 +67,8 @@ struct ObjectRow {
   var hasInternalSlots = false
   /// Whether `JSHeap.hostData` has an entry for the object.
   var hasHostData = false
+  /// [[IsHTMLDDA]] (B.3.6): `document.all`'s quirk.
+  var isHTMLDDA = false
   var slots = InlineArray<4, JSValue>(repeating: .undefined)
 
   var isDictionaryMode: Bool { dictionary != SideTable<PropertyDictionary>.none }

@@ -1,0 +1,2 @@
+(harness)
+Test that securitypolicyviolation event is fired

@@ -1,0 +1,1 @@
+Script injected via `appendChild` with a correct nonce is allowed with `strict-dynamic` + a nonce-only double policy.

@@ -1,0 +1,1 @@
+Verify that data: as script src runs with this policy

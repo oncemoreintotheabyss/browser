@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<meta http-equiv="Content-Security-Policy" content="script-src 'nonce-abc' 'report-sample'">
+<script nonce="abc">allowed();</script>
+<script>blocked();</script>
+<script nonce="abc" src="/allowed.js"></script>
+<script src="/blocked.js"></script>

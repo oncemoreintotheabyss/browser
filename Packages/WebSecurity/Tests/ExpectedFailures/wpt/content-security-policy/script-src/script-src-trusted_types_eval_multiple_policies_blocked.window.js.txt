@@ -1,0 +1,4 @@
+Direct `eval` is blocked by a second policy without `trusted-types-eval`.
+Indirect `eval` is blocked by a second policy without `trusted-types-eval`.
+`new Function` is blocked by a second policy without `trusted-types-eval`.
+`setTimeout` is blocked by a second policy without `trusted-types-eval`.

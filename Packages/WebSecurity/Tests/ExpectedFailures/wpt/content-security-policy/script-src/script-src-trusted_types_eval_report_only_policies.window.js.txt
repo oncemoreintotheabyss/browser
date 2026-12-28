@@ -1,0 +1,5 @@
+(harness)
+Direct `eval` is allowed but reported.
+Indirect `eval` is allowed but reported.
+`new Function` is allowed but reported.
+`setTimeout` is allowed but reported.

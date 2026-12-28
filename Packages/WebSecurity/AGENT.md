@@ -166,8 +166,10 @@ A file whose helper lies outside them counts as a lower bound, as if the helper 
 "wpt sanitizer-api" runs every page of `sanitizer-api/` the same way (`WPTSanitizerPageTests`, #3198), JavaScriptCore's `Sanitizer` class configured by this package's `SanitizerConfig` (`PageSanitizing`, through ScriptEngineInterface's `HTMLSanitizing`).
 `setHTML()` and `parseHTML()` parse with this package's configuration as the HTML parser asks it (`ParserSanitizerConfiguration`, from `SanitizerConfig.forParsing`).
 Their `fetch()` is answered from the checkout with wptserve's substitutions (WPTTestharness's `CheckoutFetcher`), so the tree-construction pages read their `.sub.dat` cases; the test target's header rules forbid nothing, since it cannot depend on Fetch.
-`WPTCSPPageTests` runs the `content-security-policy` pages that need only the bindings the same way: `nonce-hiding/nonces.html`, whose nonces the bindings hide when its `.headers` file delivers a policy (`PagePolicyDelivery`, through ScriptEngineInterface's `ContentSecurityPolicyDelivery`).
-The pages that check what a policy blocks do not run yet: the page enforces no Content Security Policy on its own scripts.
+`WPTCSPPageTests` runs the pages of `content-security-policy/nonce-hiding/`, `script-src/`, and `script-src-attr-elem/` the same way, less the ported ones: their nonces hidden when the `.headers` file delivers a policy (`PagePolicyDelivery`, through ScriptEngineInterface's `ContentSecurityPolicyDelivery`), and each `script` element checked against the page's policies before it runs (`PageScriptChecks`, through WPTTestharness's `ScriptPolicyChecking`), its violations fired at the document.
+A script's nonce is read from its `nonce` attribute, so a nonce the bindings hid is not seen (#3686).
+A page with a `.sub.headers` file does not run until its substitutions are applied (#3684).
+Event handler attributes (#2546), `javascript:` URLs, `eval()` (#2545), and workers are not checked, so their subtests fail; `unsafe-hashes/`, `unsafe-eval/`, and `wasm-unsafe-eval/` do not run yet.
 
 ## Decisions
 

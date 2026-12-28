@@ -1,0 +1,2 @@
+(harness)
+`strict-dynamic` does not drop allowed source expressions in `img-src`.

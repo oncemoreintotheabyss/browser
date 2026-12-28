@@ -1,0 +1,4 @@
+(harness)
+Test that securitypolicyviolation event is fired
+eval() should not run without 'unsafe-eval' script-src directive.
+eval() should throw without 'unsafe-eval' keyword source in script-src directive.

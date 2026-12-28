@@ -1,0 +1,6 @@
+Direct `eval` of a string is blocked by Trusted Types despite `trusted-types-eval`.
+Indirect `eval` of a string is blocked by Trusted Types despite `trusted-types-eval`.
+`eval` of a TrustedScript is allowed with `trusted-types-eval`.
+`new Function` with a string is blocked by Trusted Types despite `trusted-types-eval`.
+`setTimeout` with a TrustedScript is allowed with `trusted-types-eval`.
+`setTimeout` with a string is blocked by Trusted Types despite `trusted-types-eval`.

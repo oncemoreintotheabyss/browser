@@ -1,0 +1,2 @@
+Parser-inserted classic script blocked by `strict-dynamic` fires an error event.
+Parser-inserted module script blocked by `strict-dynamic` fires an error event.

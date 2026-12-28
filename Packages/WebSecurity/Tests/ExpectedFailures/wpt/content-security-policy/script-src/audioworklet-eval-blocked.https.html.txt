@@ -1,0 +1,1 @@
+eval() in an AudioWorklet should be blocked by CSP

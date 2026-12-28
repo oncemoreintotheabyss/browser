@@ -9,9 +9,15 @@ final class PageCookies: CookieStoreAccess {
   private var answers: [@MainActor () -> Void] = []
   private var waiting: CheckedContinuation<Void, Never>?
 
-  init(cookies: any CookieStoreAccess) {
+  /// The clock the run's waits are timed on, when a test gives one; else the real one.
+  private let wallClock: (any PageWallClock)?
+
+  init(cookies: any CookieStoreAccess, wallClock: (any PageWallClock)? = nil) {
     self.cookies = cookies
+    self.wallClock = wallClock
   }
+
+  private var now: ContinuousClock.Instant { wallClock?.now ?? .now }
 
   /// Whether a call is waiting for its answer, or an answer for its task.
   var isBusy: Bool { pending > 0 || !answers.isEmpty }
@@ -49,9 +55,9 @@ final class PageCookies: CookieStoreAccess {
   /// Hands the oldest answer to the realm, waiting for one first when none has come.
   func deliverNext() async {
     if answers.isEmpty, pending > 0 {
-      let start = ContinuousClock.now
+      let start = now
       await withCheckedContinuation { waiting = $0 }
-      onWaited?(ContinuousClock.now - start)
+      onWaited?(now - start)
     }
     guard !answers.isEmpty else { return }
     answers.removeFirst()()

@@ -29,6 +29,15 @@ final class PageRun {
     runHarnessScript(PageClock.skip(to: milliseconds))
   }
 
+  /// Has the page read `wallClock` in place of the real wall clock, from now on.
+  func follow(_ wallClock: any PageWallClock) {
+    runHarnessScript(PageClock.setWallClock(to: wallClock.millisecondsSince1970))
+    wallClock.onMove = { [weak self, weak wallClock] in
+      guard let self, let wallClock else { return }
+      runHarnessScript(PageClock.setWallClock(to: wallClock.millisecondsSince1970))
+    }
+  }
+
   private func runHarnessScript(_ text: String) {
     do throws(ScriptError) {
       try realm?.runClassicScript(ScriptSource(text: text, url: url))

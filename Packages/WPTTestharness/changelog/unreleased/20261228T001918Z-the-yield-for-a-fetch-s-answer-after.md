@@ -1,0 +1,1 @@
+- The yield for a fetch's answer after a timer fires counts as a wait for the network, and tests check the page's clock on a wall clock they move, so it no longer flakes under load.

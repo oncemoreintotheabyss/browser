@@ -101,4 +101,17 @@ import Testing
     #expect(!fetches.isBusy)
     #expect(pieces.isEmpty)
   }
+
+  @Test func theTimeAYieldToAnswersTakesIsAWaitForTheNetwork() async {
+    let clock = ManualWallClock()
+    let fetches = PageFetches(fetcher: ClockedFetcher(clock: clock), wallClock: clock)
+    var waited: [Duration] = []
+    fetches.onWaited = { waited.append($0) }
+    fetches.fetch(request) { _ in }
+
+    await fetches.yieldToAnswers()
+
+    #expect(waited == [.milliseconds(1500)])
+    #expect(fetches.hasAnswer)
+  }
 }

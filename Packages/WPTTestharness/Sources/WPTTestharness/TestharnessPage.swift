@@ -37,11 +37,22 @@ public struct TestharnessPage: Sendable {
   /// timeout for a long test, so the harness times out first.
   public static let timeLimit = 300_000
 
+  /// The wall clock a test gives the page's run in place of the real one; nil for the real one.
+  let wallClock: (any PageWallClock)?
+
   public init(path: String, root: URL, resources: URL? = nil, origin: String = Self.origin) {
+    self.init(path: path, root: root, resources: resources, origin: origin, wallClock: nil)
+  }
+
+  init(
+    path: String, root: URL, resources: URL? = nil, origin: String = Self.origin,
+    wallClock: (any PageWallClock)?
+  ) {
     self.path = path
     self.root = root
     self.resources = resources
     self.origin = origin
+    self.wallClock = wallClock
   }
 
   /// The page's URL, as a browser running the suite would have it. A script test's page is
@@ -154,8 +165,8 @@ public struct TestharnessPage: Sendable {
     let html = try html()
     let scripts = try PageScriptFiles(page: self).sources(for: html)
     let timers = VirtualTimers()
-    let fetches = PageFetches(fetcher: fetcher)
-    let cookies = cookieStore.map(PageCookies.init)
+    let fetches = PageFetches(fetcher: fetcher, wallClock: wallClock)
+    let cookies = cookieStore.map { PageCookies(cookies: $0, wallClock: wallClock) }
     let policy = PageScriptPolicy(checking: scriptPolicy)
     let frames = PageFrames(page: self, timers: timers, fetches: fetches, policy: policy)
     let scriptElements = PageScriptElements(
@@ -169,6 +180,7 @@ public struct TestharnessPage: Sendable {
       baseURLs: baseURLs, trustedTypes: trustedTypes, policyDelivery: policyDelivery,
       sanitizing: sanitizing, webSockets: webSockets, windowGeometry: windowGeometry)
     let run = PageRun(url: url, engine: engine, host: host)
+    if let wallClock { run.follow(wallClock) }
     let offset = PageClockOffset()
     // Weak: the run keeps the host, which keeps the timers and the fetches, which keep the
     // offset, and a cycle would keep the realm and its JavaScript heap after the run (#2878).
@@ -203,7 +215,7 @@ public struct TestharnessPage: Sendable {
       await fetches.deliverNext()
     } else if timers.fireDue() {
       // Lets an answer that has come reach the page's fetches before the next task.
-      if fetches.isBusy { await Task.yield() }
+      if fetches.isBusy { await fetches.yieldToAnswers() }
     } else if fetches.isBusy {
       let deadline = timers.deadlineWhileWaiting()
       let answered = await fetches.deliverNext(until: deadline)

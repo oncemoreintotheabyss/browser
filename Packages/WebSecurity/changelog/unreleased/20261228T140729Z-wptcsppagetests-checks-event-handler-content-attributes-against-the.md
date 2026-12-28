@@ -1,0 +1,1 @@
+- WPTCSPPageTests checks event handler content attributes against the page's policies and runs unsafe-hashes/.

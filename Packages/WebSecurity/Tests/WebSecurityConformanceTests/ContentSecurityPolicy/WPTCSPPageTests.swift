@@ -8,11 +8,12 @@ import WPTTestharness
 /// The `content-security-policy` files that run whole as a browser would: through
 /// `WPTTestharness`, in JavaScriptCore, judged by upstream's `testharness.js`, as
 /// `WPTTrustedTypesPageTests` runs `trusted-types/`, each `script` element checked against the
-/// page's policies (`PageScriptChecks`) and its nonces hidden when a header delivered one
+/// page's policies (`PageScriptChecks`), as is each event handler content attribute
+/// (`PageHandlerChecks`), and its nonces hidden when a header delivered one
 /// (`PagePolicyDelivery`).
 ///
-/// The directories listed are those whose pages check what a policy does to scripts and
-/// nonces, less the files `PortedFiles` reports. A page's header policies are those of the
+/// The directories listed are those whose pages check what a policy does to scripts,
+/// event handlers, and nonces, less the files `PortedFiles` reports. A page's header policies are those of the
 /// headers served with it, a `.sub.headers` file's with wptserve's substitutions applied
 /// (`TestharnessPage.servedHeaders`). A page in another encoding than UTF-8 is left out.
 @Suite struct WPTCSPPageTests {
@@ -20,6 +21,7 @@ import WPTTestharness
     "content-security-policy/nonce-hiding",
     "content-security-policy/script-src",
     "content-security-policy/script-src-attr-elem",
+    "content-security-policy/unsafe-hashes",
   ]
 
   /// Every test file in the directories that runs here, one argument each.
@@ -63,6 +65,7 @@ import WPTTestharness
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
       computedStyle: NoPageComputedStyle(), urls: PageURLs(),
       policyDelivery: PagePolicyDelivery(servedHeaders: headers),
+      eventHandlerAttributes: PageHandlerChecks(servedHeaders: headers),
       scriptPolicy: PageScriptChecks(servedHeaders: headers))
     let file = WPTTestFile(
       path: path, suiteFolder: suiteFolder, fetchedFolders: WPTNotRunYetTests.fetchedFolders)

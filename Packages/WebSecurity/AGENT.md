@@ -166,10 +166,11 @@ A file whose helper lies outside them counts as a lower bound, as if the helper 
 "wpt sanitizer-api" runs every page of `sanitizer-api/` the same way (`WPTSanitizerPageTests`, #3198), JavaScriptCore's `Sanitizer` class configured by this package's `SanitizerConfig` (`PageSanitizing`, through ScriptEngineInterface's `HTMLSanitizing`).
 `setHTML()` and `parseHTML()` parse with this package's configuration as the HTML parser asks it (`ParserSanitizerConfiguration`, from `SanitizerConfig.forParsing`).
 Their `fetch()` is answered from the checkout with wptserve's substitutions (WPTTestharness's `CheckoutFetcher`), so the tree-construction pages read their `.sub.dat` cases; the test target's header rules forbid nothing, since it cannot depend on Fetch.
-`WPTCSPPageTests` runs the pages of `content-security-policy/nonce-hiding/`, `script-src/`, and `script-src-attr-elem/` the same way, less the ported ones: their nonces hidden when a served header delivers a policy (`PagePolicyDelivery`, through ScriptEngineInterface's `ContentSecurityPolicyDelivery`), and each `script` element checked against the page's policies before it runs (`PageScriptChecks`, through WPTTestharness's `ScriptPolicyChecking`), its violations fired at the document.
+`WPTCSPPageTests` runs the pages of `content-security-policy/nonce-hiding/`, `script-src/`, `script-src-attr-elem/`, and `unsafe-hashes/` the same way, less the ported ones: their nonces hidden when a served header delivers a policy (`PagePolicyDelivery`, through ScriptEngineInterface's `ContentSecurityPolicyDelivery`), and each `script` element checked against the page's policies before it runs (`PageScriptChecks`, through WPTTestharness's `ScriptPolicyChecking`), its violations fired at the document.
+Each event handler content attribute is checked as its text is set (`PageHandlerChecks`, through ScriptEngineInterface's `EventHandlerAttributeChecking`, #3688).
 A script's nonce is the cryptographic nonce WPTTestharness hands each check (#3739), the engine's slot where nonce hiding emptied the attribute.
 A page in another encoding than UTF-8 does not run until WPTTestharness decodes it by its served charset (#3704).
-Event handler attributes (#2546), `javascript:` URLs, `eval()` (#2545), and workers are not checked, so their subtests fail; `unsafe-hashes/`, `unsafe-eval/`, and `wasm-unsafe-eval/` do not run yet.
+`javascript:` URLs, `eval()` (#2545), and workers are not checked, so their subtests fail, `unsafe-hashes/`'s `javascript:` URL pages among them; `unsafe-eval/` and `wasm-unsafe-eval/` do not run yet.
 
 ## Decisions
 

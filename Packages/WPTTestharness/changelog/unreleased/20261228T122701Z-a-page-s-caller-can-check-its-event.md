@@ -1,0 +1,1 @@
+- A page's caller can check its event handler content attributes against its Content Security Policy.

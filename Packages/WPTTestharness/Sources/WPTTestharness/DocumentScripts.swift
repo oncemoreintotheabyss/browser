@@ -32,9 +32,14 @@ struct DocumentScripts: ScriptElementHandling {
   /// the inline ones.
   var policy = PageScriptPolicy(checking: nil)
 
+  /// Runs `script` unless the page's policy blocks it; a blocked external script's result is
+  /// null, so its `error` fires, as "execute the script element" does.
   mutating func runScript(_ script: NodeID, startLine: Int?, in tree: inout DocumentTree) {
     prepare(tree.dom.nodeDocument(of: script), in: &tree)
-    guard policy.allowsParserScript(script, in: tree.dom, reportingTo: host) else { return }
+    guard policy.allowsParserScript(script, in: tree.dom, reportingTo: host) else {
+      host?.scriptElementEvents?.fireError(at: script)
+      return
+    }
     runner.runScript(script, startLine: startLine, in: &tree)
   }
 

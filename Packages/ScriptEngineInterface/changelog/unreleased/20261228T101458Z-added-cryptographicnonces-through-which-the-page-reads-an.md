@@ -1,0 +1,1 @@
+- Added CryptographicNonces, through which the page reads an element's hidden nonce.

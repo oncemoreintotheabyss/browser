@@ -22,6 +22,7 @@ JSBytecode (J3) is the consumer.
 JSParser consumes JSLexer (J1), JSRegExp (J7) for the early errors of regular expression literals, and Infra for the scalar value string check (ECMA-262's IsStringWellFormedUnicode).
 
 - `JSParser(source:sourceType:).parse()` returns a `JSSyntaxTree` or throws a `JSSyntaxError` for the first error.
+  `JSParser(codeUnits:sourceType:)` parses source given as UTF-16 code units, which may hold lone surrogates (the source of `eval`); its offsets count the bytes of its generalized UTF-8, three for a lone surrogate as for U+FFFD in UTF-8.
   With `evalOptions` (`JSEvalOptions`) the source is direct eval code: strict if its caller is, and with `new.target`, `super.x`, and `super()` allowed and `arguments` forbidden as the caller's function allows.
   Its `privateNames` are the private names of the classes around the eval, which its code may use; the analysis resolves such a use to no binding, so the compiler resolves it against the caller.
 - `JSSyntaxTree` is flat.
@@ -32,8 +33,8 @@ JSParser consumes JSLexer (J1), JSRegExp (J7) for the early errors of regular ex
 - `JSNodeKind` is an enum with one case per node type.
   Its payloads are only identifiers, lists, small enums, flags, and numbers: no references.
 - Identifier names are interned: `identifier(name:)` and `privateName(name:)` carry a `JSNameID` into `names`, and equal names have equal identifiers.
-  `names` also holds BigInt digits and regular expression text, which are not interned.
-- String and template values are `JSStringID`s into `strings`, as UTF-16 code units (they may hold lone surrogates).
+  `names` also holds BigInt digits and regular expression flags, which are not interned.
+- String and template values and regular expression patterns are `JSStringID`s into `strings`, as UTF-16 code units (they may hold lone surrogates).
 - Functions of every kind share `JSFunction` (name, parameters, body, `JSFunctionFlags`); classes share `JSClass`.
 - `JSSyntaxTree.decorators(of:)` is the list of decorator expressions (an `identifier`, a `memberExpression`, a `callExpression`, or a `parenthesizedExpression`) of a class or class element node, empty for most.
   A class's decorators are resolved in the scope around it, an element's in the class's scope.

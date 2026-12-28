@@ -26,14 +26,13 @@ import Testing
 
   /// Source text cut off anywhere gives a tree or a syntax error: the parser never traps and never
   /// loops.
+  /// The source is cut by code units, so a cut through a surrogate pair leaves a lone surrogate.
   @Test(arguments: Self.fixtures)
   func everyPrefixParsesOrIsRejected(fixture: Fixture) throws {
-    let scalars = Array(try fixture.source().unicodeScalars)
-    for length in 0...scalars.count {
-      var prefix = String.UnicodeScalarView()
-      prefix.append(contentsOf: scalars[..<length])
-      _ = try? JSParser(source: String(prefix), sourceType: .script).parse()
-      _ = try? JSParser(source: String(prefix), sourceType: .module).parse()
+    let codeUnits = try fixture.codeUnits()
+    for length in 0...codeUnits.count {
+      _ = try? JSParser(codeUnits: codeUnits[..<length], sourceType: .script).parse()
+      _ = try? JSParser(codeUnits: codeUnits[..<length], sourceType: .module).parse()
     }
   }
 

@@ -76,9 +76,26 @@ public struct JSParser {
   /// Creates a parser for `source`, which is direct eval code if
   /// `evalOptions` is given.
   public init(source: String, sourceType: JSSourceType, evalOptions: JSEvalOptions? = nil) {
-    self.sourceType = sourceType
+    self.init(
+      lexer: JSLexer(source: source, sourceType: sourceType), evalOptions: evalOptions)
+  }
+
+  /// Creates a parser for source given as UTF-16 code units, which may hold lone surrogates: the
+  /// source of `eval` and of a function made at run time. Offsets count the bytes of its
+  /// generalized UTF-8, in which a lone surrogate takes three bytes, as U+FFFD does in UTF-8.
+  public init(
+    codeUnits: some Collection<UInt16>,
+    sourceType: JSSourceType,
+    evalOptions: JSEvalOptions? = nil
+  ) {
+    self.init(
+      lexer: JSLexer(codeUnits: codeUnits, sourceType: sourceType), evalOptions: evalOptions)
+  }
+
+  private init(lexer: JSLexer, evalOptions: JSEvalOptions?) {
+    self.sourceType = lexer.sourceType
     self.evalOptions = evalOptions
-    lexer = JSLexer(source: source, sourceType: sourceType)
+    self.lexer = lexer
     lexerBeforeToken = lexer
     var tree = JSSyntaxTree()
     var nameIDs: [String: JSNameID] = [:]

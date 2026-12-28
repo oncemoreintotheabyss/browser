@@ -47,7 +47,7 @@ extension FunctionCompiler {
     case .regularExpressionLiteral(let pattern, let flags):
       emit(
         .newRegularExpression(
-          destination, constant(.string(Array(tree.name(pattern).utf16))),
+          destination, constant(.string(tree.string(pattern))),
           constant(.string(Array(tree.name(flags).utf16)))))
     case .metaProperty, .importExpression: try compileMetaOrImport(node, into: destination)
     case .yieldExpression(let argument, let isDelegate):

@@ -1,0 +1,15 @@
+program [0..<35] sourceType=script isStrict=false
+  body:
+    expressionStatement [0..<6] isDirective=false
+      expression: regularExpressionLiteral [0..<5] pattern="\uD800" flags=
+    expressionStatement [7..<16] isDirective=false
+      expression: regularExpressionLiteral [7..<15] pattern="a\uDC00+" flags=u
+    expressionStatement [17..<23] isDirective=false
+      expression: stringLiteral [17..<22] value="\uDBFF"
+    expressionStatement [24..<34] isDirective=false
+      expression: templateLiteral [24..<33]
+        quasis:
+          templateElement [24..<30] cooked="\uDFFF" raw="\uDFFF" isTail=false
+          templateElement [31..<33] cooked="" raw="" isTail=true
+        expressions:
+          numberLiteral [30..<31] value=0.0

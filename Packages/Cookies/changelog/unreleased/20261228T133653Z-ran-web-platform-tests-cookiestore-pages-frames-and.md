@@ -1,0 +1,1 @@
+- Ran web-platform-tests' cookiestore pages, frames and popups included.

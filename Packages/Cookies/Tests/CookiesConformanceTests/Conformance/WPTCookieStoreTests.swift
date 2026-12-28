@@ -18,14 +18,13 @@ import WebURL
 @Suite struct WPTCookieStoreTests {
   static let directory = "cookiestore"
 
-  /// The test files that run in a window: `.window.js` files and `.any.js` files whose
-  /// globals include the window.
+  /// The test files that run in a window: the pages, `.window.js` files, and `.any.js` files
+  /// whose globals include the window.
   static func filesRun() throws -> [String] {
     try WPTTestDirectory(
       path: directory, suiteFolder: Suite.url("wpt"),
       fetchedFolders: WPTNotRunYetTests.fetchedFolders
     ).testFiles()
-      .filter { $0.path.hasSuffix(".js") }
       .filter { try $0.globals().contains("window") }
       .map(\.path)
   }
@@ -49,7 +48,8 @@ import WebURL
       engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
       computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
       forms: PageForms(), encodings: PageEncodings(),
-      cookieStore: PageCookieStore(scripts), fetcher: CookieHelperServer(store: store))
+      cookieStore: PageCookieStore(scripts),
+      fetcher: CookieHelperServer(store: store, files: CheckoutFetcher(page: page)))
     try Self.check(results, path: path)
   }
 
@@ -67,8 +67,17 @@ import WebURL
       name: "wpt cookiestore", area: .networking, suite: "wpt", path: path, spec: "cookiestore",
       standing: CaseStanding(webPlatformTestPath: path))
     try ConformanceRunner.Ratchet(row: row, folders: Ratchet.folders).check(matched + harness)
+    guard try !runsChildWindowTests(path) else { return }
     for name in unknownNames {
       Issue.record("\(path): no upstream subtest is named \(name)")
     }
+  }
+
+  /// Whether the page also reports a child window's subtests (`fetch_tests_from_window`),
+  /// which upstream's count leaves out (#3752), so names it lacks are the child's.
+  private static func runsChildWindowTests(_ path: String) throws -> Bool {
+    let source = try String(
+      contentsOf: Suite.url("wpt").appending(path: path), encoding: .utf8)
+    return source.contains("fetch_tests_from_window")
   }
 }

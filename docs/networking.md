@@ -31,7 +31,7 @@ These suites run:
 - WPT File API and Streams: the `FileAPI/` `Blob` and `File` files and the `streams/` readable, writable, byte-stream, transform-stream, queuing-strategy, and piping files that need no workers or popups, the same way, through the bindings' `Blob`, `File`, `ReadableStream`, `WritableStream`, and `TransformStream`; `blob:` URLs come from the bindings' blob URL store, and Fetch reads the blob a request carries.
 - WPT EventSource: the `eventsource/` window files, through the bindings' `EventSource`, except one whose stream never ends.
 - The http-state cookie parser corpus.
-- WPT `cookiestore/` files that run in a window, in JavaScriptCore over `Cookies`; change events, service workers, `document.cookie`, and frames are not there yet.
+- WPT `cookiestore/` files that run in a window, pages included, in JavaScriptCore over `Cookies`; change events, service workers, `document.cookie`, and a frame's own creation URL and origin are not there yet (a frame shares its page's `cookieStore`).
 - HTTP caching tests (browser).
 
 How many pass is on the conformance site's [networking page](https://oncemoreintotheabyss.github.io/spec/networking/) and, for URLs, its [URL page](https://oncemoreintotheabyss.github.io/spec/url/).

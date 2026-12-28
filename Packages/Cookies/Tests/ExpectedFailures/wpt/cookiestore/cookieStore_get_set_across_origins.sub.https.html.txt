@@ -1,0 +1,4 @@
+(harness)
+__Host- cookies set via cookieStore.set() in same-site domains don't overwrite each other
+cookieStore.get() in cross-origin frame sees cookieStore.set()
+cookieStore.set() in cross-origin does not overwrite the __Host- cookie

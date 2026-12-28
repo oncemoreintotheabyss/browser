@@ -16,10 +16,15 @@ final class PageFetches: ResourceFetching {
   private var waiting: CheckedContinuation<Void, Never>?
   /// How many times the run has waited for an answer, so a deadline ends only its own wait.
   private var waits = 0
+  /// The clock the run's waits are timed on, when a test gives one; else the real one.
+  private let wallClock: (any PageWallClock)?
 
-  init(fetcher: any ResourceFetching) {
+  init(fetcher: any ResourceFetching, wallClock: (any PageWallClock)? = nil) {
     self.fetcher = fetcher
+    self.wallClock = wallClock
   }
+
+  private var now: ContinuousClock.Instant { wallClock?.now ?? .now }
 
   /// Whether a fetch or a body read is waiting for its answer, or an answer for its task.
   var isBusy: Bool { pending > 0 || !answers.isEmpty }
@@ -96,16 +101,24 @@ final class PageFetches: ResourceFetching {
   @discardableResult
   func deliverNext(until deadline: ContinuousClock.Instant? = nil) async -> Bool {
     if answers.isEmpty, pending > 0 {
-      let start = ContinuousClock.now
+      let start = now
       waits += 1
       let sleeper = deadline.map { sleep(until: $0, wait: waits) }
       await withCheckedContinuation { waiting = $0 }
       sleeper?.cancel()
-      onWaited?(ContinuousClock.now - start)
+      onWaited?(now - start)
     }
     guard !answers.isEmpty else { return false }
     answers.removeFirst().deliver()
     return true
+  }
+
+  /// Lets an answer that has come reach the page's fetches, without running it: a wait for the
+  /// network, however short, so the time it takes is told as one.
+  func yieldToAnswers() async {
+    let start = now
+    await Task.yield()
+    onWaited?(now - start)
   }
 
   /// Ends wait number `wait` at `deadline`, unless an answer ended it first.

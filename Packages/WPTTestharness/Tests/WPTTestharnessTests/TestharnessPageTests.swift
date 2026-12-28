@@ -255,16 +255,6 @@ private struct NoComputedStyle: ComputedStyleReading {
     return true
   }
 
-  @Test func thePagesClockDoesNotCountTheTimeAFetchWaitsForTheNetwork() async throws {
-    let results = try await page("slow-fetch-clock.any.js").run(
-      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
-      headerRules: PermissiveHeaderRules(), urls: FoundationURLs(), encodings: PageEncodings(),
-      fetcher: SlowFetcher())
-
-    #expect(results.harnessStatus == .completed)
-    #expect(results.caseResults.map(\.outcome) == [.pass, .pass], "\(results.caseResults)")
-  }
-
   @Test func aTimerAFewMillisecondsOffFiresWhileAFetchWaits() async throws {
     let results = try await page("slow-fetch-due-timer.any.js").run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),

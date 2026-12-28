@@ -1,8 +1,7 @@
 import ScriptEngineInterface
 
 /// A fetcher that answers each request as `PathEchoFetcher` does, but only after one and a
-/// half seconds of real time, as a slow network would: longer than a page's script can take
-/// under load, so a page's clock that counted the wait could not pass for one that did not.
+/// half seconds of real time, as a slow network would.
 @MainActor
 final class SlowFetcher: ResourceFetching {
   private let echo = PathEchoFetcher()

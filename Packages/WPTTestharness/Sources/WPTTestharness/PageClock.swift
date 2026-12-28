@@ -5,12 +5,13 @@
 enum PageClock {
   /// Run before the page's scripts: wraps `Date.now()`, and the `Date` constructor called with
   /// no arguments or as a function, keeping its prototype, statics, `name`, and `length`; and
-  /// leaves a setter for the skipped time under a registered symbol no page uses.
+  /// leaves setters for the skipped time and for a test's wall clock under registered symbols
+  /// no page uses.
   static let install = """
     (() => {
       "use strict";
       const WallClockDate = Date;
-      const wallClockNow = Date.now;
+      let wallClockNow = Date.now;
       let skipped = 0;
       const now = { now() { return wallClockNow() + skipped; } }.now;
       const PageDate = function Date(...values) {
@@ -34,11 +35,20 @@ enum PageClock {
       Object.defineProperty(globalThis, Symbol.for("WPTTestharness skipped time"), {
         value: milliseconds => { skipped = milliseconds; }
       });
+      Object.defineProperty(globalThis, Symbol.for("WPTTestharness wall clock"), {
+        value: milliseconds => { wallClockNow = () => milliseconds; }
+      });
     })();
     """
 
   /// Tells the page the timers have skipped `milliseconds` since it started.
   static func skip(to milliseconds: Int) -> String {
     "globalThis[Symbol.for(\"WPTTestharness skipped time\")](\(milliseconds));"
+  }
+
+  /// Sets the wall clock the page reads to `milliseconds` since 1970, where it stays until set
+  /// again: for a run given a `PageWallClock`.
+  static func setWallClock(to milliseconds: Int) -> String {
+    "globalThis[Symbol.for(\"WPTTestharness wall clock\")](\(milliseconds));"
   }
 }

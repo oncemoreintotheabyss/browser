@@ -1,0 +1,1 @@
+- Parse scroll-snap-type, scroll-snap-align, scroll-snap-stop, scroll-margin, scroll-padding, and their longhands, so their declarations are kept; StyleOutput does not carry them yet.

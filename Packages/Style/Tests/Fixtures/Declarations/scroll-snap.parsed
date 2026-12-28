@@ -1,0 +1,72 @@
+scroll-margin: 10px
+  scroll-margin-top: 10px
+  scroll-margin-right: 10px
+  scroll-margin-bottom: 10px
+  scroll-margin-left: 10px
+scroll-margin: 1px 2px 3px
+  scroll-margin-top: 1px
+  scroll-margin-right: 2px
+  scroll-margin-bottom: 3px
+  scroll-margin-left: 2px
+scroll-margin: 10%
+  invalid
+scroll-margin: auto
+  invalid
+scroll-margin-top: -5px
+  scroll-margin-top: -5px
+scroll-margin-inline-start: 1em
+  scroll-margin-inline-start: 1em
+scroll-margin-block: 1px 2px
+  scroll-margin-block-start: 1px
+  scroll-margin-block-end: 2px
+scroll-margin-inline: 3px
+  scroll-margin-inline-start: 3px
+  scroll-margin-inline-end: 3px
+scroll-margin-block: 1px 2px 3px
+  invalid
+scroll-padding: auto 10%
+  scroll-padding-top: auto
+  scroll-padding-right: 10%
+  scroll-padding-bottom: auto
+  scroll-padding-left: 10%
+scroll-padding: 1px 2px 3px 4px
+  scroll-padding-top: 1px
+  scroll-padding-right: 2px
+  scroll-padding-bottom: 3px
+  scroll-padding-left: 4px
+scroll-padding: -1px
+  invalid
+scroll-padding-left: auto
+  scroll-padding-left: auto
+scroll-padding-block-end: 20%
+  scroll-padding-block-end: 20%
+scroll-padding-inline: auto 5px
+  scroll-padding-inline-start: auto
+  scroll-padding-inline-end: 5px
+scroll-padding-block: 0
+  scroll-padding-block-start: 0px
+  scroll-padding-block-end: 0px
+scroll-snap-type: none
+  scroll-snap-type: none
+scroll-snap-type: X
+  scroll-snap-type: [x]
+scroll-snap-type: both mandatory
+  scroll-snap-type: [both, mandatory]
+scroll-snap-type: inline proximity
+  scroll-snap-type: [inline, proximity]
+scroll-snap-type: mandatory
+  invalid
+scroll-snap-type: none mandatory
+  invalid
+scroll-snap-align: start
+  scroll-snap-align: [start]
+scroll-snap-align: end center
+  scroll-snap-align: [end, center]
+scroll-snap-align: none none none
+  invalid
+scroll-snap-align: left
+  invalid
+scroll-snap-stop: always
+  scroll-snap-stop: always
+scroll-snap-stop: never
+  invalid

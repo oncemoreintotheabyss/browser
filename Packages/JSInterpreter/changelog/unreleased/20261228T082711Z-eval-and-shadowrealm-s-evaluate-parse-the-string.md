@@ -1,0 +1,1 @@
+- eval and ShadowRealm's evaluate parse the string's code units, so a lone surrogate in a literal stays one rather than turning into U+FFFD.

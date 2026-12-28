@@ -29,6 +29,7 @@ enum ValueDescription {
     case .contain(let containment): self.containment(containment)
     case .content(let content): self.content(content)
     case .counterChanges(let changes): counterChanges(changes)
+    case .customIdent(let name): "ident \(name)"
     case .display(let display): display.keyword ?? "\(display)"
     case .easingFunctions(let functions): "easing \(functions)"
     case .fontFamily(let families): families.map(family).joined(separator: ", ")
@@ -46,6 +47,7 @@ enum ValueDescription {
     case .length(let length): self.length(length)
     case .lengthPair(let horizontal, let vertical):
       self.length(horizontal) + " " + self.length(vertical)
+    case .list(let items): "[" + items.map(specified).joined(separator: ", ") + "]"
     case .listStyleType(let type): listStyleType(type)
     case .matched(let values):
       "matched " + values.map { CSSSerialization.componentValues([$0]) }.joined(separator: " ")

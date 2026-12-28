@@ -1,0 +1,1 @@
+- Fixed a child window's host to keep the page's event handler attribute checks.

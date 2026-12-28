@@ -203,7 +203,7 @@ final class ChildWindows {
       styleDeclarations: host.styleDeclarations,
       frames: host.frames, scripts: host.scripts, images: host.images, baseURLs: host.baseURLs,
       trustedTypes: host.trustedTypes, policyDelivery: host.policyDelivery,
-      sanitizing: host.sanitizing,
+      eventHandlerAttributes: host.eventHandlerAttributes, sanitizing: host.sanitizing,
       windowGeometry: host.windowGeometry)
   }
 }

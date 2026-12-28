@@ -1,0 +1,1 @@
+- The Function constructors parse their arguments' code units, so a lone surrogate stays one in the function's literals and source text.

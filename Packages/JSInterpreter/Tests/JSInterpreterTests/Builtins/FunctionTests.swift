@@ -75,4 +75,16 @@ import Testing
   func sourceText(_ source: String, _ expected: String) {
     #expect(evaluate(source) == expected)
   }
+
+  /// A function made from strings parses their code points
+  /// (StringToCodePoints), so a lone surrogate stays one, in its literals
+  /// and in its [[SourceText]].
+  @Test(arguments: [
+    "Function(\"return '\" + String.fromCharCode(0xD800) + \"'\")().charCodeAt(0)",
+    "Function('a = \"' + String.fromCharCode(0xD800) + '\"', 'return a')().charCodeAt(0)",
+    "String(Function(\"'\" + String.fromCharCode(0xD800) + \"'\")).charCodeAt(25)",
+  ])
+  func loneSurrogates(_ source: String) {
+    #expect(evaluate(source) == "55296")
+  }
 }

@@ -77,6 +77,7 @@ Those sinks are `innerHTML`, `outerHTML`, `insertAdjacentHTML()`, `createContext
 Each violation is a `securitypolicyviolation` event at the document, a `SecurityPolicyViolationEvent`, fired in a task.
 Without the seam, every policy name is allowed and no sink requires a trusted type.
 The bindings are their host's `SecurityPolicyViolationReporting` (#3676), so the violations the page finds outside them, such as preparing its `script` elements, are fired the same way.
+They are its `ScriptElementEvents` too (#3707): the page fires `error` through them, in a task, at a `script` element the parser inserted whose fetch failed or was blocked.
 `Sanitizer` when the host has `HTMLSanitizing` (#2676): each one keeps the page's `ScriptSanitizer`, which runs the configuration's algorithms; the bindings convert the `SanitizerConfig` dictionaries and unions and put `get()`'s members in Web IDL's order.
 `Element.setHTML()` and `Document.parseHTML()` when the host has `HTMLSanitizing`, and `setHTMLUnsafe()` and `Document.parseHTMLUnsafe()` always (#2677): `Sanitizer.js` gets the sanitizer configuration from the options, `HTMLParsingMethods.js` defines the methods, and the HTML parser sanitizes with the `HTMLSanitizerConfiguration` the host's `parserConfiguration(_:safe:)` gives.
 `setHTML()` on a script element does nothing.

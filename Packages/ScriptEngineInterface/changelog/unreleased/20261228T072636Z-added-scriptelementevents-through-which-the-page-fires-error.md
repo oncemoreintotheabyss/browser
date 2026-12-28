@@ -1,0 +1,1 @@
+- Added ScriptElementEvents, through which the page fires error at a script element the parser inserted.

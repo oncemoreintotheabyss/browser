@@ -111,6 +111,11 @@ public final class DocumentHost {
   /// those bindings hold the host.
   public weak var violationReporting: (any SecurityPolicyViolationReporting)?
 
+  /// Fires the events of the `script` elements the parser inserted, which the page runs. The
+  /// engine whose bindings reach the page through this host sets it; it is held weakly, as
+  /// those bindings hold the host.
+  public weak var scriptElementEvents: (any ScriptElementEvents)?
+
   /// Configures HTML sanitizers. Without it, the realm has no `Sanitizer` class.
   public let sanitizing: (any HTMLSanitizing)?
 

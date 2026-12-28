@@ -98,7 +98,7 @@ extension DOMBindings {
     return isScript ? [root] + below : below
   }
 
-  private func fireScriptEvent(at element: NodeID, loaded: Bool) {
+  func fireScriptEvent(at element: NodeID, loaded: Bool) {
     // The page fires it from outside any script, so the listeners, and the microtasks after
     // them, run with this window as the entry one.
     _ = asEntry {

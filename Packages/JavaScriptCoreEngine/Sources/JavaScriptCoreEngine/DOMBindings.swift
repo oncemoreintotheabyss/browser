@@ -209,9 +209,12 @@ final class DOMBindings {
   }
 
   /// Defines the native functions, runs the binding scripts, and becomes the host's
-  /// `violationReporting`.
+  /// `violationReporting` and `scriptElementEvents`.
   func install() {
-    defer { host.violationReporting = self }
+    defer {
+      host.violationReporting = self
+      host.scriptElementEvents = self
+    }
     installTreeFunctions()
     installNodeComparisonFunctions()
     installRangeFunctions()

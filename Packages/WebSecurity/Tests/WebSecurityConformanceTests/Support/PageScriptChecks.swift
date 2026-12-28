@@ -16,9 +16,9 @@ import WebURL
 final class PageScriptChecks: ScriptPolicyChecking {
   private let policies: PagePolicies
 
-  /// The policies of the page's `.headers` file, beside the page, when it has one.
-  init(headersFile: URL) {
-    policies = PagePolicies(headersFile: headersFile)
+  /// The policies of the headers the server sends with the page.
+  init(servedHeaders: [HeaderEntry]) {
+    policies = PagePolicies(servedHeaders: servedHeaders)
   }
 
   func inlineScript(

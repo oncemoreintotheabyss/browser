@@ -1,26 +1,22 @@
 import DOM
 import Foundation
+import ScriptEngineInterface
 import WebSecurity
 import WebURL
 
 /// A page's Content Security Policies, as a page run through `WPTTestharness` has them: those
-/// its `.headers` file gives its response, and those its
-/// `<meta http-equiv="Content-Security-Policy">` elements deliver, read each time a check asks.
+/// the headers served with it give its response (its `.headers` or `.sub.headers` file, and
+/// its directory's), and those its `<meta http-equiv="Content-Security-Policy">` elements
+/// deliver, read each time a check asks.
 struct PagePolicies {
   private let headerPolicies: [ContentSecurityPolicy]
 
-  /// The policies of the page's `.headers` file, beside the page, when it has one.
-  init(headersFile: URL) {
-    let text = (try? String(contentsOf: headersFile, encoding: .utf8)) ?? ""
-    let fields = text.split(whereSeparator: \.isNewline).compactMap { line in
-      line.firstIndex(of: ":").map { colon in
-        (
-          name: line[..<colon].trimmingCharacters(in: .whitespaces).lowercased(),
-          value: line[line.index(after: colon)...].trimmingCharacters(in: .whitespaces)
-        )
-      }
+  /// The policies of the headers the server sends with the page
+  /// (`TestharnessPage.servedHeaders`).
+  init(servedHeaders: [HeaderEntry]) {
+    let values = { (name: String) in
+      servedHeaders.filter { $0.name.lowercased() == name }.map(\.value)
     }
-    let values = { (name: String) in fields.filter { $0.name == name }.map(\.value) }
     headerPolicies =
       CSPList(
         contentSecurityPolicy: values("content-security-policy"),
@@ -29,7 +25,7 @@ struct PagePolicies {
       ).policies
   }
 
-  /// Whether the page's `.headers` file delivers a policy, enforced or report-only.
+  /// Whether the headers served with the page deliver a policy, enforced or report-only.
   var hasHeaderPolicies: Bool { !headerPolicies.isEmpty }
 
   /// The document's CSP list:the response's policies, then its `<meta>` elements'.

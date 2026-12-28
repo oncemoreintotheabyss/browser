@@ -1,0 +1,1 @@
+- The bindings are their host's ScriptElementEvents, firing error at a script element the parser inserted.

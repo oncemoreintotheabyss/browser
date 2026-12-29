@@ -6,7 +6,7 @@ import WebURL
 
 /// A store under test, its clock, and shorthands for setting and reading cookies.
 struct StoreHarness {
-  let store: any CookieStore
+  let store: any SynchronousCookieStore
   let clock: ManualClock
   private let directory: TemporaryDirectory?
 

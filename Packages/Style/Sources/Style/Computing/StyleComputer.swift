@@ -44,13 +44,14 @@ struct StyleComputer {
 
   /// The order properties are computed in: those others depend on first.
   /// `font-size` is what `em` means everywhere else, `line-height` is what
-  /// `lh` means, and `color` is what `currentcolor` means.
+  /// `lh` means, and `color` is what `currentcolor` means. `math-depth`
+  /// comes before `font-size`, which `font-size: math` scales by.
   static let order: [StyleProperty] =
-    [.fontSize, .fontFamily, .fontStretch, .fontStyle, .fontWeight, .lineHeight, .color]
-    + StyleProperty.allCases.filter {
-      ![.fontSize, .fontFamily, .fontStretch, .fontStyle, .fontWeight, .lineHeight, .color]
-        .contains($0)
-    }
+    leadingOrder + StyleProperty.allCases.filter { !leadingOrder.contains($0) }
+
+  private static let leadingOrder: [StyleProperty] = [
+    .mathDepth, .fontSize, .fontFamily, .fontStretch, .fontStyle, .fontWeight, .lineHeight, .color,
+  ]
 
   func compute(_ cascaded: [PropertyID: DeclaredValue]) -> ComputedElement {
     let customProperties = computeCustomProperties(cascaded)

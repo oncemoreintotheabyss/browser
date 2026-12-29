@@ -20,13 +20,13 @@ enum FontProperties {
     "large", "medium", "small", "x-large", "x-small", "xx-large", "xx-small", "xxx-large",
   ]
 
-  /// `<absolute-size> | <relative-size> | <length-percentage [0,∞]>`.
-  /// `math` is not supported.
+  /// `<absolute-size> | <relative-size> | <length-percentage [0,∞]> | math`.
   static func size(_ cursor: inout ValueCursor) -> SpecifiedValue? {
     if let keyword = cursor.nextKeyword {
       let size: SpecifiedValue.FontSize
       switch keyword {
       case "larger": size = .larger
+      case "math": size = .math
       case "smaller": size = .smaller
       case _ where absoluteSizes.contains(keyword): size = .absolute(keyword)
       default: return nil

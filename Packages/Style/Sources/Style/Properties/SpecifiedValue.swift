@@ -86,6 +86,8 @@ public enum SpecifiedValue: Sendable, Hashable {
     case absolute(String)
     case larger
     case length(SpecifiedLength)
+    /// The parent's size, scaled by the change in `math-depth` (MathML Core).
+    case math
     case smaller
   }
 

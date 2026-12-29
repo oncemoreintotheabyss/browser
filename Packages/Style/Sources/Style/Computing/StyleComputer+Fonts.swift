@@ -3,9 +3,13 @@ import StyleOutput
 extension StyleComputer {
   /// `font-size`: CSS Fonts 4, section 2.5. "Computed value: an absolute
   /// length."
-  func fontSize(_ value: SpecifiedValue.FontSize) -> Double {
+  /// `math` is MathML Core's: the parent's size times the scale factor for
+  /// the change from the parent's `math-depth` to `mathDepth`.
+  func fontSize(_ value: SpecifiedValue.FontSize, mathDepth: Int) -> Double {
     let parentSize = parent.style.fontSize
     switch value {
+    case .math:
+      return parentSize * mathScaleFactor(to: mathDepth)
     case .absolute(let keyword):
       return ComputedStyle.initial.fontSize * (Self.absoluteSizeFactors[keyword] ?? 1)
     case .larger:

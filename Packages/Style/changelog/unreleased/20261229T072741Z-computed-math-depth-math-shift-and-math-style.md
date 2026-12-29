@@ -1,0 +1,1 @@
+- Computed math-depth, math-shift, and math-style, serialized them for getComputedStyle(), and supported font-size: math.

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- MathML Core: math-style, math-shift, and math-depth inherit; font-size: math scales by 0.71 per step of math-depth. -->
+<style>
+#compact { math-style: compact; math-shift: compact; font-size: 100px; }
+#compact > span { math-depth: auto-add; font-size: math; }
+#normal > span { math-depth: auto-add; font-size: math; }
+#added { math-depth: add(2); font-size: math; }
+#added > span { math-depth: 1; font-size: math; }
+#invalid { math-depth: 1.5; math-style: tiny; }
+</style>
+</head>
+<body>
+<div id="compact"><span>depth 1, 71px</span></div>
+<div id="normal"><span>depth 0, unscaled</span></div>
+<div id="added"><span>depth 1, back up one step</span></div>
+<p id="invalid">initial</p>
+</body>
+</html>

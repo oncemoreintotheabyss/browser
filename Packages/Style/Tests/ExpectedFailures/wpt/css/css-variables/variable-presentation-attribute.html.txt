@@ -9,7 +9,6 @@ Testing 'fill-opacity'.
 Testing 'fill-rule'.
 Testing 'filter'.
 Testing 'flood-color'.
-Testing 'flood-opacity'.
 Testing 'font-family'.
 Testing 'font-size-adjust'.
 Testing 'glyph-orientation-vertical'.

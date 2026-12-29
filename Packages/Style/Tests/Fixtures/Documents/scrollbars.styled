@@ -1,0 +1,39 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n#colored { color: blue; scrollbar-color: red currentcolor; scrollbar-width: thin; }\n#none { scrollbar-width: none; }\n#invalid { scrollbar-color: red; scrollbar-width: thick; }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div#colored
+      color: rgb(0, 0, 255);
+      display: block;
+      scrollbar-color: rgb(255, 0, 0) currentcolor;
+      scrollbar-width: thin;
+      span
+        color: rgb(0, 0, 255);
+        scrollbar-color: rgb(255, 0, 0) currentcolor;
+        "inherits the colors, not the width"
+    "\n"
+    div#none
+      display: block;
+      scrollbar-width: none;
+      "none"
+    "\n"
+    p#invalid
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "initial"
+    "\n\n\n"

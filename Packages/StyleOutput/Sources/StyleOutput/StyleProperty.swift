@@ -127,6 +127,8 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case right
   case rowGap = "row-gap"
   case scale
+  case scrollbarColor = "scrollbar-color"
+  case scrollbarWidth = "scrollbar-width"
   case tabSize = "tab-size"
   case textAlign = "text-align"
   case textCombineUpright = "text-combine-upright"
@@ -154,111 +156,4 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case wordSpacing = "word-spacing"
   case writingMode = "writing-mode"
   case zIndex = "z-index"
-
-  /// Whether a child takes its parent's computed value when no declaration
-  /// sets the property, as each property's definition table says under
-  /// "Inherited". When this is false the child takes the initial value.
-  ///
-  /// Every case is listed, so adding a property means deciding this.
-  public var isInherited: Bool {
-    switch self {
-    case .color,
-      .colorInterpolationFilters,
-      .direction,
-      .dominantBaseline,
-      .fontFamily,
-      .fontFeatureSettings,
-      .fontSize,
-      .fontStretch,
-      .fontStyle,
-      .fontVariantCaps,
-      .fontVariantEastAsian,
-      .fontVariantEmoji,
-      .fontVariantLigatures,
-      .fontVariantNumeric,
-      .fontVariantPosition,
-      .fontWeight,
-      .hyphenateLimitChars,
-      .hyphenateLimitLines,
-      .letterSpacing,
-      .lineBreak,
-      .lineHeight,
-      .listStylePosition,
-      .listStyleType,
-      .mathDepth,
-      .mathShift,
-      .mathStyle,
-      .orphans,
-      .overflowWrap,
-      .tabSize,
-      .textAlign,
-      .textCombineUpright,
-      .textShadow,
-      .textSizeAdjust,
-      .textWrapMode,
-      .textWrapStyle,
-      .visibility,
-      .webkitTextFillColor,
-      .whiteSpaceCollapse,
-      .widows,
-      .wordBreak,
-      .wordSpacing,
-      .writingMode:
-      true
-    case .alignContent, .alignItems, .alignSelf, .alignmentBaseline,
-      .animationDelay, .animationDuration, .animationTimingFunction,
-      .backgroundAttachment, .backgroundClip, .backgroundColor, .backgroundImage,
-      .backgroundOrigin, .backgroundPositionX, .backgroundPositionY, .backgroundRepeat,
-      .backgroundSize, .baselineShift, .baselineSource,
-      .borderBottomColor, .borderBottomStyle, .borderBottomWidth,
-      .borderBottomLeftRadius, .borderBottomRightRadius,
-      .borderLeftColor, .borderLeftStyle, .borderLeftWidth,
-      .borderRightColor, .borderRightStyle, .borderRightWidth,
-      .borderTopColor, .borderTopStyle, .borderTopWidth,
-      .borderTopLeftRadius, .borderTopRightRadius,
-      .bottom,
-      .boxShadow,
-      .boxSizing,
-      .clear,
-      .columnGap,
-      .columnSpan,
-      .contain,
-      .contentVisibility,
-      .counterIncrement, .counterReset, .counterSet,
-      .display,
-      .flexBasis, .flexDirection, .flexGrow, .flexShrink, .flexWrap,
-      .float,
-      .floodColor, .floodOpacity,
-      .gridAutoColumns, .gridAutoFlow, .gridAutoRows,
-      .gridColumnEnd, .gridColumnStart, .gridRowEnd, .gridRowStart,
-      .gridTemplateAreas, .gridTemplateColumns, .gridTemplateRows,
-      .height,
-      .initialLetter,
-      .justifyContent, .justifyItems, .justifySelf,
-      .left,
-      .lightingColor,
-      .marginBottom, .marginLeft, .marginRight, .marginTop,
-      .maxHeight, .maxLines, .maxWidth, .minHeight, .minWidth,
-      .objectPosition,
-      .opacity,
-      .order,
-      .overflowAnchor,
-      .overflowX, .overflowY,
-      .paddingBottom, .paddingLeft, .paddingRight, .paddingTop,
-      .position,
-      .right,
-      .rowGap,
-      .scale,
-      .textDecorationColor, .textDecorationLine, .textDecorationStyle,
-      .textDecorationThickness,
-      .textUnderlineOffset,
-      .top,
-      .transform,
-      .transitionDelay, .transitionDuration, .transitionTimingFunction,
-      .whiteSpaceTrim,
-      .width,
-      .zIndex:
-      false
-    }
-  }
 }

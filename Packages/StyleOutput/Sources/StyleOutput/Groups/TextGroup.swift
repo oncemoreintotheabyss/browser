@@ -15,6 +15,7 @@ struct TextGroup: Hashable, Sendable {
   var listStyleType = ListStyleType.disc
   var orphans = 2
   var overflowWrap = OverflowWrap.normal
+  var scrollbarColor = ScrollbarColor.auto
   var tabSize = TabSize.number(8)
   var textAlign = TextAlign.start
   var textCombineUpright = TextCombineUpright.none
@@ -49,6 +50,7 @@ struct TextGroup: Hashable, Sendable {
     listStyleType = try container.value(of: .listStyleType, default: listStyleType)
     orphans = try container.value(of: .orphans, default: orphans)
     overflowWrap = try container.value(of: .overflowWrap, default: overflowWrap)
+    scrollbarColor = try container.value(of: .scrollbarColor, default: scrollbarColor)
     tabSize = try container.value(of: .tabSize, default: tabSize)
     textAlign = try container.value(of: .textAlign, default: textAlign)
     textCombineUpright = try container.value(
@@ -92,6 +94,7 @@ struct TextGroup: Hashable, Sendable {
     try container.encode(listStyleType, as: .listStyleType, unless: initial.listStyleType)
     try container.encode(orphans, as: .orphans, unless: initial.orphans)
     try container.encode(overflowWrap, as: .overflowWrap, unless: initial.overflowWrap)
+    try container.encode(scrollbarColor, as: .scrollbarColor, unless: initial.scrollbarColor)
     try container.encode(tabSize, as: .tabSize, unless: initial.tabSize)
     try container.encode(textAlign, as: .textAlign, unless: initial.textAlign)
     try container.encode(
@@ -200,6 +203,14 @@ extension ComputedStyle {
   public var overflowWrap: OverflowWrap {
     get { text.value.overflowWrap }
     set { text.value.overflowWrap = newValue }
+  }
+
+  /// `scrollbar-color`, the colors of the box's scrollbars (CSS Scrollbars
+  /// Styling 1). Initial value: `auto`. Inherited, so it lives with the
+  /// text properties. Nothing draws scrollbars from it yet.
+  public var scrollbarColor: ScrollbarColor {
+    get { text.value.scrollbarColor }
+    set { text.value.scrollbarColor = newValue }
   }
 
   /// `tab-size`. Initial value: 8.

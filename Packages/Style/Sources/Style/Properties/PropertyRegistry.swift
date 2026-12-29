@@ -169,6 +169,8 @@ enum PropertyRegistry {
     "right": .longhand(.right, SpacingProperties.insetValue),
     "row-gap": FlexProperties.rowGap,
     "scale": TransformProperties.scale,
+    "scrollbar-color": ScrollbarProperties.scrollbarColor,
+    "scrollbar-width": ScrollbarProperties.scrollbarWidth,
     "tab-size": TextProperties.tabSize,
     "text-align": TextProperties.textAlign,
     "text-combine-upright": TextCombineUprightProperty.definition,

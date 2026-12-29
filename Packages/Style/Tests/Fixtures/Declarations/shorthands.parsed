@@ -348,6 +348,8 @@ all: initial
   right: initial
   row-gap: initial
   scale: initial
+  scrollbar-color: initial
+  scrollbar-width: initial
   tab-size: initial
   text-align: initial
   text-combine-upright: initial
@@ -417,8 +419,6 @@ all: initial
   scroll-snap-type: initial
   scroll-timeline-axis: initial
   scroll-timeline-name: initial
-  scrollbar-color: initial
-  scrollbar-width: initial
   speak: initial
   speak-as: initial
   timeline-scope: initial

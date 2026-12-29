@@ -61,8 +61,8 @@ public struct StyledDocument: Sendable {
     self.colorScheme = colorScheme
   }
 
-  /// The computed value of a DOM element's `color-scheme` or `content`, the
-  /// properties `ComputedStyle` does not carry, serialized; nil for any
+  /// The computed value of a DOM element's `color-scheme`, `content`, or
+  /// `page`, the properties `ComputedStyle` does not carry, serialized; nil for any
   /// other name, or an element that is not styled.
   public func ownPropertyValue(_ name: String, of element: NodeID) -> String? {
     guard styledNodes[element] != nil else { return nil }
@@ -70,6 +70,7 @@ public struct StyledDocument: Sendable {
     switch name {
     case "color-scheme": return OwnPropertySerialization.colorScheme(values.colorScheme)
     case "content": return OwnPropertySerialization.content(values.content)
+    case "page": return OwnPropertySerialization.page(values.page)
     default: return nil
     }
   }

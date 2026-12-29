@@ -25,6 +25,15 @@ enum OwnPropertySerialization {
     }
   }
 
+  /// `auto`, or the page name as written (CSS Paged Media 3: "Computed value: specified
+  /// value").
+  static func page(_ value: PageName) -> String {
+    switch value {
+    case .auto: "auto"
+    case .named(let name): CSSSerialization.identifier(name)
+    }
+  }
+
   private static func item(_ item: GeneratedContent.Item) -> String {
     switch item {
     case .attribute(let name): "attr(\(CSSSerialization.identifier(name)))"

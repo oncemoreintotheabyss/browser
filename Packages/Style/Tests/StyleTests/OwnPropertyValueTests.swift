@@ -29,6 +29,21 @@ struct OwnPropertyValueTests {
         == #"counter(item) counters(item, ".", upper-roman)"#)
   }
 
+  @Test func pageIsItsNameAsWrittenOrAutoAndDoesNotInherit() throws {
+    #expect(try value("page", ofID: "paged") == "Chapter")
+    #expect(try value("page", ofID: "plain") == "auto")
+  }
+
+  @Test func pageInheritsOnlyWhenAskedTo() throws {
+    let (dom, styled) = try DocumentFixtureTests.style("Documents/own-properties.html")
+    let paged = try #require(
+      styled.nodes.first { dom.attribute(localName: "id", namespace: nil, of: $0) == "paged" })
+    let children = dom.children(of: paged)
+    let values = children.map { styled.ownPropertyValue("page", of: $0) }
+
+    #expect(values == ["Chapter", "auto", "auto"])
+  }
+
   @Test func contentIsNoneOrNormalAndOtherNamesHaveNoValue() throws {
     #expect(try value("content", ofID: "reset") == "none")
     #expect(try value("content", ofID: "plain") == "normal")

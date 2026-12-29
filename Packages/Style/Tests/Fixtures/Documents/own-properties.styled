@@ -4,7 +4,7 @@ html
     display: none;
     style
       display: none;
-      "\n  :root { color-scheme: only dark light; }\n  #quoted { content: open-quote \"a\\\"b\" attr(title) close-quote / \"alt\" \"text\"; }\n  #counted { content: counter(item, DECIMAL) counters(item, \".\", upper-roman); }\n  #reset { color-scheme: normal; content: none; }\n"
+      "\n  :root { color-scheme: only dark light; }\n  #quoted { content: open-quote \"a\\\"b\" attr(title) close-quote / \"alt\" \"text\"; }\n  #counted { content: counter(item, DECIMAL) counters(item, \".\", upper-roman); }\n  #reset { color-scheme: normal; content: none; }\n  #paged { page: Chapter; }\n  #paged > span { page: inherit; }\n  #paged > b { page: auto; }\n"
     "\n"
   body
     display: block;
@@ -15,6 +15,17 @@ html
     div#quoted
       display: block;
       "q"
+    "\n"
+    div#paged
+      display: block;
+      span
+        "inherits"
+      b
+        font-weight: 700;
+        "auto"
+      i
+        font-style: italic;
+        "not inherited"
     "\n"
     div#counted
       display: block;

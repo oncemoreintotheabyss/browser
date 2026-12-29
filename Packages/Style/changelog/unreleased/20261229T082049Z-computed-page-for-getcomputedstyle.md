@@ -1,0 +1,1 @@
+- Computed page for getComputedStyle().

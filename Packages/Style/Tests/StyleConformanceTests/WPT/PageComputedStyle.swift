@@ -15,7 +15,7 @@ struct PageComputedStyle: ComputedStyleReading {
   func propertyValue(
     _ property: String, of element: NodeID, pseudoElement: String?, in tree: DocumentTree
   ) -> String {
-    let isOwnProperty = property == "color-scheme" || property == "content"
+    let isOwnProperty = ["color-scheme", "content", "page"].contains(property)
     if property.hasPrefix("--") || isOwnProperty {
       guard pseudoElement == nil else { return "" }
       let styled = StyleResolver.styleDocument(

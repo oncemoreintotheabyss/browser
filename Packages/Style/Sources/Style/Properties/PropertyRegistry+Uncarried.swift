@@ -28,6 +28,7 @@ extension PropertyRegistry {
     "overscroll-behavior-x": OverscrollProperties.overscrollBehaviorX,
     "overscroll-behavior-y": OverscrollProperties.overscrollBehaviorY,
     "overscroll-container-type": OverscrollProperties.overscrollContainerType,
+    "scroll-initial-target": ScrollInitialTargetProperty.definition,
     "scroll-margin": ScrollMarginProperties.scrollMargin,
     "scroll-margin-block": ScrollMarginProperties.scrollMarginBlock,
     "scroll-margin-block-end": ScrollMarginProperties.definition("block-end"),

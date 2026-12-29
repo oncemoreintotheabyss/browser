@@ -33,6 +33,7 @@ public struct ComputedStyle: Sendable, Hashable {
   private static let initialMotion = Shared(MotionGroup())
   private static let initialScroll = Shared(ScrollGroup())
   private static let initialSize = Shared(SizeGroup())
+  private static let initialSnap = Shared(SnapGroup())
   private static let initialSpacing = Shared(SpacingGroup())
   private static let initialText = Shared(TextGroup())
   private static let initialTiming = Shared(TimingGroup())
@@ -49,6 +50,7 @@ public struct ComputedStyle: Sendable, Hashable {
   var motion: Shared<MotionGroup>
   var scroll: Shared<ScrollGroup>
   var size: Shared<SizeGroup>
+  var snap: Shared<SnapGroup>
   var spacing: Shared<SpacingGroup>
   var text: Shared<TextGroup>
   var timing: Shared<TimingGroup>
@@ -67,6 +69,7 @@ public struct ComputedStyle: Sendable, Hashable {
     motion = Self.initialMotion
     scroll = Self.initialScroll
     size = Self.initialSize
+    snap = Self.initialSnap
     spacing = Self.initialSpacing
     text = Self.initialText
     timing = Self.initialTiming
@@ -114,6 +117,7 @@ extension ComputedStyle: Codable {
     motion = Self.shared(try MotionGroup(from: container), orInitial: Self.initialMotion)
     scroll = Self.shared(try ScrollGroup(from: container), orInitial: Self.initialScroll)
     size = Self.shared(try SizeGroup(from: container), orInitial: Self.initialSize)
+    snap = Self.shared(try SnapGroup(from: container), orInitial: Self.initialSnap)
     spacing = Self.shared(try SpacingGroup(from: container), orInitial: Self.initialSpacing)
     text = Self.shared(try TextGroup(from: container), orInitial: Self.initialText)
     timing = Self.shared(try TimingGroup(from: container), orInitial: Self.initialTiming)
@@ -135,6 +139,7 @@ extension ComputedStyle: Codable {
     try motion.value.encode(to: &container)
     try scroll.value.encode(to: &container)
     try size.value.encode(to: &container)
+    try snap.value.encode(to: &container)
     try spacing.value.encode(to: &container)
     try text.value.encode(to: &container)
     try timing.value.encode(to: &container)

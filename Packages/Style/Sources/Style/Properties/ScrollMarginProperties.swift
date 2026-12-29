@@ -1,34 +1,34 @@
+import StyleOutput
+
 /// `scroll-margin` and its longhands, physical and flow-relative: the
 /// outsets of a box's snap area:
 /// [CSS Scroll Snap 1](https://drafts.csswg.org/css-scroll-snap-1/#scroll-margin).
-/// Each longhand is `<length>`, initially 0, not inherited. Nothing snaps
-/// yet, and `StyleOutput` does not carry them.
+/// Each longhand is `<length>`, initially 0, not inherited; the
+/// flow-relative ones map onto the physical ones. Nothing snaps yet.
 enum ScrollMarginProperties {
-  /// The longhand of a side: `top`, `right`, `bottom`, `left`,
-  /// `block-start`, `block-end`, `inline-start`, or `inline-end`.
-  static func longhand(_ side: String) -> PropertyID {
-    .uncarried(UncarriedProperty(name: "scroll-margin-\(side)", isInherited: false))
-  }
-
-  static func definition(_ side: String) -> PropertyDefinition {
-    PropertyDefinition(longhands: [longhand(side)]) { cursor in
-      value(&cursor).map { [.specified($0)] }
-    }
-  }
-
   /// `<length>{1,4}`.
   static let scrollMargin = PropertyDefinition.sides(
-    ["top", "right", "bottom", "left"].map(longhand), value)
+    .scrollMarginTop, .scrollMarginRight, .scrollMarginBottom, .scrollMarginLeft, value)
 
   /// `<length>{1,2}`.
-  static let scrollMarginBlock = PropertyDefinition.pair(
-    longhand("block-start"), longhand("block-end"), value)
+  static let scrollMarginBlock = SpacingProperties.blockPair(LogicalProperty.scrollMargin, value)
 
   /// `<length>{1,2}`.
-  static let scrollMarginInline = PropertyDefinition.pair(
-    longhand("inline-start"), longhand("inline-end"), value)
+  static let scrollMarginInline = SpacingProperties.inlinePair(
+    LogicalProperty.scrollMargin, value)
 
-  private static func value(_ cursor: inout ValueCursor) -> SpecifiedValue? {
+  /// The longhand of a physical side.
+  static func physical(_ property: StyleProperty) -> PropertyDefinition {
+    .longhand(property, value)
+  }
+
+  /// The longhand of a flow-relative side.
+  static func logical(_ side: LogicalSide) -> PropertyDefinition {
+    .logical(.scrollMargin(side), value)
+  }
+
+  /// `<length>`.
+  static func value(_ cursor: inout ValueCursor) -> SpecifiedValue? {
     cursor.consumeLength(allowsPercentage: false).map(SpecifiedValue.length)
   }
 }

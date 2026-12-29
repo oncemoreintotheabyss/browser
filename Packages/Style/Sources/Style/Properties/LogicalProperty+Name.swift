@@ -9,7 +9,7 @@ extension LogicalProperty {
     + LogicalSide.allCases.flatMap { side in
       [
         .borderColor(side), .borderStyle(side), .borderWidth(side), .inset(side), .margin(side),
-        .padding(side),
+        .padding(side), .scrollMargin(side), .scrollPadding(side),
       ]
     }
 

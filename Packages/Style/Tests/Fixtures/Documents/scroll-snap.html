@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<style>
+  #container {
+    font-size: 10px;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 1em 10% auto;
+    scroll-padding-inline-start: 4px;
+  }
+  #item {
+    scroll-snap-align: start end;
+    scroll-snap-stop: always;
+    scroll-margin: 5px;
+    scroll-margin-block-end: 2em;
+    scroll-initial-target: nearest;
+  }
+  #vertical {
+    writing-mode: vertical-rl;
+    scroll-margin-block-start: 7px;
+    scroll-margin-left: 1px;
+    scroll-snap-type: block;
+    scroll-snap-align: center;
+  }
+</style>
+<div id="container"><div id="item">i</div></div>
+<div id="vertical">v</div>

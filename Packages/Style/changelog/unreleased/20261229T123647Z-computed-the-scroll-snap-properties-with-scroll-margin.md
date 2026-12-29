@@ -1,0 +1,1 @@
+- Computed the Scroll Snap properties, with scroll-margin and scroll-padding's flow-relative longhands mapped onto the physical ones, and serialized them for getComputedStyle().

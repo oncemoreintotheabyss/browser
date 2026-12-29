@@ -134,6 +134,18 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case right
   case rowGap = "row-gap"
   case scale
+  case scrollInitialTarget = "scroll-initial-target"
+  case scrollMarginBottom = "scroll-margin-bottom"
+  case scrollMarginLeft = "scroll-margin-left"
+  case scrollMarginRight = "scroll-margin-right"
+  case scrollMarginTop = "scroll-margin-top"
+  case scrollPaddingBottom = "scroll-padding-bottom"
+  case scrollPaddingLeft = "scroll-padding-left"
+  case scrollPaddingRight = "scroll-padding-right"
+  case scrollPaddingTop = "scroll-padding-top"
+  case scrollSnapAlign = "scroll-snap-align"
+  case scrollSnapStop = "scroll-snap-stop"
+  case scrollSnapType = "scroll-snap-type"
   case scrollbarColor = "scrollbar-color"
   case scrollbarWidth = "scrollbar-width"
   case tabSize = "tab-size"

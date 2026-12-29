@@ -355,6 +355,18 @@ all: initial
   right: initial
   row-gap: initial
   scale: initial
+  scroll-initial-target: initial
+  scroll-margin-bottom: initial
+  scroll-margin-left: initial
+  scroll-margin-right: initial
+  scroll-margin-top: initial
+  scroll-padding-bottom: initial
+  scroll-padding-left: initial
+  scroll-padding-right: initial
+  scroll-padding-top: initial
+  scroll-snap-align: initial
+  scroll-snap-stop: initial
+  scroll-snap-type: initial
   scrollbar-color: initial
   scrollbar-width: initial
   tab-size: initial
@@ -400,26 +412,6 @@ all: initial
   pause-before: initial
   rest-after: initial
   rest-before: initial
-  scroll-initial-target: initial
-  scroll-margin-block-end: initial
-  scroll-margin-block-start: initial
-  scroll-margin-bottom: initial
-  scroll-margin-inline-end: initial
-  scroll-margin-inline-start: initial
-  scroll-margin-left: initial
-  scroll-margin-right: initial
-  scroll-margin-top: initial
-  scroll-padding-block-end: initial
-  scroll-padding-block-start: initial
-  scroll-padding-bottom: initial
-  scroll-padding-inline-end: initial
-  scroll-padding-inline-start: initial
-  scroll-padding-left: initial
-  scroll-padding-right: initial
-  scroll-padding-top: initial
-  scroll-snap-align: initial
-  scroll-snap-stop: initial
-  scroll-snap-type: initial
   scroll-timeline-axis: initial
   scroll-timeline-name: initial
   speak: initial

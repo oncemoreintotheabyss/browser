@@ -67,5 +67,17 @@ extension PropertyRegistry {
       LogicalProperty.padding, SpacingProperties.paddingValue),
     "padding-inline-end": .logical(.padding(.inlineEnd), SpacingProperties.paddingValue),
     "padding-inline-start": .logical(.padding(.inlineStart), SpacingProperties.paddingValue),
+    "scroll-margin-block": ScrollMarginProperties.scrollMarginBlock,
+    "scroll-margin-block-end": ScrollMarginProperties.logical(.blockEnd),
+    "scroll-margin-block-start": ScrollMarginProperties.logical(.blockStart),
+    "scroll-margin-inline": ScrollMarginProperties.scrollMarginInline,
+    "scroll-margin-inline-end": ScrollMarginProperties.logical(.inlineEnd),
+    "scroll-margin-inline-start": ScrollMarginProperties.logical(.inlineStart),
+    "scroll-padding-block": ScrollPaddingProperties.scrollPaddingBlock,
+    "scroll-padding-block-end": ScrollPaddingProperties.logical(.blockEnd),
+    "scroll-padding-block-start": ScrollPaddingProperties.logical(.blockStart),
+    "scroll-padding-inline": ScrollPaddingProperties.scrollPaddingInline,
+    "scroll-padding-inline-end": ScrollPaddingProperties.logical(.inlineEnd),
+    "scroll-padding-inline-start": ScrollPaddingProperties.logical(.inlineStart),
   ]
 }

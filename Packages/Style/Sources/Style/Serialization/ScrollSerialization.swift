@@ -11,7 +11,7 @@ enum ScrollSerialization {
     case .overscrollContainerType: style.overscrollContainerType.rawValue
     case .scrollbarColor: scrollbarColor(style.scrollbarColor)
     case .scrollbarWidth: style.scrollbarWidth.rawValue
-    default: ""
+    default: SnapSerialization.value(of: property, in: style)
     }
   }
 

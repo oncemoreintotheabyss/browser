@@ -1,0 +1,1 @@
+- Backed cookiestore pages' document.cookie with the page's store.

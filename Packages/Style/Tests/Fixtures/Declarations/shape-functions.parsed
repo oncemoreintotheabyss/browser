@@ -1,0 +1,74 @@
+offset-path: path("M 10 20 L 30 40 Z")
+  offset-path: matched path("M 10 20 L 30 40 Z")
+offset-path: path("m10,20l30-40h5v-5z")
+  offset-path: matched path("m10,20l30-40h5v-5z")
+offset-path: path("M 100-200 L 0.6.5")
+  offset-path: matched path("M 100-200 L 0.6.5")
+offset-path: path("M0 0 C 1 2 3 4 5 6 S 7 8 9 10 Q 1 1 2 2 T 3 3")
+  offset-path: matched path("M0 0 C 1 2 3 4 5 6 S 7 8 9 10 Q 1 1 2 2 T 3 3")
+offset-path: path("M 0 0 A 10 20 -45 0 1 30 40")
+  offset-path: matched path("M 0 0 A 10 20 -45 0 1 30 40")
+offset-path: path("M0 0a10 20 0 0010 10")
+  offset-path: matched path("M0 0a10 20 0 0010 10")
+offset-path: path("M 0 0 L 1e2 2E-1 M 5 5")
+  offset-path: matched path("M 0 0 L 1e2 2E-1 M 5 5")
+offset-path: path(evenodd, "  M 1 1 L 2 2  ")
+  offset-path: matched path(evenodd, "  M 1 1 L 2 2  ")
+offset-path: path("")
+  invalid
+offset-path: path("   ")
+  invalid
+offset-path: path("not a path")
+  invalid
+offset-path: path("L 10 10")
+  invalid
+offset-path: path("M 10")
+  invalid
+offset-path: path("M 0 0 L 10 10,")
+  invalid
+offset-path: path("M 0 0 A -10 20 0 0 1 30 40")
+  invalid
+offset-path: path("M 0 0 A 10 20 0 2 1 30 40")
+  invalid
+offset-path: path("M 0 0 X 1 1")
+  invalid
+offset-path: shape(from 0 0, line to 10px 10px)
+  offset-path: matched shape(from 0 0, line to 10px 10px)
+offset-path: shape(evenodd from left top, move by 10px 20%, close)
+  offset-path: matched shape(evenodd from left top, move by 10px 20%, close)
+offset-path: shape(from center, hline to right, vline by -10px, hline by 5%, vline to y-end)
+  offset-path: matched shape(from center, hline to right, vline by -10px, hline by 5%, vline to y-end)
+offset-path: shape(from 0 0, curve to 10px 10px with 5px 0 / 0 5px from end)
+  offset-path: matched shape(from 0 0, curve to 10px 10px with 5px 0 / 0 5px from end)
+offset-path: shape(from 0 0, curve by 10px 10px with 5px 0 from origin)
+  offset-path: matched shape(from 0 0, curve by 10px 10px with 5px 0 from origin)
+offset-path: shape(from 0 0, smooth to right bottom)
+  offset-path: matched shape(from 0 0, smooth to right bottom)
+offset-path: shape(from 0 0, smooth by 1px 2px with 3px 4px)
+  offset-path: matched shape(from 0 0, smooth by 1px 2px with 3px 4px)
+offset-path: shape(from 0 0, arc to 10px 10px of 5px)
+  offset-path: matched shape(from 0 0, arc to 10px 10px of 5px)
+offset-path: shape(from 0 0, arc by 10px 10px cw large of 5px 10% rotate 45deg)
+  offset-path: matched shape(from 0 0, arc by 10px 10px cw large of 5px 10% rotate 45deg)
+offset-path: shape(from 0 0)
+  invalid
+offset-path: shape(0 0, line to 10px 10px)
+  invalid
+offset-path: shape(from 0 0 line to 10px 10px)
+  invalid
+offset-path: shape(from 0 0, line 10px 10px)
+  invalid
+offset-path: shape(from 0 0, hline to top)
+  invalid
+offset-path: shape(from 0 0, curve to 10px 10px)
+  invalid
+offset-path: shape(from 0 0, curve by 10px 10px with left top)
+  invalid
+offset-path: shape(from 0 0, smooth to 1px 2px with 3px 4px / 5px 6px)
+  invalid
+offset-path: shape(from 0 0, arc to 10px 10px cw)
+  invalid
+offset-path: shape(from 0 0, arc to 10px 10px of 5px cw ccw)
+  invalid
+offset-path: shape(from 0 0, close,)
+  invalid

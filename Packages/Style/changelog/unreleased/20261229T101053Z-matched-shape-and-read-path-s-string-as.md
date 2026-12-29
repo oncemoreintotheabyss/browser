@@ -1,0 +1,1 @@
+- Matched shape() and read path()'s string as SVG path data in basic shapes, so offset-path keeps a shape() and drops a path() whose string is not path data.

@@ -1,11 +1,10 @@
 import CSSParser
 
 /// `<basic-shape>`, matched against its grammar: `inset()`, `rect()`,
-/// `xywh()`, `circle()`, `ellipse()`, `polygon()`, and `path()`, from
-/// [CSS Shapes 1](https://drafts.csswg.org/css-shapes-1/#basic-shape-functions).
+/// `xywh()`, `circle()`, `ellipse()`, `polygon()`, `path()`, and `shape()`,
+/// from [CSS Shapes 1](https://drafts.csswg.org/css-shapes-1/#basic-shape-functions).
 /// Nothing draws or lays out a shape yet, so a match keeps the value as
-/// written. `shape()` and the path data inside `path()` are not checked:
-/// `shape()` does not match, and any string does.
+/// written.
 enum BasicShapeGrammar {
   /// Consumes the next component value when it is a basic shape.
   static func matches(_ cursor: inout ValueCursor) -> Bool {
@@ -19,6 +18,7 @@ enum BasicShapeGrammar {
     case "path": isShape = path(&arguments)
     case "polygon": isShape = polygon(&arguments)
     case "rect": isShape = rect(&arguments)
+    case "shape": isShape = ShapeFunctionGrammar.matches(&arguments)
     case "xywh": isShape = xywh(&arguments)
     default: isShape = false
     }
@@ -107,11 +107,11 @@ enum BasicShapeGrammar {
     return true
   }
 
-  /// `path( <'fill-rule'>? , <string> )`.
+  /// `path( <'fill-rule'>? , <string> )`, the string SVG path data.
   private static func path(_ cursor: inout ValueCursor) -> Bool {
     if fillRule(&cursor), !cursor.consumeComma() { return false }
-    guard case .string = cursor.consume()?.tokenKind else { return false }
-    return true
+    guard case .string(let data) = cursor.consume()?.tokenKind else { return false }
+    return SVGPathDataGrammar.matches(data)
   }
 
   /// `nonzero | evenodd`.

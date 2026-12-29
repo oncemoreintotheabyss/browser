@@ -85,7 +85,7 @@ offset-path: path(10)
 offset-path: none padding-box
   invalid
 offset-path: shape(from 0 0, line to 10px 10px)
-  invalid
+  offset-path: matched shape(from 0 0, line to 10px 10px)
 offset: 10px 20px
   offset-position: 10px 20px
   offset-path: initial

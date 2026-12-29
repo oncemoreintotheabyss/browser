@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- CSS Overscroll Behavior 2: keywords, not inherited; the flow-relative longhands map onto x and y. -->
+<style>
+#both { overscroll-behavior: contain; overscroll-container-type: push; }
+#pair { overscroll-behavior: none chain; }
+#block { overscroll-behavior-block: contain; }
+#vertical { writing-mode: vertical-rl; overscroll-behavior-inline: none; }
+#later { overscroll-behavior-inline: contain; overscroll-behavior-x: chain; }
+#invalid { overscroll-behavior: scroll; overscroll-container-type: pull; }
+</style>
+</head>
+<body>
+<div id="both"><span>not inherited</span></div>
+<div id="pair">pair</div>
+<div id="block">block is y</div>
+<div id="vertical">inline is y</div>
+<div id="later">x wins</div>
+<p id="invalid">initial</p>
+</body>
+</html>

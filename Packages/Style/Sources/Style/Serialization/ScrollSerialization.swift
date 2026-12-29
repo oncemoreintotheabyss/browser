@@ -6,6 +6,9 @@ enum ScrollSerialization {
   static func value(of property: StyleProperty, in style: ComputedStyle) -> String {
     switch property {
     case .overflowAnchor: style.overflowAnchor.rawValue
+    case .overscrollBehaviorX: style.overscrollBehaviorX.rawValue
+    case .overscrollBehaviorY: style.overscrollBehaviorY.rawValue
+    case .overscrollContainerType: style.overscrollContainerType.rawValue
     case .scrollbarColor: scrollbarColor(style.scrollbarColor)
     case .scrollbarWidth: style.scrollbarWidth.rawValue
     default: ""

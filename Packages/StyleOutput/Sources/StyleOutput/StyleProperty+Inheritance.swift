@@ -89,6 +89,7 @@ extension StyleProperty {
       .order,
       .overflowAnchor,
       .overflowX, .overflowY,
+      .overscrollBehaviorX, .overscrollBehaviorY, .overscrollContainerType,
       .paddingBottom, .paddingLeft, .paddingRight, .paddingTop,
       .position,
       .right,

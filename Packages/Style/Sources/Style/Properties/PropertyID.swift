@@ -69,6 +69,8 @@ public enum LogicalProperty: Sendable, Hashable {
   case minimumInlineSize
   case overflowBlock
   case overflowInline
+  case overscrollBehaviorBlock
+  case overscrollBehaviorInline
   case padding(LogicalSide)
 
   /// The property's CSS name.
@@ -87,6 +89,8 @@ public enum LogicalProperty: Sendable, Hashable {
     case .minimumInlineSize: "min-inline-size"
     case .overflowBlock: "overflow-block"
     case .overflowInline: "overflow-inline"
+    case .overscrollBehaviorBlock: "overscroll-behavior-block"
+    case .overscrollBehaviorInline: "overscroll-behavior-inline"
     case .padding(let side): "padding-\(side.rawValue)"
     }
   }

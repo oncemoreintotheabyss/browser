@@ -40,7 +40,8 @@ extension StyleComputer {
       computeLineCount(value, for: property, in: &style)
     case .mathDepth, .mathShift, .mathStyle:
       computeMath(value, for: property, in: &style)
-    case .scrollbarColor, .scrollbarWidth:
+    case .overscrollBehaviorX, .overscrollBehaviorY, .overscrollContainerType, .scrollbarColor,
+      .scrollbarWidth:
       computeScroll(value, for: property, in: &style)
     case .letterSpacing, .tabSize, .wordSpacing:
       computeTextSpacing(value, for: property, in: &style)

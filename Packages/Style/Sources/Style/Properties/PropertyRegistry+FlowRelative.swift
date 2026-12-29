@@ -57,6 +57,8 @@ extension PropertyRegistry {
     "min-inline-size": SizeProperties.minInlineSize,
     "overflow-block": BoxProperties.overflowBlock,
     "overflow-inline": BoxProperties.overflowInline,
+    "overscroll-behavior-block": OverscrollProperties.overscrollBehaviorBlock,
+    "overscroll-behavior-inline": OverscrollProperties.overscrollBehaviorInline,
     "padding-block": SpacingProperties.blockPair(
       LogicalProperty.padding, SpacingProperties.paddingValue),
     "padding-block-end": .logical(.padding(.blockEnd), SpacingProperties.paddingValue),

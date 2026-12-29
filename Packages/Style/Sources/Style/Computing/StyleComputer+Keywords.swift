@@ -90,6 +90,7 @@ extension StyleComputer {
     case .fontVariantPosition: set(\.fontVariantPosition, keyword, &style)
     case .lineBreak: set(\.lineBreak, keyword, &style)
     case .listStylePosition: set(\.listStylePosition, keyword, &style)
+    case .overflowAnchor: set(\.overflowAnchor, keyword, &style)
     case .overflowWrap: set(\.overflowWrap, keyword, &style)
     case .overflowX: set(\.overflowX, keyword, &style)
     case .overflowY: set(\.overflowY, keyword, &style)

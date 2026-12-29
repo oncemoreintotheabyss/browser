@@ -29,6 +29,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
   `letterSpacing` and `wordSpacing` are plain CSS pixels.
   `orphans` and `widows` are integers; nothing fragments yet.
   `floodColor` and `lightingColor` are `StyleColor`s, `floodOpacity` a number from 0 to 1, and `colorInterpolationFilters` a `ColorInterpolationFilters`; nothing filters yet.
+  `overflowAnchor` is an `OverflowAnchor`, `auto` or `none`; nothing anchors scrolling yet.
   `fontFeatureSettings` is a list of `FontFeatureSetting` (a tag and its integer), empty for `normal`; Typesetting does not apply it yet.
   `counterIncrement`, `counterReset`, and `counterSet` are lists of `CounterChange` (a name, its integer, and whether it is `reversed()`), empty for `none`; Style resolves counters into generated text itself, so nothing downstream reads them.
 - `StyledTree`: the tree.

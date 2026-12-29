@@ -20,7 +20,6 @@ extension PropertyRegistry {
     "offset-path": OffsetPathProperty.definition,
     "offset-position": OffsetPositionProperty.definition,
     "offset-rotate": OffsetRotateProperty.definition,
-    "overflow-anchor": OverflowAnchorProperty.definition,
     "overscroll-behavior": OverscrollProperties.overscrollBehavior,
     "overscroll-behavior-block": OverscrollProperties.overscrollBehaviorBlock,
     "overscroll-behavior-inline": OverscrollProperties.overscrollBehaviorInline,

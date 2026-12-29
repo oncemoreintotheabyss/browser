@@ -113,6 +113,7 @@
       "opacity": 0.5,
       "order": -1,
       "orphans": 3,
+      "overflow-anchor": "none",
       "overflow-wrap": "anywhere",
       "overflow-x": "hidden",
       "overflow-y": "scroll",

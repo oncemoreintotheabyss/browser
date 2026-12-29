@@ -104,6 +104,7 @@ enum PropertyCopier {
     .objectPosition: copier(\.objectPosition),
     .opacity: copier(\.opacity),
     .orphans: copier(\.orphans),
+    .overflowAnchor: copier(\.overflowAnchor),
     .overflowWrap: copier(\.overflowWrap),
     .overflowX: copier(\.overflowX),
     .overflowY: copier(\.overflowY),

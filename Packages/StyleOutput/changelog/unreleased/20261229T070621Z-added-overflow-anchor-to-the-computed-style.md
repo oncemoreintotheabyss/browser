@@ -1,0 +1,1 @@
+- Added overflow-anchor to the computed style.

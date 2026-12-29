@@ -1,0 +1,1 @@
+- Computed overflow-anchor and serialized it for getComputedStyle().

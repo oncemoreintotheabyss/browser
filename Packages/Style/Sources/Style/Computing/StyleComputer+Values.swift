@@ -47,6 +47,10 @@ extension StyleComputer {
       computeScroll(value, for: property, in: &style)
     case .letterSpacing, .tabSize, .wordSpacing:
       computeTextSpacing(value, for: property, in: &style)
+    case .scrollInitialTarget, .scrollMarginBottom, .scrollMarginLeft, .scrollMarginRight,
+      .scrollMarginTop, .scrollPaddingBottom, .scrollPaddingLeft, .scrollPaddingRight,
+      .scrollPaddingTop, .scrollSnapAlign, .scrollSnapStop, .scrollSnapType:
+      computeSnap(value, for: property, in: &style)
     default:
       computeLayoutValue(value, for: property, in: &style)
     }

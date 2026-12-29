@@ -1,0 +1,1 @@
+- Added the Scroll Snap properties to the computed style.

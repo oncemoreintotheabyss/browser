@@ -1,34 +1,36 @@
+import StyleOutput
+
 /// `scroll-padding` and its longhands, physical and flow-relative: the
 /// insets of a scroll container's snapport:
 /// [CSS Scroll Snap 1](https://drafts.csswg.org/css-scroll-snap-1/#scroll-padding).
 /// Each longhand is `auto | <length-percentage [0,∞]>`, initially `auto`,
-/// not inherited. Nothing snaps yet, and `StyleOutput` does not carry them.
+/// not inherited; the flow-relative ones map onto the physical ones.
+/// Nothing snaps yet.
 enum ScrollPaddingProperties {
-  /// The longhand of a side: `top`, `right`, `bottom`, `left`,
-  /// `block-start`, `block-end`, `inline-start`, or `inline-end`.
-  static func longhand(_ side: String) -> PropertyID {
-    .uncarried(UncarriedProperty(name: "scroll-padding-\(side)", isInherited: false))
-  }
-
-  static func definition(_ side: String) -> PropertyDefinition {
-    PropertyDefinition(longhands: [longhand(side)]) { cursor in
-      value(&cursor).map { [.specified($0)] }
-    }
-  }
-
   /// `[ auto | <length-percentage [0,∞]> ]{1,4}`.
   static let scrollPadding = PropertyDefinition.sides(
-    ["top", "right", "bottom", "left"].map(longhand), value)
+    .scrollPaddingTop, .scrollPaddingRight, .scrollPaddingBottom, .scrollPaddingLeft, value)
 
   /// `[ auto | <length-percentage [0,∞]> ]{1,2}`.
-  static let scrollPaddingBlock = PropertyDefinition.pair(
-    longhand("block-start"), longhand("block-end"), value)
+  static let scrollPaddingBlock = SpacingProperties.blockPair(
+    LogicalProperty.scrollPadding, value)
 
   /// `[ auto | <length-percentage [0,∞]> ]{1,2}`.
-  static let scrollPaddingInline = PropertyDefinition.pair(
-    longhand("inline-start"), longhand("inline-end"), value)
+  static let scrollPaddingInline = SpacingProperties.inlinePair(
+    LogicalProperty.scrollPadding, value)
 
-  private static func value(_ cursor: inout ValueCursor) -> SpecifiedValue? {
+  /// The longhand of a physical side.
+  static func physical(_ property: StyleProperty) -> PropertyDefinition {
+    .longhand(property, value)
+  }
+
+  /// The longhand of a flow-relative side.
+  static func logical(_ side: LogicalSide) -> PropertyDefinition {
+    .logical(.scrollPadding(side), value)
+  }
+
+  /// `auto | <length-percentage [0,∞]>`.
+  static func value(_ cursor: inout ValueCursor) -> SpecifiedValue? {
     if cursor.consumeKeyword("auto") { return .keyword("auto") }
     return ValueGrammar.nonNegativeLengthPercentage(&cursor)
   }

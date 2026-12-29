@@ -72,6 +72,8 @@ public enum LogicalProperty: Sendable, Hashable {
   case overscrollBehaviorBlock
   case overscrollBehaviorInline
   case padding(LogicalSide)
+  case scrollMargin(LogicalSide)
+  case scrollPadding(LogicalSide)
 
   /// The property's CSS name.
   public var name: String {
@@ -92,6 +94,8 @@ public enum LogicalProperty: Sendable, Hashable {
     case .overscrollBehaviorBlock: "overscroll-behavior-block"
     case .overscrollBehaviorInline: "overscroll-behavior-inline"
     case .padding(let side): "padding-\(side.rawValue)"
+    case .scrollMargin(let side): "scroll-margin-\(side.rawValue)"
+    case .scrollPadding(let side): "scroll-padding-\(side.rawValue)"
     }
   }
 }

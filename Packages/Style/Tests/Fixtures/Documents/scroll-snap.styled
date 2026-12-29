@@ -1,0 +1,42 @@
+html
+  display: block;
+  head
+    display: none;
+    style
+      display: none;
+      "\n  #container {\n    font-size: 10px;\n    scroll-snap-type: x mandatory;\n    scroll-padding: 1em 10% auto;\n    scroll-padding-inline-start: 4px;\n  }\n  #item {\n    scroll-snap-align: start end;\n    scroll-snap-stop: always;\n    scroll-margin: 5px;\n    scroll-margin-block-end: 2em;\n    scroll-initial-target: nearest;\n  }\n  #vertical {\n    writing-mode: vertical-rl;\n    scroll-margin-block-start: 7px;\n    scroll-margin-left: 1px;\n    scroll-snap-type: block;\n    scroll-snap-align: center;\n  }\n"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    div#container
+      display: block;
+      font-size: 10px;
+      scroll-padding-left: 4px;
+      scroll-padding-right: 10%;
+      scroll-padding-top: 10px;
+      scroll-snap-type: x mandatory;
+      div#item
+        display: block;
+        font-size: 10px;
+        scroll-initial-target: nearest;
+        scroll-margin-bottom: 20px;
+        scroll-margin-left: 5px;
+        scroll-margin-right: 5px;
+        scroll-margin-top: 5px;
+        scroll-snap-align: start end;
+        scroll-snap-stop: always;
+        "i"
+    "\n"
+    div#vertical
+      display: block;
+      scroll-margin-left: 1px;
+      scroll-margin-right: 7px;
+      scroll-snap-align: center;
+      scroll-snap-type: block;
+      writing-mode: vertical-rl;
+      "v"
+    "\n"

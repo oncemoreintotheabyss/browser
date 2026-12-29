@@ -60,6 +60,24 @@ enum PhysicalSide: CaseIterable {
     case .top: .paddingTop
     }
   }
+
+  var scrollMargin: StyleProperty {
+    switch self {
+    case .bottom: .scrollMarginBottom
+    case .left: .scrollMarginLeft
+    case .right: .scrollMarginRight
+    case .top: .scrollMarginTop
+    }
+  }
+
+  var scrollPadding: StyleProperty {
+    switch self {
+    case .bottom: .scrollPaddingBottom
+    case .left: .scrollPaddingLeft
+    case .right: .scrollPaddingRight
+    case .top: .scrollPaddingTop
+    }
+  }
 }
 
 extension LogicalSide {
@@ -110,6 +128,8 @@ extension LogicalProperty {
     case .inset(let logical): return side(logical).inset
     case .margin(let logical): return side(logical).margin
     case .padding(let logical): return side(logical).padding
+    case .scrollMargin(let logical): return side(logical).scrollMargin
+    case .scrollPadding(let logical): return side(logical).scrollPadding
     }
   }
 }

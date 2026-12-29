@@ -35,6 +35,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
   `scrollbarColor` is a `ScrollbarColor` (`"auto"` or `{ "thumb": …, "track": … }` in JSON, inherited) and `scrollbarWidth` a `ScrollbarWidth`; nothing draws scrollbars from them yet.
   `overscrollBehaviorX` and `overscrollBehaviorY` are `OverscrollBehavior`s and `overscrollContainerType` an `OverscrollContainerType`; nothing scrolls past an edge yet.
   `zoom` is a number, a percentage already converted and 0 already 1; nothing scales lengths by it yet.
+  The Scroll Snap properties are in `SnapGroup`: `scrollSnapType` (`"none"` or `{ "axis": "x", "strictness": "mandatory" }`), `scrollSnapAlign` (`[block, inline]`), `scrollSnapStop`, `scrollInitialTarget`, `scrollMargin*` in pixels, and `scrollPadding*` as `LengthPercentageOrAuto`; nothing snaps yet.
   `offsetAnchor` (`"auto"` or a position), `offsetDistance` (a `<length-percentage>`), `offsetPosition` (`"normal"`, `"auto"`, or a position), and `offsetRotate` (`OffsetRotate`, `{ "auto": true, "degrees": 30 }`, `reverse` already `auto` and 180 degrees more) are Motion Path's; `offset-path` is not carried yet, and nothing moves boxes along a path.
   `fontFeatureSettings` is a list of `FontFeatureSetting` (a tag and its integer), empty for `normal`; Typesetting does not apply it yet.
   `counterIncrement`, `counterReset`, and `counterSet` are lists of `CounterChange` (a name, its integer, and whether it is `reversed()`), empty for `none`; Style resolves counters into generated text itself, so nothing downstream reads them.

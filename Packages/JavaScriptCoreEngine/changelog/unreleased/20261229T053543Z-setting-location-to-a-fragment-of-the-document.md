@@ -1,0 +1,1 @@
+- Setting location to a fragment of the document's URL, or setting location.hash, navigates to the fragment and fires hashchange.

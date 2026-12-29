@@ -12,8 +12,8 @@ import Testing
         "https://example.org:8443/a/b.html?q=1#top https://example.org:8443 https: "
           + "example.org:8443 example.org 8443 /a/b.html ?q=1 #top",
         "https://example.org:8443/a/b.html?q=1#top true true [object Location]",
-        "NotSupportedError NotSupportedError NotSupportedError NotSupportedError "
-          + "NotSupportedError NotSupportedError https://example.org:8443/a/b.html?q=1#top",
+        "NotSupportedError none NotSupportedError NotSupportedError "
+          + "NotSupportedError NotSupportedError https://example.org:8443/a/b.html?q=1#x",
         "TypeError",
       ]
     )

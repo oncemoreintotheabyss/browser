@@ -8,16 +8,28 @@ struct CookieRetrieval {
   func cookies(for request: CookieRequest, in table: some CookieTable) throws -> [Cookie] {
     guard let host = CanonicalHost(request.url) else { return [] }
 
-    let requestPath = CookiePath.requestPath(of: request.url)
-    let isSecure = SecureConnection.isSecure(request.url)
     let cookies = try table.cookies(inDomains: host.cookieDomains).filter { cookie in
-      matchesHost(cookie, host: host)
-        && CookiePath.matches(requestPath: requestPath, cookiePath: cookie.path)
-        && (!cookie.isSecureOnly || isSecure)
-        && !(cookie.isHTTPOnly && request.api == .nonHTTP)
-        && passesSameSite(cookie, request: request)
+      retrieves(cookie, for: request, host: host)
     }
     return cookies.sorted(by: Self.isOrderedBefore)
+  }
+
+  /// Step 1: whether `cookie` meets the requirements for the cookie-list of `request`.
+  func retrieves(_ cookie: Cookie, for request: CookieRequest) -> Bool {
+    guard let host = CanonicalHost(request.url) else { return false }
+
+    return retrieves(cookie, for: request, host: host)
+  }
+
+  private func retrieves(_ cookie: Cookie, for request: CookieRequest, host: CanonicalHost)
+    -> Bool
+  {
+    let requestPath = CookiePath.requestPath(of: request.url)
+    return matchesHost(cookie, host: host)
+      && CookiePath.matches(requestPath: requestPath, cookiePath: cookie.path)
+      && (!cookie.isSecureOnly || SecureConnection.isSecure(request.url))
+      && !(cookie.isHTTPOnly && request.api == .nonHTTP)
+      && passesSameSite(cookie, request: request)
   }
 
   /// Step 6: the cookies serialized as `name=value; name=value`.

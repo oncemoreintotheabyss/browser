@@ -46,6 +46,10 @@ RSpec.describe 'script/fetch-suite', type: :task do
     Dir.glob('**/*', base: File.realpath(suite)).select { File.file?(File.join(suite, it)) }.sort
   end
 
+  def inode(path)
+    File.stat(File.join(package, 'Suites', 'fetch-suite-spec', path)).ino
+  end
+
   it 'fetches the files around a named folder too' do
     fetch(folders: %w[test/pages])
 
@@ -63,6 +67,31 @@ RSpec.describe 'script/fetch-suite', type: :task do
     fetch('--only-folders', folders: %w[test/more])
 
     expect(fetched).to eq(%w[test/more/two.html test/pages/one.html])
+  end
+
+  # Other runs may be reading the files an earlier fetch brought while a
+  # later fetch adds folders, so those files must stay exactly where they are.
+  it 'leaves the files an earlier fetch brought untouched when it adds a folder' do
+    fetch(folders: %w[test/pages])
+    before = inode('test/pages/one.html')
+    fetch(folders: %w[test/more])
+
+    expect(inode('test/pages/one.html')).to eq(before)
+  end
+
+  it 'leaves the files an earlier --only-folders fetch brought untouched when it adds a folder' do
+    fetch('--only-folders', folders: %w[test/pages])
+    before = inode('test/pages/one.html')
+    fetch('--only-folders', folders: %w[test/more])
+
+    expect(inode('test/pages/one.html')).to eq(before)
+  end
+
+  it 'keeps the folders an earlier fetch asked for when a later one asks for fewer' do
+    fetch(folders: %w[test/pages test/more])
+    fetch(folders: %w[test/pages])
+
+    expect(fetched).to eq(%w[library.js test/more/two.html test/pages/one.html test/runner.js])
   end
 
   it 'refuses --only-folders without a folder' do

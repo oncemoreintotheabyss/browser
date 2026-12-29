@@ -164,11 +164,14 @@ public struct TestharnessPage: Sendable {
     webSockets: (any WebSocketConnecting)? = nil,
     windowGeometry: (any WindowGeometryReading)? = nil,
     scriptPolicy: (any ScriptPolicyChecking)? = nil,
+    testDriver: (any TestDriving)? = nil,
     referrerPolicy: String = "",
     fetcher: any ResourceFetching
   ) async throws -> TestharnessResults {
     let html = try html()
-    let scripts = try PageScriptFiles(page: self).sources(for: html)
+    let driver = testDriver.map { PageTestDriver(driver: $0, url: url) }
+    let scripts = try PageScriptFiles(page: self).sources(
+      for: html, drivesTestDriver: driver != nil)
     let timers = VirtualTimers()
     let fetches = PageFetches(fetcher: fetcher, wallClock: wallClock)
     let cookies = cookieStore.map { PageCookies(cookies: $0, wallClock: wallClock) }
@@ -185,7 +188,7 @@ public struct TestharnessPage: Sendable {
       baseURLs: baseURLs, trustedTypes: trustedTypes, policyDelivery: policyDelivery,
       eventHandlerAttributes: eventHandlerAttributes, sanitizing: sanitizing,
       webSockets: webSockets, windowGeometry: windowGeometry)
-    let run = PageRun(url: url, engine: engine, host: host)
+    let run = PageRun(url: url, engine: engine, host: host, testDriver: driver)
     if let wallClock { run.follow(wallClock) }
     let offset = PageClockOffset()
     // Weak: the run keeps the host, which keeps the timers and the fetches, which keep the
@@ -200,6 +203,10 @@ public struct TestharnessPage: Sendable {
       html, as: markup, scripts: scripts, referrerPolicy: referrerPolicy, policy: policy)
     run.fireLoadEvents(waitingFor: frames)
     while !run.isFinished {
+      if let driver, driver.isBusy {
+        if let answer = await driver.nextAnswer() { run.settle(answer) }
+        continue
+      }
       guard await runNextTask(timers: timers, fetches: fetches, cookies: cookies) else { break }
     }
     return run.results

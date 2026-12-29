@@ -37,7 +37,12 @@ Without the page's URL parser, no `src` parses, so every external one fires `err
 Inserted external scripts run in the order their answers come, not in insertion order, and module scripts do not run (#473): an external one fires `error`, so a page waiting on it goes on (#2396).
 With the page's URL parser, the page's document and each iframe's have the origin of their URL before their first script runs (#2283), a new opaque one for a `data:` URL or a navigation whose iframe's `sandbox` lacks `allow-same-origin` (#2317), and a `srcdoc` document the page's; without one, each keeps the new opaque origin it was made with.
 
-Not here yet: serving pages (wptserve, issue 1003), so pages that need the server's other substitutions, headers, or other windows do not run; `.svg` pages; `test_driver`; and the harness's output into the page.
+Not here yet: serving pages (wptserve, issue 1003), so pages that need the server's other substitutions, headers, or other windows do not run; `.svg` pages; `test_driver` commands other than the cookie ones; and the harness's output into the page.
+
+A page's `test_driver` (upstream's `testdriver.js`, #1698) reaches the caller's `TestDriving` through this package's `testdriver-vendor.js`, served in place of upstream's empty one only when the async `run` is given a driver: each command is a marked console line, and its answer runs as a task, a script that settles the command's promise.
+It sets `in_automation`, so a command it does not send rejects at once instead of waiting for a person.
+It drives only the page's own window: a command for another context rejects.
+`click()` and `send_keys()` do not get as far as the driver yet: testdriver.js reads `getClientRects()`, which the DOM does not have (#2684).
 
 ## Contract
 
@@ -60,6 +65,7 @@ Not here yet: serving pages (wptserve, issue 1003), so pages that need the serve
   A streamed fetch's answer and each answer to a read of its body wait to run as tasks of the page's run too; once the page cancels the fetch or its body, the run no longer waits on them, so an aborted body that never ends does not hold the page.
   It also takes `cookieStore:`, the caller's `CookieStoreAccess` for the window's `cookieStore`; as with fetches, each answer waits to run as a task of the page's run.
   And `documentCookies:`, the caller's `DocumentCookieAccess` for `document.cookie`, which answers at once, as the attribute is synchronous; without one, `document.cookie` reads "" and ignores writes.
+  And `testDriver:`, the caller's `TestDriving`, which answers `test_driver.get_all_cookies()`, `get_named_cookie()` (the first of all the cookies with that name), and `delete_all_cookies()` for the page's URL, with `TestDriverCookie`s as WebDriver serializes them; without one, the commands reject as upstream's do.
 - `TestharnessPage.servedHeaders` (#3684): the headers wptserve would send with the page, as `HeaderEntry`s: its directory's `__dir__.headers`, then its own `.headers`, each read from `.sub.headers` with `ServerSubstitutions` applied when there is one, as wptserve's `load_headers` does.
   A caller that applies a header itself (a Content Security Policy) reads them here rather than the file.
 - `CheckoutFetcher(page:)`: a `ResourceFetching` for a page run without wptserve (#3215), which answers each request with what the server would serve from the page's checkout, substitutions included, and a 404 for anything else, so a page that fetches its test data (the `sanitizer-api` `.sub.dat` files) runs through the async `run`.

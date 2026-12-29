@@ -11,9 +11,13 @@ struct PageScriptFiles {
   /// The path web-platform-tests' server gives its test runner's own report script.
   static let reportPath = "/resources/testharnessreport.js"
 
+  /// The path of the script a browser's test runner puts its own `test_driver` commands in.
+  static let testDriverVendorPath = "/resources/testdriver-vendor.js"
+
   /// Every external script the page loads that exists, by `src`. A missing one is left
-  /// out, so it fails to load, as a 404 would.
-  func sources(for html: String) throws -> [String: ScriptSource] {
+  /// out, so it fails to load, as a 404 would. With `drivesTestDriver`, this package's
+  /// `testdriver-vendor.js` is served in place of upstream's.
+  func sources(for html: String, drivesTestDriver: Bool = false) throws -> [String: ScriptSource] {
     var tree = DocumentTree()
     let document = page.markup.parse(html, into: &tree)
     var sources: [String: ScriptSource] = [:]
@@ -21,7 +25,9 @@ struct PageScriptFiles {
       guard let path = servedPath(of: source) else { continue }
       let url = page.origin + path
       if path == Self.reportPath {
-        sources[source] = ScriptSource(text: try Self.reportScript(), url: url)
+        sources[source] = ScriptSource(text: try Self.resource("testharnessreport"), url: url)
+      } else if path == Self.testDriverVendorPath, drivesTestDriver {
+        sources[source] = ScriptSource(text: try Self.resource("testdriver-vendor"), url: url)
       } else if let text = try? String(contentsOf: file(at: path), encoding: .utf8) {
         let isSubstituted = ServerSubstitutions.applies(toPath: path, source: source)
         let served = isSubstituted ? ServerSubstitutions.apply(to: text) : text
@@ -55,11 +61,11 @@ struct PageScriptFiles {
     return page.root.appending(path: String(path.dropFirst()))
   }
 
-  static func reportScript() throws -> String {
+  /// The script `name` among the package's resources.
+  static func resource(_ name: String) throws -> String {
     guard
-      let url = Bundle.module.url(
-        forResource: "testharnessreport", withExtension: "js", subdirectory: "Resources")
-    else { preconditionFailure("No testharnessreport.js in the package's resources") }
+      let url = Bundle.module.url(forResource: name, withExtension: "js", subdirectory: "Resources")
+    else { preconditionFailure("No \(name).js in the package's resources") }
     return try String(contentsOf: url, encoding: .utf8)
   }
 }

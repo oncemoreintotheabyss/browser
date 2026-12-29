@@ -105,6 +105,7 @@ Subtests are counted from scripts read only from the folders `script/bootstrap` 
 
 Every encoding in the standard has its decoder.
 The expected failures are the bindings', not the decoders': JavaScriptCore has no `SharedArrayBuffer` here, and `TextDecoder.decode()` copies its input before converting its options.
+Without shared memory, which JavaScriptCoreEngine records as a known limit (#3780), `/common/sab.js` throws for a `SharedArrayBuffer`: `textdecoder-copy.any.js` fails its `SharedArrayBuffer` case, and `streams/decode-utf8.any.js`, which calls it at its top level, has a harness error after its `ArrayBuffer` subtests (#3466); both stay expected failures until the project's own engine runs pages.
 Every encoding the standard gives an encoder has it.
 
 Next, in rough order of value:

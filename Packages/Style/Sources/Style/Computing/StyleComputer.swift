@@ -99,7 +99,24 @@ struct StyleComputer {
     }
     computer.adjust(&style, cascaded: values)
     computed.style = style
+    computer.computeTimelines(cascaded, customProperties, into: &computed)
     return computed
+  }
+
+  /// The scroll-driven animation properties, once the element's font is
+  /// known, so that their lengths can be made absolute.
+  private func computeTimelines(
+    _ cascaded: [PropertyID: DeclaredValue], _ customProperties: [String: [CSSComponentValue]],
+    into computed: inout ComputedElement
+  ) {
+    let lengths = lengths(of: computed.style)
+    for (id, declared) in cascaded {
+      guard case .uncarried(let property) = id, TimelineValues.longhands[property.name] != nil
+      else { continue }
+      TimelineComputation.compute(
+        property.name, substituted(declared, customProperties), parent: parent.timelines,
+        lengths: lengths, into: &computed.timelines)
+    }
   }
 
   /// The properties Style keeps for itself: `content`, which does not

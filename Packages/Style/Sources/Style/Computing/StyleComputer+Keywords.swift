@@ -37,30 +37,17 @@ extension StyleComputer {
       style.update(\.scale, to: scale)
     case (.transform, .transform(let functions)):
       style.update(\.transform, to: transform(functions, in: style))
-    case (.animationDelay, .times(let times)):
-      style.update(\.animationDelay, to: times)
-    case (.animationDuration, .times(let times)):
-      // A duration may not be negative: a math function is clamped.
-      style.update(\.animationDuration, to: times.map { max($0, 0) })
     case (.orphans, .integer(let integer)):
       style.update(\.orphans, to: integer)
     case (.widows, .integer(let integer)):
       style.update(\.widows, to: integer)
-    case (.transitionDelay, .times(let times)):
-      style.update(\.transitionDelay, to: times)
-    case (.transitionDuration, .times(let times)):
-      style.update(\.transitionDuration, to: times.map { max($0, 0) })
-    case (.animationTimingFunction, .easingFunctions(let functions)):
-      style.update(\.animationTimingFunction, to: functions)
-    case (.transitionTimingFunction, .easingFunctions(let functions)):
-      style.update(\.transitionTimingFunction, to: functions)
     case (.baselineShift, .length(let length)):
       // A percentage of the element's own line height stays one; Layout resolves it.
       style.update(\.baselineShift, to: .length(lengths(of: style).lengthPercentage(length)))
     case (.zIndex, .integer(let integer)):
       style.update(\.zIndex, to: .integer(integer))
     default:
-      break
+      computeTiming(value, for: property, in: &style)
     }
   }
 

@@ -60,11 +60,17 @@
     String(args[1]);
     const url = args[2] === undefined || args[2] === null ? null : bindings.usvString(args[2]);
     const serialized = bindings.serializeWithTransfer(args[0], []).value;
-    const destination = newURL(url);
-    native.setDocumentURL(destination);
-    if (!replacing) length += 1;
-    state = serialized;
+    bindings.updateURLAndHistory(newURL(url), replacing, serialized);
   }
+
+  // The URL and history update steps: the document's URL becomes `url`, in a new entry
+  // unless `replacing`, whose state is `entryState`.
+  // https://html.spec.whatwg.org/multipage/browsing-the-web.html#url-and-history-update-steps
+  bindings.updateURLAndHistory = (url, replacing, entryState) => {
+    native.setDocumentURL(url);
+    if (!replacing) length += 1;
+    state = entryState;
+  };
 
   class History {
     constructor(token = undefined) {

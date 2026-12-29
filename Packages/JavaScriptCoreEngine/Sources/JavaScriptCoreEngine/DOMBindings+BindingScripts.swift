@@ -15,6 +15,7 @@ extension DOMBindings {
     "DOMTokenList",
     "Event",
     "MessageEvent",
+    "HashChangeEvent",
     "PageTransitionEvent",
     "ProgressEvent",
     "UIEvent",

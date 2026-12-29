@@ -1,0 +1,1 @@
+- Added flood-color, flood-opacity, lighting-color, and color-interpolation-filters to the computed style.

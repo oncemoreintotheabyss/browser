@@ -3,6 +3,7 @@
 /// lines may be split across fragments. All of them inherit.
 struct TextGroup: Hashable, Sendable {
   var color = AbsoluteColor.black
+  var colorInterpolationFilters = ColorInterpolationFilters.linearRGB
   var direction = Direction.leftToRight
   var dominantBaseline = DominantBaseline.auto
   var hyphenateLimitChars = HyphenationCharacterLimits.auto
@@ -32,6 +33,8 @@ struct TextGroup: Hashable, Sendable {
 
   init(from container: KeyedDecodingContainer<StyleProperty>) throws {
     color = try container.value(of: .color, default: color)
+    colorInterpolationFilters = try container.value(
+      of: .colorInterpolationFilters, default: colorInterpolationFilters)
     direction = try container.value(of: .direction, default: direction)
     dominantBaseline = try container.value(of: .dominantBaseline, default: dominantBaseline)
     hyphenateLimitChars = try container.value(
@@ -65,6 +68,11 @@ struct TextGroup: Hashable, Sendable {
   func encode(to container: inout KeyedEncodingContainer<StyleProperty>) throws {
     let initial = Self()
     try container.encode(color, as: .color, unless: initial.color)
+    try container.encode(
+      colorInterpolationFilters,
+      as: .colorInterpolationFilters,
+      unless: initial.colorInterpolationFilters
+    )
     try container.encode(direction, as: .direction, unless: initial.direction)
     try container.encode(dominantBaseline, as: .dominantBaseline, unless: initial.dominantBaseline)
     try container.encode(
@@ -111,6 +119,13 @@ extension ComputedStyle {
   public var color: AbsoluteColor {
     get { text.value.color }
     set { text.value.color = newValue }
+  }
+
+  /// `color-interpolation-filters`, the color space filter primitives work
+  /// in (Filter Effects 1). Initial value: `linearRGB`.
+  public var colorInterpolationFilters: ColorInterpolationFilters {
+    get { text.value.colorInterpolationFilters }
+    set { text.value.colorInterpolationFilters = newValue }
   }
 
   /// `direction`. Initial value: `ltr`.

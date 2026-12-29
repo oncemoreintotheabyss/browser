@@ -21,6 +21,10 @@ public enum ComputedValueSerialization {
     case .textShadow: shadows(style.textShadow)
     case .textDecorationColor: color(style.textDecorationColor)
     case .webkitTextFillColor: color(style.webkitTextFillColor)
+    case .floodColor: color(style.floodColor)
+    case .lightingColor: color(style.lightingColor)
+    case .floodOpacity: number(style.floodOpacity)
+    case .colorInterpolationFilters: style.colorInterpolationFilters.rawValue
     case .borderBottomStyle: style.borderBottomStyle.rawValue
     case .borderLeftStyle: style.borderLeftStyle.rawValue
     case .borderRightStyle: style.borderRightStyle.rawValue

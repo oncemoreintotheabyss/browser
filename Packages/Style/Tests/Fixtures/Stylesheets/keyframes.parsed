@@ -1,0 +1,21 @@
+@keyframes "slide"
+  keyframe 0.0%
+    margin-left: 0px
+  keyframe 50.0%, 75.0%
+    margin-left: 10px
+  keyframe 100.0%
+    margin-left: 20px
+@keyframes "quoted name"
+  keyframe 0.0%
+    opacity: number 0
+@layer motion
+@keyframes "Fade" layer(motion)
+  keyframe 100.0%
+    opacity: number 0
+@keyframes "narrow" media false
+  keyframe 100.0%
+    opacity: number 0
+@keyframes "scoped"
+  keyframe 100.0%
+    opacity: number 0
+rule p

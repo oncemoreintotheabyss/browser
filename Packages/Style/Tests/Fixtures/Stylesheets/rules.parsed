@@ -39,3 +39,6 @@ rule :is(.card) .wide media true
   width: 50%
 rule h1 media true
   color: rgba(128, 0, 0, 1)
+@keyframes "spin"
+  keyframe 0.0%
+    color: rgba(255, 0, 0, 1)

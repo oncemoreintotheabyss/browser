@@ -1,0 +1,1 @@
+- Read @keyframes rules (their names, keyframe selectors, and declarations) instead of dropping them, so animations can find them.

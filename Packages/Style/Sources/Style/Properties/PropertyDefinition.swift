@@ -85,8 +85,16 @@ struct PropertyDefinition: Sendable {
     _ left: StyleProperty,
     _ parse: @escaping @Sendable (inout ValueCursor) -> SpecifiedValue?
   ) -> Self {
-    let longhands = [top, right, bottom, left].map(PropertyID.physical)
-    return Self(longhands: longhands) { cursor in
+    sides([top, right, bottom, left].map(PropertyID.physical), parse)
+  }
+
+  /// A shorthand for four sides, `longhands` in the order top, right,
+  /// bottom, left, with the same one-to-four value rule.
+  static func sides(
+    _ longhands: [PropertyID],
+    _ parse: @escaping @Sendable (inout ValueCursor) -> SpecifiedValue?
+  ) -> Self {
+    Self(longhands: longhands) { cursor in
       var values: [SpecifiedValue] = []
       while values.count < 4, let value = cursor.attempt(parse) {
         values.append(value)

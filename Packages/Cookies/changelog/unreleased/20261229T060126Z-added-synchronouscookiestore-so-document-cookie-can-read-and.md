@@ -1,0 +1,1 @@
+- Added SynchronousCookieStore, so document.cookie can read and write a store without suspending.

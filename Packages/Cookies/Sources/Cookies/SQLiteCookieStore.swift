@@ -8,7 +8,7 @@ import Synchronization
 /// on the one connection it owns, each in a transaction. Session cookies are
 /// stored too: call `endSession()` when the user agent decides the session
 /// is over (at launch, unless it restores the last session).
-public actor SQLiteCookieStore: CookieStore {
+public actor SQLiteCookieStore: SynchronousCookieStore {
   private let jar: CookieJar
 
   /// The table, behind a lock as well as the actor, so that a call that cannot wait for the
@@ -52,6 +52,17 @@ public actor SQLiteCookieStore: CookieStore {
   }
 
   public func cookieString(for request: CookieRequest) throws -> String {
+    try table.withLock { try jar.cookieString(for: request, in: $0) }
+  }
+
+  @discardableResult
+  public nonisolated func receiveSynchronously(setCookie: String, for request: CookieRequest)
+    throws -> Cookie?
+  {
+    try table.withLock { try jar.receive(setCookie: setCookie, for: request, in: $0) }
+  }
+
+  public nonisolated func cookieStringSynchronously(for request: CookieRequest) throws -> String {
     try table.withLock { try jar.cookieString(for: request, in: $0) }
   }
 

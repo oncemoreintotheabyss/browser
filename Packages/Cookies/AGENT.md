@@ -25,6 +25,8 @@ Exposed, all `Sendable`:
   `cookieList(for:) -> [Cookie]` is the same retrieval's cookie-list (5.8.3 steps 1 to 4), in its order.
   `set(_: CookieInit, for:) -> Bool` is the Cookie Store API's "set a cookie" (false for its failure), which `ScriptCookieStore` calls.
   Also `cookies() -> [Cookie]`, `endSession()` (drop session cookies: "the current session is over"), and `removeAll()`.
+- `SynchronousCookieStore`, a `CookieStore` that also answers without suspending, for `document.cookie` (#3775): `receiveSynchronously(setCookie:for:)` and `cookieStringSynchronously(for:)`, with a `.nonHTTP` request, atomic against the store's other calls from any thread.
+  Both stores are one.
 - `ScriptCookieStore(store:url:baseURL:sameSiteStatus:)`: the [Cookie Store API](https://cookiestore.spec.whatwg.org/) for one global (its creation URL and API base URL), the method steps after argument conversion and the algorithms behind them.
   `get(name:)`, `get(_: CookieStoreGetOptions)`, `getAll(_:)`, `set(_: CookieInit)`, and `delete(_: CookieStoreDeleteOptions)` throw `ScriptCookieError.securityError` for an opaque origin and `.typeError(_:)` where the method rejects with a `TypeError`.
   Its names and values are scalar value strings (`CookieInit`, `CookieListItem`), UTF-8 encoded into the store and decoded out of it.

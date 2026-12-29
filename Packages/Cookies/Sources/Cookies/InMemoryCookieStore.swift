@@ -2,7 +2,7 @@ import Synchronization
 
 /// A cookie store that keeps its cookies in memory and forgets them when it
 /// is released: for private browsing, and for other packages' tests.
-public actor InMemoryCookieStore: CookieStore {
+public actor InMemoryCookieStore: SynchronousCookieStore {
   private let jar: CookieJar
 
   /// The table, behind a lock as well as the actor, so that a call that cannot wait for the
@@ -27,6 +27,17 @@ public actor InMemoryCookieStore: CookieStore {
   }
 
   public func cookieString(for request: CookieRequest) throws -> String {
+    try table.withLock { try jar.cookieString(for: request, in: $0) }
+  }
+
+  @discardableResult
+  public nonisolated func receiveSynchronously(setCookie: String, for request: CookieRequest)
+    throws -> Cookie?
+  {
+    try table.withLock { try jar.receive(setCookie: setCookie, for: request, in: $0) }
+  }
+
+  public nonisolated func cookieStringSynchronously(for request: CookieRequest) throws -> String {
     try table.withLock { try jar.cookieString(for: request, in: $0) }
   }
 

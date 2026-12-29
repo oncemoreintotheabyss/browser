@@ -114,7 +114,8 @@ Results are written for the repo's conformance report as "http-state parser", "h
 The page's `cookieStore` is `ScriptCookieStore` over a fresh `InMemoryCookieStore` (`PageCookieStore`), and its `fetch()` to `cookie_helper.py` is answered against the same store (`CookieHelperServer`, standing in for wptserve), which serves its frames' and popups' documents from the checkout (`CheckoutFetcher`).
 A frame shares its page's `cookieStore`, with the page's URL, until each document can have its own (#3753).
 A page that imports a child window's subtests (`fetch_tests_from_window`) reports them too; upstream's count leaves them out (#3752), so they are not checked.
-Subtests only a service worker registers are skipped; the failures left need change events, `document.cookie`, `history`, fragment navigation, service workers, `element.style`, a frame's own origin, or testdriver.
+Subtests only a service worker registers are skipped; the failures left need change events, `document.cookie`, `history`, fragment navigation, service workers, `element.style`, or a frame's own origin.
+Its `test_driver` cookie commands are answered from the same store (`StoreTestDriver`): every cookie a same-site HTTP request to the page's URL would carry, HttpOnly ones too, with each cookie's domain as stored and a `Default` same-site flag reported as `None`.
 `WPTCookieStoreNotRunYetTests` reports the other `cookiestore` files as skipped, and `WPTStorageAccessNotRunYetTests` every `storage-access-api` file, a case per subtest counted by `WPTSubtests`.
 
 ## Decisions

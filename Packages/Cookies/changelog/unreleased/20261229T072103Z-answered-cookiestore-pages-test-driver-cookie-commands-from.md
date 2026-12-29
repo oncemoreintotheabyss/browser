@@ -1,0 +1,1 @@
+- Answered cookiestore pages' test_driver cookie commands from the page's store.

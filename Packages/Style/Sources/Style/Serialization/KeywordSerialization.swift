@@ -41,6 +41,7 @@ enum KeywordSerialization {
     case .visibility: style.visibility.rawValue
     case .writingMode: style.writingMode.rawValue
     case .zIndex: zIndex(style.zIndex)
+    case .zoom: ComputedValueSerialization.number(style.zoom)
     default: TextSerialization.value(of: property, in: style) ?? lineCount(of: property, in: style)
     }
   }

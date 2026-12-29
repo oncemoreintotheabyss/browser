@@ -380,6 +380,7 @@ all: initial
   word-spacing: initial
   writing-mode: initial
   z-index: initial
+  zoom: initial
   content: initial
   animation-range-end: initial
   animation-range-start: initial
@@ -432,6 +433,5 @@ all: initial
   voice-stress: initial
   voice-volume: initial
   will-change: initial
-  zoom: initial
 all: red
   invalid

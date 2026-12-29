@@ -1,0 +1,1 @@
+- Computed zoom and serialized it for getComputedStyle().

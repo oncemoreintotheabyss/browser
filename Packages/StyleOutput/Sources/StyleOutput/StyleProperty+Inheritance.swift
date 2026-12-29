@@ -104,7 +104,8 @@ extension StyleProperty {
       .transitionDelay, .transitionDuration, .transitionTimingFunction,
       .whiteSpaceTrim,
       .width,
-      .zIndex:
+      .zIndex,
+      .zoom:
       false
     }
   }

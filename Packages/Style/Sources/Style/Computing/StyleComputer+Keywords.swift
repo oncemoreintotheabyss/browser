@@ -44,6 +44,12 @@ extension StyleComputer {
     case (.baselineShift, .length(let length)):
       // A percentage of the element's own line height stays one; Layout resolves it.
       style.update(\.baselineShift, to: .length(lengths(of: style).lengthPercentage(length)))
+    case (.zoom, .number(let number)):
+      // CSS Viewport 1: "A 0 value is treated as if it was 1."
+      style.update(\.zoom, to: number == 0 ? 1 : number)
+    case (.zoom, .length(let length)):
+      let percent = length.percentage ?? 0
+      style.update(\.zoom, to: percent == 0 ? 1 : percent / 100)
     case (.zIndex, .integer(let integer)):
       style.update(\.zIndex, to: .integer(integer))
     default:
@@ -94,6 +100,7 @@ extension StyleComputer {
     case .wordBreak: set(\.wordBreak, keyword, &style)
     case .writingMode: set(\.writingMode, keyword, &style)
     case .zIndex: style.update(\.zIndex, to: .auto)
+    case .zoom: style.update(\.zoom, to: 1)
     default: break
     }
   }

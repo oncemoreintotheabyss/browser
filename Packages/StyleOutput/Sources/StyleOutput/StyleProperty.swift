@@ -159,4 +159,5 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case wordSpacing = "word-spacing"
   case writingMode = "writing-mode"
   case zIndex = "z-index"
+  case zoom
 }

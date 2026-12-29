@@ -1,0 +1,1 @@
+- Added zoom to the computed style.

@@ -148,6 +148,7 @@ enum PropertyCopier {
     .wordBreak: copier(\.wordBreak),
     .writingMode: copier(\.writingMode),
     .zIndex: copier(\.zIndex),
+    .zoom: copier(\.zoom),
   ]
 }
 

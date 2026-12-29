@@ -23,6 +23,7 @@ struct BoxGroup: Hashable, Sendable {
   var transform: [TransformFunction] = []
   var whiteSpaceTrim = WhiteSpaceTrim.none
   var zIndex = ZIndex.auto
+  var zoom = 1.0
 
   init() {}
 
@@ -49,6 +50,7 @@ struct BoxGroup: Hashable, Sendable {
     transform = try container.value(of: .transform, default: transform)
     whiteSpaceTrim = try container.value(of: .whiteSpaceTrim, default: whiteSpaceTrim)
     zIndex = try container.value(of: .zIndex, default: zIndex)
+    zoom = try container.value(of: .zoom, default: zoom)
   }
 
   func encode(to container: inout KeyedEncodingContainer<StyleProperty>) throws {
@@ -77,6 +79,7 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(transform, as: .transform, unless: initial.transform)
     try container.encode(whiteSpaceTrim, as: .whiteSpaceTrim, unless: initial.whiteSpaceTrim)
     try container.encode(zIndex, as: .zIndex, unless: initial.zIndex)
+    try container.encode(zoom, as: .zoom, unless: initial.zoom)
   }
 }
 
@@ -220,5 +223,14 @@ extension ComputedStyle {
   public var zIndex: ZIndex {
     get { box.value.zIndex }
     set { box.value.zIndex = newValue }
+  }
+
+  /// `zoom`, the factor the element's lengths and its descendants' are
+  /// scaled by (CSS Viewport 1), a percentage already a number and 0 and
+  /// `normal` already 1. Initial value: 1. Not inherited: the effective
+  /// zoom is the product down the tree. Nothing zooms yet.
+  public var zoom: Double {
+    get { box.value.zoom }
+    set { box.value.zoom = newValue }
   }
 }

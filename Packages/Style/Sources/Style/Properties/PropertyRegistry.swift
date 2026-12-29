@@ -206,5 +206,6 @@ enum PropertyRegistry {
     "word-wrap": TextProperties.overflowWrap,
     "writing-mode": TextProperties.writingMode,
     "z-index": BoxProperties.zIndex,
+    "zoom": ZoomProperty.definition,
   ]
 }

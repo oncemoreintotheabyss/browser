@@ -69,7 +69,6 @@ extension PropertyRegistry {
     "voice-stress": VoiceProperties.voiceStress,
     "voice-volume": VoiceProperties.voiceVolume,
     "will-change": WillChangeProperty.definition,
-    "zoom": ZoomProperty.definition,
   ]
 
   /// The longhands of `uncarriedDefinitions`, by name, for `all`.

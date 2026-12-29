@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- zoom (CSS Viewport 1): a number, a percentage converted to one, 0 and normal as 1, not inherited. Nothing zooms lengths yet. -->
+<style>
+#number { zoom: 1.5; }
+#percent { zoom: 50%; }
+#zero { zoom: 0; }
+#normal { zoom: normal; }
+#invalid { zoom: -1; }
+</style>
+</head>
+<body>
+<div id="number"><span>not inherited</span></div>
+<div id="percent">0.5</div>
+<div id="zero">1</div>
+<div id="normal">1</div>
+<p id="invalid">initial</p>
+</body>
+</html>

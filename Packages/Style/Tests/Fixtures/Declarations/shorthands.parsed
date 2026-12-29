@@ -382,6 +382,11 @@ all: initial
   offset-position: initial
   offset-rotate: initial
   overflow-anchor: initial
+  overscroll-behavior-block: initial
+  overscroll-behavior-inline: initial
+  overscroll-behavior-x: initial
+  overscroll-behavior-y: initial
+  overscroll-container-type: initial
   scroll-timeline-axis: initial
   scroll-timeline-name: initial
   scrollbar-color: initial

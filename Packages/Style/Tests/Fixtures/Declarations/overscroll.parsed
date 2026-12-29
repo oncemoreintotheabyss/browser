@@ -1,0 +1,33 @@
+overscroll-behavior: auto
+  overscroll-behavior-x: auto
+  overscroll-behavior-y: auto
+overscroll-behavior: contain none
+  overscroll-behavior-x: contain
+  overscroll-behavior-y: none
+overscroll-behavior: Chain
+  overscroll-behavior-x: chain
+  overscroll-behavior-y: chain
+overscroll-behavior: none none none
+  invalid
+overscroll-behavior: scroll
+  invalid
+overscroll-behavior-x: contain
+  overscroll-behavior-x: contain
+overscroll-behavior-y: chain
+  overscroll-behavior-y: chain
+overscroll-behavior-inline: none
+  overscroll-behavior-inline: none
+overscroll-behavior-block: auto
+  overscroll-behavior-block: auto
+overscroll-behavior-block: auto contain
+  invalid
+overscroll-container-type: push
+  overscroll-container-type: push
+overscroll-container-type: Overlay
+  overscroll-container-type: overlay
+overscroll-container-type: none
+  overscroll-container-type: none
+overscroll-container-type: chain
+  invalid
+overscroll-container-type: initial
+  overscroll-container-type: initial

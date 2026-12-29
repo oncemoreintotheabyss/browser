@@ -12,6 +12,13 @@ extension DOMBindings {
     define("documentURL") { [unowned self] _ in
       .string(self.host.document.map { self.host.tree.dom.url(of: $0) } ?? "about:blank")
     }
+    // `setDocumentURL(url)`: the URL and history update steps' change of the document's URL.
+    define("setDocumentURL") { [unowned self] arguments in
+      if let document = self.host.document {
+        self.host.tree.dom.setURL(arguments.string(0), of: document)
+      }
+      return .nothing
+    }
     define("documentReferrer") { [unowned self] _ in .string(self.host.referrer) }
     define("documentBaseURL") { [unowned self] _ in
       guard let document = self.host.document else { return .string("about:blank") }

@@ -1,0 +1,1 @@
+- Added History, whose pushState() and replaceState() change the document's URL and keep the state.

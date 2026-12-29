@@ -66,6 +66,7 @@ extension PropertyRegistry {
     "view-timeline-inset": ViewTimelineProperties.viewTimelineInset,
     "view-timeline-name": ViewTimelineProperties.viewTimelineName,
     "will-change": WillChangeProperty.definition,
+    "zoom": ZoomProperty.definition,
   ]
 
   /// The longhands of `uncarriedDefinitions`, by name, for `all`.

@@ -27,10 +27,13 @@ Exposed, all `Sendable`:
   Also `cookies() -> [Cookie]`, `endSession()` (drop session cookies: "the current session is over"), and `removeAll()`.
 - `SynchronousCookieStore`, a `CookieStore` that also answers without suspending, for `document.cookie` (#3775): `receiveSynchronously(setCookie:for:)` and `cookieStringSynchronously(for:)`, with a `.nonHTTP` request, atomic against the store's other calls from any thread.
   Both stores are one.
+- `ObservableCookieStore`, a `CookieStore` whose `changes()` hands out a stream of `[CookieChange]` batches, one per call that changes cookies (#1639): each `CookieChange` is a `Cookie` and `.changed` or `.deleted`, as the Cookie Store API counts them.
+  Both stores are one.
 - `ScriptCookieStore(store:url:baseURL:sameSiteStatus:)`: the [Cookie Store API](https://cookiestore.spec.whatwg.org/) for one global (its creation URL and API base URL), the method steps after argument conversion and the algorithms behind them.
   `get(name:)`, `get(_: CookieStoreGetOptions)`, `getAll(_:)`, `set(_: CookieInit)`, and `delete(_: CookieStoreDeleteOptions)` throw `ScriptCookieError.securityError` for an opaque origin and `.typeError(_:)` where the method rejects with a `TypeError`.
   Its names and values are scalar value strings (`CookieInit`, `CookieListItem`), UTF-8 encoded into the store and decoded out of it.
-  Change events and service worker subscriptions are not here yet.
+  `changeLists(for:)` is "process cookie changes" for the global: the changes its creation URL observes as a `CookieChangeLists` (changed items, deleted names), or nil when no `change` event fires.
+  Firing the event is the engine's (#3810, #3811); service worker subscriptions are not here yet.
 - `InMemoryCookieStore(clock:publicSuffixList:limits:)`, an actor, for private browsing and other packages' tests.
 - `SQLiteCookieStore(url:clock:publicSuffixList:limits:)`, an actor over one SQLite database file, the persistent store; it throws `SQLiteError` when the file cannot be opened or comes from a newer schema.
   It keeps session cookies until `endSession()`, which the app calls when it decides the session is over (at launch, unless it restores the last session).

@@ -389,6 +389,7 @@ all: initial
   overscroll-behavior-x: initial
   overscroll-behavior-y: initial
   overscroll-container-type: initial
+  page: initial
   pause-after: initial
   pause-before: initial
   rest-after: initial

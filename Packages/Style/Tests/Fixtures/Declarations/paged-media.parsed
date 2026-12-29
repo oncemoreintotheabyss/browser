@@ -1,0 +1,18 @@
+page: auto
+  page: auto
+page: table
+  page: ident table
+page: Chapter
+  page: ident Chapter
+page: default
+  invalid
+page: not valid
+  invalid
+page: not,valid
+  invalid
+page: 123px
+  invalid
+page: "cover"
+  invalid
+page: initial
+  page: initial

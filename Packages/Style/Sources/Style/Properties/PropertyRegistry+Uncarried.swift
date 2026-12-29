@@ -31,6 +31,7 @@ extension PropertyRegistry {
     "overscroll-behavior-x": OverscrollProperties.overscrollBehaviorX,
     "overscroll-behavior-y": OverscrollProperties.overscrollBehaviorY,
     "overscroll-container-type": OverscrollProperties.overscrollContainerType,
+    "page": PageProperty.definition,
     "pause": PauseProperties.shorthand("pause"),
     "pause-after": PauseProperties.definition("pause", "after"),
     "pause-before": PauseProperties.definition("pause", "before"),

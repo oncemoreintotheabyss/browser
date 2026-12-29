@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<style>
+  #moved {
+    font-size: 10px;
+    offset-anchor: right 2em bottom 10%;
+    offset-distance: 3em;
+    offset-position: left 25% top;
+    offset-position: 25% top;
+    offset-rotate: reverse 30deg;
+  }
+  #shorthand { offset: auto ray(45deg) 50% 0.5turn / center; }
+  #fixed { offset-rotate: 45deg; offset-position: normal; }
+</style>
+<div id="moved"><span id="child">c</span></div>
+<div id="shorthand">s</div>
+<div id="fixed">f</div>

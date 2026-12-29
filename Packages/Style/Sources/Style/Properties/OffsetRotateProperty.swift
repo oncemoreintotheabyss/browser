@@ -1,25 +1,26 @@
 /// `offset-rotate`: `[ auto | reverse ] || <angle>`, initially `auto`, not
 /// inherited; how a box is turned along its `offset-path`:
 /// [Motion Path 1](https://drafts.csswg.org/motion-1/#propdef-offset-rotate).
-/// Nothing moves boxes yet, and `StyleOutput` does not carry it, so a
-/// value is kept as written once it matches.
+/// Nothing moves boxes yet. A value is a list of its keyword, if any, then
+/// its angle in degrees, if any.
 enum OffsetRotateProperty {
-  static let property = UncarriedProperty(name: "offset-rotate", isInherited: false)
+  static let definition = PropertyDefinition.longhand(.offsetRotate, parse)
 
-  static let definition = PropertyDefinition.uncarriedMatching(property, matches)
-
-  static func matches(_ cursor: inout ValueCursor) -> Bool {
-    var hasKeyword = false
-    var hasAngle = false
+  static func parse(_ cursor: inout ValueCursor) -> SpecifiedValue? {
+    var keyword: String?
+    var degrees: Double?
     while !cursor.isAtEnd {
-      if !hasKeyword, cursor.consumeKeyword("auto") || cursor.consumeKeyword("reverse") {
-        hasKeyword = true
-      } else if !hasAngle, cursor.consumeAngle() != nil {
-        hasAngle = true
+      if keyword == nil, let parsed = ValueGrammar.keyword(&cursor, ["auto", "reverse"]) {
+        guard case .keyword(let name) = parsed else { return nil }
+        keyword = name
+      } else if degrees == nil, let angle = cursor.consumeAngle() {
+        degrees = angle
       } else {
         break
       }
     }
-    return hasKeyword || hasAngle
+    let parts = [keyword.map(SpecifiedValue.keyword), degrees.map(SpecifiedValue.number)]
+      .compactMap(\.self)
+    return parts.isEmpty ? nil : .list(parts)
   }
 }

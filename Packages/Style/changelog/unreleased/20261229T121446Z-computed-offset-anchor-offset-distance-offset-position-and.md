@@ -1,0 +1,1 @@
+- Computed offset-anchor, offset-distance, offset-position, and offset-rotate and serialized them for getComputedStyle().

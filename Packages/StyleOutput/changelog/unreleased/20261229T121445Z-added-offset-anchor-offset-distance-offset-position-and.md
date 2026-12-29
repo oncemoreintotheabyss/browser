@@ -1,0 +1,1 @@
+- Added offset-anchor, offset-distance, offset-position, and offset-rotate to the computed style.

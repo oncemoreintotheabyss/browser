@@ -7,11 +7,11 @@ offset-distance: -20px
 offset-distance: auto
   invalid
 offset-rotate: auto
-  offset-rotate: matched auto
+  offset-rotate: [auto]
 offset-rotate: reverse 30deg
-  offset-rotate: matched reverse 30deg
+  offset-rotate: [reverse, number 30]
 offset-rotate: 0.5turn auto
-  offset-rotate: matched 0.5turn auto
+  offset-rotate: [auto, number 180]
 offset-rotate: 30deg 40deg
   invalid
 offset-rotate: 0
@@ -96,13 +96,13 @@ offset: auto ray(45deg) 30px reverse / left top
   offset-position: auto
   offset-path: matched ray(45deg)
   offset-distance: 30px
-  offset-rotate: matched reverse
+  offset-rotate: [reverse]
   offset-anchor: 0% 0%
 offset: ray(45deg) 10deg 50%
   offset-position: initial
   offset-path: matched ray(45deg)
   offset-distance: 50%
-  offset-rotate: matched 10deg
+  offset-rotate: [number 10]
   offset-anchor: initial
 offset: none
   offset-position: initial

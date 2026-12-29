@@ -58,7 +58,9 @@ enum KeywordSerialization {
     case .textCombineUpright: textCombineUpright(style.textCombineUpright)
     case .widows: String(style.widows)
     default:
-      MathSerialization.value(of: property, in: style) ?? fontVariant(of: property, in: style)
+      MathSerialization.value(of: property, in: style)
+        ?? MotionSerialization.value(of: property, in: style)
+        ?? fontVariant(of: property, in: style)
     }
   }
 

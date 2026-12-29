@@ -333,6 +333,10 @@ all: initial
   min-height: initial
   min-width: initial
   object-position: initial
+  offset-anchor: initial
+  offset-distance: initial
+  offset-position: initial
+  offset-rotate: initial
   opacity: initial
   order: initial
   orphans: initial

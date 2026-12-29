@@ -72,8 +72,14 @@ public struct WPTTestFile: Sendable {
       return WPTScript(path: reference, source: nil)
     }
     if Self.harnessPaths.contains(resolved) { return nil }
-    return WPTScript(path: resolved, source: try? text(resolved))
+    let served = Self.rewrites[resolved] ?? resolved
+    return WPTScript(path: resolved, source: try? text(served))
   }
+
+  /// The paths wptserve serves another file for (`rewrites` in `tools/serve/serve.py`).
+  static let rewrites = [
+    "resources/WebIDLParser.js": "resources/webidl2/lib/webidl2.js"
+  ]
 
   /// The text of a file in the suite folder: UTF-16 where a byte order mark says so, as a few
   /// encoding tests are, and UTF-8 otherwise. Throws for a file outside the fetched folders.

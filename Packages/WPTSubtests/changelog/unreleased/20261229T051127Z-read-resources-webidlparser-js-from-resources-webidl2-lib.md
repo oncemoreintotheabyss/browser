@@ -1,0 +1,1 @@
+- Read /resources/WebIDLParser.js from resources/webidl2/lib/webidl2.js, as wptserve serves it, so idlharness files count their subtests.

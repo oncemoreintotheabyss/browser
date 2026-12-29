@@ -1,0 +1,105 @@
+speak: never
+  speak: never
+speak: none
+  invalid
+speak-as: normal
+  speak-as: normal
+speak-as: digits spell-out
+  speak-as: keywords spell-out digits
+speak-as: no-punctuation digits
+  speak-as: keywords digits no-punctuation
+speak-as: literal-punctuation no-punctuation
+  invalid
+speak-as: normal digits
+  invalid
+pause-before: 500ms
+  pause-before: times 0.5s
+pause-before: strong
+  pause-before: strong
+pause-before: -1s
+  invalid
+pause: 1s weak
+  pause-before: times 1s
+  pause-after: weak
+pause: x-weak
+  pause-before: x-weak
+  pause-after: x-weak
+pause: 1s 2s 3s
+  invalid
+rest-after: none
+  rest-after: none
+rest: 2s
+  rest-before: times 2s
+  rest-after: times 2s
+cue-before: url(bell.wav)
+  cue-before: matched url(bell.wav)
+cue-before: url("bell.wav") -3dB
+  cue-before: matched url("bell.wav") -3dB
+cue-after: none
+  cue-after: matched none
+cue-after: 3dB
+  invalid
+cue: url(a.wav) url(b.wav) 6dB
+  cue-before: matched url(a.wav)
+  cue-after: matched url(b.wav) 6dB
+cue: none
+  cue-before: matched none
+  cue-after: matched none
+voice-volume: silent
+  voice-volume: matched silent
+voice-volume: loud -6dB
+  voice-volume: matched loud -6dB
+voice-volume: 2dB x-soft
+  voice-volume: matched 2dB x-soft
+voice-volume: silent loud
+  invalid
+voice-balance: -50
+  voice-balance: number -50
+voice-balance: leftwards
+  voice-balance: leftwards
+voice-balance: middle
+  invalid
+voice-rate: fast 120%
+  voice-rate: matched fast 120%
+voice-rate: 50%
+  voice-rate: matched 50%
+voice-rate: -10%
+  invalid
+voice-stress: reduced
+  voice-stress: reduced
+voice-duration: auto
+  voice-duration: auto
+voice-duration: 2s
+  voice-duration: times 2s
+voice-duration: -2s
+  invalid
+voice-pitch: 250Hz absolute
+  voice-pitch: matched 250Hz absolute
+voice-pitch: absolute 1kHz
+  voice-pitch: matched absolute 1kHz
+voice-pitch: high +2st
+  voice-pitch: matched high +2st
+voice-pitch: -20%
+  voice-pitch: matched -20%
+voice-pitch: 250Hz
+  voice-pitch: matched 250Hz
+voice-pitch: absolute
+  invalid
+voice-pitch: low high
+  invalid
+voice-range: x-low 2kHz
+  voice-range: matched x-low 2kHz
+voice-family: preserve
+  voice-family: matched preserve
+voice-family: "Bob", male
+  voice-family: matched "Bob" , male
+voice-family: old female 2, Mary Ann
+  voice-family: matched old female 2 , Mary Ann
+voice-family: child
+  voice-family: matched child
+voice-family: male voice
+  voice-family: matched male voice
+voice-family: preserve, male
+  invalid
+voice-family: initial
+  voice-family: initial

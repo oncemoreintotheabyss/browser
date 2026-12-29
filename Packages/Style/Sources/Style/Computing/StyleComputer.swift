@@ -58,7 +58,7 @@ struct StyleComputer {
     var values: [StyleProperty: DeclaredValue] = [:]
     var computed = ComputedElement(
       style: .initial, customProperties: customProperties, content: .normal,
-      colorScheme: parent.colorScheme)
+      colorScheme: parent.colorScheme, speech: parent.speech.inherited)
     for (id, declared) in cascaded {
       switch id {
       case .physical(let property): values[property] = declared
@@ -126,6 +126,9 @@ struct StyleComputer {
       }
     case .uncarried(PageProperty.property):
       computed.page = pageName(value, isInherit: isInherit)
+    case .uncarried(let property):
+      SpeechComputation.compute(
+        property.name, value, parent: parent.speech, into: &computed.speech)
     default:
       break
     }

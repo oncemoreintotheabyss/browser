@@ -9,11 +9,11 @@
   "path" : "encoding/idlharness.any.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "needs scripting" : 2
+    "needs scripting" : 57
   },
-  "skipped" : 2,
+  "skipped" : 57,
   "spec" : "encoding",
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 2
+  "upstreamTotal" : 57
 }

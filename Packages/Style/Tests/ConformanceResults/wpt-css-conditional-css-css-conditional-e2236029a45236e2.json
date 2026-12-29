@@ -9,9 +9,9 @@
   "path" : "css/css-conditional",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: most are reftests, which need rendering, or check the CSSOM" : 3381
+    "not run yet: most are reftests, which need rendering, or check the CSSOM" : 3419
   },
-  "skipped" : 3381,
+  "skipped" : 3419,
   "spec" : "css-conditional-5",
   "standings" : {
     "tentative" : {
@@ -22,5 +22,5 @@
   },
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 3381
+  "upstreamTotal" : 3419
 }

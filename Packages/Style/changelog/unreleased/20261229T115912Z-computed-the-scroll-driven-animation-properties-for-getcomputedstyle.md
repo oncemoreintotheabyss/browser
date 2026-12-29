@@ -1,0 +1,1 @@
+- Computed the scroll-driven animation properties for getComputedStyle().

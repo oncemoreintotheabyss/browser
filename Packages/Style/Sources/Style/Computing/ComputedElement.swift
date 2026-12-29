@@ -25,6 +25,11 @@ struct ComputedElement: Hashable {
   /// `getComputedStyle()` until something speaks.
   var speech = SpeechValues()
 
+  /// The computed scroll-driven animation properties (Scroll-driven
+  /// Animations 1), kept for `getComputedStyle()` until something animates
+  /// by them. None inherit.
+  var timelines = TimelineValues()
+
   /// The color scheme `light-dark()`, the system colors, and the initial
   /// `color` were resolved in.
   var usedColorScheme = ColorScheme.light
@@ -45,6 +50,7 @@ struct ComputedElement: Hashable {
     hasher.combine(colorScheme)
     hasher.combine(page)
     hasher.combine(speech)
+    hasher.combine(timelines)
     hasher.combine(usedColorScheme)
   }
 }

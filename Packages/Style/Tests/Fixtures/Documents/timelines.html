@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<style>
+  #scroller {
+    font-size: 10px;
+    scroll-timeline: --a x, --b;
+    timeline-scope: --a, --b;
+    animation-range: entry 2em exit;
+  }
+  #viewed {
+    view-timeline: --v inline 1em auto;
+    view-timeline-inset: 10% 10%, auto 5px;
+    animation-range-start: cover 0%;
+    animation-range-end: 50%;
+  }
+  #inherited { scroll-timeline-name: inherit; timeline-scope: all; }
+</style>
+<div id="scroller">
+  <div id="viewed">v</div>
+  <div id="inherited">i</div>
+  <div id="child">c</div>
+</div>
+<div id="plain">p</div>

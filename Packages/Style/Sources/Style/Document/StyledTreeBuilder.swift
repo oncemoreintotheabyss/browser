@@ -159,7 +159,7 @@ struct StyledTreeBuilder {
   private mutating func recordCustomProperties(of element: NodeID, _ style: ComputedElement) {
     let own = OwnPropertyValues(
       colorScheme: style.colorScheme, content: style.content, page: style.page,
-      speech: style.speech)
+      speech: style.speech, timelines: style.timelines)
     if !own.isNormal { ownProperties[element] = own }
     guard !style.customProperties.isEmpty else { return }
     customProperties[element] = style.customProperties

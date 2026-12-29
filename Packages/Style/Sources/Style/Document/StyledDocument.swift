@@ -62,8 +62,9 @@ public struct StyledDocument: Sendable {
   }
 
   /// The computed value of a DOM element's `color-scheme`, `content`, `page`,
-  /// or speech longhand (CSS Speech 1), the properties `ComputedStyle` does
-  /// not carry, serialized; nil for any other name, or an element that is not styled.
+  /// speech longhand (CSS Speech 1), or scroll-driven animation longhand
+  /// (Scroll-driven Animations 1), the properties `ComputedStyle` does not
+  /// carry, serialized; nil for any other name, or an element that is not styled.
   public func ownPropertyValue(_ name: String, of element: NodeID) -> String? {
     guard styledNodes[element] != nil else { return nil }
     let values = ownProperties[element] ?? OwnPropertyValues()
@@ -71,13 +72,14 @@ public struct StyledDocument: Sendable {
     case "color-scheme": return OwnPropertySerialization.colorScheme(values.colorScheme)
     case "content": return OwnPropertySerialization.content(values.content)
     case "page": return OwnPropertySerialization.page(values.page)
-    default: return values.speech.value(of: name)
+    default: return values.speech.value(of: name) ?? values.timelines.value(of: name)
     }
   }
 
   /// Whether `ownPropertyValue(_:of:)` gives a value for the property `name`.
   public static func isOwnProperty(_ name: String) -> Bool {
     ["color-scheme", "content", "page"].contains(name) || SpeechValues.longhands[name] != nil
+      || TimelineValues.longhands[name] != nil
   }
 
   /// The computed value of a DOM element's custom property `name`

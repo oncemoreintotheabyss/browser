@@ -91,12 +91,12 @@ public struct ScriptCookieStore: Sendable {
     }
   }
 
-  private func request(_ url: WebURL) -> CookieRequest {
+  func request(_ url: WebURL) -> CookieRequest {
     CookieRequest(url: url, sameSiteStatus: sameSiteStatus, api: .nonHTTP)
   }
 
   /// UTF-8 decode without BOM, of a byte string held as code points.
-  private static func utf8Decoded(_ isomorphic: String) -> String {
+  static func utf8Decoded(_ isomorphic: String) -> String {
     guard isomorphic.isIsomorphicString else { return "" }
 
     let bytes = isomorphic.isomorphicEncoded()

@@ -1,0 +1,1 @@
+- Added cookie change reports: each store's changes() stream, and ScriptCookieStore.changeLists(for:) for a global's change event.

@@ -18,7 +18,7 @@ enum StoreKind: CaseIterable, CustomTestStringConvertible, Sendable {
     clock: any CookieClock,
     limits: CookieStoreLimits = CookieStoreLimits(),
     directory: TemporaryDirectory
-  ) throws -> any SynchronousCookieStore {
+  ) throws -> any SynchronousCookieStore & ObservableCookieStore {
     switch self {
     case .inMemory:
       InMemoryCookieStore(clock: clock, limits: limits)

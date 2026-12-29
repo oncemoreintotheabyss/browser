@@ -47,16 +47,28 @@ final class InMemoryCookieTable: CookieTable {
     }
   }
 
-  func removeExpired(at now: Date) {
-    cookiesByKey = cookiesByKey.filter { !$0.value.isExpired(at: now) }
+  @discardableResult
+  func removeExpired(at now: Date) -> [Cookie] {
+    remove { $0.isExpired(at: now) }
   }
 
-  func removeSessionCookies() {
-    cookiesByKey = cookiesByKey.filter { $0.value.isPersistent }
+  @discardableResult
+  func removeSessionCookies() -> [Cookie] {
+    remove { !$0.isPersistent }
   }
 
-  func removeAll() {
-    cookiesByKey = [:]
+  @discardableResult
+  func removeAll() -> [Cookie] {
+    remove { _ in true }
+  }
+
+  /// Removes the cookies `isRemoved` picks, and returns them.
+  private func remove(where isRemoved: (Cookie) -> Bool) -> [Cookie] {
+    let removed = cookiesByKey.values.filter(isRemoved)
+    for cookie in removed {
+      cookiesByKey[cookie.key] = nil
+    }
+    return removed
   }
 
   /// Changes in memory cannot fail halfway, so `body` simply runs.

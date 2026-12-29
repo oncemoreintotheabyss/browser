@@ -35,14 +35,17 @@ protocol CookieTable: AnyObject {
   /// Sets the last-access-time of the cookies with these keys.
   func updateLastAccessTime(of keys: [CookieKey], to time: Date) throws
 
-  /// Removes every cookie whose expiry-time is before `now`.
-  func removeExpired(at now: Date) throws
+  /// Removes every cookie whose expiry-time is before `now`, and returns them.
+  @discardableResult
+  func removeExpired(at now: Date) throws -> [Cookie]
 
-  /// Removes every cookie that is not persistent.
-  func removeSessionCookies() throws
+  /// Removes every cookie that is not persistent, and returns them.
+  @discardableResult
+  func removeSessionCookies() throws -> [Cookie]
 
-  /// Removes every cookie.
-  func removeAll() throws
+  /// Removes every cookie, and returns them.
+  @discardableResult
+  func removeAll() throws -> [Cookie]
 
   /// Runs `body` so that its changes are kept together or not at all.
   func transaction<Result>(_ body: () throws -> Result) throws -> Result

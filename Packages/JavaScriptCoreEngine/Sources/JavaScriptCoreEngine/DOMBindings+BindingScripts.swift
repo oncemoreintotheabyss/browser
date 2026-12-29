@@ -117,6 +117,7 @@ extension DOMBindings {
     "CookieStore",
     "DocumentCookie",
     "StructuredClone",
+    "History",
     "MessageChannel",
     "WindowPostMessage",
     "Sanitizer",

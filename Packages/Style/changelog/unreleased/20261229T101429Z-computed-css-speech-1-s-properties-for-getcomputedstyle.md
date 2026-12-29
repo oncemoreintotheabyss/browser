@@ -1,0 +1,1 @@
+- Computed CSS Speech 1's properties for getComputedStyle().

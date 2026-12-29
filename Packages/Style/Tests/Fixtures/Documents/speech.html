@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<style>
+  #spoken {
+    speak: never;
+    speak-as: digits spell-out;
+    voice-balance: left;
+    voice-duration: 1500ms;
+    voice-family: "Ava", young female 2;
+    voice-stress: strong;
+    voice-volume: loud -3dB;
+    pause: 250ms strong;
+    rest-after: x-weak;
+    cue-before: url(ding.wav) 2dB;
+  }
+  #leftwards { voice-balance: leftwards; pause-before: inherit; }
+  #clamped { voice-balance: 250; }
+  #rightwards { voice-balance: rightwards; }
+  #reset { speak: initial; voice-balance: unset; }
+</style>
+<div id="spoken">
+  <div id="leftwards"><span id="rightwards">r</span></div>
+  <div id="child">c</div>
+  <div id="reset">r</div>
+</div>
+<div id="clamped">c</div>
+<div id="plain">p</div>

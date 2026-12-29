@@ -21,6 +21,10 @@ struct ComputedElement: Hashable {
   /// until something paginates. Not inherited.
   var page = PageName.auto
 
+  /// The computed speech properties (CSS Speech 1), kept for
+  /// `getComputedStyle()` until something speaks.
+  var speech = SpeechValues()
+
   /// The color scheme `light-dark()`, the system colors, and the initial
   /// `color` were resolved in.
   var usedColorScheme = ColorScheme.light
@@ -40,6 +44,7 @@ struct ComputedElement: Hashable {
     hasher.combine(content)
     hasher.combine(colorScheme)
     hasher.combine(page)
+    hasher.combine(speech)
     hasher.combine(usedColorScheme)
   }
 }

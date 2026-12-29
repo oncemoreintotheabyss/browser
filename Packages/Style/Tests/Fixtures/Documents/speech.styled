@@ -1,0 +1,39 @@
+html
+  display: block;
+  head
+    display: none;
+    style
+      display: none;
+      "\n  #spoken {\n    speak: never;\n    speak-as: digits spell-out;\n    voice-balance: left;\n    voice-duration: 1500ms;\n    voice-family: \"Ava\", young female 2;\n    voice-stress: strong;\n    voice-volume: loud -3dB;\n    pause: 250ms strong;\n    rest-after: x-weak;\n    cue-before: url(ding.wav) 2dB;\n  }\n  #leftwards { voice-balance: leftwards; pause-before: inherit; }\n  #clamped { voice-balance: 250; }\n  #rightwards { voice-balance: rightwards; }\n  #reset { speak: initial; voice-balance: unset; }\n"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    div#spoken
+      display: block;
+      "\n  "
+      div#leftwards
+        display: block;
+        span#rightwards
+          "r"
+      "\n  "
+      div#child
+        display: block;
+        "c"
+      "\n  "
+      div#reset
+        display: block;
+        "r"
+      "\n"
+    "\n"
+    div#clamped
+      display: block;
+      "c"
+    "\n"
+    div#plain
+      display: block;
+      "p"
+    "\n"

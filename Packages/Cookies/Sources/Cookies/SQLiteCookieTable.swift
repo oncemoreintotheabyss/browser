@@ -67,16 +67,25 @@ final class SQLiteCookieTable: CookieTable {
     }
   }
 
-  func removeExpired(at now: Date) throws {
-    try connection.execute("DELETE FROM cookies WHERE expiry_time < ?", [SQLiteValue(now)])
+  @discardableResult
+  func removeExpired(at now: Date) throws -> [Cookie] {
+    try remove(where: "expiry_time < ?", [SQLiteValue(now)])
   }
 
-  func removeSessionCookies() throws {
-    try connection.execute("DELETE FROM cookies WHERE is_persistent = 0")
+  @discardableResult
+  func removeSessionCookies() throws -> [Cookie] {
+    try remove(where: "is_persistent = 0")
   }
 
-  func removeAll() throws {
-    try connection.execute("DELETE FROM cookies")
+  @discardableResult
+  func removeAll() throws -> [Cookie] {
+    try remove(where: "1")
+  }
+
+  /// Deletes the rows `condition` picks, and returns them as cookies.
+  private func remove(where condition: String, _ values: [SQLiteValue] = []) throws -> [Cookie] {
+    let sql = "DELETE FROM cookies WHERE \(condition) RETURNING \(Self.columns)"
+    return try connection.query(sql, values).map(Self.cookie)
   }
 
   func transaction<Result>(_ body: () throws -> Result) throws -> Result {

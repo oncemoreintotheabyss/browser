@@ -12,16 +12,29 @@ final class PageRun {
   private var reported: ReportedResults?
   private var errors: [ScriptError] = []
 
-  init(url: String, engine: any PageScriptEngine, host: DocumentHost) {
+  /// `testDriver`, when given, takes the commands the page's `test_driver` sends.
+  init(
+    url: String, engine: any PageScriptEngine, host: DocumentHost,
+    testDriver: PageTestDriver? = nil
+  ) {
     self.url = url
     self.host = host
     realm = engine.makeWindowRealm(
       console: { [weak self] message in
+        if let command = TestDriverCommand(line: message.text) {
+          testDriver?.perform(command)
+          return
+        }
         guard let self, reported == nil else { return }
         reported = ReportedResults(line: message.text)
       },
       document: host)
     runHarnessScript(PageClock.install)
+  }
+
+  /// Runs the script that settles a `test_driver` command's promise, as a task.
+  func settle(_ answer: String) {
+    runHarnessScript(answer)
   }
 
   /// Moves the clock the page reads to `milliseconds` past its start, as its timers have.

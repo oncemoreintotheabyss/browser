@@ -1,0 +1,1 @@
+- Added test_driver's cookie commands, answered by the driver a page's caller gives.

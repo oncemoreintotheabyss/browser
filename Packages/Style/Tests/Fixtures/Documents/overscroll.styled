@@ -1,0 +1,54 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n#both { overscroll-behavior: contain; overscroll-container-type: push; }\n#pair { overscroll-behavior: none chain; }\n#block { overscroll-behavior-block: contain; }\n#vertical { writing-mode: vertical-rl; overscroll-behavior-inline: none; }\n#later { overscroll-behavior-inline: contain; overscroll-behavior-x: chain; }\n#invalid { overscroll-behavior: scroll; overscroll-container-type: pull; }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div#both
+      display: block;
+      overscroll-behavior-x: contain;
+      overscroll-behavior-y: contain;
+      overscroll-container-type: push;
+      span
+        "not inherited"
+    "\n"
+    div#pair
+      display: block;
+      overscroll-behavior-x: none;
+      overscroll-behavior-y: chain;
+      "pair"
+    "\n"
+    div#block
+      display: block;
+      overscroll-behavior-y: contain;
+      "block is y"
+    "\n"
+    div#vertical
+      display: block;
+      overscroll-behavior-y: none;
+      writing-mode: vertical-rl;
+      "inline is y"
+    "\n"
+    div#later
+      display: block;
+      overscroll-behavior-x: chain;
+      "x wins"
+    "\n"
+    p#invalid
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "initial"
+    "\n\n\n"

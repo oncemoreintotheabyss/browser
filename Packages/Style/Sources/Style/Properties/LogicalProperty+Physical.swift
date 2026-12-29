@@ -101,6 +101,9 @@ extension LogicalProperty {
     case .minimumInlineSize: return isHorizontal ? .minWidth : .minHeight
     case .overflowBlock: return isHorizontal ? .overflowY : .overflowX
     case .overflowInline: return isHorizontal ? .overflowX : .overflowY
+    case .overscrollBehaviorBlock: return isHorizontal ? .overscrollBehaviorY : .overscrollBehaviorX
+    case .overscrollBehaviorInline:
+      return isHorizontal ? .overscrollBehaviorX : .overscrollBehaviorY
     case .borderColor(let logical): return side(logical).borderColor
     case .borderStyle(let logical): return side(logical).borderStyle
     case .borderWidth(let logical): return side(logical).borderWidth

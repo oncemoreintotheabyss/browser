@@ -340,6 +340,9 @@ all: initial
   overflow-wrap: initial
   overflow-x: initial
   overflow-y: initial
+  overscroll-behavior-x: initial
+  overscroll-behavior-y: initial
+  overscroll-container-type: initial
   padding-bottom: initial
   padding-left: initial
   padding-right: initial
@@ -387,11 +390,6 @@ all: initial
   offset-path: initial
   offset-position: initial
   offset-rotate: initial
-  overscroll-behavior-block: initial
-  overscroll-behavior-inline: initial
-  overscroll-behavior-x: initial
-  overscroll-behavior-y: initial
-  overscroll-container-type: initial
   page: initial
   pause-after: initial
   pause-before: initial

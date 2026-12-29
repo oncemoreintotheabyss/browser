@@ -3,7 +3,8 @@ extension LogicalProperty {
   static let all: [LogicalProperty] =
     [
       .blockSize, .inlineSize, .maximumBlockSize, .maximumInlineSize, .minimumBlockSize,
-      .minimumInlineSize, .overflowBlock, .overflowInline,
+      .minimumInlineSize, .overflowBlock, .overflowInline, .overscrollBehaviorBlock,
+      .overscrollBehaviorInline,
     ]
     + LogicalSide.allCases.flatMap { side in
       [

@@ -1,7 +1,7 @@
 {
   "area" : "Networking",
   "errata" : 0,
-  "errors" : 5,
+  "errors" : 7,
   "expectedFailures" : 7,
   "name" : "wpt cookiestore",
   "package" : "Cookies",

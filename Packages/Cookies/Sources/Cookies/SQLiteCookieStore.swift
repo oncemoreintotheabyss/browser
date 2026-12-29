@@ -1,4 +1,5 @@
 public import Foundation
+import Synchronization
 
 /// A cookie store kept in an SQLite database file, through the system's
 /// SQLite library, so cookies outlive the process.
@@ -9,7 +10,10 @@ public import Foundation
 /// is over (at launch, unless it restores the last session).
 public actor SQLiteCookieStore: CookieStore {
   private let jar: CookieJar
-  private let table: SQLiteCookieTable
+
+  /// The table, behind a lock as well as the actor, so that a call that cannot wait for the
+  /// actor is atomic against every other call too.
+  private let table: Mutex<SQLiteCookieTable>
 
   /// Opens the database at `url`, creating it and any missing folders, and
   /// brings its tables up to date.
@@ -29,44 +33,46 @@ public actor SQLiteCookieStore: CookieStore {
     let connection = try SQLiteConnection(url: url)
     try connection.executeScript("PRAGMA journal_mode = WAL;")
     try Self.migrate(connection)
-    table = SQLiteCookieTable(connection: connection)
+    table = Mutex(SQLiteCookieTable(connection: connection))
     jar = CookieJar(clock: clock, publicSuffixList: publicSuffixList, limits: limits)
   }
 
   /// The number of migrations the database has had.
   var schemaVersion: Int {
     get throws {
-      Int(try table.connection.query("PRAGMA user_version").first?.integer(at: 0) ?? 0)
+      try table.withLock {
+        Int(try $0.connection.query("PRAGMA user_version").first?.integer(at: 0) ?? 0)
+      }
     }
   }
 
   @discardableResult
   public func receive(setCookie: String, for request: CookieRequest) throws -> Cookie? {
-    try jar.receive(setCookie: setCookie, for: request, in: table)
+    try table.withLock { try jar.receive(setCookie: setCookie, for: request, in: $0) }
   }
 
   public func cookieString(for request: CookieRequest) throws -> String {
-    try jar.cookieString(for: request, in: table)
+    try table.withLock { try jar.cookieString(for: request, in: $0) }
   }
 
   public func cookieList(for request: CookieRequest) throws -> [Cookie] {
-    try jar.cookieList(for: request, in: table)
+    try table.withLock { try jar.cookieList(for: request, in: $0) }
   }
 
   public func set(_ cookie: CookieInit, for request: CookieRequest) throws -> Bool {
-    try jar.set(cookie, for: request, in: table)
+    try table.withLock { try jar.set(cookie, for: request, in: $0) }
   }
 
   public func cookies() throws -> [Cookie] {
-    try jar.cookies(in: table)
+    try table.withLock { try jar.cookies(in: $0) }
   }
 
   public func endSession() throws {
-    try table.removeSessionCookies()
+    try table.withLock { try $0.removeSessionCookies() }
   }
 
   public func removeAll() throws {
-    try table.removeAll()
+    try table.withLock { try $0.removeAll() }
   }
 
   private static func migrate(_ connection: SQLiteConnection) throws {

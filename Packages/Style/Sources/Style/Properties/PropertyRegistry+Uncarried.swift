@@ -59,8 +59,6 @@ extension PropertyRegistry {
     "scroll-timeline": ScrollTimelineProperties.scrollTimeline,
     "scroll-timeline-axis": ScrollTimelineProperties.scrollTimelineAxis,
     "scroll-timeline-name": ScrollTimelineProperties.scrollTimelineName,
-    "scrollbar-color": ScrollbarProperties.scrollbarColor,
-    "scrollbar-width": ScrollbarProperties.scrollbarWidth,
     "speak": SpeakProperties.speak,
     "speak-as": SpeakProperties.speakAs,
     "timeline-scope": TimelineScopeProperty.definition,

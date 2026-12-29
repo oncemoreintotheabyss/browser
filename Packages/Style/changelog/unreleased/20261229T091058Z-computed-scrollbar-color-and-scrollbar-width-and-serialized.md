@@ -1,0 +1,1 @@
+- Computed scrollbar-color and scrollbar-width and serialized them for getComputedStyle().

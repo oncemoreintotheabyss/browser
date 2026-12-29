@@ -128,6 +128,8 @@
       "right": { "pixels": 9, "percent": 0 },
       "row-gap": { "percent": 5 },
       "scale": [2, 0.5, 1],
+      "scrollbar-color": { "thumb": { "red": 1, "green": 0, "blue": 0, "alpha": 1 }, "track": "currentcolor" },
+      "scrollbar-width": "thin",
       "tab-size": { "number": 4 },
       "text-align": "justify",
       "text-combine-upright": { "digits": 3 },

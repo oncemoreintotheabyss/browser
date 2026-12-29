@@ -127,6 +127,8 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case right
   case rowGap = "row-gap"
   case scale
+  case scrollbarColor = "scrollbar-color"
+  case scrollbarWidth = "scrollbar-width"
   case tabSize = "tab-size"
   case textAlign = "text-align"
   case textCombineUpright = "text-combine-upright"
@@ -190,6 +192,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .mathStyle,
       .orphans,
       .overflowWrap,
+      .scrollbarColor,
       .tabSize,
       .textAlign,
       .textCombineUpright,
@@ -249,6 +252,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .right,
       .rowGap,
       .scale,
+      .scrollbarWidth,
       .textDecorationColor, .textDecorationLine, .textDecorationStyle,
       .textDecorationThickness,
       .textUnderlineOffset,

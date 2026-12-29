@@ -1,0 +1,1 @@
+- Added scrollbar-color and scrollbar-width to the computed style.

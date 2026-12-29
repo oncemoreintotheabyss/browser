@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- CSS Scrollbars Styling 1: scrollbar-color inherits, scrollbar-width does not. -->
+<style>
+#colored { color: blue; scrollbar-color: red currentcolor; scrollbar-width: thin; }
+#none { scrollbar-width: none; }
+#invalid { scrollbar-color: red; scrollbar-width: thick; }
+</style>
+</head>
+<body>
+<div id="colored"><span>inherits the colors, not the width</span></div>
+<div id="none">none</div>
+<p id="invalid">initial</p>
+</body>
+</html>

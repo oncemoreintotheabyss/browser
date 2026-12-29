@@ -6,7 +6,18 @@ enum ScrollSerialization {
   static func value(of property: StyleProperty, in style: ComputedStyle) -> String {
     switch property {
     case .overflowAnchor: style.overflowAnchor.rawValue
+    case .scrollbarColor: scrollbarColor(style.scrollbarColor)
+    case .scrollbarWidth: style.scrollbarWidth.rawValue
     default: ""
+    }
+  }
+
+  /// `auto`, or the thumb's color then the track's.
+  private static func scrollbarColor(_ value: ScrollbarColor) -> String {
+    switch value {
+    case .auto: "auto"
+    case .colors(let thumb, let track):
+      ComputedValueSerialization.color(thumb) + " " + ComputedValueSerialization.color(track)
     }
   }
 }

@@ -118,6 +118,8 @@ enum PropertyCopier {
     .position: copier(\.position),
     .right: copier(\.right),
     .scale: copier(\.scale),
+    .scrollbarColor: copier(\.scrollbarColor),
+    .scrollbarWidth: copier(\.scrollbarWidth),
     .textAlign: copier(\.textAlign),
     .textCombineUpright: copier(\.textCombineUpright),
     .textDecorationColor: copier(\.textDecorationColor),

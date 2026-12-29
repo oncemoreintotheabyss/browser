@@ -1,0 +1,38 @@
+html
+  display: block;
+  head
+    display: none;
+    style
+      display: none;
+      "\n  #moved {\n    font-size: 10px;\n    offset-anchor: right 2em bottom 10%;\n    offset-distance: 3em;\n    offset-position: left 25% top;\n    offset-position: 25% top;\n    offset-rotate: reverse 30deg;\n  }\n  #shorthand { offset: auto ray(45deg) 50% 0.5turn / center; }\n  #fixed { offset-rotate: 45deg; offset-position: normal; }\n"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    div#moved
+      display: block;
+      font-size: 10px;
+      offset-anchor: calc(100% - 20px) 90%;
+      offset-distance: 30px;
+      offset-position: 25% 0%;
+      offset-rotate: auto 210deg;
+      span#child
+        font-size: 10px;
+        "c"
+    "\n"
+    div#shorthand
+      display: block;
+      offset-anchor: 50% 50%;
+      offset-distance: 50%;
+      offset-position: auto;
+      offset-rotate: 180deg;
+      "s"
+    "\n"
+    div#fixed
+      display: block;
+      offset-rotate: 45deg;
+      "f"
+    "\n"

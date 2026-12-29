@@ -38,6 +38,8 @@ extension StyleComputer {
     case .columnSpan, .hyphenateLimitChars, .hyphenateLimitLines, .initialLetter, .maxLines,
       .textCombineUpright:
       computeLineCount(value, for: property, in: &style)
+    case .offsetAnchor, .offsetDistance, .offsetPosition, .offsetRotate:
+      computeMotion(value, for: property, in: &style)
     case .mathDepth, .mathShift, .mathStyle:
       computeMath(value, for: property, in: &style)
     case .overscrollBehaviorX, .overscrollBehaviorY, .overscrollContainerType, .scrollbarColor,
@@ -45,6 +47,16 @@ extension StyleComputer {
       computeScroll(value, for: property, in: &style)
     case .letterSpacing, .tabSize, .wordSpacing:
       computeTextSpacing(value, for: property, in: &style)
+    default:
+      computeLayoutValue(value, for: property, in: &style)
+    }
+  }
+
+  /// The alignment, flex, and grid properties, then the rest as keywords.
+  private func computeLayoutValue(
+    _ value: SpecifiedValue, for property: StyleProperty, in style: inout ComputedStyle
+  ) {
+    switch property {
     case .alignContent, .alignItems, .alignSelf, .justifyContent, .justifyItems, .justifySelf:
       computeAlignment(value, for: property, in: &style)
     case .columnGap, .flexBasis, .flexDirection, .flexGrow, .flexShrink, .flexWrap, .order,

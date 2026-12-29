@@ -5,10 +5,9 @@
 enum OffsetShorthand {
   static let definition = PropertyDefinition(
     longhands: [
-      OffsetPositionProperty.property, OffsetPathProperty.property,
-      OffsetDistanceProperty.property, OffsetRotateProperty.property,
-      OffsetAnchorProperty.property,
-    ].map(PropertyID.uncarried),
+      .physical(.offsetPosition), .uncarried(OffsetPathProperty.property),
+      .physical(.offsetDistance), .physical(.offsetRotate), .physical(.offsetAnchor),
+    ],
     parse: parse)
 
   private static func parse(_ cursor: inout ValueCursor) -> [DeclaredValue]? {
@@ -21,10 +20,8 @@ enum OffsetShorthand {
       while !cursor.isAtEnd {
         if distance == nil, let length = cursor.attempt(ValueGrammar.lengthPercentage) {
           distance = length
-        } else if rotate == nil,
-          let matched = cursor.attempt(UncarriedGrammar.matched(OffsetRotateProperty.matches))
-        {
-          rotate = matched
+        } else if rotate == nil, let parsed = cursor.attempt(OffsetRotateProperty.parse) {
+          rotate = parsed
         } else {
           break
         }

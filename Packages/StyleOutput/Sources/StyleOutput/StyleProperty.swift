@@ -112,6 +112,10 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case minHeight = "min-height"
   case minWidth = "min-width"
   case objectPosition = "object-position"
+  case offsetAnchor = "offset-anchor"
+  case offsetDistance = "offset-distance"
+  case offsetPosition = "offset-position"
+  case offsetRotate = "offset-rotate"
   case opacity
   case order
   case orphans

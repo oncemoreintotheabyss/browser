@@ -40,6 +40,19 @@ import WPTSubtests
     #expect(scripts.allSatisfy { $0.source != nil })
   }
 
+  @Test func theIDLParserIsReadFromWhereTheServerServesItFrom() throws {
+    let scripts = try file("idl/parser.any.js").scripts()
+    #expect(scripts.first?.path == "resources/WebIDLParser.js")
+    #expect(scripts.first?.source?.contains("self.WebIDL2") == true)
+  }
+
+  @Test func theIDLParserIsReadOnlyWhenItsFolderWasFetched() throws {
+    let file = WPTTestFile(
+      path: "idl/parser.any.js", suiteFolder: WPTSubtestCounterTests.suiteFolder,
+      fetchedFolders: ["idl", "resources/webidl2"])
+    #expect(try file.scripts().first?.source != nil)
+  }
+
   @Test func aScriptNotFetchedHasNoSource() throws {
     let scripts = try file("example/missing-script.any.js").scripts()
     #expect(scripts.first?.path == "example/resources/not-fetched.js")

@@ -31,4 +31,6 @@ cd "$(dirname "$0")/.."
 # helper xhr/formdata.html loads.
 # html/dom/documents/resource-metadata-management/support holds the lastModified
 # helper xhr/responsexml-document-properties.htm loads.
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 FileAPI beacon clear-site-data client-hints common cors eventsource fetch html/dom/documents/resource-metadata-management/support html/semantics/forms/form-submission-0/resources interfaces mimesniff/mime-types mimesniff/sniffing mixed-content permissions-policy referrer-policy resources streams subresource-integrity tools upgrade-insecure-requests url xhr
+# service-workers/service-worker/resources holds the test-helpers.sub.js
+# FileAPI/historical.https.html loads (#3817).
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 FileAPI beacon clear-site-data client-hints common cors eventsource fetch html/dom/documents/resource-metadata-management/support html/semantics/forms/form-submission-0/resources interfaces mimesniff/mime-types mimesniff/sniffing mixed-content permissions-policy referrer-policy resources service-workers/service-worker/resources streams subresource-integrity tools upgrade-insecure-requests url xhr

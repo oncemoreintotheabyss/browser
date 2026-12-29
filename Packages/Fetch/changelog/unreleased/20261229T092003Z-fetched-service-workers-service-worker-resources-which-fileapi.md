@@ -1,0 +1,1 @@
+- Fetched service-workers/service-worker/resources, which FileAPI/historical.https.html loads, so its result no longer depends on other packages.

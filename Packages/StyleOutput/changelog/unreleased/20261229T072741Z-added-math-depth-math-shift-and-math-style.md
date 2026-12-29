@@ -1,0 +1,1 @@
+- Added math-depth, math-shift, and math-style to the computed style.

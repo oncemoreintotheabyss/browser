@@ -232,6 +232,7 @@ enum ValueDescription {
     switch size {
     case .absolute(let keyword): keyword
     case .larger: "larger"
+    case .math: "math"
     case .length(let length): self.length(length)
     case .smaller: "smaller"
     }

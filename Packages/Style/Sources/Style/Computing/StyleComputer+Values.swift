@@ -38,6 +38,8 @@ extension StyleComputer {
     case .columnSpan, .hyphenateLimitChars, .hyphenateLimitLines, .initialLetter, .maxLines,
       .textCombineUpright:
       computeLineCount(value, for: property, in: &style)
+    case .mathDepth, .mathShift, .mathStyle:
+      computeMath(value, for: property, in: &style)
     case .letterSpacing, .tabSize, .wordSpacing:
       computeTextSpacing(value, for: property, in: &style)
     case .alignContent, .alignItems, .alignSelf, .justifyContent, .justifyItems, .justifySelf:
@@ -60,7 +62,7 @@ extension StyleComputer {
     case (.fontFamily, .fontFamily(let families)):
       style.update(\.fontFamily, to: families.isEmpty ? ComputedStyle.initial.fontFamily : families)
     case (.fontSize, .fontSize(let size)):
-      style.update(\.fontSize, to: fontSize(size))
+      style.update(\.fontSize, to: fontSize(size, mathDepth: style.mathDepth))
     case (.fontFeatureSettings, .fontFeatureSettings(let settings)):
       style.update(\.fontFeatureSettings, to: settings)
     case (.fontStretch, .number(let percent)):

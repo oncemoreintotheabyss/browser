@@ -2,6 +2,9 @@
 struct FontGroup: Hashable, Sendable {
   var family = [FontFamily.generic(.serif)]
   var featureSettings: [FontFeatureSetting] = []
+  var mathDepth = 0
+  var mathShift = MathShift.normal
+  var mathStyle = MathStyle.normal
   var size = 16.0
   var stretch = 100.0
   var style = FontStyle.normal
@@ -18,6 +21,9 @@ struct FontGroup: Hashable, Sendable {
   init(from container: KeyedDecodingContainer<StyleProperty>) throws {
     family = try container.value(of: .fontFamily, default: family)
     featureSettings = try container.value(of: .fontFeatureSettings, default: featureSettings)
+    mathDepth = try container.value(of: .mathDepth, default: mathDepth)
+    mathShift = try container.value(of: .mathShift, default: mathShift)
+    mathStyle = try container.value(of: .mathStyle, default: mathStyle)
     size = try container.value(of: .fontSize, default: size)
     stretch = try container.value(of: .fontStretch, default: stretch)
     style = try container.value(of: .fontStyle, default: style)
@@ -35,6 +41,9 @@ struct FontGroup: Hashable, Sendable {
     try container.encode(family, as: .fontFamily, unless: initial.family)
     try container.encode(
       featureSettings, as: .fontFeatureSettings, unless: initial.featureSettings)
+    try container.encode(mathDepth, as: .mathDepth, unless: initial.mathDepth)
+    try container.encode(mathShift, as: .mathShift, unless: initial.mathShift)
+    try container.encode(mathStyle, as: .mathStyle, unless: initial.mathStyle)
     try container.encode(size, as: .fontSize, unless: initial.size)
     try container.encode(stretch, as: .fontStretch, unless: initial.stretch)
     try container.encode(style, as: .fontStyle, unless: initial.style)
@@ -64,6 +73,27 @@ extension ComputedStyle {
   public var fontFeatureSettings: [FontFeatureSetting] {
     get { font.value.featureSettings }
     set { font.value.featureSettings = newValue }
+  }
+
+  /// `math-depth`, the nesting depth that `font-size: math` scales by
+  /// (MathML Core). Initial value: 0. Inherited.
+  public var mathDepth: Int {
+    get { font.value.mathDepth }
+    set { font.value.mathDepth = newValue }
+  }
+
+  /// `math-shift`, how high superscripts are shifted (MathML Core).
+  /// Initial value: `normal`. Inherited.
+  public var mathShift: MathShift {
+    get { font.value.mathShift }
+    set { font.value.mathShift = newValue }
+  }
+
+  /// `math-style`, whether math keeps its logical height small (MathML
+  /// Core). Initial value: `normal`. Inherited.
+  public var mathStyle: MathStyle {
+    get { font.value.mathStyle }
+    set { font.value.mathStyle = newValue }
   }
 
   /// `font-size` in CSS pixels. Initial value: `medium`, which is 16.

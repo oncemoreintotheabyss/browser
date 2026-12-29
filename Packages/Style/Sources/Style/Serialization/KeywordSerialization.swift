@@ -56,7 +56,8 @@ enum KeywordSerialization {
     case .orphans: String(style.orphans)
     case .textCombineUpright: textCombineUpright(style.textCombineUpright)
     case .widows: String(style.widows)
-    default: fontVariant(of: property, in: style)
+    default:
+      MathSerialization.value(of: property, in: style) ?? fontVariant(of: property, in: style)
     }
   }
 

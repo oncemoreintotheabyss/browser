@@ -103,6 +103,9 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case marginLeft = "margin-left"
   case marginRight = "margin-right"
   case marginTop = "margin-top"
+  case mathDepth = "math-depth"
+  case mathShift = "math-shift"
+  case mathStyle = "math-style"
   case maxHeight = "max-height"
   case maxLines = "max-lines"
   case maxWidth = "max-width"
@@ -182,6 +185,9 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .lineHeight,
       .listStylePosition,
       .listStyleType,
+      .mathDepth,
+      .mathShift,
+      .mathStyle,
       .orphans,
       .overflowWrap,
       .tabSize,

@@ -1,13 +1,12 @@
 import CSSParser
+import StyleOutput
 
 /// `math-depth`: `auto-add | add(<integer>) | <integer>`, initially 0,
 /// inherited; the nesting depth that scales math's font size:
 /// [MathML Core](https://w3c.github.io/mathml-core/#propdef-math-depth).
-/// Nothing lays out math yet, and `StyleOutput` does not carry it.
+/// Nothing lays out math yet; `font-size: math` scales by it.
 enum MathDepthProperty {
-  static let property = UncarriedProperty(name: "math-depth", isInherited: true)
-
-  static let definition = PropertyDefinition.uncarried(property) { cursor in
+  static let definition = PropertyDefinition.longhand(.mathDepth) { cursor in
     if cursor.consumeKeyword("auto-add") { return .keyword("auto-add") }
     if let addition = cursor.attempt(addition) { return .mathDepthAddition(addition) }
     return cursor.consumeInteger().map(SpecifiedValue.integer)

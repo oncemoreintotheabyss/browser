@@ -1,0 +1,50 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n#compact { math-style: compact; math-shift: compact; font-size: 100px; }\n#compact > span { math-depth: auto-add; font-size: math; }\n#normal > span { math-depth: auto-add; font-size: math; }\n#added { math-depth: add(2); font-size: math; }\n#added > span { math-depth: 1; font-size: math; }\n#invalid { math-depth: 1.5; math-style: tiny; }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    div#compact
+      display: block;
+      font-size: 100px;
+      math-shift: compact;
+      math-style: compact;
+      span
+        font-size: 71px;
+        math-depth: 1;
+        math-shift: compact;
+        math-style: compact;
+        "depth 1, 71px"
+    "\n"
+    div#normal
+      display: block;
+      span
+        "depth 0, unscaled"
+    "\n"
+    div#added
+      display: block;
+      font-size: 8.0656px;
+      math-depth: 2;
+      span
+        font-size: 11.36px;
+        math-depth: 1;
+        "depth 1, back up one step"
+    "\n"
+    p#invalid
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "initial"
+    "\n\n\n"

@@ -324,6 +324,9 @@ all: initial
   margin-left: initial
   margin-right: initial
   margin-top: initial
+  math-depth: initial
+  math-shift: initial
+  math-style: initial
   max-height: initial
   max-lines: initial
   max-width: initial
@@ -377,9 +380,6 @@ all: initial
   animation-range-start: initial
   cue-after: initial
   cue-before: initial
-  math-depth: initial
-  math-shift: initial
-  math-style: initial
   offset-anchor: initial
   offset-distance: initial
   offset-path: initial

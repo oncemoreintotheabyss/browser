@@ -31,6 +31,8 @@ extension StyleComputer {
     case (.floodOpacity, .number(let number)):
       // Filter Effects 1, `flood-opacity`: clamped to [0, 1] when computed.
       style.update(\.floodOpacity, to: min(max(number, 0), 1))
+    case (.textSizeAdjust, .length(let length)):
+      style.update(\.textSizeAdjust, to: .percent(length.percentage ?? 0))
     case (.scale, .scale(let scale)):
       style.update(\.scale, to: scale)
     case (.transform, .transform(let functions)):
@@ -96,6 +98,7 @@ extension StyleComputer {
     case .overflowY: set(\.overflowY, keyword, &style)
     case .position: set(\.position, keyword, &style)
     case .textAlign: style.update(\.textAlign, to: textAlign(keyword))
+    case .textSizeAdjust: style.update(\.textSizeAdjust, to: keyword == "none" ? .none : .auto)
     case .textWrapMode: set(\.textWrapMode, keyword, &style)
     case .textWrapStyle: set(\.textWrapStyle, keyword, &style)
     case .visibility: set(\.visibility, keyword, &style)

@@ -12,6 +12,7 @@ enum TextSerialization {
     case .lineBreak: style.lineBreak.rawValue
     case .overflowWrap: style.overflowWrap.rawValue
     case .textAlign: style.textAlign.rawValue
+    case .textSizeAdjust: textSizeAdjust(style.textSizeAdjust)
     case .textWrapMode: style.textWrapMode.rawValue
     case .textWrapStyle: style.textWrapStyle.rawValue
     case .whiteSpaceCollapse: style.whiteSpaceCollapse.rawValue
@@ -19,6 +20,15 @@ enum TextSerialization {
     case .wordBreak: style.wordBreak.rawValue
     case .wordSpacing: ComputedValueSerialization.pixels(style.wordSpacing)
     default: nil
+    }
+  }
+
+  /// `auto`, `none`, or a percentage, as specified.
+  private static func textSizeAdjust(_ value: TextSizeAdjust) -> String {
+    switch value {
+    case .auto: "auto"
+    case .none: "none"
+    case .percent(let percent): ComputedValueSerialization.number(percent) + "%"
     }
   }
 }

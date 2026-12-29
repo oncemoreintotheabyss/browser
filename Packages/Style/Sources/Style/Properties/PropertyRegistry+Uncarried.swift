@@ -66,7 +66,6 @@ extension PropertyRegistry {
     "scrollbar-width": ScrollbarProperties.scrollbarWidth,
     "speak": SpeakProperties.speak,
     "speak-as": SpeakProperties.speakAs,
-    "text-size-adjust": TextSizeAdjustProperty.definition,
     "timeline-scope": TimelineScopeProperty.definition,
     "view-timeline": ViewTimelineProperties.viewTimeline,
     "view-timeline-axis": ViewTimelineProperties.viewTimelineAxis,

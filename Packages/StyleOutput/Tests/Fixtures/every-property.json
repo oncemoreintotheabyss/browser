@@ -133,6 +133,7 @@
       "text-decoration-style": "wavy",
       "text-decoration-thickness": 2,
       "text-shadow": [{ "offsetX": 1, "offsetY": 2, "blur": 3 }],
+      "text-size-adjust": { "percent": 150 },
       "text-underline-offset": 3,
       "text-wrap-mode": "nowrap",
       "text-wrap-style": "balance",

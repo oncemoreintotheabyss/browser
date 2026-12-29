@@ -19,6 +19,7 @@ struct TextGroup: Hashable, Sendable {
   var textAlign = TextAlign.start
   var textCombineUpright = TextCombineUpright.none
   var textShadow: [Shadow] = []
+  var textSizeAdjust = TextSizeAdjust.auto
   var textWrapMode = TextWrapMode.wrap
   var textWrapStyle = TextWrapStyle.auto
   var visibility = Visibility.visible
@@ -53,6 +54,7 @@ struct TextGroup: Hashable, Sendable {
     textCombineUpright = try container.value(
       of: .textCombineUpright, default: textCombineUpright)
     textShadow = try container.value(of: .textShadow, default: textShadow)
+    textSizeAdjust = try container.value(of: .textSizeAdjust, default: textSizeAdjust)
     textWrapMode = try container.value(of: .textWrapMode, default: textWrapMode)
     textWrapStyle = try container.value(of: .textWrapStyle, default: textWrapStyle)
     visibility = try container.value(of: .visibility, default: visibility)
@@ -95,6 +97,7 @@ struct TextGroup: Hashable, Sendable {
     try container.encode(
       textCombineUpright, as: .textCombineUpright, unless: initial.textCombineUpright)
     try container.encode(textShadow, as: .textShadow, unless: initial.textShadow)
+    try container.encode(textSizeAdjust, as: .textSizeAdjust, unless: initial.textSizeAdjust)
     try container.encode(textWrapMode, as: .textWrapMode, unless: initial.textWrapMode)
     try container.encode(textWrapStyle, as: .textWrapStyle, unless: initial.textWrapStyle)
     try container.encode(visibility, as: .visibility, unless: initial.visibility)
@@ -223,6 +226,13 @@ extension ComputedStyle {
   public var textShadow: [Shadow] {
     get { text.value.textShadow }
     set { text.value.textShadow = newValue }
+  }
+
+  /// `text-size-adjust`, how much text may be inflated (CSS Mobile Text
+  /// Size Adjustment 1). Initial value: `auto`. Nothing inflates text yet.
+  public var textSizeAdjust: TextSizeAdjust {
+    get { text.value.textSizeAdjust }
+    set { text.value.textSizeAdjust = newValue }
   }
 
   /// `text-wrap-mode`, half of `white-space`. Initial value: `wrap`.

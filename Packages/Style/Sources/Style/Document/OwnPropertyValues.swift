@@ -4,7 +4,8 @@
 struct OwnPropertyValues: Sendable, Hashable {
   var colorScheme = ColorSchemeValue.normal
   var content = GeneratedContent.normal
+  var page = PageName.auto
 
-  /// Whether both are `normal`, so there is nothing to keep.
+  /// Whether all are initial, so there is nothing to keep.
   var isNormal: Bool { self == Self() }
 }

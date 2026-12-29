@@ -157,7 +157,8 @@ struct StyledTreeBuilder {
   /// Keeps an element's custom properties, `color-scheme`, and `content`
   /// for `StyledDocument`, when they are not the initial ones.
   private mutating func recordCustomProperties(of element: NodeID, _ style: ComputedElement) {
-    let own = OwnPropertyValues(colorScheme: style.colorScheme, content: style.content)
+    let own = OwnPropertyValues(
+      colorScheme: style.colorScheme, content: style.content, page: style.page)
     if !own.isNormal { ownProperties[element] = own }
     guard !style.customProperties.isEmpty else { return }
     customProperties[element] = style.customProperties

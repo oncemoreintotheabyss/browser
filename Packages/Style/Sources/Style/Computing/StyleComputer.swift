@@ -124,9 +124,18 @@ struct StyleComputer {
       } else {
         computed.content = isInherit ? parent.content : .normal
       }
+    case .uncarried(PageProperty.property):
+      computed.page = pageName(value, isInherit: isInherit)
     default:
       break
     }
+  }
+
+  /// `page`, which does not inherit: `inherit` takes the parent's, and
+  /// anything else that is not a name is `auto`.
+  private func pageName(_ value: DeclaredValue, isInherit: Bool) -> PageName {
+    if case .specified(.customIdent(let name)) = value { return .named(name) }
+    return isInherit ? parent.page : .auto
   }
 
   private func apply(

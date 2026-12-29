@@ -17,6 +17,10 @@ struct ComputedElement: Hashable {
   /// Inherited.
   var colorScheme = ColorSchemeValue.normal
 
+  /// The computed `page` (CSS Paged Media 3), kept for `getComputedStyle()`
+  /// until something paginates. Not inherited.
+  var page = PageName.auto
+
   /// The color scheme `light-dark()`, the system colors, and the initial
   /// `color` were resolved in.
   var usedColorScheme = ColorScheme.light
@@ -35,6 +39,7 @@ struct ComputedElement: Hashable {
     hasher.combine(customProperties.count)
     hasher.combine(content)
     hasher.combine(colorScheme)
+    hasher.combine(page)
     hasher.combine(usedColorScheme)
   }
 }

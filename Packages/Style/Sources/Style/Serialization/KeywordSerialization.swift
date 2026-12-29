@@ -81,7 +81,7 @@ enum KeywordSerialization {
     case .fontVariantLigatures: keywords(style.fontVariantLigatures.keywords)
     case .fontVariantNumeric: keywords(style.fontVariantNumeric.keywords)
     case .fontVariantPosition: style.fontVariantPosition.rawValue
-    default: ""
+    default: ScrollSerialization.value(of: property, in: style)
     }
   }
 

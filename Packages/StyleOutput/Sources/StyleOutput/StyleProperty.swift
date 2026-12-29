@@ -112,6 +112,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case opacity
   case order
   case orphans
+  case overflowAnchor = "overflow-anchor"
   case overflowWrap = "overflow-wrap"
   case overflowX = "overflow-x"
   case overflowY = "overflow-y"
@@ -233,6 +234,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .objectPosition,
       .opacity,
       .order,
+      .overflowAnchor,
       .overflowX, .overflowY,
       .paddingBottom, .paddingLeft, .paddingRight, .paddingTop,
       .position,

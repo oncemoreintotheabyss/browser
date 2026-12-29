@@ -1,0 +1,1 @@
+- Computed text-size-adjust and serialized it for getComputedStyle().

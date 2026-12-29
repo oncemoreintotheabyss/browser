@@ -353,6 +353,7 @@ all: initial
   text-decoration-style: initial
   text-decoration-thickness: initial
   text-shadow: initial
+  text-size-adjust: initial
   text-underline-offset: initial
   text-wrap-mode: initial
   text-wrap-style: initial
@@ -420,7 +421,6 @@ all: initial
   scrollbar-width: initial
   speak: initial
   speak-as: initial
-  text-size-adjust: initial
   timeline-scope: initial
   view-timeline-axis: initial
   view-timeline-inset: initial

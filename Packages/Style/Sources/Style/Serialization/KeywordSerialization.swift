@@ -25,35 +25,23 @@ enum KeywordSerialization {
     case .fontStretch: ComputedValueSerialization.number(style.fontStretch) + "%"
     case .fontStyle: fontStyle(style.fontStyle)
     case .fontWeight: ComputedValueSerialization.number(style.fontWeight)
-    case .letterSpacing:
-      // `normal` computes to zero (CSS Text 4, section 8.2), which engines give as `normal`.
-      style.letterSpacing == 0 ? "normal" : ComputedValueSerialization.pixels(style.letterSpacing)
-    case .lineBreak: style.lineBreak.rawValue
     case .lineHeight: lineHeight(style.lineHeight)
     case .listStylePosition: style.listStylePosition.rawValue
     case .listStyleType: listStyleType(style.listStyleType)
     case .opacity: ComputedValueSerialization.number(style.opacity)
-    case .overflowWrap: style.overflowWrap.rawValue
     case .overflowX: style.overflowX.rawValue
     case .overflowY: style.overflowY.rawValue
     case .position: style.position.rawValue
     case .scale: scale(style.scale)
     case .tabSize: tabSize(style.tabSize)
-    case .textAlign: style.textAlign.rawValue
     case .textDecorationLine: decorationLine(style.textDecorationLine)
     case .textDecorationStyle: style.textDecorationStyle.rawValue
     case .textDecorationThickness: decorationThickness(style.textDecorationThickness)
     case .textUnderlineOffset: underlineOffset(style.textUnderlineOffset)
-    case .textWrapMode: style.textWrapMode.rawValue
-    case .textWrapStyle: style.textWrapStyle.rawValue
     case .visibility: style.visibility.rawValue
-    case .whiteSpaceCollapse: style.whiteSpaceCollapse.rawValue
-    case .whiteSpaceTrim: TextShorthandSerialization.whiteSpaceTrim(style.whiteSpaceTrim)
-    case .wordBreak: style.wordBreak.rawValue
-    case .wordSpacing: ComputedValueSerialization.pixels(style.wordSpacing)
     case .writingMode: style.writingMode.rawValue
     case .zIndex: zIndex(style.zIndex)
-    default: lineCount(of: property, in: style)
+    default: TextSerialization.value(of: property, in: style) ?? lineCount(of: property, in: style)
     }
   }
 

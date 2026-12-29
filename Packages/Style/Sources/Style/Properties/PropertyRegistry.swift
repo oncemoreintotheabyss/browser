@@ -175,6 +175,7 @@ enum PropertyRegistry {
     "text-decoration-style": TextDecorationProperties.textDecorationStyle,
     "text-decoration-thickness": TextDecorationProperties.textDecorationThickness,
     "text-shadow": ShadowProperties.textShadow,
+    "text-size-adjust": TextSizeAdjustProperty.definition,
     "text-underline-offset": TextDecorationProperties.textUnderlineOffset,
     "text-wrap": TextProperties.textWrap,
     "text-wrap-mode": TextProperties.textWrapMode,

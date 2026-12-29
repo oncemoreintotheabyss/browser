@@ -17,7 +17,8 @@ extension StyleComputer {
       .lineHeight:
       computeFont(value, for: property, in: &style)
     case .backgroundColor, .borderBottomColor, .borderLeftColor, .borderRightColor,
-      .borderTopColor, .color, .textDecorationColor, .webkitTextFillColor:
+      .borderTopColor, .color, .floodColor, .lightingColor, .textDecorationColor,
+      .webkitTextFillColor:
       computeColor(value, for: property, in: &style)
     case .borderBottomLeftRadius, .borderBottomRightRadius, .borderTopLeftRadius,
       .borderTopRightRadius:
@@ -92,6 +93,8 @@ extension StyleComputer {
     case .borderRightColor: style.update(\.borderRightColor, to: color)
     case .borderTopColor: style.update(\.borderTopColor, to: color)
     case .color: style.update(\.color, to: color.resolved(currentColor: parent.style.color))
+    case .floodColor: style.update(\.floodColor, to: color)
+    case .lightingColor: style.update(\.lightingColor, to: color)
     case .textDecorationColor: style.update(\.textDecorationColor, to: color)
     case .webkitTextFillColor: style.update(\.webkitTextFillColor, to: color)
     default: break

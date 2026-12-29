@@ -28,6 +28,9 @@ extension StyleComputer {
     case (.opacity, .number(let number)):
       // CSS Color 4, section 3.3: clamped to [0, 1] when computed.
       style.update(\.opacity, to: min(max(number, 0), 1))
+    case (.floodOpacity, .number(let number)):
+      // Filter Effects 1, `flood-opacity`: clamped to [0, 1] when computed.
+      style.update(\.floodOpacity, to: min(max(number, 0), 1))
     case (.scale, .scale(let scale)):
       style.update(\.scale, to: scale)
     case (.transform, .transform(let functions)):
@@ -72,6 +75,7 @@ extension StyleComputer {
     case .borderTopStyle: set(\.borderTopStyle, keyword, &style)
     case .boxSizing: set(\.boxSizing, keyword, &style)
     case .clear: set(\.clear, keyword, &style)
+    case .colorInterpolationFilters: set(\.colorInterpolationFilters, keyword, &style)
     case .contain: style.update(\.contain, to: .none)
     case .contentVisibility: set(\.contentVisibility, keyword, &style)
     case .direction: set(\.direction, keyword, &style)

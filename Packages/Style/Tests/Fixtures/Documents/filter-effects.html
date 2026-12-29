@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- Filter Effects 1: flood-color, flood-opacity, and lighting-color do not inherit; color-interpolation-filters does. -->
+<style>
+#flood { flood-color: rgb(0 128 0); flood-opacity: 150%; }
+#faint { flood-opacity: -0.5; }
+#light { lighting-color: currentcolor; }
+#space { color-interpolation-filters: sRGB; }
+#invalid { flood-color: 10px; color-interpolation-filters: rgb; }
+</style>
+</head>
+<body>
+<div id="flood"><span>initial flood</span></div>
+<p id="faint">flood-opacity 0</p>
+<div id="light"><span>initial light</span></div>
+<div id="space"><span>inherits srgb</span></div>
+<p id="invalid">initial</p>
+</body>
+</html>

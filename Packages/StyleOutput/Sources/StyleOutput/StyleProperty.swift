@@ -44,6 +44,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case boxSizing = "box-sizing"
   case clear
   case color
+  case colorInterpolationFilters = "color-interpolation-filters"
   case columnGap = "column-gap"
   case columnSpan = "column-span"
   case contain
@@ -60,6 +61,8 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case flexShrink = "flex-shrink"
   case flexWrap = "flex-wrap"
   case float
+  case floodColor = "flood-color"
+  case floodOpacity = "flood-opacity"
   case fontFamily = "font-family"
   case fontFeatureSettings = "font-feature-settings"
   case fontSize = "font-size"
@@ -91,6 +94,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case justifySelf = "justify-self"
   case left
   case letterSpacing = "letter-spacing"
+  case lightingColor = "lighting-color"
   case lineBreak = "line-break"
   case lineHeight = "line-height"
   case listStylePosition = "list-style-position"
@@ -154,6 +158,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   public var isInherited: Bool {
     switch self {
     case .color,
+      .colorInterpolationFilters,
       .direction,
       .dominantBaseline,
       .fontFamily,
@@ -214,6 +219,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .display,
       .flexBasis, .flexDirection, .flexGrow, .flexShrink, .flexWrap,
       .float,
+      .floodColor, .floodOpacity,
       .gridAutoColumns, .gridAutoFlow, .gridAutoRows,
       .gridColumnEnd, .gridColumnStart, .gridRowEnd, .gridRowStart,
       .gridTemplateAreas, .gridTemplateColumns, .gridTemplateRows,
@@ -221,6 +227,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
       .initialLetter,
       .justifyContent, .justifyItems, .justifySelf,
       .left,
+      .lightingColor,
       .marginBottom, .marginLeft, .marginRight, .marginTop,
       .maxHeight, .maxLines, .maxWidth, .minHeight, .minWidth,
       .objectPosition,

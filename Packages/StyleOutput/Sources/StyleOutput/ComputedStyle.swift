@@ -25,6 +25,7 @@ public struct ComputedStyle: Sendable, Hashable {
   private static let initialBorder = Shared(BorderGroup())
   private static let initialBox = Shared(BoxGroup())
   private static let initialCounters = Shared(CounterGroup())
+  private static let initialFilter = Shared(FilterGroup())
   private static let initialFlex = Shared(FlexGroup())
   private static let initialDecoration = Shared(DecorationGroup())
   private static let initialFont = Shared(FontGroup())
@@ -38,6 +39,7 @@ public struct ComputedStyle: Sendable, Hashable {
   var border: Shared<BorderGroup>
   var box: Shared<BoxGroup>
   var counters: Shared<CounterGroup>
+  var filter: Shared<FilterGroup>
   var flex: Shared<FlexGroup>
   var decoration: Shared<DecorationGroup>
   var font: Shared<FontGroup>
@@ -53,6 +55,7 @@ public struct ComputedStyle: Sendable, Hashable {
     border = Self.initialBorder
     box = Self.initialBox
     counters = Self.initialCounters
+    filter = Self.initialFilter
     flex = Self.initialFlex
     decoration = Self.initialDecoration
     font = Self.initialFont
@@ -96,6 +99,7 @@ extension ComputedStyle: Codable {
     border = Self.shared(try BorderGroup(from: container), orInitial: Self.initialBorder)
     box = Self.shared(try BoxGroup(from: container), orInitial: Self.initialBox)
     counters = Self.shared(try CounterGroup(from: container), orInitial: Self.initialCounters)
+    filter = Self.shared(try FilterGroup(from: container), orInitial: Self.initialFilter)
     flex = Self.shared(try FlexGroup(from: container), orInitial: Self.initialFlex)
     decoration = Self.shared(
       try DecorationGroup(from: container), orInitial: Self.initialDecoration)
@@ -115,6 +119,7 @@ extension ComputedStyle: Codable {
     try border.value.encode(to: &container)
     try box.value.encode(to: &container)
     try counters.value.encode(to: &container)
+    try filter.value.encode(to: &container)
     try flex.value.encode(to: &container)
     try decoration.value.encode(to: &container)
     try font.value.encode(to: &container)

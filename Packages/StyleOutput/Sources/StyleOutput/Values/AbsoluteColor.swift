@@ -14,6 +14,9 @@ public struct AbsoluteColor: Sendable, Hashable, Codable {
   /// Fully transparent black, the keyword `transparent`.
   public static let transparent = Self(red: 0, green: 0, blue: 0, alpha: 0)
 
+  /// Opaque white, the initial value of `lighting-color`.
+  public static let white = Self(red: 1, green: 1, blue: 1, alpha: 1)
+
   /// The red component, from 0 to 1.
   public var red: Double
 

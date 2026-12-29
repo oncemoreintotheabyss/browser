@@ -1,0 +1,1 @@
+- Computed flood-color, flood-opacity, lighting-color, and color-interpolation-filters, and serialized them for getComputedStyle().

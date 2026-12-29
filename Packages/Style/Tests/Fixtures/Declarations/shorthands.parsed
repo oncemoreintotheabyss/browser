@@ -266,6 +266,7 @@ all: initial
   box-sizing: initial
   clear: initial
   color: initial
+  color-interpolation-filters: initial
   column-gap: initial
   column-span: initial
   contain: initial
@@ -281,6 +282,8 @@ all: initial
   flex-shrink: initial
   flex-wrap: initial
   float: initial
+  flood-color: initial
+  flood-opacity: initial
   font-family: initial
   font-feature-settings: initial
   font-size: initial
@@ -312,6 +315,7 @@ all: initial
   justify-self: initial
   left: initial
   letter-spacing: initial
+  lighting-color: initial
   line-break: initial
   line-height: initial
   list-style-position: initial
@@ -369,12 +373,8 @@ all: initial
   content: initial
   animation-range-end: initial
   animation-range-start: initial
-  color-interpolation-filters: initial
   cue-after: initial
   cue-before: initial
-  flood-color: initial
-  flood-opacity: initial
-  lighting-color: initial
   math-depth: initial
   math-shift: initial
   math-style: initial

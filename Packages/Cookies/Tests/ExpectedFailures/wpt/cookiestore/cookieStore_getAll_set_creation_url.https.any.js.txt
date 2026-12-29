@@ -1,1 +1,0 @@
-cookieStore.set and cookieStore.getAll use the creation url

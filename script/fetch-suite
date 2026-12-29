@@ -19,6 +19,12 @@
 # Suites live in a cache shared by every clone and worktree on the machine, so
 # each one is downloaded once. Suites/ is gitignored; never commit a suite.
 #
+# Other runs read a suite's checkout while a fetch adds to it, so a fetch only
+# adds folders: it never drops one, and never rewrites a file already there.
+# A folder no package asks for any more stays, which is harmless. Never change
+# a checkout in the cache by hand (no git sparse-checkout, no git checkout):
+# narrowing one deletes files that tests in other worktrees are reading.
+#
 # Each suite is fetched from the project's own fork,
 # https://github.com/oncemoreintotheabyss/<name>, so a suite whose upstream
 # disappears or goes private still builds. The fork is kept in step with

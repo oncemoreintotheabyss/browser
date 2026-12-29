@@ -1,0 +1,1 @@
+- Documented that script/fetch-suite only adds to a shared suite checkout, and that the cache is never changed by hand.

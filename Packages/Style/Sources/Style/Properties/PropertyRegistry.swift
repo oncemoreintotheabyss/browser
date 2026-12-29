@@ -6,7 +6,8 @@
 /// One entry per line, in alphabetical order.
 enum PropertyRegistry {
   static func definition(named name: String) -> PropertyDefinition? {
-    definitions[name] ?? uncarriedDefinitions[name] ?? legacyAliases[name]
+    definitions[name] ?? flowRelativeDefinitions[name] ?? uncarriedDefinitions[name]
+      ?? legacyAliases[name]
   }
 
   private static let definitions: [String: PropertyDefinition] = [
@@ -31,23 +32,7 @@ enum PropertyRegistry {
     "background-size": BackgroundProperties.backgroundSize,
     "baseline-shift": VerticalAlignGrammar.baselineShift,
     "baseline-source": VerticalAlignGrammar.baselineSource,
-    "block-size": SizeProperties.blockSize,
     "border": BorderProperties.border,
-    "border-block": BorderProperties.axis(.blockStart, .blockEnd),
-    "border-block-color": SpacingProperties.blockPair(
-      LogicalProperty.borderColor, ValueGrammar.color),
-    "border-block-end": BorderProperties.logicalSide(.blockEnd),
-    "border-block-end-color": .logical(.borderColor(.blockEnd), ValueGrammar.color),
-    "border-block-end-style": .logical(.borderStyle(.blockEnd), ValueGrammar.lineStyle),
-    "border-block-end-width": .logical(.borderWidth(.blockEnd), ValueGrammar.lineWidth),
-    "border-block-start": BorderProperties.logicalSide(.blockStart),
-    "border-block-start-color": .logical(.borderColor(.blockStart), ValueGrammar.color),
-    "border-block-start-style": .logical(.borderStyle(.blockStart), ValueGrammar.lineStyle),
-    "border-block-start-width": .logical(.borderWidth(.blockStart), ValueGrammar.lineWidth),
-    "border-block-style": SpacingProperties.blockPair(
-      LogicalProperty.borderStyle, ValueGrammar.lineStyle),
-    "border-block-width": SpacingProperties.blockPair(
-      LogicalProperty.borderWidth, ValueGrammar.lineWidth),
     "border-bottom": BorderProperties.side(.bottom),
     "border-bottom-color": .longhand(.borderBottomColor, ValueGrammar.color),
     "border-bottom-left-radius": BorderRadiusProperties.corner(.borderBottomLeftRadius),
@@ -55,21 +40,6 @@ enum PropertyRegistry {
     "border-bottom-style": .longhand(.borderBottomStyle, ValueGrammar.lineStyle),
     "border-bottom-width": .longhand(.borderBottomWidth, ValueGrammar.lineWidth),
     "border-color": BorderProperties.borderColor,
-    "border-inline": BorderProperties.axis(.inlineStart, .inlineEnd),
-    "border-inline-color": SpacingProperties.inlinePair(
-      LogicalProperty.borderColor, ValueGrammar.color),
-    "border-inline-end": BorderProperties.logicalSide(.inlineEnd),
-    "border-inline-end-color": .logical(.borderColor(.inlineEnd), ValueGrammar.color),
-    "border-inline-end-style": .logical(.borderStyle(.inlineEnd), ValueGrammar.lineStyle),
-    "border-inline-end-width": .logical(.borderWidth(.inlineEnd), ValueGrammar.lineWidth),
-    "border-inline-start": BorderProperties.logicalSide(.inlineStart),
-    "border-inline-start-color": .logical(.borderColor(.inlineStart), ValueGrammar.color),
-    "border-inline-start-style": .logical(.borderStyle(.inlineStart), ValueGrammar.lineStyle),
-    "border-inline-start-width": .logical(.borderWidth(.inlineStart), ValueGrammar.lineWidth),
-    "border-inline-style": SpacingProperties.inlinePair(
-      LogicalProperty.borderStyle, ValueGrammar.lineStyle),
-    "border-inline-width": SpacingProperties.inlinePair(
-      LogicalProperty.borderWidth, ValueGrammar.lineWidth),
     "border-left": BorderProperties.side(.left),
     "border-left-color": .longhand(.borderLeftColor, ValueGrammar.color),
     "border-left-style": .longhand(.borderLeftStyle, ValueGrammar.lineStyle),
@@ -153,18 +123,10 @@ enum PropertyRegistry {
     "hyphenate-limit-chars": HyphenateLimitCharsProperty.definition,
     "hyphenate-limit-lines": HyphenateLimitLinesProperty.definition,
     "initial-letter": InitialLetterProperty.definition,
-    "inline-size": SizeProperties.inlineSize,
     "justify-content": FlexProperties.justifyContent,
     "justify-items": GridProperties.justifyItems,
     "justify-self": GridProperties.justifySelf,
     "inset": SpacingProperties.inset,
-    "inset-block": SpacingProperties.blockPair(LogicalProperty.inset, SpacingProperties.insetValue),
-    "inset-block-end": .logical(.inset(.blockEnd), SpacingProperties.insetValue),
-    "inset-block-start": .logical(.inset(.blockStart), SpacingProperties.insetValue),
-    "inset-inline": SpacingProperties.inlinePair(
-      LogicalProperty.inset, SpacingProperties.insetValue),
-    "inset-inline-end": .logical(.inset(.inlineEnd), SpacingProperties.insetValue),
-    "inset-inline-start": .logical(.inset(.inlineStart), SpacingProperties.insetValue),
     "left": .longhand(.left, SpacingProperties.insetValue),
     "letter-spacing": TextProperties.letterSpacing,
     "lighting-color": LightingColorProperty.definition,
@@ -174,26 +136,14 @@ enum PropertyRegistry {
     "list-style-position": ListStyleProperties.listStylePosition,
     "list-style-type": ListStyleProperties.listStyleType,
     "margin": SpacingProperties.margin,
-    "margin-block": SpacingProperties.blockPair(
-      LogicalProperty.margin, SpacingProperties.marginValue),
-    "margin-block-end": .logical(.margin(.blockEnd), SpacingProperties.marginValue),
-    "margin-block-start": .logical(.margin(.blockStart), SpacingProperties.marginValue),
     "margin-bottom": .longhand(.marginBottom, SpacingProperties.marginValue),
-    "margin-inline": SpacingProperties.inlinePair(
-      LogicalProperty.margin, SpacingProperties.marginValue),
-    "margin-inline-end": .logical(.margin(.inlineEnd), SpacingProperties.marginValue),
-    "margin-inline-start": .logical(.margin(.inlineStart), SpacingProperties.marginValue),
     "margin-left": .longhand(.marginLeft, SpacingProperties.marginValue),
     "margin-right": .longhand(.marginRight, SpacingProperties.marginValue),
     "margin-top": .longhand(.marginTop, SpacingProperties.marginValue),
-    "max-block-size": SizeProperties.maxBlockSize,
     "max-height": SizeProperties.maxHeight,
     "max-lines": MaxLinesProperty.definition,
-    "max-inline-size": SizeProperties.maxInlineSize,
     "max-width": SizeProperties.maxWidth,
-    "min-block-size": SizeProperties.minBlockSize,
     "min-height": SizeProperties.minHeight,
-    "min-inline-size": SizeProperties.minInlineSize,
     "min-width": SizeProperties.minWidth,
     "object-position": ObjectPositionProperty.definition,
     "opacity": BoxProperties.opacity,
@@ -201,21 +151,11 @@ enum PropertyRegistry {
     "orphans": FragmentationProperties.orphans,
     "overflow": BoxProperties.overflow,
     "overflow-anchor": OverflowAnchorProperty.definition,
-    "overflow-block": BoxProperties.overflowBlock,
-    "overflow-inline": BoxProperties.overflowInline,
     "overflow-wrap": TextProperties.overflowWrap,
     "overflow-x": BoxProperties.overflowX,
     "overflow-y": BoxProperties.overflowY,
     "padding": SpacingProperties.padding,
-    "padding-block": SpacingProperties.blockPair(
-      LogicalProperty.padding, SpacingProperties.paddingValue),
-    "padding-block-end": .logical(.padding(.blockEnd), SpacingProperties.paddingValue),
-    "padding-block-start": .logical(.padding(.blockStart), SpacingProperties.paddingValue),
     "padding-bottom": .longhand(.paddingBottom, SpacingProperties.paddingValue),
-    "padding-inline": SpacingProperties.inlinePair(
-      LogicalProperty.padding, SpacingProperties.paddingValue),
-    "padding-inline-end": .logical(.padding(.inlineEnd), SpacingProperties.paddingValue),
-    "padding-inline-start": .logical(.padding(.inlineStart), SpacingProperties.paddingValue),
     "padding-left": .longhand(.paddingLeft, SpacingProperties.paddingValue),
     "padding-right": .longhand(.paddingRight, SpacingProperties.paddingValue),
     "padding-top": .longhand(.paddingTop, SpacingProperties.paddingValue),

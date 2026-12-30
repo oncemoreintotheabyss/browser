@@ -1,0 +1,1 @@
+- Ran the property parsing files of `css-page`, `css-size-adjust`, `css-viewport`, `css-will-change`, and `filter-effects`.

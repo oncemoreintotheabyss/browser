@@ -35,6 +35,8 @@ import WPTSubtests
     "css/css-images/parsing/",
     "css/css-text-decor/parsing/",
     "css/css-ui/parsing/",
+    "css/css-will-change/parsing/",
+    "css/filter-effects/parsing/",
   ]
 
   @Test func findsTheTestFiles() throws {

@@ -1,0 +1,1 @@
+Property text-size-adjust value 'none'

@@ -46,7 +46,9 @@ import WPTSubtests
     "css/css-display/parsing/",
     "css/css-lists/parsing/",
     "css/css-logical/parsing/",
+    "css/css-page/parsing/",
     "css/css-position/parsing/",
+    "css/css-viewport/zoom/parsing/",
     "css/css-writing-modes/parsing/",
   ]
 

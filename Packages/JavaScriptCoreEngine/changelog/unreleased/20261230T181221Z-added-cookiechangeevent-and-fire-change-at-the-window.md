@@ -1,0 +1,1 @@
+- Added `CookieChangeEvent` and fire `change` at the window's `cookieStore` when the page reports a cookie change (#3811).

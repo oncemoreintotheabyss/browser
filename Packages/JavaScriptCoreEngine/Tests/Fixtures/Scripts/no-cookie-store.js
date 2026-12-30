@@ -1,1 +1,1 @@
-console.log(typeof cookieStore, typeof CookieStore);
+console.log(typeof cookieStore, typeof CookieStore, typeof CookieChangeEvent);

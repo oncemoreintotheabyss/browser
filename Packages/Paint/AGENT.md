@@ -64,12 +64,15 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
   An image not loaded draws nothing; its box still paints its background and border.
 - `visibility: hidden` and `collapse`: the box paints nothing of its own; its descendants still paint if they are visible.
 - `opacity` below 1: a stacking context in a `pushOpacity` group.
-- Stacking contexts: the root, a positioned box with an integer `z-index`, `position: fixed` or `sticky`, `opacity` below 1, paint or layout containment, `transform` or `scale` other than `none`.
+- Stacking contexts: the root, a positioned box with an integer `z-index`, `position: fixed` or `sticky`, `opacity` below 1, paint or layout containment, `transform`, `scale`, or `offset-path` other than `none`.
   A positioned box with `z-index: auto` is painted in step 8 and leaves its positioned descendants to the parent stacking context.
 - `transform` and `scale` (CSS Transforms 1 and 2): the box and everything in it is painted inside one `pushTransform`, about the center of its border box, inside the clips of the boxes around it and outside its own opacity group and clip (`BoxTransform`).
   A box whose matrix cannot be inverted is not painted.
   Edges are rounded to device pixels before the transform.
   A non-atomic inline box is not transformed, and the canvas is not, whatever the root's transform is.
+- `offset-path` and the other `offset-*` properties (Motion Path 1): a translation that puts the box's anchor on the path and a rotation about it, inside `scale` and outside `transform` (`Motion/`, from `OffsetTransform`).
+  The path is drawn in a box of the element that forms the containing block, which `StackingContextBuilder` finds from the box Layout put the fragment in; an absolutely positioned box whose containing block is a positioned inline box gets the block around that instead.
+  A URL is `path("m 0 0")`, as for an element that is not a shape, since no SVG shape is drawn.
 - `overflow` other than `visible` on a block container or inline-block: its descendants are clipped to its padding box.
   With `clip` on one axis and `visible` on the other, only one axis is clipped.
   A positioned descendant painted later gets the clips of the boxes between it and its stacking context pushed again.

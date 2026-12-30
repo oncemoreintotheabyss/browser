@@ -1,11 +1,11 @@
 /// The computed value of `offset-anchor`: the point of a box that is put on
-/// its `offset-path`. Nothing moves boxes along a path yet.
+/// its `offset-path`.
 ///
 /// [Motion Path 1](https://drafts.csswg.org/motion-1/#offset-anchor-property)
 ///
 /// In JSON: `"auto"`, or a position as `[horizontal, vertical]`.
 public enum OffsetAnchor: Sendable, Hashable {
-  /// The box's `offset-position`, or its center when that is `normal` or `auto`.
+  /// The box's transform origin.
   case auto
 
   /// A point in the box, as `background-position` has it.

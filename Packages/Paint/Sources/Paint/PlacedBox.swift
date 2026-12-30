@@ -36,3 +36,7 @@ extension Point {
     Point(x: x + other.x, y: y + other.y)
   }
 }
+
+extension Rectangle {
+  var center: Point { Point(x: origin.x + size.width / 2, y: origin.y + size.height / 2) }
+}

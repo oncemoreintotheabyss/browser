@@ -28,18 +28,27 @@ struct CornerRadii: Hashable {
 
   /// The radii `style` gives a box whose border box is `borderBox`.
   init(style: ComputedStyle, borderBox: Rectangle) {
-    let width = borderBox.size.width
-    let height = borderBox.size.height
+    let corners = InsetShape.Corners(
+      topLeft: style.borderTopLeftRadius, topRight: style.borderTopRightRadius,
+      bottomRight: style.borderBottomRightRadius, bottomLeft: style.borderBottomLeftRadius)
+    self.init(corners: corners, percentagesOf: borderBox.size, fitting: borderBox.size)
+  }
+
+  /// The radii of `corners`, percentages being of `reference`, reduced to
+  /// fit a rectangle of size `size`.
+  init(corners: InsetShape.Corners, percentagesOf reference: Size, fitting size: Size) {
+    let width = size.width
+    let height = size.height
     func resolved(_ radius: CornerRadius) -> Size {
       Size(
-        width: max(0, radius.horizontal.resolved(against: width)),
-        height: max(0, radius.vertical.resolved(against: height)))
+        width: max(0, radius.horizontal.resolved(against: reference.width)),
+        height: max(0, radius.vertical.resolved(against: reference.height)))
     }
     self.init(
-      topLeft: resolved(style.borderTopLeftRadius),
-      topRight: resolved(style.borderTopRightRadius),
-      bottomRight: resolved(style.borderBottomRightRadius),
-      bottomLeft: resolved(style.borderBottomLeftRadius)
+      topLeft: resolved(corners.topLeft),
+      topRight: resolved(corners.topRight),
+      bottomRight: resolved(corners.bottomRight),
+      bottomLeft: resolved(corners.bottomLeft)
     )
     let factors = [
       width / (topLeft.width + topRight.width),

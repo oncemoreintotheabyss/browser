@@ -69,8 +69,10 @@ public struct DocumentPainter: Sendable {
     }
     guard let root = fragmentTree.root else { return displayList }
 
-    let rootLayer = StackingContextBuilder(styledTree: styledTree, snapping: snapping)
-      .rootLayer(for: root)
+    let builder = StackingContextBuilder(
+      styledTree: styledTree, snapping: snapping,
+      viewport: Rectangle(origin: Point(x: 0, y: 0), size: fragmentTree.viewport))
+    let rootLayer = builder.rootLayer(for: root)
     var painter = LayerPainter(
       styledTree: styledTree,
       snapping: snapping,

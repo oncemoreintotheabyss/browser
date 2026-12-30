@@ -1,0 +1,1 @@
+- Tested Cross-Origin-Resource-Policy and interim responses against wptserve, and deleted the ports of its `inspect-headers.py` and pipes.

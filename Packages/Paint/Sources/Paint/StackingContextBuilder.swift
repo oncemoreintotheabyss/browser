@@ -11,7 +11,9 @@ struct StackingContextBuilder {
   /// The root element's stacking context, with every layer under it.
   func rootLayer(for root: BoxFragment) -> Layer {
     let placed = PlacedBox(box: root, parentOrigin: Point(x: 0, y: 0))
-    var layer = Layer(placed: placed, role: role(of: root, isRoot: true), isRoot: true, clips: [])
+    var layer = Layer(
+      placed: placed, role: role(of: root, isRoot: true), isRoot: true, clips: [],
+      transform: transform(of: placed))
     collect(root.children, parentOrigin: placed.origin, clips: [], into: &layer)
     return layer
   }
@@ -38,7 +40,9 @@ struct StackingContextBuilder {
         collect(box.children, parentOrigin: placed.origin, clips: innerClips, into: &context)
         continue
       }
-      var layer = Layer(placed: placed, role: boxRole, isRoot: false, clips: clips)
+      var layer = Layer(
+        placed: placed, role: boxRole, isRoot: false, clips: clips, transform: transform(of: placed)
+      )
       if boxRole.isStackingContext {
         collect(box.children, parentOrigin: placed.origin, clips: [], into: &layer)
         context.add(layer)
@@ -52,6 +56,13 @@ struct StackingContextBuilder {
   private func role(of box: BoxFragment, isRoot: Bool) -> PaintRole {
     guard let node = box.node else { return .anonymous }
     return PaintRole(style: styledTree.style(of: node), kind: box.kind, isRoot: isRoot)
+  }
+
+  private func transform(of placed: PlacedBox) -> TransformMatrix? {
+    guard let node = placed.box.node else { return nil }
+    let style = styledTree.style(of: node)
+    guard BoxTransform.applies(to: placed.box.kind, style: style) else { return nil }
+    return BoxTransform(style: style).matrix(for: placed.borderBox)
   }
 
   private func clip(of placed: PlacedBox) -> [Command] {

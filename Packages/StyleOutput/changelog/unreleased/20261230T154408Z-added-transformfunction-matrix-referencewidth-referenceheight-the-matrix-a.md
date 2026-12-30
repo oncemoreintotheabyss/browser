@@ -1,0 +1,1 @@
+- Added `TransformFunction.matrix(referenceWidth:referenceHeight:)`, the matrix a transform function stands for.

@@ -1,5 +1,6 @@
 import DisplayList
 import Layout
+import StyleOutput
 
 /// A box that is painted apart from the normal flow of its stacking
 /// context: a stacking context, or a positioned box with `z-index: auto`.
@@ -28,6 +29,10 @@ struct Layer {
   /// push them (rectangular or rounded). Painting in tree order would have
   /// pushed them; painting the layer apart has to push them again.
   var clips: [Command]
+
+  /// The transform the box and everything in it is painted in, inside
+  /// `clips`, or nil when it has none.
+  var transform: TransformMatrix?
 
   /// Child stacking contexts with negative levels, in painting order.
   var negativeLayers: [Layer] = []

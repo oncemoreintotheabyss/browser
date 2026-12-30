@@ -7,9 +7,8 @@ import WebURL
 /// A fake `HTTPNetwork` that never touches the network. `http(s)://fixture.test/<name>` is
 /// `Tests/Fixtures/Responses/<name>.asis`, a whole HTTP/1.1 response as bytes (status line,
 /// headers, blank line, body: wptserve's `.asis` format), read by `HTTP1ResponseParser`.
-/// Paths under `/redirect.py` run `WPTRedirect`, a port of web-platform-tests'
-/// `fetch/api/resources/redirect.py`, and `/echo-as-json.py` is `WPTEchoAsJSON`. Every request
-/// it is sent is kept, in order, in `requests`.
+/// `/echo-as-json.py` is `WPTEchoAsJSON`. Every request it is sent is kept, in order, in
+/// `requests`.
 final class FixtureNetwork: HTTPNetwork {
   struct NotFound: Error {}
 
@@ -21,24 +20,15 @@ final class FixtureNetwork: HTTPNetwork {
 
   func send(_ request: Request) async throws -> Response {
     sent.withLock { $0.append(request) }
-    let url = request.currentURL
-    guard case .segments(let segments) = url.path, let name = segments.last else {
+    guard case .segments(let segments) = request.currentURL.path, let name = segments.last else {
       throw NotFound()
     }
-    let isPreflight = request.method == Method("OPTIONS")
     switch name {
     case "bad-br-body.py": return WPTBadContentEncoding.response(coding: "br")
     case "bad-gzip-body.py": return WPTBadContentEncoding.response(coding: "gzip")
     case "bad-zstd-body.py": return WPTBadContentEncoding.response(coding: "zstd")
     case "echo-as-json.py": return WPTEchoAsJSON.response(to: request)
-    case "redirect.py":
-      let count = requests.count {
-        $0.currentURL.path.serialized.hasSuffix("/redirect.py") && $0.method != Method("OPTIONS")
-      }
-      return WPTRedirect.response(
-        to: url, origin: request.headerList.get("Origin"), count: count, isPreflight: isPreflight)
-    default:
-      return try fileResponse(name: name, for: request)
+    default: return try fileResponse(name: name, for: request)
     }
   }
 

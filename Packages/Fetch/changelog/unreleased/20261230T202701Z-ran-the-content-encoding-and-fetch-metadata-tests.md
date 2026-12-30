@@ -1,0 +1,1 @@
+- Ran the content-encoding and Fetch metadata tests against wptserve, and deleted the last ports of its handlers and its static files.

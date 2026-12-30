@@ -66,7 +66,7 @@ Run `script/bootstrap` once, then `script/test`. web-platform-tests at `81d7e265
 `Suites/wpt` holds links to the folders `script/bootstrap` fetches and nothing else, so a page that asks for a file outside them gets a 404: add its folder there.
 The tests are two targets: `FetchTests` holds the unit and fixture tests, and `FetchConformanceTests` the ratchets on web-platform-tests, with everything only they need (ConformanceRunner, JavaScriptCoreEngine, WPTTestharness, WPTSubtests, JSParser, Style, and the rest).
 `swift test --filter FetchTests` is the fast loop; `script/test` runs both.
-What both use (`Fixtures`, `FixtureNetwork` and its ports of wptserve's handlers, `HTTP1Feed`, `WPTServer.network()`, and `RecordingNetwork`, which keeps what a real network is sent) is the `FetchTestSupport` target in `Tests/FetchTestSupport/`, which each imports `@testable`.
+What both use (`Fixtures`, `FixtureNetwork`, `HTTP1Feed`, `WPTServer.network()`, and `RecordingNetwork`, which keeps what a real network is sent) is the `FetchTestSupport` target in `Tests/FetchTestSupport/`, which each imports `@testable`.
 How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintotheabyss.github.io/browser/spec/networking/wpt-fetch/) and ["wpt referrer-policy"](https://oncemoreintotheabyss.github.io/browser/spec/networking/wpt-referrer-policy/) pages.
 
 - `fetch/data-urls/resources/data-urls.json` and `base64.json`, used as they are, through what `fetch(input)` does (the `Request` constructor's URL parsing and refusal of credentials, then fetch in "cors" mode).
@@ -79,13 +79,13 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
 - Ported from `fetch/h1-parsing/`, the subtests that only call `fetch()`, each response read by `HTTP1ResponseParser` as the server writes it: `h1-parsing.tentative.html` (its failures are in Decisions), `lone-cr.window.js`, `status-code.window.js`, `resources-with-0x00-in-header.window.js`.
   The frame, script, and image subtests need a page.
 - Ported from `fetch/cross-origin-resource-policy/`, the files that only call `fetch()`: `fetch.any.js`, `fetch.https.any.js`, `syntax.any.js`, `scheme-restriction.any.js`, against wptserve's `hello.py` and `redirect.py`.
-- Ported from `fetch/metadata/`, the files that only call `fetch()`, from an `https` page: `fetch.https.sub.any.js`, `trailing-dot.https.sub.any.js`, `fetch-preflight.https.sub.any.js`, against `WPTEchoAsJSON` (`echo-as-json.py`).
+- Ported from `fetch/metadata/`, the files that only call `fetch()`, from an `https` page: `fetch.https.sub.any.js`, `trailing-dot.https.sub.any.js`, `fetch-preflight.https.sub.any.js`, against wptserve's `echo-as-json.py`.
   Each `promise_test` counts with the four `test`s it adds, one per header, as in a browser.
 - The generated `fetch/metadata/generated/fetch.sub.html` and `fetch.https.sub.html`, against wptserve (`WPTFetchMetadataGeneratedTests`): each `promise_test` read from the page's script with JSParser (`FetchMetadataPromiseTest`: the origins `makeRequestURL` goes through, the `init`, and the header assertions), sent through `redirect.py` to `record-headers.py`, and its recorded headers fetched and checked.
   The other generated files load through elements, frames, navigations, and workers (#1036).
   `Sec-Fetch-Storage-Access` is not sent (#1213).
 - Ported from `fetch/content-encoding/`, the files that only call `fetch()`: `gzip/`, `br/`, `zstd/`.
-  The compressed files are served from the suite by `WPTStaticFile` (wptserve's static handler: a `.headers` file beside each, an `.asis` file as a whole response); `WPTBadContentEncoding` ports the `bad-*-body.py` handlers.
+  wptserve serves the compressed files and runs the `bad-*-body.py` handlers.
 - `fetch/nosniff/parsing-nosniff.window.js`, against wptserve's `nosniff.py`.
   The element files need a page.
 - `fetch/content-type/response.window.js`, the `fetch()`, `Request`, and `Response` halves over `resources/content-types.json` (its failure is in Decisions), against wptserve's `content-type.py`.
@@ -140,7 +140,7 @@ The suites that run pages share one generous time limit, `WPTPageSlots.suiteTime
 
 `HTTP2Connection` is tested against `HTTP2TestServer`, a fake server that reads the client's frames and header blocks and answers as each test scripts; `HTTPClient` with `FakeALPNConnector`.
 Frames are tested against `Tests/Fixtures/HTTP2/server-frames.hex`, split at every byte.
-Tests never touch the network: `FixtureNetwork` serves `Tests/Fixtures/Responses/<name>.asis` (wptserve's raw-response format, read by the same HTTP/1.1 parser the real network uses), and records every request it is sent.
+Tests reach no server but the run's own wptserve and loopback ones. `FixtureNetwork` serves `Tests/Fixtures/Responses/<name>.asis` (wptserve's raw-response format, read by the same HTTP/1.1 parser the real network uses), and records every request it is sent.
 Under `NetworkFrameworkHTTP`, the HTTP/1.1 client (`HTTP1Client`) runs over an `HTTP1Transport`; the tests give it `ScriptedConnector`, a fake server that answers each request with a fixture byte stream from `Tests/Fixtures/HTTP1/`, a few bytes at a time, and counts what it is asked.
 `NetworkFrameworkTransport`, the glue to `NWConnection`, is exercised only against wptserve (below).
 

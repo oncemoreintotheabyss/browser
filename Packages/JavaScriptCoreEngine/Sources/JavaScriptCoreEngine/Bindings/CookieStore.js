@@ -101,10 +101,12 @@
     });
   }
 
-  // A promise rejected with what converting the arguments threw.
-  function converted(convert, start) {
+  // A promise rejected with what checking the receiver or converting the arguments threw.
+  // https://webidl.spec.whatwg.org/#dfn-create-operation-function
+  function converted(store, convert, start) {
     let argumentsForPage;
     try {
+      checkThis(store);
       argumentsForPage = convert();
     } catch (error) {
       return Promise.reject(error);
@@ -121,8 +123,9 @@
     return list;
   }
 
-  function query(firstArgument, isGetAll) {
+  function query(store, firstArgument, isGetAll) {
     return converted(
+      store,
       () => (picksDictionary(firstArgument) ? getOptions(firstArgument)
         : { name: bindings.usvString(firstArgument), url: null }),
       (options, answer) => native.cookieStoreQuery(options.name, options.url, isGetAll, (rejection, message, flat) => {
@@ -143,31 +146,28 @@
     }
 
     get(options = undefined) {
-      checkThis(this);
-      return query(options, false);
+      return query(this, options, false);
     }
 
     getAll(options = undefined) {
-      checkThis(this);
-      return query(options, true);
+      return query(this, options, true);
     }
 
-    set(...argumentList) {
-      checkThis(this);
-      return converted(() => {
-        if (argumentList.length === 0) throw new TypeError("set() needs arguments");
-        if (argumentList.length === 1) return cookieInit(argumentList[0]);
-        return cookieInit({ name: bindings.usvString(argumentList[0]), value: bindings.usvString(argumentList[1]) });
+    set(first, ...rest) {
+      const count = arguments.length;
+      return converted(this, () => {
+        if (count === 0) throw new TypeError("set() needs arguments");
+        if (count === 1) return cookieInit(first);
+        return cookieInit({ name: bindings.usvString(first), value: bindings.usvString(rest[0]) });
       }, (cookie, answer) => native.cookieStoreSet(
         [cookie.name, cookie.value, cookie.path, cookie.sameSite], cookie.domain, cookie.expires,
         cookie.maxAge, cookie.partitioned, (rejection, message) => answer(rejection, message, undefined)));
     }
 
-    delete(...argumentList) {
-      checkThis(this);
-      return converted(() => {
-        if (argumentList.length === 0) throw new TypeError("delete() needs an argument");
-        const [first] = argumentList;
+    delete(first) {
+      const count = arguments.length;
+      return converted(this, () => {
+        if (count === 0) throw new TypeError("delete() needs an argument");
         return picksDictionary(first) ? deleteOptions(first) : deleteOptions({ name: first });
       }, (options, answer) => native.cookieStoreDelete(
         options.name, options.domain, options.path, options.partitioned,
@@ -196,11 +196,16 @@
 
   // [SecureContext, SameObject] readonly attribute CookieStore cookieStore.
   const cookieStore = new CookieStore(making);
-  Object.defineProperty(globalThis, "cookieStore", {
-    get() { return cookieStore; },
-    enumerable: true,
-    configurable: true
-  });
+  // Defined from a literal's getter, so that it is named "get cookieStore".
+  const attribute = {
+    get cookieStore() {
+      if (this !== undefined && this !== null && this !== globalThis && this !== bindings.window) {
+        throw new TypeError("Illegal invocation");
+      }
+      return cookieStore;
+    },
+  };
+  Object.defineProperty(globalThis, "cookieStore", Object.getOwnPropertyDescriptor(attribute, "cookieStore"));
 
   // Fires a change event at the store: `changed` the page's flat list of names and values,
   // `deleted` the names of the cookies removed, whose items have no value.

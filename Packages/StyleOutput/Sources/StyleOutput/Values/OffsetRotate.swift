@@ -1,7 +1,6 @@
 /// The computed value of `offset-rotate`: how a box is turned as it moves
 /// along its `offset-path`. "Computed value: computed `<angle>`, optionally
-/// preceded by `auto`": `reverse` is `auto` and 180 degrees more. Nothing
-/// moves boxes along a path yet.
+/// preceded by `auto`": `reverse` is `auto` and 180 degrees more.
 ///
 /// [Motion Path 1](https://drafts.csswg.org/motion-1/#offset-rotate-property)
 ///

@@ -1,5 +1,5 @@
 /// The Motion Path properties that place a box on its `offset-path`: none of
-/// them inherit. Nothing moves boxes along a path yet.
+/// them inherit.
 struct MotionGroup: Hashable, Sendable {
   var offsetAnchor = OffsetAnchor.auto
   var offsetDistance = LengthPercentage.length(pixels: 0)

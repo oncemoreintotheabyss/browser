@@ -6,6 +6,12 @@ extension TransformMatrix {
     Self(m11: 1, m12: 0, m21: 0, m22: 1, m41: across, m42: down)
   }
 
+  /// This matrix with `origin` as its transform origin.
+  func about(_ origin: Point) -> Self {
+    Self.translation(across: origin.x, down: origin.y).multiplied(by: self)
+      .multiplied(by: .translation(across: -origin.x, down: -origin.y))
+  }
+
   /// Whether it keeps the plane a plane: a box drawn through a matrix that
   /// does not is not displayed.
   ///

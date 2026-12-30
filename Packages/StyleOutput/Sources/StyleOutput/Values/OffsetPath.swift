@@ -1,5 +1,4 @@
 /// The computed value of `offset-path`: the path a box is moved along.
-/// Nothing moves boxes along a path yet.
 ///
 /// [Motion Path 1](https://drafts.csswg.org/motion-1/#offset-path-property):
 /// "Computed value: as specified", with the lengths of a shape computed as

@@ -1,8 +1,8 @@
 /// `offset-rotate`: `[ auto | reverse ] || <angle>`, initially `auto`, not
 /// inherited; how a box is turned along its `offset-path`:
 /// [Motion Path 1](https://drafts.csswg.org/motion-1/#propdef-offset-rotate).
-/// Nothing moves boxes yet. A value is a list of its keyword, if any, then
-/// its angle in degrees, if any.
+/// A value is a list of its keyword, if any, then its angle in degrees, if
+/// any.
 enum OffsetRotateProperty {
   static let definition = PropertyDefinition.longhand(.offsetRotate, parse)
 

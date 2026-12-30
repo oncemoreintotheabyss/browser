@@ -1,5 +1,5 @@
 /// The computed value of `offset-position`: where a box's `offset-path`
-/// starts when the path does not say. Nothing moves boxes along a path yet.
+/// starts when the path does not say.
 ///
 /// [Motion Path 1](https://drafts.csswg.org/motion-1/#offset-position-property)
 ///

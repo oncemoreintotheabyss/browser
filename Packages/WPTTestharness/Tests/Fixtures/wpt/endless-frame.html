@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<title>A page that navigates its frame again at each load</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+async_test((test) => {
+  const frame = document.createElement("iframe");
+  frame.onload = () => { frame.src = "support/data-file.txt"; };
+  document.documentElement.appendChild(frame);
+}, "waits for something that never comes");
+</script>

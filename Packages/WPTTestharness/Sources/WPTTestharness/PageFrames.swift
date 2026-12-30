@@ -38,7 +38,15 @@ final class PageFrames: FrameLoading {
     idleActions.append(action)
   }
 
+  /// The most documents one run loads. Each takes a window of its own, a few megabytes, and a
+  /// page that navigates a frame again at each load would otherwise make them until memory
+  /// runs out: a document past the limit never loads, so the page's test times out instead.
+  static let maximumLoads = 200
+  private var loads = 0
+
   func loadFrame(_ source: FrameSource, navigation: FrameNavigation) {
+    loads += 1
+    guard loads <= Self.maximumLoads else { return }
     pending += 1
     switch source {
     case .srcdoc(let markup):

@@ -55,6 +55,14 @@ private struct NoComputedStyle: ComputedStyleReading {
     )
   }
 
+  @Test(.timeLimit(.minutes(1)))
+  func aPageThatNavigatesAFrameWithoutEndTimesOut() throws {
+    let results = try run("endless-frame.html")
+
+    #expect(results.harnessStatus == .timeout)
+    #expect(results.caseResults.first?.outcome == .error("TIMEOUT"))
+  }
+
   @Test func timersPromisesAndTheLoadEventRun() throws {
     let results = try run("asynchronous.html")
 

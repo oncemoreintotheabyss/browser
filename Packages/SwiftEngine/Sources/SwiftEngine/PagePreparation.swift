@@ -52,14 +52,17 @@ struct PagePreparation: Sendable {
     let arrivals = PageArrivals(document, policy: policy, stylesheets: loader, images: images)
     return await withTaskCancellationHandler {
       let stylesheets: [Stylesheet]
+      let areAll: Bool
       if await Self.finishes(arrivals.stylesheets, within: timeLimit) {
         stylesheets = await arrivals.stylesheets.value
+        areAll = true
       } else {
         stylesheets = await DocumentStylesheets.authorStylesheets(
           in: document.tree.dom, document: document.document, loader: loader.soFar,
           policy: policy)
+        areAll = !loader.soFarLeftSomeOut
       }
-      let (first, isComplete) = arrivals.show(with: stylesheets)
+      let (first, isComplete) = arrivals.show(with: stylesheets, areAll: areAll)
       guard !isComplete else {
         arrivals.cancel()
         return Stages(first: first, rest: nil)

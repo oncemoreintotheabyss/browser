@@ -1,0 +1,1 @@
+- Report no cookie change for a cookie set again with the same value and attributes, or set already expired where there was none (#3860).

@@ -4,8 +4,10 @@ import Foundation
 /// one call to the algorithms: a store wraps its table in one per call and reports the
 /// changes once the call has made them all.
 ///
-/// A cookie's last change is the one that counts: stored and then evicted is deleted, and a
-/// cookie replaced by one with the same key is only the new one, changed.
+/// What counts is each cookie the call leaves against the one it found: a cookie replaced by
+/// one with the same key is only the new one, changed; one replaced by its equal is no change,
+/// whenever each was made; and one stored and then evicted is deleted when the call found one
+/// there, and no change when it did not.
 ///
 /// https://cookiestore.spec.whatwg.org/#cookie-change
 final class RecordingCookieTable<Base: CookieTable>: CookieTable {
@@ -13,13 +15,23 @@ final class RecordingCookieTable<Base: CookieTable>: CookieTable {
   private var keys: [CookieKey] = []
   private var latest: [CookieKey: CookieChange] = [:]
 
+  /// The cookie the call found for each key it changed, for those there were.
+  private var found: [CookieKey: Cookie] = [:]
+
   init(_ base: Base) {
     self.base = base
   }
 
   /// The changes so far, in the order each cookie first changed.
   var changes: [CookieChange] {
-    keys.compactMap { latest[$0] }
+    keys.compactMap { key in
+      guard let change = latest[key] else { return nil }
+      switch (change.kind, found[key]) {
+      case (.deleted, nil): return nil
+      case (.changed, let found?) where found.isSame(as: change.cookie): return nil
+      default: return change
+      }
+    }
   }
 
   func cookie(withKey key: CookieKey) throws -> Cookie? {
@@ -47,8 +59,9 @@ final class RecordingCookieTable<Base: CookieTable>: CookieTable {
   }
 
   func insert(_ cookie: Cookie) throws {
+    let replaced = try base.cookie(withKey: cookie.key)
     try base.insert(cookie)
-    record(.changed, cookie)
+    record(.changed, cookie, over: replaced)
   }
 
   func remove(_ keys: [CookieKey]) throws {
@@ -83,13 +96,28 @@ final class RecordingCookieTable<Base: CookieTable>: CookieTable {
   @discardableResult
   private func recordDeleted(_ cookies: [Cookie]) -> [Cookie] {
     for cookie in cookies {
-      record(.deleted, cookie)
+      record(.deleted, cookie, over: cookie)
     }
     return cookies
   }
 
-  private func record(_ kind: CookieChange.Kind, _ cookie: Cookie) {
-    if latest[cookie.key] == nil { keys.append(cookie.key) }
+  /// Records a change of a cookie over the one stored with its key until then, if any.
+  private func record(_ kind: CookieChange.Kind, _ cookie: Cookie, over stored: Cookie?) {
+    if latest[cookie.key] == nil {
+      keys.append(cookie.key)
+      found[cookie.key] = stored
+    }
     latest[cookie.key] = CookieChange(kind: kind, cookie: cookie)
+  }
+}
+
+extension Cookie {
+  /// Whether the two differ at most in when they were made and last used, which no one
+  /// observes.
+  fileprivate func isSame(as other: Cookie) -> Bool {
+    var other = other
+    other.creationTime = creationTime
+    other.lastAccessTime = lastAccessTime
+    return self == other
   }
 }

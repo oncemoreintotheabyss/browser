@@ -15,7 +15,7 @@ import Testing
 
     #expect(
       page.messages == [
-        "true [object HTMLMetaElement]",
+        "true true",
         #"["","","","",""]"#,
         "content http-equiv media name scheme",
         "Content-Security-Policy | img-src 'none'",

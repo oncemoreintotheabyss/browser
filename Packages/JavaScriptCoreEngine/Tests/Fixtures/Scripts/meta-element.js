@@ -1,5 +1,5 @@
 const meta = document.createElement("meta");
-console.log(meta instanceof HTMLMetaElement, Object.prototype.toString.call(meta));
+console.log(meta instanceof HTMLMetaElement, meta.constructor === HTMLMetaElement);
 
 const properties = ["content", "httpEquiv", "media", "name", "scheme"];
 console.log(JSON.stringify(properties.map((property) => meta[property])));

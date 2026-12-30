@@ -1,0 +1,1 @@
+- Stopped rendering a page again when nothing more had arrived for it: under load, a page with nothing left to load could be rendered up to three times.

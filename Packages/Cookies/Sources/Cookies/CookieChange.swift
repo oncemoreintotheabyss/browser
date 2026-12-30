@@ -4,10 +4,10 @@
 /// https://cookiestore.spec.whatwg.org/#cookie-change
 public struct CookieChange: Equatable, Sendable {
   public enum Kind: Equatable, Sendable {
-    /// Stored, and not evicted at once.
+    /// Stored, and not evicted at once: a new cookie, or a new value or attribute.
     case changed
 
-    /// Evicted or removed, or stored and evicted at once (stored already expired, say).
+    /// Evicted or removed, or replaced by one evicted at once (one already expired, say).
     case deleted
   }
 

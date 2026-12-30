@@ -5,8 +5,12 @@ extension ComputedStyle {
   /// `max-content`, or `fit-content`, so the box's intrinsic widths are
   /// needed to resolve it.
   var hasIntrinsicWidthKeyword: Bool {
-    let preferred = [width, minWidth].contains { $0 != .auto && $0.lengthPercentage == nil }
-    return preferred || (maxWidth != .none && maxWidth.lengthPercentage == nil)
+    [width, minWidth, PreferredSize(maxWidth)].contains { size in
+      switch size {
+      case .fitContent, .maxContent, .minContent: true
+      case .auto, .lengthPercentage, .stretch: false
+      }
+    }
   }
 }
 
@@ -20,6 +24,7 @@ extension PreferredSize {
     case .maxContent: self = .maxContent
     case .minContent: self = .minContent
     case .none: self = .auto
+    case .stretch: self = .stretch
     }
   }
 }

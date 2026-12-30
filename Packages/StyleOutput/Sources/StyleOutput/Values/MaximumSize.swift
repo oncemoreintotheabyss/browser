@@ -2,8 +2,8 @@
 ///
 /// [CSS Box Sizing 3, section 3.2](https://drafts.csswg.org/css-sizing-3/#max-size-properties)
 ///
-/// In JSON: `"none"`, `"min-content"`, `"max-content"`, `"fit-content"`, or a
-/// ``LengthPercentage``.
+/// In JSON: `"none"`, `"min-content"`, `"max-content"`, `"fit-content"`,
+/// `"stretch"`, or a ``LengthPercentage``.
 public enum MaximumSize: Sendable, Hashable {
   /// The keyword `fit-content`.
   case fitContent
@@ -20,10 +20,13 @@ public enum MaximumSize: Sendable, Hashable {
   /// The keyword `none`: no upper limit.
   case none
 
+  /// The keyword `stretch`: the box fills its containing block.
+  case stretch
+
   /// The value when it is not a keyword.
   public var lengthPercentage: LengthPercentage? {
     switch self {
-    case .fitContent, .maxContent, .minContent, .none: nil
+    case .fitContent, .maxContent, .minContent, .none, .stretch: nil
     case .lengthPercentage(let value): value
     }
   }
@@ -51,6 +54,7 @@ extension MaximumSize: Codable {
     case "max-content": self = .maxContent
     case "min-content": self = .minContent
     case "none": self = .none
+    case "stretch": self = .stretch
     default: throw KeywordCoding.unknown(keyword, for: Self.self, in: decoder)
     }
   }
@@ -63,6 +67,7 @@ extension MaximumSize: Codable {
     case .maxContent: try KeywordCoding.encode(keyword: "max-content", to: encoder)
     case .minContent: try KeywordCoding.encode(keyword: "min-content", to: encoder)
     case .none: try KeywordCoding.encode(keyword: "none", to: encoder)
+    case .stretch: try KeywordCoding.encode(keyword: "stretch", to: encoder)
     }
   }
 }

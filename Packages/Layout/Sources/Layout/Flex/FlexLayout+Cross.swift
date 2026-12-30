@@ -45,12 +45,13 @@ extension FlexLayout {
     return clampedCross(item, max(0, crossSpace - item.crossMarginSum - item.crossEdges(axes)))
   }
 
-  /// Whether an item stretches to its line: `align-self: stretch` (or
+  /// Whether an item stretches to its line: a cross size of `stretch`,
+  /// whatever its alignment and margins, or `align-self: stretch` (or
   /// `normal`), an `auto` cross size, and no `auto` cross margin.
   private func stretches(_ item: FlexItem) -> Bool {
-    let style = item.box.style
-    let isAutoCross = axes.isMainHorizontal ? style.height == .auto : style.width == .auto
-    return item.alignment(container: container.style) == .stretch && isAutoCross
+    let crossSize = axes.isMainHorizontal ? item.box.style.height : item.box.style.width
+    if crossSize == .stretch { return true }
+    return item.alignment(container: container.style) == .stretch && crossSize == .auto
       && item.crossMargins.start != nil && item.crossMargins.end != nil
   }
 

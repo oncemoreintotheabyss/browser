@@ -1,0 +1,1 @@
+- Added `stretch` to `PreferredSize` and `MaximumSize`.

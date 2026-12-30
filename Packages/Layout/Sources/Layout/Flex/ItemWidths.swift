@@ -61,15 +61,19 @@ struct ItemWidths {
     case .auto: return nil
     case .minContent: return contents.minimum
     case .maxContent: return contents.maximum
-    case .fitContent:
-      let available =
-        layout.inside.width - item.edges.horizontal
-        - (layout.axes.isMainHorizontal ? item.mainMarginSum : item.crossMarginSum)
-      return min(max(contents.minimum, available), contents.maximum)
+    case .fitContent: return min(max(contents.minimum, stretchFit), contents.maximum)
     case .lengthPercentage(let value):
       let width = value.resolved(against: layout.inside.width)
       return max(0, style.boxSizing == .borderBox ? width - item.edges.horizontal : width)
+    case .stretch: return max(0, stretchFit)
     }
+  }
+
+  /// The container's content width, less the item's margins, borders, and
+  /// padding: the stretch-fit width before it is floored at 0.
+  private var stretchFit: Double {
+    layout.inside.width - item.edges.horizontal
+      - (layout.axes.isMainHorizontal ? item.mainMarginSum : item.crossMarginSum)
   }
 
   /// A row item's flex base size (section 9.2, step 3): its `flex-basis`,

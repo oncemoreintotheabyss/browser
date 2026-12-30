@@ -2,8 +2,9 @@
 ///
 /// [CSS Box Sizing 3, section 3](https://drafts.csswg.org/css-sizing-3/#sizing-properties)
 ///
-/// In JSON: `"auto"`, `"min-content"`, `"max-content"`, `"fit-content"`, or a
-/// ``LengthPercentage``. `fit-content(<length-percentage>)` is not covered yet.
+/// In JSON: `"auto"`, `"min-content"`, `"max-content"`, `"fit-content"`,
+/// `"stretch"`, or a ``LengthPercentage``. `fit-content(<length-percentage>)`
+/// and `stretch(<length-percentage>)` are not covered yet.
 public enum PreferredSize: Sendable, Hashable {
   /// The keyword `auto`.
   case auto
@@ -20,10 +21,13 @@ public enum PreferredSize: Sendable, Hashable {
   /// The keyword `min-content`.
   case minContent
 
+  /// The keyword `stretch`: the box fills its containing block.
+  case stretch
+
   /// The value when it is not a keyword.
   public var lengthPercentage: LengthPercentage? {
     switch self {
-    case .auto, .fitContent, .maxContent, .minContent: nil
+    case .auto, .fitContent, .maxContent, .minContent, .stretch: nil
     case .lengthPercentage(let value): value
     }
   }
@@ -51,6 +55,7 @@ extension PreferredSize: Codable {
     case "fit-content": self = .fitContent
     case "max-content": self = .maxContent
     case "min-content": self = .minContent
+    case "stretch": self = .stretch
     default: throw KeywordCoding.unknown(keyword, for: Self.self, in: decoder)
     }
   }
@@ -63,6 +68,7 @@ extension PreferredSize: Codable {
     case .lengthPercentage(let value): try value.encode(to: encoder)
     case .maxContent: try KeywordCoding.encode(keyword: "max-content", to: encoder)
     case .minContent: try KeywordCoding.encode(keyword: "min-content", to: encoder)
+    case .stretch: try KeywordCoding.encode(keyword: "stretch", to: encoder)
     }
   }
 }

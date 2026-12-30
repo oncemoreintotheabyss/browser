@@ -1,0 +1,1 @@
+- Parsed, computed, and serialized the `stretch` sizing keyword, and ran css-sizing's `stretch/parsing.html`.

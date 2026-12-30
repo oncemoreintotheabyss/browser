@@ -98,6 +98,15 @@ struct WPTRow: Sendable {
     ComputedStylePageTests.files(in: "css/css-sizing/parsing")
   }
 
+  /// The one parsing file of `css/css-sizing/stretch`, which adds up with `sizingParsing` to
+  /// one row. `Layout`'s row of the same name leaves it out and has the rest of the folder.
+  static let sizingStretchParsing = WPTRow(
+    name: "wpt css-sizing", directory: "css/css-sizing/stretch", spec: "css-sizing-3",
+    onlyPaths: ["css/css-sizing/stretch/parsing.html"]
+  ) {
+    ComputedStylePageTests.files(in: "css/css-sizing/stretch")
+  }
+
   /// The property files of `css/css-fonts`, which check what Style parses and computes.
   /// The rest of the directory is `Typesetting`'s row of the same name, which leaves this
   /// folder out.
@@ -247,6 +256,7 @@ struct WPTRow: Sendable {
     selectorsLang,
     selectorsPages,
     sizingParsing,
+    sizingStretchParsing,
     textDecorParsing,
     textParsing,
     uiParsing,

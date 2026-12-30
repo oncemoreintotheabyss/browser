@@ -40,6 +40,7 @@ enum SizeSerialization {
     case .lengthPercentage(let length): ComputedValueSerialization.lengthPercentage(length)
     case .maxContent: "max-content"
     case .minContent: "min-content"
+    case .stretch: "stretch"
     }
   }
 
@@ -50,6 +51,7 @@ enum SizeSerialization {
     case .maxContent: "max-content"
     case .minContent: "min-content"
     case .none: "none"
+    case .stretch: "stretch"
     }
   }
 }

@@ -83,6 +83,7 @@ extension PropertyParsingPages {
     "css/css-sizing/parsing/min-height-valid.html",
     "css/css-sizing/parsing/min-width-valid.html",
     "css/css-sizing/parsing/width-valid.html",
+    "css/css-sizing/stretch/parsing.html",
     "css/css-text/parsing/hyphenate-limit-chars-valid.html",
     "css/css-text/parsing/hyphenate-limit-lines-valid.html",
     "css/css-text/parsing/letter-spacing-valid.html",

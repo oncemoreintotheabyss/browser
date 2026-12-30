@@ -49,9 +49,7 @@ extension SwiftPage {
       guard let self else { return }
       renderer.isRendering = false
       guard renderer.preparationCount == preparationCount else { return renderAgainIfNeeded() }
-      let snapped = rendered?.snappedElement(at: scrollPosition)
-      show(page, for: target)
-      if !snapAgain(to: snapped) { restAtASnapPosition() }
+      showKeepingTheReadersPlace(page, for: target)
     }
   }
 

@@ -1,0 +1,1 @@
+- Stopped a page that fits its view from bouncing when its root element has `overscroll-behavior: none` or `chain`.

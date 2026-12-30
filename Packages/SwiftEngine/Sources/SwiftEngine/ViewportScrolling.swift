@@ -14,6 +14,21 @@ struct ViewportScrolling {
   var indicators: ScrollIndicatorVisibility {
     style.scrollbarWidth == .none ? .never : .automatic
   }
+
+  /// Whether the page may show that it was scrolled past its top or bottom: not under
+  /// `overscroll-behavior: none` or `chain`. `contain` is about scroll chaining alone, and the
+  /// page's scroll view is in no other.
+  ///
+  /// https://drafts.csswg.org/css-overscroll-1/#overscroll-behavior-properties
+  var allowsBounce: Bool {
+    switch style.overscrollBehaviorY {
+    case .auto, .contain: true
+    case .chain, .none: false
+    }
+  }
+
+  /// SwiftUI has no value for no bounce: `basedOnSize` stops it only on a page that fits.
+  var bounce: ScrollBounceBehavior { allowsBounce ? .automatic : .basedOnSize }
 }
 
 extension RenderedPage {

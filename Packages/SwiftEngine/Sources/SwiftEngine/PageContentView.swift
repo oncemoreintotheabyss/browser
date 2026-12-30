@@ -70,6 +70,7 @@ struct PageContentView: View {
     // size when the window gets smaller, so the page is never told it shrank.
     .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
     .scrollIndicators(page.rendered?.viewportScrolling.indicators ?? .automatic)
+    .scrollBounceBehavior(page.rendered?.viewportScrolling.bounce ?? .automatic)
     .focusable()
     .focusEffectDisabled()
     .focused($isFocused)

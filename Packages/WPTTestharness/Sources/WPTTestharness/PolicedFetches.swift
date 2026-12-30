@@ -1,9 +1,9 @@
 import ScriptEngineInterface
 
-/// The requests the page's window makes, checked against its Content Security Policy before
-/// they go to the page's fetches: a blocked one is answered with a network error, as a task,
-/// and its violations are reported at the document. A frame's own requests are not checked:
-/// they are its document's, not the page's.
+/// The requests the page's window makes, and the navigations of its iframes, checked against
+/// its Content Security Policy before they go to the page's fetches: a blocked one is answered
+/// with a network error, as a task, and its violations are reported at the document. The
+/// requests a frame's document makes are not checked: they are that document's, not the page's.
 ///
 /// https://fetch.spec.whatwg.org/#main-fetch
 @MainActor

@@ -6,9 +6,9 @@ import ScriptEngineInterface
 /// (``ScriptPolicyChecking``).
 ///
 /// The run asks before it hands a request to its fetcher: `fetch()`'s, `XMLHttpRequest`'s, an
-/// image's. A `script` element's request is asked of ``ScriptPolicyChecking`` instead, with
-/// the element's nonce. A frame's navigation, and the requests its document makes, are not
-/// asked at all.
+/// image's, the navigation of an iframe of the page. A `script` element's request is asked of
+/// ``ScriptPolicyChecking`` instead, with the element's nonce. The requests a frame's document
+/// makes are not asked at all.
 ///
 /// https://fetch.spec.whatwg.org/#main-fetch
 @MainActor

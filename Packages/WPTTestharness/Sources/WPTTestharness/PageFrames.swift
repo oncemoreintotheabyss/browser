@@ -10,16 +10,21 @@ final class PageFrames: FrameLoading {
   private let page: TestharnessPage
   private let timers: any TimerScheduling
   private let fetches: PageFetches?
+  private let policedFetches: PolicedFetches?
   private let policy: PageScriptPolicy
 
-  /// `policy` checks each document's scripts against its Content Security Policy.
+  /// `policy` checks each document's scripts against its Content Security Policy, and
+  /// `policedFetches`, when given, the navigation of each of the page's iframes against the
+  /// page's.
   init(
     page: TestharnessPage, timers: any TimerScheduling, fetches: PageFetches? = nil,
+    policedFetches: PolicedFetches? = nil,
     policy: PageScriptPolicy = PageScriptPolicy(checking: nil)
   ) {
     self.page = page
     self.timers = timers
     self.fetches = fetches
+    self.policedFetches = policedFetches
     self.policy = policy
   }
 
@@ -66,7 +71,9 @@ final class PageFrames: FrameLoading {
       client: navigation.client)
     // An auxiliary window's document loads in the order the windows were opened, so a page
     // that counts its popups' messages sees the same order on every run.
-    let fetch = navigation.destination == "document" ? fetches.fetchInRequestOrder : fetches.fetch
+    let fetch =
+      navigation.destination == "document"
+      ? fetches.fetchInRequestOrder : policedFetches?.fetch ?? fetches.fetch
     fetch(request) { [weak self] response in
       let html = response.map { String(decoding: $0.body, as: UTF8.self) } ?? ""
       let location = response?.url ?? url

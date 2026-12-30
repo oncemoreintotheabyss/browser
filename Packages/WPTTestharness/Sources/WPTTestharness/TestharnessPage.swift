@@ -178,7 +178,8 @@ public struct TestharnessPage: Sendable {
     let policedFetches = requestPolicy.map { PolicedFetches(checking: $0, fetches: fetches) }
     let cookies = cookieStore.map { PageCookies(cookies: $0, wallClock: wallClock) }
     let policy = PageScriptPolicy(checking: scriptPolicy)
-    let frames = PageFrames(page: self, timers: timers, fetches: fetches, policy: policy)
+    let frames = PageFrames(
+      page: self, timers: timers, fetches: fetches, policedFetches: policedFetches, policy: policy)
     let scriptElements = PageScriptElements(
       page: self, timers: timers, fetches: fetches, policy: policy)
     let host = DocumentHost(

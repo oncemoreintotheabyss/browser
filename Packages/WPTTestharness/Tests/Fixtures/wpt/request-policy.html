@@ -25,7 +25,17 @@ test(() => {
 }, "a blocked synchronous request is a network error");
 
 promise_test(async () => {
+  const frame = document.createElement("iframe");
+  frame.src = "support/blocked.txt";
+  await new Promise((resolve) => {
+    frame.onload = resolve;
+    document.body.appendChild(frame);
+  });
+  assert_equals(frame.contentDocument.body.childNodes.length, 0);
+}, "a blocked frame loads an empty document");
+
+promise_test(async () => {
   await new Promise((resolve) => setTimeout(resolve, 0));
-  assert_array_equals(window.violations, [blocked, blocked]);
+  assert_array_equals(window.violations, [blocked, blocked, blocked]);
 }, "each blocked request's violations are fired at the document");
 </script>

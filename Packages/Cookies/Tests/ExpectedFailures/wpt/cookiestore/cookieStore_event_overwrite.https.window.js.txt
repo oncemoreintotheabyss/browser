@@ -1,2 +1,0 @@
-(harness)
-cookieStore fires change event for cookie overwritten by cookieStore.set()

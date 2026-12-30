@@ -48,7 +48,8 @@ import WebURL
       engine: JavaScriptCoreEngine(), selectors: NoPageSelectors(),
       computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
       forms: PageForms(), encodings: PageEncodings(),
-      cookieStore: PageCookieStore(scripts), documentCookies: PageDocumentCookies(store: store),
+      cookieStore: PageCookieStore(scripts, store: store),
+      documentCookies: PageDocumentCookies(store: store),
       testDriver: StoreTestDriver(store: store),
       fetcher: CookieHelperServer(store: store, files: CheckoutFetcher(page: page)))
     try Self.check(results, path: path)

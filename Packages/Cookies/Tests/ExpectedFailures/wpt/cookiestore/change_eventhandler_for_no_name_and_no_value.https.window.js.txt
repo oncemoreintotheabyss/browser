@@ -1,2 +1,0 @@
-(harness)
-Verify behavior of no-name and no-value cookies.

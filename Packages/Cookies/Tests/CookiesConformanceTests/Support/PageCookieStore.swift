@@ -3,13 +3,39 @@ import ScriptEngineInterface
 
 /// A page's `cookieStore` as the page glue connects it: `ScriptEngineInterface`'s seam over
 /// this package's `ScriptCookieStore`, each answer coming from a task once the store's actor
-/// has run the call.
+/// has run the call, and each batch of the store's changes the page sees told to every window
+/// that asked.
 @MainActor
 final class PageCookieStore: CookieStoreAccess {
   let scripts: ScriptCookieStore
+  private let store: any ObservableCookieStore
+  private var observations: [Task<Void, Never>] = []
 
-  init(_ scripts: ScriptCookieStore) {
+  /// - Parameters:
+  ///   - scripts: the page's calls, against `store`.
+  ///   - store: the page's store, whose changes the page observes, whoever makes them.
+  init(_ scripts: ScriptCookieStore, store: any ObservableCookieStore) {
     self.scripts = scripts
+    self.store = store
+  }
+
+  isolated deinit {
+    for observation in observations { observation.cancel() }
+  }
+
+  /// The store tells its streams of a call's changes before the call returns, so a call's
+  /// change comes before its answer.
+  func observeChanges(_ handler: @escaping @MainActor (ScriptCookieChanges) -> Void) {
+    let (scripts, batches) = (scripts, store.changes())
+    observations.append(
+      Task { @MainActor in
+        for await batch in batches {
+          guard let lists = scripts.changeLists(for: batch) else { continue }
+          handler(
+            ScriptCookieChanges(
+              changed: lists.changed.map(Self.scriptCookie), deleted: lists.deleted))
+        }
+      })
   }
 
   func get(

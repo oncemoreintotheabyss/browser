@@ -1,0 +1,1 @@
+- The `cookiestore` page runs report the store's changes, so web-platform-tests' `change` event files run (#3821).

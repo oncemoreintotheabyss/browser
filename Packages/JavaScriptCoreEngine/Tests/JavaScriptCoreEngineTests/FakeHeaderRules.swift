@@ -44,6 +44,10 @@ struct FakeHeaderRules: FetchHeaderRules {
     return values.isEmpty ? nil : values.joined(separator: ", ")
   }
 
+  func extractedLength(from headers: [HeaderEntry]) -> Int? {
+    combinedValue(of: "content-length", in: headers).flatMap { Int($0) }
+  }
+
   func sortedAndCombined(_ headers: [HeaderEntry]) -> [HeaderEntry] {
     Set(headers.map { $0.name.lowercased() }).sorted().compactMap { name in
       combinedValue(of: name, in: headers).map { HeaderEntry(name: name, value: $0) }

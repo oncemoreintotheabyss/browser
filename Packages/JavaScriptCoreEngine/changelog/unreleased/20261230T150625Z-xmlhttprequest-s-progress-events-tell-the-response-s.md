@@ -1,0 +1,1 @@
+- `XMLHttpRequest`'s progress events tell the response's `Content-Length` as their total, and an unknown length when it has none (#3865).

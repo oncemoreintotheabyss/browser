@@ -54,7 +54,7 @@ private final class MarkerRequestPolicy: RequestPolicyChecking {
       requestPolicy: MarkerRequestPolicy(), fetcher: fetcher)
 
     #expect(
-      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 5),
+      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 6),
       "\(results.caseResults)")
     #expect(!fetcher.requests.contains { $0.url.hasSuffix("/blocked.txt") })
   }

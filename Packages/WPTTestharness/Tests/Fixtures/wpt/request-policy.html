@@ -38,4 +38,13 @@ promise_test(async () => {
   await new Promise((resolve) => setTimeout(resolve, 0));
   assert_array_equals(window.violations, [blocked, blocked, blocked]);
 }, "each blocked request's violations are fired at the document");
+
+promise_test(async () => {
+  const frame = document.createElement("iframe");
+  frame.onload = () => { frame.src = "support/blocked.txt"; };
+  document.body.appendChild(frame);
+  const response = await fetch("support/data-file.txt");
+  assert_true(response.ok);
+  frame.onload = null;
+}, "a blocked frame that asks again at each load leaves other fetches answered");
 </script>

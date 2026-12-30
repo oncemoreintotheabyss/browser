@@ -92,7 +92,8 @@ struct CORSPreflightTests {
     let query = "allow_methods=*&allow_headers=*&credentials&origin=http://page.test"
     #expect(try await run.fetch(query, headers: [("X-A", "1")]).status == 200)
     #expect(try await run.fetch(query, credentials: .include).isNetworkError)
-    #expect(try await run.fetch(query, method: "GET", headers: [("Authorization", "a")]).isNetworkError)
+    let authorized = try await run.fetch(query, method: "GET", headers: [("Authorization", "a")])
+    #expect(authorized.isNetworkError)
   }
 
   @Test func aPreflightThatIsNotOKIsANetworkError() async throws {

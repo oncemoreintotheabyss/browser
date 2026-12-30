@@ -17,6 +17,7 @@ Consumed: `StyledTree` and `ComputedStyle` from `StyleOutput` (read its `AGENT.m
 Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values except `DocumentLayout` and the measuring protocol:
 
 - `DocumentLayout`: `DocumentLayout(viewport:textMeasurer:isQuirksMode:).fragmentTree(for:)` lays out a `StyledTree`; `isQuirksMode` (default `false`) is true for a document in quirks mode, not limited-quirks.
+  Fragments are in used lengths, so scaled by `zoom`: compare them with the styles of `styledTree.zoomed()`, not of the tree Style built.
 - `FragmentTree`: `viewport` and `root`.
   `dump()` gives a deterministic text form.
 - `Fragment`: one node of the layout tree, an enum: `.box(BoxFragment)`, `.line(LineFragment)`, `.text(TextFragment)`.

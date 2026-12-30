@@ -11,15 +11,18 @@ enum LayerSource {
   case gradient(ImageGradient, area: Size)
 
   /// The layer's source, or nil when it draws nothing (`none`, or an image
-  /// that was not loaded or has no size).
-  init?(_ image: BackgroundImage, in tree: StyledTree, area: Size) {
+  /// that was not loaded or has no size). `zoom` is the element's effective
+  /// zoom, which multiplies an image's natural size (CSS Viewport 1,
+  /// section 4).
+  init?(_ image: BackgroundImage, in tree: StyledTree, area: Size, zoom: Double) {
     switch image {
     case .none:
       return nil
     case .gradient(let gradient):
       self = .gradient(gradient, area: area)
     case .url(let reference):
-      guard let content = tree.image(for: reference), let identifier = content.image,
+      guard let content = tree.image(for: reference)?.scaled(by: zoom),
+        let identifier = content.image,
         let width = content.naturalWidth, let height = content.naturalHeight
       else { return nil }
       self = .image(

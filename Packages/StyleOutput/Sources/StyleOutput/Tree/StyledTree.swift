@@ -19,6 +19,10 @@ public struct StyledTree: Sendable, Hashable {
   /// loaded them.
   var images: [ImageReference: ReplacedContent] = [:]
 
+  /// Whether ``zoomed()`` made the tree, so that its styles' lengths are
+  /// multiplied by their `zoom` already. The JSON does not say.
+  var hasAppliedZoom = false
+
   /// The root element, or nil while the tree is empty.
   public var root: StyledNodeID? { nodes.isEmpty ? nil : StyledNodeID(index: 0) }
 

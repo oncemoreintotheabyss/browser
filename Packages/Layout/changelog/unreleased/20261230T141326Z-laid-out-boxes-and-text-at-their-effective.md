@@ -1,0 +1,1 @@
+- Laid out boxes and text at their effective `zoom`.

@@ -48,6 +48,16 @@ import Testing
       ])
   }
 
+  @Test func zoomScalesTheNaturalSizeAndThePosition() {
+    let (page, root) = page {
+      $0.backgroundRepeat = [BackgroundRepeat(horizontal: .noRepeat, vertical: .noRepeat)]
+      $0.backgroundPositionX = [.length(pixels: 3)]
+      $0.zoom = 1.5
+    }
+
+    #expect(page.paint(root) == [whiteCanvas, clip(), draw(4.5, 0, 15, 7.5), .popClip])
+  }
+
   @Test func noRepeatCenteredIsOneCopyInTheMiddle() {
     let (page, root) = page {
       $0.backgroundRepeat = [BackgroundRepeat(horizontal: .noRepeat, vertical: .noRepeat)]

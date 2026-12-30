@@ -228,7 +228,8 @@ extension ComputedStyle {
   /// `zoom`, the factor the element's lengths and its descendants' are
   /// scaled by (CSS Viewport 1), a percentage already a number and 0 and
   /// `normal` already 1. Initial value: 1. Not inherited: the effective
-  /// zoom is the product down the tree. Nothing zooms yet.
+  /// zoom is the product down the tree, which ``StyledTree/zoomed()``
+  /// applies.
   public var zoom: Double {
     get { box.value.zoom }
     set { box.value.zoom = newValue }

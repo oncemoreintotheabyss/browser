@@ -1,0 +1,1 @@
+- Added `StyledTree.zoomed()`, which multiplies each element's lengths by its effective `zoom`.

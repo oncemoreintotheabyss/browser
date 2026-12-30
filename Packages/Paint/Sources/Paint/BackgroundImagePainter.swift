@@ -31,9 +31,10 @@ struct BackgroundImagePainter {
     let images = style.backgroundImage
     for layer in images.indices.reversed() {
       let area = boxes.rectangle(of: Self.value(style.backgroundOrigin, layer))
-      guard let source = LayerSource(images[layer], in: styledTree, area: area.size) else {
-        continue
-      }
+      guard
+        let source = LayerSource(
+          images[layer], in: styledTree, area: area.size, zoom: style.zoom)
+      else { continue }
       for region in regions(of: layer) {
         commands += draws(source, in: region, layer: layer, area: area)
       }

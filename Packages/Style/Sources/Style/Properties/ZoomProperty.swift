@@ -6,7 +6,7 @@ import StyleOutput
 /// [CSS Viewport 1](https://drafts.csswg.org/css-viewport/#zoom-property).
 /// `normal` is accepted too, as browsers and web-platform-tests'
 /// `css/css-viewport/zoom/parsing` do; it computes to 1.
-/// Nothing zooms yet.
+/// Layout and Paint do the scaling, as computed values are not scaled.
 enum ZoomProperty {
   /// A percentage is kept as one, for `element.style`; it computes to the
   /// number it is a hundredth of.

@@ -1,0 +1,1 @@
+- Painted backgrounds, borders, shadows, and text at their effective `zoom`.

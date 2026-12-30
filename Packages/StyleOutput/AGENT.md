@@ -34,7 +34,9 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
   `mathDepth` is an integer, and `mathShift` and `mathStyle` are `MathShift` and `MathStyle`, each `normal` or `compact`; nothing lays out math yet.
   `scrollbarColor` is a `ScrollbarColor` (`"auto"` or `{ "thumb": …, "track": … }` in JSON, inherited) and `scrollbarWidth` a `ScrollbarWidth`; nothing draws scrollbars from them yet.
   `overscrollBehaviorX` and `overscrollBehaviorY` are `OverscrollBehavior`s and `overscrollContainerType` an `OverscrollContainerType`; nothing scrolls past an edge yet.
-  `zoom` is a number, a percentage already converted and 0 already 1; nothing scales lengths by it yet.
+  `zoom` is a number, a percentage already converted and 0 already 1; the lengths Style gives are not scaled by it.
+  Whoever needs used lengths calls `StyledTree.zoomed()`, which multiplies every length and natural size by the element's effective zoom, as Layout and Paint do with the tree they are given.
+  A new property that can hold a length gets its line in `ComputedStyle+Zoom.swift` and its value in `every-property-zoomed.json`.
   The Scroll Snap properties are in `SnapGroup`: `scrollSnapType` (`"none"` or `{ "axis": "x", "strictness": "mandatory" }`), `scrollSnapAlign` (`[block, inline]`), `scrollSnapStop`, `scrollInitialTarget`, `scrollMargin*` in pixels, and `scrollPadding*` as `LengthPercentageOrAuto`; nothing snaps yet.
   `offsetAnchor` (`"auto"` or a position), `offsetDistance` (a `<length-percentage>`), `offsetPosition` (`"normal"`, `"auto"`, or a position), and `offsetRotate` (`OffsetRotate`, `{ "auto": true, "degrees": 30 }`, `reverse` already `auto` and 180 degrees more) are Motion Path's; nothing moves boxes along a path yet.
   `offsetPath` is an `OffsetPath`: `"none"`, or a `CoordinateBox` and what is drawn in it, an `OffsetRay`, a URL as written, a `BasicShape`, or nothing for the box's own edge.

@@ -1,0 +1,10 @@
+viewport 400x300
+block node=0 (0,0) 400x95
+  block node=1 (0,0) 100x20 margin=[0 300 0 0]
+  block node=2 (20,20) 200x40 margin=[0 180 0 20]
+    block node=3 (20,20) 100x10 margin=[0 100 0 0]
+    block node=4 (20,30) 30x30 margin=[0 170 0 0]
+  block node=5 (0,60) 400x20
+    line (0,60) 400x20 baseline=16
+      text node=6 (0,60) 100x20 baseline=16 "large"
+  block node=7 (0,80) 20x15 margin=[0 380 0 0]

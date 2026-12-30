@@ -13,6 +13,13 @@
   },
   "skipped" : 0,
   "spec" : "urlpattern",
+  "standings" : {
+    "tentative" : {
+      "passing" : 26,
+      "total" : 26,
+      "upstreamTotal" : 26
+    }
+  },
   "suite" : "wpt",
   "total" : 26,
   "upstreamTotal" : 26

@@ -37,7 +37,8 @@ import WPTTestharness
     ).matched(subtests.map { (name: $0.id, outcome: $0.outcome) }, notPorted: Self.notRegistered)
     let harness = results.caseResults.filter { $0.id == harnessID }
     let row = ReportRow(
-      name: "wpt urlpattern", area: .url, suite: "wpt", path: path, spec: "urlpattern")
+      name: "wpt urlpattern", area: .url, suite: "wpt", path: path, spec: "urlpattern",
+      standing: CaseStanding(webPlatformTestPath: path))
     try Ratchet(row: row, folders: ConformanceRatchet.folders).check(matched + harness)
     #expect(unknownNames.isEmpty, "\(path): no upstream subtest is named \(unknownNames)")
   }

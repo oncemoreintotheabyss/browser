@@ -1,0 +1,1 @@
+- Tested the CORS-preflight fetch against wptserve, and deleted the port of its `preflight.py`.

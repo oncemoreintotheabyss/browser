@@ -49,7 +49,8 @@ The css-parsing-tests failures follow a 2021 draft that has since changed. The c
 - Scroll Snap 1's `scroll-snap-type`, `scroll-snap-align`, `scroll-snap-stop`, `scroll-margin`, `scroll-padding`, and their longhands (the flow-relative ones mapped onto the physical ones) snap the page's vertical scrolling, but not other scroll containers or the horizontal axis, so carousels do not snap ([#3849](https://github.com/oncemoreintotheabyss/browser/issues/3849)).
 - Scroll Snap 2's `scroll-initial-target` decides where a page opens scrolled, less the target's `scroll-margin` and the root's `scroll-padding`, but not where any other scroll container starts ([#3841](https://github.com/oncemoreintotheabyss/browser/issues/3841)).
 - Motion Path's `offset-path`, `offset-anchor`, `offset-distance`, `offset-position`, and `offset-rotate` are computed, but nothing moves boxes along a path ([#3724](https://github.com/oncemoreintotheabyss/browser/issues/3724)).
-- `transform` and `scale` are computed, and the transition and animation times parsed, but nothing applies them: no transformed boxes, transitions, or animations. 3D transform functions are not parsed ([#2426](https://github.com/oncemoreintotheabyss/browser/issues/2426)).
+- The transition and animation times are parsed, but nothing applies them: no transitions or animations.
+- `transform` and `scale` move boxes about their center: `transform-origin` ([#3524](https://github.com/oncemoreintotheabyss/browser/issues/3524)), `translate`, and `rotate` are not parsed. 3D transform functions are not parsed ([#2426](https://github.com/oncemoreintotheabyss/browser/issues/2426)).
 - Container queries: no element is a query container, so the container query units (`cqw` and the rest) always resolve against the viewport.
 
 ## Decisions worth knowing

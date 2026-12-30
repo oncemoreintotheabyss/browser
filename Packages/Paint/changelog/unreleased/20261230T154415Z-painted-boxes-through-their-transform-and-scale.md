@@ -1,0 +1,1 @@
+- Painted boxes through their `transform` and `scale`.

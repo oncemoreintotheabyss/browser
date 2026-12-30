@@ -53,7 +53,11 @@ struct LayerPainter {
 
   /// Paints a layer and the layers inside it.
   mutating func paint(_ layer: Layer) {
+    if let transform = layer.transform, !transform.isInvertible { return }
     commands += layer.clips
+    if let transform = layer.transform {
+      commands.append(.pushTransform(transform: transform.affineTransform))
+    }
     if let opacity = layer.role.opacity {
       commands.append(.pushOpacity(opacity: opacity))
     }
@@ -75,6 +79,9 @@ struct LayerPainter {
     if layer.role.opacity != nil {
       close(.popOpacity)
     }
+    if layer.transform != nil {
+      close(.popTransform)
+    }
     for _ in layer.clips {
       close(.popClip)
     }
@@ -84,7 +91,8 @@ struct LayerPainter {
   /// removes that push instead: an empty clip or group draws nothing.
   private mutating func close(_ pop: Command) {
     switch (commands.last, pop) {
-    case (.pushClip?, .popClip), (.pushRoundedClip?, .popClip), (.pushOpacity?, .popOpacity):
+    case (.pushClip?, .popClip), (.pushRoundedClip?, .popClip), (.pushOpacity?, .popOpacity),
+      (.pushTransform?, .popTransform):
       commands.removeLast()
     default:
       commands.append(pop)

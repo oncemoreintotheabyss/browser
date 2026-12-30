@@ -1,7 +1,8 @@
 import ScriptEngineInterface
 
 /// The page's `cookieStore`, sent to the cookies the page's caller gives: as with
-/// ``PageFetches``, each answer is held until the page's run hands it to the realm as a task.
+/// ``PageFetches``, each answer is held until the page's run hands it to the realm as a task, and
+/// so is each change of the cookies.
 @MainActor
 final class PageCookies: CookieStoreAccess {
   private let cookies: any CookieStoreAccess
@@ -49,6 +50,12 @@ final class PageCookies: CookieStoreAccess {
     cookies.delete(options, completion: held(completion))
   }
 
+  func observeChanges(_ handler: @escaping @MainActor (ScriptCookieChanges) -> Void) {
+    cookies.observeChanges { [weak self] changes in
+      self?.deliverLater { handler(changes) }
+    }
+  }
+
   /// Told how long the run waited for an answer, after the wait and before the answer runs.
   var onWaited: (@MainActor (Duration) -> Void)?
 
@@ -71,9 +78,14 @@ final class PageCookies: CookieStoreAccess {
     return { [weak self] answer in
       guard let self else { return }
       pending -= 1
-      answers.append { completion(answer) }
-      waiting?.resume()
-      waiting = nil
+      deliverLater { completion(answer) }
     }
+  }
+
+  /// Holds `task` until the page's run runs it, waking the run when it waits for one.
+  private func deliverLater(_ task: @escaping @MainActor () -> Void) {
+    answers.append(task)
+    waiting?.resume()
+    waiting = nil
   }
 }

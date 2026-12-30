@@ -26,4 +26,20 @@ public protocol CookieStoreAccess: AnyObject {
   func delete(
     _ options: ScriptCookieDeletion,
     completion: @escaping @MainActor (CookieStoreRejection?) -> Void)
+
+  /// Asks to be told when cookies the window can see change, from a script or a response. The
+  /// page runs "process cookie changes" up to its lists (Cookies'
+  /// `ScriptCookieStore.changeLists(for:)`) and calls `handler` with them, as a task of its
+  /// event loop, for the engine to fire `change` at `cookieStore`; it does not call it when
+  /// the window observes none of a change. Each window that asks is told.
+  ///
+  /// The page keeps `handler` as long as the cookies, so it must not keep the realm. By
+  /// default no change is reported.
+  ///
+  /// https://cookiestore.spec.whatwg.org/#process-cookie-changes
+  func observeChanges(_ handler: @escaping @MainActor (ScriptCookieChanges) -> Void)
+}
+
+extension CookieStoreAccess {
+  public func observeChanges(_ handler: @escaping @MainActor (ScriptCookieChanges) -> Void) {}
 }

@@ -175,7 +175,9 @@ public struct TestharnessPage: Sendable {
       for: html, drivesTestDriver: driver != nil)
     let timers = VirtualTimers()
     let fetches = PageFetches(fetcher: fetcher, wallClock: wallClock)
-    let policedFetches = requestPolicy.map { PolicedFetches(checking: $0, fetches: fetches) }
+    let policedFetches = requestPolicy.map {
+      PolicedFetches(checking: $0, fetches: fetches, timers: timers)
+    }
     let cookies = cookieStore.map { PageCookies(cookies: $0, wallClock: wallClock) }
     let policy = PageScriptPolicy(checking: scriptPolicy)
     let frames = PageFrames(

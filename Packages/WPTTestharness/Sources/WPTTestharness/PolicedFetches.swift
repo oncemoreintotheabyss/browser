@@ -10,20 +10,24 @@ import ScriptEngineInterface
 final class PolicedFetches: ResourceFetching {
   private let checking: any RequestPolicyChecking
   private let fetches: PageFetches
+  private let timers: any TimerScheduling
 
   /// The page's host, which has this as its fetcher.
   weak var host: DocumentHost?
 
-  init(checking: any RequestPolicyChecking, fetches: PageFetches) {
+  init(
+    checking: any RequestPolicyChecking, fetches: PageFetches, timers: any TimerScheduling
+  ) {
     self.checking = checking
     self.fetches = fetches
+    self.timers = timers
   }
 
   func fetch(
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
   ) {
     guard allows(request) else {
-      fetches.answered(fetches.startWaiting(), owner: nil) { completion(nil) }
+      _ = BlockedFetch(timers: timers) { completion(nil) }
       return
     }
     fetches.fetch(request, completion: completion)
@@ -38,9 +42,7 @@ final class PolicedFetches: ResourceFetching {
     completion: @escaping @MainActor (StreamedResourceResponse?) -> Void
   ) -> any ResourceFetchCancelling {
     guard allows(request) else {
-      let fetch = PageStreamedFetch(fetches: fetches)
-      fetches.answered(fetches.startWaiting(), owner: ObjectIdentifier(fetch)) { completion(nil) }
-      return fetch
+      return BlockedFetch(timers: timers) { completion(nil) }
     }
     return fetches.fetchStreaming(request, completion: completion)
   }

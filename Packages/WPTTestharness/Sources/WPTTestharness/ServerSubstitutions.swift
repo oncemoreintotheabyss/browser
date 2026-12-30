@@ -13,8 +13,11 @@ struct ServerSubstitutions {
   /// The other hosts by their aliases: `""` is the browser host.
   static let hosts = ["": host, "alt": "not-web-platform.test"]
 
-  /// The ports of each scheme, in order.
-  static let ports = ["http": [8000, 8001], "https": [8443, 8444], "h2": [9000]]
+  /// The ports of each scheme, in order. The server picks a free one for WebSockets; nothing
+  /// is served here, so any will do.
+  static let ports = [
+    "http": [8000, 8001], "https": [8443, 8444], "h2": [9000], "ws": [8666], "wss": [8667],
+  ]
 
   /// The subdomains by name, as their host names spell them (IDNA for the non-ASCII ones).
   static let subdomains = [

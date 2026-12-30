@@ -18,6 +18,7 @@ enum HTMLInterfaceNames {
     "img": "HTMLImageElement",
     "input": "HTMLInputElement",
     "link": "HTMLLinkElement",
+    "meta": "HTMLMetaElement",
     "optgroup": "HTMLOptGroupElement",
     "option": "HTMLOptionElement",
     "script": "HTMLScriptElement",

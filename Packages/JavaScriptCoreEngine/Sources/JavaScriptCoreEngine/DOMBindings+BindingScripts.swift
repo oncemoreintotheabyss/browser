@@ -43,6 +43,7 @@ extension DOMBindings {
     "HTMLImageElement",
     "HTMLLinkElement",
     "HTMLMediaElement",
+    "HTMLMetaElement",
     "HTMLScriptElement",
     "HTMLTemplateElement",
     "Document",

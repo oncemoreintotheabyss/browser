@@ -6,6 +6,15 @@ import Testing
 /// web-platform-tests' `fetch/api/headers/` at commit 81d7e265a21b36ca4e752e6359d2024d8fffba78,
 /// at the header list level that the `Headers` class sits on.
 @Suite struct HeaderListTests {
+  @Test(
+    arguments: [
+      (["5"], 5), (["5", "5"], 5), (["5, 5"], 5), (["5", "6"], nil), (["five"], nil), ([], nil),
+    ] as [([String], Int?)])
+  func extractsTheLengthThatEveryContentLengthAgreesOn(values: [String], length: Int?) {
+    let headers = HeaderList(values.map { Header(name: "Content-Length", value: $0) })
+    #expect(headers.extractedLength == length)
+  }
+
   /// `headers-combine.any.js`: "get" joins values with ", "; append and set.
   @Test func combinesValues() {
     var list: HeaderList = [

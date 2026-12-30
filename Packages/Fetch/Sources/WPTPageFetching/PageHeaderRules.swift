@@ -47,6 +47,10 @@ public struct PageHeaderRules: FetchHeaderRules {
     list(headers).sortedAndCombined().map { HeaderEntry(name: $0.name, value: $0.value) }
   }
 
+  public func extractedLength(from headers: [HeaderEntry]) -> Int? {
+    list(headers).extractedLength
+  }
+
   private func list(_ headers: [HeaderEntry]) -> HeaderList {
     HeaderList(headers.map { Header(name: $0.name, value: $0.value) })
   }

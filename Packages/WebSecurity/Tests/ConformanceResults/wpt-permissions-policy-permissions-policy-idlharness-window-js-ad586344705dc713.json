@@ -9,11 +9,11 @@
   "path" : "permissions-policy/idlharness.window.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 31
+    "not ported" : 44
   },
-  "skipped" : 31,
+  "skipped" : 44,
   "spec" : "permissions-policy-1",
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 31
+  "upstreamTotal" : 44
 }

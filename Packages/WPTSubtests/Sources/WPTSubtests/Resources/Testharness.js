@@ -70,6 +70,10 @@
   }
 
   function fetch(reference) {
+    // An IDL test's call with too few arguments, or a null one: no file is missing.
+    if (reference === undefined || reference === null) {
+      return Promise.reject(new TypeError("Failed to fetch"));
+    }
     const text = global.__wptRead(String(reference));
     if (text === undefined || text === null) {
       lowerBound(`fetched ${String(reference)}, which is not in the suite folder`);
@@ -125,6 +129,9 @@
   }
 
   const location = global.__wptLocation;
+  // idlharness.js asks whether it is in a window with `"Window" in self`, which throws no
+  // ReferenceError to stand in for, and tests no interface's members when it finds none.
+  global.Window = anything();
   global.window = global;
   global.self = global;
   global.location = anything({

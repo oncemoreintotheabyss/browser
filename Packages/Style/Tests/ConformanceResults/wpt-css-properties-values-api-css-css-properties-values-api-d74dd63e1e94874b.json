@@ -9,9 +9,9 @@
   "path" : "css/css-properties-values-api",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not run yet: most are reftests, which need rendering, or check the CSSOM" : 1428
+    "not run yet: most are reftests, which need rendering, or check the CSSOM" : 1439
   },
-  "skipped" : 1428,
+  "skipped" : 1439,
   "spec" : "css-properties-values-api-1",
   "standings" : {
     "tentative" : {
@@ -22,5 +22,5 @@
   },
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 1428
+  "upstreamTotal" : 1439
 }

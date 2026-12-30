@@ -9,11 +9,11 @@
   "path" : "content-security-policy/securitypolicyviolation/idlharness.window.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 18
+    "not ported" : 34
   },
-  "skipped" : 18,
+  "skipped" : 34,
   "spec" : "CSP3",
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 18
+  "upstreamTotal" : 34
 }

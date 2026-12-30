@@ -9,11 +9,11 @@
   "path" : "cookiestore/idlharness.https.any.js",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not registered by the page" : 39
+    "not registered by the page" : 83
   },
-  "skipped" : 39,
+  "skipped" : 83,
   "spec" : "cookiestore",
   "suite" : "wpt",
   "total" : 1,
-  "upstreamTotal" : 40
+  "upstreamTotal" : 84
 }

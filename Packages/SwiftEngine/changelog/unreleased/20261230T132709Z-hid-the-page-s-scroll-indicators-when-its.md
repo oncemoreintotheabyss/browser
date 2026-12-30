@@ -1,0 +1,1 @@
+- Hid the page's scroll indicators when its root element has `scrollbar-width: none`.

@@ -1,0 +1,1 @@
+- Opened a page scrolled to its initial scroll target, the first element with `scroll-initial-target: nearest`, and kept it there, or at its fragment, as late images land.

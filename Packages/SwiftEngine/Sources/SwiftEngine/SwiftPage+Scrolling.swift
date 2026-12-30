@@ -37,16 +37,40 @@ extension SwiftPage {
 
   /// Scrolls a document that has just been shown: to the position saved in
   /// its entry when `restoring` (a reload, or back and forward), else to
-  /// its URL's fragment, else to the top. This is the standard's "restore
-  /// persisted state" with `scrollRestoration` at its default, `auto`, and
-  /// then "scroll to the fragment".
+  /// its URL's fragment, else to its initial scroll target, else to the
+  /// top. This is the standard's "restore persisted state" with
+  /// `scrollRestoration` at its default, `auto`, and then "scroll to the
+  /// fragment".
   ///
   /// https://html.spec.whatwg.org/multipage/browsing-the-web.html#restore-persisted-user-state
   func scrollShownDocument(restoring: Bool) {
+    renderer.startingScrollPosition = nil
     if restoring, let saved = history.current?.scrollPosition {
       return scroll(to: saved)
     }
-    scroll(to: indicatedScrollPosition() ?? 0)
+    scroll(to: startingScrollPosition ?? 0)
+    renderer.startingScrollPosition = scrollPosition
+  }
+
+  /// Where the shown document starts scrolled: at its URL's fragment, else
+  /// at its initial scroll target; nil when it has neither.
+  private var startingScrollPosition: Double? {
+    indicatedScrollPosition() ?? rendered?.initialScrollPosition
+  }
+
+  /// Scrolls to where the document starts again, now that more of it is
+  /// shown, if it is still where it started: what it started at may have
+  /// moved, or have been too far down to reach. Whether it did.
+  ///
+  /// https://drafts.csswg.org/css-scroll-snap-2/#post-first-layout-arrivals
+  func scrollToStartAgain() -> Bool {
+    // The view may round the position it was asked for to the display's pixels.
+    guard let started = renderer.startingScrollPosition, abs(scrollPosition - started) < 1,
+      let position = startingScrollPosition
+    else { return false }
+    scroll(to: position)
+    renderer.startingScrollPosition = scrollPosition
+    return true
   }
 
   /// Whether going to `url` is a navigation to a fragment of the shown

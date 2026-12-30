@@ -26,4 +26,14 @@ import Typesetting
     #expect(
       try await scrolling(of: "scrollbar-width-none-on-body.html").indicators == .automatic)
   }
+
+  @Test(arguments: [
+    ("tall.html", true), ("overscroll-contain.html", true), ("overscroll-none.html", false),
+    ("overscroll-chain.html", false),
+  ])
+  func overscrollBehaviorOnTheRootSaysWhetherThePageBounces(
+    name: String, allowsBounce: Bool
+  ) async throws {
+    #expect(try await scrolling(of: name).allowsBounce == allowsBounce)
+  }
 }

@@ -37,7 +37,7 @@ The css-parsing-tests failures follow a 2021 draft that has since changed. The c
 - `::first-line`, `::first-letter`, and anything that depends on user interaction (`:hover`, `:focus`), since nothing feeds the selector state yet.
 - `contain`: size, layout, paint, and style containment apply, but a `reversed` list still counts items inside a style-contained element when it finds its first number ([#1282](https://github.com/oncemoreintotheabyss/browser/issues/1282)).
 - Backgrounds beyond a color, the flow-relative corner radii (`border-start-start-radius` and the rest), and other properties `StyleOutput` does not carry yet.
-- Some properties are parsed and cascaded, so `@supports` and `element.style` know them, but have no place in `StyleOutput` yet and do nothing: Motion Path's `offset-path` ([#3827](https://github.com/oncemoreintotheabyss/browser/issues/3827)); `will-change`; and `page`.
+- Some properties are parsed and cascaded, so `@supports` and `element.style` know them, but have no place in `StyleOutput` yet and do nothing: `will-change` and `page`.
 - The scroll-driven animation properties, `scroll-timeline`, `view-timeline`, `timeline-scope`, `animation-range`, and their longhands, are computed for `getComputedStyle()`, but nothing animates by them.
 - CSS Speech 1's properties, `speak`, `voice-family`, `pause`, `cue`, and the rest, are computed for `getComputedStyle()`, but nothing speaks; the values that need a voice to resolve, such as `voice-pitch` and `voice-volume`, are kept as written.
 - The filter primitives' `flood-color`, `flood-opacity`, `lighting-color`, and `color-interpolation-filters` are computed, but nothing filters.
@@ -49,7 +49,7 @@ The css-parsing-tests failures follow a 2021 draft that has since changed. The c
 - `zoom` is computed, but nothing scales lengths by the effective zoom yet ([#3765](https://github.com/oncemoreintotheabyss/browser/issues/3765)).
 - Scroll Snap 1's `scroll-snap-type`, `scroll-snap-align`, `scroll-snap-stop`, `scroll-margin`, `scroll-padding`, and their longhands (the flow-relative ones mapped onto the physical ones) snap the page's vertical scrolling, but not other scroll containers or the horizontal axis, so carousels do not snap ([#3849](https://github.com/oncemoreintotheabyss/browser/issues/3849)).
 - Scroll Snap 2's `scroll-initial-target` decides where a page opens scrolled, less the target's `scroll-margin` and the root's `scroll-padding`, but not where any other scroll container starts ([#3841](https://github.com/oncemoreintotheabyss/browser/issues/3841)).
-- Motion Path's `offset-anchor`, `offset-distance`, `offset-position`, and `offset-rotate` are computed, but nothing moves boxes along a path.
+- Motion Path's `offset-path`, `offset-anchor`, `offset-distance`, `offset-position`, and `offset-rotate` are computed, but nothing moves boxes along a path ([#3724](https://github.com/oncemoreintotheabyss/browser/issues/3724)).
 - `transform` and `scale` are computed, and the transition and animation times parsed, but nothing applies them: no transformed boxes, transitions, or animations. 3D transform functions are not parsed ([#2426](https://github.com/oncemoreintotheabyss/browser/issues/2426)).
 - Container queries: no element is a query container, so the container query units (`cqw` and the rest) always resolve against the viewport.
 

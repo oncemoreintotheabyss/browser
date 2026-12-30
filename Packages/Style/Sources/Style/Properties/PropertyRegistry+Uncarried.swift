@@ -11,8 +11,6 @@ extension PropertyRegistry {
     "cue": CueProperties.cue,
     "cue-after": CueProperties.cueAfter,
     "cue-before": CueProperties.cueBefore,
-    "offset": OffsetShorthand.definition,
-    "offset-path": OffsetPathProperty.definition,
     "page": PageProperty.definition,
     "pause": PauseProperties.shorthand("pause"),
     "pause-after": PauseProperties.definition("pause", "after"),

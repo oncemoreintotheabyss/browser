@@ -27,6 +27,7 @@ html
       display: block;
       offset-anchor: 50% 50%;
       offset-distance: 50%;
+      offset-path: ray(45deg);
       offset-position: auto;
       offset-rotate: 180deg;
       "s"

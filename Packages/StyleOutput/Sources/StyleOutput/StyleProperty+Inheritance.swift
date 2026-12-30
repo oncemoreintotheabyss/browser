@@ -85,7 +85,7 @@ extension StyleProperty {
       .marginBottom, .marginLeft, .marginRight, .marginTop,
       .maxHeight, .maxLines, .maxWidth, .minHeight, .minWidth,
       .objectPosition,
-      .offsetAnchor, .offsetDistance, .offsetPosition, .offsetRotate,
+      .offsetAnchor, .offsetDistance, .offsetPath, .offsetPosition, .offsetRotate,
       .opacity,
       .order,
       .overflowAnchor,

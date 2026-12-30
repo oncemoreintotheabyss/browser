@@ -335,6 +335,7 @@ all: initial
   object-position: initial
   offset-anchor: initial
   offset-distance: initial
+  offset-path: initial
   offset-position: initial
   offset-rotate: initial
   opacity: initial
@@ -402,11 +403,6 @@ all: initial
   animation-range-start: initial
   cue-after: initial
   cue-before: initial
-  offset-anchor: initial
-  offset-distance: initial
-  offset-path: initial
-  offset-position: initial
-  offset-rotate: initial
   page: initial
   pause-after: initial
   pause-before: initial

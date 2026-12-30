@@ -107,6 +107,7 @@ enum PropertyCopier {
     .objectPosition: copier(\.objectPosition),
     .offsetAnchor: copier(\.offsetAnchor),
     .offsetDistance: copier(\.offsetDistance),
+    .offsetPath: copier(\.offsetPath),
     .offsetPosition: copier(\.offsetPosition),
     .offsetRotate: copier(\.offsetRotate),
     .opacity: copier(\.opacity),

@@ -115,6 +115,41 @@
       "object-position": [{ "percent": 25 }, 10],
       "offset-anchor": [10, { "percent": 50 }],
       "offset-distance": { "percent": 50 },
+      "offset-path": {
+        "shape": {
+          "shape": {
+            "fillRule": "evenodd",
+            "start": [0, { "percent": 50 }],
+            "commands": [
+              { "line": { "end": { "point": [10, 20], "isRelative": true } } },
+              { "horizontalLine": { "offset": { "percent": 100 }, "isRelative": false } },
+              {
+                "curve": {
+                  "end": { "point": [30, 40], "isRelative": false },
+                  "first": { "point": [1, 2], "anchor": "start" },
+                  "second": { "point": [3, 4], "anchor": "end" }
+                }
+              },
+              { "smooth": { "end": { "point": [50, 60], "isRelative": false } } },
+              { "close": {} },
+              { "move": { "end": { "point": [5, 5], "isRelative": false } } },
+              { "verticalLine": { "offset": 10, "isRelative": true } },
+              {
+                "arc": {
+                  "end": { "point": [70, 80], "isRelative": false },
+                  "ellipse": {
+                    "horizontalRadius": { "percent": 10 },
+                    "isClockwise": true,
+                    "isLarge": false,
+                    "rotation": 45
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "box": "padding-box"
+      },
       "offset-position": "auto",
       "offset-rotate": { "auto": true, "degrees": 210 },
       "opacity": 0.5,

@@ -1,160 +1,147 @@
-/// SVG path data, matched against
+import StyleOutput
+
+/// SVG path data, read from
 /// [SVG 2's grammar](https://svgwg.org/svg2-draft/paths.html#PathDataBNF):
-/// the string inside `path()`. CSS Shapes 1 makes a `path()` whose string
-/// does not match, or matches but draws nothing, invalid.
-/// Nothing draws a path yet, so this only says whether the string matches.
+/// the string inside `path()`, as the `shape()` commands it equals. CSS
+/// Shapes 1 makes a `path()` whose string does not match, or matches but
+/// draws nothing, invalid.
 struct SVGPathDataGrammar {
-  private let scalars: [Unicode.Scalar]
-  private var position = 0
+  private var scanner: SVGPathDataScanner
+  private var commands: [ShapeCommand] = []
 
-  /// Whether `data` is path data with at least one command.
-  static func matches(_ data: String) -> Bool {
-    var grammar = SVGPathDataGrammar(scalars: Array(data.unicodeScalars))
-    return grammar.path()
+  /// The commands of `data`, or nil when it is not path data with at least
+  /// one command.
+  static func commands(_ data: String) -> [ShapeCommand]? {
+    var grammar = SVGPathDataGrammar(scanner: SVGPathDataScanner(data))
+    return grammar.path() ? grammar.commands : nil
   }
 
-  private init(scalars: [Unicode.Scalar]) {
-    self.scalars = scalars
-  }
-
-  private var next: Unicode.Scalar? {
-    position < scalars.count ? scalars[position] : nil
+  private init(scanner: SVGPathDataScanner) {
+    self.scanner = scanner
   }
 
   /// `wsp* moveto ( wsp* drawto_command )* wsp*`, with a moveto required,
   /// since an empty path is invalid in CSS.
   private mutating func path() -> Bool {
-    skipWhitespace()
-    guard let first = next, "Mm".unicodeScalars.contains(first) else { return false }
-    while let command = next {
-      position += 1
-      guard arguments(of: command) else { return false }
-      skipWhitespace()
+    scanner.skipWhitespace()
+    guard let first = scanner.next, "Mm".unicodeScalars.contains(first) else { return false }
+    while let letter = scanner.consume() {
+      guard command(Character(letter)) else { return false }
+      scanner.skipWhitespace()
     }
     return true
   }
 
-  /// The arguments after a command letter, repeated as often as they come.
-  private mutating func arguments(of command: Unicode.Scalar) -> Bool {
-    switch Character(command).lowercased() {
-    case "z": return true
-    case "m", "l", "t": return sequence(of: 2)
-    case "h", "v": return sequence(of: 1)
-    case "c": return sequence(of: 6)
-    case "s", "q": return sequence(of: 4)
-    case "a": return arcSequence()
+  /// The arguments after a command letter, repeated as often as they come:
+  /// each group is a command of its own, those after a moveto's first
+  /// linetos.
+  private mutating func command(_ letter: Character) -> Bool {
+    let isRelative = letter.isLowercase
+    switch letter.lowercased() {
+    case "z":
+      commands.append(.close)
+      return true
+    case "a":
+      return repeated {
+        $0.arc()
+      } add: {
+        Self.arc($0, isRelative: isRelative)
+      }
+    case "c": return coordinates(6) { Self.cubic($0, isRelative: isRelative) }
+    case "h":
+      return coordinates(1) {
+        .horizontalLine(offset: .length(pixels: $0[0]), isRelative: isRelative)
+      }
+    case "l": return coordinates(2) { .line(end: Self.end($0, isRelative: isRelative)) }
+    case "m":
+      let start = commands.count
+      guard coordinates(2, { .line(end: Self.end($0, isRelative: isRelative)) }) else {
+        return false
+      }
+      if case .line(let end) = commands[start] { commands[start] = .move(end: end) }
+      return true
+    case "q": return coordinates(4) { Self.quadratic($0, isRelative: isRelative) }
+    case "s": return coordinates(4) { Self.smooth($0, isRelative: isRelative) }
+    case "t":
+      return coordinates(2) { .smooth(end: Self.end($0, isRelative: isRelative), control: nil) }
+    case "v":
+      return coordinates(1) {
+        .verticalLine(offset: .length(pixels: $0[0]), isRelative: isRelative)
+      }
     default: return false
     }
   }
 
-  /// `wsp*` then one or more groups of `count` coordinates, each separated
-  /// by an optional `comma_wsp`.
-  private mutating func sequence(of count: Int) -> Bool {
-    skipWhitespace()
-    guard coordinates(count) else { return false }
+  /// One or more groups of `count` coordinates, a command each.
+  private mutating func coordinates(_ count: Int, _ command: ([Double]) -> ShapeCommand) -> Bool {
+    repeated {
+      $0.coordinates(count)
+    } add: {
+      command($0)
+    }
+  }
+
+  /// `wsp*` then one or more groups of arguments, separated by an optional
+  /// `comma_wsp`.
+  private mutating func repeated<Arguments>(
+    _ read: (inout SVGPathDataScanner) -> Arguments?, add command: (Arguments) -> ShapeCommand
+  ) -> Bool {
+    scanner.skipWhitespace()
+    guard let first = read(&scanner) else { return false }
+    commands.append(command(first))
     while true {
-      let start = position
-      _ = commaWhitespace()
-      guard coordinates(count) else {
-        position = start
-        return true
-      }
+      var next = scanner
+      _ = next.commaWhitespace()
+      guard let arguments = read(&next) else { return true }
+      commands.append(command(arguments))
+      scanner = next
     }
   }
 
-  /// `count` coordinates, with an optional `comma_wsp` between each two.
-  private mutating func coordinates(_ count: Int) -> Bool {
-    for index in 0..<count {
-      if index > 0 { _ = commaWhitespace() }
-      guard number() else { return false }
-    }
-    return true
+  // MARK: - Commands
+
+  private static func point(_ numbers: ArraySlice<Double>) -> BackgroundPosition {
+    BackgroundPosition(
+      horizontal: .length(pixels: numbers.first ?? 0), vertical: .length(pixels: numbers.last ?? 0))
   }
 
-  /// `wsp*` then one or more `elliptical_arc_argument`s, separated by an
-  /// optional `comma_wsp`.
-  private mutating func arcSequence() -> Bool {
-    skipWhitespace()
-    guard arcArgument() else { return false }
-    while true {
-      let start = position
-      _ = commaWhitespace()
-      guard arcArgument() else {
-        position = start
-        return true
-      }
-    }
+  /// The last two of a command's coordinates.
+  private static func end(_ numbers: [Double], isRelative: Bool) -> ShapeEndPoint {
+    ShapeEndPoint(point(numbers.suffix(2)), isRelative: isRelative)
   }
 
-  /// `number comma_wsp? number comma_wsp? number comma_wsp flag comma_wsp?
-  /// flag comma_wsp? coordinate_pair`: two radii must not be negative.
-  private mutating func arcArgument() -> Bool {
-    guard number(allowsSign: false) else { return false }
-    _ = commaWhitespace()
-    guard number(allowsSign: false) else { return false }
-    _ = commaWhitespace()
-    guard number(), commaWhitespace(), flag() else { return false }
-    _ = commaWhitespace()
-    guard flag() else { return false }
-    _ = commaWhitespace()
-    return coordinates(2)
+  /// A control point: from the command's start when it is relative.
+  private static func control(_ numbers: ArraySlice<Double>, isRelative: Bool)
+    -> ShapeControlPoint
+  {
+    ShapeControlPoint(point(numbers), from: isRelative ? .start : .origin)
   }
 
-  /// `"0" | "1"`.
-  private mutating func flag() -> Bool {
-    guard let scalar = next, scalar == "0" || scalar == "1" else { return false }
-    position += 1
-    return true
+  private static func cubic(_ numbers: [Double], isRelative: Bool) -> ShapeCommand {
+    .curve(
+      end: end(numbers, isRelative: isRelative),
+      first: control(numbers[0..<2], isRelative: isRelative),
+      second: control(numbers[2..<4], isRelative: isRelative))
   }
 
-  /// `sign? ( digit* "." digit+ | digit+ ) exponent?`.
-  private mutating func number(allowsSign: Bool = true) -> Bool {
-    if allowsSign, let scalar = next, scalar == "+" || scalar == "-" { position += 1 }
-    let integerDigits = digits()
-    if next == ".", position + 1 < scalars.count, isDigit(scalars[position + 1]) {
-      position += 1
-      _ = digits()
-    } else if integerDigits == 0 {
-      return false
-    }
-    exponent()
-    return true
+  private static func quadratic(_ numbers: [Double], isRelative: Bool) -> ShapeCommand {
+    .curve(
+      end: end(numbers, isRelative: isRelative),
+      first: control(numbers[0..<2], isRelative: isRelative), second: nil)
   }
 
-  /// `( "e" | "E" ) sign? digit+`, when it is all there.
-  private mutating func exponent() {
-    guard let scalar = next, scalar == "e" || scalar == "E" else { return }
-    let start = position
-    position += 1
-    if let sign = next, sign == "+" || sign == "-" { position += 1 }
-    if digits() == 0 { position = start }
+  private static func smooth(_ numbers: [Double], isRelative: Bool) -> ShapeCommand {
+    .smooth(
+      end: end(numbers, isRelative: isRelative),
+      control: control(numbers[0..<2], isRelative: isRelative))
   }
 
-  /// `digit*`, returning how many it consumed.
-  private mutating func digits() -> Int {
-    let start = position
-    while let scalar = next, isDigit(scalar) { position += 1 }
-    return position - start
+  private static func arc(_ arguments: SVGPathDataScanner.Arc, isRelative: Bool) -> ShapeCommand {
+    .arc(
+      end: end(arguments.end, isRelative: isRelative),
+      ellipse: ShapeArcEllipse(
+        horizontalRadius: .length(pixels: arguments.radii[0]),
+        verticalRadius: .length(pixels: arguments.radii[1]), isClockwise: arguments.isClockwise,
+        isLarge: arguments.isLarge, rotation: arguments.rotation))
   }
-
-  private func isDigit(_ scalar: Unicode.Scalar) -> Bool {
-    ("0"..."9").contains(scalar)
-  }
-
-  /// `( wsp+ ","? wsp* ) | ( "," wsp* )`, returning whether it consumed any.
-  private mutating func commaWhitespace() -> Bool {
-    let start = position
-    skipWhitespace()
-    if next == "," { position += 1 }
-    skipWhitespace()
-    return position > start
-  }
-
-  /// `wsp*`.
-  private mutating func skipWhitespace() {
-    while let scalar = next, Self.whitespace.contains(scalar) { position += 1 }
-  }
-
-  /// `#x9 | #x20 | #xA | #xC | #xD`.
-  private static let whitespace: Set<Unicode.Scalar> = ["\t", " ", "\n", "\u{C}", "\r"]
 }

@@ -1,0 +1,1 @@
+- Ran the generated referrer-policy scenarios against wptserve, and deleted the port of its `redirect.py`.

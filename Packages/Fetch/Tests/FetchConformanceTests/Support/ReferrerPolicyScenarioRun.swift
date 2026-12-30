@@ -1,3 +1,5 @@
+import Testing
+import WPTPageFetching
 import WebURL
 
 @testable import Fetch
@@ -5,30 +7,42 @@ import WebURL
 
 /// One scenario of a generated referrer-policy file, at the request level: the subresource's
 /// request from the top-level page, with the page's policy as its policy container's and the
-/// element's `referrerpolicy` or `rel=noreferrer` on the request, fetched through
-/// `FixtureNetwork` (its `redirect.py` for the redirections), and the `Referer` the last request
-/// carried checked against what upstream's `checkResult` accepts: the expected referrer or a
-/// stricter one, down to none. The subresource kind changes nothing at this level: every kind
-/// gets its referrer the same way.
+/// element's `referrerpolicy` or `rel=noreferrer` on the request, fetched from wptserve (its
+/// `redirect.py` for the redirections), and the `Referer` the last request carried checked
+/// against what upstream's `checkResult` accepts: the expected referrer or a stricter one, down
+/// to none. The subresource kind changes nothing at this level: every kind gets its referrer
+/// the same way.
 struct ReferrerPolicyScenarioRun {
   var file: ReferrerPolicyGeneratedFile
   var scenario: ReferrerPolicyGeneratedFile.Scenario
 
-  static func port(_ scheme: String) -> Int { scheme == "https" ? 8443 : 8000 }
+  /// The page's URL: the file's own, or for a length test `/` padded with `A`s to the length.
+  let pageURL: WebURL
 
-  /// `http://web-platform.test:8000` and the like, for a scenario's `origin`.
-  static func origin(_ kind: String) -> String {
-    let scheme = kind.hasSuffix("https") ? "https" : "http"
-    let host = kind.hasPrefix("cross") ? "www1.web-platform.test" : "web-platform.test"
-    return "\(scheme)://\(host):\(port(scheme))"
+  private let server: WPTServer
+  /// Shared by the scenarios of every file, so that they share its connections.
+  private let network: any HTTPNetwork
+
+  init(
+    file: ReferrerPolicyGeneratedFile, scenario: ReferrerPolicyGeneratedFile.Scenario,
+    server: WPTServer, network: any HTTPNetwork
+  ) throws {
+    self.file = file
+    self.scenario = scenario
+    self.server = server
+    self.network = network
+    let root = try server.url(scenario.sourceScheme, path: "/")
+    let padding = file.lengthTest.map {
+      String(repeating: "A", count: max(0, $0.length - root.serialized.count))
+    }
+    pageURL = try server.url(scenario.sourceScheme, path: "/" + (padding ?? file.path))
   }
 
-  /// The page's URL: the file's own, or for a length test `/` padded with `A`s to the length.
-  var pageURL: WebURL {
-    let origin = "\(scenario.sourceScheme)://web-platform.test:\(Self.port(scenario.sourceScheme))"
-    guard let length = file.lengthTest?.length else { return WebURL("\(origin)/\(file.path)")! }
-    let padding = String(repeating: "A", count: max(0, length - origin.count - 1))
-    return WebURL("\(origin)/\(padding)")!
+  /// The URL of `path` on a scenario's `origin`, such as `cross-https`.
+  private func url(on origin: String, path: String) throws -> WebURL {
+    try server.url(
+      origin.hasSuffix("https") ? "https" : "http",
+      subdomain: origin.hasPrefix("cross") ? "www1" : nil, path: path)
   }
 
   /// The policy the page's `<meta name="referrer">` or `Referrer-Policy` header gives it, with
@@ -45,8 +59,8 @@ struct ReferrerPolicyScenarioRun {
   /// Whether the scenario is one this runs: from the top-level document.
   var isRun: Bool { !scenario.hasSourceContexts }
 
-  func passes() async -> Bool {
-    let referrer = await sentReferrer()
+  func passes() async throws -> Bool {
+    let referrer = try await sentReferrer()
     let expectation = file.lengthTest?.expectation ?? scenario.expectation
     return accepted(expectation).contains(referrer)
   }
@@ -61,38 +75,35 @@ struct ReferrerPolicyScenarioRun {
     }
   }
 
-  /// The URL first requested: the target, or `redirect.py` on the scenario's origin pointing
-  /// at the target on that origin ("keep-origin") or the other one ("swap-origin").
-  var startURL: WebURL {
-    let path = "/fetch/api/resources/method.py"
-    let target = Self.origin(scenario.origin) + path
-    switch scenario.redirection {
-    case "keep-origin":
-      return WebURL(Self.redirect(on: scenario.origin, to: target))!
-    case "swap-origin":
-      let origin = scenario.origin
-      let swapped =
+  /// The URLs requested: the target, after `redirect.py` on the scenario's origin pointing at
+  /// it on that origin ("keep-origin") or the other one ("swap-origin").
+  private func requestedURLs() throws -> [WebURL] {
+    let origin = scenario.origin
+    var targetOrigin = origin
+    if scenario.redirection == "swap-origin" {
+      targetOrigin =
         origin.hasPrefix("same") ? "cross" + origin.dropFirst(4) : "same" + origin.dropFirst(5)
-      return WebURL(Self.redirect(on: origin, to: Self.origin(String(swapped)) + path))!
-    default:
-      return WebURL(target)!
     }
+    let target = try url(on: targetOrigin, path: "/fetch/api/resources/method.py")
+    guard ["keep-origin", "swap-origin"].contains(scenario.redirection) else { return [target] }
+    let redirect = "/fetch/api/resources/redirect.py?simple&location=" + target.serialized
+    return [try url(on: origin, path: redirect), target]
   }
 
-  static func redirect(on origin: String, to target: String) -> String {
-    Self.origin(origin) + "/fetch/api/resources/redirect.py?simple&location=" + target
-  }
-
-  func sentReferrer() async -> String? {
-    let network = FixtureNetwork()
-    var request = Request(url: startURL)
+  private func sentReferrer() async throws -> String? {
+    let urls = try requestedURLs()
+    let network = RecordingNetwork(network)
+    var request = Request(url: urls[0])
     request.mode = .noCORS
     request.origin = .origin(pageURL.origin)
     request.referrer = scenario.isRelNoReferrer ? .noReferrer : .url(pageURL)
     request.referrerPolicy =
       scenario.attributePolicy.flatMap { ReferrerPolicy(rawValue: $0.lowercased()) } ?? .none
     request.policyContainerReferrerPolicy = pagePolicy
-    _ = await Fetcher(network: network).fetch(request)
+    let response = await Fetcher(network: network).fetch(request)
+    // The server answered every redirection, so the last request is the target's.
+    try #require(
+      network.requests.map(\.currentURL) == urls, "\(String(describing: response.networkError))")
     return network.requests.last?.headerList.get("Referer")
   }
 }

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sections that snap</title>
+<style>
+html { scroll-snap-type: y mandatory; scroll-padding: 50px 0 10%; }
+body { margin: 0; }
+section { height: 600px; }
+#start, #inside, #under { scroll-snap-align: start; }
+#inside { height: 100px; }
+#under { height: 30px; margin-top: -100px; }
+#center { scroll-snap-align: center none; height: 200px; }
+#end { scroll-snap-align: end; scroll-margin-bottom: 20px; }
+#last { scroll-snap-align: start; scroll-snap-stop: always; }
+</style>
+</head>
+<body>
+<section id="start">
+<div id="inside">Aligned where its parent is</div>
+<div id="under">Out of the snapport, under the page's scroll-padding</div>
+</section>
+<section id="center"></section>
+<section id="end"></section>
+<section style="overflow: hidden"><div style="scroll-snap-align: start">Snaps the section</div></section>
+<section style="scroll-snap-align: none start">Only along the other axis</section>
+<section id="last"></section>
+</body>
+</html>

@@ -40,6 +40,10 @@ struct RenderedPage: Sendable {
   /// page is made, off the main actor.
   let initialScrollPosition: Double?
 
+  /// Where the page comes to rest when it is scrolled, or nil for anywhere. Found when the page
+  /// is made too.
+  let snapping: PageSnapping?
+
   private let hitTester: HitTester
   private let linkResolver: LinkResolver
   private let indicatedPartFinder: IndicatedPartFinder
@@ -64,20 +68,16 @@ struct RenderedPage: Sendable {
     // This engine runs pages' scripts (`PageScripting`), so `@media (scripting)` matches and
     // `noscript` is hidden.
     let environment = MediaEnvironment(
-      width: viewport.width,
-      height: viewport.height,
-      resolution: scale,
-      scripting: .enabled
-    )
-    let stylesheets =
-      [Stylesheet.userAgentHTML]
-      + (authorStylesheets
-        ?? DocumentStylesheets.authorStylesheets(
-          in: document.tree.dom, document: document.document, policy: policy))
+      width: viewport.width, height: viewport.height, resolution: scale, scripting: .enabled)
+    let authorStylesheets =
+      authorStylesheets
+      ?? DocumentStylesheets.authorStylesheets(
+        in: document.tree.dom, document: document.document, policy: policy)
+    let resolver = StyleResolver(
+      stylesheets: [.userAgentHTML] + authorStylesheets, environment: environment,
+      textMeasurer: textMeasurer)
     var styled = TimingLog.measure("Style") {
-      StyleResolver(
-        stylesheets: stylesheets, environment: environment, textMeasurer: textMeasurer
-      ).style(document.tree.dom, document: document.document, policy: policy)
+      resolver.style(document.tree.dom, document: document.document, policy: policy)
     }
     styled.markImages(in: document.tree.dom) { images.content(of: $0) }
     styled.markObjects(in: document.tree.dom) { images.contents[$0] }
@@ -97,6 +97,10 @@ struct RenderedPage: Sendable {
       width: viewport.width,
       height: max(viewport.height, hitTester.contentHeight)
     )
+    snapping =
+      PageSnappingFinder(
+        fragmentTree: fragmentTree, styledTree: styled.tree, contentHeight: contentSize.height
+      ).snapping
     self.scale = scale
     displayList = DisplayList()
     let fragments = fragmentTree

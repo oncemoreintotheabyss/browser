@@ -1,0 +1,1 @@
+- Snapped the page's scrolling to its scroll snap positions: drags and flings, scrolling keys, and jumps, and again when the page is laid out for a new size.

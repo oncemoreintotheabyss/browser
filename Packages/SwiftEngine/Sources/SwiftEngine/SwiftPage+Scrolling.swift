@@ -15,19 +15,20 @@ extension SwiftPage {
   }
 
   /// Asks the content view to scroll to `position`, limited to how far the
-  /// shown page scrolls.
-  func scroll(to position: Double) {
+  /// shown page scrolls, and then to where its scroll snapping has it rest.
+  func scroll(to position: Double, intent: PageSnapping.Intent = .absolute) {
     let contentHeight = rendered?.contentSize.height ?? 0
     let limited = min(max(0, position), max(0, contentHeight - shownViewportHeight))
-    scrollPosition = limited
+    let rest = rendered?.snapping?.rest(from: scrollPosition, to: limited, intent: intent)
+    scrollPosition = rest ?? limited
     scrollRequestCount += 1
-    scrollRequest = ScrollRequest(position: limited * zoom, number: scrollRequestCount)
+    scrollRequest = ScrollRequest(position: scrollPosition * zoom, number: scrollRequestCount)
   }
 
   /// Scrolls as a key asks, from where the view is scrolled.
   func scroll(_ keyboardScroll: KeyboardScroll) {
     let target = keyboardScroll.position(from: scrollPosition, viewportHeight: shownViewportHeight)
-    scroll(to: target)
+    scroll(to: target, intent: keyboardScroll.snappingIntent)
   }
 
   /// The height of the viewport the shown rendering was made for.

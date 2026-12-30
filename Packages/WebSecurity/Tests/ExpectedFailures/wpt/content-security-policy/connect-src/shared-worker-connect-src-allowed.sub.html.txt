@@ -1,0 +1,2 @@
+(harness)
+Expecting logs: ["xhr allowed","TEST COMPLETE"]

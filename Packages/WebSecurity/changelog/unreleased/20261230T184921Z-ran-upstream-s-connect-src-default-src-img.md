@@ -1,0 +1,1 @@
+- Ran upstream's `connect-src`, `default-src`, `img-src`, and `media-src` pages, each request a page makes checked against its policy.

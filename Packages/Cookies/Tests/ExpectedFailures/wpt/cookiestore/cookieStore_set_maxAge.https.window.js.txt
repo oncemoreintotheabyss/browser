@@ -1,3 +1,0 @@
-(harness)
-cookieStore.set fails with both maxAge and expires
-cookieStore.set with maxAge set to zero, cookie change event not dispatched

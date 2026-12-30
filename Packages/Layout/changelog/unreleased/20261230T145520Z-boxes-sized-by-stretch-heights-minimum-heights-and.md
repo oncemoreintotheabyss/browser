@@ -1,0 +1,1 @@
+- Boxes sized by `stretch` heights, minimum heights and maximum heights fill their containing block, margins included.

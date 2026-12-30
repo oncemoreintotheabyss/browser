@@ -27,7 +27,7 @@ struct AbsoluteBoxLayout {
     staticAlignment: (horizontal: StaticAlignment, vertical: StaticAlignment)? = nil,
     staticOverflowAlignment: (horizontal: StaticAlignment?, vertical: StaticAlignment?) = (nil, nil)
   ) -> BoxFragment {
-    let inside = ContainingBlock(
+    var inside = ContainingBlock(
       width: containingBlock.size.width,
       height: containingBlock.size.height,
       direction: direction
@@ -44,6 +44,8 @@ struct AbsoluteBoxLayout {
     }
     horizontal.staticOverflowAlignment = staticOverflowAlignment.horizontal
     vertical.staticOverflowAlignment = staticOverflowAlignment.vertical
+    inside.stretchWidth = horizontal.stretchSpace
+    inside.stretchHeight = vertical.stretchSpace
     let width = usedWidth(of: box, edges: edges, in: inside, axis: horizontal)
     let across = horizontal.solved(size: width)
     // Rule 5 of section 10.6.4: "'height' is 'auto', 'top' and 'bottom' are

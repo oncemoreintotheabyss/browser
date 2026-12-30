@@ -78,7 +78,9 @@ struct GridItemLayout {
       vertical == .stretch && style.height == .auto && margins.top != nil && margins.bottom != nil
     if alignmentStretches || style.height == .stretch {
       let height = areaHeight - (margins.top ?? 0) - (margins.bottom ?? 0) - edges.vertical
-      fragment = laidOut(height: max(0, height))
+      fragment = laidOut(height: max(0, height), areaHeight: areaHeight)
+    } else if [style.minHeight, PreferredSize(style.maxHeight)].contains(.stretch) {
+      fragment = laidOut(height: nil, areaHeight: areaHeight)
     }
     guard var placed = fragment else { return }
     let size = placed.borderBox.size
@@ -95,12 +97,16 @@ struct GridItemLayout {
     fragment = placed
   }
 
-  private func laidOut(height: Double?) -> BoxFragment {
+  /// The item's box at its width and, when given, its content height;
+  /// `areaHeight` is the height of its rows once they are sized, which
+  /// `min-height` and `max-height` of `stretch` fill.
+  private func laidOut(height: Double?, areaHeight: Double? = nil) -> BoxFragment {
     var unused = FloatContext()
     var block = layout.blockLayout.layout(
       item,
       in: ContainingBlock(
-        width: areaWidth, height: nil, direction: layout.container.style.direction),
+        width: areaWidth, height: nil, direction: layout.container.style.direction,
+        stretchHeight: areaHeight),
       at: .origin, floats: &unused,
       width: BlockWidth.Solution(
         content: width, marginLeft: margins.left ?? 0, marginRight: margins.right ?? 0),

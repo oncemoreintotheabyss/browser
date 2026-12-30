@@ -25,16 +25,7 @@ keyword-sizes-on-replaced-element.html
 replaced-keyword-max-width-contribution.html
 stretch/aspect-ratio-1.html
 stretch/aspect-ratio-2.html
-stretch/block-height-001.html
-stretch/block-height-002.html
-stretch/block-height-004.html
-stretch/block-height-005.html
-stretch/block-height-007.html
-stretch/flex-item-height-001.html
 stretch/flex-item-height-002.html
-stretch/flex-item-height-003.html
-stretch/flex-stretch-min-max-cross-001.html
-stretch/replaced-stretch-height-001.html
 stretch/stretch-table-001.html
 svg-intrinsic-size-001.html
 svg-intrinsic-size-002.html

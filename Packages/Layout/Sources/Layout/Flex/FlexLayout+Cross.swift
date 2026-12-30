@@ -60,15 +60,17 @@ extension FlexLayout {
     let style = item.box.style
     let basis = axes.isMainHorizontal ? inside.height : inside.width
     let edges = item.crossEdges(axes)
-    func length(_ value: LengthPercentage?) -> Double? {
-      guard let value, !(value.hasPercentage && basis == nil) else { return nil }
+    func length(_ limit: PreferredSize) -> Double? {
+      if limit == .stretch { return basis.map { max(0, $0 - item.crossMarginSum - edges) } }
+      guard let value = limit.lengthPercentage, !(value.hasPercentage && basis == nil) else {
+        return nil
+      }
       let size = value.resolved(against: basis ?? 0)
       return max(0, style.boxSizing == .borderBox ? size - edges : size)
     }
-    let minimum =
-      length((axes.isMainHorizontal ? style.minHeight : style.minWidth).lengthPercentage) ?? 0
+    let minimum = length(axes.isMainHorizontal ? style.minHeight : style.minWidth) ?? 0
     let maximum =
-      length((axes.isMainHorizontal ? style.maxHeight : style.maxWidth).lengthPercentage)
+      length(PreferredSize(axes.isMainHorizontal ? style.maxHeight : style.maxWidth))
       ?? .infinity
     return max(minimum, min(size, maximum))
   }

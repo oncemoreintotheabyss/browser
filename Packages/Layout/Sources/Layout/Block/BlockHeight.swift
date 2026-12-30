@@ -15,9 +15,8 @@ struct BlockHeight: Hashable, Sendable {
   /// this element is not absolutely positioned, the used height is
   /// calculated as if 'auto' was specified." Margin collapsing treats such a
   /// height as `auto` too, as CSS 2.1 said in so many words ("the value
-  /// computes to 'auto'") and as browsers do. The sizing keywords
-  /// (`min-content` and the others) also behave
-  /// as `auto` on the block axis
+  /// computes to 'auto'") and as browsers do. `min-content`,
+  /// `max-content`, and `fit-content` also behave as `auto` on the block axis
   /// ([CSS Box Sizing 3, section 3.1](https://drafts.csswg.org/css-sizing-3/#preferred-size-properties)).
   var specified: Double?
 
@@ -41,8 +40,10 @@ struct BlockHeight: Hashable, Sendable {
 
   init(style: ComputedStyle, edges: BoxEdges, containingBlock: ContainingBlock) {
     let extra = style.boxSizing == .borderBox ? edges.vertical : 0
-    func contentHeight(_ value: LengthPercentage?, basis: Double?) -> Double? {
-      guard let value else { return nil }
+    let stretchFit = Self.stretchFit(style: style, edges: edges, in: containingBlock)
+    func contentHeight(_ size: PreferredSize, basis: Double?) -> Double? {
+      if size == .stretch { return stretchFit }
+      guard let value = size.lengthPercentage else { return nil }
       // Section 10.7: a percentage against a height that depends on content
       // "is treated as '0' (for 'min-height') or 'none' (for 'max-height')",
       // which is what nil comes to at both uses below.
@@ -52,12 +53,29 @@ struct BlockHeight: Hashable, Sendable {
     let heightBasis =
       containingBlock.height
       ?? (PercentageHeightQuirk.applies(to: style) ? containingBlock.quirkHeight : nil)
-    specified = contentHeight(style.height.lengthPercentage, basis: heightBasis)
-    minimum = contentHeight(style.minHeight.lengthPercentage, basis: containingBlock.height) ?? 0
-    maximum = contentHeight(style.maxHeight.lengthPercentage, basis: containingBlock.height)
+    specified = contentHeight(style.height, basis: heightBasis)
+    minimum = contentHeight(style.minHeight, basis: containingBlock.height) ?? 0
+    maximum = contentHeight(PreferredSize(style.maxHeight), basis: containingBlock.height)
     isComputedZero = style.height.lengthPercentage.map(Self.isZero) ?? false
-    isMinimumComputedZero = style.minHeight.lengthPercentage.map(Self.isZero) ?? true
+    isMinimumComputedZero =
+      style.minHeight.lengthPercentage.map(Self.isZero)
+      ?? (style.minHeight != .stretch || minimum == 0)
     ignoresContents = style.containsHeight
+  }
+
+  /// The content height that makes the margin box fill the containing
+  /// block, `auto` margins as 0, or nil when that has no definite height:
+  /// `stretch` then behaves as `auto`, 0, or `none`.
+  ///
+  /// [CSS Box Sizing 4, section 6.1](https://drafts.csswg.org/css-sizing-4/#stretch-fit-sizing)
+  private static func stretchFit(
+    style: ComputedStyle, edges: BoxEdges, in containingBlock: ContainingBlock
+  ) -> Double? {
+    guard let space = containingBlock.stretchHeight ?? containingBlock.height else { return nil }
+    let margins = BlockLayout.verticalMargins(of: style, in: containingBlock)
+    let top = containingBlock.ignoresTopMargin ? 0 : margins.top
+    let bottom = containingBlock.ignoresBottomMargin ? 0 : margins.bottom
+    return max(0, space - top - bottom - edges.vertical)
   }
 
   /// Whether a computed value is zero whatever it is resolved against.

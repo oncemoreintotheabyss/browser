@@ -28,6 +28,7 @@ struct BlockLayout {
     width: BlockWidth.Solution? = nil,
     height specifiedHeight: Double? = nil
   ) -> LaidOutBlock {
+    let containingBlock = containingBlock.seen(by: box)
     if let content = box.replaced {
       return layoutReplaced(box, content: content, in: containingBlock, width: width)
     }
@@ -42,7 +43,7 @@ struct BlockLayout {
     let contentEdges = legend?.contentEdges(of: edges) ?? edges
     let adjacency = MarginAdjacency(box: box, edges: contentEdges, height: height)
     let inside = childContainingBlock(
-      of: box, width: width.content, height: height.forChildren, in: containingBlock)
+      of: adjacency, width: width.content, in: containingBlock)
     let (marginTop, marginBottom) = Self.verticalMargins(of: box.style, in: containingBlock)
     let contents: BlockContents
     if box.establishesBlockFormattingContext {
@@ -83,15 +84,19 @@ struct BlockLayout {
   /// width, its height when definite, and in quirks mode the height of the
   /// percentage height calculation quirk.
   private func childContainingBlock(
-    of box: Box, width: Double, height: Double?, in containingBlock: ContainingBlock
+    of adjacency: MarginAdjacency, width: Double, in containingBlock: ContainingBlock
   ) -> ContainingBlock {
-    ContainingBlock(
+    let box = adjacency.box
+    let height = adjacency.height.forChildren
+    return ContainingBlock(
       width: width,
       height: height,
       direction: box.style.direction,
       quirkHeight: isQuirksMode
         ? PercentageHeightQuirk.height(
-          forChildrenOf: box, forChildren: height, in: containingBlock) : nil
+          forChildrenOf: box, forChildren: height, in: containingBlock) : nil,
+      ignoresTopMargin: adjacency.topAdjoinsFirstChild,
+      ignoresBottomMargin: adjacency.hasNoBottomEdge
     )
   }
 

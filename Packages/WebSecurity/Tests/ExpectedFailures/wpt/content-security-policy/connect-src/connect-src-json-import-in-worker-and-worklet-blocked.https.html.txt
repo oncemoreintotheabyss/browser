@@ -1,1 +1,3 @@
-(harness)
+AudioWorklet: a JSON module import is reported on the creator.
+DedicatedWorker: a JSON module import is reported on the creator.
+SharedWorker: a JSON module import is reported on the creator.

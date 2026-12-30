@@ -71,7 +71,7 @@ import WPTTestharness
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
       computedStyle: NoPageComputedStyle(), headerRules: PermissiveHeaderRules(),
-      urls: PageURLs(), encodings: PageEncodings(),
+      urls: PageURLs(), forms: PageForms(), encodings: PageEncodings(),
       policyDelivery: PagePolicyDelivery(servedHeaders: headers),
       eventHandlerAttributes: PageHandlerChecks(servedHeaders: headers),
       webSockets: PageWebSockets(servedHeaders: headers),

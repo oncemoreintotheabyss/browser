@@ -1,0 +1,1 @@
+- Placed fractions by `math-style` and scripts by `math-shift`, with the layout constants of a font's OpenType `MATH` table.

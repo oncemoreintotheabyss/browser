@@ -33,4 +33,23 @@ cd "$(dirname "$0")/.."
 # helper xhr/responsexml-document-properties.htm loads.
 # service-workers/service-worker/resources holds the test-helpers.sub.js
 # FileAPI/historical.https.html loads (#3817).
-../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 FileAPI beacon clear-site-data client-hints common cors eventsource fetch html/dom/documents/resource-metadata-management/support html/semantics/forms/form-submission-0/resources interfaces mimesniff/mime-types mimesniff/sniffing mixed-content permissions-policy referrer-policy resources service-workers/service-worker/resources streams subresource-integrity tools upgrade-insecure-requests url xhr
+# images holds the green-1x1.png
+# fetch/security/dangling-markup/dangling-markup-mitigation.tentative.html fetches.
+commit=81d7e265a21b36ca4e752e6359d2024d8fffba78
+folders="FileAPI beacon clear-site-data client-hints common cors eventsource fetch html/dom/documents/resource-metadata-management/support html/semantics/forms/form-submission-0/resources images interfaces mimesniff/mime-types mimesniff/sniffing mixed-content permissions-policy referrer-policy resources service-workers/service-worker/resources streams subresource-integrity tools upgrade-insecure-requests url xhr"
+# shellcheck disable=SC2086
+../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt "$commit" $folders
+
+# The checkout is a cache every package fetches folders into, so Suites/wpt links
+# instead to a folder of this package's own, holding links to the folders above
+# and nothing else: a page, a count, and wptserve then never see a file only
+# another package fetched (#3787). It is named after the commit, as the checkout
+# is, because ConformanceRunner reads the suite's revision from the link.
+checkout="$(readlink Suites/wpt)"
+fetched="Suites/wpt-fetched/$commit"
+rm -rf Suites/wpt-fetched
+for folder in $folders; do
+  mkdir -p "$fetched/$(dirname "$folder")"
+  ln -s "$checkout/$folder" "$fetched/$folder"
+done
+ln -sfn "wpt-fetched/$commit" Suites/wpt

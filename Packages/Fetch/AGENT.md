@@ -63,6 +63,7 @@ Foundation (`FileManager`), UniformTypeIdentifiers (a file's type), Compression 
 ## Conformance
 
 Run `script/bootstrap` once, then `script/test`. web-platform-tests at `81d7e265a21b36ca4e752e6359d2024d8fffba78`, the commit the other packages pin.
+`Suites/wpt` holds links to the folders `script/bootstrap` fetches and nothing else, so a page that asks for a file outside them gets a 404: add its folder there.
 The tests are two targets: `FetchTests` holds the unit and fixture tests, and `FetchConformanceTests` the ratchets on web-platform-tests, with everything only they need (ConformanceRunner, JavaScriptCoreEngine, WPTTestharness, WPTSubtests, JSParser, Style, and the rest).
 `swift test --filter FetchTests` is the fast loop; `script/test` runs both.
 What both use (`Fixtures`, `FixtureNetwork` and its ports of wptserve's handlers, `HTTP1Feed`, `WPTServer.network()`) is the `FetchTestSupport` target in `Tests/FetchTestSupport/`, which each imports `@testable`.

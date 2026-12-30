@@ -1,16 +1,17 @@
 import CryptoKit
 import Testing
+import WPTPageFetching
 
 @testable import Fetch
-@testable import FetchTestSupport
 
 /// web-platform-tests' `fetch/content-encoding/` files that call `fetch()`, ported from their
 /// scripts at commit 81d7e265a21b36ca4e752e6359d2024d8fffba78: for `gzip`, `br`, and `zstd`,
 /// `<coding>-body`, `bad-<coding>-body`, and `big-<coding>-body`, and
 /// `big-window-zstd-body.tentative.https.any.js`. The encoded files are the suite's, served
-/// with their `.headers` (`WPTStaticFile`). Every way of consuming a body (`text()`, `json()`,
+/// by wptserve. Every way of consuming a body (`text()`, `json()`,
 /// and the rest) reads all its bytes first, so each is checked by reading them.
-@Suite struct WPTContentEncodingTests {
+@Suite(.enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"))
+struct WPTContentEncodingTests {
   static let bigSize = 27_000_000
   static let bigSHA256: [UInt8] = [
     74, 100, 37, 243, 147, 61, 116, 60, 241, 221, 126, 18, 24, 71, 204, 28, 50, 62, 201, 130,
@@ -23,7 +24,7 @@ import Testing
   static let codings = [("gzip", "gz"), ("br", "br"), ("zstd", "zst")]
 
   static func fetch(_ path: String) async throws -> Response {
-    let page = WPTPage(path)
+    let page = try WPTPage(path, server: try #require(WPTServer.current))
     return await page.fetch(try #require(page.request(path)))
   }
 

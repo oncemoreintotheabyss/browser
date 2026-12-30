@@ -19,5 +19,7 @@ cd "$(dirname "$0")/.."
 # harness in resources; the rest of the test files are counted, not run.
 # interfaces holds the IDL the idlharness files load: without it those files
 # count fewer subtests, whatever other packages fetched.
+# service-workers/service-worker/resources holds the test-helpers.sub.js that cookiestore's
+# idlharness file loads.
 ../../script/fetch-suite wpt https://github.com/web-platform-tests/wpt 81d7e265a21b36ca4e752e6359d2024d8fffba78 cookies \
-  cookiestore interfaces resources storage-access-api
+  cookiestore interfaces resources service-workers/service-worker/resources storage-access-api

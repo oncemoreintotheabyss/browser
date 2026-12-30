@@ -10,8 +10,8 @@ import WebURL
 /// them as `set-cookie=` lines. The body is `text/plain` in the `charset` parameter's
 /// encoding (UTF-8 unless it names ISO-8859-1). `cookies/resources/cookie.py` is answered too:
 /// its `set` parameter, a JSON string or an array of them, is sent as `Set-Cookie` headers.
-/// Anything else is a 404, except a document's navigation (a page's frame or popup), which
-/// goes to `files`, serving the checkout as the server would.
+/// Anything else, such as a frame's document or the IDL an `idlharness` file reads, goes to
+/// `files`, serving the checkout as the server would.
 ///
 /// The cookiestore pages only reach the server's cookies through these handlers, to set and
 /// read them over HTTP, so this stands in for wptserve; requests are same-site and
@@ -20,9 +20,6 @@ import WebURL
 final class CookieHelperServer: ResourceFetching {
   static let helperPath = "/cookiestore/resources/cookie_helper.py"
   static let setterPath = "/cookies/resources/cookie.py"
-
-  /// The destinations of a document's navigation: a popup's and an iframe's.
-  static let navigationDestinations: Set = ["document", "iframe"]
 
   let store: any CookieStore
   let files: any ResourceFetching
@@ -35,13 +32,14 @@ final class CookieHelperServer: ResourceFetching {
   func fetch(
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
   ) {
-    guard !Self.navigationDestinations.contains(request.destination) else {
+    guard let url = WebURL(request.url), let handler = Self.handler(for: url) else {
       files.fetch(request, completion: completion)
       return
     }
     let store = store
+    let cookies = CookieRequest(url: url, sameSiteStatus: .sameSite, method: request.method)
     Task { @MainActor in
-      completion(try? await Self.respond(to: request, store: store))
+      completion(try? await handler(request, url, cookies, store))
     }
   }
 
@@ -51,25 +49,22 @@ final class CookieHelperServer: ResourceFetching {
     nil
   }
 
-  private static func respond(to request: ResourceRequest, store: any CookieStore) async throws
-    -> ResourceResponse
-  {
-    guard let url = WebURL(request.url) else { return notFound(request) }
-    let cookieRequest = CookieRequest(url: url, sameSiteStatus: .sameSite, method: request.method)
-    switch url.path.serialized {
-    case helperPath: return try await help(request, url: url, cookies: cookieRequest, store: store)
-    case setterPath: return try await set(request, url: url, cookies: cookieRequest, store: store)
-    default: return notFound(request)
-    }
-  }
+  private typealias Handler =
+    @MainActor (ResourceRequest, WebURL, CookieRequest, any CookieStore) async throws ->
+    ResourceResponse
 
-  private static func notFound(_ request: ResourceRequest) -> ResourceResponse {
-    ResourceResponse(status: 404, statusText: "Not Found", urlList: [request.url])
+  /// The handler wptserve runs at a URL's path, or nil for a file.
+  private static func handler(for url: WebURL) -> Handler? {
+    switch url.path.serialized {
+    case helperPath: help
+    case setterPath: set
+    default: nil
+    }
   }
 
   /// `cookie.py`: sends each cookie string of the `set` parameter as a `Set-Cookie` header.
   private static func set(
-    _ request: ResourceRequest, url: WebURL, cookies: CookieRequest, store: any CookieStore
+    _ request: ResourceRequest, _ url: WebURL, _ cookies: CookieRequest, _ store: any CookieStore
   ) async throws -> ResourceResponse {
     var headers = [HeaderEntry(name: "content-type", value: "application/json")]
     if let parameter = FormParameters(Array((url.query ?? "").utf8)).last("set") {
@@ -94,7 +89,7 @@ final class CookieHelperServer: ResourceFetching {
 
   /// `cookie_helper.py`: echoes the request's cookies, or sets those a POST names.
   private static func help(
-    _ request: ResourceRequest, url: WebURL, cookies: CookieRequest, store: any CookieStore
+    _ request: ResourceRequest, _ url: WebURL, _ cookies: CookieRequest, _ store: any CookieStore
   ) async throws -> ResourceResponse {
     var query = Array((url.query ?? "").utf8)
     if request.method == "POST" {

@@ -1,14 +1,17 @@
 import Foundation
 import Synchronization
-import WebURL
 
 @testable import Fetch
 
-/// A fake `HTTPNetwork` that never touches the network. `http(s)://fixture.test/<name>` is
+/// A fake `HTTPNetwork` that never touches the network, for tests of what Fetch decides before
+/// and after a request goes out. `http(s)://<any host>/<name>` is
 /// `Tests/Fixtures/Responses/<name>.asis`, a whole HTTP/1.1 response as bytes (status line,
-/// headers, blank line, body: wptserve's `.asis` format), read by `HTTP1ResponseParser`.
-/// `/echo-as-json.py` is `WPTEchoAsJSON`. Every request it is sent is kept, in order, in
-/// `requests`.
+/// headers, blank line, body: wptserve's `.asis` format), read by the same `HTTP1ResponseParser`
+/// the real network uses; a name with no file fails. Every request it is sent is kept, in
+/// order, in `requests`.
+///
+/// It stands in for no server: a test of web-platform-tests' own files or handlers runs against
+/// wptserve (`WPTServer.network()`).
 final class FixtureNetwork: HTTPNetwork {
   struct NotFound: Error {}
 
@@ -23,28 +26,7 @@ final class FixtureNetwork: HTTPNetwork {
     guard case .segments(let segments) = request.currentURL.path, let name = segments.last else {
       throw NotFound()
     }
-    switch name {
-    case "bad-br-body.py": return WPTBadContentEncoding.response(coding: "br")
-    case "bad-gzip-body.py": return WPTBadContentEncoding.response(coding: "gzip")
-    case "bad-zstd-body.py": return WPTBadContentEncoding.response(coding: "zstd")
-    case "echo-as-json.py": return WPTEchoAsJSON.response(to: request)
-    default: return try fileResponse(name: name, for: request)
-    }
-  }
-
-  /// `Tests/Fixtures/Responses/<name>.asis`, read by `HTTP1ResponseParser`. With no such file,
-  /// a `web-platform.test` host serves the suite's file at the URL's path, as wptserve does
-  /// (`WPTStaticFile`), or a 404; `fixture.test` fails.
-  private func fileResponse(name: String, for request: Request) throws -> Response {
-    let file = Self.folder.appending(path: name + ".asis")
-    guard let data = FileManager.default.contents(atPath: file.path(percentEncoded: false)) else {
-      let host = request.currentURL.host?.serialized ?? ""
-      guard host.hasSuffix("web-platform.test") else { throw NotFound() }
-      return try WPTStaticFile.response(
-        path: request.currentURL.path.serialized, isHeadRequest: request.method == .head)
-        ?? Response(status: 404, statusMessage: "Not Found", body: .bytes([]))
-    }
-    // The same HTTP/1.1 parser the real network uses reads the file.
+    let data = try Data(contentsOf: Self.folder.appending(path: name + ".asis"))
     var parser = HTTP1ResponseParser(isHeadRequest: request.method == .head)
     parser.append(data)
     guard let response = try parser.response(isEndOfStream: true) else { throw NotFound() }

@@ -36,14 +36,23 @@ package struct TestServerAccess: Sendable {
     return serves(name: name)
   }
 
-  /// Whether the domain `name` is one of the domains or a subdomain of one.
+  /// Whether the domain `name` is one of the domains or a subdomain of one, spelled with a
+  /// trailing dot or not.
   func serves(name: String) -> Bool {
-    domains.contains { name == $0 || name.hasSuffix(".\($0)") }
+    let name = Self.withoutTrailingDot(name)
+    return domains.contains { name == $0 || name.hasSuffix(".\($0)") }
+  }
+
+  /// A certificate and the TLS server name (RFC 6066 section 3) hold a name without the dot
+  /// that ends a fully qualified one.
+  private static func withoutTrailingDot(_ name: String) -> String {
+    name.hasSuffix(".") ? String(name.dropLast()) : name
   }
 
   /// Sends `host` as the TLS server name, since the connection goes to an address, and
   /// trusts the certificate authority alone, for that name.
   func configure(_ tls: NWProtocolTLS.Options, for host: String, queue: DispatchQueue) {
+    let host = Self.withoutTrailingDot(host)
     let options = tls.securityProtocolOptions
     sec_protocol_options_set_tls_server_name(options, host)
     // Every host shares 127.0.0.1 and the port, so a session resumed by address would offer

@@ -1,0 +1,1 @@
+- Answer `cookies/resources/cookie.py` against the page's store in the cookiestore page runs (#3822).

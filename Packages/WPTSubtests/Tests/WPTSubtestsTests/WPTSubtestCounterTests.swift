@@ -46,6 +46,16 @@ import WPTSubtests
       ])
   }
 
+  /// idlharness.js registers an interface's member subtests only when it finds `Window`.
+  @Test func anIDLFileFindsItselfInAWindow() throws {
+    let count = try count("idl/exposure.any.js")
+    #expect(
+      count.names == [
+        "a member of an interface exposed in a window", "too few arguments", "a null argument",
+      ])
+    #expect(count.reasons == [])
+  }
+
   @Test func aReftestIsOneTest() throws {
     let count = try count("example/reftest.html")
     #expect(count.names == ["example/reftest.html"])

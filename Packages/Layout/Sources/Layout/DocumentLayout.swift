@@ -36,7 +36,11 @@ public struct DocumentLayout: Sendable {
   /// "The containing block in which the root element lives is a rectangle
   /// called the initial containing block. For continuous media, it has the
   /// dimensions of the viewport and is anchored at the canvas origin".
-  public func fragmentTree(for tree: StyledTree) -> FragmentTree {
+  ///
+  /// `zoom` is applied to the tree first (``StyleOutput/StyledTree/zoomed()``), so everything
+  /// here works with used lengths.
+  public func fragmentTree(for computedTree: StyledTree) -> FragmentTree {
+    let tree = computedTree.zoomed()
     guard let root = BoxTreeBuilder(tree: tree).build() else {
       return FragmentTree(viewport: viewport, root: nil)
     }

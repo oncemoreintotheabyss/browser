@@ -48,7 +48,11 @@ public struct DocumentPainter: Sendable {
   }
 
   /// The display list that draws a fragment tree.
+  ///
+  /// `zoom` is applied to the styled tree first (``StyleOutput/StyledTree/zoomed()``), as Layout
+  /// applied it, so everything here works with used lengths.
   public func displayList(for fragmentTree: FragmentTree) -> DisplayList {
+    let styledTree = styledTree.zoomed()
     let canvas = CanvasBackground(styledTree: styledTree, root: fragmentTree.root)
     var displayList = DisplayList()
     let canvasArea = canvas.area(viewport: fragmentTree.viewport)

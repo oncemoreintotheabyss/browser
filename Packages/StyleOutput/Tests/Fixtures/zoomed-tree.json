@@ -1,0 +1,30 @@
+{
+  "images": [
+    { "reference": { "url": "dot.png" }, "content": { "image": 2, "naturalWidth": 10, "naturalHeight": 10 } }
+  ],
+  "root": {
+    "node": 1,
+    "style": { "display": "block", "font-size": 16, "margin-top": 8 },
+    "children": [
+      {
+        "node": 2,
+        "style": {
+          "display": "block",
+          "font-size": 16,
+          "max-height": 600,
+          "max-width": 300,
+          "min-height": 50,
+          "padding-left": { "calc": { "max": [{ "percent": 10 }, { "sum": [20, { "percent": 1 }] }] } },
+          "width": 100,
+          "zoom": 2
+        },
+        "children": [
+          { "node": 3, "text": "Twice as large" },
+          { "node": 4, "style": { "font-size": 10, "zoom": 1.5 }, "replaced": { "image": 1, "naturalWidth": 40, "naturalHeight": 30 } },
+          { "node": 5, "style": { "font-size": 10, "line-height": { "pixels": 12 }, "tab-size": { "pixels": 20 } } },
+          { "node": 6, "style": { "font-size": 10, "zoom": 0.5 } }
+        ]
+      }
+    ]
+  }
+}

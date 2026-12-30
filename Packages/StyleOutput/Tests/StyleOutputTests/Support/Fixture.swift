@@ -5,6 +5,7 @@ import StyleOutput
 enum Fixture: String, CaseIterable {
   case backgrounds
   case everyProperty = "every-property"
+  case everyPropertyZoomed = "every-property-zoomed"
   case fieldset
   case formControls = "form-controls"
   case generatedContent = "generated-content"
@@ -15,6 +16,7 @@ enum Fixture: String, CaseIterable {
   case mixedInline = "mixed-inline"
   case namedGridLines = "named-grid-lines"
   case nestedBlocks = "nested-blocks"
+  case zoomedTree = "zoomed-tree"
 
   /// The package's `Tests/Fixtures/` folder, found from this file's path.
   static let folder = URL(filePath: #filePath)

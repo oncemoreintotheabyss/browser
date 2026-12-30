@@ -1,0 +1,1 @@
+- Read web-platform-tests files only from the folders this package fetches, in page runs, counts, and wptserve, whatever other packages have put in the shared checkout; the images folder is now fetched for `dangling-markup-mitigation.tentative.html` (#3787).

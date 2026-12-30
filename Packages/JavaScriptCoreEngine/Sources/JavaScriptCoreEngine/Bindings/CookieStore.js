@@ -1,7 +1,6 @@
 // CookieStore and the window's cookieStore, over the page's cookies: the methods convert their
 // arguments as Web IDL says and the page answers, running the method steps and the algorithms.
 // Defined only when the page gives cookies, which it does not for a non-secure context.
-// Change events are not fired yet.
 // https://cookiestore.spec.whatwg.org/#CookieStore
 (function (native, bindings) {
   "use strict";
@@ -202,4 +201,14 @@
     enumerable: true,
     configurable: true
   });
+
+  // Fires a change event at the store: `changed` the page's flat list of names and values,
+  // `deleted` the names of the cookies removed, whose items have no value.
+  // https://cookiestore.spec.whatwg.org/#fire-a-change-event
+  bindings.fireCookieChange = function (changed, deleted) {
+    const event = new bindings.interfaces.CookieChangeEvent("change", {
+      changed: cookieList(changed), deleted: deleted.map((name) => ({ name })),
+    });
+    bindings.runTaskSteps(bindings.dispatchSteps(cookieStore, bindings.trusted(event)));
+  };
 })

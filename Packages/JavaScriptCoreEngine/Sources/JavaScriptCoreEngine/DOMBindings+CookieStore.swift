@@ -4,7 +4,7 @@ import ScriptEngineInterface
 /// Native functions behind `cookieStore`: `Bindings/CookieStore.js` converts the arguments,
 /// the page's ``CookieStoreAccess`` answers, and the answer goes back to the script's callback
 /// as the rejection's name (`""` for none), its message, and for a query the cookies as one
-/// flat array of strings, name then value.
+/// flat array of strings, name then value. Changes come the same way, for the script to fire.
 ///
 /// https://cookiestore.spec.whatwg.org/#CookieStore
 extension DOMBindings {
@@ -53,6 +53,18 @@ extension DOMBindings {
       cookies.delete(options) { Self.answer(answer, $0) }
       return .nothing
     }
+    // Weak: the page may keep the handler longer than the realm.
+    host.cookieStore?.observeChanges { [weak self] in self?.fireCookieChange($0) }
+  }
+
+  /// Fires `change` at the window's `cookieStore` with the cookies that changed. The page
+  /// calls this as a task.
+  ///
+  /// https://cookiestore.spec.whatwg.org/#fire-a-change-event
+  private func fireCookieChange(_ changes: ScriptCookieChanges) {
+    guard let fire = shared.forProperty("fireCookieChange") else { return }
+    callFromHost(
+      fire, withArguments: [changes.changed.flatMap { [$0.name, $0.value] }, changes.deleted])
   }
 
   /// A whole number the script has truncated, held to the range of a `long long`: past it, a

@@ -22,6 +22,7 @@ extension DOMBindings {
     "MouseEvent",
     "SubmitEvent",
     "SecurityPolicyViolationEvent",
+    "CookieChangeEvent",
     "EventTarget",
     "XMLHttpRequestEventTarget",
     "Node",

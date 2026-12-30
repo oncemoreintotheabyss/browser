@@ -9,6 +9,7 @@ final class FakeCookieStore: CookieStoreAccess {
   private(set) var deletions: [ScriptCookieDeletion] = []
   private(set) var queries: [CookieStoreQuery] = []
   private var cookies: [ScriptCookie] = []
+  private var observers: [@MainActor (ScriptCookieChanges) -> Void] = []
 
   func get(
     _ options: CookieStoreQuery,
@@ -44,6 +45,15 @@ final class FakeCookieStore: CookieStoreAccess {
     guard options.name != "secret" else { return completion(.securityError("Not here.")) }
     cookies.removeAll { $0.name == options.name }
     completion(nil)
+  }
+
+  func observeChanges(_ handler: @escaping @MainActor (ScriptCookieChanges) -> Void) {
+    observers.append(handler)
+  }
+
+  /// Tells every window that asked of a change, as the page's event loop would.
+  func report(_ changes: ScriptCookieChanges) {
+    for observer in observers { observer(changes) }
   }
 
   private func matching(_ options: CookieStoreQuery) -> [ScriptCookie] {

@@ -181,7 +181,8 @@ With the host's `EventHandlerAttributeChecking` (#3740), each HTML element the p
 `HTMLBodyElement` and `HTMLFrameSetElement` (#3716) stand in for their window: their window-reflecting handlers and WindowEventHandlers, as IDL attributes and as content attributes, are the window's, compiled with the element in scope, and null with nothing set when the element's document has no window.
 Before an attribute's text is taken, the host's `EventHandlerAttributeChecking` (#3687) is asked whether the document's Content Security Policy blocks it; a blocked text leaves the handler as it was, and the check's violations are fired in a task.
 An attribute the parser set is checked when the element's wrapper is made, so an element no script reaches reports no violation.
-`[SecureContext]` is the page's to keep, by giving no `CookieStoreAccess` to a non-secure context; `onchange` is kept, but no change event is fired yet.
+`[SecureContext]` is the page's to keep, by giving no `CookieStoreAccess` to a non-secure context.
+The page tells the engine of the changes a window sees (`CookieStoreAccess.observeChanges(_:)`, #3811), and the engine fires each as a `CookieChangeEvent` at the window's `cookieStore`.
 
 Not here yet: the element interfaces (#1385), live collections (#1384), the DOM members the first bindings leave out (#1388), freeing unreachable nodes (#1386), the events the engine fires (`load`, input, focus: #421), `requestAnimationFrame()`, and the app's event loop behind `TimerScheduling` (#422).
 Not here ever: choosing which scripts run, or fetching them; that is the page glue's, which the bindings only tell when a `script` element a script inserted becomes connected.

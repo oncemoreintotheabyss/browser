@@ -53,10 +53,59 @@ import Testing
       ])
   }
 
+  @Test func aChangeOfTheCookiesFiresAtTheCookieStore() throws {
+    let cookies = FakeCookieStore()
+    let page = makePage(cookies: cookies)
+    try page.run("cookie-change-listeners.js")
+    cookies.report(
+      ScriptCookieChanges(
+        changed: [ScriptCookie(name: "a", value: "1"), ScriptCookie(name: "", value: "🔵")],
+        deleted: ["b"]))
+    cookies.report(ScriptCookieChanges(deleted: ["a"]))
+
+    #expect(
+      page.messages == [
+        "handler [object CookieChangeEvent] change true true true",
+        #"changed [{"name":"a","value":"1"},{"name":"","value":"🔵"}] deleted [{"name":"b"}]"#,
+        "frozen true true same true true value false",
+        "after the handler",
+        "listener change",
+        "handler [object CookieChangeEvent] change true true true",
+        #"changed [] deleted [{"name":"a"}]"#,
+        "frozen true true same true true value false",
+        "after the handler",
+        "listener change",
+      ])
+  }
+
+  @Test func aCookieChangeEventIsConstructedFromItsLists() throws {
+    let page = makePage(cookies: FakeCookieStore())
+    try page.run("cookie-change-event.js")
+
+    #expect(
+      page.messages == [
+        "defaults change [] [] false false",
+        #"lists [{"name":"a","value":"1"},{"name":"b"}] [{"value":"�"}] true"#,
+        "no type TypeError",
+        "null list TypeError",
+        "string list TypeError",
+        "string item TypeError",
+        "getter TypeError",
+      ])
+  }
+
+  @Test func aRealmThatIsGoneHearsNoChange() throws {
+    let cookies = FakeCookieStore()
+    var page: DocumentPage? = makePage(cookies: cookies)
+    try page?.run("cookie-change-listeners.js")
+    page = nil
+    cookies.report(ScriptCookieChanges(deleted: ["a"]))
+  }
+
   @Test func aRealmWithoutCookiesHasNoCookieStore() throws {
     let page = makePage(cookies: nil)
     try page.run("no-cookie-store.js")
 
-    #expect(page.messages == ["undefined undefined"])
+    #expect(page.messages == ["undefined undefined undefined"])
   }
 }

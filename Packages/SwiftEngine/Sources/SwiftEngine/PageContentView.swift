@@ -69,6 +69,7 @@ struct PageContentView: View {
     // it shows. Without the minimums the frame takes the old rendering's
     // size when the window gets smaller, so the page is never told it shrank.
     .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+    .scrollTargetBehavior(SnappingScroll(snapping: page.rendered?.snapping, zoom: page.zoom))
     .scrollIndicators(page.rendered?.viewportScrolling.indicators ?? .automatic)
     .scrollBounceBehavior(page.rendered?.viewportScrolling.bounce ?? .automatic)
     .focusable()

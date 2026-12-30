@@ -36,13 +36,15 @@ extension SwiftPage {
   /// top of the view stays where it was, as content above it grows.
   private func showKeepingTheReadersPlace(_ page: RenderedPage, for target: Viewport) {
     let anchor = rendered?.scrollAnchor(at: scrollPosition, viewportWidth: target.size.width)
+    let snapped = rendered?.snappedElement(at: scrollPosition)
     show(page, for: target)
-    if scrollToStartAgain() { return }
+    if scrollToStartAgain() || snapAgain(to: snapped) { return }
     if let anchor, let position = page.scrollPosition(keeping: anchor),
       position != scrollPosition
     {
       scroll(to: position)
     }
+    restAtASnapPosition()
   }
 
   /// Whether the document numbered `documentCount` is still shown and still waiting for its

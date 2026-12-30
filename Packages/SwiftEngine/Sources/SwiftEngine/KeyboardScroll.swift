@@ -28,4 +28,13 @@ enum KeyboardScroll: Equatable {
     case .top: 0
     }
   }
+
+  /// Which snap positions this scroll may end at.
+  var snappingIntent: PageSnapping.Intent {
+    switch self {
+    case .bottom, .top: .absolute
+    case .lineDown, .lineUp: .step
+    case .pageDown, .pageUp: .page
+    }
+  }
 }

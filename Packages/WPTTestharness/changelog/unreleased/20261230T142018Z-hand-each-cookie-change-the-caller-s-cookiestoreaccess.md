@@ -1,0 +1,1 @@
+- Hand each cookie change the caller's `CookieStoreAccess` reports to the page as a task of its run (#3810).

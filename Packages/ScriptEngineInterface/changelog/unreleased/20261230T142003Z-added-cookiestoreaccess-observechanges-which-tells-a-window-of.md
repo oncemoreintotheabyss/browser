@@ -1,0 +1,1 @@
+- Added `CookieStoreAccess.observeChanges(_:)`, which tells a window of the cookies it sees change, as `ScriptCookieChanges` (#3810).

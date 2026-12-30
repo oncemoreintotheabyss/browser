@@ -215,7 +215,7 @@ public struct TestharnessPage: Sendable {
   /// Runs the page's next task: a cookie call's answer, then a fetch's answer that has come,
   /// then a timer already due, then, waiting for it, a fetch's answer, or the next timer when
   /// it is due within a few milliseconds and the answer is slow, and only when no fetch is
-  /// waiting, the next timer, moving the clock. False when nothing is left to run.
+  /// waiting, a cookie change made meanwhile, then the next timer, moving the clock. False when nothing is left to run.
   @MainActor
   private func runNextTask(
     timers: VirtualTimers,
@@ -233,6 +233,8 @@ public struct TestharnessPage: Sendable {
       let deadline = timers.deadlineWhileWaiting()
       let answered = await fetches.deliverNext(until: deadline)
       if !answered, deadline != nil { _ = timers.fireNext(limit: Self.timeLimit) }
+    } else if let cookies, await cookies.yieldToChanges() {
+      await cookies.deliverNext()
     } else {
       return timers.fireNext(limit: Self.timeLimit)
     }

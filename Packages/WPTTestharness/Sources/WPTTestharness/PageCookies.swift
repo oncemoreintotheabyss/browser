@@ -1,11 +1,13 @@
 import ScriptEngineInterface
 
 /// The page's `cookieStore`, sent to the cookies the page's caller gives: as with
-/// ``PageFetches``, each answer is held until the page's run hands it to the realm as a task.
+/// ``PageFetches``, each answer is held until the page's run hands it to the realm as a task, and
+/// so is each change of the cookies.
 @MainActor
 final class PageCookies: CookieStoreAccess {
   private let cookies: any CookieStoreAccess
   private var pending = 0
+  private var isObserved = false
   private var answers: [@MainActor () -> Void] = []
   private var waiting: CheckedContinuation<Void, Never>?
 
@@ -49,6 +51,13 @@ final class PageCookies: CookieStoreAccess {
     cookies.delete(options, completion: held(completion))
   }
 
+  func observeChanges(_ handler: @escaping @MainActor (ScriptCookieChanges) -> Void) {
+    isObserved = true
+    cookies.observeChanges { [weak self] changes in
+      self?.deliverLater { handler(changes) }
+    }
+  }
+
   /// Told how long the run waited for an answer, after the wait and before the answer runs.
   var onWaited: (@MainActor (Duration) -> Void)?
 
@@ -63,6 +72,17 @@ final class PageCookies: CookieStoreAccess {
     answers.removeFirst()()
   }
 
+  /// Lets a change made without a call, such as by `document.cookie`, be reported, without
+  /// running its task; says whether one was. The run asks before it moves the page's clock,
+  /// which would otherwise pass a change that has happened but not been reported yet.
+  func yieldToChanges() async -> Bool {
+    guard isObserved else { return false }
+    let start = now
+    await Task.yield()
+    onWaited?(now - start)
+    return isBusy
+  }
+
   /// `completion`, counted as pending until it is called and then held for its task.
   private func held<Answer>(_ completion: @escaping @MainActor (Answer) -> Void)
     -> @MainActor (Answer) -> Void
@@ -71,9 +91,14 @@ final class PageCookies: CookieStoreAccess {
     return { [weak self] answer in
       guard let self else { return }
       pending -= 1
-      answers.append { completion(answer) }
-      waiting?.resume()
-      waiting = nil
+      deliverLater { completion(answer) }
     }
+  }
+
+  /// Holds `task` until the page's run runs it, waking the run when it waits for one.
+  private func deliverLater(_ task: @escaping @MainActor () -> Void) {
+    answers.append(task)
+    waiting?.resume()
+    waiting = nil
   }
 }

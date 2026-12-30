@@ -3,10 +3,12 @@ import DocumentParser
 import ScriptEngineInterface
 import Testing
 
-/// Cookies that hold one cookie and reject a set with an empty name, answering at once.
+/// Cookies that hold one cookie and reject a set with an empty name, answering at once, and
+/// report a cookie set over the one they held.
 @MainActor
 private final class OneCookie: CookieStoreAccess {
   var cookie = ScriptCookie(name: "a", value: "1")
+  private var observers: [@MainActor (ScriptCookieChanges) -> Void] = []
 
   func get(
     _ options: CookieStoreQuery,
@@ -26,8 +28,12 @@ private final class OneCookie: CookieStoreAccess {
     _ cookie: ScriptCookieInit, completion: @escaping @MainActor (CookieStoreRejection?) -> Void
   ) {
     guard !cookie.name.isEmpty else { return completion(.typeError("empty name")) }
-    self.cookie = ScriptCookie(name: cookie.name, value: cookie.value)
+    let changes = ScriptCookieChanges(
+      changed: [ScriptCookie(name: cookie.name, value: cookie.value)],
+      deleted: self.cookie.name == cookie.name ? [] : [self.cookie.name])
+    self.cookie = changes.changed[0]
     completion(nil)
+    for observer in observers { observer(changes) }
   }
 
   func delete(
@@ -35,6 +41,41 @@ private final class OneCookie: CookieStoreAccess {
     completion: @escaping @MainActor (CookieStoreRejection?) -> Void
   ) {
     completion(.securityError("opaque origin"))
+  }
+
+  func observeChanges(_ handler: @escaping @MainActor (ScriptCookieChanges) -> Void) {
+    observers.append(handler)
+  }
+}
+
+/// Cookies that hold none and report no change.
+@MainActor
+private final class NoCookies: CookieStoreAccess {
+  func get(
+    _ options: CookieStoreQuery,
+    completion: @escaping @MainActor (Result<ScriptCookie?, CookieStoreRejection>) -> Void
+  ) {
+    completion(.success(nil))
+  }
+
+  func getAll(
+    _ options: CookieStoreQuery,
+    completion: @escaping @MainActor (Result<[ScriptCookie], CookieStoreRejection>) -> Void
+  ) {
+    completion(.success([]))
+  }
+
+  func set(
+    _ cookie: ScriptCookieInit, completion: @escaping @MainActor (CookieStoreRejection?) -> Void
+  ) {
+    completion(nil)
+  }
+
+  func delete(
+    _ options: ScriptCookieDeletion,
+    completion: @escaping @MainActor (CookieStoreRejection?) -> Void
+  ) {
+    completion(nil)
   }
 }
 
@@ -87,5 +128,26 @@ private struct NoComputedStyle: ComputedStyleReading {
     }
 
     #expect(answers == ["true", "true", "2", "1", "true"])
+  }
+
+  @Test func eachWindowThatAsksIsToldOfAChange() {
+    let cookies = OneCookie()
+    var told: [ScriptCookieChanges] = []
+    cookies.observeChanges { told.append($0) }
+    cookies.observeChanges { told.append($0) }
+    cookies.set(ScriptCookieInit(name: "b", value: "2")) { _ in }
+
+    let changes = ScriptCookieChanges(
+      changed: [ScriptCookie(name: "b", value: "2")], deleted: ["a"])
+    #expect(told == [changes, changes])
+  }
+
+  @Test func cookiesReportNoChangeByDefault() {
+    let cookies = NoCookies()
+    var told: [ScriptCookieChanges] = []
+    cookies.observeChanges { told.append($0) }
+    cookies.set(ScriptCookieInit(name: "b", value: "2")) { _ in }
+
+    #expect(told.isEmpty)
   }
 }

@@ -8,10 +8,9 @@ import WebURL
 /// `Tests/Fixtures/Responses/<name>.asis`, a whole HTTP/1.1 response as bytes (status line,
 /// headers, blank line, body: wptserve's `.asis` format), read by `HTTP1ResponseParser`.
 /// Paths under `/redirect.py` run `WPTRedirect`, a port of web-platform-tests'
-/// `fetch/api/resources/redirect.py`; `/inspect-headers.py` is `WPTInspectHeaders` and
-/// `/preflight.py` `WPTPreflight`, with the network's stash, and `/echo-as-json.py` is
-/// `WPTEchoAsJSON`. A file's response takes
-/// `WPTPipe`'s headers. Every request it is sent is kept, in order, in `requests`.
+/// `fetch/api/resources/redirect.py`; `/preflight.py` is `WPTPreflight`, with the network's
+/// stash, and `/echo-as-json.py` is `WPTEchoAsJSON`. Every request it is sent is kept, in
+/// order, in `requests`.
 final class FixtureNetwork: HTTPNetwork {
   struct NotFound: Error {}
 
@@ -36,7 +35,6 @@ final class FixtureNetwork: HTTPNetwork {
     case "bad-gzip-body.py": return WPTBadContentEncoding.response(coding: "gzip")
     case "bad-zstd-body.py": return WPTBadContentEncoding.response(coding: "zstd")
     case "echo-as-json.py": return WPTEchoAsJSON.response(to: request)
-    case "inspect-headers.py": return WPTInspectHeaders.response(to: request)
     case "preflight.py": return WPTPreflight.response(to: request, stash: preflightStash)
     case "redirect.py":
       let count = requests.count {
@@ -45,9 +43,7 @@ final class FixtureNetwork: HTTPNetwork {
       return WPTRedirect.response(
         to: url, origin: request.headerList.get("Origin"), count: count, isPreflight: isPreflight)
     default:
-      var response = try fileResponse(name: name, for: request)
-      WPTPipe.apply(url.query ?? "", to: &response)
-      return response
+      return try fileResponse(name: name, for: request)
     }
   }
 
@@ -59,11 +55,8 @@ final class FixtureNetwork: HTTPNetwork {
     guard let data = FileManager.default.contents(atPath: file.path(percentEncoded: false)) else {
       let host = request.currentURL.host?.serialized ?? ""
       guard host.hasSuffix("web-platform.test") else { throw NotFound() }
-      let url = request.currentURL
-      let status = WPTPipe.status(in: url.query ?? "") ?? 200
-      let isHeadRequest = request.method == .head
       return try WPTStaticFile.response(
-        path: url.path.serialized, status: status, isHeadRequest: isHeadRequest)
+        path: request.currentURL.path.serialized, isHeadRequest: request.method == .head)
         ?? Response(status: 404, statusMessage: "Not Found", body: .bytes([]))
     }
     // The same HTTP/1.1 parser the real network uses reads the file.

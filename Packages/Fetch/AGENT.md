@@ -90,7 +90,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   The element files need a page.
 - `fetch/content-type/response.window.js`, the `fetch()`, `Request`, and `Response` halves over `resources/content-types.json` (its failure is in Decisions), against wptserve's `content-type.py`.
   The `<iframe>` half needs a page.
-- `fetch/security/1xx-response.any.js` (its failure is in Decisions), over `WPTStaticFile` with wptserve's `status()` pipe.
+- `fetch/security/1xx-response.any.js` (its failure is in Decisions), against wptserve and its `status()` pipe.
 - Against wptserve's own handlers, through `WPTPage(_:server:)`: `fetch/range/general.any.js` (its `Headers` guard subtests through the header classes); `fetch/api/basic/stream-response.any.js`, `error-after-response.any.js`, and `fetch/api/crashtests/huge-fetch.any.js`, which read a streamed body a chunk at a time; both `fetch/content-disposition/` files, over HTTP/1.1 and HTTP/2; and `fetch/content-length/api-and-duplicate-headers.any.js` (its `fetch()` subtest) and `too-long.window.js`.
 - The top-level `cors/` pages that use `XMLHttpRequest` or `fetch()` and need no script elements, run whole as the `xhr/` files are (`WPTCORSPageTests`, #1701, #1485), `remote-origin.htm` with its cross-origin frame and `script-304.html` with its frame's scripts.
   `image-tainting-in-cross-origin-iframe.sub.html` needs images, and `preflight-cache-partitioning.sub.window.js` popups; `script-304.html` needs a script element that fetches.

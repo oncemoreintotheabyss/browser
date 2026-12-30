@@ -12,7 +12,6 @@ enum WPTStaticFile {
   /// than serves: those the tests need are ported one by one.
   static func response(
     path: String,
-    status: Int = 200,
     isHeadRequest: Bool = false
   ) throws -> Response? {
     let file = Fixtures.suites.appending(path: "wpt" + path)
@@ -35,16 +34,8 @@ enum WPTStaticFile {
         headerList.append(name: String(parts[0]), value: value)
       }
     }
-    guard status != 200 else {
-      return Response(
-        status: 200, statusMessage: "OK", headerList: headerList, body: .bytes(Array(body)))
-    }
-    // Another status, given by the `status()` pipe, goes through the parser as it is written,
-    // so an interim 1xx is read as one.
-    var head = "HTTP/1.1 \(status) WPT\r\n"
-    for header in headerList { head += "\(header.name): \(header.value)\r\n" }
-    head += "Content-Length: \(body.count)\r\n\r\n"
-    return try parse(head.isomorphicEncoded() + Array(body), isHeadRequest: isHeadRequest)
+    return Response(
+      status: 200, statusMessage: "OK", headerList: headerList, body: .bytes(Array(body)))
   }
 
   /// A response written by hand, as the server closes the connection after it.

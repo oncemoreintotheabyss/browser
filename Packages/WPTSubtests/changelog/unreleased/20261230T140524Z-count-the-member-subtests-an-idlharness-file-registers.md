@@ -1,0 +1,1 @@
+- Count the member subtests an `idlharness` file registers for each interface, which it leaves out unless the global scope has a `Window` (#3819).

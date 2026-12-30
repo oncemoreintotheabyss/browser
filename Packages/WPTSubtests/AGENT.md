@@ -36,6 +36,7 @@ An `.any.js` file runs once per scope `globals()` lists, and web-platform-tests 
 
 A caller fetches what the files it counts need: `common` for helpers such as `subset-tests.js`, and `resources` plus `interfaces` for `idlharness` tests, which build their subtests from IDL.
 `/resources/WebIDLParser.js`, which every `idlharness` file loads, is read from `resources/webidl2/lib/webidl2.js`, as wptserve serves it (#3779).
+The stand-in window defines `Window`, which `idlharness.js` looks for before it registers an interface's member subtests (#3819); the subtests of the objects a file's setup function adds can still be missing (#3847).
 It passes the folders its `script/bootstrap` fetches as `fetchedFolders` to `WPTTestFile` or `WPTTestDirectory`, so that a file outside them is read as missing even when another package has put it in the shared cache.
 A caller that passes none reads every folder, and its counts can change when another package fetches more.
 

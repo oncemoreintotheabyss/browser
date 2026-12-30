@@ -14,7 +14,7 @@ enum CueProperties {
   /// `<'cue-before'> <'cue-after'>?`: "If only one value is given, it
   /// applies to both properties."
   static let cue = PropertyDefinition.pair(
-    .uncarried(beforeProperty), .uncarried(afterProperty), UncarriedGrammar.matched(matches))
+    .uncarried(beforeProperty), .uncarried(afterProperty), ValueGrammar.matched(matches))
 
   static func matches(_ cursor: inout ValueCursor) -> Bool {
     if cursor.consumeKeyword("none") { return true }

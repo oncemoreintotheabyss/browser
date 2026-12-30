@@ -5,8 +5,8 @@
 enum OffsetShorthand {
   static let definition = PropertyDefinition(
     longhands: [
-      .physical(.offsetPosition), .uncarried(OffsetPathProperty.property),
-      .physical(.offsetDistance), .physical(.offsetRotate), .physical(.offsetAnchor),
+      .physical(.offsetPosition), .physical(.offsetPath), .physical(.offsetDistance),
+      .physical(.offsetRotate), .physical(.offsetAnchor),
     ],
     parse: parse)
 
@@ -15,7 +15,7 @@ enum OffsetShorthand {
     var path: SpecifiedValue?
     var distance: SpecifiedValue?
     var rotate: SpecifiedValue?
-    if let matched = cursor.attempt(UncarriedGrammar.matched(OffsetPathProperty.matches)) {
+    if let matched = cursor.attempt(OffsetPathProperty.parse) {
       path = matched
       while !cursor.isAtEnd {
         if distance == nil, let length = cursor.attempt(ValueGrammar.lengthPercentage) {

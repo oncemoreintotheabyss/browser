@@ -38,7 +38,7 @@ extension StyleComputer {
     case .columnSpan, .hyphenateLimitChars, .hyphenateLimitLines, .initialLetter, .maxLines,
       .textCombineUpright:
       computeLineCount(value, for: property, in: &style)
-    case .offsetAnchor, .offsetDistance, .offsetPosition, .offsetRotate:
+    case .offsetAnchor, .offsetDistance, .offsetPath, .offsetPosition, .offsetRotate:
       computeMotion(value, for: property, in: &style)
     case .mathDepth, .mathShift, .mathStyle:
       computeMath(value, for: property, in: &style)

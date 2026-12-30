@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<style>
+  div { font-size: 10px; }
+  #ray { offset-path: ray(0.25turn contain farthest-corner at right 1em top 0) content-box; }
+  #ray-default { offset-path: ray(closest-side 45deg) border-box; }
+  #box { offset-path: padding-box; }
+  #url { offset-path: url(#track); }
+  #circle { offset-path: circle(2em at 25% bottom); }
+  #circle-default { offset-path: circle(closest-side); }
+  #circle-negative { offset-path: circle(calc(1em - 20px)); }
+  #ellipse { offset-path: ellipse(closest-side 30%) view-box; }
+  #ellipse { offset-path: ellipse() margin-box; }
+  #ellipse-default { offset-path: ellipse(); }
+  #inset { offset-path: inset(1em 20% round 5px 1em / 10%); }
+  #rect { offset-path: rect(auto 90% 80% 1em); }
+  #xywh { offset-path: xywh(1em 10% 50% 2em round 3px); }
+  #polygon { offset-path: polygon(evenodd round 1em, 0 0, 100% 1em, 50% 50%); }
+  #path { offset-path: path(evenodd, "M10,10h80v80h-80zm5 5l1 1 2 2c1 2 3 4 5 6S7 8 9 10q1 2 3 4T5 6a5 6 30 1 0 7 8"); }
+  #shape { offset-path: shape(evenodd from 1em 10%, line to right 1em, hline by 2em, vline to bottom, move by 1em 1em, close); }
+  #curves { offset-path: shape(from center, curve to 1em 2em with 3em 4em, curve by 1em 2em with 3em 4em from end / 5em 6em from start, smooth to 1em 1em, smooth by 1em 1em with 2em 2em from origin); }
+  #arcs { offset-path: shape(from 0 0, arc to 1em 1em of 2em, arc by 1em 1em of 2em 3em rotate 90deg large cw, arc to 1em 1em of 5px ccw small rotate 0deg); }
+  #inherits { offset-path: inherit; }
+</style>
+<div id="ray">r<div id="inherits">i</div></div>
+<div id="ray-default"></div>
+<div id="box"></div>
+<div id="url"></div>
+<div id="circle"></div>
+<div id="circle-default"></div>
+<div id="circle-negative"></div>
+<div id="ellipse"></div>
+<div id="ellipse-default"></div>
+<div id="inset"></div>
+<div id="rect"></div>
+<div id="xywh"></div>
+<div id="polygon"></div>
+<div id="path"></div>
+<div id="shape"></div>
+<div id="curves"></div>
+<div id="arcs"></div>

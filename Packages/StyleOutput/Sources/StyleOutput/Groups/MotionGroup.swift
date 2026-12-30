@@ -3,6 +3,7 @@
 struct MotionGroup: Hashable, Sendable {
   var offsetAnchor = OffsetAnchor.auto
   var offsetDistance = LengthPercentage.length(pixels: 0)
+  var offsetPath = OffsetPath.none
   var offsetPosition = OffsetPosition.normal
   var offsetRotate = OffsetRotate.auto
 
@@ -11,6 +12,7 @@ struct MotionGroup: Hashable, Sendable {
   init(from container: KeyedDecodingContainer<StyleProperty>) throws {
     offsetAnchor = try container.value(of: .offsetAnchor, default: offsetAnchor)
     offsetDistance = try container.value(of: .offsetDistance, default: offsetDistance)
+    offsetPath = try container.value(of: .offsetPath, default: offsetPath)
     offsetPosition = try container.value(of: .offsetPosition, default: offsetPosition)
     offsetRotate = try container.value(of: .offsetRotate, default: offsetRotate)
   }
@@ -19,6 +21,7 @@ struct MotionGroup: Hashable, Sendable {
     let initial = Self()
     try container.encode(offsetAnchor, as: .offsetAnchor, unless: initial.offsetAnchor)
     try container.encode(offsetDistance, as: .offsetDistance, unless: initial.offsetDistance)
+    try container.encode(offsetPath, as: .offsetPath, unless: initial.offsetPath)
     try container.encode(offsetPosition, as: .offsetPosition, unless: initial.offsetPosition)
     try container.encode(offsetRotate, as: .offsetRotate, unless: initial.offsetRotate)
   }
@@ -37,6 +40,13 @@ extension ComputedStyle {
   public var offsetDistance: LengthPercentage {
     get { motion.value.offsetDistance }
     set { motion.value.offsetDistance = newValue }
+  }
+
+  /// `offset-path`, the path the box is moved along (Motion Path 1).
+  /// Initial value: `none`.
+  public var offsetPath: OffsetPath {
+    get { motion.value.offsetPath }
+    set { motion.value.offsetPath = newValue }
   }
 
   /// `offset-position`, where the box's path starts (Motion Path 1).

@@ -1,8 +1,7 @@
-/// Grammars of the uncarried properties whose values have no typed form
-/// here: matched against the grammar, and kept as written.
-enum UncarriedGrammar {
+extension ValueGrammar {
   /// A grammar that keeps the component values `matches` consumes, when
-  /// it matches.
+  /// it matches: for a value with no typed form, or one that is read when
+  /// it is computed.
   static func matched(
     _ matches: @escaping @Sendable (inout ValueCursor) -> Bool
   ) -> @Sendable (inout ValueCursor) -> SpecifiedValue? {
@@ -21,6 +20,6 @@ extension PropertyDefinition {
     _ property: UncarriedProperty,
     _ matches: @escaping @Sendable (inout ValueCursor) -> Bool
   ) -> Self {
-    uncarried(property, UncarriedGrammar.matched(matches))
+    uncarried(property, ValueGrammar.matched(matches))
   }
 }

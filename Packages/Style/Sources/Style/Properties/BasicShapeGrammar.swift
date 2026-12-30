@@ -1,121 +1,102 @@
 import CSSParser
+import StyleOutput
 
-/// `<basic-shape>`, matched against its grammar: `inset()`, `rect()`,
-/// `xywh()`, `circle()`, `ellipse()`, `polygon()`, `path()`, and `shape()`,
-/// from [CSS Shapes 1](https://drafts.csswg.org/css-shapes-1/#basic-shape-functions).
-/// Nothing draws or lays out a shape yet, so a match keeps the value as
-/// written.
-enum BasicShapeGrammar {
+/// `<basic-shape>`: `inset()`, `rect()`, `xywh()`, `circle()`, `ellipse()`,
+/// `polygon()`, `path()`, and `shape()`, read into `StyleOutput`'s
+/// `BasicShape`, from [CSS Shapes 1](https://drafts.csswg.org/css-shapes-1/#basic-shape-functions).
+struct BasicShapeGrammar {
+  let lengths: ShapeLengths
+
   /// Consumes the next component value when it is a basic shape.
-  static func matches(_ cursor: inout ValueCursor) -> Bool {
-    guard case .function(let function) = cursor.next else { return false }
+  func shape(_ cursor: inout ValueCursor) -> BasicShape? {
+    guard case .function(let function) = cursor.next else { return nil }
     var arguments = ValueCursor(function.value)
-    let isShape: Bool
+    let shape: BasicShape?
     switch function.name.lowercased() {
-    case "circle": isShape = circle(&arguments)
-    case "ellipse": isShape = ellipse(&arguments)
-    case "inset": isShape = inset(&arguments)
-    case "path": isShape = path(&arguments)
-    case "polygon": isShape = polygon(&arguments)
-    case "rect": isShape = rect(&arguments)
-    case "shape": isShape = ShapeFunctionGrammar.matches(&arguments)
-    case "xywh": isShape = xywh(&arguments)
-    default: isShape = false
+    case "circle": shape = circle(&arguments).map(BasicShape.circle)
+    case "ellipse": shape = ellipse(&arguments).map(BasicShape.ellipse)
+    case "inset", "rect", "xywh":
+      let grammar = InsetShapeGrammar(lengths: lengths)
+      shape = grammar.shape(named: function.name.lowercased(), &arguments).map(BasicShape.inset)
+    case "path": shape = path(&arguments).map(BasicShape.path)
+    case "polygon": shape = polygon(&arguments).map(BasicShape.polygon)
+    case "shape":
+      shape = ShapeFunctionGrammar(lengths: lengths).shape(&arguments).map(BasicShape.shape)
+    default: shape = nil
     }
-    guard isShape, arguments.isAtEnd else { return false }
+    guard let shape, arguments.isAtEnd else { return nil }
     _ = cursor.consume()
-    return true
-  }
-
-  /// `inset( <length-percentage>{1,4} [ round <'border-radius'> ]? )`.
-  private static func inset(_ cursor: inout ValueCursor) -> Bool {
-    var count = 0
-    while count < 4, cursor.consumeLength(allowsPercentage: true) != nil { count += 1 }
-    return count > 0 && roundedCorners(&cursor)
-  }
-
-  /// `rect( [ <length-percentage> | auto ]{4} [ round <'border-radius'> ]? )`.
-  private static func rect(_ cursor: inout ValueCursor) -> Bool {
-    for _ in 0..<4 {
-      guard cursor.consumeKeyword("auto") || cursor.consumeLength(allowsPercentage: true) != nil
-      else { return false }
-    }
-    return roundedCorners(&cursor)
-  }
-
-  /// `xywh( <length-percentage>{2} <length-percentage [0,∞]>{2} [ round <'border-radius'> ]? )`.
-  private static func xywh(_ cursor: inout ValueCursor) -> Bool {
-    for range in [ValueCursor.NumericRange.all, .all, .nonNegative, .nonNegative] {
-      guard cursor.consumeLength(allowsPercentage: true, range: range) != nil else { return false }
-    }
-    return roundedCorners(&cursor)
-  }
-
-  /// `[ round <'border-radius'> ]?`, the last of the arguments.
-  private static func roundedCorners(_ cursor: inout ValueCursor) -> Bool {
-    guard cursor.consumeKeyword("round") else { return cursor.isAtEnd }
-    return BorderRadiusProperties.shorthand(&cursor) != nil
+    return shape
   }
 
   /// `circle( <shape-radius>? [ at <position> ]? )`: one radius at most.
-  private static func circle(_ cursor: inout ValueCursor) -> Bool {
-    _ = shapeRadius(&cursor)
-    return center(&cursor)
+  private func circle(_ cursor: inout ValueCursor) -> CircleShape? {
+    let radius = shapeRadius(&cursor) ?? .extent(.closestSide)
+    guard cursor.isAtEnd else {
+      return center(&cursor).map { CircleShape(radius: radius, position: $0) }
+    }
+    return CircleShape(radius: radius)
   }
 
   /// `ellipse( <shape-radius>{2}? [ at <position> ]? )`: two radii or none.
-  private static func ellipse(_ cursor: inout ValueCursor) -> Bool {
-    if shapeRadius(&cursor), !shapeRadius(&cursor) { return false }
-    return center(&cursor)
+  private func ellipse(_ cursor: inout ValueCursor) -> EllipseShape? {
+    var ellipse = EllipseShape()
+    if let horizontal = shapeRadius(&cursor) {
+      guard let vertical = shapeRadius(&cursor) else { return nil }
+      ellipse.horizontalRadius = horizontal
+      ellipse.verticalRadius = vertical
+    }
+    guard !cursor.isAtEnd else { return ellipse }
+    guard let position = center(&cursor) else { return nil }
+    ellipse.position = position
+    return ellipse
   }
 
   /// `<length-percentage [0,∞]> | <radial-extent>`.
-  private static func shapeRadius(_ cursor: inout ValueCursor) -> Bool {
-    if let keyword = cursor.nextKeyword, radialExtents.contains(keyword) {
+  private func shapeRadius(_ cursor: inout ValueCursor) -> ShapeRadius? {
+    if let extent = cursor.nextKeyword.flatMap(RadialExtent.init) {
       _ = cursor.consume()
-      return true
+      return .extent(extent)
     }
-    return cursor.consumeLength(allowsPercentage: true, range: .nonNegative) != nil
+    return lengths.nonNegativeLengthPercentage(&cursor).map(ShapeRadius.lengthPercentage)
   }
 
-  /// `<radial-extent>`.
-  private static let radialExtents: Set<String> = [
-    "closest-corner", "closest-side", "farthest-corner", "farthest-side",
-  ]
-
-  /// `[ at <position> ]?`, the last of the arguments.
-  static func center(_ cursor: inout ValueCursor) -> Bool {
-    guard cursor.consumeKeyword("at") else { return cursor.isAtEnd }
-    return ObjectPositionProperty.parse(&cursor) != nil
+  /// `at <position>`.
+  private func center(_ cursor: inout ValueCursor) -> BackgroundPosition? {
+    cursor.consumeKeyword("at") ? lengths.position(&cursor) : nil
   }
 
   /// `polygon( <'fill-rule'>? [ round <length> ]? , [ <length-percentage> <length-percentage> ]# )`.
-  private static func polygon(_ cursor: inout ValueCursor) -> Bool {
-    var hasPrelude = fillRule(&cursor)
+  private func polygon(_ cursor: inout ValueCursor) -> PolygonShape? {
+    let fillRule = Self.fillRule(&cursor)
+    var rounding: Double?
     if cursor.consumeKeyword("round") {
-      guard cursor.consumeLength(allowsPercentage: false, range: .nonNegative) != nil else {
-        return false
-      }
-      hasPrelude = true
+      guard let radius = lengths.nonNegativeLength(&cursor) else { return nil }
+      rounding = radius
     }
-    if hasPrelude, !cursor.consumeComma() { return false }
+    if fillRule != nil || rounding != nil, !cursor.consumeComma() { return nil }
+    var vertices: [BackgroundPosition] = []
     repeat {
-      guard cursor.consumeLength(allowsPercentage: true) != nil,
-        cursor.consumeLength(allowsPercentage: true) != nil
-      else { return false }
+      guard let vertex = lengths.coordinatePair(&cursor) else { return nil }
+      vertices.append(vertex)
     } while cursor.consumeComma()
-    return true
+    return PolygonShape(
+      fillRule: fillRule ?? .nonzero, rounding: rounding ?? 0, vertices: vertices)
   }
 
   /// `path( <'fill-rule'>? , <string> )`, the string SVG path data.
-  private static func path(_ cursor: inout ValueCursor) -> Bool {
-    if fillRule(&cursor), !cursor.consumeComma() { return false }
-    guard case .string(let data) = cursor.consume()?.tokenKind else { return false }
-    return SVGPathDataGrammar.matches(data)
+  private func path(_ cursor: inout ValueCursor) -> PathShape? {
+    let fillRule = Self.fillRule(&cursor)
+    if fillRule != nil, !cursor.consumeComma() { return nil }
+    guard case .string(let data) = cursor.consume()?.tokenKind else { return nil }
+    return SVGPathDataGrammar.commands(data)
+      .map { PathShape(fillRule: fillRule ?? .nonzero, commands: $0) }
   }
 
   /// `nonzero | evenodd`.
-  private static func fillRule(_ cursor: inout ValueCursor) -> Bool {
-    cursor.consumeKeyword("nonzero") || cursor.consumeKeyword("evenodd")
+  static func fillRule(_ cursor: inout ValueCursor) -> FillRule? {
+    guard let fillRule = cursor.nextKeyword.flatMap(FillRule.init) else { return nil }
+    _ = cursor.consume()
+    return fillRule
   }
 }

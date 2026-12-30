@@ -1,0 +1,1 @@
+- Carried `offset-path` as `OffsetPath`, with typed basic shapes.

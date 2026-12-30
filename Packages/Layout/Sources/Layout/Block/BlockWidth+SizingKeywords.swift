@@ -6,7 +6,8 @@ import StyleOutput
 /// and `max-content` are the box's intrinsic widths; `fit-content` is
 /// "min(max-content size, max(min-content size, stretch-fit size))", the
 /// stretch-fit size being the available width less margins, borders, and
-/// padding. The keywords give content-box widths whatever `box-sizing` is.
+/// padding; `stretch` is that size, floored at 0. The keywords give
+/// content-box widths whatever `box-sizing` is.
 extension BlockWidth {
   /// The width `fit-content` and shrink-to-fit fill: the containing
   /// block's, less the margins (`auto` as 0), borders, and padding.
@@ -24,6 +25,7 @@ extension BlockWidth {
     case .lengthPercentage(let value): contentWidth(value)
     case .maxContent: contents().maximum
     case .minContent: contents().minimum
+    case .stretch: max(0, available)
     }
   }
 
@@ -35,6 +37,7 @@ extension BlockWidth {
     case .maxContent: contents().maximum
     case .minContent: contents().minimum
     case .none: nil
+    case .stretch: max(0, available)
     }
   }
 

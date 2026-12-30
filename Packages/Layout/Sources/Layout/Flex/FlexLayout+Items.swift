@@ -112,13 +112,5 @@ extension FlexLayout {
   }
 
   /// A `max-width` or `max-height` read as a size; `none` is `auto`.
-  static func size(_ maximum: MaximumSize) -> PreferredSize {
-    switch maximum {
-    case .fitContent: .fitContent
-    case .lengthPercentage(let value): .lengthPercentage(value)
-    case .maxContent: .maxContent
-    case .minContent: .minContent
-    case .none: .auto
-    }
-  }
+  static func size(_ maximum: MaximumSize) -> PreferredSize { PreferredSize(maximum) }
 }

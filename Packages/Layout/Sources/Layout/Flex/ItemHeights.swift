@@ -18,8 +18,8 @@ struct ItemHeights {
   private var style: ComputedStyle { item.box.style }
 
   /// A height property's value as a content height, or nil for `auto` and
-  /// for a percentage of an indefinite height. The keywords are the
-  /// content height.
+  /// for a percentage or `stretch` of an indefinite height. The other
+  /// keywords are the content height.
   func height(_ size: PreferredSize) -> Double? {
     switch size {
     case .auto: return nil
@@ -28,6 +28,9 @@ struct ItemHeights {
       if value.hasPercentage, layout.inside.height == nil { return nil }
       let height = value.resolved(against: layout.inside.height ?? 0)
       return max(0, style.boxSizing == .borderBox ? height - item.edges.vertical : height)
+    case .stretch:
+      let margins = layout.axes.isMainHorizontal ? item.crossMarginSum : item.mainMarginSum
+      return layout.inside.height.map { max(0, $0 - margins - item.edges.vertical) }
     }
   }
 

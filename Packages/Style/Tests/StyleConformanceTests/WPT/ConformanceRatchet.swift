@@ -46,6 +46,7 @@ enum ConformanceRatchet {
     "css/css-position/parsing",
     "css/css-properties-values-api",
     "css/css-sizing/parsing",
+    "css/css-sizing/stretch",
     "css/css-style-attr",
     "css/css-text/parsing",
     "css/css-text-decor/parsing",

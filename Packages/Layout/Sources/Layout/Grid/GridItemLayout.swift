@@ -50,6 +50,8 @@ struct GridItemLayout {
     if let specified = style.width.lengthPercentage {
       let resolved = specified.resolved(against: areaWidth)
       width = max(0, style.boxSizing == .borderBox ? resolved - edges.horizontal : resolved)
+    } else if style.width == .stretch {
+      width = available
     } else if alignment == .stretch, margins.left != nil, margins.right != nil {
       width = available
     } else {
@@ -72,7 +74,9 @@ struct GridItemLayout {
     let areaHeight = rows.size(of: area.rows)
     let style = item.style
     let vertical = Self.alignment(style.alignSelf, layout.container.style.alignItems)
-    if vertical == .stretch, style.height == .auto, margins.top != nil, margins.bottom != nil {
+    let alignmentStretches =
+      vertical == .stretch && style.height == .auto && margins.top != nil && margins.bottom != nil
+    if alignmentStretches || style.height == .stretch {
       let height = areaHeight - (margins.top ?? 0) - (margins.bottom ?? 0) - edges.vertical
       fragment = laidOut(height: max(0, height))
     }

@@ -19,9 +19,9 @@ enum ValueGrammar {
   }
 
   /// `width` and `height`: `auto | <length-percentage [0,∞]> | min-content
-  /// | max-content | fit-content` (CSS Sizing 3, section 3.1).
+  /// | max-content | fit-content | stretch` (CSS Sizing 3, section 3.1).
   static func preferredSize(_ cursor: inout ValueCursor) -> SpecifiedValue? {
-    keyword(&cursor, ["auto", "fit-content", "max-content", "min-content"])
+    keyword(&cursor, ["auto", "fit-content", "max-content", "min-content", "stretch"])
       ?? nonNegativeLengthPercentage(&cursor)
   }
 
@@ -34,7 +34,7 @@ enum ValueGrammar {
   /// `max-width` and `max-height`: `none` instead of `auto` (CSS Sizing 3,
   /// section 3.2).
   static func maximumSize(_ cursor: inout ValueCursor) -> SpecifiedValue? {
-    keyword(&cursor, ["fit-content", "max-content", "min-content", "none"])
+    keyword(&cursor, ["fit-content", "max-content", "min-content", "none", "stretch"])
       ?? nonNegativeLengthPercentage(&cursor)
   }
 

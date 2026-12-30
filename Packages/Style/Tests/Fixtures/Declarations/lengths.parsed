@@ -68,6 +68,14 @@ width: auto
   width: auto
 width: fit-content
   width: fit-content
+width: stretch
+  width: stretch
+max-height: stretch
+  max-height: stretch
+min-inline-size: stretch
+  min-inline-size: stretch
+width: none
+  invalid
 width: calc(100% - 20px)
   width: calc(-20px + 100%)
 width: calc(2em + 3em - 1px)

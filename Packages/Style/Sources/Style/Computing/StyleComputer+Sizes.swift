@@ -58,6 +58,7 @@ extension StyleComputer {
     case .keyword("fit-content"): .fitContent
     case .keyword("max-content"): .maxContent
     case .keyword("min-content"): .minContent
+    case .keyword("stretch"): .stretch
     default: .lengthPercentage(nonNegative(value, context))
     }
   }
@@ -68,6 +69,7 @@ extension StyleComputer {
     case .keyword("fit-content"): .fitContent
     case .keyword("max-content"): .maxContent
     case .keyword("min-content"): .minContent
+    case .keyword("stretch"): .stretch
     default: .lengthPercentage(nonNegative(value, context))
     }
   }

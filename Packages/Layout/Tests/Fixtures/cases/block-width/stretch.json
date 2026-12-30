@@ -1,0 +1,85 @@
+{
+  "description": "width, min-width, and max-width stretch (CSS Box Sizing 3, Stretch-fit Sizing): the margin box fills the containing block, auto margins as 0, floored at a content width of 0. In a 400-wide viewport, each box 10 tall, in order: margin-left 10 and margin-right auto, 390 wide; border-box with 5 of padding on each side, a border box 400 wide; max-width stretch over width 1000, 400; min-width stretch over width 10, 400; margins of 30 in a 50-wide parent, 0; a float with margins of 10, 380 at 10; in a 200-wide flex row, an item with margins of 5 is 190 at 5; in a 200 by 50 flex column, an item with height stretch and margins of 5 is 40 tall; in a 100-wide grid column with justify-items start, the item is 100 wide.",
+  "source": "own",
+  "viewport": { "width": 400, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "width": "stretch", "height": 10, "margin-left": 10, "margin-right": "auto" }
+        },
+        {
+          "node": 3,
+          "style": {
+            "display": "block", "width": "stretch", "height": 10, "box-sizing": "border-box",
+            "padding-left": 5, "padding-right": 5
+          }
+        },
+        {
+          "node": 4,
+          "style": { "display": "block", "width": 1000, "max-width": "stretch", "height": 10 }
+        },
+        {
+          "node": 5,
+          "style": { "display": "block", "width": 10, "min-width": "stretch", "height": 10 }
+        },
+        {
+          "node": 6,
+          "style": { "display": "block", "width": 50 },
+          "children": [
+            {
+              "node": 7,
+              "style": { "display": "block", "width": "stretch", "height": 10, "margin-left": 30, "margin-right": 30 }
+            }
+          ]
+        },
+        {
+          "node": 8,
+          "style": { "display": "block", "height": 10 },
+          "children": [
+            {
+              "node": 9,
+              "style": {
+                "display": "block", "float": "left", "width": "stretch", "height": 10,
+                "margin-left": 10, "margin-right": 10
+              }
+            }
+          ]
+        },
+        {
+          "node": 10,
+          "style": { "display": "flex", "width": 200 },
+          "children": [
+            {
+              "node": 11,
+              "style": { "display": "block", "width": "stretch", "height": 10, "margin-left": 5, "margin-right": 5 }
+            }
+          ]
+        },
+        {
+          "node": 12,
+          "style": { "display": "flex", "flex-direction": "column", "width": 200, "height": 50 },
+          "children": [
+            {
+              "node": 13,
+              "style": { "display": "block", "height": "stretch", "margin-top": 5, "margin-bottom": 5 }
+            }
+          ]
+        },
+        {
+          "node": 14,
+          "style": { "display": "grid", "grid-template-columns": [100], "justify-items": "start" },
+          "children": [
+            {
+              "node": 15,
+              "style": { "display": "block", "width": "stretch", "height": 10 }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

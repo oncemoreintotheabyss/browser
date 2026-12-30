@@ -65,17 +65,20 @@ struct AbsoluteAxis {
   /// ("'width' is 'auto', 'left' and 'right' are not 'auto', then solve for
   /// 'width'"), with `auto` margins at 0. Nil when an inset is `auto`.
   var sizeBetweenInsets: Double? {
-    guard let startInset, let endInset else { return nil }
-    let margins = (marginStart ?? 0) + (marginEnd ?? 0)
-    return max(0, containingBlockSize - startInset - endInset - margins - edges)
+    guard startInset != nil, endInset != nil else { return nil }
+    return max(0, availableSize)
   }
 
   /// The available width for a shrink-to-fit width: "the available width
   /// is solved for by setting 'right' (in case 1) or 'left' (in case 3) to
   /// 0", with `auto` margins at 0. With both insets `auto`, the static
-  /// position stands in for the inset that is set.
+  /// position stands in for the inset that is set; with both set, a sizing
+  /// keyword fills what they leave.
   var availableSize: Double {
     let margins = (marginStart ?? 0) + (marginEnd ?? 0)
+    if let startInset, let endInset {
+      return containingBlockSize - startInset - endInset - margins - edges
+    }
     if startInset == nil, endInset == nil, staticAlignment == .center {
       return 2 * staticHalfDistance - margins - edges
     }

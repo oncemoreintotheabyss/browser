@@ -65,6 +65,8 @@ It drives only the page's own window: a command for another context rejects.
   `images`, when given, is the page's `ImageDecoding`, which decodes what its `img` elements fetch (#2465).
   `referrerPolicy` is the policy the page's response's `Referrer-Policy` header gives it, which its srcdoc documents inherit; the empty string by default.
   A streamed fetch's answer and each answer to a read of its body wait to run as tasks of the page's run too; once the page cancels the fetch or its body, the run no longer waits on them, so an aborted body that never ends does not hold the page.
+  It also takes `requestPolicy:`, the page's `RequestPolicyChecking` (#3883), backed by `CSPList` as `scriptPolicy` is: each request the page's window makes (`fetch()`, `XMLHttpRequest`, images, media, style sheets) is checked before it reaches the fetcher (`PolicedFetches`), and a blocked one is a network error.
+  A frame's navigation and its document's requests are not checked.
   It also takes `cookieStore:`, the caller's `CookieStoreAccess` for the window's `cookieStore`; as with fetches, each answer waits to run as a task of the page's run, and so does each change it reports (`observeChanges(_:)`).
   Once the page observes changes, the run yields before it moves its clock, so a change `document.cookie` made, which no answer waits on, is reported before a later timer fires.
   And `documentCookies:`, the caller's `DocumentCookieAccess` for `document.cookie`, which answers at once, as the attribute is synchronous; without one, `document.cookie` reads "" and ignores writes.

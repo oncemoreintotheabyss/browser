@@ -1,6 +1,7 @@
 extension PropertyParsingPages {
   /// The files of the `parsing` folders of `css-borders`, `css-color-adjust`, `css-content`,
-  /// `css-images`, `css-text-decor`, and `css-writing-modes` that `ComputedStylePageTests` runs:
+  /// `css-images`, `css-page`, `css-size-adjust`, `css-text-decor`, `css-viewport/zoom`,
+  /// `css-will-change`, `css-writing-modes`, and `filter-effects` that `ComputedStylePageTests` runs:
   /// those of the properties Style has, and of the gradients `background-image` takes.
   /// The gradient interpolation method and `conic-gradient()` angle files wait, whose invalid
   /// cases would pass only because Style rejects the feature.
@@ -37,6 +38,12 @@ extension PropertyParsingPages {
     "css/css-images/parsing/object-position-computed.html",
     "css/css-images/parsing/object-position-invalid.html",
     "css/css-images/parsing/object-position-valid.html",
+    "css/css-page/parsing/page-computed.html",
+    "css/css-page/parsing/page-invalid.html",
+    "css/css-page/parsing/page-valid.html",
+    "css/css-size-adjust/parsing/text-size-adjust-computed.html",
+    "css/css-size-adjust/parsing/text-size-adjust-invalid.html",
+    "css/css-size-adjust/parsing/text-size-adjust-valid.html",
     "css/css-text-decor/parsing/text-decoration-color-computed.html",
     "css/css-text-decor/parsing/text-decoration-color-invalid.html",
     "css/css-text-decor/parsing/text-decoration-color-valid.html",
@@ -50,6 +57,11 @@ extension PropertyParsingPages {
     "css/css-text-decor/parsing/text-decoration-style-invalid.html",
     "css/css-text-decor/parsing/text-decoration-style-valid.html",
     "css/css-text-decor/parsing/text-decoration-valid.html",
+    "css/css-viewport/zoom/parsing/zoom-computed-with-sign-expression.html",
+    "css/css-viewport/zoom/parsing/zoom-computed.html",
+    "css/css-viewport/zoom/parsing/zoom-valid.html",
+    "css/css-will-change/parsing/will-change-invalid.html",
+    "css/css-will-change/parsing/will-change-valid.html",
     "css/css-writing-modes/parsing/direction-computed.html",
     "css/css-writing-modes/parsing/direction-invalid.html",
     "css/css-writing-modes/parsing/direction-valid.html",
@@ -59,5 +71,14 @@ extension PropertyParsingPages {
     "css/css-writing-modes/parsing/writing-mode-computed.html",
     "css/css-writing-modes/parsing/writing-mode-invalid.html",
     "css/css-writing-modes/parsing/writing-mode-valid.html",
+    "css/filter-effects/parsing/color-interpolation-filters-computed.html",
+    "css/filter-effects/parsing/color-interpolation-filters-parsing-invalid.html",
+    "css/filter-effects/parsing/color-interpolation-filters-parsing-valid.html",
+    "css/filter-effects/parsing/flood-color-computed.html",
+    "css/filter-effects/parsing/flood-color-invalid.html",
+    "css/filter-effects/parsing/flood-color-valid.html",
+    "css/filter-effects/parsing/lighting-color-computed.html",
+    "css/filter-effects/parsing/lighting-color-parsing-invalid.html",
+    "css/filter-effects/parsing/lighting-color-parsing-valid.html",
   ]
 }

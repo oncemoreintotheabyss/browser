@@ -163,7 +163,7 @@ Left out (`foldersLeftOut`): `parsing`, which Style reports in its row of the sa
 
 **The box, flow, and fragmentation modules' directories, and those of paged media, anchor positioning, shapes, exclusions, ruby, and rhythm, with `css/printing`, are counted as not run yet** (`WPTModulesNotRunYetTests`, #906, #907), one row per module named after its directory ("wpt css-display") with its spec's current level, each one record by WPTSubtests' `WPTDirectoryCases`: every reftest one skipped case, every testharness.js file its subtests.
 `script/bootstrap` fetches those directories whole.
-Left out: the `parsing` folders of `css/css-content`, `css/css-display`, `css/css-lists`, `css/css-logical`, `css/css-position`, and `css/css-writing-modes`, which Style runs and reports in its rows of the same names, `css/css-contain` (Style's row), the directories a check-layout ratchet counts whole (above), and `css/css-zoom`, whose only test is a crash test that WPTSubtests does not count yet (#2935).
+Left out: the `parsing` folders of `css/css-content`, `css/css-display`, `css/css-lists`, `css/css-logical`, `css/css-page`, `css/css-position`, `css/css-viewport/zoom`, and `css/css-writing-modes`, which Style runs and reports in its rows of the same names, `css/css-contain` (Style's row), the directories a check-layout ratchet counts whole (above), and `css/css-zoom`, whose only test is a crash test that WPTSubtests does not count yet (#2935).
 When RenderPage's reftest ratchet starts running one of these directories, the files it runs leave this count in the same change.
 
 For everything else, until then:

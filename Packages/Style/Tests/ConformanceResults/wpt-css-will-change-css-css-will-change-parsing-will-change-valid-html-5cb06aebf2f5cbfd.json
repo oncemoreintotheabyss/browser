@@ -1,0 +1,19 @@
+{
+  "area" : "CSS",
+  "errata" : 0,
+  "errors" : 0,
+  "expectedFailures" : 0,
+  "name" : "wpt css-will-change",
+  "package" : "Style",
+  "passing" : 20,
+  "path" : "css/css-will-change/parsing/will-change-valid.html",
+  "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
+  "skipReasons" : {
+
+  },
+  "skipped" : 0,
+  "spec" : "css-will-change-1",
+  "suite" : "wpt",
+  "total" : 20,
+  "upstreamTotal" : 20
+}

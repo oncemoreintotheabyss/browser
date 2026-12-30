@@ -26,6 +26,7 @@ import WPTSubtests
   /// The folders of property files Style runs and reports in its rows of the same names.
   static let styleFolders = [
     "css/css-fonts/parsing/",
+    "css/css-size-adjust/parsing/",
     "css/css-text/parsing/",
   ]
 

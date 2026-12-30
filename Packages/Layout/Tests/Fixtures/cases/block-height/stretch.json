@@ -1,0 +1,71 @@
+{
+  "description": "height, min-height, and max-height stretch (CSS Box Sizing 4, Stretch-fit Sizing): the margin box fills a containing block of definite height. In order, each parent 100 tall and each child 20 wide: a parent with a top border, so the child's top margin of 10 counts and its bottom one does not, 90; a parent that is a formatting context, so both count, 80; a parent with neither edge, whose margins the child's collapse with, 100; min-height over a height of 5, 100; max-height over a height of 500, 100; a parent of auto height, where stretch behaves as auto, 0; a float with margins of 10, 80; an image 10 by 20 with height stretch, 50 by 100; an image with width stretch, in a parent 50 wide, 50 by 100; an absolutely positioned box 10 from the top with a bottom margin of 5, 85; an absolutely positioned image with top and bottom of 10, 40 by 80; an item of a grid row 60 tall with min-height stretch, 60.",
+  "source": "own",
+  "viewport": { "width": 400, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block" },
+      "children": [
+        {
+          "node": 2,
+          "style": { "display": "block", "height": 100, "border-top-style": "solid", "border-top-width": 1 },
+          "children": [{ "node": 3, "style": { "display": "block", "width": 20, "height": "stretch", "margin-top": 10, "margin-bottom": 10 } }]
+        },
+        {
+          "node": 4,
+          "style": { "display": "flow-root", "height": 100 },
+          "children": [{ "node": 5, "style": { "display": "block", "width": 20, "height": "stretch", "margin-top": 10, "margin-bottom": 10 } }]
+        },
+        {
+          "node": 6,
+          "style": { "display": "block", "height": 100 },
+          "children": [{ "node": 7, "style": { "display": "block", "width": 20, "height": "stretch", "margin-top": 10, "margin-bottom": 10 } }]
+        },
+        {
+          "node": 8,
+          "style": { "display": "block", "height": 100 },
+          "children": [{ "node": 9, "style": { "display": "block", "width": 20, "height": 5, "min-height": "stretch" } }]
+        },
+        {
+          "node": 10,
+          "style": { "display": "block", "height": 100 },
+          "children": [{ "node": 11, "style": { "display": "block", "width": 20, "height": 500, "max-height": "stretch" } }]
+        },
+        {
+          "node": 12,
+          "style": { "display": "block" },
+          "children": [{ "node": 13, "style": { "display": "block", "width": 20, "height": "stretch" } }]
+        },
+        {
+          "node": 14,
+          "style": { "display": "block", "height": 100 },
+          "children": [{ "node": 15, "style": { "display": "block", "float": "left", "width": 20, "height": "stretch", "margin-top": 10, "margin-bottom": 10 } }]
+        },
+        {
+          "node": 16,
+          "style": { "display": "block", "height": 100 },
+          "children": [{ "node": 17, "style": { "display": "block", "height": "stretch" }, "replaced": { "image": 1, "naturalWidth": 10, "naturalHeight": 20 } }]
+        },
+        {
+          "node": 18,
+          "style": { "display": "block", "height": 100, "width": 50 },
+          "children": [{ "node": 19, "style": { "display": "block", "width": "stretch" }, "replaced": { "image": 1, "naturalWidth": 10, "naturalHeight": 20 } }]
+        },
+        {
+          "node": 20,
+          "style": { "display": "block", "height": 100, "position": "relative" },
+          "children": [
+            { "node": 21, "style": { "display": "block", "position": "absolute", "top": 10, "width": 20, "height": "stretch", "margin-bottom": 5 } },
+            { "node": 22, "style": { "display": "block", "position": "absolute", "top": 10, "bottom": 10, "left": 50, "height": "stretch" }, "replaced": { "image": 1, "naturalWidth": 10, "naturalHeight": 20 } }
+          ]
+        },
+        {
+          "node": 23,
+          "style": { "display": "grid", "align-items": "start", "grid-template-rows": [60] },
+          "children": [{ "node": 24, "style": { "display": "block", "height": 5, "min-height": "stretch" } }]
+        }
+      ]
+    }
+  }
+}

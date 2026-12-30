@@ -87,6 +87,12 @@ struct AbsoluteAxis {
     return containingBlockSize - inset - margins - edges
   }
 
+  /// The space the insets, or the static position, leave the margin box,
+  /// which a size of `stretch` fills.
+  var stretchSpace: Double {
+    availableSize + (marginStart ?? 0) + (marginEnd ?? 0) + edges
+  }
+
   /// The distance from the containing block's start edge to the center of
   /// the static-position rectangle, which runs from `staticStart` to
   /// `staticEnd`.

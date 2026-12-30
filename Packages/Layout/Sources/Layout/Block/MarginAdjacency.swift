@@ -32,6 +32,14 @@ struct MarginAdjacency {
     !box.establishesBlockFormattingContext && edges.border.top == 0 && edges.padding.top == 0
   }
 
+  /// Whether no bottom border or padding separates the last child's bottom
+  /// margin from the box's own, and the children are in the same block
+  /// formatting context as the box.
+  var hasNoBottomEdge: Bool {
+    !box.establishesBlockFormattingContext && edges.border.bottom == 0
+      && edges.padding.bottom == 0
+  }
+
   /// The third pair: no bottom border or padding separates the margins, the
   /// children are in the same block formatting context as the box, and the
   /// box's height is `auto`.
@@ -44,8 +52,7 @@ struct MarginAdjacency {
   /// child, then the child's bottom margin does not collapse with the
   /// parent's bottom margin."
   func bottomAdjoinsLastChild(lastChildJoinedTop: Bool) -> Bool {
-    if box.establishesBlockFormattingContext || height.specified != nil { return false }
-    if edges.border.bottom != 0 || edges.padding.bottom != 0 { return false }
+    guard hasNoBottomEdge, height.specified == nil else { return false }
     return height.isMinimumComputedZero || !lastChildJoinedTop
   }
 

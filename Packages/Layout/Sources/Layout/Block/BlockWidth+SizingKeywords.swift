@@ -12,8 +12,8 @@ extension BlockWidth {
   /// The width `fit-content` and shrink-to-fit fill: the containing
   /// block's, less the margins (`auto` as 0), borders, and padding.
   var fitContentAvailable: Double {
-    containingBlock.width - (margin(style.marginLeft) ?? 0) - (margin(style.marginRight) ?? 0)
-      - edges.horizontal
+    (containingBlock.stretchWidth ?? containingBlock.width)
+      - (margin(style.marginLeft) ?? 0) - (margin(style.marginRight) ?? 0) - edges.horizontal
   }
 
   /// `width` (or another preferred size) as a content width, or nil for

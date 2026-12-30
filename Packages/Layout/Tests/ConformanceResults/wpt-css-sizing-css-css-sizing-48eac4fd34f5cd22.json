@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 46,
+  "expectedFailures" : 37,
   "name" : "wpt css-sizing",
   "package" : "Layout",
-  "passing" : 30,
+  "passing" : 39,
   "path" : "css/css-sizing",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

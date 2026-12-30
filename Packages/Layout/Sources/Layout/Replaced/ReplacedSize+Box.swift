@@ -10,6 +10,8 @@ extension ReplacedSize {
   /// has it for percentages that would make the result cyclic. Heights are
   /// the exception when the containing block's height is definite anyway
   /// (`definiteHeight`, a stretched flex item's): they resolve against it.
+  /// A width of `stretch` fills the containing block, and without one
+  /// behaves as `auto` too.
   init(
     of box: Box,
     content: ReplacedContent,
@@ -23,18 +25,21 @@ extension ReplacedSize {
       ?? ContainingBlock(width: 0, height: definiteHeight, direction: style.direction)
     let widths = BlockWidth(style: style, edges: edges, containingBlock: block)
     let heights = BlockHeight(style: style, edges: edges, containingBlock: block)
-    func contentWidth(_ value: LengthPercentage?) -> Double? {
-      guard let value, containingBlock != nil || !value.hasPercentage else { return nil }
+    func contentWidth(_ size: PreferredSize) -> Double? {
+      if size == .stretch, containingBlock != nil { return max(0, widths.fitContentAvailable) }
+      guard let value = size.lengthPercentage, containingBlock != nil || !value.hasPercentage else {
+        return nil
+      }
       return widths.contentWidth(value)
     }
     let limits = Limits(
-      minimumWidth: contentWidth(style.minWidth.lengthPercentage) ?? 0,
-      maximumWidth: contentWidth(style.maxWidth.lengthPercentage) ?? .infinity,
+      minimumWidth: contentWidth(style.minWidth) ?? 0,
+      maximumWidth: contentWidth(PreferredSize(style.maxWidth)) ?? .infinity,
       minimumHeight: heights.minimum,
       maximumHeight: heights.maximum ?? .infinity
     )
     self.init(
-      width: contentWidth(style.width.lengthPercentage),
+      width: contentWidth(style.width),
       height: heights.specified,
       natural: Natural(content, containedBy: style),
       limits: limits

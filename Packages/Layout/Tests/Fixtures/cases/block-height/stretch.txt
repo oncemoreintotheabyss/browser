@@ -1,0 +1,25 @@
+viewport 400x600
+block node=0 (0,0) 400x971
+  block node=1 (0,0) 400x101 border=[1 0 0 0]
+    block node=2 (0,11) 20x90 margin=[10 380 10 0]
+  block node=3 (0,101) 400x100
+    block node=4 (0,111) 20x80 margin=[10 380 10 0]
+  block node=5 (0,211) 400x100
+    block node=6 (0,211) 20x100 margin=[10 380 10 0]
+  block node=7 (0,311) 400x100
+    block node=8 (0,311) 20x100 margin=[0 380 0 0]
+  block node=9 (0,411) 400x100
+    block node=10 (0,411) 20x100 margin=[0 380 0 0]
+  block node=11 (0,511) 400x0
+    block node=12 (0,511) 20x0 margin=[0 380 0 0]
+  block node=13 (0,511) 400x100
+    block node=14 (0,521) 20x80 margin=[10 0 10 0]
+  block node=15 (0,611) 400x100
+    block node=16 (0,611) 50x100 margin=[0 350 0 0]
+  block node=17 (0,711) 50x100 margin=[0 350 0 0]
+    block node=18 (0,711) 50x100
+  block node=19 (0,811) 400x100
+    block node=20 (0,821) 20x85 margin=[0 0 5 0]
+    block node=21 (50,821) 40x80
+  block node=22 (0,911) 400x60
+    block node=23 (0,911) 400x60

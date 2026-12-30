@@ -3,7 +3,6 @@ absolute-tables-002.html
 absolute-tables-003.html
 absolute-tables-004.html
 absolute-tables-005.html
-absolute-tables-height-001.html
 absolute-tables-height-quirks-001.html
 border-spacing-included-in-sizes-001.html
 colspan-001.html

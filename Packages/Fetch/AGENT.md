@@ -66,7 +66,7 @@ Run `script/bootstrap` once, then `script/test`. web-platform-tests at `81d7e265
 `Suites/wpt` holds links to the folders `script/bootstrap` fetches and nothing else, so a page that asks for a file outside them gets a 404: add its folder there.
 The tests are two targets: `FetchTests` holds the unit and fixture tests, and `FetchConformanceTests` the ratchets on web-platform-tests, with everything only they need (ConformanceRunner, JavaScriptCoreEngine, WPTTestharness, WPTSubtests, JSParser, Style, and the rest).
 `swift test --filter FetchTests` is the fast loop; `script/test` runs both.
-What both use (`Fixtures`, `FixtureNetwork` and its ports of wptserve's handlers, `HTTP1Feed`, `WPTServer.network()`) is the `FetchTestSupport` target in `Tests/FetchTestSupport/`, which each imports `@testable`.
+What both use (`Fixtures`, `FixtureNetwork` and its ports of wptserve's handlers, `HTTP1Feed`, `WPTServer.network()`, and `RecordingNetwork`, which keeps what a real network is sent) is the `FetchTestSupport` target in `Tests/FetchTestSupport/`, which each imports `@testable`.
 How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintotheabyss.github.io/browser/spec/networking/wpt-fetch/) and ["wpt referrer-policy"](https://oncemoreintotheabyss.github.io/browser/spec/networking/wpt-referrer-policy/) pages.
 
 - `fetch/data-urls/resources/data-urls.json` and `base64.json`, used as they are, through what `fetch(input)` does (the `Request` constructor's URL parsing and refusal of credentials, then fetch in "cors" mode).

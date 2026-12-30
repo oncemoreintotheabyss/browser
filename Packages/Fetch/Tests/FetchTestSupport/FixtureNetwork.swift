@@ -8,18 +8,14 @@ import WebURL
 /// `Tests/Fixtures/Responses/<name>.asis`, a whole HTTP/1.1 response as bytes (status line,
 /// headers, blank line, body: wptserve's `.asis` format), read by `HTTP1ResponseParser`.
 /// Paths under `/redirect.py` run `WPTRedirect`, a port of web-platform-tests'
-/// `fetch/api/resources/redirect.py`; `/preflight.py` is `WPTPreflight`, with the network's
-/// stash, and `/echo-as-json.py` is `WPTEchoAsJSON`. Every request it is sent is kept, in
-/// order, in `requests`.
+/// `fetch/api/resources/redirect.py`, and `/echo-as-json.py` is `WPTEchoAsJSON`. Every request
+/// it is sent is kept, in order, in `requests`.
 final class FixtureNetwork: HTTPNetwork {
   struct NotFound: Error {}
 
   static let folder = Fixtures.root.appending(path: "Responses")
 
   private let sent = Mutex<[Request]>([])
-
-  /// wptserve's stash, as `preflight.py` uses it.
-  let preflightStash = WPTPreflight.Stashes()
 
   var requests: [Request] { sent.withLock { $0 } }
 
@@ -35,7 +31,6 @@ final class FixtureNetwork: HTTPNetwork {
     case "bad-gzip-body.py": return WPTBadContentEncoding.response(coding: "gzip")
     case "bad-zstd-body.py": return WPTBadContentEncoding.response(coding: "zstd")
     case "echo-as-json.py": return WPTEchoAsJSON.response(to: request)
-    case "preflight.py": return WPTPreflight.response(to: request, stash: preflightStash)
     case "redirect.py":
       let count = requests.count {
         $0.currentURL.path.serialized.hasSuffix("/redirect.py") && $0.method != Method("OPTIONS")

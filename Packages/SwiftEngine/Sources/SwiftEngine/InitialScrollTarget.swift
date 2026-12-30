@@ -19,8 +19,8 @@ struct InitialScrollTarget {
     guard let root = styledTree.root,
       let (node, box) = targets.min(by: { $0.key < $1.key })
     else { return nil }
-    let padding = styledTree.style(of: root).scrollPaddingTop.lengthPercentage?
-      .resolved(against: fragmentTree.viewport.height)
-    return box.origin.y - styledTree.style(of: node).scrollMarginTop - (padding ?? 0)
+    let snapport = Snapport(
+      root: styledTree.style(of: root), viewportHeight: fragmentTree.viewport.height)
+    return box.origin.y - styledTree.style(of: node).scrollMarginTop - snapport.top
   }
 }

@@ -1,0 +1,1 @@
+- Kept what the reader sees in place as CSS Scroll Anchoring says when the page's images or stylesheets arrive, and when the view is resized or zoomed; `overflow-anchor: none` opts out.

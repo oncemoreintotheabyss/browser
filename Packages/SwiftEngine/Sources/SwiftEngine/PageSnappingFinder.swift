@@ -16,7 +16,8 @@ struct PageSnappingFinder {
   /// nothing to snap to.
   var snapping: PageSnapping? {
     guard let root = styledTree.root, let strictness = strictness(of: root) else { return nil }
-    let snapport = snapport(of: root)
+    let snapport = Snapport(
+      root: styledTree.style(of: root), viewportHeight: fragmentTree.viewport.height)
     guard snapport.height > 0 else { return nil }
     let boxes = ViewportBoxes(fragmentTree: fragmentTree, styledTree: styledTree)
       .borderBoxes { $0.scrollSnapAlign.block != .none }
@@ -24,14 +25,6 @@ struct PageSnappingFinder {
       isMandatory: strictness == .mandatory,
       positions: boxes.compactMap { snapPosition(of: $0.key, borderBox: $0.value, in: snapport) },
       snapportHeight: snapport.height)
-  }
-
-  /// The part of the viewport snap areas are aligned in, from the viewport's top.
-  private struct Snapport {
-    let top: Double
-    let bottom: Double
-
-    var height: Double { bottom - top }
   }
 
   private func strictness(of root: StyledNodeID) -> ScrollSnapType.Strictness? {
@@ -42,16 +35,6 @@ struct PageSnappingFinder {
     case .block, .both, .pair, .vertical: return strictness
     case .horizontal, .inline: return nil
     }
-  }
-
-  private func snapport(of root: StyledNodeID) -> Snapport {
-    let style = styledTree.style(of: root)
-    let height = fragmentTree.viewport.height
-    let resolved = { (padding: LengthPercentageOrAuto) in
-      padding.lengthPercentage?.resolved(against: height) ?? 0
-    }
-    return Snapport(
-      top: resolved(style.scrollPaddingTop), bottom: height - resolved(style.scrollPaddingBottom))
   }
 
   /// Where the page scrolls to align `node`'s snap area, its border box and its

@@ -41,7 +41,7 @@ The css-parsing-tests failures follow a 2021 draft that has since changed. The c
 - The scroll-driven animation properties, `scroll-timeline`, `view-timeline`, `timeline-scope`, `animation-range`, and their longhands, are computed for `getComputedStyle()`, but nothing animates by them.
 - CSS Speech 1's properties, `speak`, `voice-family`, `pause`, `cue`, and the rest, are computed for `getComputedStyle()`, but nothing speaks; the values that need a voice to resolve, such as `voice-pitch` and `voice-volume`, are kept as written.
 - The filter primitives' `flood-color`, `flood-opacity`, `lighting-color`, and `color-interpolation-filters` are computed, but nothing filters.
-- `overflow-anchor` is computed, but nothing scrolls by it.
+- `overflow-anchor` decides what may keep the page's vertical scrolling in place when the page is laid out again, but not that of other scroll containers ([#3868](https://github.com/oncemoreintotheabyss/browser/issues/3868)).
 - `text-size-adjust` is computed, but nothing inflates text.
 - MathML's `math-style`, `math-shift`, and `math-depth` are computed, and `font-size: math` scales by `math-depth` without reading a font's MATH table. The MathML package places fractions and scripts by them, but no page's math reaches it yet ([#433](https://github.com/oncemoreintotheabyss/browser/issues/433)).
 - `scrollbar-width: none` on the root element hides the page's scroll indicators, but `thin`, `scrollbar-color`, and both properties on any other scroll container do nothing: SwiftUI's indicators have one thickness and color, and the engine draws none of its own.

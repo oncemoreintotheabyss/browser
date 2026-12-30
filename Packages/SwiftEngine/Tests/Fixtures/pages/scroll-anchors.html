@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<title>Boxes that may and may not anchor the page's scrolling</title>
+<style>
+html { scroll-padding-top: 50px; }
+body { margin: 0; }
+.fixed { position: fixed; top: 0; height: 20px; }
+.tall { height: 1000px; }
+.quiet { overflow-anchor: none; }
+.quiet div { height: 300px; }
+.sticky { position: sticky; top: 0; height: 100px; }
+.next { height: 100px; }
+.text { margin: 0; height: 40px; }
+.end { height: 2000px; }
+</style>
+<body>
+<div class="fixed">Fixed</div>
+<div class="tall" id="tall">
+<div class="quiet"><div>Opted out</div></div>
+<div class="sticky">Sticky</div>
+<div class="next" id="next">Next</div>
+</div>
+<p class="text" id="text">Some <b>needle</b> text</p>
+<div class="end" id="end"></div>
+</body>

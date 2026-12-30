@@ -5,7 +5,7 @@ import Typesetting
 @testable import SwiftEngine
 
 /// When content above the reader grows (an image landing), the page scrolls by as much, so
-/// what the reader was looking at stays put: a simplified CSS Scroll Anchoring.
+/// what the reader was looking at stays put.
 ///
 /// https://drafts.csswg.org/css-scroll-anchoring/
 @Suite struct ScrollAnchorTests {
@@ -30,7 +30,7 @@ import Typesetting
   @Test func whatTheReaderSeesStaysPutWhenContentAboveItGrows() async throws {
     let (before, after) = try await renderings()
 
-    let anchor = try #require(before.scrollAnchor(at: 500, viewportWidth: viewport.width))
+    let anchor = try #require(before.scrollAnchor(at: 500))
 
     #expect(after.scrollPosition(keeping: anchor) == 564)
   }
@@ -38,6 +38,6 @@ import Typesetting
   @Test func aPageAtTheTopHasNoAnchor() async throws {
     let (before, _) = try await renderings()
 
-    #expect(before.scrollAnchor(at: 0, viewportWidth: viewport.width) == nil)
+    #expect(before.scrollAnchor(at: 0) == nil)
   }
 }

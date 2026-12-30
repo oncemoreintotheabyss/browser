@@ -11,6 +11,6 @@ extension TestharnessPage {
     guard !path.hasSuffix(".py"),
       let text = try? String(contentsOf: root.appending(path: path), encoding: .utf8)
     else { return nil }
-    return ServerSubstitutions.applies(toPath: path) ? ServerSubstitutions.apply(to: text) : text
+    return ServerSubstitutions.served(text, at: url)
   }
 }

@@ -9,15 +9,15 @@ extension TestharnessPage {
   public var servedHeaders: [HeaderEntry] {
     let file = root.appending(path: path)
     let directory = file.deletingLastPathComponent().appending(path: "__dir__")
-    return Self.headers(beside: directory) + Self.headers(beside: file)
+    return headers(beside: directory) + headers(beside: file)
   }
 
-  private static func headers(beside file: URL) -> [HeaderEntry] {
+  private func headers(beside file: URL) -> [HeaderEntry] {
     let substituted = URL(filePath: file.path(percentEncoded: false) + ".sub.headers")
     let plain = URL(filePath: file.path(percentEncoded: false) + ".headers")
     let text: String
     if let read = try? String(contentsOf: substituted, encoding: .utf8) {
-      text = ServerSubstitutions.apply(to: read)
+      text = ServerSubstitutions.headers(read, at: url)
     } else if let read = try? String(contentsOf: plain, encoding: .utf8) {
       text = read
     } else {

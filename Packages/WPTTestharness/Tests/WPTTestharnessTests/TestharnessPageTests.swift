@@ -148,6 +148,14 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(results.subtests.count == 5)
   }
 
+  @Test func aSubstitutedFileReadsItsOwnRequest() throws {
+    let results = try run("request-substitutions.sub.html")
+
+    #expect(results.harnessStatus == .completed)
+    #expect(results.caseResults.allSatisfy { $0.outcome == .pass }, "\(results.caseResults)")
+    #expect(results.subtests.count == 3)
+  }
+
   @Test func theWebIDLParserIsTheScriptTheServerRewritesItsPathTo() throws {
     let results = try run("webidl-parser.any.js")
 

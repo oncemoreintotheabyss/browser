@@ -17,6 +17,8 @@ An iframe's or popup's document is parsed the same way, by its URL's extension (
 A fetched document's `Content-Type` is not read yet, so a `.py` handler's XML answer is parsed as HTML (#2930).
 
 wptserve's `sub` pipe applies, as the server would, to a page or script whose file name has `.sub.` in it and to a script asked for with `pipe=sub` (`ServerSubstitutions`, issue 1482): `{{host}}`, `{{domains[…]}}`, `{{hosts[…][…]}}`, and `{{ports[…][…]}}`, with the server's usual hosts and ports, and `{{uuid()}}`, a new UUID each time (#2389); other templates stay as they are.
+A file also reads its own request (`ServerRequest`, #3876): `{{GET[…]}}` its query's parameters, empty for one that is not there, and `{{location[…]}}` the parts of its URL; and `{{$name:…}}` keeps a value that `{{$name}}` gives for the rest of the file.
+In a markup file, and with a bare `pipe=sub`, each value is escaped as HTML.
 Its path rewrites apply too: `/resources/WebIDLParser.js`, which every `idlharness` file loads, is read from `/resources/webidl2/lib/webidl2.js` (`PageScriptFiles.rewrites`, issue 1958).
 
 Timers run on a virtual clock (`VirtualTimers`), and the page's `Date.now()`, `new Date()`, and `performance.now()` move with it (`PageClock`); the real time the run waits for the network does not count (`PageClockOffset`), including the moment it yields for an answer after a timer fires.

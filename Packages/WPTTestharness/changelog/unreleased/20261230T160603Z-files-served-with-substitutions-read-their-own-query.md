@@ -1,0 +1,1 @@
+- Files served with substitutions read their own query and URL with `{{GET[…]}}` and `{{location[…]}}`, and set variables.

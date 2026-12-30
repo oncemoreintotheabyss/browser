@@ -7,6 +7,7 @@ import ScriptEngineInterface
 final class PageCookies: CookieStoreAccess {
   private let cookies: any CookieStoreAccess
   private var pending = 0
+  private var isObserved = false
   private var answers: [@MainActor () -> Void] = []
   private var waiting: CheckedContinuation<Void, Never>?
 
@@ -51,6 +52,7 @@ final class PageCookies: CookieStoreAccess {
   }
 
   func observeChanges(_ handler: @escaping @MainActor (ScriptCookieChanges) -> Void) {
+    isObserved = true
     cookies.observeChanges { [weak self] changes in
       self?.deliverLater { handler(changes) }
     }
@@ -68,6 +70,17 @@ final class PageCookies: CookieStoreAccess {
     }
     guard !answers.isEmpty else { return }
     answers.removeFirst()()
+  }
+
+  /// Lets a change made without a call, such as by `document.cookie`, be reported, without
+  /// running its task; says whether one was. The run asks before it moves the page's clock,
+  /// which would otherwise pass a change that has happened but not been reported yet.
+  func yieldToChanges() async -> Bool {
+    guard isObserved else { return false }
+    let start = now
+    await Task.yield()
+    onWaited?(now - start)
+    return isBusy
   }
 
   /// `completion`, counted as pending until it is called and then held for its task.

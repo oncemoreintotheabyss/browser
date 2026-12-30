@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<title>A file reads its own request</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script src='support/request.sub.js?logs=["Pass","a=b"]&amp;word=one+two%21&amp;word=three'></script>
+<script>
+  test(() => {
+    assert_array_equals(LOGS, ["Pass", "a=b"]);
+    assert_equals(WORD, "one two!");
+    assert_equals(MISSING, "");
+  }, "GET is the query's parameters, the first of each name");
+
+  test(() => {
+    assert_equals(SCRIPT_PATH, "/support/request.sub.js");
+    assert_equals("{{location[server]}}{{location[path]}}", document.URL);
+    assert_equals("{{location[scheme]}}://{{location[host]}}", "http://web-platform.test:8000");
+    assert_equals("{{location[hostname]}}:{{location[port]}}", "{{location[host]}}");
+    assert_equals("{{location[query]}}", "?");
+  }, "location is the URL of the file itself");
+
+  test(() => {
+    assert_equals("{{$id:uuid()}}".length, 36);
+    assert_equals("{{$id}}", "{{$id}}");
+    assert_equals("{{$id}}".length, 36);
+    // Split, so that the substitution of this file leaves it alone.
+    assert_equals("{{$unset}}", "{" + "{$unset}}");
+  }, "a variable keeps its value for the rest of the file");
+</script>

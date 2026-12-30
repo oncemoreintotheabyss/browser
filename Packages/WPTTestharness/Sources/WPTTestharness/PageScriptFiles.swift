@@ -29,8 +29,7 @@ struct PageScriptFiles {
       } else if path == Self.testDriverVendorPath, drivesTestDriver {
         sources[source] = ScriptSource(text: try Self.resource("testdriver-vendor"), url: url)
       } else if let text = try? String(contentsOf: file(at: path), encoding: .utf8) {
-        let isSubstituted = ServerSubstitutions.applies(toPath: path, source: source)
-        let served = isSubstituted ? ServerSubstitutions.apply(to: text) : text
+        let served = ServerSubstitutions.served(text, at: url + Self.query(of: source))
         sources[source] = ScriptSource(text: served, url: url)
       }
     }
@@ -44,6 +43,17 @@ struct PageScriptFiles {
       resolved.absoluteURL.host() == base.host()
     else { return nil }
     return resolved.absoluteURL.path(percentEncoded: false)
+  }
+
+  /// The query of `source` as a browser sends it, its `?` included: what a URL's query may
+  /// not hold is percent-encoded, and what is encoded already stays as it is. (Foundation's
+  /// `URL` encodes such a query twice.)
+  private static func query(of source: String) -> String {
+    let withoutFragment = source.prefix { $0 != "#" }
+    guard let mark = withoutFragment.firstIndex(of: "?") else { return "" }
+    let allowed = CharacterSet.urlQueryAllowed.union(CharacterSet(charactersIn: "%"))
+    let query = String(withoutFragment[mark...])
+    return query.addingPercentEncoding(withAllowedCharacters: allowed) ?? query
   }
 
   /// The paths wptserve serves another file for (`rewrites` in `tools/serve/serve.py`).

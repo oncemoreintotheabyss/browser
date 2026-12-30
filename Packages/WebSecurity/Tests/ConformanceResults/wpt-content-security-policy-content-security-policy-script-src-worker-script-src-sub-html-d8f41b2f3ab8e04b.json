@@ -1,7 +1,7 @@
 {
   "area" : "Networking",
   "errata" : 0,
-  "errors" : 1,
+  "errors" : 0,
   "expectedFailures" : 1,
   "name" : "wpt content-security-policy",
   "package" : "WebSecurity",

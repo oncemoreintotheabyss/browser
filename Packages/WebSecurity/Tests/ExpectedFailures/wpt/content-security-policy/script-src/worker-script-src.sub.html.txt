@@ -1,1 +1,1 @@
-(harness)
+Expecting logs: ["PASS"]

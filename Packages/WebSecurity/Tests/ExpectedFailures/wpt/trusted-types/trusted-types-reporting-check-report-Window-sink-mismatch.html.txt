@@ -1,4 +1,2 @@
 (harness)
 Passing a plain string to eval throws.
-Test report cookies.
-{{GET[testName]}}

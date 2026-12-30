@@ -69,7 +69,7 @@ public struct TestharnessPage: Sendable {
   func html() throws -> String {
     let text = try String(contentsOf: root.appending(path: path), encoding: .utf8)
     guard ScriptTestPage.isScriptTest(path) else {
-      return ServerSubstitutions.applies(toPath: path) ? ServerSubstitutions.apply(to: text) : text
+      return ServerSubstitutions.served(text, at: url)
     }
     return ScriptTestPage(path: path, source: text).html
   }

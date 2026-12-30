@@ -2,7 +2,7 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 1,
-  "expectedFailures" : 1,
+  "expectedFailures" : 2,
   "name" : "wpt content-security-policy",
   "package" : "WebSecurity",
   "passing" : 0,
@@ -14,6 +14,6 @@
   "skipped" : 0,
   "spec" : "CSP3",
   "suite" : "wpt",
-  "total" : 1,
-  "upstreamTotal" : 1
+  "total" : 2,
+  "upstreamTotal" : 2
 }

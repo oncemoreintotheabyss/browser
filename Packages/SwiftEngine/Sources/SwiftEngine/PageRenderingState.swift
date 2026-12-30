@@ -21,6 +21,10 @@ struct PageRenderingState {
   /// `scrollShownDocument(restoring:)`), or nil when nothing is owed.
   var deferredScrollRestores: Bool?
 
+  /// Where the shown document was first scrolled, when it was not to a
+  /// restored position (see `scrollToStartAgain()`).
+  var startingScrollPosition: Double?
+
   /// Counts what has been shown, so the content view redraws only when this
   /// changes.
   var shownCount = 0

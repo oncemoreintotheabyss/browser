@@ -36,6 +36,10 @@ struct RenderedPage: Sendable {
   /// Raster.
   let images: [ImageIdentifier: CGImage]
 
+  /// Where the page opens scrolled when nothing else says, or nil for the top. Found when the
+  /// page is made, off the main actor.
+  let initialScrollPosition: Double?
+
   private let hitTester: HitTester
   private let linkResolver: LinkResolver
   private let indicatedPartFinder: IndicatedPartFinder
@@ -87,6 +91,8 @@ struct RenderedPage: Sendable {
     )
     fragmentTree = TimingLog.measure("Layout") { layout.fragmentTree(for: styled.tree) }
     hitTester = HitTester(fragmentTree: fragmentTree)
+    initialScrollPosition =
+      InitialScrollTarget(fragmentTree: fragmentTree, styledTree: styled.tree).scrollPosition
     contentSize = Size(
       width: viewport.width,
       height: max(viewport.height, hitTester.contentHeight)

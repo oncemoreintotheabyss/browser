@@ -37,6 +37,7 @@ extension SwiftPage {
   private func showKeepingTheReadersPlace(_ page: RenderedPage, for target: Viewport) {
     let anchor = rendered?.scrollAnchor(at: scrollPosition, viewportWidth: target.size.width)
     show(page, for: target)
+    if scrollToStartAgain() { return }
     if let anchor, let position = page.scrollPosition(keeping: anchor),
       position != scrollPosition
     {

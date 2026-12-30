@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Starts at its initial target</title>
+<style>
+html { scroll-padding-top: 10%; }
+body { margin: 0; overflow: auto; }
+div { height: 1000px; }
+p { margin: 0; height: 20px; }
+.target { scroll-initial-target: nearest; }
+</style>
+</head>
+<body>
+<p class="target" style="display: none">Has no box</p>
+<p class="target" style="position: fixed; top: 0">Does not scroll</p>
+<section style="overflow: hidden; height: 100px">
+<div></div>
+<p class="target">The initial target of the box it is in, not of the page</p>
+</section>
+<div></div>
+<p class="target" id="first" style="scroll-margin-top: 15px">The page's initial target, at 1100</p>
+<div></div>
+<p class="target" id="second">Comes after it, at 2120</p>
+<div></div>
+</body>
+</html>

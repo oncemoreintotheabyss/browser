@@ -1,0 +1,1 @@
+- Added a `DocumentCookies` product: `StoredDocumentCookies` is `document.cookie` over a `SynchronousCookieStore` (#3967).

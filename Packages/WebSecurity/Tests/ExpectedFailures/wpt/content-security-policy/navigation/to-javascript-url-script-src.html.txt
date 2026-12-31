@@ -1,0 +1,5 @@
+(harness)
+<iframe src='...'> with 'unsafe-inline' navigated to 'javascript:' blocked in this document
+<iframe src='...'> without 'unsafe-inline' navigated to 'javascript:' blocked in this document.
+<iframe src='javascript:'> blocked without 'unsafe-inline'.
+<iframe> navigated to 'javascript:' blocked without 'unsafe-inline'.

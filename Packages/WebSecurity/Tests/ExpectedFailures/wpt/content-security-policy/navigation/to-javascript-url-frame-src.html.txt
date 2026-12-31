@@ -1,0 +1,2 @@
+(harness)
+<iframe src='javascript:...'> not blocked by 'frame-src'

@@ -1,0 +1,3 @@
+(harness)
+First image should be blocked
+Second image should be blocked

@@ -1,0 +1,2 @@
+(harness)
+Executing Javascript URL keeps enforcing previous CSPs of the document.

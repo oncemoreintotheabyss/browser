@@ -1,0 +1,3 @@
+(harness)
+Worker shouldn't be sandboxed by inheriting <meta>
+Worker shouldn't be sandboxed when created <iframe> inheriting parent's CSP with sandbox <meta>

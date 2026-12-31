@@ -1,0 +1,1 @@
+An iframe enforces the inherited CSP image source path

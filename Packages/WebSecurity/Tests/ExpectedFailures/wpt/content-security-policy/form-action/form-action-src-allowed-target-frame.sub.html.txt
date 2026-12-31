@@ -1,0 +1,2 @@
+(harness)
+form submission targetting a frame allowed

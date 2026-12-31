@@ -18,6 +18,7 @@ import Testing
         "go()",
         "TypeError go()",
         "TypeError go()",
+        "TypeError go()",
         "TypeError TypeError TypeError TypeError",
         "b.js 2",
         "TypeError TypeError",

@@ -1,0 +1,1 @@
+- A test page's `<meta>` policies stay in force once their elements are removed, as Content Security Policy has it.

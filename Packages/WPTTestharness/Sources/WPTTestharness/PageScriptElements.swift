@@ -38,8 +38,9 @@ final class PageScriptElements: ScriptElementLoading {
       if ScriptType(of: element, in: dom) == .module, dom.hasAttribute("src", of: element) {
         runAsTask { preparation.fireError() }
       }
-    case .inline(let text):
-      guard
+    case .inline(let childText):
+      let text = preparation.sourceText ?? childText
+      guard !text.isEmpty,
         policy.allowsInline(
           element, text: text, isParserInserted: false, in: dom, reportingTo: host)
       else { return }

@@ -21,5 +21,15 @@ import Testing
     #expect(preparation.sourceURL == "https://example.org/a.js")
     #expect(ran == ["1 + 1"])
     #expect(events == [true, false])
+    #expect(preparation.sourceText == nil)
+  }
+
+  @Test func aPreparationCarriesTheTextToRunWhenItIsNotTheElementsOwn() {
+    var tree = DocumentTree()
+    let preparation = ScriptElementPreparation(
+      element: tree.parseDocument("<script>1</script>"), sourceURL: nil, sourceText: "2",
+      run: { _ in }, finish: { _ in })
+
+    #expect(preparation.sourceText == "2")
   }
 }

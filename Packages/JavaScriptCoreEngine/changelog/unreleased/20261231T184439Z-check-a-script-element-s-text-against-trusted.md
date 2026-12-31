@@ -1,0 +1,1 @@
+- Check a `script` element's text against Trusted Types before it runs: text set with plain DOM calls runs only as the default policy gives it.

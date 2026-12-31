@@ -1,0 +1,1 @@
+- Recorded the trusted-types script text subtests that pass now that a script's text is checked before it runs.

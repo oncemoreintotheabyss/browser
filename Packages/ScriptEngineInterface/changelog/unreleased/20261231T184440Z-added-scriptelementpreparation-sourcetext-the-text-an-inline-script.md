@@ -1,0 +1,1 @@
+- Added `ScriptElementPreparation.sourceText`, the text an inline script runs when the default Trusted Types policy changed it.

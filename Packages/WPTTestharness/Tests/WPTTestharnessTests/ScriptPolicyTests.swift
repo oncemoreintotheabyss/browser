@@ -80,6 +80,20 @@ final class MarkerScriptPolicy: ScriptPolicyChecking {
       "\(results.caseResults)")
   }
 
+  @Test func aScriptRunsTheTextTheDefaultTrustedTypesPolicyGives() throws {
+    let page = TestharnessPage(
+      path: "trusted-script-text.html", root: Self.package.appending(path: "Tests/Fixtures/wpt"),
+      resources: Self.package.appending(path: "Suites/wpt/resources"))
+    let results = try page.run(
+      engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      urls: FoundationURLs(), trustedTypes: EveryScriptTrusted(),
+      scriptPolicy: MarkerScriptPolicy())
+
+    #expect(
+      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 3),
+      "\(results.caseResults)")
+  }
+
   @Test func aBlockedScriptIsNotFetched() async throws {
     let fetcher = FixtureFileFetcher(root: Self.package.appending(path: "Tests/Fixtures/wpt"))
     let results = try await page.run(

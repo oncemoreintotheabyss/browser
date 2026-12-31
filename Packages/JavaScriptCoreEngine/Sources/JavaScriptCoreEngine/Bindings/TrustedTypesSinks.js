@@ -41,19 +41,19 @@
     }
   }
 
-  // Wraps the setter of `name` on `prototype`, when it has one, so that it checks its value
-  // when `applies(object)`.
+  // Wraps the setter of `name` on `prototype`, when it has one, so that it checks its value,
+  // and hands `noteVerified` the object and the checked value before setting it.
   function wrapSetter(prototype, name, expectedType, sink, options = {}) {
     const descriptor = Object.getOwnPropertyDescriptor(prototype, name);
     if (descriptor === undefined || descriptor.set === undefined) return;
     const original = descriptor.set;
-    const applies = options.applies ?? (() => true);
     Object.defineProperty(prototype, name, {
       ...descriptor,
       set: {
         [name](value) {
-          if (checked || !applies(this)) return Reflect.apply(original, this, [value]);
+          if (checked) return Reflect.apply(original, this, [value]);
           const verified = compliantString(expectedType, value, sink, options.stringify);
+          options.noteVerified?.(this, verified);
           return alreadyChecked(() => Reflect.apply(original, this, [verified]));
         },
       }[name],
@@ -147,9 +147,8 @@
     });
   }
 
-  const { Element, Node, Attr, DOMParser, HTMLIFrameElement, HTMLScriptElement } = bindings.interfaces;
+  const { Element, Attr, DOMParser, HTMLIFrameElement, HTMLScriptElement } = bindings.interfaces;
   const nullIsEmpty = (value) => (value === null ? "" : String(value));
-  const isHTMLScript = (object) => object instanceof HTMLScriptElement;
 
   wrapMethod(DOMParser.prototype, "parseFromString", 0, "TrustedHTML", "DOMParser parseFromString");
 
@@ -259,13 +258,29 @@
   wrapSetter(HTMLScriptElement.prototype, "src", "TrustedScriptURL", "HTMLScriptElement src", {
     stringify: bindings.usvString,
   });
-  wrapSetter(HTMLScriptElement.prototype, "text", "TrustedScript", "HTMLScriptElement text");
-  wrapSetter(Node.prototype, "textContent", "TrustedScript", "HTMLScriptElement textContent", {
-    applies: isHTMLScript, stringify: nullIsEmpty,
-  });
-  wrapSetter(bindings.interfaces.HTMLElement.prototype, "innerText", "TrustedScript", "HTMLScriptElement innerText", {
-    applies: isHTMLScript, stringify: nullIsEmpty,
-  });
+
+  // A script's own text setters also set its script text, the only text it runs unchecked.
+  // Node's and HTMLElement's setters are no sinks, so text they set is checked when the
+  // element is prepared.
+  // https://w3c.github.io/trusted-types/dist/spec/#htmlscriptelement-script-text
+  const noteVerified = (script, text) => native.setScriptText(bindings.handle(script), text);
+  wrapSetter(HTMLScriptElement.prototype, "text", "TrustedScript", "HTMLScriptElement text", { noteVerified });
+  for (const name of ["innerText", "textContent"]) {
+    wrapSetter(HTMLScriptElement.prototype, name, "TrustedScript", `HTMLScriptElement ${name}`, {
+      stringify: nullIsEmpty, noteVerified,
+    });
+  }
+
+  // "Prepare the script text" for a script whose text no sink gave: the text it may run, or
+  // null when the page's policy blocks it or the default policy throws.
+  // https://w3c.github.io/trusted-types/dist/spec/#prepare-the-script-text
+  bindings.compliantScriptText = function (text) {
+    try {
+      return compliantString("TrustedScript", text, "HTMLScriptElement text");
+    } catch {
+      return null;
+    }
+  };
 
   // The attribute's trusted type and the sink it is, or null when it is no sink.
   // https://w3c.github.io/trusted-types/dist/spec/#abstract-opdef-get-trusted-type-data-for-attribute

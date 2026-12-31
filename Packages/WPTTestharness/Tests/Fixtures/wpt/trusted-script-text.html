@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<title>The text the default Trusted Types policy gives a script</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+const texts = {
+  "plain": "window.ran = 'the policy’s text';",
+  "blocked": "/* block */ window.ran = 'blocked';",
+  "/* block */ allowed": "window.ran = 'allowed';",
+  "nothing": "",
+};
+trustedTypes.createPolicy("default", { createScript: (text) => texts[text] });
+
+function insert(text) {
+  window.ran = null;
+  const script = document.createElement("script");
+  script.append(text);
+  document.head.append(script);
+  return window.ran;
+}
+
+test(() => {
+  assert_equals(insert("plain"), "the policy’s text");
+}, "an inserted script runs the default policy's text");
+
+test(() => {
+  assert_equals(insert("blocked"), null);
+  assert_equals(insert("/* block */ allowed"), "allowed");
+}, "Content Security Policy checks the default policy's text");
+
+test(() => {
+  assert_equals(insert("nothing"), null);
+}, "a script the default policy leaves empty does not run");
+</script>

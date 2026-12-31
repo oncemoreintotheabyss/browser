@@ -1,0 +1,1 @@
+- Images, media elements, and stylesheet links load `blob:` URLs, as pages that show a picked file or an image a script made do.

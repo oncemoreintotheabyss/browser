@@ -15,4 +15,14 @@ import Testing
       ]
     )
   }
+
+  @Test func aDetachedBufferGivesNoBytesAndASelectIsASequenceOfItsOptions() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("blob-parts.js")
+
+    #expect(
+      page.messages == [
+        "0,0,5 2", "[object HTMLOptionElement][object HTMLOptionElement],[object Attr]",
+      ])
+  }
 }

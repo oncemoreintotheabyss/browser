@@ -1,0 +1,11 @@
+const buffer = new Uint8Array([65, 66, 67, 68]).buffer;
+const view = new Uint8Array(buffer, 1, 2);
+structuredClone(null, { transfer: [buffer] });
+const detached = [new Blob([buffer]), new Blob([view]), new Blob([view, "hello"])];
+const select = document.createElement("select");
+select.append(document.createElement("option"), document.createElement("option"));
+const element = document.createElement("div");
+element.setAttribute("foo", "bar");
+const collections = [new Blob(select), new Blob(element.attributes)];
+console.log(detached.map((blob) => blob.size).join(), [...select].length);
+Promise.all(collections.map((blob) => blob.text())).then((texts) => console.log(texts.join()));

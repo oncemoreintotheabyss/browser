@@ -45,6 +45,7 @@
 
     item(index) { return bindings.wrap(bindings.optionsOf(node(this))[Number(index) >>> 0] ?? null); }
     namedItem(name) { return this.options.namedItem(name); }
+    [Symbol.iterator]() { return bindings.optionsOf(node(this)).map(bindings.wrap).values(); }
     add(element, before = null) { bindings.addOption(node(this), element, before); }
 
     // With no argument, ChildNode's remove(); with one, the options collection's.

@@ -1,7 +1,8 @@
 // XMLHttpRequest, its request sent through the page's fetcher as fetch() sends one, its body
 // read a piece at a time as it arrives. Header rules, URL parsing, MIME types, and text
-// decoding are the page's. Defined only when the page gives a fetcher, header rules, and a URL parser. A synchronous
-// request waits for the page's fetcher to answer before send() returns.
+// decoding are the page's. Defined only when the page gives a fetcher, header rules, and a
+// URL parser. A synchronous request waits for the page's fetcher to answer before send()
+// returns.
 // https://xhr.spec.whatwg.org/
 (function (native, bindings) {
   "use strict";

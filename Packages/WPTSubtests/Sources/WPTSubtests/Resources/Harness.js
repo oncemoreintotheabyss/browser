@@ -138,11 +138,28 @@
     }
   }
 
+  // Puts the timer after every one that runs before it or with it, so `timers` stays in order. A
+  // file may leave thousands waiting, too many to sort again for each that runs.
   function setTimeout(handler, delay = 0, ...args) {
     if (typeof handler === "function") {
-      timers.push({ handler, args, delay: Number(delay) || 0, order: timers.length });
+      const timer = { handler, args, delay: Number(delay) || 0, order: timers.length };
+      let start = 0;
+      let end = timers.length;
+      while (start < end) {
+        const middle = (start + end) >> 1;
+        if (runsBefore(timer, timers[middle])) {
+          end = middle;
+        } else {
+          start = middle + 1;
+        }
+      }
+      timers.splice(start, 0, timer);
     }
     return timers.length;
+  }
+
+  function runsBefore(first, second) {
+    return (first.delay - second.delay || first.order - second.order) < 0;
   }
 
   global.__wptTimers = { setTimeout, addEventListener };
@@ -179,7 +196,6 @@
       if (timers.length === 0) {
         return false;
       }
-      timers.sort((first, second) => first.delay - second.delay || first.order - second.order);
       const timer = timers.shift();
       attempt(timer.handler, ...timer.args);
       return true;

@@ -1,0 +1,1 @@
+- Counting a file that sets thousands of timers no longer sorts them again for each one that runs.

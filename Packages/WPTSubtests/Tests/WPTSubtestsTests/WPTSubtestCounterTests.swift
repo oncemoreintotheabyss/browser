@@ -89,6 +89,22 @@ import WPTSubtests
     #expect(count.reasons.contains("did not find common/subset-tests.js"))
   }
 
+  @Test func timersRunByDelayThenInTheOrderTheyWereSet() throws {
+    let count = try count("timers/order.window.js")
+    #expect(
+      count.names == [
+        "before every other", "no delay, set first", "sets two more",
+        "set by a timer, sooner than what waits", "soon, set first", "soon, set second", "late",
+        "set by a timer, last", "never due",
+      ])
+    #expect(count.isExact)
+  }
+
+  @Test func aFileThatSetsThousandsOfTimersIsCounted() throws {
+    let count = try count("timers/many.window.js")
+    #expect(count.names == ["after thousands of timers"])
+  }
+
   @Test func aLoopOverTheStandInsEndsInALowerBound() throws {
     let count = try count("loops/stand-in-loop.window.js")
     #expect(count.names.contains("before the loop"))

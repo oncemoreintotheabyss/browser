@@ -56,6 +56,10 @@ final class DOMBindings {
   /// for scripts to prepare.
   var mayHaveInsertedScripts = false
 
+  /// The script text of each `script` element a script has met, kept when the page checks
+  /// Trusted Types.
+  var scriptTexts: [NodeID: String] = [:]
+
   /// The `script` element whose script is running, which `document.currentScript` names.
   var currentScript: NodeID?
 
@@ -101,6 +105,7 @@ final class DOMBindings {
     installQueryFunctions()
     installMutationFunctions()
     installScriptFunctions()
+    installScriptTextFunctions()
     installFrameFunctions()
     installAuxiliaryWindowFunctions()
     installImageFunctions()

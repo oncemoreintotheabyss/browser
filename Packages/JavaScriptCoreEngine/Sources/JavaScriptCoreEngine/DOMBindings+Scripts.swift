@@ -66,13 +66,20 @@ extension DOMBindings {
     else { return }
     for element in scriptElements(in: document) where !startedScripts.contains(element) {
       startedScripts.insert(element)
-      scripts.prepareScript(preparation(for: element), in: host)
+      switch preparedScriptText(of: element) {
+      case .blocked: continue
+      case .childText: scripts.prepareScript(preparation(for: element), in: host)
+      case .replaced(let text):
+        scripts.prepareScript(preparation(for: element, sourceText: text), in: host)
+      }
     }
   }
 
-  private func preparation(for element: NodeID) -> ScriptElementPreparation {
+  private func preparation(for element: NodeID, sourceText: String? = nil)
+    -> ScriptElementPreparation
+  {
     ScriptElementPreparation(
-      element: element, sourceURL: scriptSourceURL(of: element),
+      element: element, sourceURL: scriptSourceURL(of: element), sourceText: sourceText,
       run: { [weak self] script in
         var script = script
         script.element = element

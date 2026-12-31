@@ -9,4 +9,9 @@ final class ManualScripts: ScriptElementLoading {
   func prepareScript(_ preparation: ScriptElementPreparation, in host: DocumentHost) {
     preparations.append(preparation)
   }
+
+  /// The text content of each element prepared, in order.
+  func childTexts(in host: DocumentHost) -> [String?] {
+    preparations.map { host.tree.dom.textContent(of: $0.element) }
+  }
 }

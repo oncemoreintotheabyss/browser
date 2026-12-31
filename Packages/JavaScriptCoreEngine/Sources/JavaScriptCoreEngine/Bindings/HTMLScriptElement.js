@@ -66,6 +66,14 @@
     }
     set text(value) { this.textContent = String(value); }
 
+    // The inherited members, which are the element's own so that only they are Trusted Types
+    // sinks.
+    // https://html.spec.whatwg.org/multipage/scripting.html#the-script-element
+    get textContent() { return super.textContent; }
+    set textContent(value) { super.textContent = value; }
+    get innerText() { return super.innerText; }
+    set innerText(value) { super.innerText = value; }
+
     get crossOrigin() { return corsSetting(this.getAttribute("crossorigin")); }
     set crossOrigin(value) {
       if (value === null) this.removeAttribute("crossorigin");

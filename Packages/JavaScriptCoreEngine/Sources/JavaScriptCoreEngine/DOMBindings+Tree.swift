@@ -93,7 +93,7 @@ extension DOMBindings {
     case .text: return "Text"
     case .element:
       switch dom.namespaceURI(of: node) {
-      case .htmlNamespace?: return htmlInterfaceName(of: dom.localName(of: node))
+      case .htmlNamespace?: return htmlInterfaceName(of: node)
       case .mathMLNamespace?: return "MathMLElement"
       case .svgNamespace?: return "SVGElement"
       default: return "Element"
@@ -101,13 +101,16 @@ extension DOMBindings {
     }
   }
 
-  /// The interface of an HTML element with this local name, noting the elements whose
-  /// presence the bindings act on.
-  private func htmlInterfaceName(of localName: String?) -> String {
+  /// The interface of an HTML element, noting the elements whose presence the bindings act
+  /// on.
+  private func htmlInterfaceName(of element: NodeID) -> String {
+    let localName = host.tree.dom.localName(of: element)
     switch localName {
     case "iframe": childWindows.mayHaveFrames = true
     case "link": noteLinkElement()
-    case "script": noteScriptElement()
+    case "script":
+      noteScriptElement()
+      noteScriptText(of: element)
     default: break
     }
     return localName.flatMap { HTMLInterfaceNames.byLocalName[$0] } ?? "HTMLElement"

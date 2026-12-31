@@ -78,4 +78,55 @@ import Testing
 
     #expect(page.messages == ["<b>plain</b> none", "go() 0"])
   }
+
+  @Test func aScriptWhoseTextNoTrustedSinkGaveDoesNotRun() throws {
+    let scripts = ManualScripts()
+    let page = DocumentPage(
+      "bindings.html", scripts: scripts, trustedTypes: RequiredTrustedTypes())
+
+    try page.run("trusted-script-text.js")
+
+    #expect(
+      page.messages == [
+        "HTMLScriptElement text|untrusted",
+        "HTMLScriptElement text|node setter",
+        "HTMLScriptElement text|trusted + more",
+        "none",
+      ])
+    #expect(scripts.childTexts(in: page.host) == ["trusted", "split"])
+    #expect(scripts.preparations.map(\.sourceText) == [nil, nil])
+  }
+
+  @Test func theDefaultPolicyGivesTheTextAScriptRuns() throws {
+    let scripts = ManualScripts()
+    let page = DocumentPage(
+      "bindings.html", scripts: scripts, trustedTypes: RequiredTrustedTypes())
+
+    try page.run("trusted-script-text-default-policy.js")
+
+    #expect(page.messages == ["plain TrustedScript HTMLScriptElement text", "plain"])
+    #expect(scripts.childTexts(in: page.host) == ["plain"])
+    #expect(scripts.preparations.map(\.sourceText) == ["trusted plain"])
+  }
+
+  @Test func aReportOnlyPolicyLetsAnUntrustedScriptRun() throws {
+    let scripts = ManualScripts()
+    let page = DocumentPage(
+      "bindings.html", scripts: scripts, trustedTypes: RequiredTrustedTypes(isReportOnly: true))
+
+    try page.run("trusted-script-text-default-policy.js")
+
+    #expect(scripts.preparations.map(\.sourceText) == ["trusted plain"])
+  }
+
+  @Test func theScriptsAFragmentParserLeavesToRunAreTrusted() throws {
+    let scripts = ManualScripts()
+    let page = DocumentPage(
+      "bindings.html", scripts: scripts, trustedTypes: RequiredTrustedTypes())
+
+    try page.run("trusted-script-text-fragment.js")
+
+    #expect(page.messages == ["HTMLScriptElement text|1 + 2"])
+    #expect(scripts.childTexts(in: page.host) == ["0"])
+  }
 }

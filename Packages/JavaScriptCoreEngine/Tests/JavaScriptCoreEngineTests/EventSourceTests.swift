@@ -18,6 +18,18 @@ import Testing
     )
   }
 
+  /// Its `Last-Event-ID` header is the user agent's, not the author's, so it needs no CORS
+  /// preflight.
+  @Test func aSourceSendsARequestThatIsNotUnsafe() throws {
+    let fetcher = ManualFetcher()
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
+      url: "https://example.org/dir/page.html")
+    try page.run("event-source-unsafe.js")
+
+    #expect(fetcher.requests.map(\.isUnsafeRequest) == [false, true, true])
+  }
+
   @Test func aNetworkErrorFailsACrossOriginSourceAndReconnectsASameOriginOne() throws {
     let fetcher = ManualFetcher()
     let timers = ManualTimers()

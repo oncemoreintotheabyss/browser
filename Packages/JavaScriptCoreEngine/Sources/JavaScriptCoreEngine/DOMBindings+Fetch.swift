@@ -18,7 +18,8 @@ extension DOMBindings {
     installStreamedFetchFunctions()
     // `fetchSynchronously(fields, headers, body)`: `fields` is the method, URL, mode, credentials,
     // cache, redirect, referrer, referrer policy, integrity, and optionally "true" for the
-    // use-CORS-preflight and use-URL-credentials flags, then for a `blob:` URL that names a
+    // use-CORS-preflight and use-URL-credentials flags and "safe" for an unset
+    // unsafe-request flag, then for a `blob:` URL that names a
     // blob, its type and bytes. Returns the type, status, status text, headers, body, and
     // URL list, or an empty array for a network error, once the page has answered.
     define("fetchSynchronously") { [unowned self] arguments in
@@ -43,9 +44,9 @@ extension DOMBindings {
       method: field(0), url: field(1), headers: headers, body: body, mode: field(2),
       credentials: field(3), cache: field(4), redirect: field(5), referrer: field(6),
       referrerPolicy: field(7), integrity: field(8), usesCORSPreflight: field(9) == "true",
-      usesURLCredentials: field(10) == "true",
-      blobURLEntry: fields.count > 12
-        ? ResourceBlob(bytes: ByteString.bytes(of: fields[12]), type: fields[11]) : nil,
+      isUnsafeRequest: field(11) != "safe", usesURLCredentials: field(10) == "true",
+      blobURLEntry: fields.count > 13
+        ? ResourceBlob(bytes: ByteString.bytes(of: fields[13]), type: fields[12]) : nil,
       origin: host.document.map { host.tree.dom.origin(of: $0) }, client: host.resourceClient)
   }
 

@@ -1,12 +1,11 @@
-// EventSource, over the bindings' fetch(): the event stream read as it arrives, line by
+// EventSource, over the bindings' fetch() without its unsafe-request flag, so that the
+// Last-Event-ID header of a reconnection to another origin needs no CORS preflight: the event stream read as it arrives, line by
 // line, reconnecting when it ends. Tasks are zero-delay timers on the page's timers.
 // https://html.spec.whatwg.org/multipage/server-sent-events.html
 (function (native, bindings) {
   "use strict";
 
-  if (bindings.fetch === undefined) return;
-  // Called without a this, as fetch() rejects any this but the window.
-  const fetch = bindings.fetch;
+  if (bindings.fetchSafely === undefined) return;
 
   const sources = new WeakMap();
   const readyStates = { CONNECTING: 0, OPEN: 1, CLOSED: 2 };
@@ -81,7 +80,7 @@
       headers,
       signal: source.controller.signal,
     });
-    fetch(request).then((response) => {
+    bindings.fetchSafely(request).then((response) => {
       if (source.readyState === readyStates.CLOSED) return;
       if (response.status !== 200 || !isEventStream(response)) {
         fail(object);

@@ -1,0 +1,1 @@
+- Added `ResourceRequest.isUnsafeRequest`, the unsafe-request flag, true unless said otherwise.

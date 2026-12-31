@@ -48,6 +48,13 @@ public struct ResourceRequest: Equatable, Sendable {
   /// https://fetch.spec.whatwg.org/#use-cors-preflight-flag
   public var usesCORSPreflight: Bool
 
+  /// The unsafe-request flag: a method or header that is not CORS-safelisted needs a
+  /// preflight. `fetch()` and `XMLHttpRequest` set it, as an author chose those; an
+  /// `EventSource` does not, so its `Last-Event-ID` header needs none.
+  ///
+  /// https://fetch.spec.whatwg.org/#unsafe-request-flag
+  public var isUnsafeRequest: Bool
+
   /// The use-URL-credentials flag: a 401 is answered with the user name and password in the
   /// URL. `XMLHttpRequest` sets it when its URL includes credentials.
   ///
@@ -92,6 +99,7 @@ public struct ResourceRequest: Equatable, Sendable {
     referrerPolicy: String = "",
     integrity: String = "",
     usesCORSPreflight: Bool = false,
+    isUnsafeRequest: Bool = true,
     usesURLCredentials: Bool = false,
     blobURLEntry: ResourceBlob? = nil,
     origin: DocumentOrigin? = nil,
@@ -110,6 +118,7 @@ public struct ResourceRequest: Equatable, Sendable {
     self.referrerPolicy = referrerPolicy
     self.integrity = integrity
     self.usesCORSPreflight = usesCORSPreflight
+    self.isUnsafeRequest = isUnsafeRequest
     self.usesURLCredentials = usesURLCredentials
     self.blobURLEntry = blobURLEntry
     self.origin = origin

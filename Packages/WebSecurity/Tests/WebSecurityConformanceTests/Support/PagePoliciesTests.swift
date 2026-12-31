@@ -1,11 +1,21 @@
+import DOM
+import DocumentParser
 import Foundation
 import Testing
 import WPTTestharness
 
+@MainActor
 @Suite struct PagePoliciesTests {
   private func policies(_ path: String) -> PagePolicies {
     let page = TestharnessPage(path: path, root: Suite.url("wpt"), origin: TestharnessPage.origin)
     return PagePolicies(servedHeaders: page.servedHeaders)
+  }
+
+  /// The names of the directives the document's policies have.
+  private func directives(
+    of document: NodeID, in tree: DocumentTree, by policies: PagePolicies
+  ) -> [String] {
+    policies.list(of: document, in: tree.dom).policies.flatMap(\.directives).map(\.name)
   }
 
   @Test func hasHeaderPoliciesWhenTheHeadersFileGivesOne() {
@@ -24,5 +34,21 @@ import WPTTestharness
     #expect(
       !policies("content-security-policy/nonce-hiding/nonce-hiding-move-document.html")
         .hasHeaderPolicies)
+  }
+
+  @Test func aPolicyStaysOnceItsMetaElementIsRemoved() throws {
+    let html = try String(
+      contentsOf: Suite.fixture("content-security-policy/meta-policies.html"), encoding: .utf8)
+    var tree = DocumentTree()
+    let document = tree.parseDocument(html)
+    let policies = PagePolicies(servedHeaders: [])
+
+    #expect(directives(of: document, in: tree, by: policies) == ["img-src"])
+
+    let meta = try #require(tree.dom.elements(withTagName: "meta", in: document).first)
+    tree.dom.remove(meta)
+
+    #expect(directives(of: document, in: tree, by: policies) == ["img-src"])
+    #expect(directives(of: document, in: tree, by: PagePolicies(servedHeaders: [])).isEmpty)
   }
 }

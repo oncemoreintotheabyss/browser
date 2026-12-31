@@ -19,9 +19,17 @@ final class PageFetches: ResourceFetching {
   /// The clock the run's waits are timed on, when a test gives one; else the real one.
   private let wallClock: (any PageWallClock)?
 
-  init(fetcher: any ResourceFetching, wallClock: (any PageWallClock)? = nil) {
+  private let popupOrder = AnswerOrder()
+  private let frameOrder: AnswerOrder
+
+  /// `frameLimit` is how long an iframe's answer waits for the earlier iframes', in real time.
+  init(
+    fetcher: any ResourceFetching, wallClock: (any PageWallClock)? = nil,
+    frameLimit: Duration = .seconds(2)
+  ) {
     self.fetcher = fetcher
     self.wallClock = wallClock
+    frameOrder = AnswerOrder(limit: frameLimit)
   }
 
   private var now: ContinuousClock.Instant { wallClock?.now ?? .now }
@@ -41,28 +49,21 @@ final class PageFetches: ResourceFetching {
     }
   }
 
-  /// The fetches `fetchInRequestOrder` sent whose answers are not yet queued, oldest first.
-  private var inRequestOrder: [HeldAnswer] = []
-
-  /// A fetch whose answer is queued only after the answers of every earlier fetch sent this
-  /// way, whichever the network answers first: popup windows' navigations, so a page that
-  /// counts its popups' messages sees them in the order it opened the popups, on every run.
+  /// A navigation, whose answer is queued only after the answers of the earlier ones of its
+  /// kind, whichever the network answers first: popup windows' ("document") in one order, so a
+  /// page that counts its popups' messages sees them in the order it opened the popups, and
+  /// iframes' in another, for at most the frame limit, so a page that numbers its subtests as
+  /// its frames load gives each the same number on every run.
   func fetchInRequestOrder(
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
   ) {
-    let held = HeldAnswer(wait: startWaiting())
-    inRequestOrder.append(held)
+    let wait = startWaiting()
+    let order = request.destination == "document" ? popupOrder : frameOrder
+    let place = order.next()
     fetcher.fetch(request) { [weak self] response in
-      held.deliver = { completion(response) }
-      self?.queueAnswersInRequestOrder()
-    }
-  }
-
-  /// Queues the held answers from the oldest up to the first that has not come.
-  private func queueAnswersInRequestOrder() {
-    while let held = inRequestOrder.first, let deliver = held.deliver {
-      inRequestOrder.removeFirst()
-      answered(held.wait, owner: nil, deliver: deliver)
+      order.answer(place) {
+        self?.answered(wait, owner: nil) { completion(response) }
+      }
     }
   }
 

@@ -25,15 +25,18 @@ private struct NoComputedStyle: ComputedStyleReading {
 /// Popup windows' documents load in the order the page opened them, whichever answer the
 /// network gives first, so a page that counts its popups' messages, as wpt's
 /// `fetch/metadata/window-open.https.sub.html` does, sees the same order on every run (#2905).
+/// So do iframes', for a page that numbers its subtests as its frames load, as wpt's
+/// `xhr/send-content-type-string.htm` does (#3957).
 @MainActor
 @Suite struct PopupOrderTests {
   private static let package = URL(filePath: #filePath)
     .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
 
-  @Test func popupsLoadInTheOrderTheyWereOpened() async throws {
+  @Test(arguments: ["popup-order.any.js", "frame-order.any.js"])
+  func documentsLoadInTheOrderTheyWereRequested(path: String) async throws {
     let root = Self.package.appending(path: "Tests/Fixtures/wpt")
     let page = TestharnessPage(
-      path: "popup-order.any.js", root: root,
+      path: path, root: root,
       resources: Self.package.appending(path: "Suites/wpt/resources"))
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),

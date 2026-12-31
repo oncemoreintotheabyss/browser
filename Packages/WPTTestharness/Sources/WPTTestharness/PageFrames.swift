@@ -77,11 +77,13 @@ final class PageFrames: FrameLoading {
       url: url, mode: "navigate", credentials: "include",
       referrerPolicy: navigation.referrerPolicy, destination: navigation.destination,
       client: navigation.client)
-    // An auxiliary window's document loads in the order the windows were opened, so a page
-    // that counts its popups' messages sees the same order on every run.
+    // Auxiliary windows' documents load in the order the windows were opened, and iframes' in
+    // the order they were requested, so a page whose result depends on the order gives the
+    // same one on every run.
     let fetch =
       navigation.destination == "document"
-      ? fetches.fetchInRequestOrder : policedFetches?.fetch ?? fetches.fetch
+      ? fetches.fetchInRequestOrder
+      : policedFetches?.fetchInRequestOrder ?? fetches.fetchInRequestOrder
     fetch(request) { [weak self] response in
       let html = response.map { String(decoding: $0.body, as: UTF8.self) } ?? ""
       let location = response?.url ?? url

@@ -1,0 +1,5 @@
+(harness)
+`document.write` into `window.open()` inherits policy.
+window.open('blob:...') inherits policy.
+window.open('javascript:...') inherits policy.
+window.open() inherits policy.

@@ -107,7 +107,17 @@ extension CSPList {
     return CSPViolation(
       policy: policy,
       effectiveDirective: effective ?? directive.name,
-      resource: .url(request.url)
+      resource: reportedResource(of: request)
     )
+  }
+
+  /// The request's first URL, or only its origin when the request navigates a frame to another
+  /// origin, as every engine reports it: the frame may have been navigated there by its own
+  /// document, whose URLs the page must not learn.
+  private func reportedResource(of request: CSPRequest) -> CSPViolation.Resource {
+    guard request.destination == .iframe || request.destination == .frame,
+      Scheme.isHTTP(request.url.scheme), !Origins.isSameOrigin(request.url.origin, selfOrigin)
+    else { return .url(request.url) }
+    return .origin(request.url.origin.serialized)
   }
 }

@@ -1,0 +1,4 @@
+(harness)
+location.reload() of blob URL iframe.
+location.reload() of empty iframe.
+location.reload() of srcdoc iframe.

@@ -1,0 +1,4 @@
+(harness)
+Should have executed the javascript url for\u{A}        a[target=iframeWithScriptSrcUnsafeInline].href with child's CSP "script-src 'unsafe-inline'"
+Should have executed the javascript url for\u{A}        iframe.contentWindow.location.href with child's CSP "script-src 'unsafe-inline'"
+Should have executed the javascript url for\u{A}        iframe.src with child's CSP "script-src 'unsafe-inline'"

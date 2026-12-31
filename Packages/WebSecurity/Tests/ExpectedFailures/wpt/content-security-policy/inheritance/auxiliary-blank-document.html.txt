@@ -1,0 +1,3 @@
+For transient doc, violation event occurs in auxiliary, not opener window.
+window.open() inherits CSPs on initial about:blank.
+window.open() inherits CSPs on transient about:blank.

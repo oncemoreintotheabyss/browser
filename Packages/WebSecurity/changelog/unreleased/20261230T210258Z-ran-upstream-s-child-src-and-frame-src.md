@@ -1,0 +1,1 @@
+- Ran upstream's Content Security Policy pages about frames and navigation (`frame-src`, `frame-ancestors`, `sandbox`, and the like).

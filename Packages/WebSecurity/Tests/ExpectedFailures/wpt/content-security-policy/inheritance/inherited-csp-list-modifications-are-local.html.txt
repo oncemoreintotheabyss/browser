@@ -1,0 +1,4 @@
+(harness)
+Test that embedded iframe document image does not load
+Test that parent document image loads
+Test that spv event is fired

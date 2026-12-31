@@ -1,0 +1,2 @@
+(harness)
+form submission targetting _blank allowed after a redirect

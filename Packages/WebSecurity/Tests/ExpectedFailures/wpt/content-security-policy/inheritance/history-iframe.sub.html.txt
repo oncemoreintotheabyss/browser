@@ -1,0 +1,9 @@
+(harness)
+History navigation in iframe: "about:blank" document is navigated back from history cross-origin.
+History navigation in iframe: "about:blank" document is navigated back from history same-origin.
+History navigation in iframe: blob URL document is navigated back from history cross-origin.
+History navigation in iframe: blob URL document is navigated back from history same-origin.
+History navigation in iframe: data URL document is navigated back from history cross-origin.
+History navigation in iframe: data URL document is navigated back from history same-origin.
+History navigation in iframe: srcdoc iframe is navigated back from history cross-origin.
+History navigation in iframe: srcdoc iframe is navigated back from history same-origin.

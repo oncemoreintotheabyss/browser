@@ -1,0 +1,1 @@
+A 'frame-ancestors' CSP directive with '*' should allow rendering.

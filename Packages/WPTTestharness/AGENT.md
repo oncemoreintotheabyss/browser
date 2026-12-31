@@ -57,6 +57,7 @@ It drives only the page's own window: a command for another context rejects.
   Both `run`s also take `windowGeometry:`, the page's `WindowGeometryReading`, so its scripts see the viewport the caller styles it at (#3607); without one the window has no viewport.
   And `policyDelivery:`, the page's `ContentSecurityPolicyDelivery`, saying whether a document's policies came in a header, for nonce hiding (#3634).
   And `eventHandlerAttributes:`, the page's `EventHandlerAttributeChecking`, which the engine asks before it takes an event handler content attribute's text (#3743).
+  And `inlineStyles:`, the page's `InlineStyleChecking`, which the engine asks as each `style` element and attribute is set (#3968).
   And `scriptPolicy:`, the page's `ScriptPolicyChecking` (#3660), which the caller backs with WebSecurity's `CSPList`: each `script` element of the page and its frames, the parser's and those a script inserts, is checked before it runs, an inline one by its text and an external one by its request (a `ScriptRequest`, the parser's with no client, since the host does not hold the tree while it is parsed), before it is read or fetched.
   A blocked script does not run, and a blocked external one fires `error`, through the engine's `ScriptElementEvents` for the parser's (#3678); a `ScriptPolicyCheck`'s violations are reported at the document.
   Each check is handed the element's cryptographic nonce (#3739): the engine's slot (`DocumentHost.cryptographicNonces`), which nonce hiding leaves it in, or the `nonce` attribute when no change reached the slot.

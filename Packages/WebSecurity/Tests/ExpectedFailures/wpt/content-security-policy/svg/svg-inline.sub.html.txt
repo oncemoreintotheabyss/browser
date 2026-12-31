@@ -1,0 +1,2 @@
+(harness)
+Should fire violation event

@@ -1,0 +1,1 @@
+- Ran upstream's remaining Content Security Policy pages: `generic`, `meta`, `svg`, and the like.

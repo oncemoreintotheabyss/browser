@@ -1,0 +1,3 @@
+(harness)
+Expecting logs: ["violated-directive=script-src-elem"]
+filesystem-urls-do-not-match-self

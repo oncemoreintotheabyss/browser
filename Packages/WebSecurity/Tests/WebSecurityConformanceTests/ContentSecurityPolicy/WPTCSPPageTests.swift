@@ -30,12 +30,15 @@ import WPTTestharness
     "content-security-policy/form-action",
     "content-security-policy/frame-ancestors",
     "content-security-policy/frame-src",
+    "content-security-policy/generic",
     "content-security-policy/img-src",
     "content-security-policy/inheritance",
     "content-security-policy/media-src",
+    "content-security-policy/meta",
     "content-security-policy/navigation",
     "content-security-policy/nonce-hiding",
     "content-security-policy/object-src",
+    "content-security-policy/plugin-types",
     "content-security-policy/report-hash",
     "content-security-policy/reporting",
     "content-security-policy/reporting-api",
@@ -44,8 +47,12 @@ import WPTTestharness
     "content-security-policy/script-src",
     "content-security-policy/script-src-attr-elem",
     "content-security-policy/securitypolicyviolation",
+    "content-security-policy/strict-dynamic-url",
+    "content-security-policy/svg",
     "content-security-policy/unsafe-hashes",
     "content-security-policy/url-hashes",
+    "content-security-policy/webrtc",
+    "content-security-policy/xslt",
   ]
 
   /// Every test file in the directories that runs here, one argument each.

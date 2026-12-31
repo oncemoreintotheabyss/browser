@@ -1,0 +1,3 @@
+Report-only CSP allows and reports inline <style> elements in the live document
+Report-only CSP allows and reports inline style attributes in the live document
+Report-only CSP does not block inline styles parsed or set in a DOMParser document

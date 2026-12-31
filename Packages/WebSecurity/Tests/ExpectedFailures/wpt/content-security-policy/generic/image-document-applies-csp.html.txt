@@ -1,0 +1,1 @@
+Image document correctly applies CSP to other subresources.

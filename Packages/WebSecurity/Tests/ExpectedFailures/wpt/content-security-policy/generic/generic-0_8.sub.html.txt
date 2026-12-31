@@ -1,0 +1,2 @@
+Test that script does not fire violation event
+Wildcard host matching works.

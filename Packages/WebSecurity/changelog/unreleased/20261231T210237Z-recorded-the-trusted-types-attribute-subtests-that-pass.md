@@ -1,0 +1,1 @@
+- Recorded the trusted-types attribute subtests that pass now that `Attr`'s setters go through the default policy.

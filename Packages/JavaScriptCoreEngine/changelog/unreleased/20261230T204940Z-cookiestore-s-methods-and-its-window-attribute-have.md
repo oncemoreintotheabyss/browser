@@ -1,0 +1,1 @@
+- `cookieStore`'s methods and its window attribute have the lengths, names, and receiver checks Web IDL gives them (#3861).

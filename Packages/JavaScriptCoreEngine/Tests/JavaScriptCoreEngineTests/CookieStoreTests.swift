@@ -102,6 +102,22 @@ import Testing
     cookies.report(ScriptCookieChanges(deleted: ["a"]))
   }
 
+  @Test func theMethodsAreAsWebIDLDefinesThem() throws {
+    let page = makePage(cookies: FakeCookieStore())
+    try page.run("cookie-store-idl.js")
+
+    #expect(
+      page.messages == [
+        "lengths 0 0 1 1",
+        "getter get cookieStore TypeError",
+        "getter without a receiver true",
+        "get rejects TypeError",
+        "getAll rejects TypeError",
+        "set rejects TypeError",
+        "delete rejects TypeError",
+      ])
+  }
+
   @Test func aRealmWithoutCookiesHasNoCookieStore() throws {
     let page = makePage(cookies: nil)
     try page.run("no-cookie-store.js")

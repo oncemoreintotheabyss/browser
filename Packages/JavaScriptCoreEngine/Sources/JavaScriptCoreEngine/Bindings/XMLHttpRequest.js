@@ -383,13 +383,13 @@
   }
 
   // The request's method, URL, mode, credentials, cache, redirect, referrer, referrer
-  // policy, integrity, use-CORS-preflight flag (set by the upload listener flag), and
-  // use-URL-credentials flag (set when the URL includes credentials), as the page's fetcher
-  // takes them.
+  // policy, integrity, use-CORS-preflight flag (set by the upload listener flag),
+  // use-URL-credentials flag (set when the URL includes credentials), and unsafe-request flag
+  // (always set), as the page's fetcher takes them.
   // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
   const requestFields = (current) => [current.method, current.url, "cors",
     current.withCredentials ? "include" : "same-origin", "default", "follow", "client", "", "",
-    current.uploadListener ? "true" : "", current.urlHasCredentials ? "true" : "",
+    current.uploadListener ? "true" : "", current.urlHasCredentials ? "true" : "", "",
     ...(current.blobURLEntry ? bindings.blobURLEntryFields(current.blobURLEntry) : [])];
 
   // A synchronous request: the page's fetcher answers before the call returns.

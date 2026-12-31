@@ -172,7 +172,7 @@ public final class WPTPageFetcher: ResourceFetching {
     request.origin = .origin(origin(resource.origin))
     request.destination = Destination(rawValue: resource.destination) ?? .none
     request.client = requestClient(for: resource.client, origin: request.origin)
-    request.isUnsafeRequest = true
+    request.isUnsafeRequest = resource.isUnsafeRequest
     return request
   }
 

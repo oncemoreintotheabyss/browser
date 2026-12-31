@@ -42,11 +42,11 @@
   };
 
   // Sends the request with its body's bytes, or null for a null body, and returns the
-  // fetch's ID.
-  function send(request, bytes, answer) {
+  // fetch's ID. One that is not `isUnsafe` needs no CORS preflight for its headers.
+  function send(request, bytes, isUnsafe, answer) {
     const fields = [request.method, request.url, request.mode, request.credentials, request.cache,
       request.redirect, referrerOf(request), request.referrerPolicy, request.integrity, "", "",
-      ...blobURLEntryFields(request)];
+      isUnsafe ? "" : "safe", ...blobURLEntryFields(request)];
     const headers = [];
     for (const [name, value] of bindings.headersState(request.headers).list) headers.push(name, value);
     return native.fetchStreaming(fields, headers, bytes === null ? null : bindings.toByteString(bytes), answer);
@@ -110,7 +110,7 @@
   }
 
   // fetch()'s steps, its resource timing entry marked with `initiatorType`.
-  function start(input, init, initiatorType) {
+  function start(input, init, initiatorType, isUnsafe = true) {
     const startTime = bindings.performanceNow?.();
     return new Promise((resolve, reject) => {
       const request = new bindings.interfaces.Request(input, init);
@@ -183,7 +183,7 @@
           }
           releaseKeepalive = reserveKeepalive(bytes.length);
         }
-        id = send(request, bytes, answer);
+        id = send(request, bytes, isUnsafe, answer);
       }, (reason) => settle(reject, reason));
     });
   }
@@ -191,5 +191,8 @@
   bindings.fetch = fetch;
   // A fetch another API starts, such as sendBeacon(), with its own initiator type.
   bindings.fetchAs = (request, initiatorType) => start(request, undefined, initiatorType);
+  // A fetch whose headers the user agent chose, with the unsafe-request flag unset.
+  // https://fetch.spec.whatwg.org/#unsafe-request-flag
+  bindings.fetchSafely = (request) => start(request, undefined, "fetch", false);
   Object.defineProperty(globalThis, "fetch", { value: fetch, writable: true, configurable: true, enumerable: true });
 })

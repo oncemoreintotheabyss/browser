@@ -1,0 +1,1 @@
+- `EventSource` sends no CORS preflight when it reconnects to another origin with a `Last-Event-ID`.

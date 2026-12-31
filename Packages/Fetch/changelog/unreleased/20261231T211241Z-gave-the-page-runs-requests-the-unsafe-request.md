@@ -1,0 +1,1 @@
+- Gave the page runs' requests the unsafe-request flag their page sets, and passed `eventsource/request-credentials.window.js`.

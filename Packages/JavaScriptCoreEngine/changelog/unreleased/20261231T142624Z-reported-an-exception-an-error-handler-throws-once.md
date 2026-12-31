@@ -1,0 +1,1 @@
+- Reported an exception an error handler throws once, to the console, instead of at the window again without end.

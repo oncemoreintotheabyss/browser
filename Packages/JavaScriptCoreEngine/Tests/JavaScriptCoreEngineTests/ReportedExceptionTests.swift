@@ -18,4 +18,15 @@ import Testing
     #expect(throws: ScriptError.self) { try page.run("throws.js") }
     #expect(page.messages == [])
   }
+
+  @Test func anErrorHandlerThatThrowsIsReportedOnceToTheConsole() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("error-listener-throws.js")
+
+    let oneReport = [
+      "Uncaught Error: from onerror", "Uncaught Error: from the listener",
+      "error event: from the page", "next listener",
+    ]
+    #expect(page.messages == oneReport + oneReport)
+  }
 }

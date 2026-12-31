@@ -37,20 +37,39 @@
   }
 
   // "Report the exception": an `error` event at the window, or the console when nothing
-  // listens, unless the caller reports it there itself (`thrownToHost`).
+  // listens, unless the caller reports it there itself (`thrownToHost`). An exception thrown
+  // while an error is being reported, by a handler of its event, goes to the console alone.
   // https://html.spec.whatwg.org/multipage/webappapis.html#report-an-exception
+  let inErrorReportingMode = false;
   bindings.reportException = function (error, thrownToHost) {
+    if (inErrorReportingMode) {
+      console.error("Uncaught " + String(error));
+      return;
+    }
+    inErrorReportingMode = true;
+    try {
+      reportAtWindow(error, thrownToHost);
+    } finally {
+      inErrorReportingMode = false;
+    }
+  };
+
+  function reportAtWindow(error, thrownToHost) {
     const event = bindings.trusted(new bindings.interfaces.ErrorEvent("error", { cancelable: true, error,
       message: String(error && error.message !== undefined ? error.message : error) }));
     let handled = false;
     if (typeof globalThis.onerror === "function") {
-      handled = globalThis.onerror.call(globalThis, event.message, "", 0, 0, error) === true;
+      try {
+        handled = globalThis.onerror.call(globalThis, event.message, "", 0, 0, error) === true;
+      } catch (thrown) {
+        bindings.reportException(thrown);
+      }
     }
     const notCanceled = globalThis.dispatchEvent(event);
     if (!thrownToHost && !handled && notCanceled && listenersOf(globalThis).every((listener) => listener.type !== "error")) {
       console.error("Uncaught " + String(error));
     }
-  };
+  }
 
   // https://dom.spec.whatwg.org/#concept-event-listener-inner-invoke, yielding after each
   // listener it calls.

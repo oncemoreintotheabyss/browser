@@ -1,5 +1,6 @@
 import Cookies
 import Foundation
+import Synchronization
 import Testing
 
 @testable import CookiesTestSupport
@@ -30,5 +31,22 @@ struct CookieStoreChangesTests {
     _ = try await harness.cookies(url)
     try await harness.set(url, "a=1")
     #expect(await changes.next()?.map(\.cookie.name) == ["a"])
+  }
+
+  @Test(arguments: StoreKind.allCases)
+  func anObserverIsToldBeforeTheCallReturnsUntilItsObservationEnds(kind: StoreKind) throws {
+    let harness = try StoreHarness(kind)
+    let script = StoreHarness.request(url, api: .nonHTTP)
+    let names = Mutex<[String]>([])
+    var observation: CookieChangeObservation? = harness.store.observeChanges { changes in
+      names.withLock { $0 += changes.map(\.cookie.name) }
+    }
+    try harness.store.receiveSynchronously(setCookie: "a=1", for: script)
+    #expect(names.withLock { $0 } == ["a"])
+    #expect(observation != nil)
+
+    observation = nil
+    try harness.store.receiveSynchronously(setCookie: "b=2", for: script)
+    #expect(names.withLock { $0 } == ["a"])
   }
 }

@@ -1,0 +1,1 @@
+- Added `ObservableCookieStore.observeChanges(_:)`, which tells a function each batch of changes before the call that made it returns.

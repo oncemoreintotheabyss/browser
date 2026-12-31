@@ -40,6 +40,7 @@
     const wrapper = legacyWrapper === undefined ? target : legacyWrapper(target, handle);
     handles.set(wrapper, handle);
     wrappers.set(handle, wrapper);
+    if (prototype === bindings.interfaces.Document?.prototype) bindings.noteDocument(wrapper, handle);
     return wrapper;
   };
 

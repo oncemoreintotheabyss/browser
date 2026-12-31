@@ -1,0 +1,1 @@
+- `XMLHttpRequest`'s `send()` sends another window's document, such as an iframe's, as its markup, not as `[object Document]`.

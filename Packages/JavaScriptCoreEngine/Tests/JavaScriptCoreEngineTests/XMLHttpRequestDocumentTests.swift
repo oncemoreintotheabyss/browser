@@ -28,6 +28,24 @@ import Testing
       ])
   }
 
+  /// Anything that only inherits from `Document` is sent as a string.
+  @Test func aDocumentOfAnotherWindowIsSentAsItsMarkup() throws {
+    let fetcher = ManualFetcher()
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
+      forms: PageForms(), mimeTypes: PageMIMETypes(), url: "https://example.org/dir/page.html")
+    try page.run("xhr-frame-document.js")
+
+    #expect(
+      fetcher.requests.map { String(decoding: $0.body ?? [], as: UTF8.self) } == [
+        "<html><head></head><body>caf\u{e9}</body></html>", "", "[object Object]",
+      ])
+    #expect(
+      fetcher.requests.map { $0.headers.first?.value } == [
+        "text/html;charset=UTF-8", "text/html;charset=UTF-8", "text/plain;charset=UTF-8",
+      ])
+  }
+
   @Test func aResponseDocumentHasTheOriginOfTheDocumentThatAsked() throws {
     let page = page(answering: "well-formed.xml", type: "application/xml")
     page.host.tree.dom.setOrigin(

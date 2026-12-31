@@ -8,14 +8,24 @@ extension DOMTree {
   /// it has none. Computed each time, so a change to the `base` element or the
   /// document's URL shows at once.
   ///
+  /// - Parameter isAllowed: "Is base allowed for Document?", the document's
+  ///   Content Security Policy's answer about the `base` element's URL
+  ///   (`base-uri`). A refused one leaves the fallback base URL. By default
+  ///   the document has no policy.
+  ///
   /// https://html.spec.whatwg.org/multipage/urls-and-fetching.html#document-base-url
-  public func baseURL(of node: NodeID) -> WebURL {
+  public func baseURL(
+    of node: NodeID, isAllowed: (WebURL) -> Bool = { _ in true }
+  ) -> WebURL {
     let document = nodeDocument(of: node)
     let fallback = fallbackBaseURL(of: document)
     guard let base = firstBaseElementWithHref(in: document),
       let href = attribute(localName: "href", namespace: nil, of: base)
     else { return fallback }
-    return frozenBaseURL(href: href, fallback: fallback, queryEncoding: queryEncoding(of: document))
+    let frozen = frozenBaseURL(
+      href: href, fallback: fallback, queryEncoding: queryEncoding(of: document))
+    guard let frozen, isAllowed(frozen) else { return fallback }
+    return frozen
   }
 
   /// The document's about base URL when the document's URL matches
@@ -34,16 +44,19 @@ extension DOMTree {
   }
 
   /// A `base` element's `href` resolved against the fallback base URL, its
-  /// query in the document's encoding, or the fallback base URL when it does
-  /// not parse.
+  /// query in the document's encoding, or nil when it does not parse or is a
+  /// `data:` or `javascript:` URL, which leaves the fallback base URL.
   ///
   /// https://html.spec.whatwg.org/multipage/semantics.html#set-the-frozen-base-url
-  func frozenBaseURL(
+  private func frozenBaseURL(
     href: String,
     fallback: WebURL,
     queryEncoding: DocumentQueryEncoding?
-  ) -> WebURL {
-    WebURL(href, base: fallback, queryEncoding: queryEncoding) ?? fallback
+  ) -> WebURL? {
+    guard let url = WebURL(href, base: fallback, queryEncoding: queryEncoding),
+      url.scheme != "data", url.scheme != "javascript"
+    else { return nil }
+    return url
   }
 
   /// The first `base` element in the HTML namespace, in tree order, that has

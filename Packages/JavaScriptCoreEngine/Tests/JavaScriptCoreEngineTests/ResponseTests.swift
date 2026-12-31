@@ -37,6 +37,13 @@ import Testing
     )
   }
 
+  @Test func aConsumedBodysStreamIsLocked() throws {
+    let page = DocumentPage("bindings.html", headerRules: FakeHeaderRules())
+    try page.run("body-consumed.js")
+
+    #expect(page.messages == ["true true TypeError", "text abc"])
+  }
+
   @Test func blobFormDataAndSearchParamsBodiesCarryTheirTypes() throws {
     let page = DocumentPage(
       "bindings.html", headerRules: FakeHeaderRules(), forms: PageForms(),

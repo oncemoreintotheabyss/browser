@@ -1,1 +1,0 @@
-Call text() twice on aborted response

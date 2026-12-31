@@ -26,4 +26,12 @@ extension HeaderList {
     guard let length = Int(candidate) else { return .failure }
     return .length(length)
   }
+
+  /// The length "extract a length" finds, or nil when it finds none or fails.
+  ///
+  /// https://fetch.spec.whatwg.org/#header-list-extract-a-length
+  public var extractedLength: Int? {
+    guard case .length(let length) = extractLength() else { return nil }
+    return length
+  }
 }

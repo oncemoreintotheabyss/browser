@@ -39,6 +39,11 @@ extension DOMBindings {
       let list = Self.headerList(arguments.strings(0))
       return .string(self.host.headerRules?.combinedValue(of: arguments.string(1), in: list))
     }
+    // The length a flat header list gives its body, or -1 when it gives none.
+    define("headerListExtractLength") { [unowned self] arguments in
+      let list = Self.headerList(arguments.strings(0))
+      return .number(self.host.headerRules?.extractedLength(from: list) ?? -1)
+    }
     define("headerListSortAndCombine") { [unowned self] arguments in
       let list = Self.headerList(arguments.strings(0))
       let combined = self.host.headerRules?.sortedAndCombined(list) ?? []

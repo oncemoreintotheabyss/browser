@@ -100,7 +100,7 @@ import Testing
         "sync NetworkError 4",
         "progress 1.5",
         "readystatechange 1 | loadstart 0 0 false | readystatechange 2 | readystatechange 3 "
-          + "| progress 13 13 true | progress 13 13 true | readystatechange 4 | load 13 13 true",
+          + "| progress 13 0 false | progress 13 0 false | readystatechange 4 | load 13 0 false",
         "done 200 OK https://example.org/dir/data.json application/json",
         "\"content-type: application/json\\r\\nx-b: b\\r\\n\"",
         "text {\"answer\":42}",
@@ -109,6 +109,34 @@ import Testing
         "timeout ProgressEvent 4",
       ]
     )
+  }
+
+  /// The length is the `Content-Length`'s: not known when the body outgrows it, or when it
+  /// counts encoded bytes.
+  @Test func progressEventsTellTheContentLength() throws {
+    let fetcher = ManualFetcher()
+    let page = makePage(fetcher: fetcher)
+    try page.run("xhr-content-length.js")
+
+    let length = HeaderEntry(name: "Content-Length", value: "5")
+    let encoding = HeaderEntry(name: "Content-Encoding", value: "gzip")
+    for (index, (headers, count)) in [([length], 5), ([length], 6), ([length, encoding], 1)]
+      .enumerated()
+    {
+      let body = [UInt8](repeating: 1, count: count)
+      fetcher.answer(
+        index, with: ResourceResponse(status: 200, headers: headers, body: body, urlList: []))
+    }
+
+    #expect(
+      page.messages == [
+        "known progress 5 5 true", "known progress 5 5 true", "known load 5 5 true",
+        "known loadend 5 5 true",
+        "longer progress 6 0 false", "longer progress 6 0 false", "longer load 6 0 false",
+        "longer loadend 6 0 false",
+        "encoded progress 1 0 false", "encoded progress 1 0 false", "encoded load 1 0 false",
+        "encoded loadend 1 0 false",
+      ])
   }
 
   @Test func aSynchronousRequestIsAnsweredBeforeSendReturns() throws {

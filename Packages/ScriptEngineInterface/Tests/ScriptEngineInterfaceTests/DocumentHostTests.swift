@@ -58,6 +58,11 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(host.tree.dom.isValid(document) == false)
   }
 
+  @Test func headerRulesThatReadNoLengthsKnowNone() {
+    let headers = [HeaderEntry(name: "Content-Length", value: "5")]
+    #expect(NoHeaderRules().extractedLength(from: headers) == nil)
+  }
+
   @Test func aHostHasHeaderRulesOnlyWhenThePageGivesThem() {
     let without = makeHost()
     let with = DocumentHost(

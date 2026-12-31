@@ -42,12 +42,16 @@ final class PageScriptChecks: ScriptPolicyChecking {
       url: url, destination: .script, nonce: nonce,
       integrityMetadata: request.integrity,
       parserMetadata: isParserInserted ? .parserInserted : .notParserInserted)
-    let list = policies.list(of: tree.nodeDocument(of: element), in: tree)
-    let reported = list.reportViolations(for: cspRequest)
-    let blocked = list.shouldBlock(cspRequest)
+    return Self.check(cspRequest, by: policies.list(of: tree.nodeDocument(of: element), in: tree))
+  }
+
+  /// "Report violations for request", then "should request be blocked", by `list`.
+  static func check(_ request: CSPRequest, by list: CSPList) -> ScriptPolicyCheck {
+    let reported = list.reportViolations(for: request)
+    let blocked = list.shouldBlock(request)
     return ScriptPolicyCheck(
       isBlocked: blocked.isBlocked,
-      violations: (reported + blocked.violations).map(Self.violation))
+      violations: (reported + blocked.violations).map(violation))
   }
 
   private static func check(_ result: CSPCheckResult) -> ScriptPolicyCheck {

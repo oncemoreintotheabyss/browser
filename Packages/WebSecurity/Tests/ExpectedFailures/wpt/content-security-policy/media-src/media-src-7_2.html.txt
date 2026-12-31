@@ -1,0 +1,4 @@
+(harness)
+In-policy audio source element
+In-policy audio src
+Should not fire policy violation events

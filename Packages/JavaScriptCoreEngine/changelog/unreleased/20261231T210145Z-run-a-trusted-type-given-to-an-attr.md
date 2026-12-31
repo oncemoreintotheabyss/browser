@@ -1,0 +1,1 @@
+- Run a trusted type given to an `Attr`'s `value`, `nodeValue`, or `textContent` through the default Trusted Types policy, as any string.

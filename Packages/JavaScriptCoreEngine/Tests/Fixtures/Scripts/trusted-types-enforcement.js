@@ -24,7 +24,9 @@ console.log(outcome(() => div.setAttribute("title", "fine")), div.title);
 div.setAttribute("ONCLICK", policy.createScript("go()"));
 console.log(div.getAttribute("onclick"));
 console.log(outcome(() => { div.attributes.onclick.value = "again()"; }), div.getAttribute("onclick"));
-const loose = document.createAttribute("onclick");
+console.log(outcome(() => { div.attributes.onclick.value = policy.createScript("again()"); }), div.getAttribute("onclick"));
+violations.pop();
+const loose =document.createAttribute("onclick");
 loose.value = "loose()";
 console.log(outcome(() => div.setAttributeNode(loose)), div.getAttribute("onclick"));
 

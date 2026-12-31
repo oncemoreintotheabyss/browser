@@ -353,7 +353,8 @@
   }
 
   // Attr's value, and its nodeValue and textContent through it: "set an existing attribute
-  // value" checks the value of an attribute that has an element.
+  // value" checks the value of an attribute that has an element. The members take a string,
+  // so a trusted type given to one is a string like any other.
   // https://dom.spec.whatwg.org/#set-an-existing-attribute-value
   const valueDescriptor = Object.getOwnPropertyDescriptor(Attr.prototype, "value");
   Object.defineProperty(Attr.prototype, "value", {
@@ -361,7 +362,7 @@
     set: function value(newValue) {
       const element = this.ownerElement;
       if (checked || element === null) return Reflect.apply(valueDescriptor.set, this, [newValue]);
-      const verified = compliantAttributeValue(element, this.localName, this.namespaceURI, newValue);
+      const verified = compliantAttributeValue(element, this.localName, this.namespaceURI, String(newValue));
       return alreadyChecked(() => Reflect.apply(valueDescriptor.set, this, [verified]));
     },
   });

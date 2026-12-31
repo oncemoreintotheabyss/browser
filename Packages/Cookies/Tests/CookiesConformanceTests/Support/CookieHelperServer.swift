@@ -11,7 +11,8 @@ import WebURL
 /// encoding (UTF-8 unless it names ISO-8859-1). `cookies/resources/cookie.py` is answered too:
 /// its `set` parameter, a JSON string or an array of them, is sent as `Set-Cookie` headers.
 /// Anything else, such as a frame's document or the IDL an `idlharness` file reads, goes to
-/// `files`, serving the checkout as the server would.
+/// `files`, serving the checkout as the server would, and is a 404 outside the folders
+/// `script/bootstrap` fetches, which the shared checkout has only when another package asked.
 ///
 /// The cookiestore pages only reach the server's cookies through these handlers, to set and
 /// read them over HTTP, so this stands in for wptserve; requests are same-site and
@@ -33,7 +34,7 @@ final class CookieHelperServer: ResourceFetching {
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
   ) {
     guard let url = WebURL(request.url), let handler = Self.handler(for: url) else {
-      files.fetch(request, completion: completion)
+      serveFile(request, completion: completion)
       return
     }
     let store = store
@@ -41,6 +42,19 @@ final class CookieHelperServer: ResourceFetching {
     Task { @MainActor in
       completion(try? await handler(request, url, cookies, store))
     }
+  }
+
+  private func serveFile(
+    _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
+  ) {
+    let path = WebURL(request.url)?.path.serialized ?? ""
+    guard WPTNotRunYetTests.fetchedFolders.contains(where: { path.hasPrefix("/\($0)/") }) else {
+      Task { @MainActor in
+        completion(ResourceResponse(status: 404, statusText: "Not Found", urlList: [request.url]))
+      }
+      return
+    }
+    files.fetch(request, completion: completion)
   }
 
   /// A network error: the cookiestore pages reach the handlers only with `fetch()`, never with a

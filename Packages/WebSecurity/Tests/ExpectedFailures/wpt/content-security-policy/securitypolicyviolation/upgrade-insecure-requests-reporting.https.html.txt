@@ -1,0 +1,3 @@
+(harness)
+Navigated iframe is upgraded and reported
+Upgraded iframe is reported

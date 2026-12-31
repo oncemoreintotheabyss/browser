@@ -1,0 +1,17 @@
+Basic HTTP URL
+Basic HTTPS URL
+Basic WS URL
+Basic WSS URL
+Custom protocol
+Fragment
+Invalid URL
+Port
+Query
+User
+User:password
+about:blank
+about:custom
+blob:
+data:
+file:
+javascript:

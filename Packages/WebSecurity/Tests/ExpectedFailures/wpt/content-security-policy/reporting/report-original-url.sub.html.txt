@@ -1,0 +1,3 @@
+(harness)
+Block after redirect, cross-origin = original URL in report
+Block after redirect, same-origin = original URL in report

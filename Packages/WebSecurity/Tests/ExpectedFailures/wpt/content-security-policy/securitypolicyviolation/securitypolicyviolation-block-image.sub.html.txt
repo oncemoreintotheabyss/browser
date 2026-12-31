@@ -1,0 +1,1 @@
+Non-redirected same-origin URLs are not stripped.

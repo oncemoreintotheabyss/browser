@@ -1,0 +1,5 @@
+DOMParser.parseFromString()
+DOMParser.parseFromString() with body onload
+setAttribute() in a document created by createHTMLDocument()
+setAttribute() in template contents
+template.innerHTML

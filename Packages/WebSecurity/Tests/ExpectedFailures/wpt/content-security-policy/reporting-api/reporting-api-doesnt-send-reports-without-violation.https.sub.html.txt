@@ -1,0 +1,2 @@
+(harness)
+Test that image loads

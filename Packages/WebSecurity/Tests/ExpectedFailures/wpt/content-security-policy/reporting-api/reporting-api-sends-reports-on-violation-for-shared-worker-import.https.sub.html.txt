@@ -1,0 +1,2 @@
+(harness)
+A blocked static import in a module SharedWorker is reported on the creator document.

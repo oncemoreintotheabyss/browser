@@ -219,10 +219,11 @@ public struct TestharnessPage: Sendable {
     return run.results
   }
 
-  /// Runs the page's next task: a cookie change or a cookie call's answer, then a fetch's answer that has come,
-  /// then a timer already due, then, waiting for it, a fetch's answer, or the next timer when
-  /// it is due within a few milliseconds and the answer is slow, and only when no fetch is
-  /// waiting, the next timer, moving the clock. False when nothing is left to run.
+  /// Runs the page's next task: a cookie change or a cookie call's answer, then a fetch's
+  /// answer that has come, then a timer already due, then, waiting for it, a fetch's answer,
+  /// or the next timer when it is due within a few milliseconds and the answer is slow, and
+  /// only when no fetch is waiting, the next timer, moving the clock. False when nothing is
+  /// left to run.
   @MainActor
   private func runNextTask(
     timers: VirtualTimers,

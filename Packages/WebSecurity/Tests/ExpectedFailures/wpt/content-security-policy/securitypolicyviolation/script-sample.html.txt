@@ -1,0 +1,7 @@
+(harness)
+Inline event handlers should have a sample.
+Inline script should have a sample.
+JavaScript URLs in iframes should have a sample.
+eval() should have a sample.
+setInterval() should have a sample.
+setTimeout() should have a sample.

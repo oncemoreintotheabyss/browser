@@ -1,0 +1,2 @@
+(harness)
+A blocked static import in a module DedicatedWorker is reported on the creator document.

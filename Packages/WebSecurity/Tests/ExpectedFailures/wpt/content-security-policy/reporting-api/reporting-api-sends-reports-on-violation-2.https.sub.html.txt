@@ -1,0 +1,2 @@
+(harness)
+Report is observable to ReportingObserver

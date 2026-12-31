@@ -1,0 +1,1 @@
+- Ran upstream's Content Security Policy violation and reporting pages.

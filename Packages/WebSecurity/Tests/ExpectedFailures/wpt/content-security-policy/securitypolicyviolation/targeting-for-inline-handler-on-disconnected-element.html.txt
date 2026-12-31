@@ -1,0 +1,1 @@
+targeting-for-inline-handler-on-disconnected-element

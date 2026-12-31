@@ -1,0 +1,2 @@
+(harness)
+Violations from data:-URL scripts have a sourceFile of 'blob'

@@ -1,0 +1,2 @@
+(harness)
+SPV event is still raised

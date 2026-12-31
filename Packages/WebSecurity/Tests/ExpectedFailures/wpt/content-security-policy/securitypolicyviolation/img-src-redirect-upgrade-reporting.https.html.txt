@@ -1,0 +1,2 @@
+(harness)
+Image that redirects to http:// URL prohibited by Report-Only must generate a violation report, even with upgrade-insecure-requests

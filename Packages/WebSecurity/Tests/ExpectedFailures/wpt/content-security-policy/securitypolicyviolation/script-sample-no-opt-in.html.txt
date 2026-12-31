@@ -1,0 +1,5 @@
+(harness)
+Inline event handlers should not have a sample.
+Inline script should not have a sample.
+JavaScript URLs in iframes should not have a sample.
+eval()-alikes should not have a sample.

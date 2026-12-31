@@ -1,0 +1,4 @@
+(harness)
+Event is fired
+Report is observable to ReportingObserver
+Test that image does not load

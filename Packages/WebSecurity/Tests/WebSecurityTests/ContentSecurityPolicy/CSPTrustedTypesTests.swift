@@ -94,6 +94,37 @@ import WebURL
     #expect(result.violations.count == 1)
   }
 
+  @Test func trustedTypesEvalAllowsStringCompilationWhereTrustedTypesAreRequired() {
+    let required = "require-trusted-types-for 'script'"
+    let allowed = [
+      "script-src 'trusted-types-eval'; \(required)",
+      "script-src 'TRUSTED-TYPES-EVAL'; \(required)",
+      "default-src 'trusted-types-eval'; \(required)",
+      "script-src 'trusted-types-eval', \(required)",
+    ]
+    for header in allowed {
+      #expect(Self.list(header).shouldBlockStringCompilation(source: "1") == .allowed, "\(header)")
+    }
+  }
+
+  @Test func trustedTypesEvalAllowsNothingWhereNoEnforcedPolicyRequiresTrustedTypes() {
+    let alone = Self.list("script-src 'trusted-types-eval'")
+    let reported = Self.list(
+      "script-src 'trusted-types-eval'", reportOnly: "require-trusted-types-for 'script'")
+
+    #expect(alone.shouldBlockStringCompilation(source: "1").isBlocked)
+    #expect(reported.shouldBlockStringCompilation(source: "1").isBlocked)
+  }
+
+  @Test func trustedTypesEvalInOnePolicyDoesNotAllowWhatAnotherBlocks() {
+    let list = Self.list(
+      "script-src 'trusted-types-eval'; require-trusted-types-for 'script', script-src 'self'")
+    let result = list.shouldBlockStringCompilation(source: "1")
+
+    #expect(result.isBlocked)
+    #expect(result.violations.count == 1)
+  }
+
   @Test func trustedTypesViolationsReportTheirKindAsTheBlockedURI() {
     #expect(CSPViolationReport.blockedURI(.trustedTypesPolicy) == "trusted-types-policy")
     #expect(CSPViolationReport.blockedURI(.trustedTypesSink) == "trusted-types-sink")

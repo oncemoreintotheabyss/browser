@@ -1,0 +1,1 @@
+- Allowed string compilation under `'trusted-types-eval'` where trusted types are required.

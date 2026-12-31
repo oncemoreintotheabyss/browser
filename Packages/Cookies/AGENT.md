@@ -27,6 +27,8 @@ Exposed, all `Sendable`:
   Also `cookies() -> [Cookie]`, `endSession()` (drop session cookies: "the current session is over"), and `removeAll()`.
 - `SynchronousCookieStore`, a `CookieStore` that also answers without suspending, for `document.cookie` (#3775): `receiveSynchronously(setCookie:for:)` and `cookieStringSynchronously(for:)`, with a `.nonHTTP` request, atomic against the store's other calls from any thread.
   Both stores are one.
+- `StoredDocumentCookies(store:)`, in a product of its own, `DocumentCookies`: `ScriptEngineInterface`'s `DocumentCookieAccess` over a `SynchronousCookieStore`, UTF-8 encoding what a script writes and decoding what it reads.
+  It is apart so that `Cookies` does not depend on the script engine's interface.
 - `ObservableCookieStore`, a `CookieStore` whose `changes()` hands out a stream of `[CookieChange]` batches, one per call that changes cookies (#1639): each `CookieChange` is a `Cookie` and `.changed` or `.deleted`, as the Cookie Store API counts them.
   Its `observeChanges(_:)` tells a function each batch before the call that made it returns, for a caller that must know the change was told (#3944).
   Both stores are one.
@@ -121,7 +123,7 @@ The page's `cookieStore` is `ScriptCookieStore` over a fresh `InMemoryCookieStor
 A frame shares its page's `cookieStore`, with the page's URL, until each document can have its own (#3753).
 A page that imports a child window's subtests (`fetch_tests_from_window`) reports them too; upstream's count leaves them out (#3752), so they are not checked.
 Subtests only a service worker registers are skipped; the failures left need `history`, fragment navigation, service workers, `element.style`, or a frame's own origin.
-Its `document.cookie` reads and writes the same store at once, through `SynchronousCookieStore` (`PageDocumentCookies`).
+Its `document.cookie` reads and writes the same store at once, through `SynchronousCookieStore` (`StoredDocumentCookies`).
 Its `test_driver` cookie commands are answered from the same store (`StoreTestDriver`): every cookie a same-site HTTP request to the page's URL would carry, HttpOnly ones too, with each cookie's domain as stored and a `Default` same-site flag reported as `None`.
 `WPTCookieStoreNotRunYetTests` reports the other `cookiestore` files as skipped, and `WPTStorageAccessNotRunYetTests` every `storage-access-api` file, a case per subtest counted by `WPTSubtests`.
 

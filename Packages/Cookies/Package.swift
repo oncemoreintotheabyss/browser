@@ -12,10 +12,17 @@ let package = Package(
     .library(
       name: "Cookies",
       targets: ["Cookies"]
-    )
+    ),
+    // A page's `document.cookie` over a store, for whoever connects a script engine to one.
+    .library(
+      name: "DocumentCookies",
+      targets: ["DocumentCookies"]
+    ),
   ],
   dependencies: [
     .package(path: "../Infra"),
+    // DocumentCookies and the tests: the seam a page's cookies go through.
+    .package(path: "../ScriptEngineInterface"),
     .package(path: "../WebURL"),
     // Tests only: the conformance ratchets.
     .package(path: "../ConformanceRunner"),
@@ -28,7 +35,6 @@ let package = Package(
     .package(path: "../DOM"),
     .package(path: "../FormEncoding"),
     .package(path: "../JavaScriptCoreEngine"),
-    .package(path: "../ScriptEngineInterface"),
     .package(path: "../TextEncoding"),
     .package(path: "../WPTTestharness"),
   ],
@@ -39,6 +45,13 @@ let package = Package(
       resources: [
         .process("Resources")
       ],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    .target(
+      name: "DocumentCookies",
+      dependencies: ["Cookies", "Infra", "ScriptEngineInterface", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
@@ -56,7 +69,7 @@ let package = Package(
     // Unit tests: `swift test --filter CookiesTests` is the fast loop.
     .testTarget(
       name: "CookiesTests",
-      dependencies: ["Cookies", "CookiesTestSupport", "WebURL"],
+      dependencies: ["Cookies", "CookiesTestSupport", "DocumentCookies", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
@@ -65,9 +78,9 @@ let package = Package(
     .testTarget(
       name: "CookiesConformanceTests",
       dependencies: [
-        "ConformanceRunner", "Cookies", "CookiesTestSupport", "DocumentParser", "DOM",
-        "FormEncoding", "JavaScriptCoreEngine", "ScriptEngineInterface", "TextEncoding", "WebURL",
-        "WPTSubtests", "WPTTestharness",
+        "ConformanceRunner", "Cookies", "CookiesTestSupport", "DocumentCookies",
+        "DocumentParser", "DOM", "FormEncoding", "JavaScriptCoreEngine",
+        "ScriptEngineInterface", "TextEncoding", "WebURL", "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

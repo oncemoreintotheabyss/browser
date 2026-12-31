@@ -100,7 +100,7 @@ import Testing
         "sync NetworkError 4",
         "progress 1.5",
         "readystatechange 1 | loadstart 0 0 false | readystatechange 2 | readystatechange 3 "
-          + "| progress 13 0 false | progress 13 0 false | readystatechange 4 | load 13 0 false",
+          + "| progress 13 0 false | readystatechange 4 | load 13 0 false",
         "done 200 OK https://example.org/dir/data.json application/json",
         "\"content-type: application/json\\r\\nx-b: b\\r\\n\"",
         "text {\"answer\":42}",
@@ -130,11 +130,11 @@ import Testing
 
     #expect(
       page.messages == [
-        "known progress 5 5 true", "known progress 5 5 true", "known load 5 5 true",
+        "known progress 5 5 true", "known load 5 5 true",
         "known loadend 5 5 true",
-        "longer progress 6 0 false", "longer progress 6 0 false", "longer load 6 0 false",
+        "longer progress 6 0 false", "longer load 6 0 false",
         "longer loadend 6 0 false",
-        "encoded progress 1 0 false", "encoded progress 1 0 false", "encoded load 1 0 false",
+        "encoded progress 1 0 false", "encoded load 1 0 false",
         "encoded loadend 1 0 false",
       ])
   }

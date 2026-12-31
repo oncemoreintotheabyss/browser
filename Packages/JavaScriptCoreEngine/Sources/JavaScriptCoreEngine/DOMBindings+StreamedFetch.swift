@@ -1,15 +1,17 @@
 import JavaScriptCore
 import ScriptEngineInterface
 
-/// Native functions behind `fetch()`'s streamed response bodies and its abort: the page's
-/// ``ResourceFetching`` answers with the head, `Bindings/Fetch.js` reads the body a piece at
-/// a time as the response's stream pulls, and an abort cancels the fetch or its body. A fetch
+/// Native functions behind the streamed response bodies of `fetch()` and `XMLHttpRequest`,
+/// and their aborts: the page's ``ResourceFetching`` answers with the head, the binding
+/// scripts read the body a piece at a time (`Bindings/Fetch.js` as the response's stream
+/// pulls), and an abort cancels the fetch or its body. A fetch
 /// and its body share one ID; a piece of bytes crosses as a byte string.
 ///
 /// https://fetch.spec.whatwg.org/#fetch-method
 extension DOMBindings {
   func installStreamedFetchFunctions() {
-    // `fetchStreaming(fields, headers, body, answer)`: the request as `fetch` takes it.
+    // `fetchStreaming(fields, headers, body, answer)`: the request as
+    // `fetchSynchronously` takes it.
     // `answer` gets the fetch's ID, then the type, status, status text, headers, and URL
     // list, or nothing more for a network error. Returns the ID, for `cancelFetch`; the
     // page may answer before then.

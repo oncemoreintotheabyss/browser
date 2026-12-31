@@ -19,9 +19,9 @@ extension DOMBindings {
     // `fetchSynchronously(fields, headers, body)`: `fields` is the method, URL, mode, credentials,
     // cache, redirect, referrer, referrer policy, integrity, and optionally "true" for the
     // use-CORS-preflight and use-URL-credentials flags and "safe" for an unset
-    // unsafe-request flag, then for a `blob:` URL that names a
-    // blob, its type and bytes. Returns the type, status, status text, headers, body, and
-    // URL list, or an empty array for a network error, once the page has answered.
+    // unsafe-request flag, then for a `blob:` URL that names a blob, its type and bytes.
+    // Returns the type, status, status text, headers, body, and URL list, or an empty array
+    // for a network error, once the page has answered.
     define("fetchSynchronously") { [unowned self] arguments in
       guard let fetcher = self.host.fetcher,
         let response = fetcher.fetchSynchronously(self.request(arguments))

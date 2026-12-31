@@ -1,6 +1,7 @@
 // EventSource, over the bindings' fetch() without its unsafe-request flag, so that the
-// Last-Event-ID header of a reconnection to another origin needs no CORS preflight: the event stream read as it arrives, line by
-// line, reconnecting when it ends. Tasks are zero-delay timers on the page's timers.
+// Last-Event-ID header of a reconnection to another origin needs no CORS preflight: the
+// event stream read as it arrives, line by line, reconnecting when it ends. Tasks are
+// zero-delay timers on the page's timers.
 // https://html.spec.whatwg.org/multipage/server-sent-events.html
 (function (native, bindings) {
   "use strict";

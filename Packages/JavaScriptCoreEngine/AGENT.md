@@ -144,6 +144,7 @@ URLs resolve against the document's base URL (`documentBaseURL`), which the page
 A `"bytes"` stream has a `ReadableByteStreamController`, with its `ReadableStreamBYOBRequest` and `autoAllocateChunkSize`, a `ReadableStreamBYOBReader`, and the byte stream tee (#1473), in `ReadableByteStream.js` over `ReadableStream.js`'s stream and reader records; a page's `fetch()` body is one.
 They read views and buffers through the intrinsics the script captured when it ran, so a page that patches `ArrayBuffer` or the typed arrays does not change them.
 `WritableStream` with its default controller and writer, and `pipeTo()` and `pipeThrough()` into one (#1473).
+The stream classes' records are shared by every realm (#3930), so one window's methods work on another's streams; each record keeps its realm, which makes its readers, writers, and tee branches.
 `ByteLengthQueuingStrategy` and `CountQueuingStrategy` (#1981), each realm's size functions shared by its strategies.
 `TransformStream` with its default controller, built on the public `ReadableStream` and `WritableStream` constructors and the controllers they hand back (#1917).
 `TextEncoder`, which only writes UTF-8, when the host has `TextEncodings`: UTF-8 encode and decode are theirs for every class, and without them a string body, a `Blob` part, `text()`, `json()`, or a `URLSearchParams` string throws a `TypeError` (#1560).

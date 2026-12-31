@@ -1,11 +1,13 @@
-// WritableStream with its default controller and writer.
+// WritableStream with its default controller and writer. Every realm of the agent shares the
+// records, so a method of one realm works on another realm's stream; a stream's writer is
+// made in the stream's own realm.
 // https://streams.spec.whatwg.org/#ws-class
 (function (native, bindings) {
   "use strict";
 
-  const streams = new WeakMap();
-  const controllers = new WeakMap();
-  const writers = new WeakMap();
+  const streams = bindings.sharedWeakMap("writableStreams");
+  const controllers = bindings.sharedWeakMap("writableStreamDefaultControllers");
+  const writers = bindings.sharedWeakMap("writableStreamDefaultWriters");
   const making = Symbol("making a stream object");
   // Calls a page's function without looking up its own call or apply, which a page may
   // replace.
@@ -385,7 +387,7 @@
       if (type !== undefined) throw new RangeError("A writable stream has no type");
       const { highWaterMark, size } = bindings.extractQueuingStrategy(convertedStrategy, 1);
       const stream = {
-        state: "writable", storedError: undefined, writer: undefined, writeRequests: [],
+        realm, state: "writable", storedError: undefined, writer: undefined, writeRequests: [],
         inFlightWriteRequest: undefined, closeRequest: undefined, inFlightCloseRequest: undefined,
         pendingAbortRequest: undefined, backpressure: false,
       };
@@ -432,9 +434,12 @@
     }
 
     getWriter() {
-      return new WritableStreamDefaultWriter(this);
+      return check(streams, this).realm.writer(this);
     }
   }
+
+  // What another realm's methods make for a stream of this one.
+  const realm = { writer: (streamObject) => new WritableStreamDefaultWriter(streamObject) };
 
   for (const [constructor, tag] of [
     [WritableStream, "WritableStream"],

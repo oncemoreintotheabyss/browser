@@ -9,8 +9,8 @@
     streams, readers, making, check, deferred, handled, isObject,
     close, error, cancel, read, release, desiredSize, canCloseOrEnqueue, create,
   } = bindings.readableStreams;
-  const controllers = new WeakMap();
-  const requests = new WeakMap();
+  const controllers = bindings.sharedWeakMap("readableByteStreamControllers");
+  const requests = bindings.sharedWeakMap("readableStreamBYOBRequests");
   const apply = Reflect.apply;
 
   // The buffers and views a page passes, read through the intrinsics, which a page cannot patch.

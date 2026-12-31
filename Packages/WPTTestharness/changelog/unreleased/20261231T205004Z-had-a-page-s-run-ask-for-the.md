@@ -1,0 +1,1 @@
+- Had a page's run ask for the cookie changes made so far before each task, so its clock never passes one: a page's `cookieStore:` is a `PageCookieStoreAccess`.

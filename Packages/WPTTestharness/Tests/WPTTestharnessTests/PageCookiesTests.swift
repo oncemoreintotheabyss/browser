@@ -21,22 +21,21 @@ import Testing
     #expect(!cookies.isBusy)
   }
 
-  @Test func aChangeMadeWithoutACallIsReportedOnceTheRunYields() async {
+  @Test func aChangeMadeWithoutACallIsReportedWhenTheRunAsks() async {
     let later = LaterCookies()
     let cookies = PageCookies(cookies: later)
-    #expect(await !cookies.yieldToChanges())
-
     var changes: [ScriptCookieChanges] = []
     cookies.observeChanges { changes.append($0) }
-    #expect(await !cookies.yieldToChanges())
+    cookies.reportChanges()
+    #expect(!cookies.isBusy)
 
-    later.set(ScriptCookieInit(name: "a", value: "1")) { _ in }
-    var reported = false
-    for _ in 0..<10 where !reported { reported = await cookies.yieldToChanges() }
-    #expect(reported)
+    later.keep(ScriptCookie(name: "a", value: "1"))
+    cookies.reportChanges()
+    #expect(cookies.isBusy)
     #expect(changes.isEmpty)
 
     await cookies.deliverNext()
     #expect(changes == [ScriptCookieChanges(changed: [ScriptCookie(name: "a", value: "1")])])
+    #expect(!cookies.isBusy)
   }
 }

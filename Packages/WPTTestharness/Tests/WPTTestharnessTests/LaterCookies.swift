@@ -1,13 +1,15 @@
 import ScriptEngineInterface
+import WPTTestharness
 
 /// Cookies that answer each call later, from a task of its own as a cookie store's actor
 /// would, matching cookies by name only: enough to show that a page's `cookieStore` goes to
-/// the cookies its caller gives and that the page waits for the answers. A set is reported as
-/// a change before it is answered.
+/// the cookies its caller gives and that the page waits for the answers. A set is a change,
+/// reported when the page's run asks.
 @MainActor
-final class LaterCookies: CookieStoreAccess {
+final class LaterCookies: PageCookieStoreAccess {
   private var cookies: [ScriptCookie] = []
   private var observers: [@MainActor (ScriptCookieChanges) -> Void] = []
+  private var unreported: [ScriptCookieChanges] = []
 
   func get(
     _ options: CookieStoreQuery,
@@ -28,9 +30,7 @@ final class LaterCookies: CookieStoreAccess {
   ) {
     later {
       self.cookies.removeAll { $0.name == cookie.name }
-      let changed = ScriptCookie(name: cookie.name, value: cookie.value)
-      self.cookies.append(changed)
-      for observer in self.observers { observer(ScriptCookieChanges(changed: [changed])) }
+      self.keep(ScriptCookie(name: cookie.name, value: cookie.value))
       completion(nil)
     }
   }
@@ -47,6 +47,20 @@ final class LaterCookies: CookieStoreAccess {
 
   func observeChanges(_ handler: @escaping @MainActor (ScriptCookieChanges) -> Void) {
     observers.append(handler)
+  }
+
+  func reportChanges() {
+    let changes = unreported
+    unreported = []
+    for change in changes {
+      for observer in observers { observer(change) }
+    }
+  }
+
+  /// Keeps a cookie at once, as `document.cookie` would.
+  func keep(_ cookie: ScriptCookie) {
+    cookies.append(cookie)
+    unreported.append(ScriptCookieChanges(changed: [cookie]))
   }
 
   private func matching(_ options: CookieStoreQuery) -> [ScriptCookie] {

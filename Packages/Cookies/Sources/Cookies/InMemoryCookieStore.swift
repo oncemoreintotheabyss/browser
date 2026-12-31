@@ -27,6 +27,12 @@ public actor InMemoryCookieStore: SynchronousCookieStore, ObservableCookieStore 
     observers.stream()
   }
 
+  public nonisolated func observeChanges(
+    _ observer: @escaping @Sendable ([CookieChange]) -> Void
+  ) -> CookieChangeObservation {
+    observers.observe(observer)
+  }
+
   @discardableResult
   public func receive(setCookie: String, for request: CookieRequest) throws -> Cookie? {
     try changing { try jar.receive(setCookie: setCookie, for: request, in: $0) }

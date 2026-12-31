@@ -5,16 +5,15 @@ import ScriptEngineInterface
 /// so is each change of the cookies.
 @MainActor
 final class PageCookies: CookieStoreAccess {
-  private let cookies: any CookieStoreAccess
+  private let cookies: any PageCookieStoreAccess
   private var pending = 0
-  private var isObserved = false
   private var answers: [@MainActor () -> Void] = []
   private var waiting: CheckedContinuation<Void, Never>?
 
   /// The clock the run's waits are timed on, when a test gives one; else the real one.
   private let wallClock: (any PageWallClock)?
 
-  init(cookies: any CookieStoreAccess, wallClock: (any PageWallClock)? = nil) {
+  init(cookies: any PageCookieStoreAccess, wallClock: (any PageWallClock)? = nil) {
     self.cookies = cookies
     self.wallClock = wallClock
   }
@@ -52,7 +51,6 @@ final class PageCookies: CookieStoreAccess {
   }
 
   func observeChanges(_ handler: @escaping @MainActor (ScriptCookieChanges) -> Void) {
-    isObserved = true
     cookies.observeChanges { [weak self] changes in
       self?.deliverLater { handler(changes) }
     }
@@ -72,18 +70,15 @@ final class PageCookies: CookieStoreAccess {
     answers.removeFirst()()
   }
 
-  /// Lets a change made without a call, such as by `document.cookie`, be reported, without
-  /// running its task; says whether one was. The run asks before it moves the page's clock,
-  /// which would otherwise pass a change that has happened but not been reported yet.
-  func yieldToChanges() async -> Bool {
-    guard isObserved else { return false }
-    let start = now
-    await Task.yield()
-    onWaited?(now - start)
-    return isBusy
+  /// Has every change made so far reported, each held for its task. The run asks before each
+  /// task, so a change made without a call, such as by `document.cookie`, comes before the
+  /// page's clock moves.
+  func reportChanges() {
+    cookies.reportChanges()
   }
 
-  /// `completion`, counted as pending until it is called and then held for its task.
+  /// `completion`, counted as pending until it is called and then held for its task, after
+  /// those of the changes the call made.
   private func held<Answer>(_ completion: @escaping @MainActor (Answer) -> Void)
     -> @MainActor (Answer) -> Void
   {
@@ -91,6 +86,7 @@ final class PageCookies: CookieStoreAccess {
     return { [weak self] answer in
       guard let self else { return }
       pending -= 1
+      reportChanges()
       deliverLater { completion(answer) }
     }
   }

@@ -152,7 +152,7 @@ public struct TestharnessPage: Sendable {
     mimeTypes: (any MIMETypeParsing)? = nil,
     encodings: (any TextEncodings)? = nil,
     base64: (any Base64Encoding)? = nil,
-    cookieStore: (any CookieStoreAccess)? = nil,
+    cookieStore: (any PageCookieStoreAccess)? = nil,
     documentCookies: (any DocumentCookieAccess)? = nil,
     styleDeclarations: (any StyleDeclarationParsing)? = nil,
     images: (any ImageDecoding)? = nil,
@@ -219,16 +219,18 @@ public struct TestharnessPage: Sendable {
     return run.results
   }
 
-  /// Runs the page's next task: a cookie call's answer, then a fetch's answer that has come,
-  /// then a timer already due, then, waiting for it, a fetch's answer, or the next timer when
-  /// it is due within a few milliseconds and the answer is slow, and only when no fetch is
-  /// waiting, a cookie change made meanwhile, then the next timer, moving the clock. False when nothing is left to run.
+  /// Runs the page's next task: a cookie change or a cookie call's answer, then a fetch's
+  /// answer that has come, then a timer already due, then, waiting for it, a fetch's answer,
+  /// or the next timer when it is due within a few milliseconds and the answer is slow, and
+  /// only when no fetch is waiting, the next timer, moving the clock. False when nothing is
+  /// left to run.
   @MainActor
   private func runNextTask(
     timers: VirtualTimers,
     fetches: PageFetches,
     cookies: PageCookies?
   ) async -> Bool {
+    cookies?.reportChanges()
     if let cookies, cookies.isBusy {
       await cookies.deliverNext()
     } else if fetches.hasAnswer {
@@ -240,8 +242,6 @@ public struct TestharnessPage: Sendable {
       let deadline = timers.deadlineWhileWaiting()
       let answered = await fetches.deliverNext(until: deadline)
       if !answered, deadline != nil { _ = timers.fireNext(limit: Self.timeLimit) }
-    } else if let cookies, await cookies.yieldToChanges() {
-      await cookies.deliverNext()
     } else {
       return timers.fireNext(limit: Self.timeLimit)
     }

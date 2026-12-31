@@ -29,13 +29,25 @@
         native.namespaceURI(element) === htmlNamespace && test(element))));
   }
 
+  // How to serialize each document, from any realm: only its own realm reaches its tree.
+  const serializers = bindings.sharedWeakMap("documentSerializers");
+  bindings.noteDocument = function (document, handle) {
+    serializers.set(document, () => native.innerHTML(handle));
+  };
+
+  // Whether `object` is a document of any realm, and its markup.
+  bindings.isDocument = (object) => serializers.has(object);
+  bindings.documentMarkup = (document) => serializers.get(document)();
+
   class Document extends bindings.interfaces.Node {
     // A new empty XML document of type application/xml; its origin is left unset, as a
     // DOMImplementation document's is (#2929).
     // https://dom.spec.whatwg.org/#dom-document-document
     constructor() {
       const handle = native.createEmptyDocument(false, "application/xml");
-      return bindings.makeWrapper(new.target.prototype, handle);
+      const document = bindings.makeWrapper(new.target.prototype, handle);
+      bindings.noteDocument(document, handle);
+      return document;
     }
 
     get documentElement() { return this.firstElementChild; }

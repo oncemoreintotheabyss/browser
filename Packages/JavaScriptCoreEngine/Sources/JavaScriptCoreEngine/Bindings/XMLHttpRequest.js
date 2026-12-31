@@ -189,9 +189,9 @@
   // The request body and the Content-Type it implies, as send() extracts them.
   // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
   function extract(body) {
-    if (body instanceof bindings.interfaces.Document) {
-      const markup = native.innerHTML(bindings.handle(body));
-      return { bytes: bindings.utf8Encode(bindings.usvString(markup)), type: "text/html;charset=UTF-8" };
+    if (bindings.isDocument(body)) {
+      const markup = bindings.usvString(bindings.documentMarkup(body));
+      return { bytes: bindings.utf8Encode(markup), type: "text/html;charset=UTF-8" };
     }
     return bindings.extractBody(body);
   }
@@ -206,13 +206,13 @@
   // https://webidl.spec.whatwg.org/#es-union
   function convertBody(body) {
     if (body === null || body === undefined) return null;
-    if (body instanceof bindings.interfaces.Document || isBodyObject(body)) return body;
+    if (bindings.isDocument(body) || isBodyObject(body)) return body;
     return bindings.usvString(body);
   }
 
   // The standard rewrites the charset for a document or string body; Blink, Gecko, and WebKit
   // also do it for URLSearchParams, whose body is always UTF-8 (#1734).
-  const hasRewrittenCharset = (body) => body instanceof bindings.interfaces.Document
+  const hasRewrittenCharset = (body) => bindings.isDocument(body)
     || (typeof body !== "object" && typeof body !== "function")
     || (bindings.interfaces.URLSearchParams !== undefined
       && body instanceof bindings.interfaces.URLSearchParams);

@@ -1,0 +1,1 @@
+strict-dynamic-url should allow script dynamically inserted by a script allowed by its url hash

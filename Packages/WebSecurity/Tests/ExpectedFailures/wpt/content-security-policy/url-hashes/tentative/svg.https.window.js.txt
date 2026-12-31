@@ -1,0 +1,4 @@
+url hashes should allow SVG script by the URL string of its href attribute
+url hashes should allow SVG script by the URL string of its xlink:href attribute
+url hashes should allow SVG script with both attributes by the URL string of its href attribute
+url hashes should not allow SVG script with both attributes by the URL string of its xlink:href attribute

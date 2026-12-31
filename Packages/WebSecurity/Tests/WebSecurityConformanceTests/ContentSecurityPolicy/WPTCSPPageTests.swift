@@ -21,14 +21,20 @@ import WPTTestharness
 /// UTF-8 is left out.
 @Suite struct WPTCSPPageTests {
   static let directories = [
+    "content-security-policy/base-uri",
+    "content-security-policy/blob",
     "content-security-policy/connect-src",
     "content-security-policy/default-src",
+    "content-security-policy/font-src",
     "content-security-policy/img-src",
     "content-security-policy/media-src",
     "content-security-policy/nonce-hiding",
+    "content-security-policy/object-src",
+    "content-security-policy/resource-hints",
     "content-security-policy/script-src",
     "content-security-policy/script-src-attr-elem",
     "content-security-policy/unsafe-hashes",
+    "content-security-policy/url-hashes",
   ]
 
   /// Every test file in the directories that runs here, one argument each.

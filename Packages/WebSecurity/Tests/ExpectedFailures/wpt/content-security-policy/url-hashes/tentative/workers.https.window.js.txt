@@ -1,0 +1,30 @@
+url hashes should allow dedicated module worker with a single-dot segment in its URL string by its URL string
+url hashes should allow dedicated module worker with an absolute URL string by its URL string
+url hashes should allow dedicated worker with a single-dot segment in its URL string by its URL string
+url hashes should allow dedicated worker with an absolute URL string by its URL string
+url hashes should allow script imported by a dedicated module worker with a single-dot segment in its URL string by its URL string
+url hashes should allow script imported by a dedicated module worker with an absolute URL string by its URL string
+url hashes should allow script imported by a service module worker with a single-dot segment in its URL string by its URL string
+url hashes should allow script imported by a service module worker with an absolute URL string by its URL string
+url hashes should allow script imported by a shared module worker with a single-dot segment in its URL string by its URL string
+url hashes should allow script imported by a shared module worker with an absolute URL string by its URL string
+url hashes should allow service module worker with a single-dot segment in its URL string by its URL string
+url hashes should allow service module worker with an absolute URL string by its URL string
+url hashes should allow service worker with a single-dot segment in its URL string by its URL string
+url hashes should allow service worker with an absolute URL string by its URL string
+url hashes should allow shared module worker with a single-dot segment in its URL string by its URL string
+url hashes should allow shared module worker with an absolute URL string by its URL string
+url hashes should allow shared worker with a single-dot segment in its URL string by its URL string
+url hashes should allow shared worker with an absolute URL string by its URL string
+url hashes should not allow dedicated module worker with a single-dot segment in its URL string by the URL string without it
+url hashes should not allow dedicated worker with a single-dot segment in its URL string by the URL string without it
+url hashes should not allow script imported by a dedicated module worker with a single-dot segment in its URL string by the URL string without it
+url hashes should not allow script imported by a service module worker with a single-dot segment in its URL string by the URL string without it
+url hashes should not allow script imported by a shared module worker with a single-dot segment in its URL string by the URL string without it
+url hashes should not allow service module worker with a single-dot segment in its URL string by the URL string without it
+url hashes should not allow service worker with a single-dot segment in its URL string by the URL string without it
+url hashes should not allow shared module worker with a single-dot segment in its URL string by the URL string without it
+url hashes should not allow shared worker with a single-dot segment in its URL string by the URL string without it
+worker-src should allow dedicated worker with an absolute URL string by its URL string
+worker-src should allow service worker with an absolute URL string by its URL string
+worker-src should allow shared worker with an absolute URL string by its URL string

@@ -1,0 +1,1 @@
+- Ran `fetch/security/redirect-to-url-with-credentials.https.html` against wptserve; its 7 subtests pass (#3508).

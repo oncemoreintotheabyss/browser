@@ -222,6 +222,7 @@ struct WPTFetchClassesTests {
     "fetch/redirects/data.window.js",
     "fetch/security/dangling-markup/dangling-markup-mitigation-allowed-apis.https.html",
     "fetch/security/dangling-markup/dangling-markup-mitigation.tentative.html",
+    "fetch/security/redirect-to-url-with-credentials.https.html",
     "fetch/stale-while-revalidate/stale-image.html",
     "fetch/stale-while-revalidate/stale-script.html",
   ]

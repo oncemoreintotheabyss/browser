@@ -52,6 +52,15 @@ final class HTTP1ConnectionPool: Sendable {
     }
   }
 
+  /// Closes the idle connections: nothing can use them now, and Network.framework keeps a
+  /// connection open until it is cancelled. (A pooled connection does not hold the pool, so
+  /// one no network holds goes away.)
+  deinit {
+    for connection in state.withLock({ $0.idle.values.flatMap(\.self) }) {
+      connection.transport.close()
+    }
+  }
+
   /// The most recently used idle connection to `endpoint` that has not been idle too long, or
   /// `nil`. It is no longer idle.
   func take(_ endpoint: HTTP1Endpoint) -> (any HTTP1Transport)? {
@@ -92,7 +101,7 @@ final class HTTP1ConnectionPool: Sendable {
     try await acquire(endpoint)
     do {
       let transport = try await connector.connect(to: endpoint)
-      return PooledTransport(transport) { [self] in release(endpoint) }
+      return PooledTransport(transport) { [weak self] in self?.release(endpoint) }
     } catch {
       release(endpoint)
       throw error
@@ -114,7 +123,7 @@ final class HTTP1ConnectionPool: Sendable {
       transport.close()
       return
     }
-    put(PooledTransport(transport) { [self] in release(endpoint) }, for: endpoint)
+    put(PooledTransport(transport) { [weak self] in self?.release(endpoint) }, for: endpoint)
   }
 
   /// How many idle connections there are to `endpoint`.

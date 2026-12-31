@@ -1,0 +1,1 @@
+- A network no one uses any more closes its idle connections, instead of leaving them open for as long as the app runs.

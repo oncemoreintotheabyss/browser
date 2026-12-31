@@ -82,6 +82,17 @@ import WebURL
     #expect(connector.transports[0].isClosedByClient)
   }
 
+  @Test func aPoolNoOneHoldsClosesItsIdleConnections() async throws {
+    let connector = ScriptedConnector([[try Self.respond()]])
+    var client: HTTP1Client? = Self.client(connector, open: 1)
+    weak let pool = client?.pool
+    _ = try await client?.send(HTTP1ClientTests.request()).body?.allBytes()
+    #expect(pool?.idleCount(try Self.endpoint()) == 1)
+    client = nil
+    #expect(pool == nil)
+    #expect(connector.transports[0].isClosedByClient)
+  }
+
   @Test func aFailedConnectGivesItsSlotBack() async throws {
     let connector = ScriptedConnector([])
     let client = Self.client(connector, open: 1)

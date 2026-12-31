@@ -1,0 +1,1 @@
+- Integrity metadata is parsed in one place, `IntegrityMetadata`, which Content Security Policy and Fetch share, so a hash with a malformed value no longer makes a policy refuse the rest.

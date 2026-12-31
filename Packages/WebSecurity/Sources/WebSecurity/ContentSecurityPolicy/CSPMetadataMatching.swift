@@ -1,5 +1,3 @@
-import Infra
-
 /// Matching a request's nonce and integrity metadata against a source list (sections 6.7.2.3
 /// and 6.7.2.4).
 enum CSPMetadataMatching {
@@ -21,26 +19,11 @@ enum CSPMetadataMatching {
     }
     guard !hashes.isEmpty else { return false }
 
-    let sources = integritySources(metadata)
+    let sources = IntegrityMetadata.parse(metadata)
     guard !sources.isEmpty else { return false }
 
     return sources.allSatisfy { source in
-      hashes.contains { $0.0 == source.0 && $0.1 == source.1 }
-    }
-  }
-
-  /// Subresource Integrity's "parse metadata": each whitespace-separated token that names a
-  /// known algorithm, as the algorithm and the base64 value, options after `?` dropped.
-  ///
-  /// https://w3c.github.io/webappsec-subresource-integrity/#parse-metadata
-  static func integritySources(_ metadata: String) -> [(CSPHashAlgorithm, String)] {
-    metadata.splitOnASCIIWhitespace().compactMap { token in
-      let expression = token.strictlySplit(on: "?")[0]
-      guard let dash = expression.firstIndex(of: "-") else { return nil }
-      let algorithmName = String(expression[..<dash]).asciiLowercased()
-      guard let algorithm = CSPHashAlgorithm(rawValue: algorithmName) else { return nil }
-
-      return (algorithm, String(expression[expression.index(after: dash)...]))
+      hashes.contains { $0.0 == source.algorithm && $0.1 == source.value }
     }
   }
 }

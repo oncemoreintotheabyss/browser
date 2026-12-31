@@ -1,3 +1,5 @@
+import WebSecurity
+
 extension Fetcher {
   /// Main fetch step 22: with integrity metadata, the body is read in full and checked
   /// before the response is handed on. An opaque response or a null body is a network error,

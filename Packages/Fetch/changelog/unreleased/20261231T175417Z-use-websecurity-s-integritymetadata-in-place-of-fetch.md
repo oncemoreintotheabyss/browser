@@ -1,0 +1,1 @@
+- Use WebSecurity's `IntegrityMetadata` in place of Fetch's own.

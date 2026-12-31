@@ -1,4 +1,4 @@
-import Foundation
+import WebSecurity
 
 extension Fetcher {
   /// Signature-based SRI, after the integrity and `Unencoded-Digest` checks, when the request

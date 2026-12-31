@@ -1,1 +1,11 @@
+CookieStoreManager interface object length
+CookieStoreManager interface object name
+CookieStoreManager interface: existence and properties of interface object
+CookieStoreManager interface: existence and properties of interface prototype object
+CookieStoreManager interface: existence and properties of interface prototype object's "constructor" property
+CookieStoreManager interface: existence and properties of interface prototype object's @@unscopables property
+CookieStoreManager interface: operation getSubscriptions()
+CookieStoreManager interface: operation subscribe(sequence<CookieStoreGetOptions>)
+CookieStoreManager interface: operation unsubscribe(sequence<CookieStoreGetOptions>)
+ServiceWorkerRegistration interface: attribute cookies
 idl_test setup

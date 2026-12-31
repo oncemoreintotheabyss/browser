@@ -48,6 +48,11 @@
   bindings.setBody = (object, bytes, stream = null) => bodies.set(object, { bytes, stream, used: false });
   bindings.bodyOf = (object) => bodies.get(object);
 
+  // Marks a fetched response's body as aborted: reading it rejects with the reason from then
+  // on, even once it was read, where the standard's second read finds it unusable. Shipping
+  // engines do, and fetch/api/abort/general.any.js expects it.
+  bindings.abortBody = (object, reason) => { bodies.get(object).aborted = { reason }; };
+
   const hasBody = (body) => body.bytes !== null || body.stream !== null;
   const isDisturbed = (body) => body.used || (body.stream !== null && bindings.isStreamDisturbed(body.stream));
 
@@ -105,6 +110,7 @@
   function consume(object, convert) {
     const body = bodies.get(object);
     if (body === undefined) return Promise.reject(new TypeError("Illegal invocation"));
+    if (body.aborted !== undefined) return Promise.reject(body.aborted.reason);
     if (bindings.isBodyUnusable(body)) return Promise.reject(new TypeError("Body has already been read"));
     if (!hasBody(body)) return Promise.resolve().then(() => convert(new Uint8Array(0)));
     if (body.stream !== null) {
@@ -127,7 +133,11 @@
       const body = bodies.get(this);
       if (body === undefined) throw new TypeError("Illegal invocation");
       if (!hasBody(body)) return null;
-      if (body.stream === null) body.stream = bindings.streamOfBytes(body.bytes);
+      if (body.stream === null) {
+        body.stream = bindings.streamOfBytes(body.bytes);
+        // Bytes already consumed leave the stream read, and locked to the reader that did.
+        if (body.used) bindings.readWholeStream(body.stream, () => {}, () => {});
+      }
       return body.stream;
     }
     get bodyUsed() {

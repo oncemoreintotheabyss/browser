@@ -1,1 +1,6 @@
-(harness)
+meta tag can restrict policy set by header
+more lax meta tag should still allow script
+multiple meta tags should apply most strict policy - both lax
+multiple meta tags should apply most strict policy - lax first
+multiple meta tags should apply most strict policy - strict first
+url-hash in meta tag should not relax policy set by header

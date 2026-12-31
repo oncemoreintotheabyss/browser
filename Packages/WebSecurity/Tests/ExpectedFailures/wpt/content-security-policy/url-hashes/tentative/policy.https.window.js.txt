@@ -1,0 +1,7 @@
+a url hash should make host sources ignored
+default-src should allow script by its url hash
+script-src should allow script by its url hash
+script-src-elem should allow script by its url hash
+url hashes should allow dynamically inserted script if allowed itself
+url hashes should allow redirected scripts
+url hashes should not allow dynamically inserted script transitively

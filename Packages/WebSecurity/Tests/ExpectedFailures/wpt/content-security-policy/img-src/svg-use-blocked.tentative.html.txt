@@ -1,0 +1,2 @@
+(harness)
+Blocked SVG <use> element

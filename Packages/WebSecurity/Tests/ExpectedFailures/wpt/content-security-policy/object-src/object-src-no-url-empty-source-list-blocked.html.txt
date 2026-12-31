@@ -1,0 +1,2 @@
+(harness)
+Empty object-src source list should block the object and fire a spv

@@ -1,0 +1,4 @@
+violation report should contain the url hash of a script blocked in a dedicated worker
+violation report should contain the url hash of a script blocked in a document
+violation report should contain the url hash of a script blocked in a service worker
+violation report should contain the url hash of a script blocked in a shared worker

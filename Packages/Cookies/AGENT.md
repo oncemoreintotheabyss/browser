@@ -116,7 +116,7 @@ The ratchet runs on ConformanceRunner (`Support/Ratchet.swift`, whose `Ratchet` 
 Results are written for the repo's conformance report as "http-state parser", "http-state dates", "publicsuffix-list", "wpt cookies", "wpt cookiestore", and "wpt storage-access-api", under the area "Networking".
 
 `WPTCookieStoreTests` runs the `cookiestore` files whose globals include the window, the pages among them, whole, through `WPTTestharness` in JavaScriptCore at wptserve's HTTPS origin.
-The page's `cookieStore` is `ScriptCookieStore` over a fresh `InMemoryCookieStore` (`PageCookieStore`), and its `fetch()` to `cookie_helper.py` is answered against the same store (`CookieHelperServer`, standing in for wptserve), which serves its frames' and popups' documents from the checkout (`CheckoutFetcher`).
+The page's `cookieStore` is `ScriptCookieStore` over a fresh `InMemoryCookieStore` (`PageCookieStore`), and its `fetch()` to `cookie_helper.py` is answered against the same store (`CookieHelperServer`, standing in for wptserve), which serves its frames' and popups' documents, and any other file it asks for, from the folders `script/bootstrap` fetches (`CheckoutFetcher`).
 A frame shares its page's `cookieStore`, with the page's URL, until each document can have its own (#3753).
 A page that imports a child window's subtests (`fetch_tests_from_window`) reports them too; upstream's count leaves them out (#3752), so they are not checked.
 Subtests only a service worker registers are skipped; the failures left need `history`, fragment navigation, service workers, `element.style`, or a frame's own origin.

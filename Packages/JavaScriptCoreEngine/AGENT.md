@@ -105,6 +105,7 @@ Scripts see a frame's window through its iframe's `WindowProxy` (#2330), which f
 The navigation's `sandboxesOrigin` is set when the iframe has a `sandbox` attribute without `allow-same-origin` (#2317); no other sandboxing flag is enforced, and the initial about:blank document keeps its creator's origin.
 An iframe the parser inserts (#2221) gets its window before the next script runs, since the parser does not tell the bindings it inserted one: each script first looks for iframes in the document.
 A `base` element's wrapper is an `HTMLBaseElement` (#3255), whose `href` is its attribute parsed against its document's URL, and whose `target` reflects its attribute.
+A `meta` element's wrapper is an `HTMLMetaElement` (#3892), with its reflected attributes; what the element does is the page's, which reads them from the tree.
 An `a` or `area` element's wrapper is an `HTMLAnchorElement` or `HTMLAreaElement` (#3308), with their reflected attributes, the obsolete ones included, `relList`, and an anchor's `text`.
 Their HTMLHyperlinkElementUtils members (`HTMLHyperlinkElementUtils.js`) parse `href` against the node's base URL with the host's `URLParsing` on each read, and set a part of the URL with the URL interface's setter, writing the URL back to `href` (see Decisions); without `URLParsing` there is no URL, so `href` is the attribute.
 `relList.supports()` answers true for the link types following them processes, `noopener`, `noreferrer`, and `opener`, and false for any other.

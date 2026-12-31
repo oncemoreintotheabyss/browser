@@ -1,0 +1,3 @@
+(harness)
+Test that image does not load
+Test that spv event is fired

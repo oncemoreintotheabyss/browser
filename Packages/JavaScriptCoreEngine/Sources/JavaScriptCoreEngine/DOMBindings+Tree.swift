@@ -101,57 +101,16 @@ extension DOMBindings {
     }
   }
 
-  /// The interface of an HTML element with this local name.
+  /// The interface of an HTML element with this local name, noting the elements whose
+  /// presence the bindings act on.
   private func htmlInterfaceName(of localName: String?) -> String {
     switch localName {
-    case "a":
-      return "HTMLAnchorElement"
-    case "area":
-      return "HTMLAreaElement"
-    case "audio":
-      return "HTMLAudioElement"
-    case "base":
-      return "HTMLBaseElement"
-    case "body":
-      return "HTMLBodyElement"
-    case "button":
-      return "HTMLButtonElement"
-    case "canvas":
-      return "HTMLCanvasElement"
-    case "datalist":
-      return "HTMLDataListElement"
-    case "form":
-      return "HTMLFormElement"
-    case "frameset":
-      return "HTMLFrameSetElement"
-    case "iframe":
-      childWindows.mayHaveFrames = true
-      return "HTMLIFrameElement"
-    case "img":
-      return "HTMLImageElement"
-    case "input":
-      return "HTMLInputElement"
-    case "link":
-      noteLinkElement()
-      return "HTMLLinkElement"
-    case "optgroup":
-      return "HTMLOptGroupElement"
-    case "option":
-      return "HTMLOptionElement"
-    case "script":
-      noteScriptElement()
-      return "HTMLScriptElement"
-    case "select":
-      return "HTMLSelectElement"
-    case "template":
-      return "HTMLTemplateElement"
-    case "textarea":
-      return "HTMLTextAreaElement"
-    case "video":
-      return "HTMLVideoElement"
-    default:
-      return "HTMLElement"
+    case "iframe": childWindows.mayHaveFrames = true
+    case "link": noteLinkElement()
+    case "script": noteScriptElement()
+    default: break
     }
+    return localName.flatMap { HTMLInterfaceNames.byLocalName[$0] } ?? "HTMLElement"
   }
 
   /// https://dom.spec.whatwg.org/#dom-node-nodetype

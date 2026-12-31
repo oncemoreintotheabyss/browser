@@ -39,6 +39,18 @@ import Testing
     #expect(forever.body.isCancelled)
   }
 
+  @Test func anAbortedBodyRejectsEveryReadWithTheReason() throws {
+    let fetcher = StreamingFetcher()
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
+      url: "https://example.org/dir/page.html")
+    try page.run("fetch-stream-abort-twice.js")
+
+    fetcher.answer(0)
+
+    #expect(page.messages == ["AbortError", "AbortError"])
+  }
+
   @Test func abortingBeforeTheAnswerCancelsTheFetch() throws {
     let fetcher = StreamingFetcher()
     let page = try makePage(fetcher: fetcher)

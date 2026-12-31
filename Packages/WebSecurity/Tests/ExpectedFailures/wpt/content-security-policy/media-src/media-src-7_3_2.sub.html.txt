@@ -1,0 +1,3 @@
+(harness)
+Disallowed track element onerror handler fires.
+Test that securitypolicyviolation events are fired

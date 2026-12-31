@@ -1,0 +1,8 @@
+(harness)
+Should not have executed the javascript url for\u{A}      a[target=iframe].href
+Should not have executed the javascript url for\u{A}      a[target=otherTab].href
+Should not have executed the javascript url for\u{A}      area[target=iframe].href
+Should not have executed the javascript url for\u{A}      area[target=otherTab].href
+Should not have executed the javascript url for\u{A}      iframe.contentWindow.location.href
+Should not have executed the javascript url for\u{A}      iframe.src
+Should not have executed the javascript url for\u{A}      location.href

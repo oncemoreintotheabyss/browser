@@ -24,6 +24,27 @@
   const unescapeName = (string) =>
     string.replace(/%0A/g, "\n").replace(/%0D/g, "\r").replace(/%22/g, "\"");
 
+  // A Content-Disposition's name and filename, null when it is not a form's: its parameters
+  // may come in any order, quoted or not, with or without spaces around them, as servers
+  // write them and shipping engines read them.
+  // https://www.rfc-editor.org/rfc/rfc7578#section-4.2
+  function parseDisposition(value) {
+    const type = /^form-data(?=[\t ]*(?:;|$))/i.exec(value);
+    if (type === null) return null;
+    const found = { name: null, filename: null };
+    const parameter = /[\t ]*;[\t ]*([^\t =;"]+)=(?:"([^"]*)"|([^\t ;"]*))/y;
+    let position = type[0].length;
+    for (;;) {
+      parameter.lastIndex = position;
+      const match = parameter.exec(value);
+      if (match === null) break;
+      position = parameter.lastIndex;
+      const name = match[1].toLowerCase();
+      if (name === "name" || name === "filename") found[name] ??= unescapeName(match[2] ?? match[3]);
+    }
+    return /^[\t ;]*$/.test(value.slice(position)) ? found : null;
+  }
+
   // A part's headers: its name, filename, and content type. Null when malformed.
   // https://fetch.spec.whatwg.org/#parse-multipart-form-data-headers
   function parseHeaders(bytes, start) {
@@ -42,10 +63,10 @@
       const headerName = line.slice(0, colon).toLowerCase();
       const value = line.slice(colon + 1).replace(/^[\t ]+|[\t ]+$/g, "");
       if (headerName === "content-disposition") {
-        const match = /^form-data; name="([^"]*)"(?:; filename="([^"]*)")?$/.exec(value);
-        if (match === null) return null;
-        part.name = unescapeName(match[1]);
-        part.filename = match[2] === undefined ? null : unescapeName(match[2]);
+        const disposition = parseDisposition(value);
+        if (disposition === null) return null;
+        part.name = disposition.name;
+        part.filename = disposition.filename;
       } else if (headerName === "content-type") {
         part.contentType = value;
       }
@@ -64,6 +85,9 @@
         const rest = bytes.length - position - 2;
         return rest === 0 || (rest === 2 && startsWith(bytes, position + 2, ascii("\r\n"))) ? entries : null;
       }
+      // Transport padding.
+      // https://www.rfc-editor.org/rfc/rfc2046#section-5.1.1
+      while (bytes[position] === 0x20 || bytes[position] === 0x09) position++;
       if (!startsWith(bytes, position, ascii("\r\n"))) return null;
       const part = parseHeaders(bytes, position + 2);
       if (part === null) return null;

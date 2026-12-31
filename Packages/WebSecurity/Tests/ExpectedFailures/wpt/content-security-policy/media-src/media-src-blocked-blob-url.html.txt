@@ -1,0 +1,2 @@
+Audio with blob: URL blocked when blob: not in media-src
+Video with blob: URL blocked when blob: not in media-src

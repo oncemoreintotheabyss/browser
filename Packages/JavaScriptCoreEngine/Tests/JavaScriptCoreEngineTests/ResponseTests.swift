@@ -37,6 +37,13 @@ import Testing
     )
   }
 
+  @Test func aConsumedBodysStreamIsLocked() throws {
+    let page = DocumentPage("bindings.html", headerRules: FakeHeaderRules())
+    try page.run("body-consumed.js")
+
+    #expect(page.messages == ["true true TypeError", "text abc"])
+  }
+
   @Test func blobFormDataAndSearchParamsBodiesCarryTheirTypes() throws {
     let page = DocumentPage(
       "bindings.html", headerRules: FakeHeaderRules(), forms: PageForms(),
@@ -48,6 +55,26 @@ import Testing
         "text/x application/x-www-form-urlencoded;charset=UTF-8 true",
         "text/html a=1+2 \"line\\r\\nbreak\" f.txt text/x \u{e9} TypeError TypeError",
         "data",
+      ]
+    )
+  }
+
+  /// Parameters in any order, quoted or not, and padding after a boundary.
+  @Test func formDataReadsThePartsServersWrite() throws {
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), forms: PageForms(),
+      mimeTypes: PageMIMETypes())
+    try page.run("body-multipart.js")
+
+    #expect(
+      page.messages == [
+        #"form-data;name="a": a=v"#,
+        "form-data; name=a: a=v",
+        #"Form-Data ; charset=x; NAME="a" ;: a=v"#,
+        #"form-data; filename=f.txt; name="a;b": a;b=File f.txt"#,
+        "form-data; filename=f.txt: TypeError",
+        #"attachment; name="a": TypeError"#,
+        #"form-data; name="a" b: TypeError"#,
       ]
     )
   }

@@ -9,19 +9,39 @@ import WPTTestharness
 /// `WPTTestharness`, in JavaScriptCore, judged by upstream's `testharness.js`, as
 /// `WPTTrustedTypesPageTests` runs `trusted-types/`, each `script` element checked against the
 /// page's policies (`PageScriptChecks`), as is each event handler content attribute
-/// (`PageHandlerChecks`), and its nonces hidden when a header delivered one
-/// (`PagePolicyDelivery`).
+/// (`PageHandlerChecks`) and each request its window makes (`PageRequestChecks`,
+/// `PageWebSockets`), and its nonces hidden when a header delivered one
+/// (`PagePolicyDelivery`). What it fetches is answered from the checkout (`CheckoutFetcher`),
+/// so a page that needs a redirect or a handler the server runs fails.
 ///
 /// The directories listed are those whose pages check what a policy does to scripts,
-/// event handlers, and nonces, less the files `PortedFiles` reports. A page's header policies are those of the
-/// headers served with it, a `.sub.headers` file's with wptserve's substitutions applied
-/// (`TestharnessPage.servedHeaders`). A page in another encoding than UTF-8 is left out.
+/// event handlers, nonces, and requests, less the files `PortedFiles` reports. A page's header
+/// policies are those of the headers served with it, a `.sub.headers` file's with wptserve's
+/// substitutions applied (`TestharnessPage.servedHeaders`). A page in another encoding than
+/// UTF-8 is left out.
 @Suite struct WPTCSPPageTests {
   static let directories = [
+    "content-security-policy/base-uri",
+    "content-security-policy/blob",
+    "content-security-policy/child-src",
+    "content-security-policy/connect-src",
+    "content-security-policy/default-src",
+    "content-security-policy/font-src",
+    "content-security-policy/form-action",
+    "content-security-policy/frame-ancestors",
+    "content-security-policy/frame-src",
+    "content-security-policy/img-src",
+    "content-security-policy/inheritance",
+    "content-security-policy/media-src",
+    "content-security-policy/navigation",
     "content-security-policy/nonce-hiding",
+    "content-security-policy/object-src",
+    "content-security-policy/resource-hints",
+    "content-security-policy/sandbox",
     "content-security-policy/script-src",
     "content-security-policy/script-src-attr-elem",
     "content-security-policy/unsafe-hashes",
+    "content-security-policy/url-hashes",
   ]
 
   /// Every test file in the directories that runs here, one argument each.
@@ -56,17 +76,21 @@ import WPTTestharness
 
   @MainActor
   @Test(arguments: files)
-  func file(path: String) throws {
+  func file(path: String) async throws {
     let suiteFolder = WPTNotRunYetTests.suiteFolder
     let origin = path.contains(".https.") ? TestharnessPage.secureOrigin : TestharnessPage.origin
     let page = TestharnessPage(path: path, root: suiteFolder, origin: origin)
     let headers = page.servedHeaders
-    let results = try page.run(
+    let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
-      computedStyle: NoPageComputedStyle(), urls: PageURLs(),
+      computedStyle: NoPageComputedStyle(), headerRules: PermissiveHeaderRules(),
+      urls: PageURLs(), forms: PageForms(), encodings: PageEncodings(),
       policyDelivery: PagePolicyDelivery(servedHeaders: headers),
       eventHandlerAttributes: PageHandlerChecks(servedHeaders: headers),
-      scriptPolicy: PageScriptChecks(servedHeaders: headers))
+      webSockets: PageWebSockets(servedHeaders: headers),
+      scriptPolicy: PageScriptChecks(servedHeaders: headers),
+      requestPolicy: PageRequestChecks(servedHeaders: headers),
+      fetcher: CheckoutFetcher(page: page))
     let file = WPTTestFile(
       path: path, suiteFolder: suiteFolder, fetchedFolders: WPTNotRunYetTests.fetchedFolders)
     let counted = try WPTSubtestCounter().count(file)

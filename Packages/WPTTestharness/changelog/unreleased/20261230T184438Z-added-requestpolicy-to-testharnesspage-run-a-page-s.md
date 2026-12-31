@@ -1,0 +1,1 @@
+- Added `requestPolicy` to `TestharnessPage.run`: a page's fetches, images, style sheets, and iframes checked against its Content Security Policy.

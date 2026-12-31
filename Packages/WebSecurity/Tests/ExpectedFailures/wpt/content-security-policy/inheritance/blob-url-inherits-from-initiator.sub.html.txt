@@ -1,0 +1,3 @@
+(harness)
+Initiator is cross-origin with target frame.
+Initiator is same-origin with target frame.

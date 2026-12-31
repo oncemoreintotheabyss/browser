@@ -1,0 +1,2 @@
+CSP connect-src self vs WebTransport. Expecting connect-src
+CSP connect-src self vs serverCertificateHashes. Expecting connect-src

@@ -1,0 +1,1 @@
+- Ran upstream's fetch directive pages (`connect-src`, `img-src`, `media-src`, and the like), `base-uri` included, each request a page makes checked against its policy.

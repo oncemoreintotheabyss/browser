@@ -1,0 +1,9 @@
+url hashes should allow module script with a single-dot segment in its URL string by its URL string
+url hashes should allow module script with an absolute URL string by its URL string
+url hashes should allow script imported by a module script with a single-dot segment in its URL string by its URL string
+url hashes should allow script imported by a module script with an absolute URL string by its URL string
+url hashes should allow script imported with import() by a module script with a single-dot segment in its URL string by its URL string
+url hashes should allow script imported with import() by a module script with an absolute URL string by its URL string
+url hashes should not allow module script with a single-dot segment in its URL string by the URL string without it
+url hashes should not allow script imported by a module script with a single-dot segment in its URL string by the URL string without it
+url hashes should not allow script imported with import() by a module script with a single-dot segment in its URL string by the URL string without it

@@ -1,0 +1,1 @@
+- Recorded the XMLHttpRequest timeout pages, which now get the long harness timeout their meta elements ask for.

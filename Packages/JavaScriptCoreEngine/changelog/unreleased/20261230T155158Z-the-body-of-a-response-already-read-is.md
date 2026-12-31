@@ -1,0 +1,1 @@
+- The `body` of a response already read is a locked stream, and an aborted body rejects every read with the abort's reason (#3872).

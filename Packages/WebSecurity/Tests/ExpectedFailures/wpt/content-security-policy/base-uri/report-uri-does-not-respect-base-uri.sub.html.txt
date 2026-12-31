@@ -1,0 +1,3 @@
+(harness)
+Event is fired
+Test that image does not load

@@ -1,0 +1,2 @@
+base-uri 'self' blocks foreign-origin sandboxed iframes.
+base-uri 'self' works with same-origin sandboxed iframes.

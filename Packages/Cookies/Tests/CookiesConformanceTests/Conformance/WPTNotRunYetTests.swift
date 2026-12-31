@@ -66,7 +66,8 @@ import WPTSubtests
   /// The folders `script/bootstrap` fetches: scripts are read only from these, so that the
   /// counts do not depend on what other packages fetched into the shared cache.
   static let fetchedFolders = [
-    "cookies", "cookiestore", "interfaces", "resources", "storage-access-api",
+    "cookies", "cookiestore", "interfaces", "resources",
+    "service-workers/service-worker/resources", "storage-access-api",
   ]
 
   static func testFiles() throws -> [WPTTestFile] {

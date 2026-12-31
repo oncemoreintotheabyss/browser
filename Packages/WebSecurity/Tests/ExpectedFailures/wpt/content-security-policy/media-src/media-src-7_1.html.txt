@@ -1,0 +1,4 @@
+(harness)
+In-policy async video source element
+In-policy async video src
+Should not fire policy violation events

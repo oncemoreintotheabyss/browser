@@ -1,0 +1,2 @@
+(harness)
+Blocked CSS filter: SVG

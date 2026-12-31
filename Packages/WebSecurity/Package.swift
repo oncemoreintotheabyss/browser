@@ -32,6 +32,7 @@ let package = Package(
     // testharness.js.
     .package(path: "../DocumentParser"),
     .package(path: "../DOM"),
+    .package(path: "../FormEncoding"),
     .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../ScriptEngineInterface"),
     .package(path: "../WPTTestharness"),
@@ -61,8 +62,9 @@ let package = Package(
     .testTarget(
       name: "WebSecurityConformanceTests",
       dependencies: [
-        "ConformanceRunner", "DocumentParser", "DOM", "HTMLParser", "Infra", "JavaScriptCoreEngine",
-        "JSParser", "MIMESniffing", "ScriptEngineInterface", "Selectors", "Style", "TextEncoding",
+        "ConformanceRunner", "DocumentParser", "DOM", "FormEncoding", "HTMLParser", "Infra",
+        "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface", "Selectors",
+        "Style", "TextEncoding",
         "WebSecurity", "WebURL", "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [

@@ -1,0 +1,3 @@
+document.open() does not change delivered CSPs.
+document.open() keeps inherited CSPs on initial about:blank.
+document.open() keeps inherited CSPs on transient about:blank.

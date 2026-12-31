@@ -131,6 +131,7 @@
       let settled = false;
       let id = null;
       let body = null;
+      let fetched = null;
       let releaseKeepalive = () => {};
       const settle = (action, value) => {
         if (settled) return;
@@ -140,7 +141,10 @@
       // https://fetch.spec.whatwg.org/#abort-fetch
       bindings.addAbortAlgorithm(signal, () => {
         settle(reject, signal.reason);
-        if (body !== null) body.error(signal.reason);
+        if (body !== null) {
+          bindings.abortBody(fetched, signal.reason);
+          body.error(signal.reason);
+        }
         if (id !== null) native.cancelFetch(id);
         releaseKeepalive();
       });
@@ -160,6 +164,7 @@
         if (startTime !== undefined) bindings.markResourceTiming(request.url, initiatorType, startTime);
         const made = bodyStream(answeredID, () => releaseKeepalive());
         const response = bindings.makeFetchedResponse(fields, request.method, made.stream);
+        fetched = response;
         // An opaque response's body is only hidden: its fetch goes on until it ends or the
         // signal aborts it. Any other null body has nothing to read.
         if (bindings.bodyOf(response).stream === made.stream) body = made;

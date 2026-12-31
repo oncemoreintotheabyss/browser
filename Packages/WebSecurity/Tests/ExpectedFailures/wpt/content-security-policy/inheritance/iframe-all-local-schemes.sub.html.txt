@@ -1,0 +1,11 @@
+(harness)
+<iframe sandbox src='blob:...'>'s inherits policy. (opaque origin sandbox)
+<iframe src='blob:...'>'s inherits policy.
+<iframe src='data:...'>'s inherits policy.
+<iframe src='javascript:...'>'s inherits policy (dynamically inserted <img> is blocked)
+<iframe src='javascript:...'>'s inherits policy (static <img> is blocked)
+<iframe srcdoc>'s inherits policy.
+<iframe>'s about:blank inherits policy.
+window about:blank inherits policy.
+window url='blob:...' inherits policy.
+window url='javascript:...'>'s inherits policy (static <img> is blocked)

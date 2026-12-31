@@ -1,0 +1,1 @@
+- Ran the cookiestore idlharness page whole, serving the test pages the interface files it asks for.

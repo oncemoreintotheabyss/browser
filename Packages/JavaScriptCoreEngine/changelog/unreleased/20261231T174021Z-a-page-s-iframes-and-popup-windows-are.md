@@ -1,0 +1,1 @@
+- A page's iframes and popup windows are made faster: the bindings' scripts are read from disk once, not for every window.

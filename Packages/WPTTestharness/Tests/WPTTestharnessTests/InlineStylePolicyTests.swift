@@ -26,13 +26,13 @@ private struct NoComputedStyle: ComputedStyleReading {
 @MainActor
 private final class MarkerStylePolicy: InlineStyleChecking {
   func styleElement(
-    _ element: NodeID, text: String, nonce: String, in tree: DOMTree
+    _ element: NodeID, text: String, nonce: String, isParserInserted: Bool, in tree: DOMTree
   ) -> InlineBehaviorCheck {
     InlineBehaviorCheck(isBlocked: text.contains("blocked"))
   }
 
   func styleAttribute(
-    _ element: NodeID, value: String, in tree: DOMTree
+    _ element: NodeID, value: String, isParserInserted: Bool, in tree: DOMTree
   ) -> InlineBehaviorCheck {
     InlineBehaviorCheck(isBlocked: value.contains("blocked"))
   }

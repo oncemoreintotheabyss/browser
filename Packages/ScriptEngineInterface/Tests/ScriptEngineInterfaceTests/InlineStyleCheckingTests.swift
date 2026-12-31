@@ -10,13 +10,13 @@ private final class MarkerStylePolicy: InlineStyleChecking {
   private(set) var applied: [NodeID] = []
 
   func styleElement(
-    _ element: NodeID, text: String, nonce: String, in tree: DOMTree
+    _ element: NodeID, text: String, nonce: String, isParserInserted: Bool, in tree: DOMTree
   ) -> InlineBehaviorCheck {
     check(text, isAllowed: !nonce.isEmpty, directive: "style-src-elem")
   }
 
   func styleAttribute(
-    _ element: NodeID, value: String, in tree: DOMTree
+    _ element: NodeID, value: String, isParserInserted: Bool, in tree: DOMTree
   ) -> InlineBehaviorCheck {
     check(value, isAllowed: false, directive: "style-src-attr")
   }
@@ -64,9 +64,12 @@ private struct NoComputedStyle: ComputedStyleReading {
       computedStyle: NoComputedStyle(), inlineStyles: policy)
     let checking = try #require(host.inlineStyles)
 
-    let blocked = checking.styleElement(style, text: ".blocked {}", nonce: "", in: host.tree.dom)
-    let allowed = checking.styleElement(style, text: ".blocked {}", nonce: "a", in: host.tree.dom)
-    let attribute = checking.styleAttribute(style, value: "--blocked: 1", in: host.tree.dom)
+    let blocked = checking.styleElement(
+      style, text: ".blocked {}", nonce: "", isParserInserted: true, in: host.tree.dom)
+    let allowed = checking.styleElement(
+      style, text: ".blocked {}", nonce: "a", isParserInserted: true, in: host.tree.dom)
+    let attribute = checking.styleAttribute(
+      style, value: "--blocked: 1", isParserInserted: false, in: host.tree.dom)
     checking.styleAttributeApplies(style, in: host.tree.dom)
 
     #expect(blocked.isBlocked)

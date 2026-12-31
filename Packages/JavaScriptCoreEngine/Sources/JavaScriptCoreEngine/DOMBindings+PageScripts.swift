@@ -11,7 +11,7 @@ extension DOMBindings {
     updateParserInsertedFrames()
     hideConnectedNonces()
     readParserEventHandlerAttributes()
-    updateInlineStyles()
+    updateInlineStyles(isParserInserted: true)
     shared.invokeMethod("refreshNamedElements", withArguments: [])
   }
 

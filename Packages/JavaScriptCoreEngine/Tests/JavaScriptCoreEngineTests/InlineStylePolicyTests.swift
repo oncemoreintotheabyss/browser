@@ -47,7 +47,9 @@ import Testing
         "allowed lime",
       ])
     #expect(
-      policy.asked.suffix(3) == ["color: blocked", "color: blocked", "color: lime"])
+      policy.asked.dropFirst(5) == [
+        "color: blocked", "color: blocked", "color: blocked", "color: lime",
+      ])
     #expect(policy.applied == ["color: blocked too;", "color: blocked too;"])
   }
 
@@ -72,6 +74,16 @@ import Testing
     #expect(
       policy.asked.suffix(4) == [".one {}", ".blocked-two {}", ".three {}", ".blocked-nonced {}"])
     #expect(page.messages == ["load .one {}", "error .blocked-two {}", "load .three {}"])
+  }
+
+  @Test func theCheckIsToldWhichStylesTheParserSet() throws {
+    let policy = MarkerStylePolicy()
+    let page = page(policy)
+
+    try page.run("inline-style-elements.js")
+    try page.run("inline-style-attributes.js")
+
+    #expect(policy.askedOfParser == Array(policy.asked.prefix(5)))
   }
 
   @Test func withoutTheChecksNothingIsBlockedAndNoStyleElementFires() throws {

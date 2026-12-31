@@ -9,6 +9,10 @@ import DOM
 /// `element.style`, fires `load` or `error` at a `style` element, and fires the violations a
 /// check gives, in a task.
 ///
+/// `isParserInserted` says that the parser set the style. The engine asks about those before
+/// the next script runs, by when the parser may have met a `<meta>` policy that came after the
+/// style and so does not apply to it.
+///
 /// A page's child windows ask the same checks over trees of their own, whose elements may have
 /// the same IDs.
 ///
@@ -22,13 +26,13 @@ public protocol InlineStyleChecking: AnyObject {
   /// `nonce` is its [[CryptographicNonce]], which nonce hiding may have emptied its `nonce`
   /// attribute of.
   func styleElement(
-    _ element: NodeID, text: String, nonce: String, in tree: DOMTree
+    _ element: NodeID, text: String, nonce: String, isParserInserted: Bool, in tree: DOMTree
   ) -> InlineBehaviorCheck
 
   /// Whether `element`'s `style` attribute, set to `value` by markup or by a script's
   /// `setAttribute()`, is blocked, and the violations to report.
   func styleAttribute(
-    _ element: NodeID, value: String, in tree: DOMTree
+    _ element: NodeID, value: String, isParserInserted: Bool, in tree: DOMTree
   ) -> InlineBehaviorCheck
 
   /// A script changed `element`'s declarations through `element.style`, or cloned an element

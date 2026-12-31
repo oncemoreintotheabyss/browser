@@ -1,0 +1,1 @@
+eval of a string should be checked by CSP

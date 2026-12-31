@@ -1,26 +1,26 @@
 {
   "area" : "Networking",
   "errata" : 0,
-  "errors" : 0,
-  "expectedFailures" : 0,
+  "errors" : 1,
+  "expectedFailures" : 1,
   "name" : "wpt content-security-policy",
   "package" : "WebSecurity",
   "passing" : 0,
   "path" : "content-security-policy/generic/image-document-ignores-csp-for-loading-main-image.tentative.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 1
+    "not registered by the page" : 1
   },
   "skipped" : 1,
   "spec" : "CSP3",
   "standings" : {
     "tentative" : {
       "passing" : 0,
-      "total" : 0,
-      "upstreamTotal" : 1
+      "total" : 1,
+      "upstreamTotal" : 2
     }
   },
   "suite" : "wpt",
-  "total" : 0,
-  "upstreamTotal" : 1
+  "total" : 1,
+  "upstreamTotal" : 2
 }

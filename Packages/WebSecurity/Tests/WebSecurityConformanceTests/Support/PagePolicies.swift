@@ -28,11 +28,13 @@ struct PagePolicies {
   /// Whether the headers served with the page deliver a policy, enforced or report-only.
   var hasHeaderPolicies: Bool { !headerPolicies.isEmpty }
 
-  /// The document's CSP list:the response's policies, then its `<meta>` elements'.
+  /// The document's CSP list: the response's policies, then those of the `<meta>` elements in
+  /// its `head`.
   func list(of document: NodeID, in tree: DOMTree) -> CSPList {
     let metaPolicies = tree.elements(withTagName: "meta", in: document).compactMap { meta in
       let equiv = tree.attribute(localName: "http-equiv", namespace: nil, of: meta)
       guard equiv?.lowercased() == "content-security-policy",
+        let parent = tree.parent(of: meta), tree.localName(of: parent) == "head",
         let content = tree.attribute(localName: "content", namespace: nil, of: meta)
       else { return nil as ContentSecurityPolicy? }
       return ContentSecurityPolicy(parsingMetaContent: content)

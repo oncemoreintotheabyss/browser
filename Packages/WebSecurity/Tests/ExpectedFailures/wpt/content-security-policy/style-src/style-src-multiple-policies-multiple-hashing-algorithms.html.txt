@@ -1,2 +1,1 @@
 (harness)
-Test that style loads if allowed by proper hash values

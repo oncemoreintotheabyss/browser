@@ -40,10 +40,14 @@ final class PagePolicies {
   var hasHeaderPolicies: Bool { !headerPolicies.isEmpty }
 
   /// The document's CSP list: the response's policies, then those of the `<meta>` elements in
-  /// its `head`, then those of the ones removed from it.
+  /// its `head`, then those of the ones removed from it. For an element the parser inserted,
+  /// checked after the parser went on, it leaves out the `<meta>` elements that come later in
+  /// the document, whose policies were not there yet.
   ///
   /// https://w3c.github.io/webappsec-csp/#meta-element
-  func list(of document: NodeID, in tree: DOMTree) -> CSPList {
+  func list(
+    of document: NodeID, in tree: DOMTree, forParserInserted inserted: NodeID? = nil
+  ) -> CSPList {
     let elements = tree.elements(withTagName: "meta", in: document).compactMap { meta in
       Self.isInHead(meta, in: tree) ? Self.deliveringElement(meta, in: tree) : nil
     }
@@ -53,9 +57,12 @@ final class PagePolicies {
         && tree.nodeDocument(of: found.element) == document
     }
     delivered.formUnion(elements)
-    let metaPolicies = (elements + removed).compactMap {
-      ContentSecurityPolicy(parsingMetaContent: $0.content)
+    let later = inserted.map { inserted in
+      Set(tree.descendants(of: document).drop { $0 != inserted })
     }
+    let metaPolicies = (elements + removed)
+      .filter { later?.contains($0.element) != true }
+      .compactMap { ContentSecurityPolicy(parsingMetaContent: $0.content) }
     let origin = (WebURL(tree.url(of: document)) ?? WebURL("about:blank")!).origin
     return CSPList(policies: headerPolicies + metaPolicies, selfOrigin: origin)
   }

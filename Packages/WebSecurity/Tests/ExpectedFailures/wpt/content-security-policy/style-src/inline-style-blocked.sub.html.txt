@@ -1,3 +1,1 @@
-(harness)
 Inline style element is blocked by CSP.
-Triggers securitypolicyviolation.

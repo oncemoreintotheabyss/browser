@@ -51,4 +51,20 @@ import WPTTestharness
     #expect(directives(of: document, in: tree, by: policies) == ["img-src"])
     #expect(directives(of: document, in: tree, by: PagePolicies(servedHeaders: [])).isEmpty)
   }
+
+  @Test func aLaterMetaElementsPolicyIsNotThereForAnElementTheParserInserted() throws {
+    let html = try String(
+      contentsOf: Suite.fixture("content-security-policy/meta-policies.html"), encoding: .utf8)
+    var tree = DocumentTree()
+    let document = tree.parseDocument(html)
+    let title = try #require(tree.dom.elements(withTagName: "title", in: document).first)
+    let body = try #require(tree.dom.elements(withTagName: "body", in: document).first)
+    let policies = PagePolicies(servedHeaders: [])
+
+    let before = policies.list(of: document, in: tree.dom, forParserInserted: title)
+    let after = policies.list(of: document, in: tree.dom, forParserInserted: body)
+
+    #expect(before.policies.isEmpty)
+    #expect(after.policies.count == 1)
+  }
 }

@@ -1,0 +1,1 @@
+- Checked a page's inline styles against its policies as they are set in `content-security-policy/`'s page runs.

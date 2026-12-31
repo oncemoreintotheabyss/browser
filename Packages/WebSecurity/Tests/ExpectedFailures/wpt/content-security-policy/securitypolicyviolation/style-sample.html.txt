@@ -1,3 +1,0 @@
-(harness)
-Inline style attributes should have a sample.
-Inline style blocks should have a sample.

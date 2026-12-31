@@ -96,14 +96,16 @@ import WPTTestharness
     let origin = path.contains(".https.") ? TestharnessPage.secureOrigin : TestharnessPage.origin
     let page = TestharnessPage(path: path, root: suiteFolder, origin: origin)
     let headers = page.servedHeaders
+    let inlineStyles = PageInlineStyles(servedHeaders: headers)
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
-      computedStyle: PageComputedStyle(servedHeaders: headers),
+      computedStyle: PageComputedStyle(inlineStyles: inlineStyles),
       headerRules: PermissiveHeaderRules(),
       urls: PageURLs(), forms: PageForms(), encodings: PageEncodings(),
       styleDeclarations: PageStyleDeclarations(),
       policyDelivery: PagePolicyDelivery(servedHeaders: headers),
       eventHandlerAttributes: PageHandlerChecks(servedHeaders: headers),
+      inlineStyles: inlineStyles,
       webSockets: PageWebSockets(servedHeaders: headers),
       scriptPolicy: PageScriptChecks(servedHeaders: headers),
       requestPolicy: PageRequestChecks(servedHeaders: headers),

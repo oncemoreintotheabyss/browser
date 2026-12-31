@@ -131,8 +131,8 @@ final class DOMBindings {
     installTrustedTypesFunctions()
     installWebSocketFunctions()
     installWindowGeometryFunctions()
-    for name in Self.scripts {
-      runBindingScript(named: name)
+    for script in BindingScript.all {
+      script.run(in: context, withArguments: [native, shared])
     }
   }
 
@@ -193,14 +193,5 @@ final class DOMBindings {
     let exception = shared.invokeMethod(
       "makeDOMException", withArguments: [error.exceptionName, error.exceptionName])
     context.exception = exception
-  }
-
-  private func runBindingScript(named name: String) {
-    guard
-      let url = Bundle.module.url(forResource: name, withExtension: "js", subdirectory: "Bindings"),
-      let source = try? String(contentsOf: url, encoding: .utf8)
-    else { preconditionFailure("No binding script \(name).js") }
-    let function = context.evaluateScript(source, withSourceURL: url)
-    _ = function?.call(withArguments: [native, shared])
   }
 }

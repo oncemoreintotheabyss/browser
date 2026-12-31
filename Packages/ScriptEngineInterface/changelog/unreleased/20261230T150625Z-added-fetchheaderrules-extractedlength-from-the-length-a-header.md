@@ -1,0 +1,1 @@
+- Added `FetchHeaderRules.extractedLength(from:)`, the length a header list's `Content-Length` gives its body (#3865).

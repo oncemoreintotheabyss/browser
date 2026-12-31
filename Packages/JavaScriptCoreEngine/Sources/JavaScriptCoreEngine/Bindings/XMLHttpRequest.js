@@ -232,17 +232,30 @@
     return changed.length === 0 ? href : changed[1];
   }
 
+  // The length of the body that progress events tell: its Content-Length's, or 0 when that is
+  // not known. A Content-Encoding makes it unknown, as the header counts the encoded bytes
+  // and the events count the decoded ones; so does a body longer than its length, whose
+  // encoding a cross-origin response may hide.
+  // https://fetch.spec.whatwg.org/#header-list-extract-a-length
+  function bodyLength(current, transmitted) {
+    const headers = flat(current.response.headers);
+    if (native.headerListGet(headers, "content-encoding") !== null) return 0;
+    const length = native.headerListExtractLength(headers);
+    return length < transmitted ? 0 : length;
+  }
+
   // https://xhr.spec.whatwg.org/#handle-response-end-of-body
   function endOfBody(xhr, current, fetch) {
     if (!current.sendFlag || current.fetch !== fetch) return;
     const transmitted = current.received === null ? 0 : current.received.length;
-    if (!current.synchronous) fireProgress(xhr, "progress", transmitted, transmitted);
+    const length = bodyLength(current, transmitted);
+    if (!current.synchronous) fireProgress(xhr, "progress", transmitted, length);
     current.readyState = 4;
     current.sendFlag = false;
     current.fetch = null;
     fire(xhr, "readystatechange");
-    fireProgress(xhr, "load", transmitted, transmitted);
-    fireProgress(xhr, "loadend", transmitted, transmitted);
+    fireProgress(xhr, "load", transmitted, length);
+    fireProgress(xhr, "loadend", transmitted, length);
   }
 
   // The response the page's fetcher answered with: its status, status text, header list,
@@ -275,7 +288,7 @@
       current.readyState = 3;
       fire(xhr, "readystatechange");
       if (current.fetch !== fetch) return;
-      fireProgress(xhr, "progress", bytes.length, bytes.length);
+      fireProgress(xhr, "progress", bytes.length, bodyLength(current, bytes.length));
     }
     endOfBody(xhr, current, fetch);
   }

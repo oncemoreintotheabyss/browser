@@ -59,6 +59,19 @@ public protocol FetchHeaderRules {
   ///
   /// https://fetch.spec.whatwg.org/#concept-header-list-sort-and-combine
   func sortedAndCombined(_ headers: [HeaderEntry]) -> [HeaderEntry]
+
+  /// The length of the body that the headers' `Content-Length` gives, or nil when they give
+  /// none, or values that disagree: what an `XMLHttpRequest`'s progress events tell as their
+  /// total.
+  ///
+  /// A page whose rules do not read lengths need not implement it: the default knows none.
+  ///
+  /// https://fetch.spec.whatwg.org/#header-list-extract-a-length
+  func extractedLength(from headers: [HeaderEntry]) -> Int?
+}
+
+extension FetchHeaderRules {
+  public func extractedLength(from headers: [HeaderEntry]) -> Int? { nil }
 }
 
 /// One header of a list, as it crosses the seam.

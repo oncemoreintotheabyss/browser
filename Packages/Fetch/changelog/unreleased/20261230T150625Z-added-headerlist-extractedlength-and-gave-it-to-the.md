@@ -1,0 +1,1 @@
+- Added `HeaderList.extractedLength`, and gave it to the page runs' `XMLHttpRequest` (#3865).

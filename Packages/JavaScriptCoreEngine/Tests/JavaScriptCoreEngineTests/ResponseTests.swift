@@ -52,6 +52,26 @@ import Testing
     )
   }
 
+  /// Parameters in any order, quoted or not, and padding after a boundary.
+  @Test func formDataReadsThePartsServersWrite() throws {
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), forms: PageForms(),
+      mimeTypes: PageMIMETypes())
+    try page.run("body-multipart.js")
+
+    #expect(
+      page.messages == [
+        #"form-data;name="a": a=v"#,
+        "form-data; name=a: a=v",
+        #"Form-Data ; charset=x; NAME="a" ;: a=v"#,
+        #"form-data; filename=f.txt; name="a;b": a;b=File f.txt"#,
+        "form-data; filename=f.txt: TypeError",
+        #"attachment; name="a": TypeError"#,
+        #"form-data; name="a" b: TypeError"#,
+      ]
+    )
+  }
+
   @Test func withoutFormEncodingsOrAMIMETypeParserFormAndBlobBodiesThrow() throws {
     let page = DocumentPage("bindings.html", headerRules: FakeHeaderRules())
     try page.run("body-without-forms.js")

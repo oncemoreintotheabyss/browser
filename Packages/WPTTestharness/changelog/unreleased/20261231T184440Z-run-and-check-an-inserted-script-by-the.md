@@ -1,0 +1,1 @@
+- Run and check an inserted script by the text the default Trusted Types policy gives.

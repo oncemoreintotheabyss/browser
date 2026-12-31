@@ -1,0 +1,10 @@
+const input = document.createElement("input");
+const withoutFiles = input.files;
+input.type = "file";
+const { files } = input;
+console.log(withoutFiles, files instanceof FileList, files.length, files.item(0), files === input.files);
+const other = document.createElement("input");
+other.type = "file";
+console.log(other.files === files, Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "files").enumerable);
+input.type = "text";
+console.log(input.files);

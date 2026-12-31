@@ -1,0 +1,1 @@
+- Added `input.files`: an empty `FileList` for a file input, null for any other.

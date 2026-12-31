@@ -26,6 +26,13 @@ import Testing
     #expect(fetcher.requests[1].body == nil)
   }
 
+  @Test func aRequestOfARemovedWindowCannotBeOpened() throws {
+    let page = makePage(fetcher: ManualFetcher())
+    try page.run("xhr-detached-window.js")
+
+    #expect(page.messages == ["InvalidStateError true"])
+  }
+
   @Test func anUploadListenerAsksForACORSPreflight() throws {
     let fetcher = ManualFetcher()
     try makePage(fetcher: fetcher, timers: ManualTimers()).run("xhr-upload-listener.js")

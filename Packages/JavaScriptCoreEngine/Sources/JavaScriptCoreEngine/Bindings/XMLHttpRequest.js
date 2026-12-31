@@ -58,7 +58,10 @@
 
   // Ends the fetch in flight, if any: the page's fetcher stops it, or the rest of its body.
   function terminate(current) {
-    if (current.fetch !== null && current.fetch.id !== null) native.cancelFetch(current.fetch.id);
+    if (current.fetch !== null) {
+      if (current.fetch.id !== null) native.cancelFetch(current.fetch.id);
+      current.fetch.leaveGroup();
+    }
     current.fetch = null;
     stopTimer(current);
   }
@@ -260,6 +263,7 @@
     stopTimer(current);
     current.readyState = 4;
     current.sendFlag = false;
+    fetch.leaveGroup();
     current.fetch = null;
     fire(xhr, "readystatechange");
     fireProgress(xhr, "load", transmitted, length);
@@ -308,7 +312,7 @@
   // Reads the body a piece at a time, each piece a task, until it ends or the fetch does.
   function readBody(xhr, current, fetch) {
     native.readBody(fetch.id, (kind, bytes) => {
-      if (current.fetch !== fetch) return;
+      if (current.fetch !== fetch || fetch.stopped) return;
       if (bindings.detached) {
         abortedByDocument(current);
         return;
@@ -351,18 +355,30 @@
     fireProgress(current.upload, "loadend", length, length);
   }
 
-  // A fetch in flight: its ID, once the page's fetcher gave one, and what the last progress
-  // event told, and when.
-  const newFetch = () => ({ id: null, told: null, toldAt: -Infinity });
+  // A fetch in flight: its ID, once the page's fetcher gave one, what the last progress event
+  // told, and when, and whether the document's fetches were stopped.
+  const newFetch = () => ({ id: null, told: null, toldAt: -Infinity, stopped: false, leaveGroup() {} });
+
+  // Ends a fetch that the document stopped, as window.stop() does: nothing more of it
+  // arrives, and a task tells the request, unless a script opened or aborted it meanwhile.
+  function stopFetch(xhr, current, fetch) {
+    fetch.stopped = true;
+    if (fetch.id !== null) native.cancelFetch(fetch.id);
+    stopTimer(current);
+    bindings.queueTask?.(() => {
+      if (current.fetch === fetch) requestError(xhr, current, "abort", "AbortError");
+    });
+  }
 
   function startFetch(xhr, current, bytes) {
     const fetch = newFetch();
     current.fetch = fetch;
+    fetch.leaveGroup = bindings.joinFetchGroup(() => stopFetch(xhr, current, fetch));
     current.sentAt = Date.now();
     startTimer(xhr, current);
     const answer = (id, ...answered) => {
       fetch.id = id;
-      if (current.fetch !== fetch) {
+      if (current.fetch !== fetch || fetch.stopped) {
         native.cancelFetch(id);
         return;
       }
@@ -427,6 +443,7 @@
     open(method, url, async = true, username = undefined, password = undefined) {
       const current = state(this);
       if (arguments.length < 2) throw new TypeError("open() needs a method and a URL");
+      if (bindings.detached) throw makeDOMException("InvalidStateError", "The document is not fully active");
       const name = bindings.byteString(method);
       const input = bindings.usvString(url);
       const isAsync = arguments.length < 3 ? true : Boolean(async);

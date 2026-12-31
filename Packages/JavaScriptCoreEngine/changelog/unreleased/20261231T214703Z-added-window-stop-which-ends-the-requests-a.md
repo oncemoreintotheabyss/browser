@@ -1,0 +1,1 @@
+- Added `window.stop()`, which ends the requests a document's scripts have in flight.

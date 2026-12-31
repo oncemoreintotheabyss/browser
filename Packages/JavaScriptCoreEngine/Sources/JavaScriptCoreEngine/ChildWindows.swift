@@ -98,6 +98,15 @@ final class ChildWindows {
     }
   }
 
+  /// Stops the fetches of every window's document, and of their iframes' documents.
+  ///
+  /// https://html.spec.whatwg.org/multipage/document-lifecycle.html#abort-a-document-and-its-descendants
+  func stopAll() {
+    for element in order {
+      windows[element]?.stopFetches()
+    }
+  }
+
   /// Detaches every window, as when the document's own window is detached.
   func detachAll() {
     for realm in windows.values { realm.detach() }

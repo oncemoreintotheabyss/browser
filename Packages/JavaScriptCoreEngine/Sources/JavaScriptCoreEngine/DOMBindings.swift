@@ -74,6 +74,9 @@ final class DOMBindings {
   /// looked for nonces to hide.
   var connectedNonceables: Set<NodeID> = []
 
+  /// What the page's Content Security Policy checks have said of the inline styles.
+  var inlineStyleChecks = InlineStyleChecks()
+
   private var nodes: [NodeID] = []
   private var handles: [NodeID: Int] = [:]
 

@@ -1,3 +1,4 @@
+import DOM
 import Foundation
 import ScriptEngineInterface
 
@@ -9,8 +10,17 @@ extension DOMBindings: SecurityPolicyViolationReporting {
   /// task, or at once in a realm with no timers. Nothing reads the tree before the task, so
   /// the page may report while the parser holds it.
   func report(_ violations: [SecurityPolicyViolation]) {
+    report(violations, at: nil)
+  }
+
+  /// Fires them at `element`, the violations' element, when it is still connected to the
+  /// document in the task.
+  ///
+  /// https://w3c.github.io/webappsec-csp/#report-violation
+  func report(_ violations: [SecurityPolicyViolation], at element: NodeID?) {
     guard !violations.isEmpty, let fire = shared.forProperty("fireViolations") else { return }
-    let arguments: [Any] = [Self.violationObjects(violations)]
+    var arguments: [Any] = [Self.violationObjects(violations)]
+    if let element { arguments.append(handle(for: element)) }
     guard let timers = host.timers else {
       return callFromHost(fire, withArguments: arguments)
     }

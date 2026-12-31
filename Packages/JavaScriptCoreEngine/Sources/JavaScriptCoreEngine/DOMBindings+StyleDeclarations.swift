@@ -71,8 +71,12 @@ extension DOMBindings {
     }
   }
 
+  /// The declarations of the element's `style` attribute; none when the page's Content
+  /// Security Policy blocked it.
   private func styleDeclarations(of element: NodeID) -> [StyleDeclaration] {
-    guard let parser = host.styleDeclarations else { return [] }
+    guard let parser = host.styleDeclarations,
+      !inlineStyleChecks.blockedAttributes.contains(element)
+    else { return [] }
     return parser.declarations(in: host.tree.dom.attribute("style", of: element) ?? "")
   }
 
@@ -81,6 +85,7 @@ extension DOMBindings {
   ) throws(DOMError) {
     guard let parser = host.styleDeclarations else { return }
     try host.tree.dom.setAttribute("style", parser.serialize(declarations), on: element)
+    styleAttributeWasWritten(on: element)
   }
 
   /// `getPropertyPriority()`: "important" when every longhand the property sets is declared

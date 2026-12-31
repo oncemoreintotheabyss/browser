@@ -48,6 +48,7 @@ extension DOMBindings {
       // A clone keeps its original's "already started"; a script's clone is one of a script
       // that started far more often than not, so every one is taken as started.
       self.markScriptsStarted(in: copy)
+      self.copyStyleAttributeChecks(from: node, to: copy)
       return .node(copy)
     }
     installCreationFunctions()
@@ -79,10 +80,12 @@ extension DOMBindings {
   }
 
   /// What follows every mutation that can connect or remove an element: the nonces of the
-  /// elements it connected are hidden, the iframes' windows are brought up to date, the script
-  /// elements it connected go to the page, and the links it connected fetch their stylesheets.
+  /// elements it connected are hidden, the inline styles it connected or changed are checked,
+  /// the iframes' windows are brought up to date, the script elements it connected go to the
+  /// page, and the links it connected fetch their stylesheets.
   func treeDidChange() {
     hideConnectedNonces()
+    updateInlineStyles()
     updateFrames()
     updateScripts()
     updateStyleSheetLinks()

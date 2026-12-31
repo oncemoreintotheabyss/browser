@@ -41,7 +41,7 @@ extension DOMBindings {
   }
 
   /// https://dom.spec.whatwg.org/#concept-child-text-content
-  private func childTextContent(of element: NodeID) -> String {
+  func childTextContent(of element: NodeID) -> String {
     let dom = host.tree.dom
     return dom.children(of: element)
       .filter { [.text, .cdataSection].contains(dom.kind(of: $0)) }

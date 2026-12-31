@@ -1,0 +1,1 @@
+- Checked `style` elements and attributes against the page's Content Security Policy as they are set, firing their violations and a `style` element's `load` or `error`.

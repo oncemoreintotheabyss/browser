@@ -21,6 +21,7 @@ extension DOMBindings {
       try self.host.tree.dom.replaceData(
         of: node, offset: arguments.integer(1), count: arguments.integer(2),
         with: arguments.string(3))
+      self.updateInlineStyles()
       return .nothing
     }
     define("splitText") { [unowned self] arguments throws(DOMError) in

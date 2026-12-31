@@ -56,6 +56,7 @@ extension DOMBindings {
     "Range",
     "DOMParser",
     "CSSStyleDeclaration",
+    "InlineStyles",
     "CSS",
     "Window",
     "EventHandlers",

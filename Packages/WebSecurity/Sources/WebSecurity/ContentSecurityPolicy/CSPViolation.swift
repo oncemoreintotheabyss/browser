@@ -19,6 +19,8 @@ public struct CSPViolation: Sendable, Hashable {
     /// type for.
     case trustedTypesSink
     case url(WebURL)
+    /// The serialized origin, alone, of a cross-origin frame's URL.
+    case origin(String)
   }
 
   public var policy: ContentSecurityPolicy

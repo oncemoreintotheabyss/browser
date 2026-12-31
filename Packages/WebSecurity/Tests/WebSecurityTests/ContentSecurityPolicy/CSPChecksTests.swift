@@ -60,6 +60,19 @@ import WebURL
     #expect(violations.map(\.disposition) == [.report])
   }
 
+  @Test func aFrameAtAnotherOriginIsReportedByItsOriginAlone() throws {
+    let list = Self.list("frame-src 'none'; img-src 'none'", at: "https://a.example/")
+    let blocked = { (text: String, destination: RequestDestination) throws -> String in
+      let request = CSPRequest(url: Self.url(text), destination: destination)
+      let violation = try #require(list.shouldBlock(request).violations.first)
+      return CSPViolationReport.blockedURI(violation.resource)
+    }
+    #expect(try blocked("https://b.example:8443/x?y", .iframe) == "https://b.example:8443")
+    #expect(try blocked("https://a.example/x?y", .iframe) == "https://a.example/x?y")
+    #expect(try blocked("data:text/html,x", .iframe) == "data")
+    #expect(try blocked("https://b.example/x.png", .image) == "https://b.example/x.png")
+  }
+
   @Test func responsesAreCheckedAtTheirFinalURL() {
     let list = Self.list("img-src https://a.example", at: "https://a.example/")
     let request = CSPRequest(url: Self.url("https://a.example/i.png"), destination: .image)

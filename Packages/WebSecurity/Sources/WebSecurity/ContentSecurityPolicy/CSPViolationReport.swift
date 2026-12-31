@@ -52,6 +52,7 @@ public struct CSPViolationReport: Sendable, Hashable, Codable {
     switch resource {
     case .eval: "eval"
     case .inline: "inline"
+    case .origin(let origin): origin
     case .trustedTypesPolicy: "trusted-types-policy"
     case .trustedTypesSink: "trusted-types-sink"
     case .url(let url): stripped(url)

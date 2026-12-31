@@ -1,0 +1,1 @@
+- A blocked navigation of a frame to another origin is reported by that origin alone, as every browser does.

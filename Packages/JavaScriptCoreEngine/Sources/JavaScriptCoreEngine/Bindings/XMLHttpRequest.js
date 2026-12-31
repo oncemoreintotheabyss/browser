@@ -1,7 +1,8 @@
 // XMLHttpRequest, its request sent through the page's fetcher as fetch() sends one, its body
-// answered whole. Header rules, URL parsing, MIME types, and text decoding are the page's.
-// Defined only when the page gives a fetcher, header rules, and a URL parser. A synchronous
-// request waits for the page's fetcher to answer before send() returns.
+// read a piece at a time as it arrives. Header rules, URL parsing, MIME types, and text
+// decoding are the page's. Defined only when the page gives a fetcher, header rules, and a
+// URL parser. A synchronous request waits for the page's fetcher to answer before send()
+// returns.
 // https://xhr.spec.whatwg.org/
 (function (native, bindings) {
   "use strict";
@@ -15,6 +16,8 @@
   const failure = Symbol("failure");
   const responseTypes = ["", "arraybuffer", "blob", "document", "json", "text"];
   const nullBodyStatuses = [101, 103, 204, 205, 304];
+  // The least time between two rounds of a loading body's events, in milliseconds.
+  const loadingEventInterval = 50;
   const readyStates = { UNSENT: 0, OPENED: 1, HEADERS_RECEIVED: 2, LOADING: 3, DONE: 4 };
 
   function state(xhr) {
@@ -53,8 +56,9 @@
     current.timer = null;
   }
 
-  // Ends the fetch in flight, if any: its answer, when it comes, is dropped.
+  // Ends the fetch in flight, if any: the page's fetcher stops it, or the rest of its body.
   function terminate(current) {
+    if (current.fetch !== null && current.fetch.id !== null) native.cancelFetch(current.fetch.id);
     current.fetch = null;
     stopTimer(current);
   }
@@ -244,12 +248,16 @@
     return length < transmitted ? 0 : length;
   }
 
+  // The progress event is left out when the body's last piece already told its length, as
+  // shipping engines do and xhr/send-response-event-order.htm expects.
   // https://xhr.spec.whatwg.org/#handle-response-end-of-body
   function endOfBody(xhr, current, fetch) {
     if (!current.sendFlag || current.fetch !== fetch) return;
     const transmitted = current.received === null ? 0 : current.received.length;
     const length = bodyLength(current, transmitted);
-    if (!current.synchronous) fireProgress(xhr, "progress", transmitted, length);
+    if (!current.synchronous && fetch.told !== transmitted) fireProgress(xhr, "progress", transmitted, length);
+    if (current.fetch !== fetch) return;
+    stopTimer(current);
     current.readyState = 4;
     current.sendFlag = false;
     current.fetch = null;
@@ -260,37 +268,77 @@
 
   // The response the page's fetcher answered with: its status, status text, header list,
   // and URL list.
-  function responseOf([, status, statusText, headers, , urlList]) {
+  function responseOf([, status, statusText, headers], urlList) {
     const list = [];
     for (let index = 0; index + 1 < headers.length; index += 2) list.push([headers[index], headers[index + 1]]);
     return { status, statusText, headers: list, urlList };
   }
 
-  // The answered body's bytes, or null for a null body.
-  function bodyOf(current, [, status, , , body]) {
-    if (current.method === "HEAD" || nullBodyStatuses.includes(status)) return null;
-    return bindings.fromByteString(body);
+  const hasNullBody = (current, status) => current.method === "HEAD" || nullBodyStatuses.includes(status);
+
+  // Appends bytes to those received, in a buffer that doubles as it fills.
+  function receive(current, bytes) {
+    const start = current.received.length;
+    const length = start + bytes.length;
+    let buffer = current.received.buffer;
+    if (length > buffer.byteLength) {
+      const grown = new Uint8Array(Math.max(length, 2 * start));
+      grown.set(current.received);
+      buffer = grown.buffer;
+    }
+    current.received = new Uint8Array(buffer, 0, length);
+    current.received.set(bytes, start);
   }
 
   // https://xhr.spec.whatwg.org/#ref-for-process-response
   function processResponse(xhr, current, fetch, fields) {
-    current.response = responseOf(fields);
+    current.response = responseOf(fields, fields[4]);
     current.readyState = 2;
     fire(xhr, "readystatechange");
     if (current.fetch !== fetch || current.readyState !== 2) return;
-    const bytes = bodyOf(current, fields);
-    if (bytes === null) {
+    if (hasNullBody(current, current.response.status)) {
+      native.cancelFetch(fetch.id);
       endOfBody(xhr, current, fetch);
       return;
     }
-    current.received = bytes;
-    if (bytes.length > 0) {
-      current.readyState = 3;
-      fire(xhr, "readystatechange");
+    current.received = new Uint8Array(0);
+    readBody(xhr, current, fetch);
+  }
+
+  // Reads the body a piece at a time, each piece a task, until it ends or the fetch does.
+  function readBody(xhr, current, fetch) {
+    native.readBody(fetch.id, (kind, bytes) => {
       if (current.fetch !== fetch) return;
-      fireProgress(xhr, "progress", bytes.length, bodyLength(current, bytes.length));
-    }
-    endOfBody(xhr, current, fetch);
+      if (bindings.detached) {
+        abortedByDocument(current);
+        return;
+      }
+      if (kind === "failure") {
+        requestError(xhr, current, "error", "NetworkError");
+        return;
+      }
+      if (kind === "end") {
+        endOfBody(xhr, current, fetch);
+        return;
+      }
+      processBodyChunk(xhr, current, fetch, bindings.fromByteString(bytes));
+      if (current.fetch === fetch) readBody(xhr, current, fetch);
+    });
+  }
+
+  // The "processBodyChunk" steps of send(), whose events run at most once in
+  // `loadingEventInterval`.
+  // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
+  function processBodyChunk(xhr, current, fetch, bytes) {
+    receive(current, bytes);
+    const now = Date.now();
+    if (now - fetch.toldAt < loadingEventInterval) return;
+    fetch.toldAt = now;
+    current.readyState = 3;
+    fire(xhr, "readystatechange");
+    if (current.fetch !== fetch) return;
+    fetch.told = current.received.length;
+    fireProgress(xhr, "progress", fetch.told, bodyLength(current, fetch.told));
   }
 
   // https://xhr.spec.whatwg.org/#ref-for-process-request-end-of-body
@@ -303,14 +351,21 @@
     fireProgress(current.upload, "loadend", length, length);
   }
 
+  // A fetch in flight: its ID, once the page's fetcher gave one, and what the last progress
+  // event told, and when.
+  const newFetch = () => ({ id: null, told: null, toldAt: -Infinity });
+
   function startFetch(xhr, current, bytes) {
-    const fetch = {};
+    const fetch = newFetch();
     current.fetch = fetch;
     current.sentAt = Date.now();
     startTimer(xhr, current);
-    const answer = (...answered) => {
-      if (current.fetch !== fetch) return;
-      stopTimer(current);
+    const answer = (id, ...answered) => {
+      fetch.id = id;
+      if (current.fetch !== fetch) {
+        native.cancelFetch(id);
+        return;
+      }
       if (bindings.detached) {
         abortedByDocument(current);
         return;
@@ -323,7 +378,8 @@
       if (current.fetch !== fetch) return;
       processResponse(xhr, current, fetch, answered);
     };
-    native.fetch(requestFields(current), flat(current.headers), bytes === null ? null : bindings.toByteString(bytes), answer);
+    fetch.id = native.fetchStreaming(requestFields(current), flat(current.headers),
+      bytes === null ? null : bindings.toByteString(bytes), answer);
   }
 
   // The request's method, URL, mode, credentials, cache, redirect, referrer, referrer
@@ -339,7 +395,7 @@
   // A synchronous request: the page's fetcher answers before the call returns.
   // https://xhr.spec.whatwg.org/#dom-xmlhttprequest-send
   function sendSynchronously(xhr, current, bytes) {
-    const fetch = {};
+    const fetch = newFetch();
     current.fetch = fetch;
     const answered = native.fetchSynchronously(requestFields(current), flat(current.headers),
       bytes === null ? null : bindings.toByteString(bytes));
@@ -348,8 +404,8 @@
       requestError(xhr, current, "error", "NetworkError");
       return;
     }
-    current.response = responseOf(answered);
-    current.received = bodyOf(current, answered);
+    current.response = responseOf(answered, answered[5]);
+    current.received = hasNullBody(current, current.response.status) ? null : bindings.fromByteString(answered[4]);
     endOfBody(xhr, current, fetch);
   }
 

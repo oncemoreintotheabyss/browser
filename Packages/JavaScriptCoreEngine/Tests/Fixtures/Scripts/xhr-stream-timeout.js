@@ -1,0 +1,1 @@
+xhr.timeout = 5;

@@ -2,10 +2,10 @@ import DOM
 import JavaScriptCore
 import ScriptEngineInterface
 
-/// Native functions behind `fetch()`: `Bindings/Fetch.js` makes the request, the page's
-/// ``ResourceFetching`` fetches it, and the answer goes back to the script's callback. A
-/// header list crosses as one flat array of strings, name then value; a body as a byte
-/// string, one code point per byte, as header values do.
+/// Native functions behind `fetch()` and `XMLHttpRequest`: the binding scripts make the
+/// request, and the page's ``ResourceFetching`` fetches it. A header list crosses as one flat
+/// array of strings, name then value; a body as a byte string, one code point per byte, as
+/// header values do.
 ///
 /// https://fetch.spec.whatwg.org/#fetch-method
 extension DOMBindings {
@@ -15,22 +15,12 @@ extension DOMBindings {
     define("blocksAsMixedContent") { [unowned self] arguments in
       .boolean(self.host.fetcher?.blocksAsMixedContent(arguments.string(0)) ?? false)
     }
-    // `fetch(fields, headers, body, answer)`: `fields` is the method, URL, mode, credentials,
+    installStreamedFetchFunctions()
+    // `fetchSynchronously(fields, headers, body)`: `fields` is the method, URL, mode, credentials,
     // cache, redirect, referrer, referrer policy, integrity, and optionally "true" for the
     // use-CORS-preflight and use-URL-credentials flags, then for a `blob:` URL that names a
-    // blob, its type and bytes. `answer` gets the type,
-    // status, status text, headers, body, and URL list, or nothing for a network error.
-    define("fetch") { [unowned self] arguments in
-      guard let fetcher = self.host.fetcher, arguments.values.count > 3 else { return .nothing }
-      let answer = arguments.values[3]
-      fetcher.fetch(self.request(arguments)) { [weak self] response in
-        self?.callFromHost(answer, withArguments: response.map(Self.answerArguments) ?? [])
-      }
-      return .nothing
-    }
-    installStreamedFetchFunctions()
-    // `fetchSynchronously(fields, headers, body)`: the answer's fields as `fetch()`'s
-    // `answer` gets them, returned before the call returns; empty for a network error.
+    // blob, its type and bytes. Returns the type, status, status text, headers, body, and
+    // URL list, or an empty array for a network error, once the page has answered.
     define("fetchSynchronously") { [unowned self] arguments in
       guard let fetcher = self.host.fetcher,
         let response = fetcher.fetchSynchronously(self.request(arguments))
@@ -39,7 +29,7 @@ extension DOMBindings {
     }
   }
 
-  /// The request `fetch(fields, headers, body, answer)` describes, from the origin of the
+  /// The request `fetchSynchronously(fields, headers, body)` describes, from the origin of the
   /// realm's document.
   func request(_ arguments: NativeArguments) -> ResourceRequest {
     let fields = arguments.strings(0)

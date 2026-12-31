@@ -1,0 +1,1 @@
+- `XMLHttpRequest` reads its response's body as it arrives, firing `progress` events and showing `responseText` as it grows, and `abort()` and a timeout stop the request.

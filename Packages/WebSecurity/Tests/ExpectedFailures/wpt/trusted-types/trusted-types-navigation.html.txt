@@ -1,3 +1,4 @@
+(harness)
 Navigate a frame via anchor with javascript:-urls in enforcing mode.
 Navigate a frame via anchor with javascript:-urls in report-only mode.
 Navigate a frame via anchor with javascript:-urls w/ default policy in enforcing mode.

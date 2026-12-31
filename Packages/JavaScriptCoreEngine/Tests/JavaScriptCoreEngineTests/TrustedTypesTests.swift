@@ -24,4 +24,20 @@ import Testing
         "[object TrustedTypePolicyFactory] [object TrustedTypePolicy]",
       ])
   }
+
+  @Test func missingArgumentsAndAnotherReceiverThrow() throws {
+    let page = DocumentPage("bindings.html")
+
+    try page.run("trusted-types-arguments.js")
+
+    #expect(
+      page.messages == [
+        "TypeError TypeError TypeError",
+        "TypeError TypeError TypeError",
+        "TypeError TypeError TypeError",
+        "TypeError TypeError",
+        "TypeError [object TrustedTypePolicyFactory] get trustedTypes",
+        "1",
+      ])
+  }
 }

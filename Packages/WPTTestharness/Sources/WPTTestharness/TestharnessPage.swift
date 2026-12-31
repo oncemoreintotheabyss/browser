@@ -139,7 +139,7 @@ public struct TestharnessPage: Sendable {
   /// `sanitizing`, when given, configures its `Sanitizer` objects. `webSockets`, when given,
   /// connects its `WebSocket` objects. `windowGeometry`, when given, is its window's viewport,
   /// frame, and screen. `scriptPolicy`, when given, checks its documents' scripts against
-  /// their Content Security Policy.
+  /// their Content Security Policy, and `requestPolicy` the other requests its window makes.
   @MainActor
   public func run(
     engine: any PageScriptEngine,
@@ -164,6 +164,7 @@ public struct TestharnessPage: Sendable {
     webSockets: (any WebSocketConnecting)? = nil,
     windowGeometry: (any WindowGeometryReading)? = nil,
     scriptPolicy: (any ScriptPolicyChecking)? = nil,
+    requestPolicy: (any RequestPolicyChecking)? = nil,
     testDriver: (any TestDriving)? = nil,
     referrerPolicy: String = "",
     fetcher: any ResourceFetching
@@ -174,20 +175,26 @@ public struct TestharnessPage: Sendable {
       for: html, drivesTestDriver: driver != nil)
     let timers = VirtualTimers()
     let fetches = PageFetches(fetcher: fetcher, wallClock: wallClock)
+    let policedFetches = requestPolicy.map {
+      PolicedFetches(checking: $0, fetches: fetches, timers: timers)
+    }
     let cookies = cookieStore.map { PageCookies(cookies: $0, wallClock: wallClock) }
     let policy = PageScriptPolicy(checking: scriptPolicy)
-    let frames = PageFrames(page: self, timers: timers, fetches: fetches, policy: policy)
+    let frames = PageFrames(
+      page: self, timers: timers, fetches: fetches, policedFetches: policedFetches, policy: policy)
     let scriptElements = PageScriptElements(
       page: self, timers: timers, fetches: fetches, policy: policy)
     let host = DocumentHost(
       selectors: selectors, computedStyle: computedStyle, timers: timers,
-      headerRules: headerRules, urls: urls, urlPatterns: urlPatterns, fetcher: fetches,
-      forms: forms, mimeTypes: mimeTypes, encodings: encodings, base64: base64,
+      headerRules: headerRules, urls: urls, urlPatterns: urlPatterns,
+      fetcher: policedFetches ?? fetches, forms: forms, mimeTypes: mimeTypes, encodings: encodings,
+      base64: base64,
       cookieStore: cookies, documentCookies: documentCookies,
       styleDeclarations: styleDeclarations, frames: frames, scripts: scriptElements, images: images,
       baseURLs: baseURLs, trustedTypes: trustedTypes, policyDelivery: policyDelivery,
       eventHandlerAttributes: eventHandlerAttributes, sanitizing: sanitizing,
       webSockets: webSockets, windowGeometry: windowGeometry)
+    policedFetches?.host = host
     let run = PageRun(url: url, engine: engine, host: host, testDriver: driver)
     if let wallClock { run.follow(wallClock) }
     let offset = PageClockOffset()

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<title>Requests under the page's Content Security Policy</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+window.violations = [];
+document.addEventListener("securitypolicyviolation", (event) => {
+  window.violations.push(event.blockedURI);
+});
+const blocked = location.origin + "/support/blocked.txt";
+
+promise_test(async (test) => {
+  await promise_rejects_js(test, TypeError, fetch("support/blocked.txt"));
+}, "a blocked fetch is a network error");
+
+promise_test(async () => {
+  const response = await fetch("support/data-file.txt");
+  assert_true(response.ok);
+}, "an allowed fetch is answered");
+
+test(() => {
+  const request = new XMLHttpRequest();
+  request.open("GET", "support/blocked.txt", false);
+  assert_throws_dom("NetworkError", () => request.send());
+}, "a blocked synchronous request is a network error");
+
+promise_test(async () => {
+  const frame = document.createElement("iframe");
+  frame.src = "support/blocked.txt";
+  await new Promise((resolve) => {
+    frame.onload = resolve;
+    document.body.appendChild(frame);
+  });
+  assert_equals(frame.contentDocument.body.childNodes.length, 0);
+}, "a blocked frame loads an empty document");
+
+promise_test(async () => {
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert_array_equals(window.violations, [blocked, blocked, blocked]);
+}, "each blocked request's violations are fired at the document");
+
+promise_test(async () => {
+  const frame = document.createElement("iframe");
+  frame.onload = () => { frame.src = "support/blocked.txt"; };
+  document.body.appendChild(frame);
+  const response = await fetch("support/data-file.txt");
+  assert_true(response.ok);
+  frame.onload = null;
+}, "a blocked frame that asks again at each load leaves other fetches answered");
+</script>

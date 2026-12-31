@@ -1,0 +1,1 @@
+- Limited how many frame documents one page run loads, so a page that navigates a frame without end times out instead of using up memory.

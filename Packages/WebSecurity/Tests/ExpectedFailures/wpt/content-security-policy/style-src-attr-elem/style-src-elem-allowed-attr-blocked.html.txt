@@ -1,0 +1,3 @@
+(harness)
+Should fire a security policy violation for the attribute
+The attribute style should not be applied and the inline style should be applied

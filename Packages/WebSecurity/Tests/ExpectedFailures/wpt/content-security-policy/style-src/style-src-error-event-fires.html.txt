@@ -1,0 +1,3 @@
+(harness)
+Test error event fires on inline style
+Test error event fires on stylesheet link

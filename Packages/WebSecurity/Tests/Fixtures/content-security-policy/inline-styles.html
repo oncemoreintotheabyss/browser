@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Inline styles a policy allows and blocks</title>
+<meta http-equiv="Content-Security-Policy" content="style-src 'nonce-allowed'">
+<style nonce="allowed">p { margin-left: 1px; margin-right: 1px; margin-top: 1px }</style>
+<style>p { margin-left: 2px }</style>
+</head>
+<body>
+<p style="margin-right: 2px">Text</p>
+</body>
+</html>

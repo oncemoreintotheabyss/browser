@@ -1,0 +1,3 @@
+(harness)
+A security policy violation is reported for the moved style attribute
+The style attribute is not applied once the element is moved out of the template

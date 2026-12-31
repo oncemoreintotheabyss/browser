@@ -1,0 +1,2 @@
+(harness)
+Injected inline style should load with 'unsafe-inline'

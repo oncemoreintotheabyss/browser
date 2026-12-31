@@ -1,0 +1,1 @@
+- Ran `content-security-policy/style-src/` and `style-src-attr-elem/`, with the style their scripts read less what a policy blocks.

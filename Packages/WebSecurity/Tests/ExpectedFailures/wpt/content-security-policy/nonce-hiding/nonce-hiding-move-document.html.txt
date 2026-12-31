@@ -1,1 +1,0 @@
-Nonce isn't lost on document move

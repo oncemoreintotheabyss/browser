@@ -33,6 +33,18 @@ final class PolicedFetches: ResourceFetching {
     fetches.fetch(request, completion: completion)
   }
 
+  /// An iframe's navigation, checked like any request and answered in the frames' order; a
+  /// blocked one has no place in it.
+  func fetchInRequestOrder(
+    _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
+  ) {
+    guard allows(request) else {
+      _ = BlockedFetch(timers: timers) { completion(nil) }
+      return
+    }
+    fetches.fetchInRequestOrder(request, completion: completion)
+  }
+
   func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
     allows(request) ? fetches.fetchSynchronously(request) : nil
   }

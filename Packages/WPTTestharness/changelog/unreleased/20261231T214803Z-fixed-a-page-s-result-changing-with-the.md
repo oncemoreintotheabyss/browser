@@ -1,0 +1,1 @@
+- Fixed a page's result changing with the order its iframes' documents arrived in: they load in the order they were requested.

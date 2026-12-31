@@ -1,1 +1,9 @@
 (harness)
+require-trusted-types-for directive should be inherited in local about:blank frames
+require-trusted-types-for directive should be inherited in local blob frames
+require-trusted-types-for directive should be inherited in local data frames
+require-trusted-types-for directive should not be inherited in local blank.html frames
+trusted-types directive should be inherited in local about:blank frames
+trusted-types directive should be inherited in local blob frames
+trusted-types directive should be inherited in local data frames
+trusted-types directive should not be inherited in local blank.html frames

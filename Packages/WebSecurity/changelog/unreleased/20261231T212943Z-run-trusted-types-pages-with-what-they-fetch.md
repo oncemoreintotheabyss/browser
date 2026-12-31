@@ -1,0 +1,1 @@
+- Run trusted-types' pages with what they fetch answered from the checkout, and with the page's other Content Security Policy checks.

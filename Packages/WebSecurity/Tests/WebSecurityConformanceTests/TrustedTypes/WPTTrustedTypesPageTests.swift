@@ -8,12 +8,13 @@ import WPTTestharness
 /// `WPTTestharness`, in JavaScriptCore with its Trusted Types bindings, judged by upstream's
 /// `testharness.js`, the bindings enforcing this package's Trusted Types checks over the
 /// page's Content Security Policies (`PageTrustedTypes`): its `<meta>` elements' and those of
-/// the headers served with it (`TestharnessPage.servedHeaders`).
+/// the headers served with it (`TestharnessPage.servedHeaders`). Those policies' other checks
+/// run too, as `WPTCSPPageTests` has them.
 ///
-/// Nothing is served, so a test server's handlers and reports are missing: those subtests
-/// fail and are on the expected-failure lists. A subtest
-/// the page does not register is skipped, and the harness's own case is added when it did
-/// not complete cleanly.
+/// What a page fetches is answered from the checkout (`CheckoutFetcher`), so a test server's
+/// handlers and reports are missing: those subtests fail and are on the expected-failure
+/// lists. A subtest the page does not register is skipped, and the harness's own case is
+/// added when it did not complete cleanly.
 @Suite struct WPTTrustedTypesPageTests {
   static let directory = "trusted-types"
 
@@ -38,16 +39,22 @@ import WPTTestharness
 
   @MainActor
   @Test(arguments: files)
-  func file(path: String) throws {
+  func file(path: String) async throws {
     let suiteFolder = WPTNotRunYetTests.suiteFolder
     let origin = path.contains(".https.") ? TestharnessPage.secureOrigin : TestharnessPage.origin
     let page = TestharnessPage(path: path, root: suiteFolder, origin: origin)
     let headers = page.servedHeaders
-    let results = try page.run(
+    let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
-      computedStyle: NoPageComputedStyle(), urls: PageURLs(),
+      computedStyle: NoPageComputedStyle(), headerRules: PermissiveHeaderRules(),
+      urls: PageURLs(), forms: PageForms(), encodings: PageEncodings(),
       trustedTypes: PageTrustedTypes(servedHeaders: headers),
-      webSockets: PageWebSockets(servedHeaders: headers))
+      policyDelivery: PagePolicyDelivery(servedHeaders: headers),
+      eventHandlerAttributes: PageHandlerChecks(servedHeaders: headers),
+      webSockets: PageWebSockets(servedHeaders: headers),
+      scriptPolicy: PageScriptChecks(servedHeaders: headers),
+      requestPolicy: PageRequestChecks(servedHeaders: headers),
+      fetcher: CheckoutFetcher(page: page))
     let file = WPTTestFile(
       path: path, suiteFolder: suiteFolder, fetchedFolders: WPTNotRunYetTests.fetchedFolders)
     let counted = try WPTSubtestCounter().count(file)

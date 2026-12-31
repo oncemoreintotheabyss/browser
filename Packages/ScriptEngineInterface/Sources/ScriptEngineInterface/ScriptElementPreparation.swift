@@ -17,17 +17,26 @@ public final class ScriptElementPreparation {
   /// or when the value does not parse.
   public let sourceURL: String?
 
+  /// The text an inline script runs, and Content Security Policy checks, when it is not the
+  /// element's child text content: what the default Trusted Types policy made of it. Nil
+  /// when the element runs its child text content.
+  ///
+  /// https://w3c.github.io/trusted-types/dist/spec/#prepare-the-script-text
+  public let sourceText: String?
+
   private let runner: @MainActor (ScriptSource) -> Void
   private let finisher: @MainActor (Bool) -> Void
 
   public init(
     element: NodeID,
     sourceURL: String?,
+    sourceText: String? = nil,
     run: @escaping @MainActor (ScriptSource) -> Void,
     finish: @escaping @MainActor (Bool) -> Void
   ) {
     self.element = element
     self.sourceURL = sourceURL
+    self.sourceText = sourceText
     runner = run
     finisher = finish
   }

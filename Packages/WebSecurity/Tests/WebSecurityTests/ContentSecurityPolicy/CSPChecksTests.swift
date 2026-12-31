@@ -51,6 +51,16 @@ import WebURL
     #expect(!CSPURLMatching.pathPartMatches("/lib", "/lib/a.js"))
   }
 
+  /// Integrity metadata is parsed as Fetch parses it, so an expression with a malformed value
+  /// is not a hash the list must name.
+  @Test func anIntegrityExpressionWithAMalformedValueIsNotMatched() {
+    let list: [CSPSourceExpression] = [.hash(.sha256, "abcd")]
+    #expect(CSPMetadataMatching.integrityMatches("sha256-abcd", list))
+    #expect(CSPMetadataMatching.integrityMatches("sha256-abcd sha384-...", list))
+    #expect(!CSPMetadataMatching.integrityMatches("sha256-abcd sha384-abcd", list))
+    #expect(!CSPMetadataMatching.integrityMatches("sha256-...", list))
+  }
+
   @Test func reportOnlyPoliciesReportWithoutBlocking() throws {
     let list = Self.list("img-src *", reportOnly: "img-src 'none'", at: "https://a.example/")
     let request = CSPRequest(url: Self.url("https://b.example/i.png"), destination: .image)

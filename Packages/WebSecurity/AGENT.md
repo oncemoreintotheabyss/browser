@@ -35,6 +35,11 @@ Secure Contexts ([spec](https://w3c.github.io/webappsec-secure-contexts/), with 
 - `MixedContent` (made per client with `init(clientOrigin:ancestorOrigins:userAllowsMixedContent:trustworthiness:)`, which decides `prohibitsMixedSecurityContexts`, 4.3): `isUpgradeable(destination:initiator:)` (3.1), `upgraded(_:destination:initiator:)` (4.1), `shouldBlockRequest(currentURL:destination:isTopLevelNavigation:)` (4.4), `shouldBlockResponse(responseURL:destination:isTopLevelNavigation:)` (4.5), and `shouldAbortNavigationOrDownload(sourceDocumentURL:responseURLList:)` (5.2).
 - `InsecureRequestsPolicy` (`upgradesRequests`, `upgradeInsecureNavigations` of `HostAndPort`), `init(cspList:url:inherited:)` (3.1, 3.3), `upgraded(_:isNavigation:isFormSubmission:targetIsNested:)` (4.1), and `sendsHeader(navigationTo:isPreloadableHSTSHost:trustworthiness:)` (4.1 step 1).
 
+Subresource Integrity ([spec](https://w3c.github.io/webappsec-subresource-integrity/)), the part Content Security Policy and Fetch share:
+
+- `IntegrityMetadata`: `parse(_:)` into `Item`s (a `CSPHashAlgorithm` and a base64 value), `strongest(_:)`, `matches(_:metadata:)` for a body's bytes, `signatureKeys(_:)` for its Ed25519 public keys, and `hasValidItem(_:)`.
+  Fetch checks responses with it.
+
 X-Frame-Options ([HTML](https://html.spec.whatwg.org/multipage/document-lifecycle.html#the-x-frame-options-header)):
 
 - `XFrameOptions.allowsFraming(values:cspList:destinationOrigin:containerOrigins:)`: "check a navigation response's adherence to `X-Frame-Options`", given the values got, decoded, and split, the response's CSP list (an enforced `frame-ancestors` replaces the check), and the container documents' origins, nearest first.

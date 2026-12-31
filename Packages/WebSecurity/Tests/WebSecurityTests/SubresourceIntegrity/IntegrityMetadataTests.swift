@@ -1,7 +1,5 @@
 import Testing
-import WebURL
-
-@testable import Fetch
+import WebSecurity
 
 @Suite struct IntegrityMetadataTests {
   /// SHA-256 of `top`.
@@ -20,19 +18,6 @@ import WebURL
   func dropsAHashWhoseValueIsNotBase64(metadata: String) {
     #expect(IntegrityMetadata.parse(metadata).isEmpty)
     #expect(!IntegrityMetadata.hasValidItem(metadata))
-  }
-
-  @Test func anOpaqueResponseFailsOnlyWhenTheMetadataHasAValidItem() async {
-    var request = Request(url: WebURL("https://example.test/script.js")!)
-    request.responseTainting = .opaque
-    var internalResponse = Response(status: 200)
-    internalResponse.body = .bytes(Self.top)
-    let opaque = Response(filtering: internalResponse, as: .opaque)
-
-    request.integrityMetadata = "sha256-... md5-abc"
-    #expect(await !Fetcher.checkIntegrity(opaque, for: request).isNetworkError)
-    request.integrityMetadata = "sha256-" + Self.topSHA256
-    #expect(await Fetcher.checkIntegrity(opaque, for: request).isNetworkError)
   }
 
   @Test func keepsTheValueAfterTheFirstHyphen() {

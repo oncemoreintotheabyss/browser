@@ -1,54 +1,34 @@
-import CryptoKit
 import Foundation
 import Infra
 
 /// Subresource Integrity's metadata: the hashes a request's `integrity` gives, and whether a
-/// body matches them.
+/// body matches them. Content Security Policy reads it to match hash sources, and Fetch to
+/// check a response.
 ///
 /// https://w3c.github.io/webappsec-subresource-integrity/#integrity-metadata
-enum IntegrityMetadata {
-  /// A hash algorithm SRI knows, weakest first.
-  enum Algorithm: Int, Comparable {
-    case sha256
-    case sha384
-    case sha512
-
-    init?(token: String) {
-      switch token.asciiLowercased() {
-      case "sha256": self = .sha256
-      case "sha384": self = .sha384
-      case "sha512": self = .sha512
-      default: return nil
-      }
-    }
-
-    static func < (left: Algorithm, right: Algorithm) -> Bool { left.rawValue < right.rawValue }
-
-    func digest(_ bytes: [UInt8]) -> [UInt8] {
-      switch self {
-      case .sha256: Array(SHA256.hash(data: bytes))
-      case .sha384: Array(SHA384.hash(data: bytes))
-      case .sha512: Array(SHA512.hash(data: bytes))
-      }
-    }
-  }
-
+public enum IntegrityMetadata {
   /// One hash: its algorithm and its base64 value.
-  struct Item: Equatable {
-    var algorithm: Algorithm
-    var value: String
+  public struct Item: Sendable, Hashable {
+    public var algorithm: CSPHashAlgorithm
+    public var value: String
+
+    public init(algorithm: CSPHashAlgorithm, value: String) {
+      self.algorithm = algorithm
+      self.value = value
+    }
   }
 
   /// "Parse metadata": each whitespace-separated hash expression whose algorithm is known and
   /// whose value is base64 or base64url, options after `?` dropped. The value is everything
   /// after the first `-`, so a base64url value keeps its hyphens. An expression with an empty
   /// or malformed value is dropped, as browsers do, so metadata with no valid item is none
-  /// (see the decision).
+  /// (see Fetch's decision).
   ///
   /// https://w3c.github.io/webappsec-subresource-integrity/#parse-metadata
-  static func parse(_ metadata: String) -> [Item] {
+  public static func parse(_ metadata: String) -> [Item] {
     expressions(metadata).compactMap { expression in
-      guard let algorithm = Algorithm(token: expression.algorithm), isBase64(expression.value)
+      guard let algorithm = CSPHashAlgorithm(rawValue: expression.algorithm.asciiLowercased()),
+        isBase64(expression.value)
       else { return nil }
       return Item(algorithm: algorithm, value: expression.value)
     }
@@ -65,7 +45,7 @@ enum IntegrityMetadata {
 
   /// Whether the metadata has an item that integrity checks look at: a valid hash or an
   /// Ed25519 key. Metadata with neither counts as none.
-  static func hasValidItem(_ metadata: String) -> Bool {
+  public static func hasValidItem(_ metadata: String) -> Bool {
     !parse(metadata).isEmpty || !signatureKeys(metadata).isEmpty
   }
 
@@ -74,7 +54,7 @@ enum IntegrityMetadata {
   /// left out.
   ///
   /// https://wicg.github.io/signature-based-sri/#parsing
-  static func signatureKeys(_ metadata: String) -> [SignatureKey] {
+  public static func signatureKeys(_ metadata: String) -> [SignatureKey] {
     expressions(metadata).compactMap { expression in
       guard expression.algorithm.asciiLowercased() == "ed25519",
         let key = Data(base64Encoded: expression.value), key.count == 32
@@ -84,28 +64,32 @@ enum IntegrityMetadata {
   }
 
   /// One Ed25519 public key from the metadata.
-  struct SignatureKey: Equatable {
-    var value: String
-    var bytes: [UInt8]
+  public struct SignatureKey: Sendable, Hashable {
+    public var value: String
+    public var bytes: [UInt8]
+
+    public init(value: String, bytes: [UInt8]) {
+      self.value = value
+      self.bytes = bytes
+    }
   }
 
   /// Each whitespace-separated expression's algorithm and value, its options after `?`
   /// dropped. The value is everything after the first `-`, so a base64url value keeps its
   /// hyphens.
   private static func expressions(_ metadata: String) -> [(algorithm: String, value: String)] {
-    metadata.unicodeScalars.split(whereSeparator: \.isASCIIWhitespace).map {
-      let expressionAndOptions = HTTPByte.string($0)
+    metadata.splitOnASCIIWhitespace().map { expressionAndOptions in
       let expression = expressionAndOptions.strictlySplit(on: "?")[0]
       let parts = expression.unicodeScalars.split(
         separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
-      return (HTTPByte.string(parts[0]), parts.count > 1 ? HTTPByte.string(parts[1]) : "")
+      return (String(parts[0]), parts.count > 1 ? String(parts[1]) : "")
     }
   }
 
   /// "Get the strongest metadata from set": the items of the strongest algorithm present.
   ///
   /// https://w3c.github.io/webappsec-subresource-integrity/#get-the-strongest-metadata
-  static func strongest(_ items: [Item]) -> [Item] {
+  public static func strongest(_ items: [Item]) -> [Item] {
     guard let strongest = items.map(\.algorithm).max() else { return [] }
     return items.filter { $0.algorithm == strongest }
   }
@@ -115,7 +99,7 @@ enum IntegrityMetadata {
   /// base64url, padded or not, as browsers do.
   ///
   /// https://w3c.github.io/webappsec-subresource-integrity/#does-response-match-metadatalist
-  static func matches(_ bytes: [UInt8], metadata: String) -> Bool {
+  public static func matches(_ bytes: [UInt8], metadata: String) -> Bool {
     let items = strongest(parse(metadata))
     guard let algorithm = items.first?.algorithm else { return true }
     let actual = normalized(Data(algorithm.digest(bytes)).base64EncodedString())

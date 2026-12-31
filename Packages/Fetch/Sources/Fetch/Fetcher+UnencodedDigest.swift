@@ -33,7 +33,7 @@ extension Fetcher {
   /// byte sequence; nil for anything else.
   private static func expectedDigest(
     _ member: StructuredField.DictionaryMember
-  ) -> (algorithm: IntegrityMetadata.Algorithm, digest: [UInt8])? {
+  ) -> (algorithm: CSPHashAlgorithm, digest: [UInt8])? {
     guard case .item(let item) = member.value, case .byteSequence(let digest) = item.value
     else { return nil }
     switch member.key {

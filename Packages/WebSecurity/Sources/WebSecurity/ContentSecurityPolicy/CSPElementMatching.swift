@@ -1,4 +1,3 @@
-import CryptoKit
 import Foundation
 
 /// Matching inline content against a source list (sections 6.7.3.2 and 6.7.3.3).
@@ -41,27 +40,18 @@ enum CSPElementMatching {
       return false
     }
 
-    let bytes = Data(source.utf8)
+    let bytes = Array(source.utf8)
     for expression in list {
       switch expression {
       case .keyword(.strictDynamic):
         if type == .script, let element, !element.isParserInserted { return true }
       case .hash(let algorithm, let expected):
         let normalized = expected.replacing("-", with: "+").replacing("_", with: "/")
-        if digest(bytes, algorithm).base64EncodedString() == normalized { return true }
+        if Data(algorithm.digest(bytes)).base64EncodedString() == normalized { return true }
       default:
         break
       }
     }
     return false
-  }
-
-  /// The digest of `bytes` with `algorithm`, through CryptoKit.
-  static func digest(_ bytes: Data, _ algorithm: CSPHashAlgorithm) -> Data {
-    switch algorithm {
-    case .sha256: Data(SHA256.hash(data: bytes))
-    case .sha384: Data(SHA384.hash(data: bytes))
-    case .sha512: Data(SHA512.hash(data: bytes))
-    }
   }
 }

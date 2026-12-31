@@ -1,0 +1,1 @@
+- `XMLHttpRequest`'s `open()` throws `InvalidStateError` once its window was removed.

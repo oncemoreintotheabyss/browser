@@ -89,12 +89,16 @@
       }
       announce(object);
       interpret(object, response);
-    }, () => {
+    }, (error) => {
       if (source.readyState === readyStates.CLOSED) return;
-      if (isFutile(source.url)) fail(object);
+      if (isAborted(error) || isFutile(source.url)) fail(object);
       else reestablish(object);
     });
   }
+
+  // Whether the document's fetches were stopped, as window.stop() stops them: an aborted
+  // network error, which fails the connection.
+  const isAborted = (error) => error.name === "AbortError";
 
   // A network error the user agent knows will come again, so the connection fails instead
   // of being reestablished: a URL that is not HTTP(S), which fetch() refuses, or one of
@@ -120,8 +124,10 @@
       }
       parseText(object, parser, decoder.decode(value, { stream: true }), origin);
       step();
-    }, () => {
-      if (source.readyState !== readyStates.CLOSED) reestablish(object);
+    }, (error) => {
+      if (source.readyState === readyStates.CLOSED) return;
+      if (isAborted(error)) fail(object);
+      else reestablish(object);
     });
     step();
   }

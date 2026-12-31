@@ -133,21 +133,29 @@
       let body = null;
       let fetched = null;
       let releaseKeepalive = () => {};
+      let leaveGroup = () => {};
+      const finish = () => {
+        releaseKeepalive();
+        leaveGroup();
+      };
       const settle = (action, value) => {
         if (settled) return;
         settled = true;
         action(value);
       };
       // https://fetch.spec.whatwg.org/#abort-fetch
-      bindings.addAbortAlgorithm(signal, () => {
-        settle(reject, signal.reason);
+      const abort = (reason) => {
+        settle(reject, reason);
         if (body !== null) {
-          bindings.abortBody(fetched, signal.reason);
-          body.error(signal.reason);
+          bindings.abortBody(fetched, reason);
+          body.error(reason);
         }
         if (id !== null) native.cancelFetch(id);
-        releaseKeepalive();
-      });
+        finish();
+      };
+      bindings.addAbortAlgorithm(signal, () => abort(signal.reason));
+      leaveGroup = bindings.joinFetchGroup(
+        () => abort(bindings.makeDOMException("AbortError", "The document's fetches were stopped")));
       const answer = (answeredID, ...fields) => {
         id = answeredID;
         if (settled) {
@@ -155,21 +163,21 @@
           return;
         }
         if (fields.length === 0) {
-          releaseKeepalive();
+          finish();
           settle(reject, new TypeError("Failed to fetch"));
           return;
         }
         // https://fetch.spec.whatwg.org/#finalize-and-report-timing, when the response comes
         // rather than when its body ends: a body no one reads may never end.
         if (startTime !== undefined) bindings.markResourceTiming(request.url, initiatorType, startTime);
-        const made = bodyStream(answeredID, () => releaseKeepalive());
+        const made = bodyStream(answeredID, finish);
         const response = bindings.makeFetchedResponse(fields, request.method, made.stream);
         fetched = response;
         // An opaque response's body is only hidden: its fetch goes on until it ends or the
         // signal aborts it. Any other null body has nothing to read.
         if (bindings.bodyOf(response).stream === made.stream) body = made;
         else if (response.type !== "opaque") native.cancelFetch(answeredID);
-        if (body === null) releaseKeepalive();
+        if (body === null) finish();
         settle(resolve, response);
       };
       readBody(request, (bytes) => {
@@ -178,13 +186,17 @@
         // would take the requests in flight over the quota is a network error.
         if (request.keepalive && bytes !== null) {
           if (!bindings.keepaliveRoomFor(bytes.length)) {
+            finish();
             settle(reject, new TypeError("The keepalive request's body is over the quota"));
             return;
           }
           releaseKeepalive = reserveKeepalive(bytes.length);
         }
         id = send(request, bytes, isUnsafe, answer);
-      }, (reason) => settle(reject, reason));
+      }, (reason) => {
+        finish();
+        settle(reject, reason);
+      });
     });
   }
 

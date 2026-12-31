@@ -67,6 +67,7 @@ extension DOMBindings {
     "Performance",
     "Location",
     "WindowOpen",
+    "WindowStop",
     "Timers",
     "AbortSignal",
     "QueuingStrategy",

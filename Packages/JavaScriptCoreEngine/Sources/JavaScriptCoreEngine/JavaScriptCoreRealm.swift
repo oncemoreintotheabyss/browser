@@ -64,6 +64,11 @@ final class JavaScriptCoreRealm: ScriptRealm {
     bindings?.unload()
   }
 
+  /// Stops the fetches of the window's document and of its iframes' documents.
+  func stopFetches() {
+    bindings?.stopFetches()
+  }
+
   /// Evaluates through the C API, the only one that takes the line the source starts on, so
   /// an inline script's errors give lines of the document. With a document, an uncaught
   /// exception is also reported at the window, as HTML's "report an exception" asks, before

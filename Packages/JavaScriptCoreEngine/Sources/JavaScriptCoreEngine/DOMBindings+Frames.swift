@@ -11,6 +11,11 @@ extension DOMBindings {
       .object(arguments.node(0).flatMap { self.childWindows.window(of: $0) })
     }
     define("frameCount") { [unowned self] _ in .number(self.childWindows.count) }
+    // `stopChildWindows()`: stops the fetches of the iframes' documents.
+    define("stopChildWindows") { [unowned self] _ in
+      self.childWindows.stopAll()
+      return .nothing
+    }
     define("frameAt") { [unowned self] arguments in
       let index = arguments.values.first.map { Int($0.toInt32()) } ?? -1
       return .object(self.childWindows.window(at: index))
@@ -172,6 +177,15 @@ extension DOMBindings {
   func unload() {
     childWindows.unloadAll()
     _ = asEntry { shared.invokeMethod("unloadDocument", withArguments: []) }
+  }
+
+  /// Stops the fetches of the window's document after those of its iframes' documents, as
+  /// `stop()` called in a window that holds this one's iframe does.
+  ///
+  /// https://html.spec.whatwg.org/multipage/document-lifecycle.html#abort-a-document-and-its-descendants
+  func stopFetches() {
+    childWindows.stopAll()
+    shared.invokeMethod("stopFetches", withArguments: [])
   }
 
   /// Detaches the window: it has no parent or top, and its iframes' windows are detached too.

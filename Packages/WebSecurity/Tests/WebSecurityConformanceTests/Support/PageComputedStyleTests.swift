@@ -3,54 +3,57 @@ import DocumentParser
 import Foundation
 import Testing
 
+/// The fixture page's paragraph, and its computed style once its inline styles are checked as
+/// an engine checks them.
 @MainActor
-@Suite struct PageComputedStyleTests {
-  /// The fixture page's paragraph, and its computed style once its inline styles are checked
-  /// as an engine checks them.
-  private func checkedPage() throws -> (tree: DocumentTree, paragraph: NodeID, PageInlineStyles) {
+private struct CheckedPage {
+  let tree: DocumentTree
+  let paragraph: NodeID
+  let inlineStyles = PageInlineStyles(servedHeaders: [])
+
+  init() throws {
     let html = try String(
       contentsOf: Suite.fixture("content-security-policy/inline-styles.html"), encoding: .utf8)
     var tree = DocumentTree()
     let document = tree.parseDocument(html)
-    let checks = PageInlineStyles(servedHeaders: [])
     for sheet in tree.dom.elements(withTagName: "style", in: document) {
-      _ = checks.styleElement(
+      _ = inlineStyles.styleElement(
         sheet, text: tree.dom.textContent(of: sheet) ?? "",
         nonce: tree.dom.attribute("nonce", of: sheet) ?? "", isParserInserted: true, in: tree.dom)
     }
-    let paragraph = try #require(tree.dom.elements(withTagName: "p", in: document).first)
+    paragraph = try #require(tree.dom.elements(withTagName: "p", in: document).first)
     let value = try #require(tree.dom.attribute("style", of: paragraph))
-    _ = checks.styleAttribute(paragraph, value: value, isParserInserted: true, in: tree.dom)
-    return (tree, paragraph, checks)
+    _ = inlineStyles.styleAttribute(paragraph, value: value, isParserInserted: true, in: tree.dom)
+    self.tree = tree
   }
 
-  @Test func anInlineStyleAppliesOnlyWhereThePolicyAllowsIt() throws {
-    let (tree, paragraph, checks) = try checkedPage()
-    let style = PageComputedStyle(inlineStyles: checks)
-    let value = { (property: String) in
-      style.propertyValue(property, of: paragraph, pseudoElement: nil, in: tree)
-    }
+  func value(_ property: String) -> String {
+    PageComputedStyle(inlineStyles: inlineStyles)
+      .propertyValue(property, of: paragraph, pseudoElement: nil, in: tree)
+  }
+}
 
-    #expect(value("margin-top") == "1px")
-    #expect(value("margin-left") == "1px")
-    #expect(value("margin-right") == "1px")
+@MainActor
+@Suite struct PageComputedStyleTests {
+  @Test func anInlineStyleAppliesOnlyWhereThePolicyAllowsIt() throws {
+    let page = try CheckedPage()
+
+    #expect(page.value("margin-top") == "1px")
+    #expect(page.value("margin-left") == "1px")
+    #expect(page.value("margin-right") == "1px")
   }
 
   @Test func aStyleAttributeAScriptWroteAppliesWhateverThePolicySays() throws {
-    let (tree, paragraph, checks) = try checkedPage()
-    checks.styleAttributeApplies(paragraph, in: tree.dom)
-    let style = PageComputedStyle(inlineStyles: checks)
+    let page = try CheckedPage()
+    page.inlineStyles.styleAttributeApplies(page.paragraph, in: page.tree.dom)
 
-    #expect(
-      style.propertyValue("margin-right", of: paragraph, pseudoElement: nil, in: tree) == "2px")
+    #expect(page.value("margin-right") == "2px")
   }
 
   @Test func aFlowRelativePropertyHasAValueAndAnUnknownOneNone() throws {
-    let (tree, paragraph, checks) = try checkedPage()
-    let style = PageComputedStyle(inlineStyles: checks)
+    let page = try CheckedPage()
 
-    #expect(
-      style.propertyValue("margin-inline", of: paragraph, pseudoElement: nil, in: tree) == "1px")
-    #expect(style.propertyValue("nonsense", of: paragraph, pseudoElement: nil, in: tree).isEmpty)
+    #expect(page.value("margin-inline") == "1px")
+    #expect(page.value("nonsense").isEmpty)
   }
 }

@@ -4,7 +4,8 @@ RFC 9112 section 9.3.1 lets a client retry an idempotent request (RFC 9110 secti
 A response cut short after it started is not retried.
 A `POST` (or any method that is not idempotent) always opens a new connection, so it never meets a stale one and never needs a retry; its connection is still pooled afterwards.
 A connection goes back to the pool only when its response was read to the end, the response allows persistence (section 9.3: not `close`, not HTTP/1.0 without `keep-alive`, not close-delimited, not `Transfer-Encoding` with `Content-Length`), and no bytes are left over.
-Idle connections expire after 30 seconds, six kept per endpoint, the clock passed in.
+Idle connections are closed after 30 seconds, six kept per endpoint, the clock passed in.
+One task per pool sleeps until the oldest is due, and only while any is idle, so a pool at rest wakes nothing.
 The pool belongs to a `NetworkFrameworkHTTP` value, shared by its copies; the app's engine keeps one for its lifetime.
 When no value holds the pool any more it closes its idle connections, since Network.framework keeps a connection open until it is cancelled; a pooled connection holds its pool weakly for that.
 Rejected: retrying every method that got no response (a `POST` might have been processed), and a `Connection: keep-alive` header, which HTTP/1.1 does not need.

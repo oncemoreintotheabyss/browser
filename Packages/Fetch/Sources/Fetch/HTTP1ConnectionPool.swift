@@ -2,9 +2,10 @@ import Synchronization
 
 /// The connections open to each endpoint: at most `openPerEndpoint` at once, in use or idle,
 /// and the idle persistent ones kept for the next request to the same endpoint (RFC 9112
-/// section 9.3). A connection idle for longer than `idleTime` is closed rather than reused:
-/// servers close idle connections after a while, and a request sent on one they are closing
-/// is lost.
+/// section 9.3). A connection is closed once it has been idle for `idleTime`: servers close idle
+/// connections after a while, and a request sent on one they are closing is lost. The pool
+/// closes it then, whether or not another request comes, since each open connection keeps a
+/// socket and most endpoints of a page are never asked again.
 ///
 /// A request that needs a new connection when the endpoint has as many as it may waits, in
 /// order, until one closes. While requests wait, a connection whose response is done is closed
@@ -35,28 +36,26 @@ final class HTTP1ConnectionPool: Sendable {
     var open: [HTTP1Endpoint: Int] = [:]
     var waiters: [HTTP1Endpoint: [Waiter]] = [:]
     var nextWaiterID = 0
+    /// Closes the idle connections as their time passes; nil while there are none.
+    var expiry: Task<Void, Never>?
   }
 
   let limits: Limits
   private let state = Mutex(State())
-  /// The time since some fixed moment: a clock passed in, so tests can move it.
-  private let uptime: @Sendable () -> Duration
+  private let uptime: Uptime
 
-  init(limits: Limits = Limits(), uptime: (@Sendable () -> Duration)? = nil) {
+  init(limits: Limits = Limits(), uptime: Uptime = .continuous()) {
     self.limits = limits
-    if let uptime {
-      self.uptime = uptime
-    } else {
-      let start = ContinuousClock.now
-      self.uptime = { ContinuousClock.now - start }
-    }
+    self.uptime = uptime
   }
 
   /// Closes the idle connections: nothing can use them now, and Network.framework keeps a
   /// connection open until it is cancelled. (A pooled connection does not hold the pool, so
   /// one no network holds goes away.)
   deinit {
-    for connection in state.withLock({ $0.idle.values.flatMap(\.self) }) {
+    let (connections, expiry) = state.withLock { ($0.idle.values.flatMap(\.self), $0.expiry) }
+    expiry?.cancel()
+    for connection in connections {
       connection.transport.close()
     }
   }
@@ -64,11 +63,11 @@ final class HTTP1ConnectionPool: Sendable {
   /// The most recently used idle connection to `endpoint` that has not been idle too long, or
   /// `nil`. It is no longer idle.
   func take(_ endpoint: HTTP1Endpoint) -> (any HTTP1Transport)? {
-    let now = uptime()
+    let now = uptime.now()
     let (found, expired) = state.withLock { state -> ((any HTTP1Transport)?, [Idle]) in
       let connections = state.idle[endpoint] ?? []
-      let expired = connections.filter { now - $0.since > limits.idleTime }
-      var fresh = connections.filter { now - $0.since <= limits.idleTime }
+      let expired = connections.filter { now - $0.since >= limits.idleTime }
+      var fresh = connections.filter { now - $0.since < limits.idleTime }
       let found = fresh.popLast()?.transport
       state.idle[endpoint] = fresh.isEmpty ? nil : fresh
       return (found, expired)
@@ -80,15 +79,46 @@ final class HTTP1ConnectionPool: Sendable {
   /// Keeps `transport` for reuse, or closes it when `endpoint` has enough idle connections or
   /// requests are waiting for a connection to it.
   func put(_ transport: any HTTP1Transport, for endpoint: HTTP1Endpoint) {
-    let now = uptime()
+    let now = uptime.now()
     let isKept = state.withLock { state in
       guard (state.idle[endpoint]?.count ?? 0) < limits.idlePerEndpoint,
         state.waiters[endpoint] == nil
       else { return false }
       state.idle[endpoint, default: []].append(Idle(transport: transport, since: now))
+      if state.expiry == nil { state.expiry = expireIdle(after: now + limits.idleTime) }
       return true
     }
     if !isKept { transport.close() }
+  }
+
+  /// Closes idle connections as their time passes, the first at `deadline`, until none is left.
+  /// It does not hold the pool, so that a pool no network holds goes away.
+  private func expireIdle(after deadline: Duration) -> Task<Void, Never> {
+    Task { [weak self, uptime] in
+      var next: Duration? = deadline
+      while let deadline = next {
+        do { try await uptime.sleepUntil(deadline) } catch { return }
+        next = self?.closeExpired()
+      }
+    }
+  }
+
+  /// Closes the connections that have been idle for `idleTime`, and returns when the next one
+  /// will have been, or nil when none is idle.
+  private func closeExpired() -> Duration? {
+    let now = uptime.now()
+    let (expired, next) = state.withLock { state -> ([Idle], Duration?) in
+      let expired = state.idle.values.joined().filter { now - $0.since >= limits.idleTime }
+      state.idle = state.idle.compactMapValues { connections in
+        let fresh = connections.filter { now - $0.since < limits.idleTime }
+        return fresh.isEmpty ? nil : fresh
+      }
+      let oldest = state.idle.values.joined().map(\.since).min()
+      if oldest == nil { state.expiry = nil }
+      return (expired, oldest.map { $0 + limits.idleTime })
+    }
+    for connection in expired { connection.transport.close() }
+    return next
   }
 
   /// Opens a new connection to `endpoint` with `connector` once there is room for one,

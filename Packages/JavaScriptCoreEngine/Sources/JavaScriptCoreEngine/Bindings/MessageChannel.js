@@ -55,7 +55,9 @@
     found.realm.queueTask(() => {
       if (found.detached) return;
       const record = found.queue.shift();
-      if (record !== undefined) found.realm.deliver(found.port, record);
+      if (record === undefined) return;
+      if (found.listener === undefined) found.realm.deliver(found.port, record);
+      else found.listener(record.value);
     });
   }
 
@@ -72,36 +74,53 @@
     found.entangled = null;
   }
 
+  function entangledPorts() {
+    const ports = [new MessagePort(making), new MessagePort(making)];
+    const [first, second] = ports.map((port) => states.get(port));
+    first.entangled = second;
+    second.entangled = first;
+    return ports;
+  }
+
+  // https://html.spec.whatwg.org/multipage/web-messaging.html#message-port-post-message-steps
+  function post(found, message, list) {
+    const target = found.entangled;
+    if (list.includes(found.port)) throw dataCloneError("A port cannot transfer itself");
+    const doomed = target !== null && list.includes(target.port);
+    const into = target === null || doomed ? realm : target.realm;
+    const record = into.serialize(message, list);
+    if (target === null || doomed) return;
+    target.queue.push(record);
+    if (target.enabled) schedule(target);
+  }
+
+  // https://html.spec.whatwg.org/multipage/web-messaging.html#dom-messageport-close
+  function close(found) {
+    found.detached = true;
+    disentangle(found);
+  }
+
   class MessagePort extends bindings.interfaces.EventTarget {
     constructor(token = undefined) {
       if (token !== making) throw new TypeError("Illegal constructor");
       super();
-      states.set(this, { port: this, realm, entangled: null, queue: [], enabled: false, detached: false });
+      states.set(this, {
+        port: this, realm, entangled: null, queue: [], enabled: false, detached: false, listener: undefined,
+      });
     }
 
-    // https://html.spec.whatwg.org/multipage/web-messaging.html#message-port-post-message-steps
     postMessage(message, transferOrOptions = undefined) {
       if (arguments.length === 0) throw new TypeError("postMessage needs a message");
       const list = transferListOf(transferOrOptions);
-      const target = state(this).entangled;
-      if (list.includes(this)) throw dataCloneError("A port cannot transfer itself");
-      const doomed = target !== null && list.includes(target.port);
-      const into = target === null || doomed ? realm : target.realm;
-      const record = into.serialize(message, list);
-      if (target === null || doomed) return;
-      target.queue.push(record);
-      if (target.enabled) schedule(target);
+      post(state(this), message, list);
     }
 
     start() {
       enable(state(this));
     }
 
-    // https://html.spec.whatwg.org/multipage/web-messaging.html#dom-messageport-close
     close() {
-      const found = state(this);
-      found.detached = true;
-      disentangle(found);
+      close(state(this));
     }
   }
   for (const type of ["message", "messageerror"]) {
@@ -129,10 +148,7 @@
   // https://html.spec.whatwg.org/multipage/web-messaging.html#dom-messagechannel
   class MessageChannel {
     constructor() {
-      const port1 = new MessagePort(making);
-      const port2 = new MessagePort(making);
-      states.get(port1).entangled = states.get(port2);
-      states.get(port2).entangled = states.get(port1);
+      const [port1, port2] = entangledPorts();
       channels.set(this, { port1, port2 });
     }
 
@@ -158,6 +174,17 @@
     source.queue = [];
     source.entangled = null;
     source.detached = true;
+  };
+
+  // What TransferredStreams.js runs its streams over: a pair of ports no page sees, whose
+  // messages go to a listener of its own rather than fire as events.
+  bindings.entangledMessagePorts = entangledPorts;
+  bindings.postToMessagePort = (port, message) => post(states.get(port), message, []);
+  bindings.closeMessagePort = (port) => close(states.get(port));
+  bindings.listenToMessagePort = function (port, listener) {
+    const found = states.get(port);
+    found.listener = listener;
+    enable(found);
   };
 
   bindings.expose("MessageChannel", MessageChannel);

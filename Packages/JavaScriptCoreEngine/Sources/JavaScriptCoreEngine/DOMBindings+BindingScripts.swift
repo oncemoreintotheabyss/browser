@@ -124,6 +124,7 @@ extension DOMBindings {
     "StructuredClone",
     "History",
     "MessageChannel",
+    "TransferredStreams",
     "WindowPostMessage",
     "Sanitizer",
     "HTMLParsingMethods",

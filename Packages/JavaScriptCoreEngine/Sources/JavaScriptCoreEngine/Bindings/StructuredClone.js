@@ -170,14 +170,15 @@
   }
 
   // https://html.spec.whatwg.org/multipage/structured-data.html#structuredserializeinternal
-  // (the [[ErrorData]] steps)
+  // (the [[ErrorData]] steps): a message that is not a data property of the error's own is
+  // left out.
   function cloneError(value, memory) {
     const name = `${value.name}`;
     const constructor = globalThis[errorNames.includes(name) ? name : "Error"];
     const messageDescriptor = Object.getOwnPropertyDescriptor(value, "message");
-    const copy = messageDescriptor === undefined
-      ? new constructor()
-      : new constructor(`${value.message}`);
+    const copy = messageDescriptor !== undefined && "value" in messageDescriptor
+      ? new constructor(`${messageDescriptor.value}`)
+      : new constructor();
     return remember(memory, value, copy);
   }
 
@@ -214,43 +215,40 @@
     return list;
   }
 
-  // Checks the transfer list, and gives each ArrayBuffer and MessagePort in it a new one of
-  // this realm that the value's clone uses wherever the value refers to it: a copy of the
-  // buffer, a port not yet entangled. They are the only transferables there are.
+  // Checks the transfer list, and gives each ArrayBuffer, MessagePort, and stream in it a new
+  // one of this realm that the value's clone uses wherever the value refers to it: a copy of
+  // the buffer, a port not yet entangled, a stream not yet connected. They are the only
+  // transferables there are. Returns the steps that detach each original, whose contents are
+  // the clone's from then on.
   // https://html.spec.whatwg.org/multipage/structured-data.html#structuredserializewithtransfer
   function prepareTransfers(list, memory) {
-    for (const transferable of list) {
+    return list.map((transferable) => {
       if (memory.has(transferable)) throw dataCloneError("An object listed twice");
       if (bindings.isMessagePort?.(transferable)) {
         if (bindings.isDetachedMessagePort(transferable)) throw dataCloneError("A detached MessagePort");
-        remember(memory, transferable, bindings.makeMessagePort());
-        continue;
+        const port = remember(memory, transferable, bindings.makeMessagePort());
+        return () => bindings.moveMessagePort(transferable, port);
+      }
+      const stream = bindings.streamTransfer?.(transferable);
+      if (stream !== undefined) {
+        remember(memory, transferable, stream.object);
+        return stream.move;
       }
       if (has(sharedBufferLength, transferable)) throw dataCloneError("A SharedArrayBuffer");
       if (!has(bufferLength, transferable)) throw dataCloneError("An object that is not transferable");
       if (bufferDetached.call(transferable)) throw dataCloneError("A detached ArrayBuffer");
       cloneBuffer(transferable, memory);
-    }
-  }
-
-  // Transferring detaches the original: what it held is the clone's now.
-  function detachTransfers(list, memory) {
-    for (const transferable of list) {
-      if (bindings.isMessagePort?.(transferable)) {
-        bindings.moveMessagePort(transferable, memory.get(transferable));
-      } else {
-        bufferTransfer.call(transferable);
-      }
-    }
+      return () => bufferTransfer.call(transferable);
+    });
   }
 
   // The value cloned into this realm with the transfer list's objects moved, and what each
   // of them became, in the list's order: what posting a message delivers.
   bindings.serializeWithTransfer = function (value, list) {
     const memory = new Map();
-    prepareTransfers(list, memory);
+    const moves = prepareTransfers(list, memory);
     const copy = clone(value, memory);
-    detachTransfers(list, memory);
+    for (const move of moves) move();
     return { value: copy, transferred: list.map((transferable) => memory.get(transferable)) };
   };
 

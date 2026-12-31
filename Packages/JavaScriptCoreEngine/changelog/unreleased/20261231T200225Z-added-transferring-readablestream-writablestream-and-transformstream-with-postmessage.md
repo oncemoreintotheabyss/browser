@@ -1,0 +1,1 @@
+- Added transferring `ReadableStream`, `WritableStream`, and `TransformStream` with `postMessage()` and `structuredClone()`.

@@ -186,12 +186,14 @@ final class ChildWindows {
   }
 
   /// A window for `element`, made with its `WindowProxy`, which `parent` makes for the
-  /// iframe's first window.
+  /// iframe's first window. Its ancestors are `parent`'s document and that one's own.
   private func makeRealm(
     of element: NodeID,
     host: DocumentHost,
     parent: DOMBindings
   ) -> JavaScriptCoreRealm {
+    host.ancestorOrigins =
+      [parent.host.tree.dom.origin(of: element)] + parent.host.ancestorOrigins
     let proxy =
       proxies[element] ?? parent.shared.invokeMethod("makeWindowProxy", withArguments: [])
     proxies[element] = proxy

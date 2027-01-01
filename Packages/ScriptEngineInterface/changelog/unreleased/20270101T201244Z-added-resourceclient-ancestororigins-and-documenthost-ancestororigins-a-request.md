@@ -1,0 +1,1 @@
+- Added ResourceClient.ancestorOrigins and DocumentHost.ancestorOrigins: a request's client names the origins of the documents it is framed in.

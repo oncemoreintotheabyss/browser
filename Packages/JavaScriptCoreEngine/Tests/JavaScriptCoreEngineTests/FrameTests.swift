@@ -82,9 +82,11 @@ import Testing
       "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
       url: "https://example.org/dir/page.html")
     page.host.referrerPolicy = "origin"
+    let origin = page.host.tree.dom.origin(of: try #require(page.host.document))
     try page.run("frame-beacon.js")
 
-    let blank = ResourceClient(url: "about:blank", referrerPolicy: "origin")
+    let blank = ResourceClient(
+      url: "about:blank", referrerPolicy: "origin", ancestorOrigins: [origin])
     #expect(fetcher.requests.map(\.client) == [blank])
   }
 

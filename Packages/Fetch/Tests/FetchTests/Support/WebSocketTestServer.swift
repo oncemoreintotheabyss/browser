@@ -6,13 +6,14 @@ import Synchronization
 /// first subprotocol a client offers, answers with a `Set-Cookie` header, and echoes each
 /// message back, except these texts: "close" makes it close with 4000 and "bye", and
 /// "headers" sends back the request's `Cookie` and `Origin` header fields, one per line.
-/// A client offering the subprotocol "reject" is turned away.
+/// A client offering the subprotocol "reject" is turned away. With `tls` options it speaks
+/// `wss`.
 final class WebSocketTestServer: Sendable {
   private let listener: NWListener
   private let queue = DispatchQueue(label: "Fetch.WebSocketTestServer")
   private let handshakes = HandshakeLog()
 
-  init() throws {
+  init(tls: NWProtocolTLS.Options? = nil) throws {
     let options = NWProtocolWebSocket.Options()
     options.autoReplyPing = true
     options.setClientRequestHandler(queue) { [handshakes] subprotocols, headers in
@@ -24,7 +25,7 @@ final class WebSocketTestServer: Sendable {
         status: .accept, subprotocol: subprotocols.first,
         additionalHeaders: [(name: "Set-Cookie", value: "session=1")])
     }
-    let parameters = NWParameters.tcp
+    let parameters = tls.map { NWParameters(tls: $0) } ?? NWParameters.tcp
     parameters.defaultProtocolStack.applicationProtocols.insert(options, at: 0)
     listener = try NWListener(using: parameters, on: .any)
   }

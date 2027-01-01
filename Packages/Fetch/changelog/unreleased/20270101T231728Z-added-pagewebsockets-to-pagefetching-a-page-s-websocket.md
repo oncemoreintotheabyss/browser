@@ -1,0 +1,1 @@
+- Added PageWebSockets to PageFetching: a page's WebSocket connections over a Fetcher.

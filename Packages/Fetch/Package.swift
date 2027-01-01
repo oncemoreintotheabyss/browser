@@ -103,8 +103,8 @@ let package = Package(
     .testTarget(
       name: "FetchTests",
       dependencies: [
-        "Cookies", "Fetch", "FetchTestSupport", "HPACK", "MIMESniffing", "PageFetching", "QPACK",
-        "ScriptEngineInterface", "WebSecurity", "WebURL", "WPTPageFetching",
+        "Cookies", "DOM", "Fetch", "FetchTestSupport", "HPACK", "MIMESniffing", "PageFetching",
+        "QPACK", "ScriptEngineInterface", "WebSecurity", "WebURL", "WPTPageFetching",
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

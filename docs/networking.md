@@ -46,7 +46,7 @@ The URLSearchParams files run whole, through the JavaScript bindings' `URLSearch
 - An HSTS preload list, service workers.
 - `XMLHttpRequest` has no XML document responses, and no timeouts in the test pages' virtual clock.
 - `URLPattern` is not exposed to scripts yet, and its regular expressions follow ICU where ICU and ECMAScript differ (an optional group that matches the empty string, some syntax ECMAScript rejects).
-- The app does not give Fetch an HSTS store, so HSTS is not enforced in the browser. Navigations carry no client, so CSP's navigation checks do not run, and violations are not reported.
+- Navigations carry no client, so CSP's navigation checks do not run, and violations are not reported.
 
 ## Decisions worth knowing
 

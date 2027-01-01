@@ -1,0 +1,1 @@
+- Run web-platform-tests' streams pages that use a second window's streams or navigate one.

@@ -1,0 +1,6 @@
+(harness)
+Cross-origin pipeTo abort via NavigateEvent.signal preserves cancel callback incumbent
+Detached constructing incumbent does not forge source for stream callbacks
+ReadableStream byte source pull and cancel preserve constructing incumbent
+ReadableStream pull, cancel, and strategy.size preserve constructing incumbent
+WritableStream and TransformStream callbacks preserve constructing incumbent

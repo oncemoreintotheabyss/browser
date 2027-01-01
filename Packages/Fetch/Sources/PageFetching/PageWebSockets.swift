@@ -1,12 +1,12 @@
-import DOM
-import Fetch
-import ScriptEngineInterface
+public import DOM
+public import Fetch
+public import ScriptEngineInterface
 
 /// A document's `WebSocket` connections, through the engine's `Fetcher`: its checks of the
 /// document's policies, and its `Origin` and cookies, are those of any request the document
 /// makes.
 @MainActor
-final class PageWebSockets: WebSocketConnecting {
+public final class PageWebSockets: WebSocketConnecting {
   private let fetcher: Fetcher
   private let client: RequestClient
 
@@ -14,12 +14,12 @@ final class PageWebSockets: WebSocketConnecting {
   private var sockets: [ObjectIdentifier: PageWebSocket] = [:]
 
   /// Connections through `fetcher` for the document whose requests have `client`.
-  init(fetcher: Fetcher, client: RequestClient) {
+  public init(fetcher: Fetcher, client: RequestClient) {
     self.fetcher = fetcher
     self.client = client
   }
 
-  func connect(
+  public func connect(
     _ request: WebSocketRequest, document: NodeID, in tree: DOMTree,
     client listener: any WebSocketClient
   ) -> any WebSocketConnection {
@@ -35,7 +35,7 @@ final class PageWebSockets: WebSocketConnecting {
   /// scripts nothing more.
   ///
   /// https://websockets.spec.whatwg.org/#make-disappear
-  func closeAll() {
+  public func closeAll() {
     for socket in sockets.values { socket.goAway() }
     sockets = [:]
   }

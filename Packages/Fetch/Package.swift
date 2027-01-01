@@ -74,7 +74,7 @@ let package = Package(
     ),
     .target(
       name: "PageFetching",
-      dependencies: ["DOM", "Fetch", "ScriptEngineInterface", "WebURL"],
+      dependencies: ["DOM", "Fetch", "ScriptEngineInterface", "WebSecurity", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

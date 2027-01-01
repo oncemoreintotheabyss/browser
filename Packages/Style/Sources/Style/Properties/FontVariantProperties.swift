@@ -28,12 +28,12 @@ enum FontVariantProperties {
   static let position = PropertyDefinition.keyword(
     .fontVariantPosition, ValueGrammar.keywords(of: FontVariantPosition.self))
 
-  /// `normal`, or the keywords up to the end of the value when `ordered` accepts them,
+  /// `initial`, or the keywords up to the end of the value when `ordered` accepts them,
   /// in the order it gives.
   static func keywordSet(
-    _ cursor: inout ValueCursor, ordered: ([String]) -> [String]?
+    _ cursor: inout ValueCursor, initial: String = "normal", ordered: ([String]) -> [String]?
   ) -> SpecifiedValue? {
-    if cursor.consumeKeyword("normal") { return .keyword("normal") }
+    if cursor.consumeKeyword(initial) { return .keyword(initial) }
     var keywords: [String] = []
     while let keyword = cursor.nextKeyword {
       keywords.append(keyword)

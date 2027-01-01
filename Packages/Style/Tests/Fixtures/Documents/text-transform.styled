@@ -1,0 +1,53 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    "\n"
+    style
+      display: none;
+      "\n#uppercase { text-transform: uppercase; }\n#uppercase b { text-transform: none; }\n#several { text-transform: full-size-kana full-width capitalize; }\n#math { text-transform: math-auto; }\n#invalid { text-transform: uppercase lowercase; }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    p#uppercase
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      text-transform: uppercase;
+      "straße "
+      i
+        font-style: italic;
+        text-transform: uppercase;
+        "inherits"
+      " "
+      b
+        font-weight: 700;
+        "none"
+    "\n"
+    p#several
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      text-transform: capitalize full-width full-size-kana;
+      "several"
+    "\n"
+    p#math
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      text-transform: math-auto;
+      "x"
+    "\n"
+    p#invalid
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "initial"
+    "\n\n\n"

@@ -13,6 +13,8 @@ enum TextSerialization {
     case .overflowWrap: style.overflowWrap.rawValue
     case .textAlign: style.textAlign.rawValue
     case .textSizeAdjust: textSizeAdjust(style.textSizeAdjust)
+    case .textTransform:
+      style.textTransform == .none ? "none" : style.textTransform.keywords.joined(separator: " ")
     case .textWrapMode: style.textWrapMode.rawValue
     case .textWrapStyle: style.textWrapStyle.rawValue
     case .whiteSpaceCollapse: style.whiteSpaceCollapse.rawValue

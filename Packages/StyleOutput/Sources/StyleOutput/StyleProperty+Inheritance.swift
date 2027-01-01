@@ -40,6 +40,7 @@ extension StyleProperty {
       .textCombineUpright,
       .textShadow,
       .textSizeAdjust,
+      .textTransform,
       .textWrapMode,
       .textWrapStyle,
       .visibility,

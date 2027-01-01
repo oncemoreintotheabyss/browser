@@ -33,6 +33,8 @@ extension StyleComputer {
       style.update(\.floodOpacity, to: min(max(number, 0), 1))
     case (.textSizeAdjust, .length(let length)):
       style.update(\.textSizeAdjust, to: .percent(length.percentage ?? 0))
+    case (.textTransform, .keywords(let keywords)):
+      style.update(\.textTransform, to: TextTransform(keywords: keywords) ?? .none)
     case (.scale, .scale(let scale)):
       style.update(\.scale, to: scale)
     case (.transform, .transform(let functions)):
@@ -92,6 +94,7 @@ extension StyleComputer {
     case .position: set(\.position, keyword, &style)
     case .textAlign: style.update(\.textAlign, to: textAlign(keyword))
     case .textSizeAdjust: style.update(\.textSizeAdjust, to: keyword == "none" ? .none : .auto)
+    case .textTransform: style.update(\.textTransform, to: .none)
     case .textWrapMode: set(\.textWrapMode, keyword, &style)
     case .textWrapStyle: set(\.textWrapStyle, keyword, &style)
     case .visibility: set(\.visibility, keyword, &style)

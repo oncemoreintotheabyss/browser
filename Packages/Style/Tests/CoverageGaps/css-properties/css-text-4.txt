@@ -13,7 +13,6 @@ text-indent #388
 text-justify #3586
 text-spacing #3586
 text-spacing-trim #3586
-text-transform #3432
 word-space-transform #3586
 wrap-after #3586
 wrap-before #3586

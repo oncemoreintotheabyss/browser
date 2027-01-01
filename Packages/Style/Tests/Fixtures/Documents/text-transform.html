@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- text-transform (CSS Text 4): none, a case, full-width, full-size-kana, or math-auto, inherited. -->
+<style>
+#uppercase { text-transform: uppercase; }
+#uppercase b { text-transform: none; }
+#several { text-transform: full-size-kana full-width capitalize; }
+#math { text-transform: math-auto; }
+#invalid { text-transform: uppercase lowercase; }
+</style>
+</head>
+<body>
+<p id="uppercase">straße <i>inherits</i> <b>none</b></p>
+<p id="several">several</p>
+<p id="math">x</p>
+<p id="invalid">initial</p>
+</body>
+</html>

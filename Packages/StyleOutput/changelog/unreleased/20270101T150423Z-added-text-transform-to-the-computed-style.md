@@ -1,0 +1,1 @@
+- Added text-transform to the computed style.

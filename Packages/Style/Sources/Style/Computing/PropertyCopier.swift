@@ -148,6 +148,7 @@ enum PropertyCopier {
     .textDecorationThickness: copier(\.textDecorationThickness),
     .textShadow: copier(\.textShadow),
     .textSizeAdjust: copier(\.textSizeAdjust),
+    .textTransform: copier(\.textTransform),
     .textUnderlineOffset: copier(\.textUnderlineOffset),
     .textWrapMode: copier(\.textWrapMode),
     .textWrapStyle: copier(\.textWrapStyle),

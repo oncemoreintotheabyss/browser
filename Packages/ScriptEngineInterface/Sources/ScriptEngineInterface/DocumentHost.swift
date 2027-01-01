@@ -50,6 +50,13 @@ public final class DocumentHost {
   /// https://html.spec.whatwg.org/multipage/dom.html#the-document's-referrer
   public var referrer = ""
 
+  /// The origins of the documents `document` is framed in, its parent's first and the
+  /// top-level one's last; none for a top-level document. The engine sets it as it makes a
+  /// frame's window.
+  ///
+  /// https://html.spec.whatwg.org/multipage/nav-history-apis.html#concept-location-ancestor-origins-list
+  public var ancestorOrigins: [DocumentOrigin] = []
+
   /// Parses the selectors that `querySelector()`, `matches()`, and `closest()` are given.
   public let selectors: any SelectorParsing
 

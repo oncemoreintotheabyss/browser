@@ -187,6 +187,19 @@ private struct NoComputedStyle: ComputedStyleReading {
 
     #expect(host.resourceClient?.srcdocAncestorURL == "https://example.org/page.html")
   }
+
+  @Test func aHostsClientNamesItsAncestorsOrigins() {
+    var tree = DocumentTree()
+    let document = tree.parseDocument("")
+    let host = DocumentHost(
+      tree: tree, document: document, selectors: NoSelectors(), computedStyle: NoComputedStyle())
+    #expect(host.resourceClient?.ancestorOrigins == [])
+
+    let ancestors: [DocumentOrigin] = [.opaque(OpaqueOriginID()), .tuple("https://example.org")]
+    host.ancestorOrigins = ancestors
+
+    #expect(host.resourceClient?.ancestorOrigins == ancestors)
+  }
 }
 
 /// Style declarations that support no property: these tests only carry them.

@@ -1,0 +1,1 @@
+- Made the text on each side of an absolutely positioned child of a flex container an item of its own.

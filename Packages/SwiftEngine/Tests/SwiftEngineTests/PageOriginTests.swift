@@ -26,6 +26,7 @@ import Typesetting
       dom.descendants(of: document.document).first { dom.localName(of: $0) == "html" })
 
     #expect(dom.attribute("data-origin", of: root) == "https://example.test")
+    #expect(dom.attribute("data-domain", of: root) == "example.test")
     #expect(dom.attribute("data-encoding", of: root) == "windows-1252")
   }
 

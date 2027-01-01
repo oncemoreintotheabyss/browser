@@ -2,10 +2,10 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 67,
+  "expectedFailures" : 66,
   "name" : "wpt css-flexbox",
   "package" : "Layout",
-  "passing" : 127,
+  "passing" : 128,
   "path" : "css/css-flexbox",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {

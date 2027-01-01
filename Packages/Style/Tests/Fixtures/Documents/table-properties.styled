@@ -140,6 +140,7 @@ html
             padding-left: 1px;
             padding-right: 1px;
             padding-top: 1px;
+            text-align: center;
             "both"
           td
             alignment-baseline: middle;

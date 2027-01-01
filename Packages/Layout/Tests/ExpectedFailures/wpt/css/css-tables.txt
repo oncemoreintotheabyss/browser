@@ -4,9 +4,6 @@ absolute-tables-003.html
 absolute-tables-004.html
 absolute-tables-005.html
 absolute-tables-height-quirks-001.html
-colspan-001.html
-colspan-002.html
-colspan-003.html
 column-track-merging.html
 fixed-layout-excess-width-distribution-001.html
 fractional-percent-width.html

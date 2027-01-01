@@ -5,8 +5,9 @@ import StyleOutput
 /// The attribute mappings of the HTML Standard, section 15.3.7 ("Lists"),
 /// that need parsing and so cannot be user-agent rules: `li value` as
 /// `counter-set: list-item value`, and `ol start` and `reversed` as a
-/// `counter-reset` of `list-item`. Also `font size` (``LegacyFontSize``) and
-/// the image dimensions (``ImageDimensions``).
+/// `counter-reset` of `list-item`. Also `font size` (``LegacyFontSize``),
+/// the image dimensions (``ImageDimensions``), and the tables' attributes
+/// (``TableHints``).
 enum PresentationalHints {
   static func declarations(of element: NodeID, in dom: DOMTree) -> [CascadeDeclaration] {
     guard dom.namespaceURI(of: element) == .htmlNamespace else { return [] }
@@ -15,6 +16,8 @@ enum PresentationalHints {
       return LegacyFontSize.declarations(of: element, in: dom)
     case "img", "object":
       return ImageDimensions.declarations(of: element, in: dom)
+    case "col", "table", "tbody", "td", "tfoot", "th", "thead", "tr":
+      return TableHints.declarations(of: element, in: dom)
     case "li":
       guard let value = value(of: element, in: dom) else { return [] }
       return [declaration(.counterSet, CounterChange(name: "list-item", value: value))]

@@ -23,16 +23,20 @@ extension StyledTreeBuilder {
     let matches = ruleSet.matches(
       element, pseudoElement: nil, matcher: matcher, filter: ancestorFilter)
     let styleAttribute = styleAttributeDeclarations(of: element)
+    let defaults = TableHints.centering(
+      of: element, in: matcher.tree.tree, parent: parent.style)
     let hints = PresentationalHints.declarations(of: element, in: matcher.tree.tree)
     let isCacheable =
-      styleAttribute.isEmpty && hints.isEmpty && !isRoot && !ruleSet.usesTreeCounting
+      styleAttribute.isEmpty && defaults.isEmpty && hints.isEmpty && !isRoot
+      && !ruleSet.usesTreeCounting
     let key =
       isCacheable
       ? cacheKey(parent: parent, containerDisplay: container, matches: matches, pseudoElement: nil)
       : nil
     if let key, let cached = cache[key] { return cached }
     let matched =
-      ruleSet.declarations(of: matches) + ruleSet.presentationalHintDeclarations(hints)
+      ruleSet.defaultDeclarations(defaults) + ruleSet.declarations(of: matches)
+      + ruleSet.presentationalHintDeclarations(hints)
       + ruleSet.styleAttributeDeclarations(styleAttribute)
     var computer = StyleComputer(
       parent: parent,

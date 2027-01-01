@@ -175,25 +175,31 @@ html
       "hidden"
     "\n"
     table
+      border-spacing: 2px;
       box-sizing: border-box;
       display: table;
       tbody
         alignment-baseline: middle;
+        border-spacing: 2px;
         display: table-row-group;
         tr
           alignment-baseline: middle;
+          border-spacing: 2px;
           display: table-row;
           th
             alignment-baseline: middle;
+            border-spacing: 2px;
             display: table-cell;
             font-weight: 700;
             padding-bottom: 1px;
             padding-left: 1px;
             padding-right: 1px;
             padding-top: 1px;
+            text-align: center;
             "head"
           td
             alignment-baseline: middle;
+            border-spacing: 2px;
             display: table-cell;
             padding-bottom: 1px;
             padding-left: 1px;

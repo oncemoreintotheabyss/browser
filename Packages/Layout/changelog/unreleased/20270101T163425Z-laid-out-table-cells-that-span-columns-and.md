@@ -1,0 +1,1 @@
+- Laid out table cells that span columns and rows (`colspan` and `rowspan`).

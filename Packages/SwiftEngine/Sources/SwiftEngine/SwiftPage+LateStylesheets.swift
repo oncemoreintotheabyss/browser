@@ -20,10 +20,11 @@ extension SwiftPage {
   }
 
   /// Ends the loading the shown document was still doing, unless it is a navigation that is
-  /// loading now.
+  /// loading now, and fires its `load`, which a stopped document never gets.
   func finishLoadingShownDocument() {
     guard isLoading, !isNavigating else { return }
     finishLoading(progress: 1)
+    live?.finishLoading()
   }
 
   /// Renders each update of `rest` while the document numbered `documentCount` is shown.

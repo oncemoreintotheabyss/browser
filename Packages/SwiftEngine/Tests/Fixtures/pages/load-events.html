@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Load events fixture</title>
+<script>
+// What a page does once it is ready, in order, each with the state the document is in.
+const order = [];
+function note(name) {
+  order.push(name + ":" + document.readyState);
+  document.documentElement.setAttribute("data-order", order.join(" "));
+}
+note("script");
+document.addEventListener("DOMContentLoaded", () => {
+  note("DOMContentLoaded");
+  const built = document.createElement("p");
+  built.textContent = "Built when the document was ready.";
+  document.body.append(built);
+});
+window.addEventListener("load", () => {
+  note("load");
+  const built = document.createElement("p");
+  built.textContent = "Built when the page had loaded.";
+  document.body.append(built);
+});
+</script>
+</head>
+<body>
+<img src="colors-4x2.slow.png">
+</body>
+</html>

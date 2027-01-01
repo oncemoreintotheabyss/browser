@@ -47,6 +47,12 @@ final class LiveDocument {
     timers.start { [weak self] fire in self?.run(fire) }
   }
 
+  /// Fires the document's `load`, once, now that its stylesheets and images have landed.
+  func finishLoading() {
+    guard host.readiness != .complete else { return }
+    run { host.finishLoading() }
+  }
+
   /// Stops them for good, when it no longer is.
   func stop() {
     taskEnded = nil

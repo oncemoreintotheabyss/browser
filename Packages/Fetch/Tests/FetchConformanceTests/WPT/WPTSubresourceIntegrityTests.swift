@@ -2,7 +2,7 @@ import Testing
 import WPTPageFetching
 
 /// The `subresource-integrity/` files that check responses through `fetch()` and the script
-/// elements a script inserts, run whole through `WPTTestharness` against wptserve as
+/// elements a script inserts or the markup holds (#4066), run whole through `WPTTestharness` against wptserve as
 /// `WPTFetchClassesTests` runs `fetch/api/`, and reported as "wpt subresource-integrity"
 /// (#2116, #2369). The files that need WebCrypto or CSP are not run. `subresource-integrity.html`
 /// runs too (#2487): its style cases that expect a sheet to load fail until a page applies the
@@ -12,6 +12,7 @@ import WPTPageFetching
   .timeLimit(WPTPageSlots.suiteTimeLimit))
 struct WPTSubresourceIntegrityTests {
   static let files = [
+    "subresource-integrity/signatures/tentative/accept-signature.parser-inserted.html",
     "subresource-integrity/signatures/tentative/accept-signature.window.js",
     "subresource-integrity/signatures/tentative/client-initiated.cross-origin.window.js",
     "subresource-integrity/signatures/tentative/client-initiated.same-origin.window.js",

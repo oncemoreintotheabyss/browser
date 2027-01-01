@@ -1,6 +1,4 @@
 (harness)
 Blob URL fragment is implemented.
-Blob URLs can be used in <script> tags
-Blob URLs can be used in iframes, and are treated same origin
 Blob URLs can be used in module <script> tags
 Revoke blob URL after creating Request, then clone Request, will fetch

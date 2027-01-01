@@ -30,6 +30,27 @@ struct SourcedText: Sendable {
     }
   }
 
+  /// The text with each character replaced by what `transform` makes of it, given its index in
+  /// `scalars`. What a character becomes comes from where that character came from: both S's that
+  /// a capital ß is written with come from the ß.
+  func mapped(_ transform: (Unicode.Scalar, Int) -> String) -> SourcedText {
+    var result = SourcedText()
+    result.end = end
+    var unit = 0
+    for (index, scalar) in scalars.enumerated() {
+      let origins = sources[unit..<(unit + scalar.utf16.count)]
+      for (offset, replacement) in transform(scalar, index).unicodeScalars.enumerated() {
+        result.scalars.append(replacement)
+        for replacementUnit in 0..<replacement.utf16.count {
+          let origin = offset == 0 ? min(replacementUnit, origins.count - 1) : origins.count - 1
+          result.sources.append(origins[origins.startIndex + origin])
+        }
+      }
+      unit += scalar.utf16.count
+    }
+    return result
+  }
+
   mutating func removeLast() {
     guard let scalar = scalars.popLast() else { return }
     sources.removeLast(scalar.utf16.count)

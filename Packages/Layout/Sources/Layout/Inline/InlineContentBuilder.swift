@@ -20,6 +20,7 @@ struct InlineContentBuilder {
 
   private var content = InlineContent()
   private var collapsing = WhiteSpaceCollapsing()
+  private var transforming = TextTransforming()
 
   /// The inline boxes open where the next span goes, outermost first.
   private var openBoxes: [Int] = []
@@ -99,6 +100,7 @@ struct InlineContentBuilder {
     }
     guard !processed.isEmpty else { return }
     atStart = false
+    processed = transforming.apply(style.textTransform, to: processed)
     appendSpan(
       TextSpacing.span(processed.text, style: style),
       source: .text(node: node, style: style),
@@ -108,6 +110,7 @@ struct InlineContentBuilder {
 
   private mutating func appendAtomic(_ box: Box) {
     collapsing.passContent()
+    transforming.passContent()
     atStart = false
     let atomic = AtomicInline(block: layoutAtomic(box), style: box.style)
     let ascent = AtomicBaseline(block: atomic.block, style: atomic.style).ascent

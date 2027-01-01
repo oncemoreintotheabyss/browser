@@ -83,6 +83,16 @@ import Typesetting
     #expect(text.horizontalExtent(ofSource: 4..<6) == 0...20)
   }
 
+  /// `text-transform: uppercase` writes ß as SS; both are the one letter of the text node.
+  @Test func transformedTextStandsForItsSource() throws {
+    let text = try texts("uppercase")[0]
+
+    #expect(text.text == "STRASSE X")
+    #expect(text.sourceOffsets == [0, 1, 2, 3, 4, 4, 5, 6, 8, 9])
+    #expect(text.horizontalExtent(ofSource: 4..<5) == 40...60)
+    #expect(text.horizontalExtent(ofSource: 3..<4) == 30...40)
+  }
+
   @Test func aTabIsOneCodeUnitAsWideAsItsStop() throws {
     let texts = try texts("preserved-tab")
 

@@ -29,7 +29,8 @@ Layout tests compare exact fragment geometry, using a fake font with fixed metri
 ## What does not work yet
 
 - Sticky positioning (laid out as static).
-- `letter-spacing`, `word-spacing`, `tab-size`, `line-break`, and `unicode-bidi`: Typesetting takes them, but Style does not compute them yet.
+- `unicode-bidi`: Style does not compute it yet.
+- `text-transform` by the rules of one language, such as the Turkish dotless i: Layout is not told the text's language ([#4054](https://github.com/oncemoreintotheabyss/browser/issues/4054)). Nor does `math-auto` change anything ([#4052](https://github.com/oncemoreintotheabyss/browser/issues/4052)).
 - In grids, baseline alignment, and `subgrid`; in tables, spanning cells, `border-spacing`, collapsed borders, and the fixed layout algorithm; justification, `text-indent`.
 - For images: `object-fit` and `aspect-ratio`, `alt` text for a broken image, `srcset` and `<picture>`, image list markers, animation, absolutely positioned images placed by `right` or `bottom`. A `<canvas>` is a replaced element sized by its `width` and `height` attributes (300 by 150 by default) and draws nothing. A text `<input>` and a `<textarea>` are replaced elements sized in characters by `size`, `cols`, and `rows`, and draw nothing either: no border, no text. Other replaced elements (video, the other form controls) are not replaced yet.
 - A transformed box is not yet the containing block of the absolutely and fixed positioned boxes in it ([#2748](https://github.com/oncemoreintotheabyss/browser/issues/2748)), and clicks and selection land where it was before the transform ([#2750](https://github.com/oncemoreintotheabyss/browser/issues/2750)).

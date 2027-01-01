@@ -40,6 +40,21 @@ import WebURL
     #expect(response?.requestReferrer == "http://page.test/")
   }
 
+  /// Fetch and its policy checks tell a prefetch by the request's initiator, as its destination
+  /// is empty.
+  @Test(arguments: ["", "imageset", "prefetch"])
+  func aRequestKeepsItsInitiator(_ initiator: String) async throws {
+    _ = await response(
+      ResourceRequest(url: "http://page.test/top.txt", mode: "no-cors", initiator: initiator),
+      from: fetcher())
+
+    let sent = try #require(network.requests.first)
+    #expect(sent.initiator.rawValue == initiator)
+    #expect(sent.destination == .none)
+    let accept = sent.headerList.get("Accept")
+    #expect(accept?.hasPrefix("text/html") == (initiator == "prefetch"))
+  }
+
   @Test func scriptsDoNotSeeAnOpaqueResponse() async {
     let response = await response(
       ResourceRequest(url: "http://fixture.test/top.txt", mode: "no-cors"), from: fetcher())

@@ -1,0 +1,1 @@
+- Added the initiator to ResourceRequest, so a fetcher can tell a prefetch (#4160).

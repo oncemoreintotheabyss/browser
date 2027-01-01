@@ -1,0 +1,2 @@
+HTMLIFrameElement interface: attribute csp
+HTMLIFrameElement interface: document.createElement("iframe") must inherit property "csp" with the proper type

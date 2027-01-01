@@ -1,0 +1,1 @@
+- `document.readyState` follows the page's loading, and `readystatechange`, `DOMContentLoaded`, `load`, and `pageshow` fire as trusted events.

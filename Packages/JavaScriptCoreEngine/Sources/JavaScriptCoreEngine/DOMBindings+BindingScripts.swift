@@ -64,6 +64,7 @@ extension DOMBindings {
     "HTMLBodyElement",
     "HTMLFrameSetElement",
     "WindowGeometry",
+    "DocumentLoadEvents",
     "UnloadDocument",
     "Performance",
     "Location",

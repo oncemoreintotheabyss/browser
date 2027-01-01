@@ -87,10 +87,10 @@
     // https://html.spec.whatwg.org/multipage/dom.html#dom-document-currentscript
     get currentScript() { return wrap(native.currentScript(node(this))); }
     get compatMode() { return native.isQuirksMode(node(this)) ? "BackCompat" : "CSS1Compat"; }
-    // The current document readiness. The page does not tell the bindings how its parsing
-    // goes, so every document keeps the initial "complete".
+    // The current document readiness: the window's document's, as the page sets it, and the
+    // initial "complete" for a document no page loads.
     // https://html.spec.whatwg.org/multipage/dom.html#dom-document-readystate
-    get readyState() { return "complete"; }
+    get readyState() { return this === globalThis.document ? native.documentReadiness() : "complete"; }
     // The origin's effective domain, serialized, or "" for an opaque origin.
     // https://html.spec.whatwg.org/multipage/browsers.html#dom-document-domain
     get domain() { return native.effectiveDomain(node(this)); }

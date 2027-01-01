@@ -1,0 +1,1 @@
+- Applied a request's header pipes to the files served from the checkout.

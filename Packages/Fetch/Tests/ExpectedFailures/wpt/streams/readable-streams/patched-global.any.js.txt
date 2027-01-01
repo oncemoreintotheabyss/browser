@@ -1,3 +1,0 @@
-ReadableStream tee() should not touch Object.prototype properties
-pipeTo() should not call Promise.prototype.then()
-tee() should not call Promise.prototype.then()

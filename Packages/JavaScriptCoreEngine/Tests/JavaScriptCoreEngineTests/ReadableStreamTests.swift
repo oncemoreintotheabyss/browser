@@ -27,6 +27,6 @@ import Testing
     let page = DocumentPage("bindings.html")
     try page.run("frame-streams.js")
 
-    #expect(page.messages == ["true true true true true true chunk PIPED"])
+    #expect(page.messages == ["true true true true true true chunk true true PIPED"])
   }
 }

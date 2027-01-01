@@ -47,6 +47,11 @@
   // BYOB reader.
   const pendingRequests = (reader) => (reader.isBYOB ? reader.readIntoRequests : reader.readRequests);
 
+  // What read() gives. The method that answers a read request makes it, so it is an object of
+  // that method's realm, which may not be the reader's.
+  // https://streams.spec.whatwg.org/#dictdef-readablestreamreadresult
+  const readResult = (value, done) => ({ value, done });
+
   // https://streams.spec.whatwg.org/#readable-stream-close
   function close(stream) {
     stream.state = "closed";
@@ -55,7 +60,7 @@
     reader.closed.resolve(undefined);
     if (reader.isBYOB) return;
     const requests = reader.readRequests.splice(0);
-    for (const request of requests) request.close();
+    for (const request of requests) request.close(readResult);
   }
 
   // https://streams.spec.whatwg.org/#readable-stream-error
@@ -141,7 +146,7 @@
     if (!canCloseOrEnqueue(controller)) return;
     const stream = controller.stream;
     if (stream.reader !== undefined && stream.reader.readRequests.length > 0) {
-      stream.reader.readRequests.shift().chunk(chunk);
+      stream.reader.readRequests.shift().chunk(chunk, readResult);
     } else {
       let size;
       try {
@@ -201,8 +206,8 @@
   function readPromise(reader) {
     const result = deferred();
     read(reader, {
-      chunk: (value) => result.resolve({ value, done: false }),
-      close: () => result.resolve({ value: undefined, done: true }),
+      chunk: (value, makeResult = readResult) => result.resolve(makeResult(value, false)),
+      close: (makeResult = readResult) => result.resolve(makeResult(undefined, true)),
       error: (reason) => result.reject(reason),
     });
     return result.promise;

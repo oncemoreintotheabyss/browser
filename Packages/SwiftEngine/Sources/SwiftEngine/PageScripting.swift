@@ -59,8 +59,12 @@ struct PageScripting {
     let pageFetcher = requestFetcher.map {
       PageFetcher(fetcher: $0, client: fetched.client, runTask: tasks.run)
     }
+    let webSockets = requestFetcher.map {
+      PageWebSockets(fetcher: $0, client: fetched.client)
+    }
     let host = documentHost(
       policy: policy, computedStyle: computedStyle, timers: timers, fetcher: pageFetcher)
+    host.webSockets = webSockets
     let realm = engine.makeWindowRealm(console: ConsoleLog.write, document: host)
     let runner = PageScriptRunner(
       realm: realm,

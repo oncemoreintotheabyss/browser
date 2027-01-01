@@ -1,0 +1,1 @@
+- Gave pages' scripts WebSocket connections, under the document's policies and with its origin and cookies, closed when the page is left.

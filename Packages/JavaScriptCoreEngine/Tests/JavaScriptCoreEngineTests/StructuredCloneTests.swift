@@ -33,4 +33,18 @@ import Testing
       ]
     )
   }
+
+  @Test func anotherWindowsPlatformObjectsCloneAsThisWindowsDo() throws {
+    let timers = ManualTimers()
+    let page = DocumentPage("bindings.html", timers: timers)
+    try page.run("frame-structured-clone.js")
+    timers.runAll()
+    try page.run("message-channel-report.js")
+
+    #expect(
+      page.messages == [
+        "DataCloneError DataCloneError DataCloneError DataCloneError | "
+          + "true 3 text/css true a.txt 5 true 0 true AbortError gone"
+      ])
+  }
 }

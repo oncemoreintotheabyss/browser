@@ -1,6 +1,6 @@
 // structuredClone(): StructuredSerialize and StructuredDeserialize in one pass, for the
 // JavaScript values HTML lists and the serializable platform objects the bindings have
-// (Blob, File, DOMException). Any other platform object, a function, a symbol, or a
+// (Blob, File, FileList, DOMException). Any other platform object, a function, a symbol, or a
 // SharedArrayBuffer throws a DataCloneError DOMException, as does anything that cannot be
 // told apart from an ordinary object without a brand check it lacks. An ArrayBuffer in the
 // transfer list is detached once the clone has a copy of it, and a MessagePort in it hands
@@ -31,8 +31,6 @@
   const setSize = getter(Set.prototype, "size");
   const errorNames = ["Error", "EvalError", "RangeError", "ReferenceError", "SyntaxError", "TypeError", "URIError"];
 
-  const DOMExceptionClass = bindings.makeDOMException("Error", "").constructor;
-
   function dataCloneError(what) {
     return bindings.makeDOMException("DataCloneError", `${what} could not be cloned.`);
   }
@@ -52,14 +50,6 @@
   function isError(value) {
     if (typeof Error.isError === "function") return Error.isError(value);
     return Object.prototype.toString.call(value) === "[object Error]";
-  }
-
-  // A platform object of an interface the bindings define, or nothing.
-  function interfaceOf(value) {
-    for (const [name, constructor] of Object.entries(bindings.interfaces)) {
-      if (typeof constructor === "function" && value instanceof constructor) return name;
-    }
-    return null;
   }
 
   // https://html.spec.whatwg.org/multipage/structured-data.html#structuredserializeinternal
@@ -102,25 +92,31 @@
     return copy;
   }
 
-  // Blob, File, and DOMException are serializable; every other platform object is not.
+  // Blob, File, FileList, and DOMException are serializable; every other platform object is
+  // not. The object may be another window's, so each is told by the records every realm
+  // shares, never by this realm's classes.
   function clonePlatformObject(value, memory) {
-    if (value instanceof DOMExceptionClass) {
-      return remember(memory, value, bindings.makeDOMException(value.name, value.message));
+    const exception = bindings.domExceptionState(value);
+    if (exception !== undefined) {
+      return remember(memory, value, bindings.makeDOMException(exception.name, exception.message));
     }
     if (bindings.isWindow(value)) throw dataCloneError("The Window object");
     if (bindings.isMessagePort?.(value)) throw dataCloneError("A MessagePort that is not transferred");
-    const name = interfaceOf(value);
-    if (name === null) return null;
-    if (name === "File" || name === "Blob") {
-      const blob = bindings.blobState(value);
-      const file = bindings.fileState(value);
-      const bytes = blob.bytes.slice();
-      const copy = file === undefined
-        ? bindings.makeBlob(bytes, blob.type)
-        : bindings.makeFile(bytes, file.name, blob.type, file.lastModified);
-      return remember(memory, value, copy);
+    const blob = bindings.blobState?.(value);
+    if (blob !== undefined) return remember(memory, value, cloneBlob(blob, bindings.fileState(value)));
+    const files = bindings.filesOfList?.(value);
+    if (files !== undefined) {
+      return remember(memory, value, bindings.makeFileList(files.map((file) => clone(file, memory))));
     }
+    const name = bindings.interfaceName(value);
+    if (name === null) return null;
     throw dataCloneError(`A ${name} object`);
+  }
+
+  function cloneBlob(blob, file) {
+    const bytes = blob.bytes.slice();
+    if (file === undefined) return bindings.makeBlob(bytes, blob.type);
+    return bindings.makeFile(bytes, file.name, blob.type, file.lastModified);
   }
 
   function clonePrimitiveWrapper(value) {

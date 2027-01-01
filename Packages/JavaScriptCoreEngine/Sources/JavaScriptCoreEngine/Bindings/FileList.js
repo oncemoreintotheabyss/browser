@@ -5,7 +5,7 @@
   "use strict";
 
   const making = Symbol("making a FileList");
-  const lists = new WeakMap();
+  const lists = bindings.sharedWeakMap("fileLists");
 
   function filesOf(list) {
     const files = lists.get(list);
@@ -38,5 +38,7 @@
   });
   bindings.expose("FileList", FileList);
 
-  bindings.makeFileList = (files) => new FileList(making, Array.from(files));
+  // A list's files, of whatever realm it is, or undefined for any other object.
+  bindings.filesOfList = (object) => lists.get(object);
+  bindings.makeFileList =(files) => new FileList(making, Array.from(files));
 })

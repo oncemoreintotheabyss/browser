@@ -47,12 +47,29 @@
     }
   };
 
+  // Every realm's interface prototype objects, each with its interface's name.
+  const interfacePrototypes = bindings.sharedWeakMap("interfacePrototypes");
+
   // Exposes an interface object on the global: writable, configurable, not enumerable. Its
   // members defined by then become enumerable.
   bindings.expose = function (name, constructor) {
     bindings.interfaces[name] = constructor;
+    const { prototype } = constructor;
+    if (prototype !== undefined && !interfacePrototypes.has(prototype)) interfacePrototypes.set(prototype, name);
     Object.defineProperty(globalThis, name, { value: constructor, writable: true, configurable: true });
     bindings.enumerateMembers(constructor);
+  };
+
+  // The name of the interface `object` is of, its most derived one, whichever realm made it,
+  // or null for an ordinary object.
+  bindings.interfaceName = function (object) {
+    let prototype = Object.getPrototypeOf(object);
+    while (prototype !== null) {
+      const name = interfacePrototypes.get(prototype);
+      if (name !== undefined) return name;
+      prototype = Object.getPrototypeOf(prototype);
+    }
+    return null;
   };
 
   function enumerateOwn(object, skipped) {

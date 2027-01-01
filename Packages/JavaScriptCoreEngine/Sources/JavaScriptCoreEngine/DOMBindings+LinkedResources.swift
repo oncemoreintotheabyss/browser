@@ -10,17 +10,18 @@ import ScriptEngineInterface
 extension DOMBindings {
   func installLinkedResourceFunctions() {
     // `fetchLinkedResource(fields, answer)`: `fields` is the URL, mode, credentials mode,
-    // referrer policy, integrity, and destination. `answer` gets whether a response came,
-    // rather than a network error, and whether it is a stylesheet's success. False, and no
-    // request, when the page has no Fetch.
+    // referrer policy, integrity, destination, and initiator. `answer` gets whether a response
+    // came, rather than a network error, and whether it is a stylesheet's success. False, and
+    // no request, when the page has no Fetch.
     define("fetchLinkedResource") { [unowned self] arguments in
       let fields = arguments.strings(0)
-      guard let fetcher = self.host.fetcher, arguments.values.count > 1, fields.count > 5 else {
+      guard let fetcher = self.host.fetcher, arguments.values.count > 1, fields.count > 6 else {
         return .boolean(false)
       }
       let answer = arguments.values[1]
-      fetcher.fetch(self.potentialCORSRequest(fields, destination: fields[5])) {
-        [weak self] response in
+      var request = self.potentialCORSRequest(fields, destination: fields[5])
+      request.initiator = fields[6]
+      fetcher.fetch(request) { [weak self] response in
         guard let self else { return }
         self.callFromHost(answer, withArguments: [response != nil, self.isStyleSheet(response)])
       }

@@ -1,0 +1,1 @@
+- Fetched the href of a link element whose rel is prefetch, with the initiator prefetch, when a script connects it.

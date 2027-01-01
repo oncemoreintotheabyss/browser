@@ -1,8 +1,9 @@
 // The link types whose resources a `link` element fetches. Each has its `rel` keyword;
 // `destination`, the destination its request has for an element, or null when the element's
-// other attributes say not to fetch; `event`, the event an answer fires at the element, or
-// null for none; `fetchingAttributes`, whose change fetches it again; and
-// `enablingAttributes`, whose change fetches it if they had kept it from being fetched.
+// other attributes say not to fetch; `initiator`, its request's, empty for most; `event`, the
+// event an answer fires at the element, or null for none; `fetchingAttributes`, whose change
+// fetches it again; and `enablingAttributes`, whose change fetches it if they had kept it
+// from being fetched.
 // https://html.spec.whatwg.org/multipage/links.html#linkTypes
 (function (native, bindings) {
   "use strict";
@@ -60,22 +61,37 @@
     return destination === "fetch" ? "" : destination;
   }
 
+  // Any response loads the link, whatever its status: only a network error is an error.
+  const loadForAnyResponse = ({ arrived }) => arrived ? "load" : "error";
+
   bindings.resourceLinkTypes = [
     // The standard gives an icon no event. Nothing here shows it: the page's own icon does.
     // https://html.spec.whatwg.org/multipage/links.html#rel-icon
     {
       keyword: "icon",
       destination: () => "image",
+      initiator: "",
       event: () => null,
       fetchingAttributes: ["crossorigin", "href"],
       enablingAttributes: []
     },
-    // Any response loads it, whatever its status.
+    // The response is for a later navigation or request, so nothing says what it is for but
+    // the initiator.
+    // https://html.spec.whatwg.org/multipage/links.html#link-type-prefetch
+    {
+      keyword: "prefetch",
+      destination: () => "",
+      initiator: "prefetch",
+      event: loadForAnyResponse,
+      fetchingAttributes: ["crossorigin", "href"],
+      enablingAttributes: []
+    },
     // https://html.spec.whatwg.org/multipage/links.html#link-type-preload
     {
       keyword: "preload",
       destination: preloadDestination,
-      event: ({ arrived }) => arrived ? "load" : "error",
+      initiator: "",
+      event: loadForAnyResponse,
       fetchingAttributes: ["as", "href"],
       enablingAttributes: ["type"]
     },
@@ -84,6 +100,7 @@
     {
       keyword: "stylesheet",
       destination: (element) => element.hasAttribute("disabled") || !isCSSType(element) ? null : "style",
+      initiator: "",
       event({ isLatest, isStyleSheet }) {
         if (!isLatest) return null;
         return isStyleSheet ? "load" : "error";

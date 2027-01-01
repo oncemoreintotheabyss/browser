@@ -1,0 +1,58 @@
+[
+  {
+    "id": "COLON at <after-colon> should result in Network Error (fetch)",
+    "upstreamExpects": "A network error",
+    "correct": "The field \"X-Frame-Options\" with the value \":DENY\": only the first colon ends the name",
+    "evidence": "The test says \"Colon is not in VCHAR\", but RFC 5234 B.1 defines VCHAR as %x21-7E, and a colon is %x3A. RFC 9110 5.5: field-vchar = VCHAR / obs-text, so a field value may hold one, as Date's and Location's do. No shipping engine passes: in wpt.fyi's stable runs of 2026-12-31 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fetch it without an error.",
+    "corrected": "Valid"
+  },
+  {
+    "id": "COLON at <after-reason> should result in Network Error (fetch)",
+    "upstreamExpects": "A network error",
+    "correct": "The reason phrase \"OK:\"",
+    "evidence": "The test says \"Colon is not in VCHAR\", but RFC 5234 B.1 defines VCHAR as %x21-7E, and a colon is %x3A. RFC 9112 4: reason-phrase = 1*( HTAB / SP / VCHAR / obs-text ), so the reason phrase may hold one. No shipping engine passes: in wpt.fyi's stable runs of 2026-12-31 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fetch it without an error.",
+    "corrected": "Valid"
+  },
+  {
+    "id": "COLON at <after-value> should result in Network Error (fetch)",
+    "upstreamExpects": "A network error",
+    "correct": "The field \"X-Frame-Options\" with the value \"DENY:\"",
+    "evidence": "The test says \"Colon is not in VCHAR\", but RFC 5234 B.1 defines VCHAR as %x21-7E, and a colon is %x3A. RFC 9110 5.5: field-vchar = VCHAR / obs-text, so a field value may hold one, as Date's and Location's do. No shipping engine passes: in wpt.fyi's stable runs of 2026-12-31 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fetch it without an error.",
+    "corrected": "Valid"
+  },
+  {
+    "id": "COLON at <before-colon> should result in Network Error (fetch)",
+    "upstreamExpects": "A network error",
+    "correct": "The field \"X-Frame-Options\" with the value \":DENY\": only the first colon ends the name",
+    "evidence": "The test says \"Colon is not in VCHAR\", but RFC 5234 B.1 defines VCHAR as %x21-7E, and a colon is %x3A. RFC 9110 5.5: field-vchar = VCHAR / obs-text, so a field value may hold one, as Date's and Location's do. No shipping engine passes: in wpt.fyi's stable runs of 2026-12-31 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fetch it without an error.",
+    "corrected": "Valid"
+  },
+  {
+    "id": "COLON at <before-reason> should result in Network Error (fetch)",
+    "upstreamExpects": "A network error",
+    "correct": "The reason phrase \":OK\"",
+    "evidence": "The test says \"Colon is not in VCHAR\", but RFC 5234 B.1 defines VCHAR as %x21-7E, and a colon is %x3A. RFC 9112 4: reason-phrase = 1*( HTAB / SP / VCHAR / obs-text ), so the reason phrase may hold one. No shipping engine passes: in wpt.fyi's stable runs of 2026-12-31 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fetch it without an error.",
+    "corrected": "Valid"
+  },
+  {
+    "id": "COLON at <in-name> should result in Network Error (fetch)",
+    "upstreamExpects": "A network error",
+    "correct": "The field \"X-Frame\" with the value \"-Options:DENY\": the first colon ends the name",
+    "evidence": "The test says \"Colon is not in VCHAR\", but RFC 5234 B.1 defines VCHAR as %x21-7E, and a colon is %x3A. RFC 9110 5.5: field-vchar = VCHAR / obs-text, so a field value may hold one, as Date's and Location's do. No shipping engine passes: in wpt.fyi's stable runs of 2026-12-31 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fetch it without an error.",
+    "corrected": "Valid"
+  },
+  {
+    "id": "COLON at <in-value> should result in Network Error (fetch)",
+    "upstreamExpects": "A network error",
+    "correct": "The field \"X-Frame-Options\" with the value \"DE:NY\"",
+    "evidence": "The test says \"Colon is not in VCHAR\", but RFC 5234 B.1 defines VCHAR as %x21-7E, and a colon is %x3A. RFC 9110 5.5: field-vchar = VCHAR / obs-text, so a field value may hold one, as Date's and Location's do. No shipping engine passes: in wpt.fyi's stable runs of 2026-12-31 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fetch it without an error.",
+    "corrected": "Valid"
+  },
+  {
+    "id": "SP at <after-num> should result in Network Error (fetch)",
+    "upstreamExpects": "A network error",
+    "correct": "The reason phrase \" OK\"",
+    "evidence": "Its response is byte for byte the one of \"SP at <before-reason>\", which the same test expects to fetch without an error. RFC 9112 4: reason-phrase = 1*( HTAB / SP / VCHAR / obs-text ), so a second space starts the reason phrase. No shipping engine passes: in wpt.fyi's stable runs of 2026-12-31 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fetch it without an error.",
+    "corrected": "Valid"
+  }
+]

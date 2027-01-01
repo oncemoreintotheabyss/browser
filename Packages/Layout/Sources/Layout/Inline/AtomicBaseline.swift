@@ -8,7 +8,7 @@ import StyleOutput
 /// overflow property has a computed value other than visible, in which case
 /// the baseline is the bottom margin edge."
 ///
-/// "The baseline of an 'inline-table' is the baseline of the first row of the
+/// "The baseline of an inline-table is the baseline of the first row of the
 /// table."
 ///
 /// [CSS Inline 3, baseline-source](https://drafts.csswg.org/css-inline-3/#baseline-source):

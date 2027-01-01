@@ -37,7 +37,8 @@ struct TableRows {
     let cells = rows.map { $0.cells.map(laidOut) }
     let baselines = cells.map { $0.compactMap(\.baseline).max() }
     let heights = TableTracks(
-      sizes: heights(of: rows, cells: cells, baselines: baselines), spacing: layout.table.cellSpacing.vertical)
+      sizes: heights(of: rows, cells: cells, baselines: baselines),
+      spacing: layout.table.cellSpacing.vertical)
     var fragments: [Fragment] = []
     var firstRow: [BoxFragment] = []
     for (index, row) in rows.enumerated() {
@@ -56,9 +57,10 @@ struct TableRows {
     }
     // "If a row has no cell box aligned to its baseline, the baseline of that
     // row is the bottom content edge of the lowest cell in the row."
-    let baseline = baselines.first.map {
-      $0 ?? firstRow.map { $0.borderBox.size.height - $0.border.bottom - $0.padding.bottom }.max() ?? 0
+    let contentBottoms = firstRow.map {
+      $0.borderBox.size.height - $0.border.bottom - $0.padding.bottom
     }
+    let baseline = baselines.first.map { $0 ?? contentBottoms.max() ?? 0 }
     return LaidOutRows(fragments: fragments, height: heights.extent, baseline: baseline)
   }
 

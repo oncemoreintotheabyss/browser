@@ -43,6 +43,12 @@ public final class FrameNavigation {
   /// https://url.spec.whatwg.org/#concept-url-blob-entry
   public let blobURLEntry: ResourceBlob?
 
+  /// What the navigation posts: its request is then a POST with this body and content type.
+  /// Nil for every other navigation, whose request is a GET.
+  ///
+  /// https://html.spec.whatwg.org/multipage/browsing-the-web.html#document-state-resource
+  public let post: POSTResource?
+
   public init(
     makeWindow: @escaping @MainActor () -> FrameWindow?,
     finish: @escaping @MainActor () -> Void,
@@ -50,7 +56,8 @@ public final class FrameNavigation {
     client: ResourceClient? = nil,
     destination: String = "iframe",
     referrerPolicy: String = "",
-    blobURLEntry: ResourceBlob? = nil
+    blobURLEntry: ResourceBlob? = nil,
+    post: POSTResource? = nil
   ) {
     windowMaker = makeWindow
     finisher = finish
@@ -59,6 +66,7 @@ public final class FrameNavigation {
     self.destination = destination
     self.referrerPolicy = referrerPolicy
     self.blobURLEntry = blobURLEntry
+    self.post = post
   }
 
   /// The new window the document goes in, which replaces the iframe's current one, or nil

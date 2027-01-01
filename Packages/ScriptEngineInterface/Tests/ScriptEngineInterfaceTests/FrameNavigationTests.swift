@@ -54,6 +54,16 @@ import Testing
     #expect(toBlob.blobURLEntry == blob)
   }
 
+  @Test func aNavigationPostsNothingUnlessAFormAsks() {
+    let post = POSTResource(
+      body: Array("name=value".utf8), contentType: "application/x-www-form-urlencoded")
+    let plain = FrameNavigation(makeWindow: { nil }, finish: {})
+    let submission = FrameNavigation(makeWindow: { nil }, finish: {}, post: post)
+
+    #expect(plain.post == nil)
+    #expect(submission.post == post)
+  }
+
   @Test func aSourceIsAURLOrSrcdocMarkup() {
     #expect(FrameSource.url("https://example.org/") != FrameSource.srcdoc("https://example.org/"))
   }

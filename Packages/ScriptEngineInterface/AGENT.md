@@ -40,6 +40,7 @@ Exposed, all plain data or `@MainActor` protocols:
   Its `client` is the iframe's document, as the client of the navigation's request and the document a srcdoc document inherits its referrer policy from.
   Its `referrerPolicy` (#3372) is the request's own, which a hyperlink's `noreferrer` or `referrerpolicy` sets; empty, the request takes its client's.
   Its `blobURLEntry` (#3923) is the blob a `blob:` URL named when the engine parsed it, for the page to put on the request, so revoking the URL afterwards does not stop the navigation; a `ScriptElementPreparation` has the same for its `src`.
+  Its `post` (#3974), a `POSTResource`, is the body and `Content-Type` a form's POST sends, which the page puts on the request with the method `POST`; nil, the request is a GET.
 - `ScriptElementLoading`, which a `DocumentHost` optionally carries as `scripts` (for the `script` elements a script inserts, #2363): when a `script` element that has not already started becomes connected, the engine hands the page a `ScriptElementPreparation`, with the element and its `src` parsed against the document's base URL.
   Its `sourceText`, when not nil, is what an inline script runs and Content Security Policy checks in place of its child text content: what the default Trusted Types policy made of it (#3927).
   The page decides from the element's attributes whether it runs, runs an inline script at once or fetches an external one, runs it through the preparation's `run(_:)` in the element's realm, and fires `load` or `error` through it as a task.

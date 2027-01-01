@@ -50,12 +50,14 @@ Exposed, all `Sendable`:
 
 For pages, the `PageFetching` library, for whoever connects a script engine to a page:
 
+- `PageFetcher`: `init(fetcher:client:translation:retriesBody:runTask:)`, a page's requests over a `Fetcher` as `ScriptEngineInterface`'s `ResourceFetching`, from the page's `RequestClient` or the frame's document that made each.
+  `runTask` runs each answer as one of the page's tasks; `translation` (`PageURLTranslation`) and `retriesBody` are for a page whose server is not where its URLs say, as a test page's is.
 - `PageHeaderRules`: Fetch's header rules as `ScriptEngineInterface`'s `FetchHeaderRules`, for a page's `Headers`, `Request`, `Response`, and `fetch()` (#1969).
 
 Test support, the `WPTPageFetching` library, for other packages' test targets only (#1929):
 
 - `WPTServer`: the run's wptserve as `script/wpt-server` describes it (`current`, `isAvailable`, `browserHost`, `alternateHosts`, `ports`), `url(_:subdomain:host:path:)`, and `network(wptFolder:)`, a `NetworkFrameworkHTTP` that reaches it by its host names and trusts the certificate authority in the caller's `Suites/wpt`.
-- `WPTPageFetcher`: `init(pageURL:server:wptFolder:javaScriptSyntax:)`, the `ResourceFetching` a `WPTTestharness` page sends its fetches through, by way of a `Fetcher` (see Conformance).
+- `WPTPageFetcher`: `init(pageURL:server:wptFolder:javaScriptSyntax:)`, the `ResourceFetching` a `WPTTestharness` page sends its fetches through: a `PageFetcher` whose `Fetcher` reaches wptserve, and the move of each URL's port (see Conformance).
   Its `headerReferrerPolicy` is the policy the page's `.headers` file gives it, for `TestharnessPage.run(referrerPolicy:)`.
   Each request goes out from the origin its `ResourceRequest` carries, an iframe's document's own (#2283), or the page's when it carries none; the client stays the page's.
 - `WPTServerError`, what they throw.
@@ -114,13 +116,13 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   A request whose `ResourceClient` is a frame's document has that document as its client instead (#2411): its URL, origin, srcdoc ancestor, and referrer policy, with the page's other policies.
   Not run: the `.html` pages that need workers, service workers, images, or style sheets, and `idlharness.https.any.js` (WebIDL's).
   A page is served from `http://web-platform.test:8000`, an `.https.` page from `https://web-platform.test:8443`, and an `.h2.` page over HTTP/2 from `https://web-platform.test:9000` (`WPTPageRun.origin`).
-  `fetch()` streams: `WPTPageFetcher.fetchStreaming` answers with the head, reads the body ahead of the page into a buffer of up to 1 MB (`WPTStreamedBody`), as a browser's network layer does, so a body the page never reads still frees its connection, and an abort cancels the fetch or its body, closing the connection (#1911).
+  `fetch()` streams: `PageFetcher.fetchStreaming` answers with the head, reads the body ahead of the page into a buffer of up to 1 MB (`PageResponseBody`), as a browser's network layer does, so a body the page never reads still frees its connection, and an abort cancels the fetch or its body, closing the connection (#1911).
   An opaque response's internal body is read the same way, hidden from the page, so its connection stays open until the page aborts the request (#2162).
   A request with a destination, an element's, is the page's own: its answer carries an opaque response's internal status, headers, and body, which a `script` element decodes and runs, as HTML does; `fetch()` and `XMLHttpRequest`, whose destination is empty, never see it (#2383).
 - `url/idlharness.any.js`, run whole the same way (`WPTURLPageTests`, #1608) and reported in the "wpt url" row: it fetches its IDL from wptserve, and WebURL, which runs the rest of `url/`, cannot depend on Fetch (a test target in WebURL that does links WebURL twice).
   Its failures are the bindings' members not being enumerable (#1963).
 - `url/failure.html`, run whole the same way (`WPTURLFailureTests`, #2040), reporting only its `XHR: <input> should throw`, `sendBeacon(): …`, `window.open(): …` (#2121), and `Location's href: …` (#2360) subtests in the "wpt url" row, with their own upstream total; WebURL reports the constructor-base and `href` subtests.
-- The `xhr/` files that need no popups, workers, or XHTML parsing, run whole the same way (`WPTXMLHttpRequestTests`, #1597), through the bindings' `XMLHttpRequest`; a synchronous request goes through `WPTPageFetcher.fetchSynchronously`, which blocks the main thread and so gives up as a network error after 60 seconds without an answer, rather than stalling every page in the process (#2439).
+- The `xhr/` files that need no popups, workers, or XHTML parsing, run whole the same way (`WPTXMLHttpRequestTests`, #1597), through the bindings' `XMLHttpRequest`; a synchronous request goes through `PageFetcher.fetchSynchronously`, which blocks the main thread and so gives up as a network error after 60 seconds without an answer, rather than stalling every page in the process (#2439).
   `access-control-basic-allow-preflight-cache-timeout.any.js` is not run, for the same reason as `cors/preflight-cache.htm` (#1703).
   The failures need `location` (#1550), `URL` (#975), XML documents (#1659), form submission's navigation (#2294), the charset rewrite of an author `Content-Type` (#1657), BOM sniffing in decoding (#1658), upload progress totals (#1662), a CORS preflight for upload listeners (#1661), a timer more than a few milliseconds off firing while a fetch waits (#1663), frames, or workers.
 - The `FileAPI/` and `streams/` files that test a body's types (`Blob`, `File`, `FileReader`, `ReadableStream`, `WritableStream`, `TransformStream`, `pipeTo()`) and need no frames, workers, or transfers, run whole the same way (`WPTFileAPITests`, `WPTStreamsTests`, #1474), reported as "wpt FileAPI" and "wpt streams".

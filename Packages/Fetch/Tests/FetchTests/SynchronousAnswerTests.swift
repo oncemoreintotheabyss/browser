@@ -1,7 +1,7 @@
 import ScriptEngineInterface
 import Testing
 
-@testable import WPTPageFetching
+@testable import PageFetching
 
 /// A synchronous request's wait for its answer is bounded, so one that never comes fails its
 /// page instead of blocking the main thread, and every page run with it, for good (#2439).

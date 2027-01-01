@@ -9,7 +9,7 @@ import Synchronization
 /// It reads off the main actor, from as soon as the response arrives: a synchronous request
 /// blocks the main thread, and the connections of bodies read there would stay busy until it
 /// ended, which a request waiting for one of them never does (#2476).
-final class WPTReadAhead: Sendable {
+final class ResponseReadAhead: Sendable {
   /// How many bytes are read ahead of the page before reading waits for it.
   static let bufferLimit = 1 << 20
 

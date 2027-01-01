@@ -92,6 +92,7 @@ struct BlockLayout {
       width: width,
       height: height,
       direction: box.style.direction,
+      textAlign: box.style.textAlign,
       quirkHeight: isQuirksMode
         ? PercentageHeightQuirk.height(
           forChildrenOf: box, forChildren: height, in: containingBlock) : nil,

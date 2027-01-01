@@ -19,6 +19,10 @@ struct ContainingBlock: Hashable, Sendable {
   /// decides the side an over-constrained box gives way on.
   var direction: Direction
 
+  /// The `text-align` of the box that forms the containing block, for the
+  /// values that align the blocks in it.
+  var textAlign = TextAlign.start
+
   /// In quirks mode, what a percentage `height` resolves against when
   /// `height` is nil: the height of the nearest ancestor the percentage
   /// height calculation quirk stops at, or nil when that one has no
@@ -48,6 +52,7 @@ struct ContainingBlock: Hashable, Sendable {
   func seen(by box: Box) -> ContainingBlock {
     guard box.isOutOfFlow || box.kind == .atomicInline else { return self }
     var block = self
+    block.textAlign = .start
     block.ignoresTopMargin = false
     block.ignoresBottomMargin = false
     return block

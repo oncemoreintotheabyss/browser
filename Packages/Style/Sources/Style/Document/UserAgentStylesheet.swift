@@ -88,9 +88,11 @@ enum UserAgentStylesheet {
       display: contents;
     }
     pre[wrap] { white-space: pre-wrap; }
-    center, div[align=center i], div[align=middle i] { text-align: center; }
-    div[align=left i] { text-align: left; }
-    div[align=right i] { text-align: right; }
+    center, div[align=center i], div[align=middle i] {
+      text-align: -webkit-center;
+    }
+    div[align=left i] { text-align: -webkit-left; }
+    div[align=right i] { text-align: -webkit-right; }
     div[align=justify i] { text-align: justify; }
 
     /* 15.3.4 Phrasing content */

@@ -78,7 +78,7 @@ html
             padding-left: 5px;
             padding-right: 5px;
             padding-top: 5px;
-            text-align: right;
+            text-align: -webkit-right;
             "right"
       "\n"
       tbody
@@ -87,7 +87,7 @@ html
         tr
           alignment-baseline: middle;
           display: table-row;
-          text-align: right;
+          text-align: -webkit-right;
           th
             alignment-baseline: middle;
             border-bottom-style: inset;
@@ -104,7 +104,7 @@ html
             padding-left: 5px;
             padding-right: 5px;
             padding-top: 5px;
-            text-align: right;
+            text-align: -webkit-right;
             "right from its row"
           td
             alignment-baseline: middle;
@@ -121,7 +121,7 @@ html
             padding-left: 5px;
             padding-right: 5px;
             padding-top: 5px;
-            text-align: right;
+            text-align: -webkit-right;
             text-wrap-mode: nowrap;
             width: 40px;
             "nowrap"

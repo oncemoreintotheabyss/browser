@@ -1,0 +1,1 @@
+- Made center and the align attribute of div and table parts align the blocks in them, not only the text.

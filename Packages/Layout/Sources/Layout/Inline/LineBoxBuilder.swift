@@ -95,9 +95,9 @@ struct LineBoxBuilder {
       return isRightToLeft ? free : 0
     }
     switch container.textAlign {
-    case .center: return free / 2
-    case .left: return 0
-    case .right: return free
+    case .blocksCenter, .center: return free / 2
+    case .blocksLeft, .left: return 0
+    case .blocksRight, .right: return free
     case .end: return isRightToLeft ? 0 : free
     case .justify, .start: return isRightToLeft ? free : 0
     }

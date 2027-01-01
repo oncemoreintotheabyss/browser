@@ -1,0 +1,1 @@
+- Added aligning the blocks in a box whose text-align is -webkit-center, -webkit-left, or -webkit-right.

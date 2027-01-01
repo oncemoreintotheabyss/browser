@@ -27,6 +27,9 @@ final class AuxiliaryWindows {
   /// The windows opened with `noopener`, whose `opener` is null in every document they hold.
   private var openerless: Set<Int> = []
 
+  /// The windows that still hold their initial about:blank document.
+  private var initial: Set<Int> = []
+
   /// Each window's navigation in progress, by a number no other navigation has.
   private var navigations: [Int: Int] = [:]
   private var lastNavigation = 0
@@ -50,6 +53,7 @@ final class AuxiliaryWindows {
     if noopener { openerless.insert(window) }
     let host = ChildWindows.aboutBlankHost(of: opener.host, creator: creator)
     windows[window] = makeRealm(window, host: host, opener: opener)
+    initial.insert(window)
     if request.url != "about:blank" { navigate(window, to: request, opener: opener) }
     return proxies[window]
   }
@@ -94,6 +98,7 @@ final class AuxiliaryWindows {
     detached.append(replaced)
     let host = ChildWindows.childHost(of: opener.host, tree: DocumentTree(), document: nil)
     let realm = makeRealm(window, host: host, opener: opener)
+    if initial.remove(window) != nil { realm.bindings?.replacedInitialWindow = replaced.bindings }
     windows[window] = realm
     return FrameWindow(realm: realm, host: host)
   }

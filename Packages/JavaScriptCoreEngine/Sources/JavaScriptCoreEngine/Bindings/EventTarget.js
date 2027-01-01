@@ -18,6 +18,9 @@
   // listener flag asks.
   bindings.hasEventListeners = (target) => listenersOf(target).length > 0;
 
+  // The window's event listeners, in the order they were added.
+  bindings.windowListeners = () => [...listenersOf(globalThis)];
+
   // https://dom.spec.whatwg.org/#event-flatten-more
   function flatten(options) {
     if (typeof options === "boolean" || options === undefined || options === null) {

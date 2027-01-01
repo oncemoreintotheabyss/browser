@@ -15,6 +15,10 @@
   // added when a handler is first set and removed when it is set to null.
   const handlers = new WeakMap();
 
+  // Every listener that calls an event handler, which tells it from one a page added.
+  const handlerListeners = new WeakSet();
+  bindings.isHandlerListener = (callback) => handlerListeners.has(callback);
+
   function slotsOf(target) {
     let slots = handlers.get(target);
     if (slots === undefined) {
@@ -45,6 +49,7 @@
       const returned = callback.call(target, event);
       if (returned === false) event.preventDefault();
     };
+    handlerListeners.add(slot.listener);
     slotsOf(target).set(type, slot);
     addListener.call(target, type, slot.listener);
   }

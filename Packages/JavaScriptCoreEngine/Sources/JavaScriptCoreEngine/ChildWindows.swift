@@ -22,6 +22,9 @@ final class ChildWindows {
   /// own window (#2304).
   private var detached: [JavaScriptCoreRealm] = []
 
+  /// The iframes whose window still holds its initial about:blank document.
+  private var initial: Set<NodeID> = []
+
   /// Each iframe's navigation in progress, by a number no other navigation of the realm has.
   private var navigations: [NodeID: Int] = [:]
   private var lastNavigation = 0
@@ -141,13 +144,15 @@ final class ChildWindows {
   ///
   /// https://html.spec.whatwg.org/multipage/browsing-the-web.html#unload-a-document-and-its-descendants
   func replaceWindow(of element: NodeID, parent: DOMBindings) -> FrameWindow {
-    if let replaced = windows[element] {
+    let replaced = windows[element]
+    if let replaced {
       replaced.unload()
       replaced.detach()
       detached.append(replaced)
     }
     let childHost = Self.childHost(of: parent.host, tree: DocumentTree(), document: nil)
     let realm = makeRealm(of: element, host: childHost, parent: parent)
+    if initial.remove(element) != nil { realm.bindings?.replacedInitialWindow = replaced?.bindings }
     windows[element] = realm
     return FrameWindow(realm: realm, host: childHost)
   }
@@ -162,6 +167,7 @@ final class ChildWindows {
     parent: DOMBindings
   ) -> JavaScriptCoreRealm {
     let childHost = Self.aboutBlankHost(of: parent.host, creator: creator)
+    initial.insert(element)
     return makeRealm(of: element, host: childHost, parent: parent)
   }
 

@@ -38,6 +38,9 @@ final class DOMBindings {
   /// window, which a script cannot close.
   var closesWindow: (@MainActor () -> Void)?
 
+  /// The initial about:blank window this one replaced, until this one has its document.
+  var replacedInitialWindow: DOMBindings?
+
   /// The windows this window's `window.open()` opened.
   lazy var auxiliaryWindows = AuxiliaryWindows(
     contextGroup: childWindows.contextGroup, agent: childWindows.agent,

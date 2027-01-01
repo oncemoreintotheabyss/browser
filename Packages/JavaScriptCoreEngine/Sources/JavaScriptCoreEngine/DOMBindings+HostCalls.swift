@@ -26,6 +26,7 @@ extension DOMBindings {
   func asEntry<Result, Failure: Error>(
     _ body: () throws(Failure) -> Result
   ) throws(Failure) -> Result {
+    takeOverReplacedWindow()
     let agent = shared.forProperty("agent")
     let outer = agent?.forProperty("entryWindow")
     agent?.setValue(window, forProperty: "entryWindow")

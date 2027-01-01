@@ -9,8 +9,8 @@ import StyleOutput
 /// other value, `baseline` included, keeps them at the top).
 struct TableRows {
   let layout: TableLayout
-  /// The columns' widths, border boxes of the cells.
-  let columns: [Double]
+  /// The columns, each as wide as the border boxes of its cells.
+  let columns: TableTracks
 
   /// A cell and its fragment, before it is stretched to its rows.
   private struct LaidOutCell {
@@ -20,13 +20,12 @@ struct TableRows {
     var height: Double { fragment.borderBox.size.height }
   }
 
-  /// The rows' fragments, relative to the top of the group, and the
-  /// group's height.
+  /// The rows' fragments, relative to the start of the first column and the
+  /// top of the first row, and the height from there to the end of the last.
   func layout(_ rows: [TableGrid.Row]) -> (fragments: [Fragment], height: Double) {
     let cells = rows.map { $0.cells.map(laidOut) }
-    let heights = heights(of: rows, cells: cells)
-    let width = columns.reduce(0, +)
-    var top = 0.0
+    let heights = TableTracks(
+      sizes: heights(of: rows, cells: cells), spacing: layout.table.cellSpacing.vertical)
     var fragments: [Fragment] = []
     for (index, row) in rows.enumerated() {
       fragments.append(
@@ -34,11 +33,11 @@ struct TableRows {
           BoxFragment(
             kind: .block, node: row.box.node,
             borderBox: Rectangle(
-              origin: Point(x: 0, y: top), size: Size(width: width, height: heights[index])),
+              origin: Point(x: 0, y: heights.start(of: index)),
+              size: Size(width: columns.extent, height: heights.sizes[index])),
             children: cells[index].map { .box(placed($0, rowHeights: heights)) })))
-      top += heights[index]
     }
-    return (fragments, top)
+    return (fragments, heights.extent)
   }
 
   /// Each row's height: its tallest cell of one row or its own `height`, then
@@ -46,6 +45,7 @@ struct TableRows {
   /// first. The rows share what such a cell lacks in proportion to their
   /// heights; when none has any, the last one takes it all.
   private func heights(of rows: [TableGrid.Row], cells: [[LaidOutCell]]) -> [Double] {
+    let spacing = layout.table.cellSpacing.vertical
     var heights = zip(rows, cells).map { row, cells in
       let tallest = cells.filter { $0.cell.rows.count == 1 }.map(\.height).max() ?? 0
       return max(tallest, specifiedHeight(of: row.box))
@@ -57,8 +57,8 @@ struct TableRows {
         var shares = Array(before[spanned])
         if shares.allSatisfy({ $0 == 0 }) { shares[shares.count - 1] = 1 }
         let taller = SpannedTracks.adding(
-          laidOut.height - before[spanned].reduce(0, +), to: Array(before[spanned]),
-          inProportionTo: shares)
+          laidOut.height - TableTracks(sizes: before, spacing: spacing).extent(of: spanned),
+          to: Array(before[spanned]), inProportionTo: shares)
         for (row, height) in zip(spanned, taller) {
           heights[row] = max(heights[row], height)
         }
@@ -68,21 +68,21 @@ struct TableRows {
   }
 
   /// A cell stretched to its rows, where it goes in the row it starts in.
-  private func placed(_ laidOut: LaidOutCell, rowHeights: [Double]) -> BoxFragment {
+  private func placed(_ laidOut: LaidOutCell, rowHeights: TableTracks) -> BoxFragment {
     let cell = laidOut.cell
     var fragment = stretched(
-      laidOut.fragment, to: rowHeights[cell.rows].reduce(0, +), style: cell.box.style)
+      laidOut.fragment, to: rowHeights.extent(of: cell.rows), style: cell.box.style)
     let isRightToLeft = layout.table.style.direction == .rightToLeft
-    let before =
-      isRightToLeft
-      ? columns[cell.columns.upperBound...] : columns[..<cell.columns.lowerBound]
-    fragment.borderBox.origin = Point(x: before.reduce(0, +), y: 0)
+    let start = columns.start(of: cell.columns.lowerBound)
+    let left =
+      isRightToLeft ? columns.extent - start - columns.extent(of: cell.columns) : start
+    fragment.borderBox.origin = Point(x: left, y: 0)
     return fragment
   }
 
   /// A cell laid out as a block at the width of its columns, at the origin.
   private func laidOut(_ cell: TableCell) -> LaidOutCell {
-    let width = columns[cell.columns].reduce(0, +)
+    let width = columns.extent(of: cell.columns)
     let edges = BoxEdges(style: cell.box.style, containingBlockWidth: layout.inside.width)
     var unused = FloatContext()
     var fragment = layout.blockLayout.layout(

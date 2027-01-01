@@ -1,0 +1,1 @@
+- Ran `cookies/samesite/fetch.https.html` against wptserve: 10 of its 12 subtests pass, and the 2 that treat a cross-site redirect as cross-site are upstream errata (#2623).

@@ -38,15 +38,36 @@ struct Ratchet {
   /// Checks the outcomes as `check(_:sourceLocation:)` does, running the file again with
   /// `rerun` once when a case failed without being listed: a case that then passes passes,
   /// named as flaky, so a page that fails under load does not fail the run (#2014).
+  /// A case with an upstream erratum must fail, and is skipped: a page's own assertion cannot
+  /// be corrected and run again.
   func check(
     _ outcomes: [(name: String, passed: Bool)], sourceLocation: SourceLocation = #_sourceLocation,
     retryingWith rerun: () async throws -> [(name: String, passed: Bool)]
   ) async throws {
     var ratchet = ConformanceRunner.Ratchet(row: row(), folders: Self.folders)
     ratchet.isReported = isReported
+    let errata = Set(try errata().keys)
+    let cases = Self.skipping(errata, in: Self.numbered(outcomes))
+    for id in errata where !cases.contains(where: { $0.id == id && $0.outcome == Self.erratumSkip })
+    {
+      Issue.record(
+        "\(id) passes as upstream states it, or names no case: delete its erratum",
+        sourceLocation: sourceLocation)
+    }
     try await ratchet.check(
-      try padded(Self.numbered(outcomes)), sourceLocation: sourceLocation,
-      retryingWith: { try padded(Self.numbered(await rerun())) })
+      try padded(cases), errata: errata.count, sourceLocation: sourceLocation,
+      retryingWith: { try padded(Self.skipping(errata, in: Self.numbered(await rerun()))) })
+  }
+
+  private static let erratumSkip = Outcome.skip(
+    .other("upstream is wrong, and the correction cannot be stated"))
+
+  /// The cases, those that fail and have an erratum skipped.
+  private static func skipping(_ errata: Set<String>, in cases: [CaseResult]) -> [CaseResult] {
+    cases.map { result in
+      guard errata.contains(result.id), result.outcome != .pass else { return result }
+      return CaseResult(id: result.id, outcome: erratumSkip)
+    }
   }
 
   /// Checks cases already numbered, `errata` of them with an upstream erratum applied.
@@ -98,6 +119,7 @@ struct Ratchet {
     case "beacon": "beacon"
     case "clear-site-data": "clear-site-data"
     case "client-hints": "client-hints-infrastructure"
+    case "cookies": "rfc6265bis"
     case "cors": "fetch"
     case "eventsource": "html"
     case "fetch": "fetch"

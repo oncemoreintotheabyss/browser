@@ -61,6 +61,12 @@ import WPTSubtests
     "cookies/value/value.html",
   ]
 
+  /// The upstream test files Fetch runs whole against wptserve and reports in this row
+  /// (`WPTCookiePageTests`): they need popups, redirects, and a request's same-site status.
+  static let filesRunElsewhere: Set<String> = [
+    "cookies/samesite/fetch.https.html"
+  ]
+
   static let suiteFolder = Suite.url("wpt")
 
   /// The folders `script/bootstrap` fetches: scripts are read only from these, so that the
@@ -100,10 +106,12 @@ import WPTSubtests
     let upstream = Set(try Self.testFiles().map(\.path))
 
     #expect(Self.filesRun.subtracting(upstream).sorted() == [])
+    #expect(Self.filesRunElsewhere.subtracting(upstream).sorted() == [])
   }
 
   @Test func reportsEveryFileNotRunYet() throws {
-    let paths = try Self.testFiles().map(\.path).filter { !Self.filesRun.contains($0) }
+    let filesRun = Self.filesRun.union(Self.filesRunElsewhere)
+    let paths = try Self.testFiles().map(\.path).filter { !filesRun.contains($0) }
 
     #expect(!paths.isEmpty)
     for path in paths {

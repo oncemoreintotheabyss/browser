@@ -28,7 +28,7 @@ import WPTSubtests
     .union(WPTFileAPITests.files).union(WPTStreamsTests.files).union(WPTURLPageTests.files)
     .union(WPTEventSourceTests.files).union(WPTSubresourceIntegrityTests.files)
     .union(WPTBeaconTests.files).union(WPTReferrerPolicyFrameTests.files)
-    .union(WPTFetchLaterTests.files)
+    .union(WPTFetchLaterTests.files).union(WPTCookiePageTests.files)
 
   /// The upstream test files whose cases a ratchet here checks, other than the pages run whole
   /// (`WPTFetchClassesTests`, `WPTXMLHttpRequestTests`, `WPTCORSPageTests`): ported by hand, or
@@ -129,9 +129,12 @@ import WPTSubtests
   }
 
   @Test func everyFileRunIsATestFile() throws {
-    // The url/ files run here go in the "wpt url" row, whose other files WebURL counts.
-    let urlFiles = try WPTTestDirectory(path: "url", suiteFolder: Self.suiteFolder).testFiles()
-    let paths = Set(try Self.testFiles()).union(urlFiles.map(\.path))
+    // The url/ and cookies/ files run here go in the "wpt url" and "wpt cookies" rows, whose
+    // other files WebURL and Cookies count.
+    let otherFiles = try ["cookies", "url"].flatMap { directory in
+      try WPTTestDirectory(path: directory, suiteFolder: Self.suiteFolder).testFiles()
+    }
+    let paths = Set(try Self.testFiles()).union(otherFiles.map(\.path))
 
     #expect(!Self.filesNotRun.isEmpty)
     #expect(Self.filesRun.subtracting(paths).isEmpty)

@@ -6,7 +6,7 @@ extension PageScripting {
   /// What a page's scripts reach their document through: its tree, its selectors, its computed
   /// style as the page is rendered, `element.style`, its timers, and its cookies.
   ///
-  /// It has no `fetch()` or URL parser (#1450), or loader for
+  /// It has no URL parser (#1450), `fetch()` (#4099), or loader for
   /// the scripts and frames its scripts insert, so their classes and events are missing.
   func documentHost(
     policy: DocumentInlinePolicy, computedStyle: PageComputedStyle, timers: PageTimers

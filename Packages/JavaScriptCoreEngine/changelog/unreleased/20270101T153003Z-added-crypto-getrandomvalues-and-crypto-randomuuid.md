@@ -1,0 +1,1 @@
+- Added `crypto.getRandomValues()` and `crypto.randomUUID()`.

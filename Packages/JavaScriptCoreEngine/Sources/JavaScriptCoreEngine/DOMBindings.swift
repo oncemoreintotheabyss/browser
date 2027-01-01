@@ -99,14 +99,7 @@ final class DOMBindings {
       host.loadEvents = self
       host.cryptographicNonces = self
     }
-    installTreeFunctions()
-    installNodeComparisonFunctions()
-    installRangeFunctions()
-    installElementFunctions()
-    installNamespacedAttributeFunctions()
-    installAttributeNodeFunctions()
-    installQueryFunctions()
-    installMutationFunctions()
+    installNodeFunctions()
     installScriptFunctions()
     installDocumentReadiness()
     installScriptTextFunctions()
@@ -130,6 +123,7 @@ final class DOMBindings {
     installMIMETypeFunctions()
     installTextEncodingFunctions()
     installBase64Functions()
+    installRandomByteFunctions()
     installCookieStoreFunctions()
     installDocumentCookieFunctions()
     installDocumentPropertyFunctions()
@@ -143,6 +137,18 @@ final class DOMBindings {
     for script in BindingScript.all {
       script.run(in: context, withArguments: [native, shared])
     }
+  }
+
+  /// Defines the native functions behind the DOM Standard's nodes.
+  private func installNodeFunctions() {
+    installTreeFunctions()
+    installNodeComparisonFunctions()
+    installRangeFunctions()
+    installElementFunctions()
+    installNamespacedAttributeFunctions()
+    installAttributeNodeFunctions()
+    installQueryFunctions()
+    installMutationFunctions()
   }
 
   func handle(for node: NodeID) -> Int {

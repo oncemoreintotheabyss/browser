@@ -693,26 +693,29 @@
     else if (source.state === "closed") sourceClosed();
     else if (!destinationWritable()) destinationClosed();
 
-    const step = () => {
+    const readChunk = () => {
       if (shuttingDown) return;
-      react(writer.ready.promise, () => {
-        if (shuttingDown) return;
-        read(reader, {
-          // A chunk an enqueue() hands a pending read is written a microtask later, so the
-          // enqueue() never calls the sink's write() itself, as a read through a promise
-          // would. A shutdown only waits for read chunks to be written while the destination
-          // is writable; otherwise it may have released the writer already.
-          chunk: (chunk) => {
-            queueMicrotask(() => {
-              if (shuttingDown && !destinationWritable()) return;
-              currentWrite = react(bindings.writerWrite(writer, chunk), undefined, () => {});
-              step();
-            });
-          },
-          close: () => {},
-          error: () => {},
-        });
-      }, () => {});
+      read(reader, {
+        // A chunk an enqueue() hands a pending read is written a microtask later, so the
+        // enqueue() never calls the sink's write() itself, as a read through a promise
+        // would. A shutdown only waits for read chunks to be written while the destination
+        // is writable; otherwise it may have released the writer already.
+        chunk: (chunk) => {
+          queueMicrotask(() => {
+            if (shuttingDown && !destinationWritable()) return;
+            currentWrite = react(bindings.writerWrite(writer, chunk), undefined, () => {});
+            step();
+          });
+        },
+        close: () => {},
+        error: () => {},
+      });
+    };
+    // Reads at once while the destination has room, so that a source piped in the task that
+    // made it has the pipe's read waiting when it starts, and is pulled once, not twice.
+    const step = () => {
+      if (destinationWritable() && !destination.backpressure) readChunk();
+      else react(writer.ready.promise, readChunk, () => {});
     };
     step();
     return result.promise;

@@ -1,0 +1,1 @@
+- Made `pipeTo()` read at once while its destination has room, so a source is not pulled twice.

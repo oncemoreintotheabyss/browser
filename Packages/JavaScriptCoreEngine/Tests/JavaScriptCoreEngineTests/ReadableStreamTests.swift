@@ -23,6 +23,13 @@ import Testing
     #expect(page.messages == ["quiet, 0 looks | 1,2,3,1,2,3"])
   }
 
+  @Test func aPipeReadsAtOnceWhileItsDestinationHasRoom() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("stream-pipe-pulls.js")
+
+    #expect(page.messages == ["1 pull"])
+  }
+
   @Test func aStreamOfOneRealmWorksInAnother() throws {
     let page = DocumentPage("bindings.html")
     try page.run("frame-streams.js")

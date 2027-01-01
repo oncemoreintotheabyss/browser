@@ -1,16 +1,8 @@
-vh length applied to border-spacing
-vh length applied to border-spacing: getComputedStyle returns a non-zero px-based value
 vh length applied to text-indent
 vh length applied to text-indent: getComputedStyle returns a non-zero px-based value
-vmax length applied to border-spacing
-vmax length applied to border-spacing: getComputedStyle returns a non-zero px-based value
 vmax length applied to text-indent
 vmax length applied to text-indent: getComputedStyle returns a non-zero px-based value
-vmin length applied to border-spacing
-vmin length applied to border-spacing: getComputedStyle returns a non-zero px-based value
 vmin length applied to text-indent
 vmin length applied to text-indent: getComputedStyle returns a non-zero px-based value
-vw length applied to border-spacing
-vw length applied to border-spacing: getComputedStyle returns a non-zero px-based value
 vw length applied to text-indent
 vw length applied to text-indent: getComputedStyle returns a non-zero px-based value

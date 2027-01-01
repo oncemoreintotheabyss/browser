@@ -13,8 +13,9 @@
 // `pseudoElement`. Any other node is an element: `style` is its computed
 // style (required; `{}` is the initial style), `children` may be left
 // out when it has none, `element` is the local name of an HTML element
-// (`"fieldset"`), and `replaced` is its `ReplacedContent` when it is a
-// replaced element. Reading adds nodes in document order, so node
+// (`"fieldset"`), `replaced` is its `ReplacedContent` when it is a
+// replaced element, and `span` is its `TableSpan` when it is a table cell or
+// column that spans more than one. Reading adds nodes in document order, so node
 // identifiers count up from 0 in the order the nodes appear in the file.
 
 extension StyledTree: Codable {
@@ -40,6 +41,7 @@ extension StyledTree: Codable {
     guard let style = root.style else { throw NestedNode.invalid("the root must be an element") }
     let identifier = setRoot(style: style, origin: root.origin, elementName: root.element)
     if let replaced = root.replaced { setReplacedContent(replaced, of: identifier) }
+    setTableSpan(root.span, of: identifier)
     try append(root.children ?? [], to: identifier)
   }
 
@@ -66,6 +68,7 @@ extension StyledTree: Codable {
         let identifier = appendElement(
           style: style, origin: child.origin, elementName: child.element, to: parent)
         if let replaced = child.replaced { setReplacedContent(replaced, of: identifier) }
+        setTableSpan(child.span, of: identifier)
         try append(child.children ?? [], to: identifier)
       }
     }
@@ -79,6 +82,7 @@ extension StyledTree: Codable {
       nested.style = style
       nested.element = elementName(of: node)
       nested.replaced = replacedContent(of: node)
+      nested.span = nodes[node.index].tableSpan
       let children = children(of: node)
       nested.children = children.isEmpty ? nil : children.map(self.nested)
     case .text(let text):
@@ -97,6 +101,7 @@ private struct NestedNode: Codable {
     case node
     case pseudoElement
     case replaced
+    case span
     case style
     case text
   }
@@ -107,6 +112,7 @@ private struct NestedNode: Codable {
   var style: ComputedStyle?
   var element: String?
   var replaced: ReplacedContent?
+  var span: TableSpan?
   var children: [NestedNode]?
 
   var origin: StyledNodeOrigin { StyledNodeOrigin(node: node, pseudoElement: pseudoElement) }
@@ -125,11 +131,14 @@ private struct NestedNode: Codable {
     style = try container.decodeIfPresent(ComputedStyle.self, forKey: .style)
     element = try container.decodeIfPresent(String.self, forKey: .element)
     replaced = try container.decodeIfPresent(ReplacedContent.self, forKey: .replaced)
+    span = try container.decodeIfPresent(TableSpan.self, forKey: .span)
     children = try container.decodeIfPresent([NestedNode].self, forKey: .children)
     if text == nil, style == nil { throw Self.invalid("an element needs a style") }
-    if text != nil, style != nil || children != nil || element != nil || replaced != nil {
+    let hasElementParts =
+      style != nil || children != nil || element != nil || replaced != nil || span != nil
+    if text != nil, hasElementParts {
       throw Self.invalid(
-        "a run of text has no style, no children, no element name, and no replaced content")
+        "a run of text has no style, children, element name, replaced content, or span")
     }
   }
 

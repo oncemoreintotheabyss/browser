@@ -1,0 +1,49 @@
+{
+  "root": {
+    "node": 1,
+    "element": "table",
+    "style": { "display": "table", "border-spacing": [2, 2] },
+    "children": [
+      {
+        "node": 2,
+        "element": "colgroup",
+        "span": { "columns": 2 },
+        "style": { "display": "table-column-group", "border-spacing": [2, 2] }
+      },
+      {
+        "node": 3,
+        "element": "tbody",
+        "style": { "display": "table-row-group", "border-spacing": [2, 2] },
+        "children": [
+          {
+            "node": 4,
+            "element": "tr",
+            "style": { "display": "table-row", "border-spacing": [2, 2] },
+            "children": [
+              {
+                "node": 5,
+                "element": "th",
+                "span": { "columns": 2 },
+                "style": { "display": "table-cell", "border-spacing": [2, 2] },
+                "children": [{ "node": 6, "text": "Two columns" }]
+              },
+              {
+                "node": 7,
+                "element": "td",
+                "span": { "rows": 0 },
+                "style": { "display": "table-cell", "border-spacing": [2, 2] },
+                "children": [{ "node": 8, "text": "Every row left" }]
+              },
+              {
+                "node": 9,
+                "element": "td",
+                "style": { "display": "table-cell", "border-spacing": [2, 2] },
+                "children": [{ "node": 10, "text": "One of each" }]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

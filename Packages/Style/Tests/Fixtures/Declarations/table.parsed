@@ -1,0 +1,30 @@
+border-collapse: collapse
+  border-collapse: collapse
+border-collapse: separate
+  border-collapse: separate
+border-collapse: none
+  invalid
+border-spacing: 2px
+  border-spacing: [2px]
+border-spacing: 0
+  border-spacing: [0px]
+border-spacing: 10px 1em
+  border-spacing: [10px, 1em]
+border-spacing: 10%
+  invalid
+border-spacing: -20px
+  invalid
+border-spacing: 1px 2px 3px
+  invalid
+caption-side: bottom
+  caption-side: bottom
+caption-side: left
+  invalid
+empty-cells: hide
+  empty-cells: hide
+empty-cells: auto
+  invalid
+table-layout: fixed
+  table-layout: fixed
+table-layout: auto fixed
+  invalid

@@ -35,6 +35,7 @@ public struct ComputedStyle: Sendable, Hashable {
   private static let initialSize = Shared(SizeGroup())
   private static let initialSnap = Shared(SnapGroup())
   private static let initialSpacing = Shared(SpacingGroup())
+  private static let initialTable = Shared(TableGroup())
   private static let initialText = Shared(TextGroup())
   private static let initialTiming = Shared(TimingGroup())
 
@@ -52,6 +53,7 @@ public struct ComputedStyle: Sendable, Hashable {
   var size: Shared<SizeGroup>
   var snap: Shared<SnapGroup>
   var spacing: Shared<SpacingGroup>
+  var table: Shared<TableGroup>
   var text: Shared<TextGroup>
   var timing: Shared<TimingGroup>
 
@@ -71,6 +73,7 @@ public struct ComputedStyle: Sendable, Hashable {
     size = Self.initialSize
     snap = Self.initialSnap
     spacing = Self.initialSpacing
+    table = Self.initialTable
     text = Self.initialText
     timing = Self.initialTiming
   }
@@ -86,6 +89,7 @@ public struct ComputedStyle: Sendable, Hashable {
   public init(inheritingFrom parent: ComputedStyle) {
     self.init()
     font = parent.font
+    table = parent.table
     text = parent.text
   }
 
@@ -119,6 +123,7 @@ extension ComputedStyle: Codable {
     size = Self.shared(try SizeGroup(from: container), orInitial: Self.initialSize)
     snap = Self.shared(try SnapGroup(from: container), orInitial: Self.initialSnap)
     spacing = Self.shared(try SpacingGroup(from: container), orInitial: Self.initialSpacing)
+    table = Self.shared(try TableGroup(from: container), orInitial: Self.initialTable)
     text = Self.shared(try TextGroup(from: container), orInitial: Self.initialText)
     timing = Self.shared(try TimingGroup(from: container), orInitial: Self.initialTiming)
   }
@@ -141,6 +146,7 @@ extension ComputedStyle: Codable {
     try size.value.encode(to: &container)
     try snap.value.encode(to: &container)
     try spacing.value.encode(to: &container)
+    try table.value.encode(to: &container)
     try text.value.encode(to: &container)
     try timing.value.encode(to: &container)
   }

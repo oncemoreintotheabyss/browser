@@ -4,6 +4,12 @@ extension BaselineShift: LengthScalable {
   }
 }
 
+extension BorderSpacing: LengthScalable {
+  func scaled(by factor: Double) -> Self {
+    Self(horizontal: horizontal * factor, vertical: vertical * factor)
+  }
+}
+
 extension CalculationExpression: LengthScalable {
   func scaled(by factor: Double) -> Self {
     func scaled(_ node: Self) -> Self { node.scaled(by: factor) }

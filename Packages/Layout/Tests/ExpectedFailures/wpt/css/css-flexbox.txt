@@ -64,4 +64,3 @@ percentage-heights-003.html
 percentage-heights-013.html
 svg-root-as-flex-item-006.html
 svg-root-as-flex-item-007.html
-table-as-item-cross-size.html

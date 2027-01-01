@@ -22,6 +22,19 @@ html
         wbr::before
           "​"
       "three\n"
+    p
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "one"
+      br
+        clear: both;
+        br::before
+          clear: both;
+          white-space-collapse: preserve-breaks;
+          "\n"
+      "two"
+    "\n"
     pre
       display: block;
       font-family: monospace;

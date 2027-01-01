@@ -265,6 +265,10 @@ struct InlineLayout {
       state.start = line.range.upperBound
       state.lineCount += 1
       state.floats.finishLine(bottom: state.top)
+      let clear = content.clear(afterBreakOf: line).physical(in: container.direction)
+      if let floatsBottom = state.floats.context.clearance(clear) {
+        state.offset = max(state.offset, floatsBottom - state.frame.position.y)
+      }
     }
 
     /// Floats and static positions that no line held, because there was no

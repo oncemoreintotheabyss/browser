@@ -1,0 +1,1 @@
+- List the web-platform-tests `fetch/corb` cases that contradict opaque response blocking, or cannot run, as upstream errata.

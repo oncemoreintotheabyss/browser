@@ -1,0 +1,8 @@
+[
+  {
+    "id": "CORB should allow the response if Content-Type is: 'application/dash+xml'.  ",
+    "upstreamExpects": "A cross-origin image labelled `application/dash+xml` loads",
+    "correct": "The response is blocked, and the image fires `error`",
+    "evidence": "Opaque response blocking replaces CORB (whatwg/fetch#1442), and its algorithm blocks an opaque-blocklisted-never-sniffed MIME type, a set annevk/orb starts with \"application/dash+xml\". Upstream contradicts itself: fetch/orb/tentative/img-mime-types-coverage.tentative.sub.html expects the same response to be blocked, and no engine can pass both. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), every engine still loads the image, so each passes this page's case and fails that one."
+  }
+]

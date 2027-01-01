@@ -1,26 +1,26 @@
 {
   "area" : "Networking",
-  "errata" : 0,
+  "errata" : 1,
   "errors" : 0,
-  "expectedFailures" : 2,
+  "expectedFailures" : 1,
   "name" : "wpt fetch",
   "package" : "Fetch",
   "passing" : 34,
   "path" : "fetch/corb/img-mime-types-coverage.tentative.sub.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-
+    "upstream is wrong, and the correction cannot be stated" : 1
   },
-  "skipped" : 0,
+  "skipped" : 1,
   "spec" : "fetch",
   "standings" : {
     "tentative" : {
       "passing" : 34,
-      "total" : 36,
+      "total" : 35,
       "upstreamTotal" : 36
     }
   },
   "suite" : "wpt",
-  "total" : 36,
+  "total" : 35,
   "upstreamTotal" : 36
 }

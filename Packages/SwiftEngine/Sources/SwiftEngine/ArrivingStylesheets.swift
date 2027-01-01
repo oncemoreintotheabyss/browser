@@ -2,7 +2,8 @@ import Style
 import Synchronization
 
 /// Loads stylesheets through another loader and keeps each one as it arrives, so a page shown
-/// before all of them have can be styled with those that have (`soFar`).
+/// before all of them have can be styled with those that have (`soFar`), and one a script
+/// changed asks only for the new ones.
 final class ArrivingStylesheets: StylesheetLoading {
   /// A stylesheet request: its URL as written, and the URL it is resolved against.
   private struct Request: Hashable {
@@ -10,56 +11,47 @@ final class ArrivingStylesheets: StylesheetLoading {
     let baseURL: String?
   }
 
-  /// How a stylesheet's fetch ended.
-  private enum Answer {
-    case arrived(FetchedStylesheet)
-    case failed
-  }
-
-  private struct State {
-    var answers: [Request: Answer] = [:]
-    var soFarLeftSomeOut = false
-  }
-
   /// Answers with the stylesheets that have arrived, and nil for those still loading, as a
   /// failed fetch is: they are left out.
-  struct SoFar: StylesheetLoading {
-    let source: ArrivingStylesheets
+  final class SoFar: StylesheetLoading {
+    private let source: ArrivingStylesheets
+    private let hasLeftSomeOut = Mutex(false)
+
+    fileprivate init(source: ArrivingStylesheets) {
+      self.source = source
+    }
+
+    /// Whether it has been asked for a stylesheet that was still loading. One that failed is
+    /// not coming, so leaving it out does not count.
+    var leftSomeOut: Bool { hasLeftSomeOut.withLock(\.self) }
 
     func loadStylesheet(url: String, baseURL: String?) async -> FetchedStylesheet? {
-      source.answerSoFar(to: Request(url: url, baseURL: baseURL))
+      guard let ending = source.kept.ending(of: Request(url: url, baseURL: baseURL)) else {
+        hasLeftSomeOut.withLock { $0 = true }
+        return nil
+      }
+      return ending
     }
   }
 
   private let loader: any StylesheetLoading
-  private let state = Mutex(State())
+  private let kept = KeptAnswers<Request, FetchedStylesheet>()
 
   init(loading loader: any StylesheetLoading) {
     self.loader = loader
   }
 
+  /// The stylesheets that have arrived by the time each is asked for.
   var soFar: SoFar { SoFar(source: self) }
 
-  /// Whether `soFar` has been asked for a stylesheet that was still loading. One that failed is
-  /// not coming, so leaving it out does not count.
-  var soFarLeftSomeOut: Bool { state.withLock(\.soFarLeftSomeOut) }
-
   func loadStylesheet(url: String, baseURL: String?) async -> FetchedStylesheet? {
-    let stylesheet = await loader.loadStylesheet(url: url, baseURL: baseURL)
-    let answer = stylesheet.map(Answer.arrived) ?? .failed
-    state.withLock { $0.answers[Request(url: url, baseURL: baseURL)] = answer }
-    return stylesheet
+    await kept.answer(to: Request(url: url, baseURL: baseURL)) { [loader] in
+      await loader.loadStylesheet(url: url, baseURL: baseURL)
+    }
   }
 
-  private func answerSoFar(to request: Request) -> FetchedStylesheet? {
-    state.withLock { state in
-      switch state.answers[request] {
-      case .arrived(let stylesheet): return stylesheet
-      case .failed: return nil
-      case nil:
-        state.soFarLeftSomeOut = true
-        return nil
-      }
-    }
+  /// Stops loading: what has not arrived is left out.
+  func cancel() {
+    kept.cancel()
   }
 }

@@ -44,6 +44,7 @@ extension SwiftPage {
     guard let lateStylesheets else { return }
     lateStylesheets.cancel()
     self.lateStylesheets = nil
+    document?.subresources.cancel()
     finishLoading(progress: 1)
   }
 }

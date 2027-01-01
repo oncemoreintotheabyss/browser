@@ -136,6 +136,7 @@ final class SwiftPage: Page {
   isolated deinit {
     navigation?.task.cancel()
     lateStylesheets?.cancel()
+    document?.subresources.cancel()
     iconLoad?.cancel()
   }
 
@@ -212,6 +213,7 @@ final class SwiftPage: Page {
     navigation?.task.cancel()
     lateStylesheets?.cancel()
     lateStylesheets = nil
+    document?.subresources.cancel()
     navigationCount += 1
     let number = navigationCount
     lastNavigationFailure = nil
@@ -265,6 +267,7 @@ final class SwiftPage: Page {
     }
     guard isCurrentNavigation(number) else {
       stages.rest?.cancel()
+      stages.first.subresources.cancel()
       return false
     }
     commit(stages.first, title: title, rendered: rendering, kind: kind, rest: stages.rest)

@@ -42,35 +42,55 @@ struct PagePreparation: Sendable {
     progress: (@Sendable (Double) -> Void)? = nil
   ) async -> Stages {
     let counter = progress.map { SubresourceProgress(fetching: subresources, report: $0) }
-    counter?.expect(fetchCountBeforeReading(document, client: client))
     let fetcher: any SubresourceFetching = counter ?? subresources
-    let loader = ArrivingStylesheets(
-      loading: PageStylesheetLoader(
-        document: document, fetcher: fetcher, importFetcher: counter?.discovered, client: client))
+    let kept = KeptSubresources(
+      stylesheets: ArrivingStylesheets(
+        loading: PageStylesheetLoader(
+          document: document, fetcher: fetcher, importFetcher: counter?.discovered,
+          client: client)),
+      fetcher: fetcher, client: client)
     let policy = client.map { DocumentInlinePolicy(cspList: $0.cspList) }
-    let images = PageImageLoader(document: document, fetcher: fetcher, client: client)
-    let arrivals = PageArrivals(document, policy: policy, stylesheets: loader, images: images)
+    counter?.expect(fetchCountBeforeReading(document, policy: policy, subresources: kept))
+    let arrivals = PageArrivals(document, policy: policy, subresources: kept)
     return await withTaskCancellationHandler {
-      let stylesheets: [Stylesheet]
-      let areAll: Bool
-      if await Self.finishes(arrivals.stylesheets, within: timeLimit) {
-        stylesheets = await arrivals.stylesheets.value
-        areAll = true
-      } else {
-        stylesheets = await DocumentStylesheets.authorStylesheets(
-          in: document.tree.dom, document: document.document, loader: loader.soFar,
-          policy: policy)
-        areAll = !loader.soFarLeftSomeOut
+      guard await Self.finishes(arrivals.stylesheets, within: timeLimit) else {
+        return await stages(arrivals, withWhatHasArrivedIn: kept)
       }
-      let (first, isComplete) = arrivals.show(with: stylesheets, areAll: areAll)
-      guard !isComplete else {
-        arrivals.cancel()
-        return Stages(first: first, rest: nil)
-      }
-      return Stages(first: first, rest: arrivals)
+      return stages(arrivals, with: await arrivals.stylesheets.value, areAll: true)
     } onCancel: {
       arrivals.cancel()
+      kept.cancel()
     }
+  }
+
+  /// `document`, which a script made of `earlier`, prepared with what has already been fetched,
+  /// at once; what it newly asks for follows as it lands.
+  @concurrent
+  func prepareAgain(_ document: LoadedDocument, from earlier: PreparedDocument) async -> Stages {
+    let arrivals = PageArrivals(
+      document, policy: earlier.policy, subresources: earlier.subresources)
+    return await stages(arrivals, withWhatHasArrivedIn: earlier.subresources)
+  }
+
+  private func stages(
+    _ arrivals: PageArrivals, withWhatHasArrivedIn kept: KeptSubresources
+  ) async -> Stages {
+    let document = arrivals.document
+    let soFar = kept.stylesheets.soFar
+    let stylesheets = await DocumentStylesheets.authorStylesheets(
+      in: document.tree.dom, document: document.document, loader: soFar, policy: arrivals.policy)
+    return stages(arrivals, with: stylesheets, areAll: !soFar.leftSomeOut)
+  }
+
+  private func stages(
+    _ arrivals: PageArrivals, with stylesheets: [Stylesheet], areAll: Bool
+  ) -> Stages {
+    let (first, isComplete) = arrivals.show(with: stylesheets, areAll: areAll)
+    guard !isComplete else {
+      arrivals.cancel()
+      return Stages(first: first, rest: nil)
+    }
+    return Stages(first: first, rest: arrivals)
   }
 
   /// The document with all its stylesheets and images, however long they take.
@@ -88,11 +108,12 @@ struct PagePreparation: Sendable {
   }
 
   /// The stylesheet and image fetches the document names itself, known before any starts.
-  private func fetchCountBeforeReading(_ document: LoadedDocument, client: RequestClient?) -> Int {
-    let policy = client.map { DocumentInlinePolicy(cspList: $0.cspList) }
+  private func fetchCountBeforeReading(
+    _ document: LoadedDocument, policy: DocumentInlinePolicy?, subresources: KeptSubresources
+  ) -> Int {
     let stylesheets = DocumentStylesheets.fetchCountBeforeReading(
       in: document.tree.dom, document: document.document, policy: policy)
-    let images = PageImageLoader(document: document, fetcher: subresources).fetchCount
+    let images = PageImageLoader(document: document, subresources: subresources).missing.count
     return stylesheets + images
   }
 

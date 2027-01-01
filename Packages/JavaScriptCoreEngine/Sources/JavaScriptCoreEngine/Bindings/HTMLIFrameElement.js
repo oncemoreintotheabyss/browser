@@ -19,6 +19,9 @@
     }
     set src(value) { this.setAttribute("src", bindings.usvString(value)); }
 
+    get name() { return this.getAttribute("name") ?? ""; }
+    set name(value) { this.setAttribute("name", String(value)); }
+
     get srcdoc() { return this.getAttribute("srcdoc") ?? ""; }
     set srcdoc(value) { this.setAttribute("srcdoc", String(value)); }
 

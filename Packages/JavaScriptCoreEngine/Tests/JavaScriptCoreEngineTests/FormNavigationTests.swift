@@ -28,6 +28,7 @@ import Testing
           "get.html?\(encoded)#end", "post.html?kept", "plain.html", "parts.html", "button.html",
           "second.html?\(encoded)",
         ].map { .url("https://example.org/dir/\($0)") })
+    #expect(frames.navigations.allSatisfy { $0.destination == "iframe" })
     let posts = frames.navigations.map(\.post)
     let urlEncoded = POSTResource(
       body: Array(encoded.utf8), contentType: "application/x-www-form-urlencoded")

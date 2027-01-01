@@ -1,8 +1,8 @@
 {
   "area" : "Networking",
   "errata" : 0,
-  "errors" : 1,
-  "expectedFailures" : 1,
+  "errors" : 26,
+  "expectedFailures" : 28,
   "name" : "wpt sanitizer-api",
   "package" : "WebSecurity",
   "passing" : 0,
@@ -14,6 +14,6 @@
   "skipped" : 0,
   "spec" : "sanitizer-api",
   "suite" : "wpt",
-  "total" : 1,
-  "upstreamTotal" : 1
+  "total" : 28,
+  "upstreamTotal" : 28
 }

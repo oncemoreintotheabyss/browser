@@ -1,0 +1,1 @@
+- IconLink.ranked leaves file: icons out for every page that is not a file itself, so that no engine shows a web page a file of the reader's.

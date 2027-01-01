@@ -7,9 +7,13 @@ extension IconLink {
   /// then the site's `/favicon.ico`. Vector icons come first when
   /// `includesVector` (an engine that can draw them), since they fit any
   /// size, and are left out otherwise. Each address appears once.
+  ///
+  /// A `file:` icon is only for a `file:` page: a web page may not have a file of the
+  /// reader's. Engines fetch icons outside the page, where nothing else says so.
   public static func ranked(
     _ links: [IconLink], pixelSize: Int, pageURL: URL, includesVector: Bool = false
   ) -> [URL] {
+    let links = links.filter { pageURL.isFileURL || !$0.url.isFileURL }
     let vectors = includesVector ? links.filter(\.isVector).map(\.url) : []
     let usable = links.filter { !$0.isVector }
     let sized = usable.compactMap { link in

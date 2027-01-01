@@ -13,18 +13,25 @@ import Typesetting
 /// `Fetcher`.
 @MainActor
 @Suite struct PageFetchTests {
-  private let network = FixtureNetwork()
+  private let network: FixtureNetwork
   private let page: SwiftPage
 
   init() {
+    network = FixtureNetwork()
+    page = Self.makePage(over: network)
+  }
+
+  private static func makePage(over network: FixtureNetwork) -> SwiftPage {
     let transport = FetchTransport(fetcher: Fetcher(network: network))
-    page = SwiftPage(
+    let page = SwiftPage(
       fetcher: DocumentFetcher(transport: transport), textMeasurer: FixedWidthTextMeasurer())
     page.viewportDidChange(to: Size(width: 800, height: 600), scale: 1)
     page.visibleViewCount = 1
+    return page
   }
 
-  private func load(_ name: String = "fetches.html") async throws {
+  private func load(_ name: String = "fetches.html", in other: SwiftPage? = nil) async throws {
+    let page = other ?? page
     let url = URL(string: FixtureTransport.url(name).serialized)!
     page.load(url)
     try await wait { !page.isLoading && page.currentURL == url && page.rendered != nil }
@@ -68,36 +75,53 @@ import Typesetting
     #expect(note("file") == "TypeError")
   }
 
-  @Test func aPageThatIsGoneIsNotAnswered() async throws {
-    try await load()
-    let live = try #require(page.live)
+  /// Starts a `fetch()` and an `XMLHttpRequest` that the network holds, each noting its end.
+  private func startHeldRequests(in live: LiveDocument) async throws {
+    let script = """
+      fetch("fetched.held.txt").finally(() => note("late", "answered"));
+      const late = new XMLHttpRequest();
+      late.onloadend = () => note("late-request", "answered");
+      late.open("GET", "fetched.held.txt");
+      late.send();
+      """
     live.run {
       #expect(throws: Never.self) {
-        try live.realm.runClassicScript(
-          ScriptSource(
-            text: "fetch('fetched.held.txt').finally(() => note('late', 'answered'))",
-            url: "test.js"))
+        try live.realm.runClassicScript(ScriptSource(text: script, url: "test.js"))
       }
     }
+    try await wait { network.held.started == 2 }
+  }
+
+  @Test func navigatingCancelsWhatAPageStillFetches() async throws {
+    try await load()
+    let live = try #require(page.live)
+    try await startHeldRequests(in: live)
+    #expect(network.held.cancelled == 0)
+
     try await load("first.html")
+    try await wait { network.held.cancelled == 2 }
     network.release()
     try await Task.sleep(for: .milliseconds(200))
     #expect(note("late", in: live) == nil)
+    #expect(note("late-request", in: live) == nil)
+  }
+
+  @Test func closingTheTabCancelsWhatItsPageStillFetches() async throws {
+    var closing: SwiftPage? = Self.makePage(over: network)
+    try await load(in: closing)
+    try await startHeldRequests(in: #require(closing?.live))
+    weak let closed = closing
+
+    closing = nil
+    try await wait { network.held.cancelled == 2 }
+    #expect(closed == nil)
   }
 
   @Test func aPageStillShownIsAnsweredLate() async throws {
     try await load()
-    let live = try #require(page.live)
-    live.run {
-      #expect(throws: Never.self) {
-        try live.realm.runClassicScript(
-          ScriptSource(
-            text: "fetch('fetched.held.txt').finally(() => note('late', 'answered'))",
-            url: "test.js"))
-      }
-    }
+    try await startHeldRequests(in: #require(page.live))
     network.release()
-    try await wait { note("late") == "answered" }
+    try await wait { note("late") == "answered" && note("late-request") == "answered" }
   }
 
   @Test func answersWaitUntilThePageIsShown() {

@@ -210,7 +210,6 @@ table-as-item-fixed-min-width-3.html
 table-as-item-fixed-min-width.html
 table-as-item-flex-cross-size.html
 table-as-item-inflexible-in-column-2.html
-table-as-item-inflexible-in-row-2.html
 table-as-item-large-intrinsic-size.html
 table-as-item-min-content-height-1.tentative.html
 table-as-item-min-content-height-2.tentative.html

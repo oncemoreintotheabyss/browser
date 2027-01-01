@@ -16,8 +16,12 @@ struct NavigationRequest {
 }
 
 extension NativeArguments {
-  /// The navigation the arguments from `index` on ask for: a URL and a referrer policy.
+  /// The navigation the arguments from `index` on ask for: a URL, a referrer policy, and, for
+  /// a submission that posts, a content type and a body.
   func navigation(from index: Int) -> NavigationRequest {
-    NavigationRequest(url: string(index), referrerPolicy: optionalString(index + 1) ?? "")
+    let body = optionalString(index + 3).map(ByteString.bytes(of:))
+    return NavigationRequest(
+      url: string(index), referrerPolicy: optionalString(index + 1) ?? "",
+      post: body.map { POSTResource(body: $0, contentType: string(index + 2)) })
   }
 }

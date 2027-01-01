@@ -25,9 +25,8 @@
     return native.serializeURLEncoded(tuples.flat());
   };
 
-  // A FormData's entries encoded as multipart/form-data: the boundary and the bytes.
-  bindings.encodeMultipart = function (entries) {
-    requireForms();
+  // An entry list as the native functions take it, five strings an entry.
+  function flattened(entries) {
     const flat = [];
     for (const [name, value] of entries) {
       const file = bindings.fileState(value);
@@ -38,7 +37,22 @@
         flat.push(name, "file", file.name, type, bindings.toByteString(bytes));
       }
     }
-    const [boundary, body] = native.encodeMultipart(flat);
+    return flat;
+  }
+
+  // A FormData's entries encoded as multipart/form-data: the boundary and the bytes.
+  bindings.encodeMultipart = function (entries) {
+    requireForms();
+    const [boundary, body] = native.encodeMultipart(flattened(entries));
     return { boundary, bytes: bindings.fromByteString(body) };
+  };
+
+  // What submitting a form with these entries posts in `encodingType`, its `enctype`: the
+  // content type and the body, a byte string.
+  // https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#submit-body
+  bindings.encodeSubmission = function (entries, encodingType) {
+    requireForms();
+    const [type, body] = native.encodeSubmission(flattened(entries), encodingType);
+    return { type, body };
   };
 })

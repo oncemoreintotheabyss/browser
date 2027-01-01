@@ -24,13 +24,23 @@ extension DOMBindings {
     // value, or "file" and the file's name, then its type and its bytes. Answers the
     // boundary and the body's bytes.
     define("encodeMultipart") { [unowned self] arguments in
-      let flat = arguments.strings(0)
-      let entries = stride(from: 0, to: flat.count - 4, by: 5).map {
-        Self.formDataEntry(Array(flat[$0..<$0 + 5]))
-      }
+      let entries = Self.formDataEntries(arguments.strings(0))
       guard let body = self.host.forms?.encodeMultipart(entries) else { return .strings([]) }
       return .strings([body.boundary, ByteString.string(of: body.bytes)])
     }
+    // `encodeSubmission(entries, enctype)`: the entries as `encodeMultipart` takes them.
+    // Answers the content type and the body's bytes.
+    define("encodeSubmission") { [unowned self] arguments in
+      let entries = Self.formDataEntries(arguments.strings(0))
+      guard let encodingType = FormEncodingType(rawValue: arguments.string(1)),
+        let post = self.host.forms?.encodeSubmission(of: entries, as: encodingType)
+      else { return .strings([]) }
+      return .strings([post.contentType, ByteString.string(of: post.body)])
+    }
+  }
+
+  private static func formDataEntries(_ flat: [String]) -> [FormDataEntry] {
+    stride(from: 0, to: flat.count - 4, by: 5).map { formDataEntry(Array(flat[$0..<$0 + 5])) }
   }
 
   private static func formDataEntry(_ fields: [String]) -> FormDataEntry {

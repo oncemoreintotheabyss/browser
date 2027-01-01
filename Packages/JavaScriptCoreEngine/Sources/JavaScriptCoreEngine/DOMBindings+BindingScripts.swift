@@ -100,6 +100,7 @@ extension DOMBindings {
     "HTMLInputElement",
     "HTMLTextAreaElement",
     "TargetNavigation",
+    "FormNavigation",
     "Activation",
     "CheckableActivation",
     "Forms",

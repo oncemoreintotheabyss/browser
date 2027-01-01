@@ -1,0 +1,1 @@
+- Added `DocumentHost.readiness`, `loadEvents`, and `finishLoading()`: the page tells the engine how far its document has loaded.

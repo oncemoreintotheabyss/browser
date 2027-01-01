@@ -1,0 +1,1 @@
+- Added `HTMLIFrameElement`'s `name` (#3975).

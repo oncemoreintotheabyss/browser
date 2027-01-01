@@ -33,6 +33,7 @@ let package = Package(
     .package(path: "../DocumentParser"),
     .package(path: "../DOM"),
     .package(path: "../FormEncoding"),
+    .package(path: "../HTMLElements"),
     .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../ScriptEngineInterface"),
     .package(path: "../WPTTestharness"),
@@ -64,9 +65,9 @@ let package = Package(
     .testTarget(
       name: "WebSecurityConformanceTests",
       dependencies: [
-        "ConformanceRunner", "DocumentParser", "DOM", "FormEncoding", "HTMLParser", "Infra",
-        "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface", "Selectors",
-        "Style", "StyleOutput", "TextEncoding",
+        "ConformanceRunner", "DocumentParser", "DOM", "FormEncoding", "HTMLElements", "HTMLParser",
+        "Infra", "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface",
+        "Selectors", "Style", "StyleOutput", "TextEncoding",
         "WebSecurity", "WebURL", "WPTSubtests", "WPTTestharness",
         .product(name: "PageStyle", package: "Style"),
       ],

@@ -1,0 +1,1 @@
+- Checked a `base` element's URL against `base-uri` in Content Security Policy's page runs.

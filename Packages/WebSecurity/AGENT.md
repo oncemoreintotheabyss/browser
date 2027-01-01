@@ -181,7 +181,7 @@ A script's nonce is the cryptographic nonce WPTTestharness hands each check (#37
 A page in another encoding than UTF-8 does not run until WPTTestharness decodes it by its served charset (#3704).
 A violation is fired as an event, with no source file, line, or column, but no report is sent, so the pages that ask the server for one fail.
 A frame's document does not get the policies its own response's headers deliver, nor those it would inherit, and its response is not checked against `frame-ancestors` or `X-Frame-Options`, so the pages of `frame-ancestors/`, `inheritance/`, `navigation/`, and `sandbox/` that pass are those that need nothing blocked in a frame.
-A `base` element's URL is not checked, nor read: the pages of `base-uri/` that pass do so because the document's base URL stays its own.
+A `base` element's URL is checked each time the document's base URL is asked for (`PageBaseURLs`, over HTMLElements' `baseURL(of:isAllowed:)`, #3907), so a blocked one does not count, but it fires no violation.
 `javascript:` URLs, `eval()` (#2545), and workers are not checked, so their subtests fail, `unsafe-hashes/`'s `javascript:` URL pages among them.
 
 ## Decisions

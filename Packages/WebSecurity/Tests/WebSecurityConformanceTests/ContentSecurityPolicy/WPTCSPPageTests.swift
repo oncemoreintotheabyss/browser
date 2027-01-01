@@ -103,6 +103,7 @@ import WPTTestharness
       headerRules: PermissiveHeaderRules(),
       urls: PageURLs(), forms: PageForms(), encodings: PageEncodings(),
       styleDeclarations: PageStyleDeclarations(),
+      baseURLs: PageBaseURLs(servedHeaders: headers),
       policyDelivery: PagePolicyDelivery(servedHeaders: headers),
       eventHandlerAttributes: PageHandlerChecks(servedHeaders: headers),
       inlineStyles: inlineStyles,

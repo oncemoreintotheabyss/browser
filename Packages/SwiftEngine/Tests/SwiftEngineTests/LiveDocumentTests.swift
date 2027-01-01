@@ -81,7 +81,8 @@ import Typesetting
     let clock = ContinuousClock()
     let start = clock.now
     var tasks = 0
-    while clock.now - start < .milliseconds(500) {
+    // For long enough that the page is shown at all, however busy the machine is.
+    while clock.now - start < .milliseconds(500) || page.renderer.shownCount == shown {
       try run("note.textContent = 'change \(tasks)'")
       tasks += 1
       try await Task.sleep(for: .milliseconds(1))

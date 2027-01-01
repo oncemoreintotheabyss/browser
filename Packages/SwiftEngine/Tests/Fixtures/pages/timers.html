@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timers fixture</title>
+</head>
+<body>
+<p id="note">Text a timer changes.</p>
+<script>
+const note = document.getElementById("note");
+let count = 0;
+let fastest = Infinity;
+setTimeout(() => { note.textContent = "Changed"; }, 20);
+
+// Each timer is set by the one before, for as soon as it can be.
+function nest() {
+  const start = performance.now();
+  setTimeout(() => {
+    count += 1;
+    if (count > 6) fastest = Math.min(fastest, performance.now() - start);
+    nest();
+  }, 0);
+}
+</script>
+</body>
+</html>

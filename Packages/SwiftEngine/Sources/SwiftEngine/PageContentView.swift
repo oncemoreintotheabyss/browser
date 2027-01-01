@@ -98,6 +98,8 @@ struct PageContentView: View {
     } action: { size in
       page.viewportDidChange(to: Size(width: size.width, height: size.height), scale: displayScale)
     }
+    .onAppear { page.visibleViewCount += 1 }
+    .onDisappear { page.visibleViewCount -= 1 }
     .onChange(of: displayScale) {
       guard let size = page.viewport?.size else { return }
       page.viewportDidChange(to: size, scale: displayScale)

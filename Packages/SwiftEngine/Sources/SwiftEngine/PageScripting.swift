@@ -38,7 +38,8 @@ struct PageScripting {
     let policy = DocumentInlinePolicy(cspList: fetched.client.cspList)
     let computedStyle = PageComputedStyle(
       environment: environment, policy: policy, textMeasurer: textMeasurer)
-    let host = documentHost(policy: policy, computedStyle: computedStyle)
+    let timers = PageTimers()
+    let host = documentHost(policy: policy, computedStyle: computedStyle, timers: timers)
     let realm = engine.makeWindowRealm(console: ConsoleLog.write, document: host)
     var runner = PageScriptRunner(
       realm: realm,
@@ -60,7 +61,8 @@ struct PageScripting {
     document.document = node
     return Result(
       document: document,
-      live: LiveDocument(document, realm: realm, host: host, computedStyle: computedStyle))
+      live: LiveDocument(
+        document, realm: realm, host: host, computedStyle: computedStyle, timers: timers))
   }
 
   /// Whether parsing with scripts would change anything: there is a script to run, or a

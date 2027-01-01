@@ -101,7 +101,13 @@ final class SwiftPage: Page {
   @ObservationIgnored var document: PreparedDocument?
 
   /// The shown document's scripts, kept for as long as it is shown; nil when it has none.
-  @ObservationIgnored private(set) var live: LiveDocument?
+  /// Set in `SwiftPage+LiveDocument`.
+  @ObservationIgnored var live: LiveDocument?
+  /// How many of the page's content views are on screen: a count, because a view that replaces
+  /// another may appear before the other is gone.
+  @ObservationIgnored var visibleViewCount = 0 {
+    didSet { live?.isShowing = isShowing }
+  }
   /// Showing what they have changed, while there is anything to show. Set in
   /// `SwiftPage+Changes`.
   @ObservationIgnored var changes: Task<Void, Never>?
@@ -141,6 +147,7 @@ final class SwiftPage: Page {
     navigation?.task.cancel()
     lateStylesheets?.cancel()
     changes?.cancel()
+    live?.stop()
     document?.subresources.cancel()
     iconLoad?.cancel()
   }
@@ -276,22 +283,6 @@ final class SwiftPage: Page {
     }
     replaceLiveDocument(with: scripted.live)
     commit(stages.first, title: title, rendered: rendering, kind: kind, rest: stages.rest)
-  }
-
-  /// What the page is styled for now: its viewport, or a common window's before its content
-  /// view has given one.
-  var styleEnvironment: MediaEnvironment {
-    MediaEnvironment(
-      viewport: viewport?.size ?? Size(width: 800, height: 600), scale: viewport?.scale ?? 1)
-  }
-
-  /// The scripts of the document about to be committed take over from the last one's.
-  private func replaceLiveDocument(with live: LiveDocument?) {
-    stopShowingChanges()
-    self.live?.taskEnded = nil
-    self.live = live
-    live?.environment = styleEnvironment
-    live?.taskEnded = { [weak self] in self?.scriptTaskEnded() }
   }
 
   private func isCurrentNavigation(_ number: Int) -> Bool {

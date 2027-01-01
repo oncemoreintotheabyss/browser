@@ -58,7 +58,7 @@ Consumed: `Engine`, `Page`, `NavigationFailure` from EngineInterface; `DocumentL
   An event handler content attribute is checked against the document's Content Security Policy as it is set (`EventHandlerPolicy`).
   The page keeps the realm and the host, which holds the tree from then on, as its `LiveDocument` while the document is shown.
   Whatever runs a script after that (a timer, an event, an answer) does it in `LiveDocument.run(_:)`, whose end shows what the script changed (`SwiftPage+Changes`).
-  Nothing does yet: the host has no timers (#2693) and the document no `load` (#2695).
+  Its timers do (`PageTimers`, on EventLoop's `MainActorHost`), from when the document is shown until the page is closed or shows another; the document has no `load` yet (#2695).
   Console output and uncaught exceptions go to the unified log, category `Console` (`ConsoleLog`).
 - Timings go to the unified log, subsystem `io.github.oncemoreintotheabyss.SwiftEngine`, category `Timing`: fetch and parse, parse, parse with scripts, and style plus layout plus paint per render.
 

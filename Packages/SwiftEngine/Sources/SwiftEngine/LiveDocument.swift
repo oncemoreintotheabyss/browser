@@ -11,6 +11,7 @@ final class LiveDocument {
   private let host: DocumentHost
   private let parsed: LoadedDocument
   private let computedStyle: PageComputedStyle
+  private let timers: PageTimers
 
   /// Hears the end of each task that may have run the document's scripts, and so may have
   /// changed it.
@@ -18,14 +19,38 @@ final class LiveDocument {
 
   init(
     _ parsed: LoadedDocument, realm: any ScriptRealm, host: DocumentHost,
-    computedStyle: PageComputedStyle
+    computedStyle: PageComputedStyle, timers: PageTimers
   ) {
     self.parsed = parsed
     self.realm = realm
     self.host = host
     self.computedStyle = computedStyle
+    self.timers = timers
     host.tree = parsed.tree
     host.document = parsed.document
+  }
+
+  /// The timers' handlers hold the realm, which holds the timers, so they are stopped for the
+  /// document to be freed.
+  isolated deinit {
+    timers.stop()
+  }
+
+  /// Whether the page is showing, which decides how often its timers fire.
+  var isShowing: Bool {
+    get { timers.isShowing }
+    set { timers.isShowing = newValue }
+  }
+
+  /// Starts the document's timers, now that it is the page's.
+  func start() {
+    timers.start { [weak self] fire in self?.run(fire) }
+  }
+
+  /// Stops them for good, when it no longer is.
+  func stop() {
+    taskEnded = nil
+    timers.stop()
   }
 
   /// The document as it is now.

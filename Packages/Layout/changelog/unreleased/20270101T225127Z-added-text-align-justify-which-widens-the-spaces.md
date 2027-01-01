@@ -1,0 +1,1 @@
+- Added text-align: justify, which widens the spaces of a line.

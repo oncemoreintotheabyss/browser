@@ -1,2 +1,1 @@
-CORB should allow the response if Content-Type is: 'application/dash+xml'.  
 CORB should allow the response if Content-Type is: 'image/svg+xml'.  

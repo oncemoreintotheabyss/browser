@@ -1,0 +1,80 @@
+[
+  {
+    "id": "(harness)",
+    "upstreamExpects": "The page's harness finishes with status OK",
+    "correct": "The page does not ask for `single_test`, so its `async_test()` calls make their tests",
+    "evidence": "The page calls `setup({single_test: true})` and then `async_test()`, which testharness.js refuses (\"Tried to create a test with file_is_test\"), so no engine runs any of it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail with that error."
+  },
+  {
+    "id": "script-resource-with-nonsniffable-types",
+    "upstreamExpects": "The page is one test, which passes",
+    "correct": "The page does not ask for `single_test`, so this test does not exist",
+    "evidence": "The page calls `setup({single_test: true})` and then `async_test()`, which testharness.js refuses (\"Tried to create a test with file_is_test\"), so no engine runs any of it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail with that error."
+  },
+  {
+    "id": "CORB blocks 'application/pdf'",
+    "upstreamExpects": "The test runs, though the page asks to be a single test",
+    "correct": "The page does not ask for `single_test`, so the test runs",
+    "evidence": "The page calls `setup({single_test: true})` and then `async_test()`, which testharness.js refuses (\"Tried to create a test with file_is_test\"), so no engine runs any of it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail with that error."
+  },
+  {
+    "id": "CORB blocks 'application/x-gzip'",
+    "upstreamExpects": "The test runs, though the page asks to be a single test",
+    "correct": "The page does not ask for `single_test`, so the test runs",
+    "evidence": "The page calls `setup({single_test: true})` and then `async_test()`, which testharness.js refuses (\"Tried to create a test with file_is_test\"), so no engine runs any of it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail with that error."
+  },
+  {
+    "id": "CORB blocks 'application/x-protobuf'",
+    "upstreamExpects": "The test runs, though the page asks to be a single test",
+    "correct": "The page does not ask for `single_test`, so the test runs",
+    "evidence": "The page calls `setup({single_test: true})` and then `async_test()`, which testharness.js refuses (\"Tried to create a test with file_is_test\"), so no engine runs any of it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail with that error."
+  },
+  {
+    "id": "CORB blocks 'application/zip'",
+    "upstreamExpects": "The test runs, though the page asks to be a single test",
+    "correct": "The page does not ask for `single_test`, so the test runs",
+    "evidence": "The page calls `setup({single_test: true})` and then `async_test()`, which testharness.js refuses (\"Tried to create a test with file_is_test\"), so no engine runs any of it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail with that error."
+  },
+  {
+    "id": "CORB blocks 'multipart/byteranges'",
+    "upstreamExpects": "The test runs, though the page asks to be a single test",
+    "correct": "The page does not ask for `single_test`, so the test runs",
+    "evidence": "The page calls `setup({single_test: true})` and then `async_test()`, which testharness.js refuses (\"Tried to create a test with file_is_test\"), so no engine runs any of it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail with that error."
+  },
+  {
+    "id": "CORB blocks 'multipart/signed'",
+    "upstreamExpects": "The test runs, though the page asks to be a single test",
+    "correct": "The page does not ask for `single_test`, so the test runs",
+    "evidence": "The page calls `setup({single_test: true})` and then `async_test()`, which testharness.js refuses (\"Tried to create a test with file_is_test\"), so no engine runs any of it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail with that error."
+  },
+  {
+    "id": "CORB blocks 'text/csv'",
+    "upstreamExpects": "The test runs, though the page asks to be a single test",
+    "correct": "The page does not ask for `single_test`, so the test runs",
+    "evidence": "The page calls `setup({single_test: true})` and then `async_test()`, which testharness.js refuses (\"Tried to create a test with file_is_test\"), so no engine runs any of it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail with that error."
+  },
+  {
+    "id": "CORB blocks 'text/event-stream'",
+    "upstreamExpects": "The test runs, though the page asks to be a single test",
+    "correct": "The page does not ask for `single_test`, so the test runs",
+    "evidence": "The page calls `setup({single_test: true})` and then `async_test()`, which testharness.js refuses (\"Tried to create a test with file_is_test\"), so no engine runs any of it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail with that error."
+  },
+  {
+    "id": "CORB does not block 'application/blah'",
+    "upstreamExpects": "The test runs, though the page asks to be a single test",
+    "correct": "The page does not ask for `single_test`, so the test runs",
+    "evidence": "The page calls `setup({single_test: true})` and then `async_test()`, which testharness.js refuses (\"Tried to create a test with file_is_test\"), so no engine runs any of it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail with that error."
+  },
+  {
+    "id": "CORB does not block 'application/javascript'",
+    "upstreamExpects": "The test runs, though the page asks to be a single test",
+    "correct": "The page does not ask for `single_test`, so the test runs",
+    "evidence": "The page calls `setup({single_test: true})` and then `async_test()`, which testharness.js refuses (\"Tried to create a test with file_is_test\"), so no engine runs any of it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail with that error."
+  },
+  {
+    "id": "CORB does not block 'text/html'",
+    "upstreamExpects": "The test runs, though the page asks to be a single test",
+    "correct": "The page does not ask for `single_test`, so the test runs",
+    "evidence": "The page calls `setup({single_test: true})` and then `async_test()`, which testharness.js refuses (\"Tried to create a test with file_is_test\"), so no engine runs any of it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail with that error."
+  }
+]

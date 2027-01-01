@@ -1,0 +1,20 @@
+[
+  {
+    "id": "CORB-blocks 'application/javascript' that starts with the following JSON parser breaker: )]}'",
+    "upstreamExpects": "A cross-origin `application/javascript` response that starts with a JSON parser breaker is blocked, so the script has no syntax error",
+    "correct": "The response is allowed, and the script throws its SyntaxError",
+    "evidence": "Opaque response blocking replaces CORB (whatwg/fetch#1442), and its algorithm allows a JavaScript MIME type before it looks at the body: annevk/orb, \"If mimeType is an opaque-safelisted MIME type, then return true\", a set that holds every JavaScript MIME type. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Firefox 162 and Safari 27.3 allow it too; Chrome 159 and Edge 159 still block it."
+  },
+  {
+    "id": "CORB-blocks 'application/javascript' that starts with the following JSON parser breaker: {} &&",
+    "upstreamExpects": "A cross-origin `application/javascript` response that starts with a JSON parser breaker is blocked, so the script has no syntax error",
+    "correct": "The response is allowed, and the script throws its SyntaxError",
+    "evidence": "Opaque response blocking replaces CORB (whatwg/fetch#1442), and its algorithm allows a JavaScript MIME type before it looks at the body: annevk/orb, \"If mimeType is an opaque-safelisted MIME type, then return true\", a set that holds every JavaScript MIME type. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Firefox 162 and Safari 27.3 allow it too; Chrome 159 and Edge 159 still block it."
+  },
+  {
+    "id": "CORB-blocks 'application/javascript' that starts with the following JSON parser breaker: {}&&",
+    "upstreamExpects": "A cross-origin `application/javascript` response that starts with a JSON parser breaker is blocked, so the script has no syntax error",
+    "correct": "The response is allowed, and the script throws its SyntaxError",
+    "evidence": "Opaque response blocking replaces CORB (whatwg/fetch#1442), and its algorithm allows a JavaScript MIME type before it looks at the body: annevk/orb, \"If mimeType is an opaque-safelisted MIME type, then return true\", a set that holds every JavaScript MIME type. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Firefox 162 and Safari 27.3 allow it too; Chrome 159 and Edge 159 still block it."
+  }
+]

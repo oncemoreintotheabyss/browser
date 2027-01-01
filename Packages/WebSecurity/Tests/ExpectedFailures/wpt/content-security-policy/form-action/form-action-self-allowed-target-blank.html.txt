@@ -1,2 +1,0 @@
-(harness)
-The form submission should not be blocked by the iframe's CSP.

@@ -1,0 +1,1 @@
+- Painted a table's row and row group backgrounds under all of its cells, so a cell that spans rows is not covered by the later ones.

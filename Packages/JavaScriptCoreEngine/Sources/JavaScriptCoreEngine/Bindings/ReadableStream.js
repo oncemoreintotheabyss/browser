@@ -15,6 +15,8 @@
   // Calls a page's function without looking up its own call or apply, which a page may
   // replace.
   const apply = Reflect.apply;
+  const { react } = bindings;
+  const { Promise } = globalThis;
   // The name of a typed array's type, of whatever realm it is.
   const typedArrayName =
     Object.getOwnPropertyDescriptor(Object.getPrototypeOf(Uint8Array.prototype), Symbol.toStringTag).get;
@@ -35,7 +37,7 @@
   }
 
   function handled(promise) {
-    promise.catch(() => {});
+    react(promise, undefined, () => {});
     return promise;
   }
 
@@ -79,7 +81,7 @@
       const requests = reader.readIntoRequests.splice(0);
       for (const request of requests) request.close(undefined);
     }
-    return stream.controller.cancelSteps(reason).then(() => undefined);
+    return react(stream.controller.cancelSteps(reason), () => undefined);
   }
 
   function clearAlgorithms(controller) {
@@ -117,7 +119,7 @@
       return;
     }
     controller.pulling = true;
-    controller.pullAlgorithm().then(() => {
+    react(controller.pullAlgorithm(), () => {
       controller.pulling = false;
       if (controller.pullAgain) {
         controller.pullAgain = false;
@@ -359,7 +361,7 @@
       if (underlyingSource !== undefined && !isObject(underlyingSource)) {
         throw new TypeError("The underlying source must be an object");
       }
-      const source = underlyingSource ?? {};
+      const source = underlyingSource ?? { __proto__: null };
       const autoAllocateChunkSize = bindings.autoAllocateChunkSize(source.autoAllocateChunkSize);
       const cancelMethod = method(source, "cancel");
       const pullMethod = method(source, "pull");
@@ -407,7 +409,7 @@
       // "A promise resolved with" the result: a new promise, which adopts a promise two
       // microtasks later, where Promise.resolve() would hand the same promise back.
       // https://webidl.spec.whatwg.org/#a-promise-resolved-with
-      new Promise((resolve) => resolve(started)).then(() => {
+      react(new Promise((resolve) => resolve(started)), () => {
         controller.started = true;
         callPullIfNeeded(controller);
       }, (reason) => controllerError(controller, reason));
@@ -512,7 +514,7 @@
         const result = step();
         if (!isObject(result)) throw new TypeError("The iterator result must be an object");
         const done = Boolean(result.done);
-        return Promise.resolve(result.value).then((value) => ({ value, done }));
+        return react(Promise.resolve(result.value), (value) => ({ value, done }));
       } catch (reason) {
         return Promise.reject(reason);
       }
@@ -542,9 +544,10 @@
     if (!isObject(asyncIterable)) throw new TypeError("The iterable must be an object");
     const record = asyncIteratorRecord(asyncIterable);
     const source = {
+      __proto__: null,
       pull(controllerObject) {
         const controller = controllers.get(controllerObject);
-        return Promise.resolve(apply(record.next, record.iterator, [])).then((result) => {
+        return react(Promise.resolve(apply(record.next, record.iterator, [])), (result) => {
           if (!isObject(result)) throw new TypeError("The iterator result must be an object");
           if (result.done) controllerClose(controller);
           else controllerEnqueue(controller, result.value);
@@ -553,12 +556,28 @@
       cancel(reason) {
         const method = getMethod(record.iterator, "return");
         if (method === undefined) return undefined;
-        return Promise.resolve(apply(method, record.iterator, [reason])).then((result) => {
+        return react(Promise.resolve(apply(method, record.iterator, [reason])), (result) => {
           if (!isObject(result)) throw new TypeError("The iterator's return() must give an object");
         });
       },
     };
-    return new ReadableStream(source, { highWaterMark: 0 });
+    return new ReadableStream(source, { __proto__: null, highWaterMark: 0 });
+  }
+
+  // A promise resolved once every one of `promises` is, as Promise.all() gives without its
+  // call of each one's `then`.
+  // https://webidl.spec.whatwg.org/#waiting-for-all-promise
+  function waitForAll(promises) {
+    const all = deferred();
+    let pending = promises.length;
+    if (pending === 0) all.resolve(undefined);
+    for (const promise of promises) {
+      react(promise, () => {
+        pending -= 1;
+        if (pending === 0) all.resolve(undefined);
+      }, all.reject);
+    }
+    return all.promise;
   }
 
   // https://streams.spec.whatwg.org/#dictdef-streampipeoptions
@@ -590,7 +609,7 @@
 
     const waitForWrites = () => {
       const write = currentWrite;
-      return write.then(() => (write === currentWrite ? undefined : waitForWrites()));
+      return react(write, () => (write === currentWrite ? undefined : waitForWrites()));
     };
     const finalize = (isError, reason) => {
       bindings.writerRelease(writer);
@@ -608,9 +627,9 @@
           finalize(isError, reason);
           return;
         }
-        action().then(() => finalize(isError, reason), (thrown) => finalize(true, thrown));
+        react(action(), () => finalize(isError, reason), (thrown) => finalize(true, thrown));
       };
-      if (destinationWritable()) waitForWrites().then(act);
+      if (destinationWritable()) react(waitForWrites(), act);
       else act();
     };
 
@@ -650,7 +669,7 @@
             actions.push(bindings.writableAbort(destination, reason));
           }
           if (!preventCancel && source.state === "readable") actions.push(cancel(source, reason));
-          return Promise.all(actions);
+          return waitForAll(actions);
         }, true, reason);
       };
       if (signal.aborted) {
@@ -660,9 +679,9 @@
       bindings.addAbortAlgorithm(signal, abortAlgorithm);
     }
 
-    reader.closed.promise.then(() => { if (!shuttingDown) sourceClosed(); },
+    react(reader.closed.promise, () => { if (!shuttingDown) sourceClosed(); },
       (reason) => { if (!shuttingDown) sourceErrored(reason); });
-    writer.closed.promise.then(undefined, (reason) => { if (!shuttingDown) destinationErrored(reason); });
+    react(writer.closed.promise, undefined, (reason) => { if (!shuttingDown) destinationErrored(reason); });
 
     if (source.state === "errored") sourceErrored(source.storedError);
     else if (destination.state === "errored" || destination.state === "erroring") destinationErrored(destination.storedError);
@@ -671,7 +690,7 @@
 
     const step = () => {
       if (shuttingDown) return;
-      writer.ready.promise.then(() => {
+      react(writer.ready.promise, () => {
         if (shuttingDown) return;
         read(reader, {
           // A chunk an enqueue() hands a pending read is written a microtask later, so the
@@ -681,7 +700,7 @@
           chunk: (chunk) => {
             queueMicrotask(() => {
               if (shuttingDown && !destinationWritable()) return;
-              currentWrite = bindings.writerWrite(writer, chunk).then(undefined, () => {});
+              currentWrite = react(bindings.writerWrite(writer, chunk), undefined, () => {});
               step();
             });
           },
@@ -750,9 +769,9 @@
     };
     // Each branch with the high-water mark of 1 that CreateReadableStream gives, so that it
     // pulls a chunk before anyone reads it.
-    branches.push(new ReadableStream({ pull, cancel: cancelBranch(0) }));
-    branches.push(new ReadableStream({ pull, cancel: cancelBranch(1) }));
-    reader.closed.promise.catch((reason) => {
+    branches.push(new ReadableStream({ __proto__: null, pull, cancel: cancelBranch(0) }));
+    branches.push(new ReadableStream({ __proto__: null, pull, cancel: cancelBranch(1) }));
+    react(reader.closed.promise, undefined, (reason) => {
       branches.forEach((branch) => controllerError(streams.get(branch).controller, reason));
       if (!canceled[0] || !canceled[1]) cancelPromise.resolve(undefined);
     });
@@ -764,7 +783,7 @@
   const iterations = bindings.sharedWeakMap("readableStreamIterations");
   // https://streams.spec.whatwg.org/#ref-for-dfn-get-the-next-iteration-result
   function nextIterationResult(iteration) {
-    return readPromise(iteration.reader).then((result) => {
+    return react(readPromise(iteration.reader), (result) => {
       if (result.done) release(iteration.reader);
       return result;
     }, (reason) => {
@@ -794,7 +813,7 @@
       if (iteration === undefined) return Promise.reject(new TypeError("Illegal invocation"));
       const nextSteps = () => {
         if (iteration.done) return Promise.resolve({ value: undefined, done: true });
-        return nextIterationResult(iteration).then((result) => {
+        return react(nextIterationResult(iteration), (result) => {
           iteration.ongoing = undefined;
           if (result.done) iteration.done = true;
           return result;
@@ -805,7 +824,7 @@
         });
       };
       const ongoing = iteration.ongoing;
-      iteration.ongoing = ongoing === undefined ? nextSteps() : ongoing.then(nextSteps, nextSteps);
+      iteration.ongoing = ongoing === undefined ? nextSteps() : react(ongoing, nextSteps, nextSteps);
       return iteration.ongoing;
     },
     return(value) {
@@ -817,8 +836,8 @@
         return iterationReturn(iteration, value);
       };
       const ongoing = iteration.ongoing;
-      iteration.ongoing = ongoing === undefined ? returnSteps() : ongoing.then(returnSteps, returnSteps);
-      return iteration.ongoing.then(() => ({ value, done: true }));
+      iteration.ongoing = ongoing === undefined ? returnSteps() : react(ongoing, returnSteps, returnSteps);
+      return react(iteration.ongoing, () => ({ value, done: true }));
     },
   }, Object.getPrototypeOf(Object.getPrototypeOf(async function* () {}).prototype));
 
@@ -840,6 +859,7 @@
   bindings.isStreamDisturbed = (object) => streams.get(object).disturbed;
   bindings.streamOfBytes = function (bytes) {
     return new ReadableStream({
+      __proto__: null,
       type: "bytes",
       start(controller) {
         if (bytes.length > 0) controller.enqueue(bytes.slice());
@@ -874,6 +894,7 @@
   bindings.proxyStream = function (object) {
     const reader = readers.get(acquireReader(object));
     return new ReadableStream({
+      __proto__: null,
       pull(controller) {
         const pulled = deferred();
         read(reader, {
@@ -884,7 +905,7 @@
         return pulled.promise;
       },
       cancel(reason) { return cancel(reader.stream, reason); },
-    }, { highWaterMark: 0 });
+    }, { __proto__: null, highWaterMark: 0 });
   };
 
   // For TransformStream and TransferredStreams.js: a pipe, a stream's state and stored error,

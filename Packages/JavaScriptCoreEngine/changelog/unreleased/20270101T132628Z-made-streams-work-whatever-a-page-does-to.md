@@ -1,0 +1,1 @@
+- Made streams work whatever a page does to `Promise.prototype.then`, `Promise`, and `Object.prototype`.

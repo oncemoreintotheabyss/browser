@@ -24,6 +24,15 @@
     return agent[name];
   };
 
+  // Reacts to a promise of ours with the `then` the realm began with, as a standard's "react"
+  // does: a page may replace Promise.prototype.then, and would see each internal step. The
+  // promise must be a real one, so a script that makes its own takes `Promise` when it loads,
+  // as a page may replace that too.
+  // https://webidl.spec.whatwg.org/#dfn-perform-steps-once-promise-is-settled
+  const { apply } = Reflect;
+  const { then } = Promise.prototype;
+  bindings.react = (promise, fulfilled, rejected) => apply(then, promise, [fulfilled, rejected]);
+
   // Whether `object` is an ArrayBuffer of any realm: its byteLength getter accepts only
   // those. SharedArrayBuffers fail too.
   const arrayBufferByteLength =

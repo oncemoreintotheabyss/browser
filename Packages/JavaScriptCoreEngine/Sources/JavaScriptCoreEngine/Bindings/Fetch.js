@@ -78,6 +78,7 @@
       }
     };
     const stream = new bindings.interfaces.ReadableStream({
+      __proto__: null,
       type: "bytes",
       start(given) { controller = given; },
       pull() {

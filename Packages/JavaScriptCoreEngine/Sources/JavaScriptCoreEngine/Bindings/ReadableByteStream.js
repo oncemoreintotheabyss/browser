@@ -12,6 +12,8 @@
   const controllers = bindings.sharedWeakMap("readableByteStreamControllers");
   const requests = bindings.sharedWeakMap("readableStreamBYOBRequests");
   const apply = Reflect.apply;
+  const { react } = bindings;
+  const { Promise } = globalThis;
 
   // The buffers and views a page passes, read through the intrinsics, which a page cannot patch.
   const typedArrayPrototype = Object.getPrototypeOf(Uint8Array.prototype);
@@ -170,7 +172,7 @@
       return;
     }
     controller.pulling = true;
-    controller.pullAlgorithm().then(() => {
+    react(controller.pullAlgorithm(), () => {
       controller.pulling = false;
       if (controller.pullAgain) {
         controller.pullAgain = false;
@@ -546,7 +548,7 @@
     const started = start(object);
     // "A promise resolved with" the result, as for a default controller.
     // https://webidl.spec.whatwg.org/#a-promise-resolved-with
-    new Promise((resolve) => resolve(started)).then(() => {
+    react(new Promise((resolve) => resolve(started)), () => {
       controller.started = true;
       callPullIfNeeded(controller);
     }, (reason) => controllerError(controller, reason));
@@ -758,7 +760,7 @@
     const cancelPromise = deferred();
 
     const forwardReaderError = (thisReader) => {
-      thisReader.closed.promise.catch((reason) => {
+      react(thisReader.closed.promise, undefined, (reason) => {
         if (thisReader !== reader) return;
         controllerError(branch1.controller, reason);
         controllerError(branch2.controller, reason);

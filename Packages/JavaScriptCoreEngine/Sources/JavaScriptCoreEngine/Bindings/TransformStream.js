@@ -11,6 +11,8 @@
   // Calls a page's function without looking up its own call or apply, which a page may
   // replace.
   const apply = Reflect.apply;
+  const { react } = bindings;
+  const { Promise } = globalThis;
 
   function check(map, object) {
     const found = map.get(object);
@@ -87,7 +89,7 @@
 
   // https://streams.spec.whatwg.org/#transform-stream-default-controller-perform-transform
   function performTransform(controller, chunk) {
-    return controller.transformAlgorithm(chunk).then(undefined, (reason) => {
+    return react(controller.transformAlgorithm(chunk), undefined, (reason) => {
       error(controller.stream, reason);
       throw reason;
     });
@@ -97,7 +99,7 @@
   function sinkWrite(stream, chunk) {
     const controller = stream.controller;
     if (!stream.backpressure) return performTransform(controller, chunk);
-    return stream.backpressureChange.promise.then(() => {
+    return react(stream.backpressureChange.promise, () => {
       const writable = writableState(stream);
       if (writable.state === "erroring") throw writable.storedError;
       return performTransform(controller, chunk);
@@ -112,7 +114,7 @@
     const finishing = controller.finish;
     const result = start();
     clearAlgorithms(controller);
-    result.then(() => fulfilled(finishing), (reason) => rejected(finishing, reason));
+    react(result, () => fulfilled(finishing), (reason) => rejected(finishing, reason));
     return finishing.promise;
   }
 
@@ -179,6 +181,7 @@
   // https://streams.spec.whatwg.org/#initialize-transform-stream
   function initialize(stream, started, writableStrategy, readableStrategy) {
     stream.writable = new bindings.interfaces.WritableStream({
+      __proto__: null,
       start(controller) {
         stream.writableController = controller;
         return started;
@@ -188,6 +191,7 @@
       abort: (reason) => sinkAbort(stream, reason),
     }, writableStrategy);
     stream.readable = new bindings.interfaces.ReadableStream({
+      __proto__: null,
       start(controller) {
         stream.readableController = controller;
         return started;
@@ -230,7 +234,7 @@
 
   // The Transformer dictionary's members, read in order: each a function or absent.
   function transformerMembers(transformer) {
-    const members = {};
+    const members = { __proto__: null };
     for (const name of ["cancel", "flush", "readableType", "start", "transform", "writableType"]) {
       const value = transformer[name];
       if (value === undefined) continue;
@@ -246,7 +250,7 @@
 
   // A QueuingStrategy argument as the IDL converts it: an object, or nothing.
   function strategyArgument(strategy) {
-    if (strategy === undefined || strategy === null) return {};
+    if (strategy === undefined || strategy === null) return { __proto__: null };
     if (typeof strategy !== "object" && typeof strategy !== "function") {
       throw new TypeError("The strategy must be an object");
     }
@@ -278,7 +282,7 @@
       }
       const writable = strategyArgument(writableStrategy);
       const readable = strategyArgument(readableStrategy);
-      const members = transformerMembers(transformer ?? {});
+      const members = transformerMembers(transformer ?? { __proto__: null });
       if (members.readableType !== undefined) throw new RangeError("A transform stream has no readable type");
       if (members.writableType !== undefined) throw new RangeError("A transform stream has no writable type");
       const readableQueuing = bindings.queuingStrategy(readable, 0);

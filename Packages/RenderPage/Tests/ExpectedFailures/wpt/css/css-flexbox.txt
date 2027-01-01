@@ -101,8 +101,6 @@ flex-minimum-width-flex-items-003.xht
 flex-minimum-width-flex-items-012.html
 flex-svg-no-intrinsic-column-001.html
 flexbox-align-self-baseline-compatability.html
-flexbox-align-self-baseline-horiz-001a.xhtml
-flexbox-align-self-baseline-horiz-001b.xhtml
 flexbox-align-self-baseline-horiz-006.xhtml
 flexbox-align-self-baseline-horiz-008.xhtml
 flexbox-align-self-horiz-001-block.xhtml

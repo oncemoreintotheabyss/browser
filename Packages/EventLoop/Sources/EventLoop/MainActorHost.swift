@@ -20,6 +20,13 @@ public final class MainActorHost<Engine: ScriptEngine & ~Copyable> {
   /// How many tasks run before the host yields to other main actor work.
   public var taskBatchSize = 64
 
+  /// The least time the host sleeps when only timers are waiting, which makes them late and
+  /// wakes the processor less often: for a page nobody is looking at. Nil, as it is at first,
+  /// to wake as each is due. Frames and ``wake()`` are not held back.
+  public var leastSleep: Duration? {
+    didSet { if leastSleep != oldValue { wake() } }
+  }
+
   public private(set) var isRunning = false
 
   private let clock: ContinuousEventLoopClock
@@ -85,10 +92,18 @@ public final class MainActorHost<Engine: ScriptEngine & ~Copyable> {
     while tasks < taskBatchSize, loop.runNextTask() {
       tasks += 1
     }
-    if tasks == taskBatchSize {
+    if tasks == taskBatchSize, leastSleep == nil || loop.context.hasRunnableTask {
       return clock.now
     }
-    return [loop.nextTimerDeadline, nextFrame].compactMap(\.self).min()
+    return [nextTimerWake, nextFrame].compactMap(\.self).min()
+  }
+
+  /// When the host wakes for its timers.
+  private var nextTimerWake: Duration? {
+    guard let deadline = loop.nextTimerDeadline, let leastSleep else {
+      return loop.nextTimerDeadline
+    }
+    return max(deadline, clock.now + leastSleep)
   }
 
   /// When the host's next frame comes, if it provides frames and something

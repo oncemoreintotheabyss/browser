@@ -37,6 +37,43 @@ import Testing
     #expect(host.loop.engine.log.isEmpty)
   }
 
+  @Test func sleepsAtLeastAsLongAsToldWhenOnlyTimersWait() {
+    let host = MainActorHost(engine: FakeEngine(), frameInterval: nil)
+    let document = host.loop.context.addDocument()
+    _ = host.loop.context.setTimeout(logging("soon"), timeout: 60_000, document: document)
+    host.leastSleep = .seconds(3600)
+    #expect((host.runReadyWork() ?? .zero) >= .seconds(3600))
+    host.leastSleep = nil
+    #expect(host.runReadyWork() == host.loop.nextTimerDeadline)
+  }
+
+  @Test func aTimerDueAgainAfterAFullBatchWaitsForTheLeastSleep() {
+    let host = MainActorHost(engine: FakeEngine(), frameInterval: nil)
+    host.taskBatchSize = 1
+    host.leastSleep = .seconds(3600)
+    let document = host.loop.context.addDocument()
+    _ = host.loop.context.setInterval(logging("tick"), timeout: 0, document: document)
+    #expect((host.runReadyWork() ?? .zero) >= .seconds(3600))
+  }
+
+  @Test func timersDueTogetherAllFireBeforeTheLeastSleep() {
+    let host = MainActorHost(engine: FakeEngine(), frameInterval: nil)
+    host.taskBatchSize = 1
+    host.leastSleep = .seconds(3600)
+    let document = host.loop.context.addDocument()
+    _ = host.loop.context.setTimeout(logging("first"), timeout: 0, document: document)
+    _ = host.loop.context.setTimeout(logging("second"), timeout: 0, document: document)
+    #expect((host.runReadyWork() ?? .seconds(3600)) < .seconds(3600))
+    #expect(host.runReadyWork() == nil)
+    #expect(host.loop.engine.log == ["first", "second"])
+  }
+
+  @Test func aLeastSleepWaitsForNothingWhenThereIsNoTimer() {
+    let host = MainActorHost(engine: FakeEngine(), frameInterval: nil)
+    host.leastSleep = .seconds(1)
+    #expect(host.runReadyWork() == nil)
+  }
+
   @Test func providesFramesOnlyWhileSomethingWantsOne() {
     let host = MainActorHost(engine: FakeEngine(), frameInterval: .seconds(3600))
     let document = host.loop.context.addDocument()

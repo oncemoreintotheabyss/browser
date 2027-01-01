@@ -114,9 +114,8 @@ import Typesetting
       added.src = "icon-32.png";
       document.body.append(added);
       """)
-    try await settle()
+    try await wait { page.rendered?.images.count == 2 }
 
-    #expect(page.rendered?.images.count == 2)
     #expect(transport.count(of: "colors-4x2.png") == 1)
     #expect(transport.count(of: "icon-32.png") == 1)
   }

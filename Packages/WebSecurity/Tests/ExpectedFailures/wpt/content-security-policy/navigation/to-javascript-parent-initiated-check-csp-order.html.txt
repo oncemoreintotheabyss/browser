@@ -1,1 +1,8 @@
 (harness)
+Executing the javascript URL should violate the parent's CSP for\u{A}          a[target=iframeWithScriptSrcNone].href
+Executing the javascript URL should violate the parent's CSP for\u{A}          a[target=otherTabWithScriptSrcNone].href
+Executing the javascript URL should violate the parent's CSP for\u{A}          area[target=iframeWithScriptScrcNone].href
+Executing the javascript URL should violate the parent's CSP for\u{A}          area[target=otherTabWithScriptSrcNone].href
+Executing the javascript URL should violate the parent's CSP for\u{A}          iframe.contentWindow.location.href
+Executing the javascript URL should violate the parent's CSP for\u{A}          iframe.src
+Executing the javascript URL should violate the parent's CSP for\u{A}          location.href

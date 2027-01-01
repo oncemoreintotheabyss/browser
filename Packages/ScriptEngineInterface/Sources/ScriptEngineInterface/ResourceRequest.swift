@@ -74,6 +74,13 @@ public struct ResourceRequest: Equatable, Sendable {
   /// https://fetch.spec.whatwg.org/#concept-request-origin
   public var origin: DocumentOrigin?
 
+  /// The initiator: `"download"`, `"imageset"`, `"manifest"`, `"prefetch"`, `"prerender"`, or
+  /// `"xslt"`, or the empty string, which most requests have. A prefetch's destination is
+  /// empty, so this is what tells it from a `fetch()`.
+  ///
+  /// https://fetch.spec.whatwg.org/#concept-request-initiator
+  public var initiator: String
+
   /// The destination: `"script"`, `"image"`, `"iframe"`, or another of the Fetch Standard's
   /// values, or the empty string, which `fetch()` and `XMLHttpRequest` send.
   ///
@@ -103,6 +110,7 @@ public struct ResourceRequest: Equatable, Sendable {
     usesURLCredentials: Bool = false,
     blobURLEntry: ResourceBlob? = nil,
     origin: DocumentOrigin? = nil,
+    initiator: String = "",
     destination: String = "",
     client: ResourceClient? = nil
   ) {
@@ -122,6 +130,7 @@ public struct ResourceRequest: Equatable, Sendable {
     self.usesURLCredentials = usesURLCredentials
     self.blobURLEntry = blobURLEntry
     self.origin = origin
+    self.initiator = initiator
     self.destination = destination
     self.client = client
   }

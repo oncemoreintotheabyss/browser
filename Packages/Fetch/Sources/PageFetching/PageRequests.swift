@@ -29,6 +29,7 @@ struct PageRequests: Sendable {
       BlobURLEntry(bytes: $0.bytes, type: $0.type)
     }
     request.origin = .origin(origin(resource.origin))
+    request.initiator = Initiator(rawValue: resource.initiator) ?? .none
     request.destination = Destination(rawValue: resource.destination) ?? .none
     request.client = requestClient(for: resource.client, origin: request.origin)
     request.isUnsafeRequest = resource.isUnsafeRequest

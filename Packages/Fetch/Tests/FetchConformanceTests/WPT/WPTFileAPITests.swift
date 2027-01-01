@@ -60,6 +60,7 @@ struct WPTFileAPITests {
     "FileAPI/url/multi-global-origin-serialization.sub.html",
     "FileAPI/url/sandboxed-iframe.html",
     "FileAPI/url/unicode-origin.sub.html",
+    "FileAPI/url/url-charset.window.js",
     "FileAPI/url/url-format.any.js",
     "FileAPI/url/url-in-tags-revoke.window.js",
     "FileAPI/url/url-in-tags.window.js",

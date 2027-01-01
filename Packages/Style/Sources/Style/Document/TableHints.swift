@@ -47,6 +47,7 @@ enum TableHints {
   private static func cell(_ cell: NodeID, in dom: DOMTree) -> [CascadeDeclaration] {
     var declarations = dimensions(of: cell, in: dom, .height, ignoringZero: true)
     declarations += dimensions(of: cell, in: dom, .width, ignoringZero: true)
+    declarations += wrapping(of: cell, in: dom)
     guard let table = table(of: cell, in: dom) else { return declarations }
     if let padding = pixels("cellpadding", of: table, in: dom) {
       declarations += paddings.map { declaration($0, .length(padding)) }
@@ -58,6 +59,23 @@ enum TableHints {
       }
     }
     return declarations
+  }
+
+  /// "In quirks mode, a td element or a th element that has a nowrap attribute
+  /// but also has a width attribute whose value [...] is found to be a length
+  /// [...] is expected to have a presentational hint setting the element's
+  /// 'white-space' property to 'normal'".
+  private static func wrapping(of cell: NodeID, in dom: DOMTree) -> [CascadeDeclaration] {
+    guard dom.mode(of: dom.nodeDocument(of: cell)) == .quirks,
+      dom.attribute(localName: "nowrap", namespace: nil, of: cell) != nil,
+      let width = dom.attribute(localName: "width", namespace: nil, of: cell)
+        .flatMap(ImageDimensions.dimension),
+      width.percentage == nil, width != SpecifiedLength(0, .pixels)
+    else { return [] }
+    return [
+      declaration(.textWrapMode, .keyword("wrap")),
+      declaration(.whiteSpaceCollapse, .keyword("collapse")),
+    ]
   }
 
   /// "User agents are expected to have a rule in their user agent style sheet

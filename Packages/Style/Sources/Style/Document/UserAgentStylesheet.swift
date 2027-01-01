@@ -10,8 +10,8 @@ extension Stylesheet {
 ///
 /// Left out: declarations of properties Style does not parse (they would
 /// be dropped anyway, but leaving them out keeps this readable), rules for
-/// replaced elements and form control internals, and the quirks mode
-/// rules. Rules the section gives "as presentational hints" are
+/// replaced elements and form control internals. The quirks mode rules are
+/// in ``QuirksModeStylesheet``. Rules the section gives "as presentational hints" are
 /// included in this stylesheet instead of a presentational hint origin.
 enum UserAgentStylesheet {
   static let text = """

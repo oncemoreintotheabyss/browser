@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cookies fixture</title>
+<script>
+document.documentElement.setAttribute("data-before", document.cookie);
+document.cookie = "consent=given; path=/";
+document.cookie = "theme=dark";
+document.documentElement.setAttribute("data-after", document.cookie);
+</script>
+</head>
+<body></body>
+</html>

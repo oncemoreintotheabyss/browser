@@ -1,0 +1,1 @@
+- Give pages `document.cookie`, over the cookies they are fetched with.

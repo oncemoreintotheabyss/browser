@@ -50,6 +50,7 @@ let package = Package(
         "JSParser", "Layout", "MIMESniffing", "PageScripts", "Paint", "Raster",
         "ScriptEngineInterface", "Style", "StyleOutput", "TextEncoding", "Typesetting",
         "WebSecurity", "WebURL",
+        .product(name: "DocumentCookies", package: "Cookies"),
         .product(name: "PageStyle", package: "Style"),
       ],
       swiftSettings: [

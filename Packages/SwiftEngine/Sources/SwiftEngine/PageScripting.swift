@@ -1,3 +1,4 @@
+import Cookies
 import DOM
 import DocumentLoader
 import DocumentParser
@@ -19,6 +20,9 @@ struct PageScripting {
 
   /// Measures text for the font-relative lengths of the styles the scripts read.
   let textMeasurer: any TextMeasuring
+
+  /// Where `document.cookie` reads and writes; without one it reads "" and ignores writes.
+  var cookieStore: (any SynchronousCookieStore)?
 
   /// The document as its scripts left it, and the document they can still run in, when it has
   /// any.

@@ -13,7 +13,7 @@ Not here: any stage's own logic (each stage is its package's), the DOM scripts s
 
 Exposed: `SwiftEngine`, an `Engine` named "Swift" with the identifier `io.github.oncemoreintotheabyss.SwiftEngine`, which saved sessions store and so must never change.
 `SwiftEngine(transport:)` takes the `HTTPTransport` that fetches `http` and `https` (`FetchTransport` by default; tests pass a fake).
-`SwiftEngine(cookieStore:)` fetches through `FetchTransport` with a `Fetcher` holding that `Cookies.CookieStore`, so pages send and store cookies; the default has none.
+`SwiftEngine(cookieStore:)` fetches through `FetchTransport` with a `Fetcher` holding that `Cookies.CookieStore`, so pages send and store cookies, in their requests and, when it is a `SynchronousCookieStore`, in `document.cookie`; the default has none.
 `SwiftEngine(cookieStore:hstsStore:)` adds a `WebSecurity.HSTSStore` to that `Fetcher`, so Known HSTS Hosts load over `https`, and `SwiftEngine(cookieStore:hstsStore:httpCache:)` a `Fetch.HTTPCachePartition` (the app gives `HTTPCache`'s `PrivateCache`), which lasts as long as the engine.
 `SwiftEngine(cookieStore:hstsStore:httpCache:proxyCredentials:)` also gives Fetch's `NetworkFrameworkHTTP` a `Fetch.ProxyCredentialProvider`, asked when a proxy answers 407 (issue 711).
 Its pages are `any Page`; the concrete type is internal.

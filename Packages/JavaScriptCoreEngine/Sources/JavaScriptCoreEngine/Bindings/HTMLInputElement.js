@@ -1,6 +1,6 @@
 // HTMLInputElement: an `input` element, with its value in the mode its type gives and its
-// checkedness (`ControlState.js`), and its reflected attributes. An input has no files: a
-// file upload's value is always the empty string.
+// checkedness (`ControlState.js`), and its reflected attributes. Nothing chooses a file yet: a
+// file upload's list of files is always empty, and its value the empty string.
 // https://html.spec.whatwg.org/multipage/input.html#the-input-element
 (function (native, bindings) {
   "use strict";
@@ -21,6 +21,13 @@
     if (value) indeterminate.add(bindings.wrap(input));
     else indeterminate.delete(bindings.wrap(input));
   };
+
+  // Each file upload's `FileList`, made when a script first asks for it.
+  const fileLists = new WeakMap();
+  function fileList(input) {
+    if (!fileLists.has(input)) fileLists.set(input, bindings.makeFileList([]));
+    return fileLists.get(input);
+  }
 
   class HTMLInputElement extends bindings.interfaces.HTMLElement {
     constructor() { bindings.illegalConstructor(); }
@@ -58,6 +65,9 @@
           native.setAttribute(input, "value", string);
       }
     }
+
+    // https://html.spec.whatwg.org/multipage/input.html#dom-input-files
+    get files() { return valueMode(node(this)) === "filename" ? fileList(this) : null; }
 
     // https://html.spec.whatwg.org/multipage/input.html#dom-input-checked
     get checked() { return bindings.checkedness(node(this)); }

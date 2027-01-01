@@ -3,34 +3,57 @@ import DocumentParser
 import Foundation
 import Testing
 
+/// The fixture page's paragraph, and its computed style once its inline styles are checked as
+/// an engine checks them.
+@MainActor
+private struct CheckedPage {
+  let tree: DocumentTree
+  let paragraph: NodeID
+  let inlineStyles = PageInlineStyles(servedHeaders: [])
+
+  init() throws {
+    let html = try String(
+      contentsOf: Suite.fixture("content-security-policy/inline-styles.html"), encoding: .utf8)
+    var tree = DocumentTree()
+    let document = tree.parseDocument(html)
+    for sheet in tree.dom.elements(withTagName: "style", in: document) {
+      _ = inlineStyles.styleElement(
+        sheet, text: tree.dom.textContent(of: sheet) ?? "",
+        nonce: tree.dom.attribute("nonce", of: sheet) ?? "", isParserInserted: true, in: tree.dom)
+    }
+    paragraph = try #require(tree.dom.elements(withTagName: "p", in: document).first)
+    let value = try #require(tree.dom.attribute("style", of: paragraph))
+    _ = inlineStyles.styleAttribute(paragraph, value: value, isParserInserted: true, in: tree.dom)
+    self.tree = tree
+  }
+
+  func value(_ property: String) -> String {
+    PageComputedStyle(inlineStyles: inlineStyles)
+      .propertyValue(property, of: paragraph, pseudoElement: nil, in: tree)
+  }
+}
+
 @MainActor
 @Suite struct PageComputedStyleTests {
   @Test func anInlineStyleAppliesOnlyWhereThePolicyAllowsIt() throws {
-    let html = try String(
-      contentsOf: Suite.fixture("content-security-policy/inline-styles.html"), encoding: .utf8)
-    var tree = DocumentTree()
-    let document = tree.parseDocument(html)
-    let paragraph = try #require(tree.dom.elements(withTagName: "p", in: document).first)
-    let style = PageComputedStyle(servedHeaders: [])
-    let value = { (property: String) in
-      style.propertyValue(property, of: paragraph, pseudoElement: nil, in: tree)
-    }
+    let page = try CheckedPage()
 
-    #expect(value("margin-top") == "1px")
-    #expect(value("margin-left") == "1px")
-    #expect(value("margin-right") == "1px")
+    #expect(page.value("margin-top") == "1px")
+    #expect(page.value("margin-left") == "1px")
+    #expect(page.value("margin-right") == "1px")
+  }
+
+  @Test func aStyleAttributeAScriptWroteAppliesWhateverThePolicySays() throws {
+    let page = try CheckedPage()
+    page.inlineStyles.styleAttributeApplies(page.paragraph, in: page.tree.dom)
+
+    #expect(page.value("margin-right") == "2px")
   }
 
   @Test func aFlowRelativePropertyHasAValueAndAnUnknownOneNone() throws {
-    let html = try String(
-      contentsOf: Suite.fixture("content-security-policy/inline-styles.html"), encoding: .utf8)
-    var tree = DocumentTree()
-    let document = tree.parseDocument(html)
-    let paragraph = try #require(tree.dom.elements(withTagName: "p", in: document).first)
-    let style = PageComputedStyle(servedHeaders: [])
+    let page = try CheckedPage()
 
-    #expect(
-      style.propertyValue("margin-inline", of: paragraph, pseudoElement: nil, in: tree) == "1px")
-    #expect(style.propertyValue("nonsense", of: paragraph, pseudoElement: nil, in: tree).isEmpty)
+    #expect(page.value("margin-inline") == "1px")
+    #expect(page.value("nonsense").isEmpty)
   }
 }

@@ -1,1 +1,2 @@
-targeting-for-inline-style
+assert_equals(e.lineNumber, 20)
+assert_in_array(e.columnNumber, [1, 20])

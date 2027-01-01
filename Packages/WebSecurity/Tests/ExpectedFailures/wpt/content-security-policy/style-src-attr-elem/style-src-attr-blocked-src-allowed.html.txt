@@ -1,3 +1,0 @@
-(harness)
-Should fire a security policy violation event
-The attribute style should not be applied

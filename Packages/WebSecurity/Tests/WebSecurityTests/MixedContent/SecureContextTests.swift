@@ -64,6 +64,18 @@ import WebURL
       MixedContent(clientOrigin: .opaque, ancestorOrigins: [https]).prohibitsMixedSecurityContexts)
   }
 
+  @Test func aWorkersMixedContentFollowsItsOriginAndItsOwner() {
+    let https = Self.url("https://a.example/").origin
+    let prohibits = { (origin: WebURL.Origin, owner: Bool) in
+      MixedContent(workerOrigin: origin, ownerProhibitsMixedSecurityContexts: owner)
+        .prohibitsMixedSecurityContexts
+    }
+    #expect(prohibits(https, false))
+    // A data: worker of an https: page, and of an http: one.
+    #expect(prohibits(.opaque, true))
+    #expect(!prohibits(.opaque, false))
+  }
+
   @Test func onlyUpgradeableRequestsToDomainsAreUpgraded() {
     let mixed = MixedContent(clientOrigin: Self.url("https://a.example/").origin)
     let upgrade = { (text: String, destination: RequestDestination, initiator: RequestInitiator) in

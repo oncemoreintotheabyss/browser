@@ -1,2 +1,0 @@
-Mixed-Content: Expects blocked for websocket to cross-ws origin and no-redirect redirection from https context.
-Mixed-Content: Expects blocked for websocket to same-ws origin and no-redirect redirection from https context.

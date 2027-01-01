@@ -1,0 +1,1 @@
+- Blocked mixed content in a `data:` worker whose owner prohibits it.

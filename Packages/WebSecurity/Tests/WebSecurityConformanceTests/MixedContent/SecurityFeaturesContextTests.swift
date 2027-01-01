@@ -44,6 +44,13 @@ import WebURL
     #expect(worker.insecureRequests.upgradesRequests == false)
   }
 
+  @Test func aDataWorkerHasAnOpaqueOriginAndProhibitsMixedContentThroughItsOwner() throws {
+    let worker = try #require(page.nested(source("worker-classic-data")))
+
+    #expect(worker.origin.serialized == "null")
+    #expect(worker.fetch.mixedContent.prohibitsMixedSecurityContexts)
+  }
+
   @Test func anUnknownContextIsNil() {
     #expect(page.nested(source("iframe-elsewhere")) == nil)
   }

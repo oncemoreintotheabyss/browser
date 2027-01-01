@@ -40,6 +40,27 @@ public struct MixedContent: Sendable, Hashable {
     )
   }
 
+  /// Does a worker prohibit mixed security contexts? Yes when its origin is potentially
+  /// trustworthy, or when its owner's environment prohibits them: a `data:` worker's origin
+  /// is opaque and it has no ancestors, so 4.3 as written would let a worker an `https` page
+  /// makes load what the page cannot. HTML answers "is a secure context" for a worker by its
+  /// owner the same way.
+  ///
+  /// https://w3c.github.io/webappsec-mixed-content/#categorize-settings-object
+  public init(
+    workerOrigin: WebURL.Origin,
+    ownerProhibitsMixedSecurityContexts: Bool,
+    userAllowsMixedContent: Bool = false,
+    trustworthiness: Trustworthiness = .standard
+  ) {
+    self.init(
+      prohibitsMixedSecurityContexts: ownerProhibitsMixedSecurityContexts
+        || trustworthiness.isPotentiallyTrustworthy(workerOrigin),
+      userAllowsMixedContent: userAllowsMixedContent,
+      trustworthiness: trustworthiness
+    )
+  }
+
   /// Is a request with this destination and initiator upgradeable rather than blockable? An
   /// image (not from `srcset` or `<picture>`), audio, or video.
   ///

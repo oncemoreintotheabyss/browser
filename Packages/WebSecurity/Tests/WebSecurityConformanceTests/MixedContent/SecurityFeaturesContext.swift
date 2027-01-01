@@ -13,7 +13,8 @@ import WebURL
 ///   Mixed content looks at their ancestors' origins (section 4.3).
 /// - A worker (`worker-*`, `sharedworker-*`) is a same-origin `https` script with only its own
 ///   policies; a `-data` worker is a `data:` script with an opaque origin, which keeps its
-///   creator's CSP list. A worker has no ancestors (section 4.3 looks at them for a window).
+///   creator's CSP list. A worker has no ancestors (section 4.3 looks at them for a window);
+///   its mixed content follows its owner's.
 /// - Every nested context inherits its creator's insecure requests policy (Upgrade Insecure
 ///   Requests section 3.3, for nested browsing contexts and for workers).
 struct SecurityFeaturesContext {
@@ -27,6 +28,7 @@ struct SecurityFeaturesContext {
   var ancestorOrigins: [WebURL.Origin] = []
   var policies: [String]
   var insecureRequests: InsecureRequestsPolicy
+  var mixedContent: MixedContent
 
   /// The top-level page, delivered with `policy`.
   init(pagePolicy policy: String?) {
@@ -34,6 +36,7 @@ struct SecurityFeaturesContext {
     origin = url.origin
     policies = policy.map { [$0] } ?? []
     insecureRequests = InsecureRequestsPolicy(cspList: Self.cspList(policies, url: url), url: url)
+    mixedContent = MixedContent(clientOrigin: origin)
   }
 
   /// The context `source` creates inside this one, or nil for a kind this does not know.
@@ -48,11 +51,16 @@ struct SecurityFeaturesContext {
       nested.ancestorOrigins = ancestorOrigins + [origin]
       nested.origin = isOpaque ? .opaque : nested.url.origin
       nested.policies = (inherits ? policies : []) + delivered
+      nested.mixedContent = MixedContent(
+        clientOrigin: nested.origin, ancestorOrigins: nested.ancestorOrigins)
     case .worker(let isData):
       nested.url = Self.workerScript
       nested.ancestorOrigins = []
       nested.origin = isData ? .opaque : nested.url.origin
       nested.policies = (isData ? policies : []) + delivered
+      nested.mixedContent = MixedContent(
+        workerOrigin: nested.origin,
+        ownerProhibitsMixedSecurityContexts: mixedContent.prohibitsMixedSecurityContexts)
     }
     let list = Self.cspList(nested.policies, url: nested.url)
     nested.insecureRequests = InsecureRequestsPolicy(
@@ -63,7 +71,7 @@ struct SecurityFeaturesContext {
   /// The fetch this context's subresource requests go through.
   var fetch: SecurityFeaturesFetch {
     var fetch = SecurityFeaturesFetch()
-    fetch.mixedContent = MixedContent(clientOrigin: origin, ancestorOrigins: ancestorOrigins)
+    fetch.mixedContent = mixedContent
     fetch.insecureRequests = insecureRequests
     return fetch
   }

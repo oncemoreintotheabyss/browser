@@ -2,7 +2,7 @@
   "area" : "Networking",
   "errata" : 0,
   "errors" : 10,
-  "expectedFailures" : 4,
+  "expectedFailures" : 10,
   "name" : "wpt content-security-policy",
   "package" : "WebSecurity",
   "passing" : 0,

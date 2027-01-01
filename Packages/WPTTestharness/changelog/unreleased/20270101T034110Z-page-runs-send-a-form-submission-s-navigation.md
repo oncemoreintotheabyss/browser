@@ -1,0 +1,1 @@
+- Page runs send a form submission's navigation with `POST`, its body, and its content type (#3976).

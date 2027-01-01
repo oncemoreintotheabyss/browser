@@ -112,7 +112,7 @@ Draft 22 5.6.3 strips the leading dot of `Domain=.`, leaving an empty domain, wh
 
 Ported results are reported as the "wpt cookies" row, each file against its upstream total counted by `WPTSubtests` (the size cases of `value.html` are left out of that file's count and reported on their own), and `WPTNotRunYetTests` reports every other test file in `cookies/` as not run yet, so the row measures the whole directory.
 Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTNotRunYetTests.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
-The `samesite/` pages but `multiple-samesite-attributes.https.html` run in Fetch, which reports them in the same row (`WPTNotRunYetTests.filesRunElsewhere`).
+The `samesite/` pages that need a server run in Fetch, which reports them in the same row (`WPTNotRunYetTests.filesRunElsewhere`).
 Not ported: the `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), and the other `document.cookie` tests (they need frames, navigation, or a DOM).
 
 The ratchet runs on ConformanceRunner (`Support/Ratchet.swift`, whose `Ratchet` and `Outcome` shadow ConformanceRunner's in this target; a file's tests not run are skipped as `not ported N` up to its upstream total).

@@ -1,0 +1,1 @@
+- A web page cannot read file: URLs, not as a script, a stylesheet, or an image either; file: pages still can.

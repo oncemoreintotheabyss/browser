@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<title>A page that submits a form into its frame again at each load</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<form method="post" action="support/data-file.txt" target="endless"></form>
+<script>
+async_test((test) => {
+  const frame = document.createElement("iframe");
+  frame.name = "endless";
+  frame.onload = () => { document.forms[0].submit(); };
+  document.documentElement.appendChild(frame);
+}, "waits for something that never comes");
+</script>

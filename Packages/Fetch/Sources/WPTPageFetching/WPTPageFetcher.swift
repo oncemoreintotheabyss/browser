@@ -232,9 +232,16 @@ public final class WPTPageFetcher: ResourceFetching {
         resource.requestReferrer = moved(referrer, toRun: false, ports: ports).serialized
       }
       // An element's request (a script's, a frame's) is the page's own, which reads an
-      // opaque response's internal body; `fetch()` and `XMLHttpRequest`, whose destination is
-      // the empty string, never see it.
-      let body = request.destination == .none ? response.body : response.internalResponse?.body
+      // opaque response's internal status, headers, and body; `fetch()` and `XMLHttpRequest`,
+      // whose destination is the empty string, never see them.
+      let isPagesOwn = request.destination != .none
+      if isPagesOwn, response.type == .opaque, let unsafe = response.internalResponse,
+        let unsafeHead = head(for: unsafe, ports: ports)
+      {
+        resource.status = unsafeHead.status
+        resource.headers = unsafeHead.headers
+      }
+      let body = isPagesOwn ? response.internalResponse?.body : response.body
       do {
         resource.body = try await (body ?? response.body)?.allBytes() ?? []
         return resource

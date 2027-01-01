@@ -4,8 +4,8 @@ import Testing
 @testable import Fetch
 @testable import FetchTestSupport
 
-/// The parts of opaque-response blocking that need no server; `WPTOpaqueResponseBlockingTests`
-/// runs the whole check against wptserve.
+/// The parts of opaque-response blocking that need no server; `WPTFetchClassesTests` runs the
+/// whole check against wptserve, in web-platform-tests' `fetch/orb/tentative/` pages.
 @Suite struct OpaqueResponseBlockingTests {
   static func response(status: Int = 200, headers: [(String, String)] = []) -> Response {
     var response = Response(status: status)

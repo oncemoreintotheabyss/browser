@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<title>A page whose own document is fetched</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+async_test((test) => {
+  const frame = document.createElement("iframe");
+  frame.onload = test.step_func_done(() => {
+    assert_equals(document.URL, "http://web-platform.test:8000/own-document.html");
+    assert_equals(frame.contentDocument.body.textContent.trim(), "{{host}}");
+  });
+  frame.src = "support/data-file.txt";
+  document.documentElement.appendChild(frame);
+}, "the page runs as it was served, and loads a frame after it");
+</script>

@@ -20,6 +20,10 @@ import WPTTestharness
 struct WPTPageRun {
   let path: String
 
+  /// Whether the page's own document comes from wptserve too, for a page that tests its own
+  /// response.
+  var fetchesDocument = false
+
   /// Where wptserve serves the file, as its name asks: over HTTP/2 for an `.h2.` file, over
   /// HTTPS for an `.https.` one, and over HTTP otherwise.
   var origin: String {
@@ -66,7 +70,7 @@ struct WPTPageRun {
   private func outcomes(alone: Bool = false) async throws -> [(name: String, passed: Bool)] {
     let suite = Fixtures.package.appending(path: "Suites/wpt")
     let page = TestharnessPage(path: path, root: suite, origin: origin)
-    let results = try await page.runAgainstWPTServer(alone: alone)
+    let results = try await page.runAgainstWPTServer(alone: alone, fetchesDocument: fetchesDocument)
     let counted = try WPTSubtestCounter().count(WPTTestFile(path: path, suiteFolder: suite))
     let run = results.caseResults.filter(\.outcome.isRun)
     let notRegistered = counted.names.dropFirst(results.subtests.count).map {

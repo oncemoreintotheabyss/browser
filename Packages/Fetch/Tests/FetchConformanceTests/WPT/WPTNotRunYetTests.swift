@@ -28,6 +28,7 @@ import WPTSubtests
     .union(WPTFileAPITests.files).union(WPTStreamsTests.files).union(WPTURLPageTests.files)
     .union(WPTEventSourceTests.files).union(WPTSubresourceIntegrityTests.files)
     .union(WPTBeaconTests.files).union(WPTReferrerPolicyFrameTests.files)
+    .union(WPTOwnDocumentTests.files)
     .union(WPTFetchLaterTests.files).union(WPTCookiePageTests.files)
 
   /// The upstream test files whose cases a ratchet here checks, other than the pages run whole

@@ -114,6 +114,11 @@ enum UserAgentStylesheet {
     q::after { content: close-quote; }
     nobr { white-space: nowrap; }
     nobr wbr { white-space: normal; }
+    /* HTML: br { display-outside: newline; } and
+       wbr { display-outside: break-opportunity; }, which no specification
+       defines. */
+    br::before { content: "\\A"; white-space: pre-line; }
+    wbr::before { content: "\\200B"; }
     br[clear=left i] { clear: left; }
     br[clear=right i] { clear: right; }
     br[clear=all i], br[clear=both i] { clear: both; }

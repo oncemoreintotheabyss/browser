@@ -29,4 +29,8 @@ struct BlockContents: Sendable {
   /// from its top content edge to the bottom margin edge of the lowest float
   /// in it, or nil when it has none.
   var floatsBottom: Double?
+
+  /// A table's baseline, its first row's, down from the top of its border
+  /// box; nil for everything else.
+  var tableBaseline: Double?
 }

@@ -198,6 +198,8 @@ struct BlockLayout {
     if let floatsBottom = contents.floatsBottom {
       contentHeight = max(contentHeight, floatsBottom)
     }
+    block.contentHeight = contentHeight
+    block.fragment.tableBaseline = contents.tableBaseline
     return adjacency.height.used(contentHeight: contentHeight)
   }
 }

@@ -159,12 +159,25 @@
     return makeTrusted(type, value === null || value === undefined ? "" : String(value));
   }
 
+  function requireArguments(given, count, name) {
+    if (given.length < count) {
+      throw new TypeError(`${name} needs ${count} argument${count === 1 ? "" : "s"}`);
+    }
+  }
+
   class TrustedTypePolicy {
     constructor() { bindings.illegalConstructor(); }
     get name() { return policyOf(this).name; }
-    createHTML(input, ...args) { return createTrusted(this, "TrustedHTML", String(input), args); }
-    createScript(input, ...args) { return createTrusted(this, "TrustedScript", String(input), args); }
+    createHTML(input, ...args) {
+      requireArguments(arguments, 1, "createHTML");
+      return createTrusted(this, "TrustedHTML", String(input), args);
+    }
+    createScript(input, ...args) {
+      requireArguments(arguments, 1, "createScript");
+      return createTrusted(this, "TrustedScript", String(input), args);
+    }
     createScriptURL(input, ...args) {
+      requireArguments(arguments, 1, "createScriptURL");
       return createTrusted(this, "TrustedScriptURL", String(input), args);
     }
 
@@ -233,9 +246,9 @@
     constructor() { bindings.illegalConstructor(); }
 
     // https://w3c.github.io/trusted-types/dist/spec/#create-a-trusted-type-policy
-    createPolicy(policyName, policyOptions) {
-      if (arguments.length < 1) throw new TypeError("createPolicy needs 1 argument");
+    createPolicy(policyName, policyOptions = {}) {
       const factory = factoryOf(this);
+      requireArguments(arguments, 1, "createPolicy");
       const name = String(policyName);
       const check = native.trustedTypesPolicyCreation(name, factory.createdPolicyNames);
       bindings.reportViolations(check.violations);
@@ -251,21 +264,35 @@
       if (name === "default") factory.defaultPolicy = policy;
       return policy;
     }
-    isHTML(value) { return isTrusted(value, "TrustedHTML"); }
-    isScript(value) { return isTrusted(value, "TrustedScript"); }
-    isScriptURL(value) { return isTrusted(value, "TrustedScriptURL"); }
+    isHTML(value) {
+      factoryOf(this);
+      requireArguments(arguments, 1, "isHTML");
+      return isTrusted(value, "TrustedHTML");
+    }
+    isScript(value) {
+      factoryOf(this);
+      requireArguments(arguments, 1, "isScript");
+      return isTrusted(value, "TrustedScript");
+    }
+    isScriptURL(value) {
+      factoryOf(this);
+      requireArguments(arguments, 1, "isScriptURL");
+      return isTrusted(value, "TrustedScriptURL");
+    }
     get emptyHTML() { return factoryOf(this).emptyHTML; }
     get emptyScript() { return factoryOf(this).emptyScript; }
     get defaultPolicy() { return factoryOf(this).defaultPolicy; }
 
     getAttributeType(tagName, attribute, elementNs = "", attrNs = "") {
-      if (arguments.length < 2) throw new TypeError("getAttributeType needs 2 arguments");
+      factoryOf(this);
+      requireArguments(arguments, 2, "getAttributeType");
       return attributeType(
         asciiLowercase(String(tagName)), namespaceOr(elementNs, htmlNamespace),
         asciiLowercase(String(attribute)), namespaceOr(attrNs, null));
     }
     getPropertyType(tagName, property, elementNs = "") {
-      if (arguments.length < 2) throw new TypeError("getPropertyType needs 2 arguments");
+      factoryOf(this);
+      requireArguments(arguments, 2, "getPropertyType");
       return propertyType(
         asciiLowercase(String(tagName)), namespaceOr(elementNs, htmlNamespace), String(property));
     }
@@ -283,9 +310,16 @@
     emptyHTML: makeTrusted("TrustedHTML", ""), emptyScript: makeTrusted("TrustedScript", "")
   });
   // https://w3c.github.io/trusted-types/dist/spec/#dom-windoworworkerglobalscope-trustedtypes
-  Object.defineProperty(globalThis, "trustedTypes", {
-    get() { return factory; }, enumerable: true, configurable: true
-  });
+  // Defined from a literal's getter, so that it is named "get trustedTypes".
+  const attribute = {
+    get trustedTypes() {
+      if (this !== undefined && this !== null && bindings.windowOf(this) !== globalThis) {
+        throw new TypeError("Illegal invocation");
+      }
+      return factory;
+    },
+  };
+  Object.defineProperty(globalThis, "trustedTypes", Object.getOwnPropertyDescriptor(attribute, "trustedTypes"));
 
   // What the injection sinks need: whether a value is a trusted type, its data, an
   // attribute's trusted type, and the default policy's value for a string.

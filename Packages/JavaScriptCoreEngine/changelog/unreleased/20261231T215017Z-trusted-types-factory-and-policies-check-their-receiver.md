@@ -1,0 +1,1 @@
+- Trusted Types' factory and policies check their receiver and how many arguments they get.

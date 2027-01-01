@@ -1,0 +1,1 @@
+- Recorded trusted-types' idlharness page, which passes whole.

@@ -13,8 +13,11 @@ import StyleOutput
 /// Not yet: the attributes of the `iframe` or `frame` the page is in.
 enum BodyMarginHints {
   static func declarations(of body: NodeID, in dom: DOMTree) -> [CascadeDeclaration] {
-    margins([.marginBottom, .marginTop], from: ["marginheight", "topmargin"], of: body, in: dom)
-      + margins([.marginLeft, .marginRight], from: ["marginwidth", "leftmargin"], of: body, in: dom)
+    let vertical = margins(
+      [.marginBottom, .marginTop], from: ["marginheight", "topmargin"], of: body, in: dom)
+    let horizontal = margins(
+      [.marginLeft, .marginRight], from: ["marginwidth", "leftmargin"], of: body, in: dom)
+    return vertical + horizontal
   }
 
   private static func margins(

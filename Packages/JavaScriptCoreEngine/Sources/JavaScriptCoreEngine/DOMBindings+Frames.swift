@@ -20,12 +20,15 @@ extension DOMBindings {
       let index = arguments.values.first.map { Int($0.toInt32()) } ?? -1
       return .object(self.childWindows.window(at: index))
     }
-    // `navigateFrame(url, referrerPolicy)`: navigates this window's iframe, or this auxiliary
-    // window, to `url`, its request with `referrerPolicy` when there is one; false for a
-    // top-level window.
+    // `navigateFrame(url, referrerPolicy, contentType, body, isFromDocument)`: navigates this
+    // window's iframe, or this auxiliary window, to `url`, its request with `referrerPolicy`
+    // when there is one, posting `body` when there is one, and from this window's document
+    // when `isFromDocument`; false for a top-level window.
     define("navigateFrame") { [unowned self] arguments in
       guard let navigatesFrame else { return .boolean(false) }
-      navigatesFrame(arguments.navigation(from: 0))
+      var request = arguments.navigation(from: 0)
+      if arguments.boolean(4) { request.client = host.resourceClient }
+      navigatesFrame(request)
       return .boolean(true)
     }
     // `navigateNamedFrame(name, url, referrerPolicy)`: navigates the window of the document's
@@ -60,7 +63,7 @@ extension DOMBindings {
     guard childWindows.window(of: element) != nil else { return }
     navigate(
       element, to: .url(request.url), isInitialInsertion: false,
-      referrerPolicy: request.referrerPolicy, post: request.post)
+      request: request)
   }
 
   /// Gives each newly connected iframe its window and processes its attributes, as HTML's
@@ -114,7 +117,7 @@ extension DOMBindings {
   /// Navigates the iframe's window to `source` through the page's ``FrameLoading``.
   private func navigate(
     _ element: NodeID, to source: FrameSource, isInitialInsertion: Bool,
-    referrerPolicy: String = "", post: POSTResource? = nil
+    request: NavigationRequest? = nil
   ) {
     guard let frames = host.frames, source != .url("about:blank") else {
       childWindows.endNavigation(of: element)
@@ -132,8 +135,9 @@ extension DOMBindings {
         childWindows.endNavigation(of: element)
         fireFrameLoad(at: element)
       },
-      sandboxesOrigin: sandboxesOrigin(element), client: host.resourceClient,
-      referrerPolicy: referrerPolicy, blobURLEntry: blobURLEntry(of: source), post: post)
+      sandboxesOrigin: sandboxesOrigin(element), client: request?.client ?? host.resourceClient,
+      referrerPolicy: request?.referrerPolicy ?? "", blobURLEntry: blobURLEntry(of: source),
+      post: request?.post)
     frames.loadFrame(source, navigation: navigation)
   }
 

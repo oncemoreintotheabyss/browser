@@ -13,6 +13,10 @@ struct NavigationRequest {
 
   /// What a form's submission posts, or nil for a GET.
   var post: POSTResource?
+
+  /// The document a form or a hyperlink is in, as the client of the navigation's request; nil
+  /// for the document that holds the window.
+  var client: ResourceClient?
 }
 
 extension NativeArguments {

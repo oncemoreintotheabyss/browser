@@ -20,12 +20,12 @@
   // A name chooses the document's iframe of that name, and `_blank`, or a name no iframe has,
   // a new window. `_parent` and `_top` choose the element's own window. A new window has no
   // opener with `noopener` or `noreferrer` in the element's `rel`, or for `_blank` without
-  // `opener`.
+  // `opener`. The request's client is the element's document, in every case.
   bindings.navigateTarget = function (element, target, url, referrerPolicy, post = null) {
     const navigation = [url, referrerPolicy, post?.type ?? null, post?.body ?? null];
     const keyword = target.toLowerCase();
     if (["", "_self", "_parent", "_top"].includes(keyword)) {
-      native.navigateFrame(...navigation);
+      native.navigateFrame(...navigation, true);
       return;
     }
     if (keyword !== "_blank" && native.navigateNamedFrame(target, ...navigation)) return;

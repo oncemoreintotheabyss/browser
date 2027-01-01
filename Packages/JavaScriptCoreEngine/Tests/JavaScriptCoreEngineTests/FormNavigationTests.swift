@@ -52,6 +52,10 @@ import Testing
       frames.navigations.map(\.destination) == ["document", "document", "document", "iframe"])
     #expect(frames.navigations.map(\.referrerPolicy) == ["", "", "no-referrer", ""])
     #expect(frames.navigations.last?.post?.body == [])
+    // The client is the document the form is in, here the iframe's own.
+    #expect(
+      frames.navigations.map(\.client?.url)
+        == Array(repeating: "https://example.org/dir/page.html", count: 3) + ["about:blank"])
     #expect(page.messages == ["https://example.org/dir/page.html true"])
     for (index, name) in ["blank", "opener", "noreferrer"].enumerated() {
       let url = "https://example.org/dir/\(name).html"

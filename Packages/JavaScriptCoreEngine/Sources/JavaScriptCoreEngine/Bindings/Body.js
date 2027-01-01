@@ -44,8 +44,12 @@
   // Each Request's or Response's body: its bytes when they are known, its stream once there
   // is one, and whether it was read other than through the stream. A body made from a
   // ReadableStream has only the stream; a body of bytes gets a stream when a script asks.
-  const bodies = new WeakMap();
-  bindings.setBody = (object, bytes, stream = null) => bodies.set(object, { bytes, stream, used: false });
+  // Every realm of the agent shares them, each keeping the readers of its object's realm, so
+  // one realm's methods read another's bodies into objects of the body's own realm.
+  const bodies = bindings.sharedWeakMap("bodies");
+  const readers = {};
+  bindings.setBody = (object, bytes, stream = null) =>
+    bodies.set(object, { bytes, stream, used: false, readers });
   bindings.bodyOf = (object) => bodies.get(object);
 
   // Marks a fetched response's body as aborted: reading it rejects with the reason from then
@@ -109,7 +113,6 @@
   // https://fetch.spec.whatwg.org/#concept-body-consume-body
   function consume(object, convert) {
     const body = bodies.get(object);
-    if (body === undefined) return Promise.reject(new TypeError("Illegal invocation"));
     if (body.aborted !== undefined) return Promise.reject(body.aborted.reason);
     if (bindings.isBodyUnusable(body)) return Promise.reject(new TypeError("Body has already been read"));
     if (!hasBody(body)) return Promise.resolve().then(() => convert(new Uint8Array(0)));
@@ -128,47 +131,67 @@
     return Promise.resolve().then(() => convert(body.bytes));
   }
 
-  class Body {
-    get body() {
-      const body = bodies.get(this);
-      if (body === undefined) throw new TypeError("Illegal invocation");
-      if (!hasBody(body)) return null;
-      if (body.stream === null) {
-        body.stream = bindings.streamOfBytes(body.bytes);
-        // Bytes already consumed leave the stream read, and locked to the reader that did.
-        if (body.used) bindings.readWholeStream(body.stream, () => {}, () => {});
-      }
-      return body.stream;
+  readers.arrayBuffer = (object) => consume(object, (bytes) => bytes.slice().buffer);
+  readers.blob = (object) => consume(object, (bytes) => blob(object, bytes));
+  readers.bytes = (object) => consume(object, (bytes) => bytes.slice());
+  readers.formData = (object) => consume(object, (bytes) => formData(object, bytes));
+  readers.json = (object) => consume(object, (bytes) => JSON.parse(utf8Decode(bytes)));
+  readers.text = (object) => consume(object, utf8Decode);
+
+  readers.body = function (object) {
+    const body = bodies.get(object);
+    if (!hasBody(body)) return null;
+    if (body.stream === null) {
+      body.stream = bindings.streamOfBytes(body.bytes);
+      // Bytes already consumed leave the stream read, and locked to the reader that did.
+      if (body.used) bindings.readWholeStream(body.stream, () => {}, () => {});
     }
+    return body.stream;
+  };
+
+  // The body's stream decoded as UTF-8, whatever Content-Type says; a null body is an
+  // empty stream, and the body stays unread. A proposal, which web-platform-tests'
+  // fetch/api/body/textstream.any.js tests.
+  readers.textStream = function (object) {
+    const body = bodies.get(object);
+    if (bindings.isBodyUnusable(body)) throw new TypeError("Body has already been read");
+    if (!hasBody(body)) {
+      return new bindings.interfaces.ReadableStream({
+        __proto__: null,
+        start(controller) { controller.close(); },
+      });
+    }
+    const decoded = readers.body(object).pipeThrough(new bindings.interfaces.TextDecoderStream());
+    body.used = true;
+    return decoded;
+  };
+
+  function bodyOf(object) {
+    const body = bodies.get(object);
+    if (body === undefined) throw new TypeError("Illegal invocation");
+    return body;
+  }
+
+  // A promise for what the reader `name` of the receiver's realm makes of its body.
+  function read(object, name) {
+    const body = bodies.get(object);
+    if (body === undefined) return Promise.reject(new TypeError("Illegal invocation"));
+    return body.readers[name](object);
+  }
+
+  class Body {
+    get body() { return bodyOf(this).readers.body(this); }
     get bodyUsed() {
-      const body = bodies.get(this);
-      if (body === undefined) throw new TypeError("Illegal invocation");
+      const body = bodyOf(this);
       return hasBody(body) && isDisturbed(body);
     }
-    arrayBuffer() { return consume(this, (bytes) => bytes.slice().buffer); }
-    blob() { return consume(this, (bytes) => blob(this, bytes)); }
-    bytes() { return consume(this, (bytes) => bytes.slice()); }
-    formData() { return consume(this, (bytes) => formData(this, bytes)); }
-    json() { return consume(this, (bytes) => JSON.parse(utf8Decode(bytes))); }
-    text() { return consume(this, utf8Decode); }
-
-    // The body's stream decoded as UTF-8, whatever Content-Type says; a null body is an
-    // empty stream, and the body stays unread. A proposal, which web-platform-tests'
-    // fetch/api/body/textstream.any.js tests.
-    textStream() {
-      const body = bodies.get(this);
-      if (body === undefined) throw new TypeError("Illegal invocation");
-      if (bindings.isBodyUnusable(body)) throw new TypeError("Body has already been read");
-      if (!hasBody(body)) {
-        return new bindings.interfaces.ReadableStream({
-          __proto__: null,
-          start(controller) { controller.close(); },
-        });
-      }
-      const decoded = this.body.pipeThrough(new bindings.interfaces.TextDecoderStream());
-      body.used = true;
-      return decoded;
-    }
+    arrayBuffer() { return read(this, "arrayBuffer"); }
+    blob() { return read(this, "blob"); }
+    bytes() { return read(this, "bytes"); }
+    formData() { return read(this, "formData"); }
+    json() { return read(this, "json"); }
+    text() { return read(this, "text"); }
+    textStream() { return bodyOf(this).readers.textStream(this); }
   }
   bindings.Body = Body;
 })

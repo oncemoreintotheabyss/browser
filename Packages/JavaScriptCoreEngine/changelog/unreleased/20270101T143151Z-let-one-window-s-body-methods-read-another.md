@@ -1,0 +1,1 @@
+- Let one window's `Body` methods read another window's `Request` and `Response`, into objects of that window's.

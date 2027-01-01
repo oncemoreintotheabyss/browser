@@ -8,7 +8,7 @@ Every package also has an `AGENT.md` with its contract, its decisions, and its g
 
 ## Status in one paragraph
 
-The app is a working browser with tabs, windows, history, bookmarks, and settings, and it can show a page with either WebKit or the project's own engine, chosen per tab. The project's own engine loads simple static pages over HTTP and HTTPS, styles them, lays them out, paints them, scrolls, and follows links. It runs a page's classic scripts on the system's JavaScriptCore, behind a protocol the project's own engine will implement too, but scripts cannot reach the DOM yet, and there are no events or timers. The project's own JavaScript engine runs most of the language and much of the standard library (Promise, Proxy, Date, BigInt, and typed arrays are still missing), and is not connected to pages. See [the app](app.md), [HTML](html.md), [CSS](css.md), [layout and paint](layout-and-paint.md), [text](text.md), [JavaScript](javascript.md), and [networking](networking.md).
+The app is a working browser with tabs, windows, history, bookmarks, and settings, and it can show a page with either WebKit or the project's own engine, chosen per tab. The project's own engine loads simple static pages over HTTP and HTTPS, styles them, lays them out, paints them, scrolls, and follows links. It runs a page's classic scripts on the system's JavaScriptCore, behind a protocol the project's own engine will implement too, and they read and change the document while it is parsed, before it is first shown; there are no timers or loading events yet, so what a page does later does not happen. The project's own JavaScript engine runs most of the language and much of the standard library (Promise, Proxy, Date, BigInt, and typed arrays are still missing), and is not connected to pages. See [the app](app.md), [HTML](html.md), [CSS](css.md), [layout and paint](layout-and-paint.md), [text](text.md), [JavaScript](javascript.md), and [networking](networking.md).
 
 ## How a page gets on screen
 
@@ -48,7 +48,11 @@ ScriptFetcher (SwiftEngine): fetch them all, decode
  ▼
 parse again: DocumentParser pauses at each </script> ─ PageScriptRunner (PageScripts)
  ▼
-ScriptRealm (ScriptEngineInterface) ─ JavaScriptCoreEngine: a JSContext with window and console
+ScriptRealm (ScriptEngineInterface) ─ JavaScriptCoreEngine: a JSContext with window, console, and the DOM bindings
+ ▼
+DocumentHost: the tree being parsed, with selectors and computed style from Style's PageStyle
+ ▼
+the document as the scripts left it: styled, laid out, and shown once
 ```
 
 ## How the project's own JavaScript engine runs (not yet connected to pages)

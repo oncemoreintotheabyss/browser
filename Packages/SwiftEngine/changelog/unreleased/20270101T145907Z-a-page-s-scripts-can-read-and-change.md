@@ -1,0 +1,1 @@
+- A page's scripts can read and change its document as it is parsed: elements, text, `element.style`, and `getComputedStyle()`.

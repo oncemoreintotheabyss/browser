@@ -48,6 +48,7 @@ let package = Package(
         "EngineInterface", "Fetch", "Images", "Infra", "JavaScriptCoreEngine", "JSParser", "Layout",
         "MIMESniffing", "PageScripts", "Paint", "Raster", "ScriptEngineInterface", "Style",
         "StyleOutput", "TextEncoding", "Typesetting", "WebSecurity", "WebURL",
+        .product(name: "PageStyle", package: "Style"),
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
@@ -56,8 +57,9 @@ let package = Package(
     .testTarget(
       name: "SwiftEngineTests",
       dependencies: [
-        "Cookies", "DisplayList", "DocumentLoader", "DOM", "EngineInterface", "Fetch", "Layout",
-        "Paint", "Raster", "Style", "StyleOutput", "SwiftEngine", "Typesetting", "WebSecurity",
+        "Cookies", "DisplayList", "DocumentLoader", "DOM", "EngineInterface", "Fetch",
+        "JavaScriptCoreEngine", "Layout", "Paint", "Raster",
+        "Style", "StyleOutput", "SwiftEngine", "Typesetting", "WebSecurity",
         "WebURL",
       ],
       swiftSettings: [

@@ -2,6 +2,7 @@ import DOM
 import DocumentLoader
 import ScriptEngineInterface
 import Testing
+import Typesetting
 import WebURL
 
 @testable import SwiftEngine
@@ -33,12 +34,13 @@ private final class RecordingEngine: PageScriptEngine {
     PageScripting(
       engine: engine,
       fetcher: ScriptFetcher(
-        fetcher: TransportSubresourceFetcher(transport: FixtureTransport())))
+        fetcher: TransportSubresourceFetcher(transport: FixtureTransport())),
+      textMeasurer: FixedWidthTextMeasurer())
   }
 
   @Test func runsExternalAndInlineScriptsInDocumentOrder() async throws {
     let fetched = try await fetcher.fetchedDocument(at: FixtureTransport.url("scripted.html"))
-    let result = await scripting.run(fetched)
+    let result = await scripting.run(fetched, environment: .testPage)
 
     #expect(engine.ran == ["console.log(\"external\");\n", "console.log(\"inline\")"])
     #expect(result.realm != nil)
@@ -47,14 +49,14 @@ private final class RecordingEngine: PageScriptEngine {
   @Test func aScriptServedWithAnErrorStatusIsNotRun() async throws {
     let fetched = try await fetcher.fetchedDocument(
       at: FixtureTransport.url("scripted-missing.html"))
-    _ = await scripting.run(fetched)
+    _ = await scripting.run(fetched, environment: .testPage)
 
     #expect(engine.ran == ["console.log(\"inline\")"])
   }
 
   @Test func noscriptContentIsTextOnceScriptsRun() async throws {
     let fetched = try await fetcher.fetchedDocument(at: FixtureTransport.url("scripted.html"))
-    let document = await scripting.run(fetched).document
+    let document = await scripting.run(fetched, environment: .testPage).document
     let dom = document.tree.dom
     let paragraphs = dom.descendants(of: document.document).filter { dom.localName(of: $0) == "p" }
 
@@ -63,7 +65,7 @@ private final class RecordingEngine: PageScriptEngine {
 
   @Test func aPageWithoutScriptsIsLeftAsItWas() async throws {
     let fetched = try await fetcher.fetchedDocument(at: FixtureTransport.url("second.html"))
-    let result = await scripting.run(fetched)
+    let result = await scripting.run(fetched, environment: .testPage)
 
     #expect(result.realm == nil)
     #expect(result.document.document == fetched.document.document)

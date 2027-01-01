@@ -15,7 +15,7 @@ The browser application. Packages: `EngineInterface`, `WebKitEngine`, `SwiftEngi
 
 ## What does not work yet
 
-- In the Swift engine: JavaScript, images beyond a plain `<img>` (see [layout and paint](layout-and-paint.md)), fonts, forms, and anything in [layout](layout-and-paint.md) or [CSS](css.md) that is not built yet. Resizing lays the page out again for every new width, keeping the old layout on screen until the new one is ready: about 0.13 s for a 137 KB page in a release build, and several times that in a debug build.
+- In the Swift engine: JavaScript after a page is parsed (see [HTML](html.md)), images beyond a plain `<img>` (see [layout and paint](layout-and-paint.md)), fonts, forms, and anything in [layout](layout-and-paint.md) or [CSS](css.md) that is not built yet. Resizing lays the page out again for every new width, keeping the old layout on screen until the new one is ready: about 0.13 s for a 137 KB page in a release build, and several times that in a debug build.
 - Interaction on iOS has not been tested: the simulator tools cannot tap or type.
 - In a Swift engine tab, Reader mode's articles stay light in dark mode (#657) and play no video or audio (#436).
 - Downloads, private windows, find in page, and sync.

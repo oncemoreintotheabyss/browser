@@ -1,2 +1,1 @@
 Reloading a blob URL succeeds even if the URL was revoked.
-Reloading a blob URL succeeds.

@@ -30,4 +30,21 @@ import Testing
     #expect(fetcher.requests.map(\.referrerPolicy) == ["no-referrer", ""])
     #expect(fetcher.requests.map(\.client) == [client, client])
   }
+
+  @Test func aNavigationsRequestCarriesTheBlobItsURLNamed() {
+    let fetcher = FixtureFileFetcher(root: Self.fixtures)
+    let page = TestharnessPage(path: "frame-referrer.any.js", root: Self.fixtures)
+    let frames = PageFrames(
+      page: page, timers: VirtualTimers(), fetches: PageFetches(fetcher: fetcher))
+    let blob = ResourceBlob(bytes: Array("<p>Hi".utf8), type: "text/html")
+    let url = "blob:https://example.org/6d1f1c7e-0d6f-4c7e-9d0e-3b1f8a5c2e47"
+
+    for entry in [blob, nil] {
+      frames.loadFrame(
+        .url(url),
+        navigation: FrameNavigation(makeWindow: { nil }, finish: {}, blobURLEntry: entry))
+    }
+
+    #expect(fetcher.requests.map(\.blobURLEntry) == [blob, nil])
+  }
 }

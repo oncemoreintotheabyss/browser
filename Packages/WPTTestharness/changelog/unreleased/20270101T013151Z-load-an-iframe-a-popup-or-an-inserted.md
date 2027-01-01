@@ -1,0 +1,1 @@
+- Load an iframe, a popup, or an inserted script from the blob its `blob:` URL named.

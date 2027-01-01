@@ -1,2 +1,0 @@
-(harness)
-sync XHR should not fire window.onload synchronously

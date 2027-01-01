@@ -1,0 +1,1 @@
+- Test pages' loading events come from the engine, trusted, in place of a script's.

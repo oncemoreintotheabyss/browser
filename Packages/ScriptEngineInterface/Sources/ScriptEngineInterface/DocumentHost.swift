@@ -25,6 +25,18 @@ public final class DocumentHost {
   /// The realm's `Document`: the node `document` names. Nil until the page has one.
   public var document: NodeID?
 
+  /// How far `document` has loaded, which the page sets as it parses and loads it:
+  /// `document.readyState`. A change fires `readystatechange`, except to `loading`, which a
+  /// document is from before any script could listen, and while the parser holds the tree.
+  ///
+  /// https://html.spec.whatwg.org/multipage/dom.html#update-the-current-document-readiness
+  public var readiness = DocumentReadiness.complete {
+    didSet {
+      guard readiness != oldValue, readiness != .loading else { return }
+      loadEvents?.fireReadyStateChange()
+    }
+  }
+
   /// The referrer policy of `document`'s policy container, a Referrer Policy token, or the
   /// empty string for none: what the page set from the document's response and its
   /// `<meta name="referrer">`, or inherited for a srcdoc document.
@@ -130,6 +142,10 @@ public final class DocumentHost {
   /// those bindings hold the host.
   public weak var scriptElementEvents: (any ScriptElementEvents)?
 
+  /// Fires the events of the document's loading. The engine whose bindings reach the page
+  /// through this host sets it; it is held weakly, as those bindings hold the host.
+  public weak var loadEvents: (any DocumentLoadEvents)?
+
   /// Answers the [[CryptographicNonce]] of the document's elements, which nonce hiding keeps
   /// out of their `nonce` attributes. The engine whose bindings reach the page through this
   /// host sets it; it is held weakly, as those bindings hold the host.
@@ -201,6 +217,15 @@ public final class DocumentHost {
     self.sanitizing = sanitizing
     self.webSockets = webSockets
     self.windowGeometry = windowGeometry
+  }
+
+  /// Ends the document's loading, once everything it waits for has loaded: it is complete,
+  /// then `load` fires. The host must hold the tree.
+  ///
+  /// https://html.spec.whatwg.org/multipage/parsing.html#the-end
+  public func finishLoading() {
+    readiness = .complete
+    loadEvents?.fireLoad()
   }
 
   /// Runs `body` with `tree` held by the host, then gives it back with whatever `body`

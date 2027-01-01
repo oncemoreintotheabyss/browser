@@ -91,11 +91,12 @@ final class DOMBindings {
   }
 
   /// Defines the native functions, runs the binding scripts, and becomes the host's
-  /// `violationReporting`, `scriptElementEvents`, and `cryptographicNonces`.
+  /// `violationReporting`, `scriptElementEvents`, `loadEvents`, and `cryptographicNonces`.
   func install() {
     defer {
       host.violationReporting = self
       host.scriptElementEvents = self
+      host.loadEvents = self
       host.cryptographicNonces = self
     }
     installTreeFunctions()
@@ -107,6 +108,7 @@ final class DOMBindings {
     installQueryFunctions()
     installMutationFunctions()
     installScriptFunctions()
+    installDocumentReadiness()
     installScriptTextFunctions()
     installFrameFunctions()
     installAuxiliaryWindowFunctions()

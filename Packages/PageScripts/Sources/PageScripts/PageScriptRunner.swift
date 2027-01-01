@@ -54,6 +54,7 @@ public struct PageScriptRunner: ScriptElementHandling {
       tree.dom.setURL(documentURL, of: scriptDocument)
     }
     document?.document = scriptDocument
+    document?.readiness = .loading
     switch PreparedScript(script, in: tree.dom) {
     case nil, .emptySource:
       break
@@ -79,15 +80,19 @@ public struct PageScriptRunner: ScriptElementHandling {
   }
 
   /// Runs the scripts that wait for the end of parsing: "the end", step 3, then the
-  /// `async` scripts, which are ready by then.
+  /// `async` scripts, which are ready by then. With a document host, the document is
+  /// interactive before them and `DOMContentLoaded` fires after them; its `load` is left to
+  /// whoever knows what it waits for (`DocumentHost.finishLoading()`).
   ///
   /// https://html.spec.whatwg.org/multipage/parsing.html#the-end
   public mutating func finishParsing() {
+    document?.readiness = .interactive
     for script in deferredScripts + asynchronousScripts {
       run(script)
     }
     deferredScripts = []
     asynchronousScripts = []
+    document?.loadEvents?.fireDOMContentLoaded()
   }
 
   /// ``finishParsing()`` for a runner with a document host: `tree` is the parsed tree,

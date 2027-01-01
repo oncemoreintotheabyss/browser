@@ -115,12 +115,14 @@
 
   // Dispatches the event, yielding after each listener it calls, and returns whether it was
   // not canceled. A binding firing an event from a task runs these steps through
-  // `bindings.runTaskSteps`, so a microtask checkpoint follows each listener.
-  function* dispatchSteps(target, event) {
+  // `bindings.runTaskSteps`, so a microtask checkpoint follows each listener. `targetOverride`,
+  // when given, is the event's `target` in place of `target`: the document, for a window's
+  // `load` (the legacy target override flag).
+  function* dispatchSteps(target, event, targetOverride) {
     const state = bindings.eventState(event);
     if (state.dispatching) throw bindings.makeDOMException("InvalidStateError", "The event is being dispatched");
     state.dispatching = true;
-    state.target = target;
+    state.target = targetOverride ?? target;
     // A `click` MouseEvent runs the activation behavior of its target, or of the nearest
     // ancestor that has one when it bubbles, once it was dispatched and not canceled.
     const isActivationEvent = bindings.isActivationEvent?.(event) ?? false;

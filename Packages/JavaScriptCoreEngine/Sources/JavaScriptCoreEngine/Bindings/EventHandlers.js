@@ -134,6 +134,8 @@
     bindings.defineEventHandler(HTMLElement, type, isElement);
     bindings.defineEventHandler(Document, type, isDocument);
   }
+  // https://html.spec.whatwg.org/multipage/dom.html#handler-onreadystatechange
+  bindings.defineEventHandler(Document, "readystatechange", isDocument);
   for (const type of [...globalTypes, ...windowTypes]) {
     bindings.defineEventHandler(windowTarget, type, isWindow, theWindow);
   }

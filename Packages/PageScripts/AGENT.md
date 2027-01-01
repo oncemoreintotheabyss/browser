@@ -8,7 +8,7 @@ This file adds what is specific to this package.
 The page's `script` elements (milestone E-13, issue #419): which ones run, when, and in which realm.
 It prepares each parser-inserted HTML `script` element as the HTML standard's "prepare the script element" says, as far as classic scripts go, and runs it through a `ScriptEngineInterface` realm at the parser's pause after `</script>`, or after parsing for `defer` and `async` scripts.
 
-Not here: fetching (the caller fetches what `ExternalScripts` lists), the script engine (any `PageScriptEngine`), events on `script` elements (`load`, `error`, #421), the event loop (#422), module scripts and import maps, and `document.write`.
+Not here: fetching (the caller fetches what `ExternalScripts` lists), the script engine (any `PageScriptEngine`), events on `script` elements (`load`, `error`), the document's `load`, the event loop (#422), module scripts and import maps, and `document.write`.
 
 ## Contract
 
@@ -20,6 +20,7 @@ Exposed:
   `finishParsing()` runs the `defer` scripts, then the `async` ones.
   Each `ScriptSource` it runs carries its `script` element, for `document.currentScript`.
   Given the realm's `DocumentHost` (`document:`), it lends the tree being parsed to the host while each script runs and sets the host's document; call `finishParsing(in:)` with the parsed tree then, so the last scripts see it too.
+  It also sets the host's `readiness` (loading, then interactive before the `defer` scripts) and has `DOMContentLoaded` fired after the last script; whoever knows what the document waits for calls `DocumentHost.finishLoading()` for `load` (#3015).
 - `ScriptType`: classic, module, import map, or data block, from `type` and `language`.
 
 Consumed: `DOMTree` and `NodeID` from `DOM`; `DocumentTree` and `ScriptElementHandling` from `DocumentParser`; `ScriptRealm`, `ScriptSource`, `ScriptError`, and `DocumentHost` from `ScriptEngineInterface`.

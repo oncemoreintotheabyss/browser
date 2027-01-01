@@ -49,12 +49,19 @@ extension Header {
     name.asciiLowercased() == "range"
   }
 
+  /// "No-CORS-safelisted request-header name".
+  ///
+  /// https://fetch.spec.whatwg.org/#no-cors-safelisted-request-header-name
+  public static func isNoCORSSafelistedRequestName(_ name: String) -> Bool {
+    ["accept", "accept-language", "content-language", "content-type"]
+      .contains(name.asciiLowercased())
+  }
+
   /// "No-CORS-safelisted request-header".
   ///
   /// https://fetch.spec.whatwg.org/#no-cors-safelisted-request-header
   public var isNoCORSSafelistedRequestHeader: Bool {
-    let names = ["accept", "accept-language", "content-language", "content-type"]
-    return names.contains(name.asciiLowercased()) && isCORSSafelistedRequestHeader
+    Self.isNoCORSSafelistedRequestName(name) && isCORSSafelistedRequestHeader
   }
 
   /// "CORS-safelisted response-header name", given the CORS-exposed header-name list.

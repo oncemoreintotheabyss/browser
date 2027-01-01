@@ -13,6 +13,11 @@ let package = Package(
       name: "Fetch",
       targets: ["Fetch"]
     ),
+    // What a page's fetch() classes go through, for whoever connects a script engine to a page.
+    .library(
+      name: "PageFetching",
+      targets: ["PageFetching"]
+    ),
     // Test support for other packages: a WPTTestharness page fetcher that reaches the run's
     // wptserve through Fetcher.
     .library(
@@ -52,7 +57,7 @@ let package = Package(
     // Tests only: the selectors a test page's querySelector() parses and matches, from
     // Style's PageStyle.
     .package(path: "../Style"),
-    // WPTPageFetching and the tests: what a page fetches through.
+    // PageFetching, WPTPageFetching, and the tests: what a page fetches through.
     .package(path: "../ScriptEngineInterface"),
     .package(path: "../WPTTestharness"),
   ],
@@ -63,6 +68,13 @@ let package = Package(
         "Cookies", "HPACK", "Infra", "MIMESniffing", "QPACK", "TextEncoding", "WebSecurity",
         "WebURL", "Zstandard",
       ],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    .target(
+      name: "PageFetching",
+      dependencies: ["Fetch", "ScriptEngineInterface"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
@@ -90,7 +102,7 @@ let package = Package(
     .testTarget(
       name: "FetchTests",
       dependencies: [
-        "Cookies", "Fetch", "FetchTestSupport", "HPACK", "MIMESniffing", "QPACK",
+        "Cookies", "Fetch", "FetchTestSupport", "HPACK", "MIMESniffing", "PageFetching", "QPACK",
         "ScriptEngineInterface", "WebSecurity", "WebURL", "WPTPageFetching",
       ],
       swiftSettings: [
@@ -104,9 +116,8 @@ let package = Package(
         "ConformanceRunner", .product(name: "DocumentCookies", package: "Cookies"),
         "DocumentParser", "DOM", "Fetch", "FetchTestSupport", "FormEncoding",
         "HTMLElements", "HTMLParser", "Images", "Infra", "JavaScriptCoreEngine", "JSParser",
-        "MIMESniffing",
-        "ScriptEngineInterface", "TextEncoding", "WebSecurity", "WebURL",
-        "WPTPageFetching", "WPTSubtests", "WPTTestharness",
+        "MIMESniffing", "PageFetching", "ScriptEngineInterface", "TextEncoding", "WebSecurity",
+        "WebURL", "WPTPageFetching", "WPTSubtests", "WPTTestharness",
         .product(name: "PageStyle", package: "Style"),
       ],
       swiftSettings: [

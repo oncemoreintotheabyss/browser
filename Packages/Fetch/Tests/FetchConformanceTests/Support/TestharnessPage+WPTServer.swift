@@ -2,6 +2,7 @@ import DocumentCookies
 import Fetch
 import Foundation
 import JavaScriptCoreEngine
+import PageFetching
 import PageStyle
 import Testing
 import WPTPageFetching

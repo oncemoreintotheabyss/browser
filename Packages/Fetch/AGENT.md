@@ -48,6 +48,10 @@ Exposed, all `Sendable`:
 - `WebSocketChannel`: a connection over Network.framework, which does the opening handshake and the framing (`open(url:protocols:headers:timeout:)`, `selectedProtocol`, `extensions`, `responseHeaders`, `send(_:)`, `receive() async -> WebSocketChannelEvent`, `close(code:reason:)`).
   `WebSocketPayload`: `.text`, `.binary`. `WebSocketChannelEvent`: `.message`, `.closed(code:reason:wasClean:)`, 1005 for a close with no code and 1006 for one without a closing handshake.
 
+For pages, the `PageFetching` library, for whoever connects a script engine to a page:
+
+- `PageHeaderRules`: Fetch's header rules as `ScriptEngineInterface`'s `FetchHeaderRules`, for a page's `Headers`, `Request`, `Response`, and `fetch()` (#1969).
+
 Test support, the `WPTPageFetching` library, for other packages' test targets only (#1929):
 
 - `WPTServer`: the run's wptserve as `script/wpt-server` describes it (`current`, `isAvailable`, `browserHost`, `alternateHosts`, `ports`), `url(_:subdomain:host:path:)`, and `network(wptFolder:)`, a `NetworkFrameworkHTTP` that reaches it by its host names and trusts the certificate authority in the caller's `Suites/wpt`.
@@ -55,7 +59,6 @@ Test support, the `WPTPageFetching` library, for other packages' test targets on
   Its `headerReferrerPolicy` is the policy the page's `.headers` file gives it, for `TestharnessPage.run(referrerPolicy:)`.
   Each request goes out from the origin its `ResourceRequest` carries, an iframe's document's own (#2283), or the page's when it carries none; the client stays the page's.
 - `WPTServerError`, what they throw.
-- `PageHeaderRules`: Fetch's header rules as `FetchHeaderRules`, for a page's `Headers`, `Request`, `Response`, and `fetch()` (#1969).
 
 Consumed: `WebURL` (URLs, origins, the URL setters), `Cookies` (`CookieStore`, `CookieRequest`, `SameSiteStatus`), `WebSecurity` (`CSPList`, `CSPRequest`, `InsecureRequestsPolicy`, `MixedContent`, `HSTSStore`), `MIMESniffing` (`MIMEType`, for "extract a MIME type" and the safelisted `Content-Type`), `HPACK` (HTTP/2 header compression), `Infra` (forgiving-base64, isomorphic decode and encode, ASCII whitespace), `TextEncoding` (decoding a body ORB checks as a script), and `Zstandard` (`ZstandardDecoder`, for `zstd`).
 Foundation (`FileManager`), UniformTypeIdentifiers (a file's type), Compression (DEFLATE and Brotli), and Network.framework from the system.

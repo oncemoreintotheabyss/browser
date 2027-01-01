@@ -24,7 +24,7 @@ The standard's API, `Sendable` and `Hashable`:
   `match(_:)` matches a `WebURL`, as other standards do.
 
 It consumes WebURL (`WebURL`, `URLComponentCanonicalizer`, and `SpecialScheme`), JSRegExp (`JSRegExpPattern` and `JSRegExpMatcher`), and Infra (its code point classes).
-Its tests use WPTSubtests, WPTTestharness with JavaScriptCoreEngine to run pages whole, and Fetch's `WPTPageFetching` for the pages' `fetch()`.
+Its tests use WPTSubtests, WPTTestharness with JavaScriptCoreEngine to run pages whole, and Fetch's `PageFetching` and `WPTPageFetching` for the pages' `fetch()`.
 
 ## Conformance
 

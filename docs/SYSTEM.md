@@ -128,17 +128,17 @@ Status: **works** means it does its job for the pages and programs tried so far;
 
 ### Networking
 
-| Package          | Depends on                                                                 | Spec                                         | What it does                                             | Status  |
-| ---------------- | -------------------------------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------- | ------- |
-| MIMESniffing     | Infra                                                                      | WHATWG MIME Sniffing: living, settled        | MIME types and the MIME Sniffing standard                | works   |
-| Cookies          | Infra, WebURL                                                              | RFC 6265bis: finite                          | The cookie draft, with SQLite storage                    | works   |
-| WebSecurity      | Infra, JSNumerics, WebURL                                                  | CSP grows; mixed content and HSTS are finite | CSP, mixed content, HSTS, permissions, structured fields | works   |
-| Fetch            | Cookies, HPACK, Infra, MIMESniffing, QPACK, WebSecurity, WebURL, Zstandard | WHATWG Fetch: never ending; HTTP/1.1: finite | Requests, responses, redirects, its own HTTP/1.1         | partial |
-| HTTPCache        | Fetch, FormEncoding, WebSecurity, WebURL                                   | RFC 9111: finite                             | A private HTTP cache for Fetch, memory or disk           | works   |
-| ProxyCredentials | Fetch                                                                      | ours                                         | Proxy passwords: the Keychain, then a sign-in            | partial |
-| 🍁 HPACK         |                                                                            | RFC 7541: finite                             | HTTP/2 header compression                                | works   |
-| QPACK            | HPACK                                                                      | RFC 9204: finite                             | HTTP/3 field compression                                 | works   |
-| 🍁 Zstandard     |                                                                            | RFC 8878: finite                             | Zstandard decoding, on Meta's libzstd                    | works   |
+| Package          | Depends on                                                                                        | Spec                                         | What it does                                             | Status  |
+| ---------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------- | ------- |
+| MIMESniffing     | Infra                                                                                             | WHATWG MIME Sniffing: living, settled        | MIME types and the MIME Sniffing standard                | works   |
+| Cookies          | Infra, ScriptEngineInterface, WebURL                                                              | RFC 6265bis: finite                          | The cookie draft, with SQLite storage                    | works   |
+| WebSecurity      | Infra, JSNumerics, WebURL                                                                         | CSP grows; mixed content and HSTS are finite | CSP, mixed content, HSTS, permissions, structured fields | works   |
+| Fetch            | Cookies, HPACK, Infra, MIMESniffing, QPACK, ScriptEngineInterface, WebSecurity, WebURL, Zstandard | WHATWG Fetch: never ending; HTTP/1.1: finite | Requests, responses, redirects, its own HTTP/1.1         | partial |
+| HTTPCache        | Fetch, FormEncoding, WebSecurity, WebURL                                                          | RFC 9111: finite                             | A private HTTP cache for Fetch, memory or disk           | works   |
+| ProxyCredentials | Fetch                                                                                             | ours                                         | Proxy passwords: the Keychain, then a sign-in            | partial |
+| 🍁 HPACK         |                                                                                                   | RFC 7541: finite                             | HTTP/2 header compression                                | works   |
+| QPACK            | HPACK                                                                                             | RFC 9204: finite                             | HTTP/3 field compression                                 | works   |
+| 🍁 Zstandard     |                                                                                                   | RFC 8878: finite                             | Zstandard decoding, on Meta's libzstd                    | works   |
 
 ### Tooling
 

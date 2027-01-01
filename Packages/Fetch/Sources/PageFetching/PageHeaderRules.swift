@@ -2,9 +2,7 @@ import Fetch
 import ScriptEngineInterface
 
 /// Fetch's header rules as a page's `Headers` class asks for them: `Header` and `HeaderList`,
-/// behind `ScriptEngineInterface`'s seam. The engine (SwiftEngine) gives its pages the same;
-/// here it lets web-platform-tests that use the fetch() classes run through `WPTTestharness`
-/// without Fetch depending on an engine.
+/// behind `ScriptEngineInterface`'s seam.
 public struct PageHeaderRules: FetchHeaderRules {
   public init() {}
 
@@ -26,13 +24,8 @@ public struct PageHeaderRules: FetchHeaderRules {
     Header(name: header.name, value: header.value).isNoCORSSafelistedRequestHeader
   }
 
-  /// "No-CORS-safelisted request-header name": the names `isNoCORSSafelistedRequestHeader`
-  /// allows.
-  ///
-  /// https://fetch.spec.whatwg.org/#no-cors-safelisted-request-header-name
   public func isNoCORSSafelistedRequestHeaderName(_ name: String) -> Bool {
-    let names = ["accept", "accept-language", "content-language", "content-type"]
-    return names.contains(name.lowercased())
+    Header.isNoCORSSafelistedRequestName(name)
   }
 
   public func isPrivilegedNoCORSRequestHeaderName(_ name: String) -> Bool {

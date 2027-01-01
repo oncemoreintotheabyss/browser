@@ -47,4 +47,25 @@ import Testing
 
     #expect(fetcher.requests.map(\.blobURLEntry) == [blob, nil])
   }
+
+  @Test func aSubmissionsRequestPostsItsBody() {
+    let fetcher = FixtureFileFetcher(root: Self.fixtures)
+    let page = TestharnessPage(path: "frame-referrer.any.js", root: Self.fixtures)
+    let frames = PageFrames(
+      page: page, timers: VirtualTimers(), fetches: PageFetches(fetcher: fetcher))
+    let submission = POSTResource(body: Array("a=b".utf8), contentType: "text/plain")
+
+    for post in [submission, nil] {
+      frames.loadFrame(
+        .url("https://example.org/plain.html"),
+        navigation: FrameNavigation(makeWindow: { nil }, finish: {}, post: post))
+    }
+
+    #expect(fetcher.requests.map(\.method) == ["POST", "GET"])
+    #expect(fetcher.requests.map(\.body) == [submission.body, nil])
+    #expect(
+      fetcher.requests.map(\.headers) == [
+        [HeaderEntry(name: "Content-Type", value: "text/plain")], [],
+      ])
+  }
 }

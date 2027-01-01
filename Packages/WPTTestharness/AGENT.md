@@ -34,6 +34,7 @@ Each document's host has the referrer policy of its policy container (#2411): a 
 A frame's document's `referrer` is the one its navigation's request went out with, as the fetcher answers it (#2414); a srcdoc document's is empty.
 That request has the navigation's referrer policy, which a hyperlink sets (#3372).
 It also has the blob that the navigation's `blob:` URL named, as an inserted script's request has its `src`'s (#2685); the run's fetcher reads it, so a run without one loads nothing from a `blob:` URL.
+A navigation that carries a form's `POSTResource` (#3976) is fetched with `POST`, that body, and its `Content-Type`; a run without a fetcher reads the file, whatever is posted.
 The `script` elements a script inserts and the iframes' navigations name their document as their request's client.
 
 A `script` element a script inserts (`PageScriptElements`, #2369) is prepared by `PageScripts`' `InsertedScript`: an inline one runs at once; an external one is fetched through the run's fetcher with destination "script" and its `crossorigin`, `integrity`, and `referrerpolicy` (`ScriptRequest`), or read from the checkout as an iframe's `src` is, then runs and fires `load` as a task; a network error, a status that is not ok, or an empty or unparsable `src` fires `error`.

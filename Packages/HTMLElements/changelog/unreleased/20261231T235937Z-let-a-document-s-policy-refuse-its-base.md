@@ -1,0 +1,1 @@
+- Let a document's policy refuse its `base` element's URL, and ignored `data:` and `javascript:` ones.

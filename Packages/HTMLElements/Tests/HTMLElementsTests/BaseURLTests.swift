@@ -47,6 +47,30 @@ import Testing
     #expect(tree.baseURL(of: document).serialized == "https://example.com/dir/page.html")
   }
 
+  @Test(arguments: ["data:/,", "DATA:text/html,x", "javascript:/"])
+  mutating func aDataOrJavaScriptBaseFallsBack(href: String) throws {
+    _ = try appendBase(href: href)
+    #expect(tree.baseURL(of: document).serialized == "https://example.com/dir/page.html")
+  }
+
+  @Test mutating func aBaseTheDocumentsPolicyBlocksFallsBack() throws {
+    _ = try appendBase(href: "/blocked/")
+    var asked: [String] = []
+    let url = tree.baseURL(of: document) { base in
+      asked.append(base.serialized)
+      return false
+    }
+    #expect(url.serialized == "https://example.com/dir/page.html")
+    #expect(asked == ["https://example.com/blocked/"])
+  }
+
+  @Test mutating func onlyTheFirstBaseWithAnHrefIsAskedAbout() throws {
+    _ = try appendBase(href: "/blocked/")
+    _ = try appendBase(href: "/allowed/")
+    let url = tree.baseURL(of: document) { $0.serialized.hasSuffix("/allowed/") }
+    #expect(url.serialized == "https://example.com/dir/page.html")
+  }
+
   @Test mutating func aBaseInAnotherNamespaceDoesNotCount() throws {
     let base = tree.createElement(localName: "base", namespace: .svgNamespace, in: document)
     tree.setAttribute(Attribute(localName: "href", value: "https://example.org/"), on: base)

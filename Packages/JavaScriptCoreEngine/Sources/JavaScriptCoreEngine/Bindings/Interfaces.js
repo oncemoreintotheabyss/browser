@@ -16,6 +16,14 @@
     return agent[name];
   };
 
+  // The Set named `name` that every realm of the engine shares. It lasts as long as the
+  // engine, which outlives its pages, so it holds a page's objects only by WeakRef.
+  bindings.sharedSet = function (name) {
+    const agent = bindings.agent ?? (bindings.agent = {});
+    if (!Object.prototype.hasOwnProperty.call(agent, name)) agent[name] = new Set();
+    return agent[name];
+  };
+
   // Whether `object` is an ArrayBuffer of any realm: its byteLength getter accepts only
   // those. SharedArrayBuffers fail too.
   const arrayBufferByteLength =

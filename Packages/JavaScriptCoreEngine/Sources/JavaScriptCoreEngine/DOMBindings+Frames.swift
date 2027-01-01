@@ -199,9 +199,13 @@ extension DOMBindings {
     shared.invokeMethod("stopFetches", withArguments: [])
   }
 
-  /// Detaches the window: it has no parent or top, and its iframes' windows are detached too.
+  /// Detaches the window: it has no parent or top, its `blob:` URLs are revoked, and its
+  /// iframes' windows are detached too.
   func detach() {
     shared.setValue(true, forProperty: "detached")
+    if shared.hasProperty("revokeOwnBlobURLs") {
+      shared.invokeMethod("revokeOwnBlobURLs", withArguments: [])
+    }
     childWindows.detachAll()
     if childWindows.indexedCount != 0 {
       childWindows.indexedCount = 0

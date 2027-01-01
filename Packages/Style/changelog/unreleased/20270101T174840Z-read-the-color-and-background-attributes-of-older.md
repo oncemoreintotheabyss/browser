@@ -1,0 +1,1 @@
+- Read the color and background attributes of older pages: `bgcolor`, `background`, `text`, `bordercolor`, and a `font`'s `color`.

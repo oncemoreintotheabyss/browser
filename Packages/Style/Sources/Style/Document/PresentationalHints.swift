@@ -6,18 +6,22 @@ import StyleOutput
 /// that need parsing and so cannot be user-agent rules: `li value` as
 /// `counter-set: list-item value`, and `ol start` and `reversed` as a
 /// `counter-reset` of `list-item`. Also `font size` (``LegacyFontSize``),
-/// the image dimensions (``ImageDimensions``), and the tables' attributes
-/// (``TableHints``).
+/// the image dimensions (``ImageDimensions``), the tables' attributes
+/// (``TableHints``), and the colors and background images (``ColorHints``).
 enum PresentationalHints {
   static func declarations(of element: NodeID, in dom: DOMTree) -> [CascadeDeclaration] {
     guard dom.namespaceURI(of: element) == .htmlNamespace else { return [] }
     switch dom.localName(of: element) {
     case "font":
       return LegacyFontSize.declarations(of: element, in: dom)
+        + ColorHints.declarations(of: element, in: dom)
+    case "body":
+      return ColorHints.declarations(of: element, in: dom)
     case "img", "object":
       return ImageDimensions.declarations(of: element, in: dom)
     case "col", "table", "tbody", "td", "tfoot", "th", "thead", "tr":
       return TableHints.declarations(of: element, in: dom)
+        + ColorHints.declarations(of: element, in: dom)
     case "li":
       guard let value = value(of: element, in: dom) else { return [] }
       return [declaration(.counterSet, CounterChange(name: "list-item", value: value))]

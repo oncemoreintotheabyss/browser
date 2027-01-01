@@ -1,0 +1,1 @@
+- Added `PageEncodings`, in the `DocumentEncodings` product: what a page's `TextDecoder` and `TextEncoder` go through.

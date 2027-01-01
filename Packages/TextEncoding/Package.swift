@@ -12,10 +12,18 @@ let package = Package(
     .library(
       name: "TextEncoding",
       targets: ["TextEncoding"]
-    )
+    ),
+    // What a page's TextDecoder and TextEncoder go through, for whoever connects a script
+    // engine to a page.
+    .library(
+      name: "DocumentEncodings",
+      targets: ["DocumentEncodings"]
+    ),
   ],
   dependencies: [
     .package(path: "../Infra"),
+    // DocumentEncodings and the tests: the seam a page goes through.
+    .package(path: "../ScriptEngineInterface"),
     // Tests only: the conformance ratchet, and the subtests of the files not run yet.
     .package(path: "../ConformanceRunner"),
     .package(path: "../WPTSubtests"),
@@ -24,7 +32,6 @@ let package = Package(
     .package(path: "../DocumentParser"),
     .package(path: "../DOM"),
     .package(path: "../JavaScriptCoreEngine"),
-    .package(path: "../ScriptEngineInterface"),
     .package(path: "../WPTTestharness"),
   ],
   targets: [
@@ -35,10 +42,17 @@ let package = Package(
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
+    .target(
+      name: "DocumentEncodings",
+      dependencies: ["TextEncoding", "ScriptEngineInterface"],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
     .testTarget(
       name: "TextEncodingTests",
       dependencies: [
-        "ConformanceRunner", "DocumentParser", "DOM", "JavaScriptCoreEngine",
+        "ConformanceRunner", "DocumentEncodings", "DocumentParser", "DOM", "JavaScriptCoreEngine",
         "ScriptEngineInterface", "TextEncoding", "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [

@@ -29,7 +29,7 @@ The tokenizer failures look like mistakes in the upstream data. Input with lone 
 
 ## What does not work yet
 
-- In the Swift engine, a page's scripts run while it is parsed, at `DOMContentLoaded` and `load`, and on its timers. There are no mouse or keyboard events (#2696, #2697), so code that waits for one never runs: menus do not open. There is no `fetch()` (#4099), scripts inserted by scripts do not run (#4042), and `document.title` cannot be set (#4041). A script that never ends freezes the app (#4019).
+- In the Swift engine, a page's scripts run while it is parsed, at `DOMContentLoaded` and `load`, and on its timers. There are no mouse or keyboard events (#2696, #2697), so code that waits for one never runs: menus do not open. Scripts inserted by scripts do not run (#4042), and `document.title` cannot be set (#4041). A script that never ends freezes the app (#4019).
 - No module scripts (#473) or `document.write` (#424), which the scripted parsing tests need.
 - Input is parsed whole, not as it arrives from the network.
 - No XML documents. Plain-text documents (a `pre` holding the text) load when a caller asks for them, as the Swift engine's tabs do; a style sheet in their `head` wraps long lines, and `HeadlessShell` still refuses them.

@@ -1,0 +1,1 @@
+- Gave a page's scripts fetch() and XMLHttpRequest, through the engine's own Fetcher, and the load and error events of the images and stylesheets they ask for.

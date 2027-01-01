@@ -1,6 +1,7 @@
 import Cookies
 import DocumentLoader
 import EngineInterface
+import Fetch
 import MIMESniffing
 import WebURL
 
@@ -17,13 +18,17 @@ struct DocumentFetcher: Sendable {
   /// What fetches the documents' subresources: Fetch's own fetcher (with
   /// its cookie store) when the transport is Fetch's, else the transport.
   var subresourceFetcher: any SubresourceFetching {
-    (transport as? FetchTransport)?.fetcher ?? TransportSubresourceFetcher(transport: transport)
+    requestFetcher ?? TransportSubresourceFetcher(transport: transport)
   }
+
+  /// Fetch's own fetcher, when the transport is Fetch's: what the documents' scripts fetch
+  /// through.
+  var requestFetcher: Fetcher? { (transport as? FetchTransport)?.fetcher }
 
   /// The engine's cookie store, when `document.cookie` can use it: one that answers at once,
   /// as the attribute must.
   var documentCookieStore: (any SynchronousCookieStore)? {
-    (transport as? FetchTransport)?.fetcher.cookieStore as? any SynchronousCookieStore
+    requestFetcher?.cookieStore as? any SynchronousCookieStore
   }
 
   @concurrent

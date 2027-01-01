@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fetches fixture</title>
+<script>
+const root = document.documentElement;
+function note(name, value) { root.setAttribute("data-" + name, value); }
+
+const synchronous = new XMLHttpRequest();
+synchronous.open("GET", "fetched.txt", false);
+synchronous.send();
+note("synchronous", synchronous.responseText.trim());
+
+fetch("fetched.txt")
+  .then((response) => response.text())
+  .then((text) => { document.getElementById("text").textContent = text; });
+
+const request = new XMLHttpRequest();
+request.onload = () => note("request", request.status + " " + request.responseText.trim());
+request.open("GET", "fetched.txt");
+request.send();
+
+const image = new Image();
+image.onload = () => note("image", "loaded");
+image.src = "icon-32.png";
+const missing = new Image();
+missing.onerror = () => note("missing", "failed");
+missing.src = "no-such-image.png";
+
+fetch("https://other.test/fetched.txt").catch((error) => note("other", error.name));
+fetch("file:///etc/hosts", { mode: "no-cors" }).catch((error) => note("file", error.name));
+</script>
+</head>
+<body><p id="text">Waiting</p></body>
+</html>

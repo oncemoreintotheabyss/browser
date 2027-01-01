@@ -21,7 +21,7 @@ Exposed:
   `textShaper` defaults to `SystemGlyphRunShaper()`, `canvasColor` to white, `scale` (device pixels per CSS pixel) to 1, `selection` to none.
   `Sendable`.
 - `TextSelectionHighlight`: selected text to highlight, `ranges` (for each styled text node, a range of UTF-16 offsets into its text) and `color`.
-- `GlyphRunShaping`: the protocol for turning a text fragment's text into glyph runs, `glyphRuns(of:style:origin:color:)`.
+- `GlyphRunShaping`: the protocol for turning a text fragment's text into glyph runs, `glyphRuns(of:style:color:at:)`, the last a `TextPlacement`.
 - `SystemGlyphRunShaper`: the conformer that uses the system's fonts through Typesetting.
 
 What Raster can rely on:
@@ -51,9 +51,10 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
   `none` and `hidden` are a width of 0.
   A border none of whose sides draws is left out.
 - Text: each text fragment shaped again in its parent element's font and drawn in its `-webkit-text-fill-color` (Compat; `currentcolor` is its `color`, so a transparent fill shows a `background-clip: text` background through the glyphs), with its origin at the fragment's left edge and `baseline` below its top.
+  Where `letter-spacing` or `word-spacing` applies, each glyph goes to its character's place in `TextFragment.caretPositions` (`ShapedRun+Carets`), so Layout alone says how text is spaced.
   Fragments of only spaces and tabs are skipped.
   Runs from fallback fonts follow each other by their advances.
-  A fragment with an odd bidi level (`isRightToLeft`) is shaped right to left, so its logical-order text comes out in visual order with Arabic joined and mirrored characters mirrored (`GlyphRunShaping.glyphRuns(of:style:origin:color:direction:)`, whose default for shapers without a direction is left to right).
+  A fragment with an odd bidi level (`isRightToLeft`) is shaped right to left, so its logical-order text comes out in visual order with Arabic joined and mirrored characters mirrored (`TextPlacement.direction`).
 - Text decorations (CSS Text Decoration 3 and 4): each text fragment takes the decorations of its element and of the ancestors they propagate from, stopping after an atomic inline, a float, or an absolutely positioned box (`TextDecorationPainter`).
   Each decorating box draws in its own `text-decoration-color` (`currentcolor` its own `color`), style, and thickness (`auto` and `from-font` the font's underline thickness, at least one device pixel), from its own font's metrics (`GlyphRunShaping.fontMetrics(of:)`): underlines at the font's underline position moved by `text-underline-offset`, overlines at the ascent, line-throughs at half the x-height, across the whole fragment, spaces included.
   Underlines and overlines are painted before the text, line-throughs after, outer boxes' first.

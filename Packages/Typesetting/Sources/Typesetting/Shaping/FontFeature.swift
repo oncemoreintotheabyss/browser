@@ -17,7 +17,7 @@ public struct FontFeature: Sendable, Hashable {
   /// The optional ligatures off, which CSS Text 3 §7.2 asks for when
   /// letter spacing is not zero: common, contextual, discretionary, and
   /// historical ligatures.
-  static let optionalLigaturesOff = ["liga", "clig", "dlig", "hlig"].map {
+  public static let optionalLigaturesOff = ["liga", "clig", "dlig", "hlig"].map {
     FontFeature(tag: $0, value: 0)
   }
 }

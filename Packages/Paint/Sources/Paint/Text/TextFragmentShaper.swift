@@ -12,6 +12,9 @@ import StyleOutput
 /// Layout measured them). Text that is only spaces and tabs draws no ink and
 /// has no runs: Layout gives a preserved tab a fragment of its own whose
 /// `text` is a tab, and says it draws nothing.
+///
+/// Where `letter-spacing` or `word-spacing` applies, each glyph goes where
+/// Layout put its character.
 struct TextFragmentShaper {
   let styledTree: StyledTree
   let textShaper: any GlyphRunShaping
@@ -30,14 +33,18 @@ struct TextFragmentShaper {
   func glyphRuns(of text: TextFragment, parentOrigin: Point) -> [GlyphRun] {
     guard text.text.contains(where: { $0 != " " && $0 != "\t" }) else { return [] }
     let style = styledTree.style(of: text.node)
+    let isSpaced = style.letterSpacing != 0 || style.wordSpacing != 0
     // A right-to-left fragment's text is in logical order (Layout's
     // contract): shaping it right to left puts its glyphs in visual order.
     return textShaper.glyphRuns(
       of: text.text,
       style: style,
-      origin: origin(of: text, parentOrigin: parentOrigin),
       color: Color(style.webkitTextFillColor.resolved(currentColor: style.color)),
-      direction: text.isRightToLeft ? .rightToLeft : .leftToRight
+      at: TextPlacement(
+        origin: origin(of: text, parentOrigin: parentOrigin),
+        direction: text.isRightToLeft ? .rightToLeft : .leftToRight,
+        caretPositions: isSpaced ? text.caretPositions : nil
+      )
     ).filter { !$0.glyphs.isEmpty }
   }
 }

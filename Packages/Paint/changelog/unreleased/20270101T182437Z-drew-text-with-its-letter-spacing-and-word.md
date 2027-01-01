@@ -1,0 +1,1 @@
+- Drew text with its `letter-spacing` and `word-spacing`, which Layout measured and Paint left out.

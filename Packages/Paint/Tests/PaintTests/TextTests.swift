@@ -3,6 +3,7 @@ import Layout
 import Paint
 import StyleOutput
 import Testing
+import Typesetting
 
 /// Text fragments, and the inline boxes around them.
 @Suite struct TextTests {
@@ -142,6 +143,53 @@ import Testing
     #expect(page.paint(root) == [whiteCanvas])
   }
 
+  @Test func spacedTextIsDrawnWhereLayoutPutEachCharacter() {
+    var page = TestPage()
+    let paragraph = page.element(
+      style {
+        $0.color = AbsoluteColor(blue)
+        $0.letterSpacing = 4
+      })
+    let fragment = TextFragment(
+      node: page.text("Hey", in: paragraph),
+      rectangle: Rectangle(left: 0, top: 2, width: 56, height: 16),
+      baseline: 12.8,
+      text: "Hey",
+      caretPositions: [0, 20, 40, 56]
+    )
+    let root = block(
+      page.root, 0, 0, 100, 40,
+      children: [.box(block(paragraph, 0, 0, 100, 20, children: [line(0, [.text(fragment)])]))])
+    let run = page.paint(root).compactMap { command -> GlyphRun? in
+      if case .drawGlyphRun(let run) = command { run } else { nil }
+    }.first
+    #expect(run?.glyphs.map(\.position.x) == [0, 20, 40])
+  }
+
+  @Test(arguments: [TextDirection.leftToRight, .rightToLeft])
+  func systemShaperPutsGlyphsAtTheCaretPositions(direction: TextDirection) throws {
+    let spaced = style {
+      $0.fontFamily = [.named("Helvetica")]
+      $0.fontSize = 20
+      $0.letterSpacing = 30
+    }
+    // In right-to-left text the caret before a character is at its right.
+    let isRightToLeft = direction == .rightToLeft
+    let runs = SystemGlyphRunShaper().glyphRuns(
+      of: isRightToLeft ? "\u{5D0}\u{5D1}" : "fi", style: spaced, color: red,
+      at: TextPlacement(
+        origin: Point(x: 3, y: 30), direction: direction,
+        caretPositions: isRightToLeft ? [100, 50, 0] : [0, 50, 100]))
+    let places = runs.flatMap { run in run.glyphs.map { run.origin.x + $0.position.x - 3 } }
+    #expect(places.count == 2)
+    let (first, second) = (try #require(places.first), try #require(places.last))
+    if isRightToLeft {
+      #expect((30..<50).contains(first) && (80..<100).contains(second))
+    } else {
+      #expect(first == 0 && abs(second - 50) < 0.001)
+    }
+  }
+
   @Test func systemShaperPlacesRunsFromTheOrigin() throws {
     let helvetica = style {
       $0.fontFamily = [.named("Helvetica")]
@@ -150,8 +198,8 @@ import Testing
     let runs = SystemGlyphRunShaper().glyphRuns(
       of: "Hello",
       style: helvetica,
-      origin: Point(x: 3, y: 30),
-      color: red
+      color: red,
+      at: TextPlacement(origin: Point(x: 3, y: 30))
     )
     let first = try #require(runs.first)
     #expect(first.origin == Point(x: 3, y: 30))

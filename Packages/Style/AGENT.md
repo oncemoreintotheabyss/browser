@@ -36,7 +36,7 @@ Exposed:
   When `MediaEnvironment.scripting` is `enabled` or `initialOnly`, styling makes every HTML `canvas` replaced by itself: nothing to draw, and its `width` and `height` attributes (300 by 150 by default) as its natural size; with `none` a `canvas` shows its fallback content.
   It also gives every HTML `td`, `th`, `col`, and `colgroup` its `TableSpan`, from `colspan`, `rowspan`, and `span`.
   Every text-entry `input` (text, search, tel, url, email, password, or an unknown type) and every `textarea` is replaced too, with nothing to draw and a natural size in its own font: `size` (20) characters by one line, or `cols` (20) by `rows` (2).
-- `Stylesheet.userAgentHTML`, `DocumentStylesheets.authorStylesheets(in:document:)`.
+- `Stylesheet.userAgentHTML`, `DocumentStylesheets.authorStylesheets(in:document:loaded:)`, which needs no waiting: `loaded` is the `LoadedStylesheets` that `DocumentStylesheets.load(in:document:loader:)` gave before, and without it linked stylesheets and `@import`s are left out.
 - `DOMSelectorTree`: `SelectorTree` for `DOMTree`, public and inlinable, with host `states`.
 - `InteractionState` (hovered, active, and focused elements, `isFocusVisible`, and the target) and its `elementStates(in:)`, the `states` to style with.
   `RuleSet.usesState(_:)`: whether any rule depends on a state, so an embedder can skip restyling when none does.
@@ -56,7 +56,7 @@ Exposed:
 
 A library of its own, so that the `Style` library does not depend on ScriptEngineInterface: `PageStyleDeclarations()`, ScriptEngineInterface's `StyleDeclarationParsing` (`element.style` and `CSS.supports()`) answered by `DeclarationParser`, for any package's page tests and the app's page.
 `PageSelectors()` is its `SelectorParsing` (`querySelector()`, `matches()`, `closest()`), over Selectors and `DOMSelectorTree`.
-`PageComputedStyle(environment:policy:textMeasurer:)` is its `ComputedStyleReading` (`getComputedStyle()`): it keeps the last document it styled until the tree, `environment`, or `policy` changes.
+`PageComputedStyle(environment:policy:textMeasurer:)` is its `ComputedStyleReading` (`getComputedStyle()`): it keeps the last document it styled until the tree, `environment`, `policy`, or `stylesheets` (those loaded for the page) changes.
 
 ### `print-styles`
 

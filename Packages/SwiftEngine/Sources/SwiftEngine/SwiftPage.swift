@@ -144,7 +144,7 @@ final class SwiftPage: Page {
       timeLimit: stylesheetTimeLimit)
     scripting = PageScripting(
       engine: JavaScriptCoreEngine(), fetcher: ScriptFetcher(fetcher: fetcher.subresourceFetcher),
-      textMeasurer: textMeasurer)
+      textMeasurer: textMeasurer, cookieStore: fetcher.documentCookieStore)
   }
 
   isolated deinit {

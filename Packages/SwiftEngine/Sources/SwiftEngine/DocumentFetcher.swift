@@ -1,3 +1,4 @@
+import Cookies
 import DocumentLoader
 import EngineInterface
 import MIMESniffing
@@ -17,6 +18,12 @@ struct DocumentFetcher: Sendable {
   /// its cookie store) when the transport is Fetch's, else the transport.
   var subresourceFetcher: any SubresourceFetching {
     (transport as? FetchTransport)?.fetcher ?? TransportSubresourceFetcher(transport: transport)
+  }
+
+  /// The engine's cookie store, when `document.cookie` can use it: one that answers at once,
+  /// as the attribute must.
+  var documentCookieStore: (any SynchronousCookieStore)? {
+    (transport as? FetchTransport)?.fetcher.cookieStore as? any SynchronousCookieStore
   }
 
   @concurrent

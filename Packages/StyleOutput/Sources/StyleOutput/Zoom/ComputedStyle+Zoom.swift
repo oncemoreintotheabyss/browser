@@ -15,6 +15,7 @@ extension ComputedStyle {
     scale(\.borderBottomWidth, by: factor)
     scale(\.borderLeftWidth, by: factor)
     scale(\.borderRightWidth, by: factor)
+    scale(\.borderSpacing, by: factor)
     scale(\.borderTopWidth, by: factor)
     scale(\.bottom, by: factor)
     scale(\.columnGap, by: factor)

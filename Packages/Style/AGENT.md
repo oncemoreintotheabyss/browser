@@ -34,6 +34,7 @@ Exposed:
   `imageElements(in:)` lists the HTML `img` elements, and `markImages(in:content:)` makes them replaced elements showing what the caller loaded (`StyleOutput.ReplacedContent`); an `img`'s `width` and `height` attributes are already in its style as presentational hints.
   `objectElements(in:)` lists the HTML `object` elements with a `data` attribute that is not empty, and `markObjects(in:content:)` makes replaced the ones the caller gives content for (those whose `data` is an image), leaving the rest showing their fallback content; their `width` and `height` are presentational hints too.
   When `MediaEnvironment.scripting` is `enabled` or `initialOnly`, styling makes every HTML `canvas` replaced by itself: nothing to draw, and its `width` and `height` attributes (300 by 150 by default) as its natural size; with `none` a `canvas` shows its fallback content.
+  It also gives every HTML `td`, `th`, `col`, and `colgroup` its `TableSpan`, from `colspan`, `rowspan`, and `span`.
   Every text-entry `input` (text, search, tel, url, email, password, or an unknown type) and every `textarea` is replaced too, with nothing to draw and a natural size in its own font: `size` (20) characters by one line, or `cols` (20) by `rows` (2).
 - `Stylesheet.userAgentHTML`, `DocumentStylesheets.authorStylesheets(in:document:)`.
 - `DOMSelectorTree`: `SelectorTree` for `DOMTree`, public and inlinable, with host `states`.

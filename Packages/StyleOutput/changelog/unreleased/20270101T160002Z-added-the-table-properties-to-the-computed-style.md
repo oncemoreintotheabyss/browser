@@ -1,0 +1,1 @@
+- Added the table properties to the computed style, and how many columns and rows a cell or column spans to the tree.

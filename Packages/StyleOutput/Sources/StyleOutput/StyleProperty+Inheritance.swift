@@ -6,10 +6,14 @@ extension StyleProperty {
   /// Every case is listed, so adding a property means deciding this.
   public var isInherited: Bool {
     switch self {
-    case .color,
+    case .borderCollapse,
+      .borderSpacing,
+      .captionSide,
+      .color,
       .colorInterpolationFilters,
       .direction,
       .dominantBaseline,
+      .emptyCells,
       .fontFamily,
       .fontFeatureSettings,
       .fontSize,
@@ -102,6 +106,7 @@ extension StyleProperty {
       .scrollPaddingBottom, .scrollPaddingLeft, .scrollPaddingRight, .scrollPaddingTop,
       .scrollSnapAlign, .scrollSnapStop, .scrollSnapType,
       .scrollbarWidth,
+      .tableLayout,
       .textDecorationColor, .textDecorationLine, .textDecorationStyle,
       .textDecorationThickness,
       .textUnderlineOffset,

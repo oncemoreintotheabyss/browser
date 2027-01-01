@@ -28,12 +28,14 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case borderBottomRightRadius = "border-bottom-right-radius"
   case borderBottomStyle = "border-bottom-style"
   case borderBottomWidth = "border-bottom-width"
+  case borderCollapse = "border-collapse"
   case borderLeftColor = "border-left-color"
   case borderLeftStyle = "border-left-style"
   case borderLeftWidth = "border-left-width"
   case borderRightColor = "border-right-color"
   case borderRightStyle = "border-right-style"
   case borderRightWidth = "border-right-width"
+  case borderSpacing = "border-spacing"
   case borderTopColor = "border-top-color"
   case borderTopLeftRadius = "border-top-left-radius"
   case borderTopRightRadius = "border-top-right-radius"
@@ -42,6 +44,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case bottom
   case boxShadow = "box-shadow"
   case boxSizing = "box-sizing"
+  case captionSide = "caption-side"
   case clear
   case color
   case colorInterpolationFilters = "color-interpolation-filters"
@@ -55,6 +58,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case direction
   case display
   case dominantBaseline = "dominant-baseline"
+  case emptyCells = "empty-cells"
   case flexBasis = "flex-basis"
   case flexDirection = "flex-direction"
   case flexGrow = "flex-grow"
@@ -150,6 +154,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case scrollbarColor = "scrollbar-color"
   case scrollbarWidth = "scrollbar-width"
   case tabSize = "tab-size"
+  case tableLayout = "table-layout"
   case textAlign = "text-align"
   case textCombineUpright = "text-combine-upright"
   case textDecorationColor = "text-decoration-color"

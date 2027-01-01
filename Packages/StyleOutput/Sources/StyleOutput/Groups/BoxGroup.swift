@@ -20,6 +20,7 @@ struct BoxGroup: Hashable, Sendable {
   var overflowY = Overflow.visible
   var position = Position.static
   var scale = Scale.none
+  var tableLayout = TableLayoutMode.auto
   var transform: [TransformFunction] = []
   var whiteSpaceTrim = WhiteSpaceTrim.none
   var zIndex = ZIndex.auto
@@ -47,6 +48,7 @@ struct BoxGroup: Hashable, Sendable {
     overflowY = try container.value(of: .overflowY, default: overflowY)
     position = try container.value(of: .position, default: position)
     scale = try container.value(of: .scale, default: scale)
+    tableLayout = try container.value(of: .tableLayout, default: tableLayout)
     transform = try container.value(of: .transform, default: transform)
     whiteSpaceTrim = try container.value(of: .whiteSpaceTrim, default: whiteSpaceTrim)
     zIndex = try container.value(of: .zIndex, default: zIndex)
@@ -76,6 +78,7 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(overflowY, as: .overflowY, unless: initial.overflowY)
     try container.encode(position, as: .position, unless: initial.position)
     try container.encode(scale, as: .scale, unless: initial.scale)
+    try container.encode(tableLayout, as: .tableLayout, unless: initial.tableLayout)
     try container.encode(transform, as: .transform, unless: initial.transform)
     try container.encode(whiteSpaceTrim, as: .whiteSpaceTrim, unless: initial.whiteSpaceTrim)
     try container.encode(zIndex, as: .zIndex, unless: initial.zIndex)
@@ -203,6 +206,13 @@ extension ComputedStyle {
   public var scale: Scale {
     get { box.value.scale }
     set { box.value.scale = newValue }
+  }
+
+  /// `table-layout`, how a table's columns get their widths. Initial value:
+  /// `auto`.
+  public var tableLayout: TableLayoutMode {
+    get { box.value.tableLayout }
+    set { box.value.tableLayout = newValue }
   }
 
   /// `transform`, its functions in the order written, the first applying

@@ -16,6 +16,7 @@ enum Fixture: String, CaseIterable {
   case mixedInline = "mixed-inline"
   case namedGridLines = "named-grid-lines"
   case nestedBlocks = "nested-blocks"
+  case table
   case zoomedTree = "zoomed-tree"
 
   /// The package's `Tests/Fixtures/` folder, found from this file's path.
@@ -42,6 +43,7 @@ enum InvalidFixture: String, CaseIterable {
   case textWithChildren = "text-with-children"
   case textWithElementName = "text-with-element-name"
   case textWithReplacedContent = "text-with-replaced-content"
+  case textWithSpan = "text-with-span"
   case unknownKeyword = "unknown-keyword"
   case unknownNodeKey = "unknown-node-key"
   case unknownProperty = "unknown-property"

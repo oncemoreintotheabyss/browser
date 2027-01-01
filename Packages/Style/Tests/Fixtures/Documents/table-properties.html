@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<style>
+table { border-collapse: collapse; border-spacing: 1em 3px; caption-side: bottom; empty-cells: hide; table-layout: fixed; }
+#nested { border-collapse: separate; border-spacing: 2px; }
+</style>
+<table><caption>Caption</caption><colgroup span=2><col span=3><col span=0>
+<tr><td>inherits<td colspan=2>two<td colspan=0>one<td colspan=2000>most<td colspan=x>one
+<tr><th rowspan=3 colspan=" 2">both<td rowspan=0>the rest<td rowspan=70000>most<td rowspan=-1>one
+</table>
+<table id=nested><tr><td>one</table>
+<div colspan=2>not a cell</div>

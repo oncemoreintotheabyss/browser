@@ -250,12 +250,14 @@ all: initial
   border-bottom-right-radius: initial
   border-bottom-style: initial
   border-bottom-width: initial
+  border-collapse: initial
   border-left-color: initial
   border-left-style: initial
   border-left-width: initial
   border-right-color: initial
   border-right-style: initial
   border-right-width: initial
+  border-spacing: initial
   border-top-color: initial
   border-top-left-radius: initial
   border-top-right-radius: initial
@@ -264,6 +266,7 @@ all: initial
   bottom: initial
   box-shadow: initial
   box-sizing: initial
+  caption-side: initial
   clear: initial
   color: initial
   color-interpolation-filters: initial
@@ -276,6 +279,7 @@ all: initial
   counter-set: initial
   display: initial
   dominant-baseline: initial
+  empty-cells: initial
   flex-basis: initial
   flex-direction: initial
   flex-grow: initial
@@ -371,6 +375,7 @@ all: initial
   scrollbar-color: initial
   scrollbar-width: initial
   tab-size: initial
+  table-layout: initial
   text-align: initial
   text-combine-upright: initial
   text-decoration-color: initial

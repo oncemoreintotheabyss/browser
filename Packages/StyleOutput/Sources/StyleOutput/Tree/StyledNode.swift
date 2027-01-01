@@ -20,6 +20,7 @@ struct StyledNode: Sendable, Hashable {
   var origin: StyledNodeOrigin
   var elementName: String?
   var replacedContent: ReplacedContent?
+  var tableSpan: TableSpan?
   var parent: StyledNodeID?
   var firstChild: StyledNodeID?
   var lastChild: StyledNodeID?

@@ -76,6 +76,13 @@ public struct StyledTree: Sendable, Hashable {
     nodes[element.index].replacedContent = content
   }
 
+  /// Says how many columns and rows an element takes as a table cell, or how
+  /// many columns it describes as a column. Nil, or nothing said, is one of each.
+  public mutating func setTableSpan(_ span: TableSpan?, of element: StyledNodeID) {
+    precondition(kind(of: element) == .element, "only an element spans columns and rows")
+    nodes[element.index].tableSpan = span == .single ? nil : span
+  }
+
   /// Records what the image a style names as `reference` turned out to be
   /// once loaded: its number for the display list and its natural size.
   /// An image not recorded draws nothing.
@@ -148,6 +155,13 @@ public struct StyledTree: Sendable, Hashable {
   /// replaced and for text.
   public func replacedContent(of node: StyledNodeID) -> ReplacedContent? {
     nodes[node.index].replacedContent
+  }
+
+  /// How many columns and rows the node takes as a table cell, or how many
+  /// columns it describes as a column: one of each unless an attribute says
+  /// otherwise. It means nothing for a node whose `display` is neither.
+  public func tableSpan(of node: StyledNodeID) -> TableSpan {
+    nodes[node.index].tableSpan ?? .single
   }
 
   /// Where the node came from.

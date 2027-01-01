@@ -1,0 +1,215 @@
+html
+  display: block;
+  head
+    display: none;
+    style
+      display: none;
+      "\ntable { border-collapse: collapse; border-spacing: 1em 3px; caption-side: bottom; empty-cells: hide; table-layout: fixed; }\n#nested { border-collapse: separate; border-spacing: 2px; }\n"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    table
+      border-collapse: collapse;
+      border-spacing: 16px 3px;
+      box-sizing: border-box;
+      caption-side: bottom;
+      display: table;
+      empty-cells: hide;
+      table-layout: fixed;
+      caption
+        border-collapse: collapse;
+        border-spacing: 16px 3px;
+        caption-side: bottom;
+        display: table-caption;
+        empty-cells: hide;
+        text-align: center;
+        "Caption"
+      colgroup
+        border-collapse: collapse;
+        border-spacing: 16px 3px;
+        caption-side: bottom;
+        display: table-column-group;
+        empty-cells: hide;
+        col
+          border-collapse: collapse;
+          border-spacing: 16px 3px;
+          caption-side: bottom;
+          display: table-column;
+          empty-cells: hide;
+        col
+          border-collapse: collapse;
+          border-spacing: 16px 3px;
+          caption-side: bottom;
+          display: table-column;
+          empty-cells: hide;
+        "\n"
+      tbody
+        alignment-baseline: middle;
+        border-collapse: collapse;
+        border-spacing: 16px 3px;
+        caption-side: bottom;
+        display: table-row-group;
+        empty-cells: hide;
+        tr
+          alignment-baseline: middle;
+          border-collapse: collapse;
+          border-spacing: 16px 3px;
+          caption-side: bottom;
+          display: table-row;
+          empty-cells: hide;
+          td
+            alignment-baseline: middle;
+            border-collapse: collapse;
+            border-spacing: 16px 3px;
+            caption-side: bottom;
+            display: table-cell;
+            empty-cells: hide;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "inherits"
+          td
+            alignment-baseline: middle;
+            border-collapse: collapse;
+            border-spacing: 16px 3px;
+            caption-side: bottom;
+            display: table-cell;
+            empty-cells: hide;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "two"
+          td
+            alignment-baseline: middle;
+            border-collapse: collapse;
+            border-spacing: 16px 3px;
+            caption-side: bottom;
+            display: table-cell;
+            empty-cells: hide;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "one"
+          td
+            alignment-baseline: middle;
+            border-collapse: collapse;
+            border-spacing: 16px 3px;
+            caption-side: bottom;
+            display: table-cell;
+            empty-cells: hide;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "most"
+          td
+            alignment-baseline: middle;
+            border-collapse: collapse;
+            border-spacing: 16px 3px;
+            caption-side: bottom;
+            display: table-cell;
+            empty-cells: hide;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "one\n"
+        tr
+          alignment-baseline: middle;
+          border-collapse: collapse;
+          border-spacing: 16px 3px;
+          caption-side: bottom;
+          display: table-row;
+          empty-cells: hide;
+          th
+            alignment-baseline: middle;
+            border-collapse: collapse;
+            border-spacing: 16px 3px;
+            caption-side: bottom;
+            display: table-cell;
+            empty-cells: hide;
+            font-weight: 700;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "both"
+          td
+            alignment-baseline: middle;
+            border-collapse: collapse;
+            border-spacing: 16px 3px;
+            caption-side: bottom;
+            display: table-cell;
+            empty-cells: hide;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "the rest"
+          td
+            alignment-baseline: middle;
+            border-collapse: collapse;
+            border-spacing: 16px 3px;
+            caption-side: bottom;
+            display: table-cell;
+            empty-cells: hide;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "most"
+          td
+            alignment-baseline: middle;
+            border-collapse: collapse;
+            border-spacing: 16px 3px;
+            caption-side: bottom;
+            display: table-cell;
+            empty-cells: hide;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "one\n"
+    "\n"
+    table#nested
+      border-spacing: 2px;
+      box-sizing: border-box;
+      caption-side: bottom;
+      display: table;
+      empty-cells: hide;
+      table-layout: fixed;
+      tbody
+        alignment-baseline: middle;
+        border-spacing: 2px;
+        caption-side: bottom;
+        display: table-row-group;
+        empty-cells: hide;
+        tr
+          alignment-baseline: middle;
+          border-spacing: 2px;
+          caption-side: bottom;
+          display: table-row;
+          empty-cells: hide;
+          td
+            alignment-baseline: middle;
+            border-spacing: 2px;
+            caption-side: bottom;
+            display: table-cell;
+            empty-cells: hide;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "one"
+    "\n"
+    div
+      display: block;
+      "not a cell"
+    "\n"

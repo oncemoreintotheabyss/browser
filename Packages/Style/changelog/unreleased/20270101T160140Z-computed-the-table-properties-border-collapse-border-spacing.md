@@ -1,0 +1,1 @@
+- Computed the table properties (`border-collapse`, `border-spacing`, `caption-side`, `empty-cells`, `table-layout`), and read `colspan`, `rowspan`, and `span`.

@@ -1,15 +1,24 @@
+import DOM
 import ScriptEngineInterface
 import Testing
 
 @MainActor
 @Suite struct BlobURLTests {
-  private func run() throws -> (DocumentPage, ManualFetcher) {
+  private func run(_ fixture: String = "blob-urls.js", frames: ManualFrames? = nil) throws
+    -> (DocumentPage, ManualFetcher)
+  {
     let fetcher = ManualFetcher()
     let page = DocumentPage(
       "bindings.html", headerRules: FakeHeaderRules(), urls: PageURLs(), fetcher: fetcher,
-      forms: PageForms(), url: "https://example.org/dir/page.html")
-    try page.run("blob-urls.js")
+      forms: PageForms(), frames: frames, url: "https://example.org/dir/page.html")
+    page.host.tree.dom.setOrigin(
+      .tuple("https://example.org"), of: try #require(page.host.document))
+    try page.run(fixture)
     return (page, fetcher)
+  }
+
+  private func blob(_ text: String) -> ResourceBlob {
+    ResourceBlob(bytes: Array(text.utf8), type: "")
   }
 
   @Test func createObjectURLNamesABlobInThePagesOrigin() throws {
@@ -52,5 +61,25 @@ import Testing
     #expect(scripts.preparations.map(\.blobURLEntry) == [blob, nil])
     #expect(frames.navigations.map(\.destination) == ["iframe", "document", "iframe", "document"])
     #expect(frames.navigations.map(\.blobURLEntry) == [blob, blob, blob, nil])
+  }
+
+  @Test func aURLNamesItsBlobInEveryWindowOfItsOriginUntilItsOwnWindowUnloads() throws {
+    let (page, fetcher) = try run("blob-url-windows.js")
+
+    #expect(page.messages == ["true"])
+    #expect(
+      fetcher.requests.map(\.blobURLEntry) == [blob("parent's"), nil, blob("child's"), nil, nil])
+  }
+
+  @Test func anotherOriginsWindowNeitherReadsNorRevokesAURL() throws {
+    let frames = ManualFrames()
+    let (page, fetcher) = try run("blob-url-other-origin.js", frames: frames)
+    try frames.load(
+      0, page: "bindings.html", url: "https://example.org/dir/child.html",
+      script: "blob-url-other-origin-child.js")
+
+    #expect(page.messages == ["true"])
+    #expect(
+      fetcher.requests.map(\.blobURLEntry) == [nil, blob("parent's"), blob("child's"), nil])
   }
 }

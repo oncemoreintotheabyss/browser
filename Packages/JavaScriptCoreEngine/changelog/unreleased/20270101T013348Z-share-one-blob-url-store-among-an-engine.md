@@ -1,0 +1,1 @@
+- Share one blob URL store among an engine's windows: a `blob:` URL works in every window of its origin, and is revoked when the window that made it goes.

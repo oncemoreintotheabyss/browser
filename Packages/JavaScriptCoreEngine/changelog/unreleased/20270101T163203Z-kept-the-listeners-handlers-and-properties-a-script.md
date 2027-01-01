@@ -1,0 +1,1 @@
+- Kept the listeners, handlers, and properties a script puts on a just opened window or a new iframe's window when a same-origin document replaces its about:blank one (#4002).

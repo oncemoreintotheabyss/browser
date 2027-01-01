@@ -67,6 +67,7 @@ extension DOMBindings {
     "WindowGeometry",
     "DocumentLoadEvents",
     "UnloadDocument",
+    "ReplacedWindow",
     "Performance",
     "Location",
     "WindowOpen",

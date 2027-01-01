@@ -1,3 +1,4 @@
+import DOM
 import DocumentParser
 import ScriptEngineInterface
 
@@ -15,11 +16,12 @@ final class ManualFrames: FrameLoading {
 
   /// Loads the navigation at `index` as a page would: parses the fixture `page` into its
   /// window with the URL `url`, runs the fixture `script` there, then finishes it.
-  /// `prepare` changes the window's host before it has the document. Returns whether the
-  /// navigation still had a window to load.
+  /// The document has `origin`, or an opaque one of its own. `prepare` changes the window's
+  /// host before it has the document. Returns whether the navigation still had a window to
+  /// load.
   @discardableResult
   func load(
-    _ index: Int, page: String, url: String, script: String,
+    _ index: Int, page: String, url: String, script: String, origin: DocumentOrigin? = nil,
     prepare: (DocumentHost) -> Void = { _ in }
   ) throws(ScriptError) -> Bool {
     let navigation = navigations[index]
@@ -31,6 +33,7 @@ final class ManualFrames: FrameLoading {
     var tree = DocumentTree()
     let document = tree.parseDocument(Fixture.page(page))
     tree.dom.setURL(url, of: document)
+    if let origin { tree.dom.setOrigin(origin, of: document) }
     window.host.tree = tree
     window.host.document = document
     try window.realm.runClassicScript(Fixture.script(script, startLine: 1))

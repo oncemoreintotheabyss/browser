@@ -1,0 +1,1 @@
+- Ran the rest of Content Security Policy's `embedded-enforcement/` pages.

@@ -1,0 +1,3 @@
+(harness)
+Iframe csp attribute changed before history navigation of local scheme.
+Iframe csp attribute changed before history navigation of network scheme.

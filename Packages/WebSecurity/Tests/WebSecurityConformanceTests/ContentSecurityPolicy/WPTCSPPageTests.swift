@@ -17,10 +17,10 @@ import WPTTestharness
 /// (`CheckoutFetcher`), so a page that needs a redirect or a handler the server runs fails.
 ///
 /// The directories listed are those whose pages check what a policy does to scripts,
-/// styles, event handlers, nonces, and requests, less the files `PortedFiles` reports. A page's header
-/// policies are those of the headers served with it, a `.sub.headers` file's with wptserve's
-/// substitutions applied (`TestharnessPage.servedHeaders`). A page in another encoding than
-/// UTF-8 is left out.
+/// styles, event handlers, nonces, and requests, less the files `PortedFiles` and
+/// `EmbeddedEnforcementConformanceTests` report. A page's header policies are those of the
+/// headers served with it, a `.sub.headers` file's with wptserve's substitutions applied
+/// (`TestharnessPage.servedHeaders`). A page in another encoding than UTF-8 is left out.
 @Suite struct WPTCSPPageTests {
   static let directories = [
     "content-security-policy/base-uri",
@@ -28,6 +28,7 @@ import WPTTestharness
     "content-security-policy/child-src",
     "content-security-policy/connect-src",
     "content-security-policy/default-src",
+    "content-security-policy/embedded-enforcement",
     "content-security-policy/font-src",
     "content-security-policy/form-action",
     "content-security-policy/frame-ancestors",
@@ -60,15 +61,16 @@ import WPTTestharness
   ]
 
   /// Every test file in the directories that runs here, one argument each.
-  static let files: [String] = directories.flatMap { directory in
-    let files = try? WPTTestDirectory(
-      path: directory, suiteFolder: WPTNotRunYetTests.suiteFolder,
-      fetchedFolders: WPTNotRunYetTests.fetchedFolders
-    ).testFiles()
-    return (files ?? []).map(\.path).filter { path in
-      !PortedFiles.paths.contains(path) && isUTF8(path)
+  static let files: [String] = {
+    let runElsewhere = PortedFiles.paths.union(EmbeddedEnforcementConformanceTests.paths)
+    return directories.flatMap { directory in
+      let files = try? WPTTestDirectory(
+        path: directory, suiteFolder: WPTNotRunYetTests.suiteFolder,
+        fetchedFolders: WPTNotRunYetTests.fetchedFolders
+      ).testFiles()
+      return (files ?? []).map(\.path).filter { !runElsewhere.contains($0) && isUTF8($0) }
     }
-  }
+  }()
 
   /// The files run here, which `WPTNotRunYetTests` leaves out.
   static var paths: Set<String> { Set(files) }

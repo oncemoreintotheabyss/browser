@@ -1,0 +1,4 @@
+<iframe> has a 'csp' attibute which is an empty string if undefined.
+<iframe>'s 'csp content attribute reflects the IDL attribute.
+<iframe>'s IDL attribute reflects the DOM attribute.
+<iframe>'s csp attribute is always a string.

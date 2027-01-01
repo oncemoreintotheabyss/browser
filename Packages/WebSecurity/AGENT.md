@@ -172,7 +172,7 @@ The ported cases are checked and count under the upstream files they came from (
 The bindings enforce this package's Trusted Types checks over the page's Content Security Policies (`PageTrustedTypes`, through ScriptEngineInterface's `TrustedTypesEnforcement`): those of its `<meta>` elements, looked for at each check and kept once their elements are removed, and of the headers served with it, its directory's and its own `.headers` file, a `.sub.headers` file with wptserve's substitutions applied (`PagePolicies`, from WPTTestharness's `servedHeaders`).
 A page's `WebSocket` connections (`PageWebSockets`, through `WebSocketConnecting`, #3280) report the violations `CSPList`'s fetch checks find over the same policies, then fail, since nothing is served: the pages that force a `connect-src` violation with `new WebSocket()` (`trusted-types/support/csp-violations.js`) need only that.
 Nothing is served, so the subtests that need a test server, `.sub` substitutions, reports, workers, or `eval()` checks are expected failures.
-Selectors are Selectors' `SelectorParser` matched over Style's `DOMSelectorTree` (`PageSelectors`), as Fetch's pages have them.
+Selectors are Style's `PageSelectors`, as Fetch's pages have them.
 Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTNotRunYetTests.fetchedFolders`), so a count never depends on folders another package put in the shared suite cache.
 A file whose helper lies outside them counts as a lower bound, as if the helper were missing.
 "wpt sanitizer-api" runs every page of `sanitizer-api/` the same way (`WPTSanitizerPageTests`, #3198), JavaScriptCore's `Sanitizer` class configured by this package's `SanitizerConfig` (`PageSanitizing`, through ScriptEngineInterface's `HTMLSanitizing`).
@@ -183,7 +183,7 @@ Their `fetch()` is answered from the checkout with wptserve's substitutions (WPT
 Each event handler content attribute is checked as its text is set (`PageHandlerChecks`, through ScriptEngineInterface's `EventHandlerAttributeChecking`, #3688).
 Each other request the page's window makes, and each navigation of its iframes, is checked before it is sent (`PageRequestChecks`, through WPTTestharness's `RequestPolicyChecking`, #3883), but its response is not, since `CheckoutFetcher` redirects nothing: the `-redirect-to-blocked` pages fail.
 Each `style` element and attribute is checked as it is set (`PageInlineStyles`, through ScriptEngineInterface's `InlineStyleChecking`, #3970); one the parser set is checked by the policies of the `<meta>` elements before it.
-The style a page's scripts read is Style's over the page's tree, less the inline styles blocked (`PageComputedStyle`, through Style's `InlineStylePolicy`); a linked or imported stylesheet is not applied (#2504), and there is no `document.styleSheets` (#3940).
+The style a page's scripts read is Style's over the page's tree, less the inline styles blocked (Style's `PageComputedStyle`, which `PageInlineStyles` gives an `InlineStylePolicy` after each check); a linked or imported stylesheet is not applied (#2504), and there is no `document.styleSheets` (#3940).
 A script's nonce is the cryptographic nonce WPTTestharness hands each check (#3739), the engine's slot where nonce hiding emptied the attribute.
 A page in another encoding than UTF-8 does not run until WPTTestharness decodes it by its served charset (#3704).
 A violation is fired as an event, with no source file, line, or column, but no report is sent, so the pages that ask the server for one fail.

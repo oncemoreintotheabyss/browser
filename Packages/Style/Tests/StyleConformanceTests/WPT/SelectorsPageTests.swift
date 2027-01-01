@@ -1,6 +1,7 @@
 import ConformanceRunner
 import Foundation
 import JavaScriptCoreEngine
+import PageStyle
 import Testing
 import WPTSubtests
 import WPTTestharness
@@ -39,7 +40,7 @@ struct SelectorsPageTests {
     let page = TestharnessPage(path: path, root: ConformanceRatchet.suite)
     let results = try page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
-      computedStyle: PageComputedStyle())
+      computedStyle: PageComputedStyle(environment: .wptPage))
     let counted = try WPTSubtestCounter().count(
       WPTTestFile(
         path: path, suiteFolder: ConformanceRatchet.suite,

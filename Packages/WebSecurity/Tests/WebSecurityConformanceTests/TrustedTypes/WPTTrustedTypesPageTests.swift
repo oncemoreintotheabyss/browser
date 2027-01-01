@@ -1,5 +1,6 @@
 import ConformanceRunner
 import JavaScriptCoreEngine
+import PageStyle
 import Testing
 import WPTSubtests
 import WPTTestharness

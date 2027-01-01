@@ -1,0 +1,1 @@
+- Added `DOMTree.identity`, which tells two trees with equal mutation counts and node IDs apart.

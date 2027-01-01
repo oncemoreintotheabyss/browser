@@ -101,7 +101,7 @@ import WPTTestharness
     let inlineStyles = PageInlineStyles(servedHeaders: headers)
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
-      computedStyle: PageComputedStyle(inlineStyles: inlineStyles),
+      computedStyle: inlineStyles.computedStyle,
       headerRules: PermissiveHeaderRules(),
       urls: PageURLs(), forms: PageForms(), encodings: PageEncodings(),
       styleDeclarations: PageStyleDeclarations(),

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>A page whose scripts read computed style</title>
+<style>
+p { --note: kept; margin: 1px 2px; width: 50vw }
+p::before { color: rgb(1, 2, 3); content: "Before" }
+@media (min-width: 1000px) { p { margin-top: 5px } }
+</style>
+</head>
+<body>
+<p id="first">Text</p>
+<div><p id="second">Text</p></div>
+</body>
+</html>

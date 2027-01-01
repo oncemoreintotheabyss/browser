@@ -28,13 +28,13 @@ private struct CheckedPage {
   }
 
   func value(_ property: String) -> String {
-    PageComputedStyle(inlineStyles: inlineStyles)
+    inlineStyles.computedStyle
       .propertyValue(property, of: paragraph, pseudoElement: nil, in: tree)
   }
 }
 
 @MainActor
-@Suite struct PageComputedStyleTests {
+@Suite struct PageInlineStylesTests {
   @Test func anInlineStyleAppliesOnlyWhereThePolicyAllowsIt() throws {
     let page = try CheckedPage()
 

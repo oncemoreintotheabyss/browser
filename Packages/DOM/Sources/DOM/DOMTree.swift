@@ -56,6 +56,9 @@ public struct DOMTree: Sendable {
   /// changes the tree has had, recording on or off: a reader that keeps
   /// something it computed from the tree knows it is stale once this moved.
   public internal(set) var mutationCount: UInt64 = 0
+  /// Which tree this is, for a reader given one tree after another: a count
+  /// only compares with another of the same tree's.
+  public let identity = TreeIdentity()
 
   /// Creates a tree with no nodes.
   public init() {}

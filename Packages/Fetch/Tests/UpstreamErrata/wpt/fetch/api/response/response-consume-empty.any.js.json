@@ -1,0 +1,8 @@
+[
+  {
+    "id": "Consume empty FormData response body as text",
+    "upstreamExpects": "The body of a `FormData` with no entries is empty",
+    "correct": "The body is the multipart encoding of no parts: its closing boundary",
+    "evidence": "The Fetch standard extracts a FormData's body with the multipart/form-data encoding algorithm, whose output ends with the close delimiter (RFC 2046 5.1.1). Every shipping engine writes it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), the body has 44 characters in Chrome 159, Edge 159, and Safari 27.3, and 59 in Firefox 162, and all four fail."
+  }
+]

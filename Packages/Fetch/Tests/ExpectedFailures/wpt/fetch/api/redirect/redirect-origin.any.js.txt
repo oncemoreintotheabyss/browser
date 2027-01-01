@@ -1,2 +1,0 @@
-[POST] Redirect 307 Same origin to same origin
-[POST] Redirect 308 Same origin to same origin

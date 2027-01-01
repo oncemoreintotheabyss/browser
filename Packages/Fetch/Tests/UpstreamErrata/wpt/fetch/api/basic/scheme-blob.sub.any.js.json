@@ -1,0 +1,8 @@
+[
+  {
+    "id": "Fetching URL.createObjectURL(invalid_type_blob) is OK",
+    "upstreamExpects": "The `Content-Type` of a `blob:` response is empty when the blob's type, \"invalid\", is no MIME type",
+    "correct": "The `Content-Type` is the blob's type, \"invalid\"",
+    "evidence": "The Fetch standard's \"blob\" scheme fetch: \"Let type be blob's type\", then sets the header list to the blob's length and \"(`Content-Type`, type)\", with no check of the type; and the File API's Blob constructor keeps any printable ASCII type, lowercased. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, and Safari 27.3 send \"invalid\" and Firefox 162 \"application/x-unknown-content-type\", and all four fail."
+  }
+]

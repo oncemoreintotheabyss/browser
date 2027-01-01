@@ -1,0 +1,16 @@
+[
+  {
+    "id": "Consume response's body: from FormData to blob",
+    "upstreamExpects": "The blob's type is the response's `Content-Type`, lowercased",
+    "correct": "The blob's type is the response's MIME type serialized: `multipart/form-data;boundary=` and the boundary with its case kept",
+    "evidence": "The Fetch standard's blob() returns \"a Blob whose contents are bytes and whose type attribute is the result of get the MIME type\", and serializing a MIME type (MIME Sniffing 4.5) keeps a parameter value's case. Upstream corrected its test after this suite's revision, in web-platform-tests commit 43ad44a7c4 (2026-12-17): drop this entry when the suite moves past it.",
+    "link": "https://github.com/web-platform-tests/wpt/commit/43ad44a7c4"
+  },
+  {
+    "id": "Consume response's body: from URLSearchParams to blob",
+    "upstreamExpects": "`application/x-www-form-urlencoded;charset=utf-8`",
+    "correct": "`application/x-www-form-urlencoded;charset=UTF-8`",
+    "evidence": "The Fetch standard's blob() returns \"a Blob whose contents are bytes and whose type attribute is the result of get the MIME type\", and serializing a MIME type (MIME Sniffing 4.5) keeps a parameter value's case. Upstream corrected its test after this suite's revision, in web-platform-tests commit 43ad44a7c4 (2026-12-17): drop this entry when the suite moves past it.",
+    "link": "https://github.com/web-platform-tests/wpt/commit/43ad44a7c4"
+  }
+]

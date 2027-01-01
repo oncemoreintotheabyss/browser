@@ -1,0 +1,14 @@
+[
+  {
+    "id": "[POST] Redirect 307 Same origin to same origin",
+    "upstreamExpects": "A same-origin POST that a 307 keeps a POST has no `Origin` header",
+    "correct": "It has the page's origin in `Origin`",
+    "evidence": "The Fetch standard's \"append a request `Origin` header\" adds it when the method is neither `GET` nor `HEAD` and the referrer policy does not hide it, and a 307 keeps the method. Every shipping engine sends it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail."
+  },
+  {
+    "id": "[POST] Redirect 308 Same origin to same origin",
+    "upstreamExpects": "A same-origin POST that a 308 keeps a POST has no `Origin` header",
+    "correct": "It has the page's origin in `Origin`",
+    "evidence": "The Fetch standard's \"append a request `Origin` header\" adds it when the method is neither `GET` nor `HEAD` and the referrer policy does not hide it, and a 308 keeps the method. Every shipping engine sends it: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail."
+  }
+]

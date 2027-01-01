@@ -1,0 +1,1 @@
+- List the web-platform-tests `fetch/api` cases that contradict the Fetch standard, and that every browser fails, as upstream errata.

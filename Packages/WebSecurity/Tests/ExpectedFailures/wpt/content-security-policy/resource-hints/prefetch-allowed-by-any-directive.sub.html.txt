@@ -1,0 +1,3 @@
+Prefetch should fail when restricted by default-src and different origin allowed by other directive
+Prefetch should succeed when restricted by default-src but allowed by other directive
+Prefetch should succeed when restricted by default-src but origin allowed by other directive

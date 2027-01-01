@@ -66,6 +66,36 @@ import Testing
       ])
   }
 
+  /// A `prefetch` has no destination, so its initiator says what it is. It fetches again when
+  /// its `href` or `crossorigin` changes, and fires the events a preload does (#4166).
+  @Test func aPrefetchNamesItselfByItsInitiator() throws {
+    let fetcher = ManualFetcher()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), fetcher: fetcher, mimeTypes: PageMIMETypes(),
+      url: "https://example.org/dir/page.html")
+    try page.run("link-prefetch.js")
+
+    let requests = fetcher.requests.map {
+      [
+        $0.url.replacing("https://example.org/dir/", with: ""), $0.initiator, $0.destination,
+        $0.mode, $0.referrerPolicy,
+      ].joined(separator: " ")
+    }
+    #expect(
+      requests == [
+        "next.html prefetch  no-cors no-referrer",
+        "later.html prefetch  no-cors no-referrer",
+        "later.html prefetch  cors no-referrer",
+        "sheet.css  style no-cors ",
+      ])
+    #expect(page.messages == ["true"])
+
+    let missing = ResourceResponse(status: 404, headers: [], urlList: ["https://example.org/a"])
+    fetcher.answer(0, with: missing)
+    fetcher.answer(1, with: nil)
+    #expect(page.messages.dropFirst() == ["prefetch load", "prefetch error"])
+  }
+
   /// A preload that its `load` handler turns into a stylesheet is fetched as one, once.
   @Test func aPreloadThatBecomesAStylesheetIsFetchedAsOne() throws {
     let fetcher = ManualFetcher()

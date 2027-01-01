@@ -64,7 +64,8 @@
       setting === "anonymous" ? "same-origin" : "include",
       referrerPolicy(element),
       element.getAttribute("integrity") ?? "",
-      destination
+      destination,
+      linkType.initiator
     ];
     const current = {};
     byType.set(linkType, current);

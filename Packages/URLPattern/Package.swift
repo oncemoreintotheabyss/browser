@@ -46,7 +46,8 @@ let package = Package(
       name: "URLPatternTests",
       dependencies: [
         "ConformanceRunner", "DocumentParser", "DOM", "FormEncoding", "JavaScriptCoreEngine",
-        "ScriptEngineInterface", "TextEncoding", "URLPattern", "WebURL",
+        .product(name: "PageFetching", package: "Fetch"), "ScriptEngineInterface",
+        "TextEncoding", "URLPattern", "WebURL",
         .product(name: "WPTPageFetching", package: "Fetch"), "WPTSubtests", "WPTTestharness",
       ],
       swiftSettings: [

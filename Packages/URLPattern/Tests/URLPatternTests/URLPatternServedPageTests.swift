@@ -1,5 +1,6 @@
 import ConformanceRunner
 import JavaScriptCoreEngine
+import PageFetching
 import Testing
 import WPTPageFetching
 import WPTSubtests

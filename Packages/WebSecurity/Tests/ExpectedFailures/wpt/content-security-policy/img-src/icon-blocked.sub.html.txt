@@ -1,2 +1,0 @@
-(harness)
-Test that spv event is fired

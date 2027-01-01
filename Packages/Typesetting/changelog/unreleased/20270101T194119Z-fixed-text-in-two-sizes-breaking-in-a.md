@@ -1,0 +1,1 @@
+- Fixed text in two sizes breaking in a box exactly as wide as it.

@@ -97,6 +97,20 @@ import Typesetting
     #expect(abs(boxed.runs[1].offset - fragment.offset - 6) < 0.001)
   }
 
+  @Test func textInTwoSizesFitsInItsOwnWidth() {
+    for size in 7...15 {
+      let small = FontRequest(families: [.named("Helvetica")], size: Double(size) * 4 / 3)
+      let spans = [
+        TextSpan(text: "Dow dumped record amount", font: Self.font),
+        TextSpan(text: " (flood light)", font: small),
+      ]
+      let paragraph = Paragraph(spans: spans)
+      let width = TextMeasurer().maxContentWidth(of: paragraph)
+
+      #expect(TextMeasurer().lines(of: paragraph, availableWidth: width).count == 1)
+    }
+  }
+
   @Test func mixedDirectionTextIsInFontsARasterizerCanFind() throws {
     let line = try #require(
       Self.lines("Hello \u{05E9}\u{05DC}\u{05D5}\u{05DD} world", width: .infinity).only)

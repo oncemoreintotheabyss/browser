@@ -67,11 +67,15 @@ extension Fetcher {
     return Response(statusMessage: "OK", headerList: headerList, body: .bytes(Array(data)))
   }
 
-  /// Whether `request` may read the reader's files: a navigation of a tab, a request of the browser's
-  /// own, which has no client, or one from a `file:` document or a srcdoc document inside one.
-  /// A web page would otherwise learn which files there are, even from opaque responses.
+  /// Whether `request` may read the reader's files: one from a `file:` document, or from a
+  /// srcdoc document inside one, or the browser's own navigation of a tab, as from the address
+  /// bar. Everything else may not, whoever made it: a request with no client, and one from a
+  /// `data:`, `blob:`, or `about:` document, which any page can make. A web page would
+  /// otherwise read the files that are scripts and stylesheets, and learn which others exist.
   private static func mayReadFiles(_ request: Request) -> Bool {
-    guard !request.isTopLevelNavigation, let client = request.client else { return true }
+    guard let client = request.client else {
+      return request.isBrowserInitiated && request.isTopLevelNavigation
+    }
     return (client.srcdocAncestorURL ?? client.creationURL).scheme == "file"
   }
 }

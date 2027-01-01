@@ -10,8 +10,7 @@ struct IconFetcher: Sendable {
   let transport: any HTTPTransport
 
   /// The first of the document's icons, best first, that fetches and
-  /// decodes as an image, or nil when none does. Only a `file:` page's icon may be a file, as
-  /// Fetch says of the rest of what a page loads; icons go out with no client for it to ask.
+  /// decodes as an image, or nil when none does.
   @concurrent
   func icon(for document: LoadedDocument) async -> PageIcon? {
     guard let pageURL = URL(string: document.url.serialized) else { return nil }
@@ -23,7 +22,6 @@ struct IconFetcher: Sendable {
     for url in candidates {
       guard !Task.isCancelled else { return nil }
       guard let webURL = WebURL(url.absoluteString),
-        webURL.scheme != "file" || document.url.scheme == "file",
         let response = try? await loader.response(for: webURL)
       else { continue }
 

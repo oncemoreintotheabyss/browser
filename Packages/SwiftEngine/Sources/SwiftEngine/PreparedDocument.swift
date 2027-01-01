@@ -11,4 +11,6 @@ struct PreparedDocument: Sendable {
   var images = PageImages()
   /// Which inline styles apply, from the document's Content Security Policy; nil for all.
   var policy: DocumentInlinePolicy?
+  /// What it has fetched, for preparing it again.
+  let subresources: KeptSubresources
 }

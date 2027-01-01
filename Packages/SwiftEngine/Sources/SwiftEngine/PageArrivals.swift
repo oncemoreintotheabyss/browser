@@ -23,6 +23,7 @@ final class PageArrivals: Sendable {
 
   let document: LoadedDocument
   let policy: DocumentInlinePolicy?
+  private let subresources: KeptSubresources
   /// The author stylesheets, all of them, however long they take.
   let stylesheets: Task<[Stylesheet], Never>
   let updates: AsyncStream<PreparedDocument>
@@ -31,16 +32,19 @@ final class PageArrivals: Sendable {
 
   init(
     _ document: LoadedDocument, policy: DocumentInlinePolicy?,
-    stylesheets loader: ArrivingStylesheets,
-    images imageLoader: PageImageLoader
+    subresources: KeptSubresources
   ) {
     self.document = document
     self.policy = policy
-    landed = Mutex(Landed(imagesAreIn: imageLoader.sources.isEmpty))
+    self.subresources = subresources
+    let imageLoader = PageImageLoader(document: document, subresources: subresources)
+    landed = Mutex(
+      Landed(images: imageLoader.soFar, imagesAreIn: imageLoader.missing.isEmpty))
     (updates, continuation) = AsyncStream.makeStream(bufferingPolicy: .bufferingNewest(1))
     stylesheets = Task {
       await DocumentStylesheets.authorStylesheets(
-        in: document.tree.dom, document: document.document, loader: loader, policy: policy)
+        in: document.tree.dom, document: document.document, loader: subresources.stylesheets,
+        policy: policy)
     }
     let stylesheets = stylesheets
     let images = Task {
@@ -76,7 +80,8 @@ final class PageArrivals: Sendable {
     }
   }
 
-  /// Stops waiting: nothing more is fetched or reported.
+  /// Stops waiting: nothing more is reported. What is being fetched still arrives, for the
+  /// document prepared again, unless its `KeptSubresources` is cancelled too.
   func cancel() {
     continuation.finish()
   }
@@ -106,6 +111,6 @@ final class PageArrivals: Sendable {
   private func prepared(_ landed: Landed) -> PreparedDocument {
     PreparedDocument(
       loaded: document, stylesheets: landed.all ?? landed.shown ?? [], images: landed.images,
-      policy: policy)
+      policy: policy, subresources: subresources)
   }
 }

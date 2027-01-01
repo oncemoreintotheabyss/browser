@@ -1,0 +1,1 @@
+- A change a script makes to the shown page is shown, and its new images and stylesheets fetched, at most 30 times a second.

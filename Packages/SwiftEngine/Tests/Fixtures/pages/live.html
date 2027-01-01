@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live fixture</title>
+<style>
+#box { height: 100px }
+@media (min-width: 700px) { #box { color: rgb(1, 0, 0) } }
+</style>
+</head>
+<body>
+<p id="note">Text a script changes.</p>
+<div id="box">Box</div>
+<img src="colors-4x2.png">
+<script>
+const note = document.getElementById("note");
+const box = document.getElementById("box");
+</script>
+</body>
+</html>

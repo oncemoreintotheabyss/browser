@@ -1,0 +1,1 @@
+SameSite=None cookies should be allowed in the iframe by the `allow-same-site-none-cookies` value

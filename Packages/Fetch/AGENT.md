@@ -109,8 +109,10 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   `orb/tentative/status.sub.html` would pass only because something is missing, so it is not run: it wants `error` from a `video`, as every media load gives.
   Each page's `Fetcher` keeps its cookies in an `InMemoryCookieStore` of its own, which the page's `document.cookie` reads and writes.
 - `fetch/content-length/content-length.html`, run whole the same way with its own document fetched from wptserve too, since its response is what it tests (`WPTOwnDocumentTests`, #4048).
-- `cookies/samesite/fetch.https.html`, run whole the same way (`WPTCookiePageTests`, #2623) and reported in Cookies' "wpt cookies" row: Cookies cannot depend on Fetch.
-  Its two subtests that expect a request to be cross-site after a cross-site redirect are upstream errata: draft-ietf-httpbis-rfc6265bis-22 5.2 looks only at the current URL, as every shipping engine does.
+- The `cookies/samesite/` pages, run whole the same way (`WPTCookiePageTests`, #2623, #2624) and reported in Cookies' "wpt cookies" row: Cookies cannot depend on Fetch.
+  The failures are of two kinds.
+  A request back to the page's site after a redirect through another site sends its `SameSite=Strict` and `Lax` cookies, as draft-ietf-httpbis-rfc6265bis-22 5.2 and Chrome do and Fetch's "determine the same-site mode" does not: which to follow is still open (#4134), and the two such cases of `fetch.https.html` are listed as upstream errata until it is decided.
+  The rest wait for a request's client to have its own document's site for cookies (#2308): a popup or a form's target on another site counts as third-party, and a sandboxed or cross-site frame's requests as the page's own.
   A script test's `// META: pac=` file is fetched from wptserve and given to the page's `Fetcher` (`WPTPageFetcher(proxyAutoConfiguration:)`), so `request-bad-port.any.js` reaches wptserve as its proxy; a forward proxy on a test server's host name connects to 127.0.0.1 like its other endpoints.
   The `fetch/api/` failures need streamed request bodies (#3503), compression dictionaries (#2634), workers, the Cache API, or `MediaSource`; the cases where every browser and the standard disagree with the test are upstream errata (#3504).
   A page's `Referrer-Policy` and `Content-Security-Policy` come from the `.headers` file beside it (`WPTPageHeaders`), as its client's referrer policy and CSP list; a `<meta name="referrer">` in its markup (`WPTPageMetaReferrer`, read with HTMLParser's tokenizer) replaces the header's policy.

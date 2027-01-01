@@ -1,0 +1,2 @@
+Cross-site redirecting to same-host images are cross-site
+Cross-site redirecting to subdomain images are cross-site

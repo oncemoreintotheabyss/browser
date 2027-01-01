@@ -1,0 +1,1 @@
+Reloaded cross-site top-level form POSTs are strictly same-site

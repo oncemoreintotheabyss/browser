@@ -1,0 +1,1 @@
+Reloaded cross-site top-level form GETs are strictly same-site

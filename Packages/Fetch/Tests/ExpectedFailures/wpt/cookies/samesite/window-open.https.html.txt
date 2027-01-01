@@ -1,0 +1,6 @@
+Cross-site auxiliary navigations are laxly same-site
+Cross-site redirecting to cross-site auxiliary navigations are laxly same-site
+Cross-site redirecting to same-host auxiliary navigations are laxly same-site
+Cross-site redirecting to subdomain auxiliary navigations are laxly same-site
+Same-host redirecting to cross-site auxiliary navigations are laxly same-site
+Subdomain redirecting to cross-site auxiliary navigations are laxly same-site

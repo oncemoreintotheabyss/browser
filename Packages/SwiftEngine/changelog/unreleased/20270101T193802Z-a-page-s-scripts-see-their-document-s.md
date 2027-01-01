@@ -1,0 +1,1 @@
+- A page's scripts see their document's origin and encoding: window.origin and document.characterSet.

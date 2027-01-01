@@ -52,7 +52,7 @@ struct PageScripting {
     computedStyle.stylesheets = await stylesheets
     let host = documentHost(policy: policy, computedStyle: computedStyle, timers: timers)
     let realm = engine.makeWindowRealm(console: ConsoleLog.write, document: host)
-    var runner = PageScriptRunner(
+    let runner = PageScriptRunner(
       realm: realm,
       documentURL: document.url.serialized,
       externalScripts: scripts,
@@ -62,12 +62,15 @@ struct PageScripting {
       },
       document: host
     )
+    var scriptsRunning = SecondParseScripts(runner: runner, loaded: document)
     let text = fetched.text
     var tree = DocumentTree()
     let node = TimingLog.measure("Parse with scripts of \(document.url.serialized)") {
-      tree.parseDocument(text, isScriptingEnabled: true, scripts: &runner)
+      tree.parseDocument(text, isScriptingEnabled: true, scripts: &scriptsRunning)
     }
-    runner.finishParsing(in: &tree)
+    // A document with only `noscript` elements has run none.
+    scriptsRunning.prepare(node, in: &tree)
+    scriptsRunning.runner.finishParsing(in: &tree)
     document.tree = tree
     document.document = node
     return Result(

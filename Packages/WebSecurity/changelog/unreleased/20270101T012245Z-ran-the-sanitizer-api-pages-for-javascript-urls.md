@@ -1,0 +1,1 @@
+- Ran the sanitizer-api pages for `javascript:` URLs and navigation, with the MathML fragments and `URLSearchParams` they need.

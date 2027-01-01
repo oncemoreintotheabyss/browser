@@ -37,6 +37,7 @@ import WPTSubtests
     "hsts",
     "https-upgrades",
     "interfaces",
+    "mathml/support",
     "mixed-content",
     "permissions-policy",
     "resources",

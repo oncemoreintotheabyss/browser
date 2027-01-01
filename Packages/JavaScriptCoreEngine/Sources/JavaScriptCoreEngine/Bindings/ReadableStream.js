@@ -2,17 +2,22 @@
 // "bytes" stream's controller, BYOB reader, and tee are ReadableByteStream.js's, through
 // bindings.readableStreams. pipeTo() and pipeThrough() write to a WritableStream, from
 // WritableStream.js.
+// Every realm of the agent shares the records, so a method of one realm works on another
+// realm's stream; a stream's readers and tee branches are made in the stream's own realm.
 // https://streams.spec.whatwg.org/#rs-class
 (function (native, bindings) {
   "use strict";
 
-  const streams = new WeakMap();
-  const controllers = new WeakMap();
-  const readers = new WeakMap();
+  const streams = bindings.sharedWeakMap("readableStreams");
+  const controllers = bindings.sharedWeakMap("readableStreamDefaultControllers");
+  const readers = bindings.sharedWeakMap("readableStreamReaders");
   const making = Symbol("making a stream object");
   // Calls a page's function without looking up its own call or apply, which a page may
   // replace.
   const apply = Reflect.apply;
+  // The name of a typed array's type, of whatever realm it is.
+  const typedArrayName =
+    Object.getOwnPropertyDescriptor(Object.getPrototypeOf(Uint8Array.prototype), Symbol.toStringTag).get;
 
   function check(map, object) {
     const found = map.get(object);
@@ -221,9 +226,16 @@
     for (const request of requests) request.error(reason);
   }
 
-  function acquireReader(streamObject) {
-    return new ReadableStreamDefaultReader(streamObject);
-  }
+  // What another realm's methods make for a stream of this one.
+  const realm = {
+    defaultReader: (streamObject) => new ReadableStreamDefaultReader(streamObject),
+    byobReader: (streamObject) => new bindings.interfaces.ReadableStreamBYOBReader(streamObject),
+    tee: (streamObject, cloneForBranch2) =>
+      (streams.get(streamObject).controller.isByteController
+        ? bindings.byteStreamTee(streamObject) : tee(streamObject, cloneForBranch2)),
+  };
+
+  const acquireReader = (streamObject) => check(streams, streamObject).realm.defaultReader(streamObject);
 
   class ReadableStreamDefaultController {
     constructor(token = undefined) {
@@ -332,7 +344,7 @@
 
   // https://streams.spec.whatwg.org/#initialize-readable-stream
   function initialize(object) {
-    const stream = { state: "readable", reader: undefined, storedError: undefined, disturbed: false };
+    const stream = { realm, state: "readable", reader: undefined, storedError: undefined, disturbed: false };
     streams.set(object, stream);
     return stream;
   }
@@ -415,14 +427,14 @@
     }
 
     getReader(options = undefined) {
-      check(streams, this);
+      const stream = check(streams, this);
       if (options !== undefined && options !== null && !isObject(options)) {
         throw new TypeError("The options must be an object");
       }
       const mode = options?.mode;
       if (mode === undefined) return acquireReader(this);
       if (`${mode}` !== "byob") throw new TypeError(`"${mode}" is not a reader mode`);
-      return new bindings.interfaces.ReadableStreamBYOBReader(this);
+      return stream.realm.byobReader(this);
     }
 
     // https://streams.spec.whatwg.org/#rs-pipe-through
@@ -463,9 +475,7 @@
 
     // https://streams.spec.whatwg.org/#readable-stream-tee
     tee() {
-      const stream = check(streams, this);
-      if (stream.controller.isByteController) return bindings.byteStreamTee(this);
-      return tee(this, false);
+      return check(streams, this).realm.tee(this, false);
     }
 
     values(options = undefined) {
@@ -747,12 +757,10 @@
     });
     return branches;
   }
-  bindings.teeForClone = (streamObject) =>
-    streams.get(streamObject).controller.isByteController
-      ? bindings.byteStreamTee(streamObject) : tee(streamObject, true);
+  bindings.teeForClone = (streamObject) => streams.get(streamObject).realm.tee(streamObject, true);
 
   // https://streams.spec.whatwg.org/#rs-asynciterator
-  const iterations = new WeakMap();
+  const iterations = bindings.sharedWeakMap("readableStreamIterations");
   // https://streams.spec.whatwg.org/#ref-for-dfn-get-the-next-iteration-result
   function nextIterationResult(iteration) {
     return readPromise(iteration.reader).then((result) => {
@@ -848,7 +856,7 @@
     const chunks = [];
     const step = () => read(reader, {
       chunk: (value) => {
-        if (!(value instanceof Uint8Array)) {
+        if (!ArrayBuffer.isView(value) || apply(typedArrayName, value, []) !== "Uint8Array") {
           const reason = new TypeError("A body chunk must be a Uint8Array");
           cancel(reader.stream, reason);
           failure(reason);

@@ -5,8 +5,8 @@
 (function (native, bindings) {
   "use strict";
 
-  const streams = new WeakMap();
-  const controllers = new WeakMap();
+  const streams = bindings.sharedWeakMap("transformStreams");
+  const controllers = bindings.sharedWeakMap("transformStreamDefaultControllers");
   const making = Symbol("making a transform stream object");
   // Calls a page's function without looking up its own call or apply, which a page may
   // replace.

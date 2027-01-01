@@ -1,0 +1,1 @@
+- Changed the stream classes to work with another window's streams: its readers, writers, and controllers, and `pipeTo()` between windows.

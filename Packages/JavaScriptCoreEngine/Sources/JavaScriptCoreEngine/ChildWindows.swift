@@ -193,7 +193,7 @@ final class ChildWindows {
       contextGroup: contextGroup, agent: agent, console: console, document: host,
       parent: parent.window, windowProxy: proxy,
       navigatesFrame: { [weak parent] in
-        parent?.navigateFrame(of: element, to: $0, referrerPolicy: $1)
+        parent?.navigateFrame(of: element, to: $0)
       })
   }
 

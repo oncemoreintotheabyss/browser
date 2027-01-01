@@ -25,7 +25,9 @@ extension DOMBindings {
     // top-level window.
     define("navigateFrame") { [unowned self] arguments in
       guard let navigatesFrame else { return .boolean(false) }
-      navigatesFrame(arguments.string(0), arguments.optionalString(1) ?? "")
+      navigatesFrame(
+        NavigationRequest(
+          url: arguments.string(0), referrerPolicy: arguments.optionalString(1) ?? ""))
       return .boolean(true)
     }
     // `navigateNamedFrame(name, url, referrerPolicy)`: navigates the window of the document's
@@ -34,16 +36,17 @@ extension DOMBindings {
     define("navigateNamedFrame") { [unowned self] arguments in
       .boolean(
         navigateFrame(
-          named: arguments.string(0), to: arguments.string(1),
-          referrerPolicy: arguments.optionalString(2) ?? ""))
+          named: arguments.string(0),
+          to: NavigationRequest(
+            url: arguments.string(1), referrerPolicy: arguments.optionalString(2) ?? "")))
     }
   }
 
-  /// Navigates the window of the first iframe of the document named `name` to `url`, and
-  /// returns whether there was one: the child navigable a hyperlink's `target` chooses.
+  /// Navigates the window of the first iframe of the document named `name` as `request`
+  /// asks, and returns whether there was one: the child navigable a hyperlink's `target` chooses.
   ///
   /// https://html.spec.whatwg.org/multipage/document-sequences.html#the-rules-for-choosing-a-navigable
-  private func navigateFrame(named name: String, to url: String, referrerPolicy: String) -> Bool {
+  private func navigateFrame(named name: String, to request: NavigationRequest) -> Bool {
     guard !name.isEmpty, let document = host.document else { return false }
     let dom = host.tree.dom
     let frames = dom.elements(withLocalName: "iframe", namespace: .htmlNamespace, in: document)
@@ -51,18 +54,19 @@ extension DOMBindings {
       dom.attribute("name", of: $0) == name && childWindows.window(of: $0) != nil
     }
     guard let named else { return false }
-    navigateFrame(of: named, to: url, referrerPolicy: referrerPolicy)
+    navigateFrame(of: named, to: request)
     return true
   }
 
-  /// Navigates `element`'s window to `url`, as setting its `location` or following a
-  /// hyperlink asks, when the iframe still has a window. `referrerPolicy` is the request's,
-  /// which a hyperlink sets, or empty.
+  /// Navigates `element`'s window as `request` asks, for its `location` or a hyperlink, when
+  /// the iframe still has a window.
   ///
   /// https://html.spec.whatwg.org/multipage/nav-history-apis.html#location-object-navigate
-  func navigateFrame(of element: NodeID, to url: String, referrerPolicy: String = "") {
+  func navigateFrame(of element: NodeID, to request: NavigationRequest) {
     guard childWindows.window(of: element) != nil else { return }
-    navigate(element, to: .url(url), isInitialInsertion: false, referrerPolicy: referrerPolicy)
+    navigate(
+      element, to: .url(request.url), isInitialInsertion: false,
+      referrerPolicy: request.referrerPolicy)
   }
 
   /// Gives each newly connected iframe its window and processes its attributes, as HTML's

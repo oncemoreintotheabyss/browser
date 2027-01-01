@@ -10,8 +10,9 @@ extension DOMBindings {
     define("openWindow") { [unowned self] arguments in
       .object(
         auxiliaryWindows.open(
-          arguments.string(0), opener: self, noopener: arguments.boolean(1),
-          referrerPolicy: arguments.optionalString(2) ?? ""))
+          NavigationRequest(
+            url: arguments.string(0), referrerPolicy: arguments.optionalString(2) ?? ""),
+          opener: self, noopener: arguments.boolean(1)))
     }
     // `closeWindow()`: closes this window when it is an auxiliary one; false otherwise.
     define("closeWindow") { [unowned self] _ in

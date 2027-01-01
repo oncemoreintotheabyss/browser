@@ -1,0 +1,1 @@
+- Added HTML's rules for tables: 2 pixels of `border-spacing`, centered headers, and the `width`, `height`, `cellpadding`, `cellspacing`, `border`, `frame`, `rules`, `align`, `valign`, and `nowrap` attributes.

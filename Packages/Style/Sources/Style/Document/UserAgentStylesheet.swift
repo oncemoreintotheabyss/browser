@@ -163,27 +163,7 @@ enum UserAgentStylesheet {
     /* CSS Lists 3, section 3.1: a marker's white space is kept. */
     ::marker { white-space: pre; }
 
-    /* 15.3.8 Tables */
-    table { display: table; }
-    caption { display: table-caption; }
-    colgroup, colgroup[hidden] { display: table-column-group; }
-    col, col[hidden] { display: table-column; }
-    thead, thead[hidden] { display: table-header-group; }
-    tbody, tbody[hidden] { display: table-row-group; }
-    tfoot, tfoot[hidden] { display: table-footer-group; }
-    tr, tr[hidden] { display: table-row; }
-    td, th { display: table-cell; }
-    colgroup[hidden], col[hidden], thead[hidden], tbody[hidden],
-    tfoot[hidden], tr[hidden] {
-      visibility: collapse;
-    }
-    table { box-sizing: border-box; }
-    td, th { padding: 1px; }
-    th { font-weight: bold; }
-    caption { text-align: center; }
-    thead, tbody, tfoot, table > tr { vertical-align: middle; }
-    tr, td, th { vertical-align: inherit; }
-    thead, tbody, tfoot, tr { border-color: inherit; }
+    \(tables)
 
     /* 15.3.10 Form controls */
     input, button, textarea { line-height: initial; }

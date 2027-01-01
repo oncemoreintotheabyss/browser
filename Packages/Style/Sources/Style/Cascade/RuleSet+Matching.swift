@@ -112,20 +112,31 @@ extension RuleSet {
   func presentationalHintDeclarations(_ declarations: [CascadeDeclaration])
     -> [MatchedDeclaration]
   {
-    let afterEveryLayer = Int(Int32.max)
-    return declarations.enumerated().map { position, declaration in
+    userAgentDeclarations(declarations, layer: Int(Int32.max), order: rules.count, rule: -2)
+  }
+
+  /// Declarations in the user-agent origin before every user-agent rule, for
+  /// defaults no selector can say.
+  func defaultDeclarations(_ declarations: [CascadeDeclaration]) -> [MatchedDeclaration] {
+    userAgentDeclarations(declarations, layer: -1, order: -1, rule: -3)
+  }
+
+  private func userAgentDeclarations(
+    _ declarations: [CascadeDeclaration], layer: Int, order: Int, rule: Int
+  ) -> [MatchedDeclaration] {
+    declarations.enumerated().map { position, declaration in
       MatchedDeclaration(
         priority: CascadePriority(
           level: CascadePriority.level(origin: .userAgent, isImportant: false),
-          layer: afterEveryLayer,
+          layer: layer,
           specificity: .zero,
-          order: rules.count
+          order: order
         ),
         position: position,
         declaration: declaration.declaration,
         origin: .userAgent,
-        layerRank: afterEveryLayer,
-        rule: -2
+        layerRank: layer,
+        rule: rule
       )
     }
   }

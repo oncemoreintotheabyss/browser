@@ -1,0 +1,255 @@
+html
+  display: block;
+  head
+    display: none;
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    table
+      border-bottom-style: outset;
+      border-bottom-width: 2px;
+      border-left-style: outset;
+      border-left-width: 2px;
+      border-right-style: outset;
+      border-right-width: 2px;
+      border-top-style: outset;
+      border-top-width: 2px;
+      box-sizing: border-box;
+      display: table;
+      height: 0px;
+      margin-left: auto;
+      margin-right: auto;
+      width: 85%;
+      "\n"
+      caption
+        caption-side: bottom;
+        display: table-caption;
+        text-align: center;
+        "Caption"
+      "\n"
+      colgroup
+        display: table-column-group;
+        col
+          display: table-column;
+          width: 30px;
+        "\n"
+      thead
+        alignment-baseline: middle;
+        display: table-header-group;
+        height: 10px;
+        tr
+          baseline-shift: top;
+          display: table-row;
+          height: 20px;
+          th
+            baseline-shift: top;
+            border-bottom-style: inset;
+            border-bottom-width: 1px;
+            border-left-style: inset;
+            border-left-width: 1px;
+            border-right-style: inset;
+            border-right-width: 1px;
+            border-top-style: inset;
+            border-top-width: 1px;
+            display: table-cell;
+            font-weight: 700;
+            padding-bottom: 5px;
+            padding-left: 5px;
+            padding-right: 5px;
+            padding-top: 5px;
+            text-align: center;
+            "centered"
+          th
+            baseline-shift: top;
+            border-bottom-style: inset;
+            border-bottom-width: 1px;
+            border-left-style: inset;
+            border-left-width: 1px;
+            border-right-style: inset;
+            border-right-width: 1px;
+            border-top-style: inset;
+            border-top-width: 1px;
+            display: table-cell;
+            font-weight: 700;
+            padding-bottom: 5px;
+            padding-left: 5px;
+            padding-right: 5px;
+            padding-top: 5px;
+            text-align: right;
+            "right"
+      "\n"
+      tbody
+        alignment-baseline: middle;
+        display: table-row-group;
+        tr
+          alignment-baseline: middle;
+          display: table-row;
+          text-align: right;
+          th
+            alignment-baseline: middle;
+            border-bottom-style: inset;
+            border-bottom-width: 1px;
+            border-left-style: inset;
+            border-left-width: 1px;
+            border-right-style: inset;
+            border-right-width: 1px;
+            border-top-style: inset;
+            border-top-width: 1px;
+            display: table-cell;
+            font-weight: 700;
+            padding-bottom: 5px;
+            padding-left: 5px;
+            padding-right: 5px;
+            padding-top: 5px;
+            text-align: right;
+            "right from its row"
+          td
+            alignment-baseline: middle;
+            border-bottom-style: inset;
+            border-bottom-width: 1px;
+            border-left-style: inset;
+            border-left-width: 1px;
+            border-right-style: inset;
+            border-right-width: 1px;
+            border-top-style: inset;
+            border-top-width: 1px;
+            display: table-cell;
+            padding-bottom: 5px;
+            padding-left: 5px;
+            padding-right: 5px;
+            padding-top: 5px;
+            text-align: right;
+            text-wrap-mode: nowrap;
+            width: 40px;
+            "nowrap"
+    "\n"
+    table
+      border-spacing: 2px;
+      box-sizing: border-box;
+      display: table;
+      tbody
+        alignment-baseline: middle;
+        border-spacing: 2px;
+        display: table-row-group;
+        tr
+          alignment-baseline: middle;
+          border-spacing: 2px;
+          display: table-row;
+          td
+            alignment-baseline: middle;
+            border-spacing: 2px;
+            display: table-cell;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "no border"
+    "\n"
+    table
+      border-bottom-color: rgb(0, 0, 0);
+      border-bottom-style: hidden;
+      border-collapse: collapse;
+      border-left-color: rgb(0, 0, 0);
+      border-left-style: hidden;
+      border-right-color: rgb(0, 0, 0);
+      border-right-style: hidden;
+      border-spacing: 2px;
+      border-top-color: rgb(0, 0, 0);
+      border-top-style: outset;
+      border-top-width: 1px;
+      box-sizing: border-box;
+      display: table;
+      tbody
+        alignment-baseline: middle;
+        border-bottom-color: rgb(0, 0, 0);
+        border-collapse: collapse;
+        border-left-color: rgb(0, 0, 0);
+        border-right-color: rgb(0, 0, 0);
+        border-spacing: 2px;
+        border-top-color: rgb(0, 0, 0);
+        display: table-row-group;
+        tr
+          alignment-baseline: middle;
+          border-bottom-color: rgb(0, 0, 0);
+          border-collapse: collapse;
+          border-left-color: rgb(0, 0, 0);
+          border-right-color: rgb(0, 0, 0);
+          border-spacing: 2px;
+          border-top-color: rgb(0, 0, 0);
+          display: table-row;
+          td
+            alignment-baseline: middle;
+            border-bottom-color: rgb(0, 0, 0);
+            border-bottom-style: solid;
+            border-bottom-width: 1px;
+            border-collapse: collapse;
+            border-left-color: rgb(0, 0, 0);
+            border-left-style: solid;
+            border-left-width: 1px;
+            border-right-color: rgb(0, 0, 0);
+            border-right-style: solid;
+            border-right-width: 1px;
+            border-spacing: 2px;
+            border-top-color: rgb(0, 0, 0);
+            border-top-style: solid;
+            border-top-width: 1px;
+            display: table-cell;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "one pixel"
+    "\n"
+    table
+      border-bottom-color: rgb(0, 0, 0);
+      border-bottom-style: hidden;
+      border-collapse: collapse;
+      border-left-color: rgb(0, 0, 0);
+      border-left-style: hidden;
+      border-right-color: rgb(0, 0, 0);
+      border-right-style: hidden;
+      border-spacing: 2px;
+      border-top-color: rgb(0, 0, 0);
+      border-top-style: hidden;
+      box-sizing: border-box;
+      display: table;
+      tbody
+        alignment-baseline: middle;
+        border-bottom-color: rgb(0, 0, 0);
+        border-collapse: collapse;
+        border-left-color: rgb(0, 0, 0);
+        border-right-color: rgb(0, 0, 0);
+        border-spacing: 2px;
+        border-top-color: rgb(0, 0, 0);
+        display: table-row-group;
+        tr
+          alignment-baseline: middle;
+          border-bottom-color: rgb(0, 0, 0);
+          border-bottom-style: solid;
+          border-bottom-width: 1px;
+          border-collapse: collapse;
+          border-left-color: rgb(0, 0, 0);
+          border-right-color: rgb(0, 0, 0);
+          border-spacing: 2px;
+          border-top-color: rgb(0, 0, 0);
+          border-top-style: solid;
+          border-top-width: 1px;
+          display: table-row;
+          td
+            alignment-baseline: middle;
+            border-bottom-color: rgb(0, 0, 0);
+            border-collapse: collapse;
+            border-left-color: rgb(0, 0, 0);
+            border-right-color: rgb(0, 0, 0);
+            border-spacing: 2px;
+            border-top-color: rgb(0, 0, 0);
+            display: table-cell;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "rows"
+    "\n"

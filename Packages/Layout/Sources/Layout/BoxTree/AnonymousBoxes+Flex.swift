@@ -6,7 +6,7 @@ extension AnonymousBoxes {
   /// in an anonymous block item, unless it is only white space that
   /// collapses away. `float` does not apply to a flex item, so an item
   /// that floats is in flow. Absolutely positioned children stay as they
-  /// are.
+  /// are, and end the run before them: a run is "contiguous".
   ///
   /// [CSS Flexible Box Layout 1, section 4](https://drafts.csswg.org/css-flexbox-1/#flex-items)
   static func wrappingFlexItems(in container: Box) -> Box {
@@ -24,6 +24,7 @@ extension AnonymousBoxes {
     }
     for child in container.children {
       if child.isAbsolutelyPositioned {
+        endRun()
         result.children.append(child)
       } else if case .text = child.kind {
         run.append(child)

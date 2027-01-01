@@ -1,0 +1,90 @@
+{
+  "description": "A column flex container with \"aa \", an absolutely positioned box, and \"bb\", in Ahem at 10: each run of text is an item of its own, since the box is between them (CSS Flexbox 1, section 4, \"contiguous\"), so \"bb\" is 10 below \"aa\" and the container is 20 tall. The second container has only white space on one side of the box, which makes no item, so it is 10 tall.",
+  "source": "own",
+  "viewport": {
+    "width": 200,
+    "height": 100
+  },
+  "tree": {
+    "root": {
+      "node": 0,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 2,
+          "style": {
+            "display": "flex",
+            "flex-direction": "column",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 3,
+              "text": "aa "
+            },
+            {
+              "node": 1,
+              "style": {
+                "display": "block",
+                "position": "absolute",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              }
+            },
+            {
+              "node": 4,
+              "text": "bb"
+            }
+          ]
+        },
+        {
+          "node": 6,
+          "style": {
+            "display": "flex",
+            "flex-direction": "column",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 7,
+              "text": " "
+            },
+            {
+              "node": 5,
+              "style": {
+                "display": "block",
+                "position": "absolute",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              }
+            },
+            {
+              "node": 8,
+              "text": "cc"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

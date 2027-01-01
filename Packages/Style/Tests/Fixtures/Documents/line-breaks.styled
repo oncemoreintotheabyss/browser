@@ -1,0 +1,42 @@
+html
+  display: block;
+  head
+    display: none;
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    p
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "one"
+      br
+        br::before
+          white-space-collapse: preserve-breaks;
+          "\n"
+      "two"
+      wbr
+        wbr::before
+          "​"
+      "three\n"
+    pre
+      display: block;
+      font-family: monospace;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      text-wrap-mode: nowrap;
+      white-space-collapse: preserve;
+      "a"
+      br
+        font-family: monospace;
+        text-wrap-mode: nowrap;
+        white-space-collapse: preserve;
+        br::before
+          font-family: monospace;
+          white-space-collapse: preserve-breaks;
+          "\n"
+      "b"
+    "\n"

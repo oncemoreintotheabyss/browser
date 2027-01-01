@@ -88,7 +88,6 @@ flex-grow-009.html
 flex-item-aspect-ratio-svg-use-symbol-001.html
 flex-item-max-width-min-content-002.html
 flex-item-min-block-size-intrinsic-max-block-size.html
-flex-item-min-height-min-content-overflow.html
 flex-item-percentage-in-nested-flex-bsize-001.html
 flex-item-percentage-in-nested-flex-bsize-002.html
 flex-item-position-relative-001.html
@@ -102,6 +101,8 @@ flex-minimum-width-flex-items-003.xht
 flex-minimum-width-flex-items-012.html
 flex-svg-no-intrinsic-column-001.html
 flexbox-align-self-baseline-compatability.html
+flexbox-align-self-baseline-horiz-001a.xhtml
+flexbox-align-self-baseline-horiz-001b.xhtml
 flexbox-align-self-baseline-horiz-006.xhtml
 flexbox-align-self-baseline-horiz-008.xhtml
 flexbox-align-self-horiz-001-block.xhtml
@@ -185,7 +186,6 @@ inline-flexbox-vertical-rl-image-flexitem-crash-print.html
 intrinsic-size/auto-min-size-001.html
 intrinsic-size/row-001.html
 intrinsic-size/row-wrap-002.tentative.html
-multiline-reverse-wrap-baseline.html
 nested-flex-image-loading-invalidates-intrinsic-sizes.html
 ortho-table-item-001.html
 overflow-top-left.html

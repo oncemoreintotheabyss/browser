@@ -54,6 +54,7 @@ Consumed: `Engine`, `Page`, `NavigationFailure` from EngineInterface; `DocumentL
   Each change paints the shown rendering again off the main actor with a `TextSelectionHighlight` (`RenderedPage.painted(highlighting:)`), one paint at a time, latest wins, and shows it as a new rendering, so the visible bands draw again.
 - Scripts (`PageScripting`): when the parsed document has a `script` or `noscript` element, `ScriptFetcher` fetches its external classic scripts (`ExternalScripts`) all at once off the main actor, `JavaScriptCoreEngine` makes a window realm, and the page's text (the body decoded with the encoding loading settled on, `FetchedDocument.text`) is parsed again on the main actor with a `PageScriptRunner`, scripting enabled.
   The scripts read and change the document as far as it is parsed, through the realm's `DocumentHost` (`PageScripting+Document`): `PageSelectors`, `PageComputedStyle` for the page's viewport, and `PageStyleDeclarations`, from Style's `PageStyle`.
+  The document's linked and imported stylesheets start loading before them (`PagePreparation.start`) and are waited for until the deadline, so `getComputedStyle()` in a script sees those before it in the document.
   What they leave is what is styled and shown.
   An event handler content attribute is checked against the document's Content Security Policy as it is set (`EventHandlerPolicy`).
   The page keeps the realm and the host, which holds the tree from then on, as its `LiveDocument` while the document is shown.

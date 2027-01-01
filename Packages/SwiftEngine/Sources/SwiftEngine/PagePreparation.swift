@@ -28,19 +28,15 @@ struct PagePreparation: Sendable {
     DocumentTitle(tree: document.tree.dom, document: document.document).text
   }
 
-  /// The document with its author stylesheets (`style` elements, and
-  /// `link rel=stylesheet` and `@import` fetched) and its `img` elements'
-  /// images, fetched at the same time, once per document. Every request carries `client`, the
-  /// document's, when there is one. The first stage comes once the stylesheets are in, or after
-  /// `timeLimit` with those that have arrived, as a browser shows a page whose render-blocking
-  /// stylesheets are slow; it has the images decoded by then, and the rest follow as they
-  /// land. `progress` hears the share of the stylesheet and image fetches counted that have
-  /// finished, each time one does.
+  /// Starts fetching a document's linked stylesheets, before its scripts run, and keeps what it
+  /// asks for from then on. Every request carries `client`, the document's, when there is one.
+  /// `progress` hears the share of the stylesheet and image fetches counted that have finished,
+  /// each time one does.
   @concurrent
-  func prepare(
+  func start(
     _ document: LoadedDocument, client: RequestClient? = nil,
     progress: (@Sendable (Double) -> Void)? = nil
-  ) async -> Stages {
+  ) async -> KeptSubresources {
     let counter = progress.map { SubresourceProgress(fetching: subresources, report: $0) }
     let fetcher: any SubresourceFetching = counter ?? subresources
     let kept = KeptSubresources(
@@ -48,12 +44,51 @@ struct PagePreparation: Sendable {
         loading: PageStylesheetLoader(
           document: document, fetcher: fetcher, importFetcher: counter?.discovered,
           client: client)),
-      fetcher: fetcher, client: client)
+      fetcher: fetcher, client: client, stylesheetDeadline: .now + timeLimit)
     let policy = client.map { DocumentInlinePolicy(cspList: $0.cspList) }
     counter?.expect(fetchCountBeforeReading(document, policy: policy, subresources: kept))
+    return kept
+  }
+
+  /// The stylesheets of `document` for its scripts to read its style with: all of them, or
+  /// those that have arrived by the deadline.
+  ///
+  /// https://html.spec.whatwg.org/multipage/semantics.html#has-a-style-sheet-that-is-blocking-scripts
+  @concurrent
+  func stylesheetsForScripts(
+    of document: LoadedDocument, from kept: KeptSubresources
+  ) async -> LoadedStylesheets {
+    let policy = kept.client.map { DocumentInlinePolicy(cspList: $0.cspList) }
+    let all = Task {
+      await DocumentStylesheets.load(
+        in: document.tree.dom, document: document.document, loader: kept.stylesheets,
+        policy: policy)
+    }
+    return await withTaskCancellationHandler {
+      guard await Self.finishes(all, by: kept.stylesheetDeadline) else {
+        all.cancel()
+        return await DocumentStylesheets.load(
+          in: document.tree.dom, document: document.document, loader: kept.stylesheets.soFar,
+          policy: policy)
+      }
+      return await all.value
+    } onCancel: {
+      kept.cancel()
+    }
+  }
+
+  /// The document with its author stylesheets (`style` elements, and
+  /// `link rel=stylesheet` and `@import` fetched) and its `img` elements'
+  /// images, fetched at the same time, once per document, from `kept`, which `start` gave for
+  /// it. The first stage comes once the stylesheets are in, or at the deadline with those that
+  /// have arrived, as a browser shows a page whose render-blocking stylesheets are slow; it has
+  /// the images decoded by then, and the rest follow as they land.
+  @concurrent
+  func prepare(_ document: LoadedDocument, from kept: KeptSubresources) async -> Stages {
+    let policy = kept.client.map { DocumentInlinePolicy(cspList: $0.cspList) }
     let arrivals = PageArrivals(document, policy: policy, subresources: kept)
     return await withTaskCancellationHandler {
-      guard await Self.finishes(arrivals.stylesheets, within: timeLimit) else {
+      guard await Self.finishes(arrivals.stylesheets, by: kept.stylesheetDeadline) else {
         return await stages(arrivals, withWhatHasArrivedIn: kept)
       }
       return stages(arrivals, with: await arrivals.stylesheets.value, areAll: true)
@@ -77,13 +112,13 @@ struct PagePreparation: Sendable {
   ) async -> Stages {
     let document = arrivals.document
     let soFar = kept.stylesheets.soFar
-    let stylesheets = await DocumentStylesheets.authorStylesheets(
+    let stylesheets = await DocumentStylesheets.load(
       in: document.tree.dom, document: document.document, loader: soFar, policy: arrivals.policy)
     return stages(arrivals, with: stylesheets, areAll: !soFar.leftSomeOut)
   }
 
   private func stages(
-    _ arrivals: PageArrivals, with stylesheets: [Stylesheet], areAll: Bool
+    _ arrivals: PageArrivals, with stylesheets: LoadedStylesheets, areAll: Bool
   ) -> Stages {
     let (first, isComplete) = arrivals.show(with: stylesheets, areAll: areAll)
     guard !isComplete else {
@@ -98,7 +133,7 @@ struct PagePreparation: Sendable {
   func prepareFully(_ document: LoadedDocument, client: RequestClient? = nil) async
     -> PreparedDocument
   {
-    let stages = await prepare(document, client: client)
+    let stages = await prepare(document, from: start(document, client: client))
     guard let rest = stages.rest else { return stages.first }
     var whole = stages.first
     for await fuller in rest.updates {
@@ -117,9 +152,9 @@ struct PagePreparation: Sendable {
     return stylesheets + images
   }
 
-  /// Whether `task` ends before `limit` has passed.
+  /// Whether `task` ends before `deadline`.
   private static func finishes<Value: Sendable>(
-    _ task: Task<Value, Never>, within limit: Duration
+    _ task: Task<Value, Never>, by deadline: ContinuousClock.Instant
   ) async -> Bool {
     let (ends, continuation) = AsyncStream<Bool>.makeStream()
     let finishing = Task {
@@ -127,7 +162,7 @@ struct PagePreparation: Sendable {
       continuation.yield(true)
     }
     let timing = Task {
-      try? await Task.sleep(for: limit)
+      try? await Task.sleep(until: deadline)
       continuation.yield(false)
     }
     var iterator = ends.makeAsyncIterator()

@@ -27,7 +27,8 @@ import Typesetting
       timeLimit: timeLimit)
     var count = 0
     for _ in 0..<Self.attempts {
-      guard let rest = await preparation.prepare(document).rest else { continue }
+      let kept = await preparation.start(document)
+      guard let rest = await preparation.prepare(document, from: kept).rest else { continue }
       for await _ in rest.updates {
         count += 1
       }

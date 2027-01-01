@@ -98,7 +98,11 @@ final class SwiftPage: Page {
   @ObservationIgnored let fetcher: DocumentFetcher
   @ObservationIgnored let preparation: PagePreparation
   @ObservationIgnored let scripting: PageScripting
-  @ObservationIgnored var document: PreparedDocument?
+  @ObservationIgnored var document: PreparedDocument? {
+    didSet {
+      if let document { live?.stylesheets = document.loadedStylesheets }
+    }
+  }
 
   /// The shown document's scripts, kept for as long as it is shown; nil when it has none.
   /// Set in `SwiftPage+LiveDocument`.
@@ -245,9 +249,7 @@ final class SwiftPage: Page {
           }
           return
         }
-        let scripted = await scripting.run(fetched, environment: styleEnvironment)
-        guard isCurrentNavigation(number) else { return }
-        await prepareAndCommit(scripted, client: fetched.client, navigation: number, kind: kind)
+        await runScriptsAndCommit(fetched, navigation: number, kind: kind)
       } catch {
         guard let self, self.isCurrentNavigation(number) else { return }
         navigation = nil
@@ -259,19 +261,24 @@ final class SwiftPage: Page {
     navigation = PendingNavigation(number: number, url: url, task: task)
   }
 
-  /// Prepares and renders a navigation's document, then commits it, unless the navigation is
-  /// no longer the latest by then.
-  private func prepareAndCommit(
-    _ scripted: PageScripting.Result, client: RequestClient?, navigation number: Int,
-    kind: NavigationKind
+  /// Fetches the stylesheets of a navigation's document, runs its scripts with them, and
+  /// prepares and renders what they leave, then commits it, unless the navigation is no longer
+  /// the latest by then.
+  private func runScriptsAndCommit(
+    _ fetched: FetchedDocument, navigation number: Int, kind: NavigationKind
   ) async {
-    let loaded = scripted.document
-    let title = await preparation.title(of: loaded)
-    let stages = await preparation.prepare(loaded, client: client) { [weak self] fraction in
+    let document = fetched.document
+    let kept = await preparation.start(document, client: fetched.client) { [weak self] fraction in
       Task { @MainActor in
         self?.advanceProgress(to: 0.1 + 0.8 * fraction, navigation: number)
       }
     }
+    let scripted = await scripting.run(fetched, environment: styleEnvironment) { [preparation] in
+      await preparation.stylesheetsForScripts(of: document, from: kept)
+    }
+    guard isCurrentNavigation(number) else { return kept.cancel() }
+    let title = await preparation.title(of: scripted.document)
+    let stages = await preparation.prepare(scripted.document, from: kept)
     var rendering: (page: RenderedPage, viewport: Viewport)?
     if isCurrentNavigation(number), let target = viewport {
       rendering = (await preparation.render(stages.first, for: target), target)

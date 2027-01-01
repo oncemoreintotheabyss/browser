@@ -80,4 +80,29 @@ struct IconLinkTests {
     #expect(!IconLink.isIconRel("stylesheet"))
     #expect(!IconLink.isIconRel("mask-icon"))
   }
+
+  private let files = [
+    IconLink(url: URL(filePath: "/docs/a.png"), rel: "icon", sizes: nil),
+    IconLink(url: URL(filePath: "/docs/a.svg"), rel: "icon", sizes: nil),
+  ]
+
+  @Test(arguments: [
+    "https://example.com/page.html", "data:text/html,page", "blob:null/0b9d", "about:blank",
+  ])
+  func `a file is no icon of a page that is not one`(address: String) throws {
+    let page = try #require(URL(string: address))
+
+    let ranked = IconLink.ranked(files, pixelSize: 64, pageURL: page, includesVector: true)
+
+    #expect(!ranked.contains { $0.isFileURL })
+  }
+
+  @Test
+  func `a file is a local page's icon`() {
+    let page = URL(filePath: "/docs/page.html")
+
+    let ranked = IconLink.ranked(files, pixelSize: 64, pageURL: page, includesVector: true)
+
+    #expect(ranked.map { $0.path() } == ["/docs/a.svg", "/docs/a.png", "/favicon.ico"])
+  }
 }

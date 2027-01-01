@@ -2,7 +2,7 @@
   "area" : "CSS",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 16,
+  "expectedFailures" : 8,
   "name" : "wpt css-values",
   "package" : "Style",
   "passing" : 152,

@@ -14,3 +14,10 @@ struct NavigationRequest {
   /// What a form's submission posts, or nil for a GET.
   var post: POSTResource?
 }
+
+extension NativeArguments {
+  /// The navigation the arguments from `index` on ask for: a URL and a referrer policy.
+  func navigation(from index: Int) -> NavigationRequest {
+    NavigationRequest(url: string(index), referrerPolicy: optionalString(index + 1) ?? "")
+  }
+}

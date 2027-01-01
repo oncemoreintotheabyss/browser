@@ -25,20 +25,14 @@ extension DOMBindings {
     // top-level window.
     define("navigateFrame") { [unowned self] arguments in
       guard let navigatesFrame else { return .boolean(false) }
-      navigatesFrame(
-        NavigationRequest(
-          url: arguments.string(0), referrerPolicy: arguments.optionalString(1) ?? ""))
+      navigatesFrame(arguments.navigation(from: 0))
       return .boolean(true)
     }
     // `navigateNamedFrame(name, url, referrerPolicy)`: navigates the window of the document's
     // first iframe, in tree order, whose `name` is `name`, to `url`; false when no iframe with
     // a window has that name.
     define("navigateNamedFrame") { [unowned self] arguments in
-      .boolean(
-        navigateFrame(
-          named: arguments.string(0),
-          to: NavigationRequest(
-            url: arguments.string(1), referrerPolicy: arguments.optionalString(2) ?? "")))
+      .boolean(navigateFrame(named: arguments.string(0), to: arguments.navigation(from: 1)))
     }
   }
 

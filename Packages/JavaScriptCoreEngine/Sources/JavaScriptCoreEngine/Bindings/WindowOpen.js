@@ -42,7 +42,7 @@
         }
         parsed = result[0];
       }
-      return native.openWindow(parsed);
+      return native.openWindow(false, parsed);
     },
     writable: true,
     configurable: true,

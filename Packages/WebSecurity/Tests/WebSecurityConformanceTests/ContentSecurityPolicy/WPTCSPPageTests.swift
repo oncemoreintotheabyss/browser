@@ -12,8 +12,9 @@ import WPTTestharness
 /// page's policies (`PageScriptChecks`), as is each event handler content attribute
 /// (`PageHandlerChecks`) and each request its window makes (`PageRequestChecks`,
 /// `PageWebSockets`), and its nonces hidden when a header delivered one
-/// (`PagePolicyDelivery`). The style its scripts read is Style's, less the inline styles its
-/// policies block (`PageComputedStyle`). What it fetches is answered from the checkout
+/// (`PagePolicyDelivery`). Each of its frames' documents is checked against policies of its
+/// own (`PageDocumentPolicies`). The style its scripts read is Style's, less the inline styles
+/// its policies block (`PageComputedStyle`). What it fetches is answered from the checkout
 /// (`CheckoutFetcher`), so a page that needs a redirect or a handler the server runs fails.
 ///
 /// The directories listed are those whose pages check what a policy does to scripts,
@@ -97,22 +98,14 @@ import WPTTestharness
     let suiteFolder = WPTNotRunYetTests.suiteFolder
     let origin = path.contains(".https.") ? TestharnessPage.secureOrigin : TestharnessPage.origin
     let page = TestharnessPage(path: path, root: suiteFolder, origin: origin)
-    let headers = page.servedHeaders
-    let inlineStyles = PageInlineStyles(servedHeaders: headers)
+    let policies = PageDocumentPolicies(page: page)
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
-      computedStyle: inlineStyles.computedStyle,
+      computedStyle: policies.inlineStyles.computedStyle,
       headerRules: PermissiveHeaderRules(),
       urls: PageURLs(), forms: PageForms(), encodings: PageEncodings(),
       styleDeclarations: PageStyleDeclarations(),
-      baseURLs: PageBaseURLs(servedHeaders: headers),
-      policyDelivery: PagePolicyDelivery(servedHeaders: headers),
-      eventHandlerAttributes: PageHandlerChecks(servedHeaders: headers),
-      inlineStyles: inlineStyles,
-      webSockets: PageWebSockets(servedHeaders: headers),
-      scriptPolicy: PageScriptChecks(servedHeaders: headers),
-      requestPolicy: PageRequestChecks(servedHeaders: headers),
-      fetcher: CheckoutFetcher(page: page))
+      policies: policies, fetcher: CheckoutFetcher(page: page))
     let file = WPTTestFile(
       path: path, suiteFolder: suiteFolder, fetchedFolders: WPTNotRunYetTests.fetchedFolders)
     let counted = try WPTSubtestCounter().count(file)

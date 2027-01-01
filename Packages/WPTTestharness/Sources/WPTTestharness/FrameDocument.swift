@@ -17,23 +17,32 @@ struct FrameDocument {
   /// The URL its scripts' `src` resolve against when they are read from the checkout.
   let baseURL: String
 
-  /// The referrer policy its response's `Referrer-Policy` header gave it, or for a srcdoc
-  /// document, its parent's, which its `<meta name="referrer">` elements replace.
+  /// The referrer policy its response's `Referrer-Policy` header gave it, or for a document
+  /// with no response of its own, the navigating document's, which its
+  /// `<meta name="referrer">` elements replace.
   var referrerPolicy = ""
 
   /// Its referrer: the referrer its navigation's request went out with, or the empty string
   /// for none, and for a srcdoc document, which no request fetched.
   var referrer = ""
 
+  /// Its Content Security Policies: those its response delivered, or those it inherited.
+  var policies: (any DocumentPolicies)?
+
   /// Loads the document into the window `navigation` makes, then finishes the navigation.
   /// A navigation abandoned since only finishes. The window's own script errors are its
   /// window's: the harness of the page does not see them. Nor does it see the window's own
   /// `testharnessreport.js`, which is not run, so that only the page reports results.
-  /// `policy` checks its scripts against its Content Security Policy.
-  func load(into navigation: FrameNavigation, page: TestharnessPage, policy: PageScriptPolicy) {
+  /// `frames`, the run's, gives the window what its own requests, frames, and scripts go
+  /// through.
+  func load(into navigation: FrameNavigation, of frames: PageFrames) {
     guard let window = navigation.makeWindow() else { return navigation.finish() }
     window.host.referrer = referrer
-    let scripts = ((try? PageScriptFiles(page: scriptPage(of: page)).sources(for: html)) ?? [:])
+    frames.connect(window.host, policies: policies)
+    let policy = PageScriptPolicy(checking: policies?.scriptPolicy)
+    let sandboxesOrigin = navigation.sandboxesOrigin || policies?.sandboxesOrigin == true
+    let page = scriptPage(of: frames.page)
+    let scripts = ((try? PageScriptFiles(page: page).sources(for: html)) ?? [:])
       .filter { !$0.value.url.hasSuffix(PageScriptFiles.reportPath) }
     var runner = DocumentScripts(
       runner: PageScriptRunner(
@@ -43,8 +52,8 @@ struct FrameDocument {
         },
         document: window.host),
       aboutBaseURL: url == "about:srcdoc" ? baseURL : nil,
-      origin: navigation.sandboxesOrigin
-        ? .opaque(OpaqueOriginID()) : URLOrigin.origin(of: originURL, urls: window.host.urls),
+      origin: URLOrigin.origin(
+        of: originURL, isSandboxed: sandboxesOrigin, urls: window.host.urls),
       host: window.host, referrerPolicy: referrerPolicy, documentURL: url, policy: policy)
     var tree = DocumentTree()
     let document = markup.parse(html, into: &tree, scripts: &runner)

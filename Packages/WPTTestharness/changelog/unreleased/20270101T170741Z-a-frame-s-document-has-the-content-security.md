@@ -1,0 +1,1 @@
+- A frame's document has the Content Security Policies its response delivers, or those it inherits, in place of the page's (#3904).

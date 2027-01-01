@@ -1,8 +1,11 @@
 import DOM
 import DocumentParser
 import Foundation
+import ScriptEngineInterface
 import Testing
 import WPTTestharness
+import WebSecurity
+import WebURL
 
 @MainActor
 @Suite struct PagePoliciesTests {
@@ -66,5 +69,33 @@ import WPTTestharness
 
     #expect(before.policies.isEmpty)
     #expect(after.policies.count == 1)
+  }
+
+  @Test func anInheritedListKeepsItsPoliciesAndWhatSelfStandsFor() throws {
+    let html = try String(
+      contentsOf: Suite.fixture("content-security-policy/meta-policies.html"), encoding: .utf8)
+    var tree = DocumentTree()
+    let document = tree.parseDocument(html)
+    tree.dom.setURL("about:srcdoc", of: document)
+    let parents = CSPList(
+      contentSecurityPolicy: ["script-src 'self'"], contentSecurityPolicyReportOnly: [],
+      responseURL: try #require(WebURL("https://example.org/page.html")))
+    let policies = PagePolicies(inheriting: parents)
+
+    #expect(directives(of: document, in: tree, by: policies) == ["script-src", "img-src"])
+    #expect(
+      policies.list(of: document, in: tree.dom).selfOrigin.serialized == "https://example.org")
+    #expect(policies.hasHeaderPolicies)
+  }
+
+  @Test func anEnforcedSandboxDirectiveWithoutAllowSameOriginSandboxesTheOrigin() {
+    let sandboxes = { (name: String, value: String) in
+      PagePolicies(servedHeaders: [HeaderEntry(name: name, value: value)]).sandboxesOrigin
+    }
+
+    #expect(sandboxes("Content-Security-Policy", "sandbox allow-scripts"))
+    #expect(!sandboxes("Content-Security-Policy", "sandbox allow-scripts Allow-Same-Origin"))
+    #expect(!sandboxes("Content-Security-Policy-Report-Only", "sandbox"))
+    #expect(!sandboxes("Content-Security-Policy", "script-src 'self'"))
   }
 }

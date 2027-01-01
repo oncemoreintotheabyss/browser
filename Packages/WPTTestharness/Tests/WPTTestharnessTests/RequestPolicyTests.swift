@@ -51,7 +51,7 @@ private final class MarkerRequestPolicy: RequestPolicyChecking {
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
       headerRules: PermissiveHeaderRules(), urls: FoundationURLs(), encodings: PageEncodings(),
-      requestPolicy: MarkerRequestPolicy(), fetcher: fetcher)
+      policies: GivenPolicies(requestPolicy: MarkerRequestPolicy()), fetcher: fetcher)
 
     #expect(
       results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 6),

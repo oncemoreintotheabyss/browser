@@ -1,9 +1,10 @@
 import ScriptEngineInterface
 
-/// The requests the page's window makes, and the navigations of its iframes, checked against
-/// its Content Security Policy before they go to the page's fetches: a blocked one is answered
-/// with a network error, as a task, and its violations are reported at the document. The
-/// requests a frame's document makes are not checked: they are that document's, not the page's.
+/// The requests one document's window makes, and the navigations of its iframes, checked
+/// against its Content Security Policy before they go to the run's fetches: a blocked one is
+/// answered with a network error, as a task, and its violations are reported at the document.
+/// An about:blank document made in it shares its fetcher but is another client, whose
+/// requests are not checked.
 ///
 /// https://fetch.spec.whatwg.org/#main-fetch
 @MainActor
@@ -12,15 +13,17 @@ final class PolicedFetches: ResourceFetching {
   private let fetches: PageFetches
   private let timers: any TimerScheduling
 
-  /// The page's host, which has this as its fetcher.
-  weak var host: DocumentHost?
+  /// The document's host, which has this as its fetcher.
+  private weak var host: DocumentHost?
 
   init(
-    checking: any RequestPolicyChecking, fetches: PageFetches, timers: any TimerScheduling
+    checking: any RequestPolicyChecking, fetches: PageFetches, timers: any TimerScheduling,
+    host: DocumentHost
   ) {
     self.checking = checking
     self.fetches = fetches
     self.timers = timers
+    self.host = host
   }
 
   func fetch(

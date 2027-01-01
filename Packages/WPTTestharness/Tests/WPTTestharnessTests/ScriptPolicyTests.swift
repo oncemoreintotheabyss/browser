@@ -72,7 +72,7 @@ final class MarkerScriptPolicy: ScriptPolicyChecking {
     let policy = MarkerScriptPolicy()
     let results = try page.run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
-      urls: FoundationURLs(), scriptPolicy: policy)
+      urls: FoundationURLs(), policies: GivenPolicies(scriptPolicy: policy))
 
     #expect(results.harnessStatus == .completed)
     #expect(
@@ -86,8 +86,9 @@ final class MarkerScriptPolicy: ScriptPolicyChecking {
       resources: Self.package.appending(path: "Suites/wpt/resources"))
     let results = try page.run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
-      urls: FoundationURLs(), trustedTypes: EveryScriptTrusted(),
-      scriptPolicy: MarkerScriptPolicy())
+      urls: FoundationURLs(),
+      policies: GivenPolicies(
+        scriptPolicy: MarkerScriptPolicy(), trustedTypes: EveryScriptTrusted()))
 
     #expect(
       results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 3),
@@ -98,8 +99,8 @@ final class MarkerScriptPolicy: ScriptPolicyChecking {
     let fetcher = FixtureFileFetcher(root: Self.package.appending(path: "Tests/Fixtures/wpt"))
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
-      urls: FoundationURLs(), encodings: PageEncodings(), scriptPolicy: MarkerScriptPolicy(),
-      fetcher: fetcher)
+      urls: FoundationURLs(), encodings: PageEncodings(),
+      policies: GivenPolicies(scriptPolicy: MarkerScriptPolicy()), fetcher: fetcher)
 
     #expect(
       results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 5),
@@ -111,7 +112,7 @@ final class MarkerScriptPolicy: ScriptPolicyChecking {
     let policy = MarkerScriptPolicy()
     _ = try page.run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
-      urls: FoundationURLs(), scriptPolicy: policy)
+      urls: FoundationURLs(), policies: GivenPolicies(scriptPolicy: policy))
 
     let origin = "http://web-platform.test:8000"
     #expect(

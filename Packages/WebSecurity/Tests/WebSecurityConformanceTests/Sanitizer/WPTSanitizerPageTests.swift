@@ -43,13 +43,12 @@ import WPTTestharness
     let suiteFolder = WPTNotRunYetTests.suiteFolder
     let origin = path.contains(".https.") ? TestharnessPage.secureOrigin : TestharnessPage.origin
     let page = TestharnessPage(path: path, root: suiteFolder, origin: origin)
-    let headers = page.servedHeaders
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
       computedStyle: NoPageComputedStyle(), headerRules: PermissiveHeaderRules(),
       urls: PageURLs(), forms: PageForms(), encodings: PageEncodings(),
-      trustedTypes: PageTrustedTypes(servedHeaders: headers), sanitizing: PageSanitizing(),
-      webSockets: PageWebSockets(servedHeaders: headers), fetcher: CheckoutFetcher(page: page))
+      sanitizing: PageSanitizing(), policies: PageDocumentPolicies(page: page),
+      fetcher: CheckoutFetcher(page: page))
     let file = WPTTestFile(
       path: path, suiteFolder: suiteFolder, fetchedFolders: WPTNotRunYetTests.fetchedFolders)
     let counted = try WPTSubtestCounter().count(file)

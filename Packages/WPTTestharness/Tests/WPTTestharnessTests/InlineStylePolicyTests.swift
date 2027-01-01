@@ -53,7 +53,7 @@ private final class MarkerStylePolicy: InlineStyleChecking {
 
     let results = try page.run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
-      inlineStyles: MarkerStylePolicy())
+      policies: GivenPolicies(inlineStyles: MarkerStylePolicy()))
 
     #expect(results.caseResults.map(\.outcome) == [.pass, .pass], "\(results.caseResults)")
   }

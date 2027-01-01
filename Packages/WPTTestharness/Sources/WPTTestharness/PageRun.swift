@@ -68,9 +68,10 @@ final class PageRun {
   /// Content Security Policy.
   func parse(
     _ html: String, as markup: PageMarkup, scripts: [String: ScriptSource],
-    referrerPolicy: String = "", policy: PageScriptPolicy = PageScriptPolicy(checking: nil)
+    referrerPolicy: String = "", policies: (any DocumentPolicies)? = nil
   ) -> DocumentTree {
     guard let realm else { return DocumentTree() }
+    let policy = PageScriptPolicy(checking: policies?.scriptPolicy)
     var runner = DocumentScripts(
       runner: PageScriptRunner(
         realm: realm, documentURL: url, externalScripts: scripts,
@@ -79,8 +80,10 @@ final class PageRun {
           policy.allowsInline($0, text: $1, isParserInserted: true, in: $2, reportingTo: host)
         },
         document: host),
-      aboutBaseURL: nil, origin: URLOrigin.origin(of: url, urls: host.urls), host: host,
-      referrerPolicy: referrerPolicy, documentURL: url, policy: policy)
+      aboutBaseURL: nil,
+      origin: URLOrigin.origin(
+        of: url, isSandboxed: policies?.sandboxesOrigin == true, urls: host.urls),
+      host: host, referrerPolicy: referrerPolicy, documentURL: url, policy: policy)
     var tree = DocumentTree()
     let document = markup.parse(html, into: &tree, scripts: &runner)
     runner.prepare(document, in: &tree)

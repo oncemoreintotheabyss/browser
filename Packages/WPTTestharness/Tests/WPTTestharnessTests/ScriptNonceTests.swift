@@ -41,7 +41,8 @@ private final class HeaderDelivery: ContentSecurityPolicyDelivery {
 
     let results = try page.run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
-      urls: FoundationURLs(), policyDelivery: HeaderDelivery(), scriptPolicy: policy)
+      urls: FoundationURLs(),
+      policies: GivenPolicies(scriptPolicy: policy, policyDelivery: HeaderDelivery()))
 
     #expect(results.caseResults.map(\.outcome) == [.pass], "\(results.caseResults)")
     #expect(policy.nonces == ["inserted-nonce"])

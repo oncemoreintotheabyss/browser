@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<title>The policies of a page's frames' documents</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script src="/support/report-policies.js"></script>
+<body>
+<script>
+const origin = "http://web-platform.test:8000";
+const waiting = new Map();
+const reports = new Map();
+addEventListener("message", ({ data }) => {
+  reports.set(data.name, data);
+  waiting.get(data.name)?.(data);
+});
+
+function report(name) {
+  return new Promise((resolve) => {
+    if (reports.has(name)) return resolve(reports.get(name));
+    waiting.set(name, resolve);
+  });
+}
+
+function addFrame(attributes) {
+  const frame = document.createElement("iframe");
+  for (const [name, value] of Object.entries(attributes)) frame.setAttribute(name, value);
+  document.body.appendChild(frame);
+}
+
+const markup = (name) =>
+  `<script src="${origin}/support/report-policies.js"><\/script>`
+  + `<script>reportPolicies("${name}")<\/script>`;
+
+promise_test(async () => {
+  reportPolicies("page");
+  const { blocked, violations, base } = await report("page");
+  assert_array_equals(blocked, ["first"]);
+  assert_array_equals(violations, ["first"]);
+  assert_equals(base, `${origin}/support/first/`);
+}, "the page's policies are the caller's");
+
+promise_test(async () => {
+  addFrame({ src: "/support/policed-frame.html" });
+  const { blocked, violations, base } = await report("delivered");
+  assert_array_equals(blocked, ["second"]);
+  // The events are fired in tasks, after the scripts that follow.
+  assert_array_equals(violations, ["the allowed script ran", "second", "second", "second"]);
+  assert_equals(base, `${origin}/support/second/`);
+}, "a frame's document has the policies its response delivers, and hears of their violations");
+
+promise_test(async () => {
+  const { blocked, base } = await report("delivered, then inherited");
+  assert_array_equals(blocked, ["second"]);
+  assert_equals(base, `${origin}/support/second/`);
+}, "a srcdoc document in a frame has the frame's policies");
+
+promise_test(async () => {
+  addFrame({ srcdoc: markup("srcdoc") });
+  const { blocked, violations } = await report("srcdoc");
+  assert_array_equals(blocked, ["first"]);
+  assert_array_equals(violations, ["first"]);
+}, "a srcdoc document has the page's policies");
+
+promise_test(async () => {
+  addFrame({ src: `data:text/html,${encodeURIComponent(markup("data"))}` });
+  const { blocked } = await report("data");
+  assert_array_equals(blocked, ["first"]);
+}, "a data: document has the page's policies");
+
+promise_test(async () => {
+  addFrame({ src: "/support/opaque-frame.html" });
+  const { blocked, origin: frameOrigin } = await report("opaque");
+  assert_array_equals(blocked, []);
+  assert_equals(frameOrigin, "null");
+}, "a document whose policies sandbox its origin has an opaque one");
+</script>

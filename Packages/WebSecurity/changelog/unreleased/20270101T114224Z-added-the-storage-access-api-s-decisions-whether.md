@@ -1,0 +1,1 @@
+- Added the Storage Access API's decisions: whether a document can reach its unpartitioned cookies, how a request for access is answered, and which requests it covers.

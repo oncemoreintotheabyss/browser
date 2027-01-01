@@ -1,0 +1,1 @@
+- Load a document's stylesheets once with `DocumentStylesheets.load(in:document:loader:)`, and apply them as a script changes it: `PageComputedStyle.stylesheets`.

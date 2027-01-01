@@ -10,71 +10,79 @@ import Infra
 /// or `text/css` (ASCII case-insensitive); its `media` attribute limits
 /// where it applies. SVG's `style` element works the same way.
 ///
-/// Without a loader, `<link rel=stylesheet>` and `@import` are left out:
-/// `authorStylesheets(in:document:)` reads only `style` elements. With one,
-/// `authorStylesheets(in:document:loader:)` also fetches linked stylesheets
-/// and imports, in document order.
+/// `<link rel=stylesheet>` and `@import` need fetching: `load(in:document:loader:)` does, and
+/// `authorStylesheets(in:document:loaded:)` puts what it loaded where the document has it now.
+/// Without it they are left out.
 ///
 /// A `style` element that `policy` does not allow is left out, as its CSP would have it.
 public enum DocumentStylesheets {
+  /// The document's stylesheets in tree order. A `style` element or linked stylesheet in
+  /// `loaded` is taken from there; a linked one that is not is left out, and a `style`
+  /// element that is not is read without its `@import`s.
   public static func authorStylesheets(
-    in tree: DOMTree, document: NodeID, policy: (any InlineStylePolicy)? = nil
+    in tree: DOMTree, document: NodeID, loaded: LoadedStylesheets = LoadedStylesheets(),
+    policy: (any InlineStylePolicy)? = nil
   ) -> [Stylesheet] {
-    var sheets: [Stylesheet] = []
-    for node in tree.descendants(of: document) where tree.kind(of: node) == .element {
-      guard let text = styleElementText(node, in: tree, policy: policy) else { continue }
-      var sheet = Stylesheet(parsing: text, origin: .author)
-      limit(&sheet, toMediaOf: node, in: tree)
-      if let parent = tree.parent(of: node) { sheet.rootImplicitScopes(at: parent) }
-      sheets.append(sheet)
+    pendingStylesheets(in: tree, document: document, policy: policy).compactMap { pending in
+      guard var sheet = loaded[pending.source] ?? pending.source.withoutLoading else { return nil }
+      if let media = pending.media { sheet.limit(to: MediaQueryParser.parseList(media)) }
+      if let parent = pending.ownerParent { sheet.rootImplicitScopes(at: parent) }
+      return sheet
     }
-    return sheets
   }
 
   /// The `style` elements and `link` elements with `rel=stylesheet`, in
   /// tree order, with every `@import` loaded through `loader`. A linked
-  /// stylesheet that fails to load is left out. Every stylesheet is loaded
-  /// at once, so a document waits for its slowest stylesheet, not for the
-  /// sum of them.
+  /// stylesheet that fails to load is left out.
   public static func authorStylesheets(
     in tree: DOMTree, document: NodeID, loader: any StylesheetLoading,
     policy: (any InlineStylePolicy)? = nil
   ) async -> [Stylesheet] {
-    let pending = pendingStylesheets(in: tree, document: document, policy: policy)
-    let loaded = await withTaskGroup(of: (index: Int, sheet: Stylesheet?).self) { group in
-      for (index, stylesheet) in pending.enumerated() {
-        group.addTask { (index, await stylesheet.load(with: loader)) }
+    let loaded = await load(in: tree, document: document, loader: loader, policy: policy)
+    return authorStylesheets(in: tree, document: document, loaded: loaded, policy: policy)
+  }
+
+  /// Loads the document's stylesheets with their `@import`s, each once however often the
+  /// document has it. Every one is loaded at once, so a document waits for its slowest
+  /// stylesheet, not for the sum of them.
+  public static func load(
+    in tree: DOMTree, document: NodeID, loader: any StylesheetLoading,
+    policy: (any InlineStylePolicy)? = nil
+  ) async -> LoadedStylesheets {
+    let sources = sources(in: tree, document: document, policy: policy)
+    return await withTaskGroup(of: (PendingStylesheet.Source, Stylesheet?).self) { group in
+      for source in sources {
+        group.addTask { (source, await source.load(with: loader)) }
       }
-      var sheets = [Stylesheet?](repeating: nil, count: pending.count)
-      for await result in group {
-        sheets[result.index] = result.sheet
+      var loaded = LoadedStylesheets()
+      for await (source, sheet) in group {
+        loaded[source] = sheet
       }
-      return sheets
-    }
-    return zip(pending, loaded).compactMap { stylesheet, sheet in
-      guard var sheet else { return nil }
-      if let media = stylesheet.media {
-        sheet.limit(to: MediaQueryParser.parseList(media))
-      }
-      if let parent = stylesheet.ownerParent { sheet.rootImplicitScopes(at: parent) }
-      return sheet
+      return loaded
     }
   }
 
   /// How many stylesheets `authorStylesheets(in:document:loader:policy:)` asks its loader for
   /// before it has read any it fetched: one per linked stylesheet and one per `@import` in a
-  /// `style` element, each requested with no base URL. The `@import`s of fetched stylesheets
-  /// come later, with the importing stylesheet's URL as their base. A caller can count these
-  /// before any fetch starts.
+  /// `style` element, once for those the document has twice, each requested with no base URL.
+  /// The `@import`s of fetched stylesheets come later, with the importing stylesheet's URL as
+  /// their base. A caller can count these before any fetch starts.
   public static func fetchCountBeforeReading(
     in tree: DOMTree, document: NodeID, policy: (any InlineStylePolicy)? = nil
   ) -> Int {
-    pendingStylesheets(in: tree, document: document, policy: policy).reduce(0) { count, pending in
-      switch pending.source {
+    sources(in: tree, document: document, policy: policy).reduce(0) { count, source in
+      switch source {
       case .link: count + 1
       case .text(let text): count + Stylesheet(parsing: text, origin: .author).imports.count
       }
     }
+  }
+
+  /// What the document's stylesheets are loaded from, each once.
+  private static func sources(
+    in tree: DOMTree, document: NodeID, policy: (any InlineStylePolicy)?
+  ) -> Set<PendingStylesheet.Source> {
+    Set(pendingStylesheets(in: tree, document: document, policy: policy).map(\.source))
   }
 
   /// The document's `style` and linked stylesheets, in tree order, not
@@ -110,13 +118,6 @@ public enum DocumentStylesheets {
     let text = childText(of: node, in: tree)
     if let policy, !policy.allowsStyleElement(node, text: text, in: tree) { return nil }
     return text
-  }
-
-  /// A `media` attribute limits the whole stylesheet.
-  private static func limit(_ sheet: inout Stylesheet, toMediaOf node: NodeID, in tree: DOMTree) {
-    if let media = tree.attribute(localName: "media", namespace: nil, of: node) {
-      sheet.limit(to: MediaQueryParser.parseList(media))
-    }
   }
 
   /// "Child text content": the data of the element's text children.

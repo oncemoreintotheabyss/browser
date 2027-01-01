@@ -6,14 +6,14 @@ import StyleOutput
 import Typesetting
 
 /// `getComputedStyle()` for a page's scripts: the page's document styled whole, with the
-/// user-agent stylesheet and its own `style` elements, less the inline styles `policy` blocks.
+/// user-agent stylesheet, its own `style` elements, and the stylesheets loaded for it, less the
+/// inline styles `policy` blocks.
 ///
 /// A script reads many values between two changes, so the last document styled is kept until
-/// something its style comes from changes: its tree, `environment`, or `policy`.
+/// something its style comes from changes: its tree, `environment`, `policy`, or `stylesheets`.
 ///
-/// Linked and imported stylesheets are not applied. Custom properties and Style's own
-/// properties (`StyledDocument.isOwnProperty(_:)`) are not in `ComputedStyle`: they come from
-/// `StyledDocument`, and read as empty on a pseudo-element.
+/// Custom properties and Style's own properties (`StyledDocument.isOwnProperty(_:)`) are not in
+/// `ComputedStyle`: they come from `StyledDocument`, and read as empty on a pseudo-element.
 public final class PageComputedStyle: ComputedStyleReading {
   /// What the page's media queries and viewport units are answered from.
   public var environment: MediaEnvironment {
@@ -23,6 +23,12 @@ public final class PageComputedStyle: ComputedStyleReading {
   /// Which inline styles apply; nil for all of them. Set it again whenever what it allows
   /// changes, which cannot be seen from here.
   public var policy: (any InlineStylePolicy)? {
+    didSet { lastStyled = nil }
+  }
+
+  /// The document's linked and imported stylesheets loaded so far. Those that are not here are
+  /// not applied.
+  public var stylesheets = LoadedStylesheets() {
     didSet { lastStyled = nil }
   }
 
@@ -90,7 +96,8 @@ public final class PageComputedStyle: ComputedStyleReading {
     let state = TreeState(
       tree: dom.identity, mutationCount: dom.mutationCount, document: document)
     if let lastStyled, lastStyled.state == state { return lastStyled.styled }
-    let author = DocumentStylesheets.authorStylesheets(in: dom, document: document, policy: policy)
+    let author = DocumentStylesheets.authorStylesheets(
+      in: dom, document: document, loaded: stylesheets, policy: policy)
     let styled = StyleResolver(
       stylesheets: [.userAgentHTML] + author, environment: environment, textMeasurer: textMeasurer
     ).style(dom, document: document, policy: policy)

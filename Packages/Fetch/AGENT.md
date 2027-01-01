@@ -118,6 +118,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   A page's `Referrer-Policy` and `Content-Security-Policy` come from the `.headers` file beside it (`WPTPageHeaders`), as its client's referrer policy and CSP list; a `<meta name="referrer">` in its markup (`WPTPageMetaReferrer`, read with HTMLParser's tokenizer) replaces the header's policy.
   A page's URLs resolve against its document base URL, its first `base` element's, as HTMLElements computes it (`PageBaseURLs`, #3132).
   A request whose `ResourceClient` is a frame's document has that document as its client instead (#2411): its URL, origin, srcdoc ancestor, and referrer policy, with the page's other policies.
+  A top-level navigation that names no client is the page's own, which goes out as the browser's (`Request.navigation(to:)`, #4128).
   Not run: the `.html` pages that need workers, service workers, images, or style sheets, and `idlharness.https.any.js` (WebIDL's).
   A page is served from `http://web-platform.test:8000`, an `.https.` page from `https://web-platform.test:8443`, and an `.h2.` page over HTTP/2 from `https://web-platform.test:9000` (`WPTPageRun.origin`).
   `fetch()` streams: `PageFetcher.fetchStreaming` answers with the head, reads the body ahead of the page into a buffer of up to 1 MB (`PageResponseBody`), as a browser's network layer does, so a body the page never reads still frees its connection, and an abort cancels the fetch or its body, closing the connection (#1911).

@@ -55,6 +55,33 @@ import WebURL
     #expect(accept?.hasPrefix("text/html") == (initiator == "prefetch"))
   }
 
+  @Test func aTopLevelNavigationWithNoClientIsTheBrowsers() async throws {
+    let response = await response(
+      ResourceRequest(
+        url: "https://page.test/top.txt", mode: "navigate", credentials: "include",
+        destination: "document"),
+      from: fetcher(pageURL: "https://page.test/top.txt"))
+
+    #expect(response?.status == 200)
+    let sent = try #require(network.requests.first)
+    #expect(sent.client == nil)
+    #expect(sent.headerList.get("Sec-Fetch-Site") == "none")
+    #expect(sent.headerList.get("Sec-Fetch-Dest") == "document")
+    #expect(sent.headerList.get("Referer") == nil)
+  }
+
+  @Test func aTopLevelNavigationADocumentAskedForIsThatDocuments() async throws {
+    _ = await response(
+      ResourceRequest(
+        url: "https://page.test/top.txt", mode: "navigate", credentials: "include",
+        destination: "document", client: ResourceClient(url: "https://page.test/")),
+      from: fetcher(pageURL: "https://page.test/"))
+
+    let sent = try #require(network.requests.first)
+    #expect(sent.client != nil)
+    #expect(sent.headerList.get("Sec-Fetch-Site") == "same-origin")
+  }
+
   @Test func scriptsDoNotSeeAnOpaqueResponse() async {
     let response = await response(
       ResourceRequest(url: "http://fixture.test/top.txt", mode: "no-cors"), from: fetcher())

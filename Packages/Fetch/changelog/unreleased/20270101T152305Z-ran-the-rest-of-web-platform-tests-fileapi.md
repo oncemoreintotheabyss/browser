@@ -1,0 +1,1 @@
+- Ran the rest of web-platform-tests' FileAPI pages that need no worker, form submission, or chosen file.

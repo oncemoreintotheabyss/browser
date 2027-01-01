@@ -1,0 +1,1 @@
+- Run web-platform-tests' `event-data.any.js`, whose stream never ends, and the EventSource constructor test in its worker folder.

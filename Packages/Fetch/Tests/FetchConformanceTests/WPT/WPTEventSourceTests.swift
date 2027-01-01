@@ -4,14 +4,15 @@ import WPTPageFetching
 /// web-platform-tests' `eventsource/` files, run whole through `WPTTestharness` as
 /// `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore, where the bindings'
 /// `EventSource` reads its event stream through `fetch()` going to wptserve; the `.htm` files
-/// run it in an iframe's window. The worker folders, and `event-data.any.js`, whose stream never
-/// ends while a test page's fetch answers with the body whole (#1911), are not run yet
-/// (`WPTNotRunYetTests` counts them).
+/// run it in an iframe's window. The worker folders' other files, which start a worker, are not
+/// run yet (`WPTNotRunYetTests` counts them).
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"),
   .timeLimit(WPTPageSlots.suiteTimeLimit))
 struct WPTEventSourceTests {
   static let files = [
+    "eventsource/dedicated-worker/eventsource-constructor-no-new.any.js",
+    "eventsource/event-data.any.js",
     "eventsource/eventsource-close.window.js",
     "eventsource/eventsource-constructor-document-domain.window.js",
     "eventsource/eventsource-constructor-empty-url.any.js",

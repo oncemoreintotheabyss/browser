@@ -62,7 +62,7 @@ The navigation's request has the element's `referrerpolicy`, or `no-referrer` wh
 `URLSearchParams` when the host has `FormEntryEncoding`, standing alone or as a `URL`'s `searchParams`, which it updates when its list changes.
 `URL` when the host has both `URLParsing` and `FormEntryEncoding` (#975): each one keeps the attributes the page's parser gave, and its setters hand the page the URL's `href` and get the changed URL back; `webkitURL` names it too.
 `URL.createObjectURL()` and `revokeObjectURL()` (#2076) keep a blob URL store in the realm, its URLs in the document's origin; `Request` and `XMLHttpRequest`'s `open()` resolve a `blob:` URL against it as they parse it, and the request carries the blob's bytes and type to the page's fetcher as its `blobURLEntry`.
-An image's, media element's, or stylesheet link's request carries it too (#3922); a `script`'s or an iframe's, which the page makes, does not yet (#3923).
+An image's, media element's, or stylesheet link's request carries it too (#3922); for a `script`'s, an iframe's, or an opened window's, which the page makes, its `ScriptElementPreparation` or `FrameNavigation` does (#3923).
 `URLPattern` when the host has `URLPatternCompiling` (#1277): each one keeps the page's compiled pattern, which gives its getters and matches for `test()` and `exec()`; the bindings convert the IDL's overloads and union and build the `URLPatternResult`.
 The proposed `URLPattern.compareComponent()` and `generate()` (#1977), which the page's patterns answer, as Chromium has them.
 `Node`'s `compareDocumentPosition()`, `isEqualNode()`, `lookupPrefix()`, `lookupNamespaceURI()`, and `isDefaultNamespace()`, with the `DOCUMENT_POSITION_*` constants (#2577), are the DOM's own.

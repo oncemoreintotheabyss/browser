@@ -39,4 +39,18 @@ import Testing
     #expect(Set(others.map(\.destination)) == ["style", "video"])
     #expect(others.allSatisfy { $0.blobURLEntry == blob })
   }
+
+  @Test func aScriptElementAndANavigationCarryTheBlobTheirURLNamedBeforeItWasRevoked() throws {
+    let frames = ManualFrames()
+    let scripts = ManualScripts()
+    let page = DocumentPage(
+      "bindings.html", urls: PageURLs(), forms: PageForms(), frames: frames,
+      url: "https://example.org/dir/page.html", scripts: scripts)
+    try page.run("blob-url-documents.js")
+    let blob = ResourceBlob(bytes: Array("Blob's data".utf8), type: "text/html")
+
+    #expect(scripts.preparations.map(\.blobURLEntry) == [blob, nil])
+    #expect(frames.navigations.map(\.destination) == ["iframe", "document", "iframe", "document"])
+    #expect(frames.navigations.map(\.blobURLEntry) == [blob, blob, blob, nil])
+  }
 }

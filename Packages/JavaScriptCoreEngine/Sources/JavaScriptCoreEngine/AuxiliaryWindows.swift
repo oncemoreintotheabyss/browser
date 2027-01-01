@@ -74,7 +74,8 @@ final class AuxiliaryWindows {
         guard let self, navigations[window] == number else { return }
         navigations[window] = nil
       },
-      client: opener.host.resourceClient, destination: "document", referrerPolicy: referrerPolicy)
+      client: opener.host.resourceClient, destination: "document", referrerPolicy: referrerPolicy,
+      blobURLEntry: opener.blobURLEntry(of: url))
     frames.loadFrame(.url(url), navigation: navigation)
   }
 

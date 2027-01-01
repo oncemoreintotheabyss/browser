@@ -1,2 +1,0 @@
-(harness)
-Test font loads if it matches font-src.

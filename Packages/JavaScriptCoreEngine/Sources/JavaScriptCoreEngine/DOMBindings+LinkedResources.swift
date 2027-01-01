@@ -1,25 +1,28 @@
 import DOM
 import ScriptEngineInterface
 
-/// Native functions behind a `link` element's stylesheet: `Bindings/HTMLLinkElement.js` decides
-/// when a link fetches and from which URL, and the page's ``ResourceFetching`` fetches it as a
-/// style. The bindings tell it when a script connects a `link` or changes one's attributes.
+/// Native functions behind the resources a `link` element links to: `Bindings/LinkedResources.js`
+/// decides when a link fetches, from which URL, and as what, and the page's
+/// ``ResourceFetching`` fetches it. The bindings tell it when a script connects a `link` or
+/// changes one's attributes.
 ///
 /// https://html.spec.whatwg.org/multipage/semantics.html#fetching-and-processing-a-resource-from-a-link-element
 extension DOMBindings {
-  func installStyleSheetLinkFunctions() {
-    // `fetchStyleSheet(fields, answer)`: `fields` is the URL, mode, credentials mode, referrer
-    // policy, and integrity. `answer` gets whether the stylesheet loaded. False, and no
+  func installLinkedResourceFunctions() {
+    // `fetchLinkedResource(fields, answer)`: `fields` is the URL, mode, credentials mode,
+    // referrer policy, integrity, and destination. `answer` gets whether a response came,
+    // rather than a network error, and whether it is a stylesheet's success. False, and no
     // request, when the page has no Fetch.
-    define("fetchStyleSheet") { [unowned self] arguments in
-      guard let fetcher = self.host.fetcher, arguments.values.count > 1 else {
+    define("fetchLinkedResource") { [unowned self] arguments in
+      let fields = arguments.strings(0)
+      guard let fetcher = self.host.fetcher, arguments.values.count > 1, fields.count > 5 else {
         return .boolean(false)
       }
       let answer = arguments.values[1]
-      let request = self.potentialCORSRequest(arguments.strings(0), destination: "style")
-      fetcher.fetch(request) { [weak self] response in
+      fetcher.fetch(self.potentialCORSRequest(fields, destination: fields[5])) {
+        [weak self] response in
         guard let self else { return }
-        self.callFromHost(answer, withArguments: [self.isStyleSheet(response)])
+        self.callFromHost(answer, withArguments: [response != nil, self.isStyleSheet(response)])
       }
       return .boolean(true)
     }
@@ -60,7 +63,7 @@ extension DOMBindings {
 
   /// Hands the link bindings each `link` element that became connected since the last
   /// mutation, in tree order. Every mutation that can connect an element calls this.
-  func updateStyleSheetLinks() {
+  func updateLinks() {
     guard mayHaveInsertedLinks, let document = host.document else { return }
     let links = linkElements(in: document)
     let newlyConnected = links.filter { !connectedLinks.contains($0) }

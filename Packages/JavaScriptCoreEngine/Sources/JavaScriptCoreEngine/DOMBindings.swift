@@ -111,7 +111,7 @@ final class DOMBindings {
     installImageFunctions()
     installCanvasFunctions()
     installMediaFunctions()
-    installStyleSheetLinkFunctions()
+    installLinkedResourceFunctions()
     installMarkupFunctions()
     installResponseDocumentFunctions()
     installTextEditingFunctions()

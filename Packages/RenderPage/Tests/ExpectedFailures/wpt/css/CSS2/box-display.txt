@@ -5,7 +5,6 @@ box-generation-001.xht
 box-generation-002.xht
 containing-block-023.xht
 containing-block-028.xht
-containing-block-029.xht
 display-012.xht
 display-013.xht
 root-box-002.xht

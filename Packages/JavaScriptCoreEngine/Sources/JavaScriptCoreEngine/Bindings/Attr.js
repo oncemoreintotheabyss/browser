@@ -239,6 +239,7 @@
     Object.defineProperty(Document.prototype, name, { value, writable: true, enumerable: true, configurable: true });
   }
 
+  Object.defineProperty(Attr.prototype, Symbol.toStringTag, { value: "Attr", configurable: true });
   bindings.expose("Attr", Attr);
   bindings.expose("NamedNodeMap", NamedNodeMap);
 })

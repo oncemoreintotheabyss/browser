@@ -1,0 +1,1 @@
+- Fixed a `Blob` made from a detached buffer or a `select` element, which threw.

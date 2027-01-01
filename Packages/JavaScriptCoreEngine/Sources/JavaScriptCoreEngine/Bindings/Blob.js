@@ -6,6 +6,7 @@
   const blobs = bindings.sharedWeakMap("blobs");
   const chunkSize = 65536;
   const files = bindings.sharedWeakMap("files");
+  const bufferDetached = Object.getOwnPropertyDescriptor(ArrayBuffer.prototype, "detached").get;
 
   function state(blob) {
     const found = blobs.get(blob);
@@ -58,9 +59,13 @@
   }
 
   // A BlobPart as Web IDL converts the union (BufferSource or Blob or USVString): the bytes
-  // of a buffer or blob, copied now, or a string, whose line endings wait for the options.
+  // of a buffer or blob, copied now, none from a detached buffer, or a string, whose line
+  // endings wait for the options.
+  // https://webidl.spec.whatwg.org/#dfn-get-buffer-source-copy
   function blobPart(part) {
     if (blobs.has(part)) return blobs.get(part).bytes;
+    const buffer = ArrayBuffer.isView(part) ? part.buffer : part;
+    if (bindings.isArrayBuffer(buffer) && bufferDetached.call(buffer)) return new Uint8Array(0);
     if (bindings.isArrayBuffer(part)) return new Uint8Array(part.slice(0));
     if (ArrayBuffer.isView(part)) return new Uint8Array(new Uint8Array(part.buffer, part.byteOffset, part.byteLength));
     return `${part}`;

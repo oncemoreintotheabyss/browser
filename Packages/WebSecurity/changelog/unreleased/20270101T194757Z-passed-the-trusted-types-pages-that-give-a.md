@@ -1,0 +1,1 @@
+- Passed the trusted-types pages that give a frame its policies with header pipes.

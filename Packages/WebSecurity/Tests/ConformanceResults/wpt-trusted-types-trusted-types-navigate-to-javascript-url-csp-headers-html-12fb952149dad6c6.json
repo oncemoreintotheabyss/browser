@@ -1,8 +1,8 @@
 {
   "area" : "Networking",
   "errata" : 0,
-  "errors" : 15,
-  "expectedFailures" : 15,
+  "errors" : 0,
+  "expectedFailures" : 14,
   "name" : "wpt trusted-types",
   "package" : "WebSecurity",
   "passing" : 0,
@@ -14,6 +14,6 @@
   "skipped" : 0,
   "spec" : "trusted-types",
   "suite" : "wpt",
-  "total" : 15,
-  "upstreamTotal" : 15
+  "total" : 14,
+  "upstreamTotal" : 14
 }

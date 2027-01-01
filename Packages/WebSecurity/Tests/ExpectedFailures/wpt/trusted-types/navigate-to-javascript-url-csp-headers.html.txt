@@ -1,4 +1,3 @@
-(harness)
 Mixing enforce and report-only require-trusted-types-for directives: behave like one enforced 'script'.
 Multiple enforce require-trusted-types-for directives: one violation reported for each require-trusted-types-for 'script', invalid sink groups ignored.
 Multiple report-only require-trusted-types-for directives: one violation reported for each require-trusted-types-for 'script', invalid sink groups ignored.

@@ -35,17 +35,20 @@ extension CSPList {
     return result
   }
 
-  /// EnsureCSPDoesNotBlockStringCompilation, without Trusted Types: `eval()` and `Function()`
-  /// are blocked by a `script-src` (or else `default-src`) without `'unsafe-eval'`. `source` is
-  /// the code to compile, for the sample.
+  /// EnsureCSPDoesNotBlockStringCompilation, from its loop over the policies: `eval()` and
+  /// `Function()` are blocked by a `script-src` (or else `default-src`) without
+  /// `'unsafe-eval'`, or `'trusted-types-eval'` where an enforced policy requires trusted
+  /// types. `source` is the code to compile, for the sample, once the Trusted Types API has
+  /// made it compliant.
   ///
   /// https://w3c.github.io/webappsec-csp/#can-compile-strings
   public func shouldBlockStringCompilation(source: String) -> CSPCheckResult {
+    let requiresTrustedTypes = requiresTrustedTypes(includingReportOnly: false)
     var result = CSPCheckResult.allowed
     for policy in policies {
-      guard let directive = Self.scriptDirective(policy), !directive.contains(.unsafeEval) else {
-        continue
-      }
+      guard let directive = Self.scriptDirective(policy), !directive.contains(.unsafeEval),
+        !(requiresTrustedTypes && directive.contains(.trustedTypesEval))
+      else { continue }
 
       let sample = CSPViolation.sample(of: source, for: directive)
       result.add(

@@ -123,7 +123,7 @@ The document owns its `CSPList` (the policy container's), adds `<meta>` policies
 - The script directives' "potentially report hash" (`'report-sha256'` and friends) needs the response body and the Reporting API: not done.
 - Trusted Types' CSP checks (#2678) are `CSPList`'s: whether `trusted-types` blocks creating a policy, whether `require-trusted-types-for` needs trusted types for a sink group, and the violation a sink type mismatch makes.
   The Trusted Types API lives in JavaScriptCoreEngine's bindings, which ask the page for these checks through ScriptEngineInterface's `TrustedTypesEnforcement` (#2681); the trusted-types ratchet answers with them.
-  `'trusted-types-eval'` is not done; string compilation is checked without Trusted Types.
+  `shouldBlockStringCompilation(source:)` honors `'trusted-types-eval'`, but making the source compliant first, through the default policy, is its caller's (#2545).
 - `connect-src` for WebTransport with a hash list (`'unsafe-webtransport-hashes'`) is not done: `CSPRequest` has no mode.
 - `sandbox` is parsed and kept; turning it into HTML's sandboxing flags and the worker initialization check are the document layer's.
 - Permissions Policy: workers and worklets (an open spec issue), and `document.domain` ("same origin-domain" is "same origin" here) are not done.

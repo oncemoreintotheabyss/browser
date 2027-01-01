@@ -83,7 +83,7 @@ import Testing
     let page = DocumentPage(
       "bindings.html", headerRules: FakeHeaderRules(), forms: PageForms(),
       mimeTypes: PageMIMETypes())
-    try page.run("frame-bodies.js")
+    try page.run("frame-body-methods.js")
 
     #expect(
       page.messages == [

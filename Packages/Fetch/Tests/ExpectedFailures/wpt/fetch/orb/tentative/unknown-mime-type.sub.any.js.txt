@@ -1,1 +1,1 @@
-fetch(..., {mode: "no-cors"}): ORB shouldn't block opaque failed missing MIME type (text/plain)
+ORB shouldn't block opaque failed missing MIME type (text/plain): fetch(..., {mode: "no-cors"})

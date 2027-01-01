@@ -1,0 +1,1 @@
+- Passed the synchronous XMLHttpRequest pages whose frames hold deferred scripts.

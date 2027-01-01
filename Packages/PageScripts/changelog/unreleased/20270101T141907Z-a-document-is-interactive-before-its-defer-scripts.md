@@ -1,0 +1,1 @@
+- A document is interactive before its `defer` scripts run, and `DOMContentLoaded` fires after them.

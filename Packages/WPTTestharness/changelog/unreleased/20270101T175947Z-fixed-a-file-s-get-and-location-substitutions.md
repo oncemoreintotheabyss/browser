@@ -1,0 +1,1 @@
+- Fixed a file's GET and location substitutions decoding a query that holds a bracket.

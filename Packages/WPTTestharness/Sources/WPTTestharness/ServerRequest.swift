@@ -14,7 +14,7 @@ struct ServerRequest {
   init(url: String) {
     let parsed = URL(string: url)
     path = parsed?.path(percentEncoded: false) ?? ""
-    let query = parsed?.query(percentEncoded: true) ?? ""
+    let query = Self.query(of: url)
     parameters = Self.parameters(of: query)
     let scheme = parsed?.scheme ?? ""
     let hostname = parsed?.host() ?? ""
@@ -25,6 +25,14 @@ struct ServerRequest {
       "pathname": pathname, "port": port, "query": "?\(query)", "scheme": scheme,
       "server": "\(scheme)://\(hostname):\(port)",
     ]
+  }
+
+  /// The query of `url` as it is sent. Foundation's `URL` would encode a second time the
+  /// query of a serialized URL that holds a `[`, which the URL Standard leaves as it is.
+  private static func query(of url: String) -> String {
+    let parts = url.prefix { $0 != "#" }.split(
+      separator: "?", maxSplits: 1, omittingEmptySubsequences: false)
+    return parts.count > 1 ? String(parts[1]) : ""
   }
 
   private static func parameters(of query: String) -> [String: String] {

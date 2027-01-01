@@ -58,7 +58,8 @@ struct PageScriptPolicy {
   ) -> Bool {
     guard checking != nil, case .external(let source) = InsertedScript(element, in: tree)
     else { return true }
-    let documentURL = URL(string: tree.url(of: tree.nodeDocument(of: element)))
+    let document = tree.nodeDocument(of: element)
+    let documentURL = URL(string: tree.aboutBaseURL(of: document) ?? tree.url(of: document))
     guard let url = URL(string: source, relativeTo: documentURL)?.absoluteString else {
       return true
     }

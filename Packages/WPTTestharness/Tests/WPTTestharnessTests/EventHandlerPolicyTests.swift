@@ -45,7 +45,7 @@ private final class MarkerHandlerPolicy: EventHandlerAttributeChecking {
 
     let results = try page.run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
-      eventHandlerAttributes: MarkerHandlerPolicy())
+      policies: GivenPolicies(eventHandlerAttributes: MarkerHandlerPolicy()))
 
     #expect(results.caseResults.map(\.outcome) == [.pass], "\(results.caseResults)")
   }

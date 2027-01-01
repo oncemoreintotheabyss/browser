@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<title>A framed document whose response gives it policies of its own</title>
+<script src="/support/report-policies.js"></script>
+<body>
+<script>/* second */ window.violations.push("the blocked script ran");</script>
+<script>/* first */ window.violations.push("the allowed script ran");</script>
+<script>
+async function run() {
+  const blockedFrame = document.createElement("iframe");
+  blockedFrame.src = "http://web-platform.test:8000/support/frame.html?second";
+  await new Promise((resolve) => {
+    blockedFrame.onload = resolve;
+    document.body.appendChild(blockedFrame);
+  });
+  await reportPolicies("delivered");
+  const inner = document.createElement("iframe");
+  inner.srcdoc =
+    "<script src='http://web-platform.test:8000/support/report-policies.js'><\/script>"
+    + "<script>reportPolicies('delivered, then inherited')<\/script>";
+  document.body.appendChild(inner);
+}
+run();
+</script>

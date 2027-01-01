@@ -10,7 +10,8 @@ import Testing
       contentsOf: Suite.fixture("content-security-policy/\(name)"), encoding: .utf8)
     var tree = DocumentTree()
     let document = tree.parseDocument(html)
-    return PageBaseURLs(servedHeaders: []).baseURL(of: document, in: tree.dom)
+    return PageBaseURLs(policies: PagePolicies(servedHeaders: []))
+      .baseURL(of: document, in: tree.dom)
   }
 
   @Test func aBaseElementThePolicyAllowsCounts() throws {

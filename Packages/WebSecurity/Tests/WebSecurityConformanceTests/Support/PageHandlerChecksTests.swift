@@ -6,7 +6,7 @@ import Testing
 
 @MainActor
 @Suite struct PageHandlerChecksTests {
-  private let checks = PageHandlerChecks(servedHeaders: [])
+  private let checks = PageHandlerChecks(policies: PagePolicies(servedHeaders: []))
 
   /// The fixture page, parsed at a URL of wptserve's, and its `div` elements in order.
   private func page() throws -> (tree: DOMTree, elements: [NodeID]) {

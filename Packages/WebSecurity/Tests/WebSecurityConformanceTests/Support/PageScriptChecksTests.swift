@@ -7,7 +7,7 @@ import WPTTestharness
 
 @MainActor
 @Suite struct PageScriptChecksTests {
-  private let checks = PageScriptChecks(servedHeaders: [])
+  private let checks = PageScriptChecks(policies: PagePolicies(servedHeaders: []))
 
   /// The fixture page, parsed at a URL of wptserve's, and its `script` elements in order.
   private func page() throws -> (tree: DOMTree, scripts: [NodeID]) {

@@ -10,9 +10,8 @@ import WebSecurity
 final class PageBaseURLs: DocumentBaseURLs {
   private let policies: PagePolicies
 
-  /// The policies of the headers the server sends with the page.
-  init(servedHeaders: [HeaderEntry]) {
-    policies = PagePolicies(servedHeaders: servedHeaders)
+  init(policies: PagePolicies) {
+    self.policies = policies
   }
 
   func baseURL(of node: NodeID, in tree: DOMTree) -> String {

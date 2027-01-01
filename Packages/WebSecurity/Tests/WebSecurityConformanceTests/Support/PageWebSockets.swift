@@ -14,9 +14,8 @@ import WebURL
 final class PageWebSockets: WebSocketConnecting {
   private let policies: PagePolicies
 
-  /// The policies of the headers the server sends with the page.
-  init(servedHeaders: [HeaderEntry]) {
-    policies = PagePolicies(servedHeaders: servedHeaders)
+  init(policies: PagePolicies) {
+    self.policies = policies
   }
 
   func connect(

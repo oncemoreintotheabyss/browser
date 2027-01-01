@@ -183,11 +183,13 @@ Their `fetch()` is answered from the checkout with wptserve's substitutions (WPT
 Each event handler content attribute is checked as its text is set (`PageHandlerChecks`, through ScriptEngineInterface's `EventHandlerAttributeChecking`, #3688).
 Each other request the page's window makes, and each navigation of its iframes, is checked before it is sent (`PageRequestChecks`, through WPTTestharness's `RequestPolicyChecking`, #3883), but its response is not, since `CheckoutFetcher` redirects nothing: the `-redirect-to-blocked` pages fail.
 Each `style` element and attribute is checked as it is set (`PageInlineStyles`, through ScriptEngineInterface's `InlineStyleChecking`, #3970); one the parser set is checked by the policies of the `<meta>` elements before it.
-The style a page's scripts read is Style's over the page's tree, less the inline styles blocked (Style's `PageComputedStyle`, which `PageInlineStyles` gives an `InlineStylePolicy` after each check); a linked or imported stylesheet is not applied (#2504), and there is no `document.styleSheets` (#3940).
+The style a page's scripts read is Style's over the page's tree, less the inline styles blocked (Style's `PageComputedStyle`, which `BlockedInlineStyles` gives an `InlineStylePolicy` after each check); a linked or imported stylesheet is not applied (#2504), and there is no `document.styleSheets` (#3940).
 A script's nonce is the cryptographic nonce WPTTestharness hands each check (#3739), the engine's slot where nonce hiding emptied the attribute.
 A page in another encoding than UTF-8 does not run until WPTTestharness decodes it by its served charset (#3704).
 A violation is fired as an event, with no source file, line, or column, but no report is sent, so the pages that ask the server for one fail.
-A frame's document does not get the policies its own response's headers deliver, nor those it would inherit, and its response is not checked against `frame-ancestors` or `X-Frame-Options`, so the pages of `frame-ancestors/`, `inheritance/`, `navigation/`, and `sandbox/` that pass are those that need nothing blocked in a frame.
+Each frame's document is checked against policies of its own, those its response's headers deliver or those it inherits (`PageDocumentPolicies`, through WPTTestharness's `DocumentPolicies`, #3904).
+Most pages of `inheritance/` still fail: they check images in a frame's markup, which are not fetched yet (#2436), or `blob:` and `data:` documents, which `CheckoutFetcher` does not serve.
+A frame's response is not checked against `frame-ancestors` or `X-Frame-Options` (#3905), and of a `sandbox` directive's flags only the sandboxed origin counts, so the pages of `frame-ancestors/`, `navigation/`, and `sandbox/` that pass are those that need nothing else blocked in a frame.
 A `base` element's URL is checked each time the document's base URL is asked for (`PageBaseURLs`, over HTMLElements' `baseURL(of:isAllowed:)`, #3907), so a blocked one does not count, but it fires no violation.
 `javascript:` URLs, `eval()` (#2545), and workers are not checked, so their subtests fail, `unsafe-hashes/`'s `javascript:` URL pages among them.
 

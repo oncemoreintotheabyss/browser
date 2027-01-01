@@ -9,9 +9,12 @@ import Testing
 private struct CheckedPage {
   let tree: DocumentTree
   let paragraph: NodeID
-  let inlineStyles = PageInlineStyles(servedHeaders: [])
+  let inlineStyles: PageInlineStyles
+  private let blocked = BlockedInlineStyles()
 
   init() throws {
+    inlineStyles = PageInlineStyles(
+      policies: PagePolicies(servedHeaders: []), blocked: blocked)
     let html = try String(
       contentsOf: Suite.fixture("content-security-policy/inline-styles.html"), encoding: .utf8)
     var tree = DocumentTree()
@@ -28,7 +31,7 @@ private struct CheckedPage {
   }
 
   func value(_ property: String) -> String {
-    inlineStyles.computedStyle
+    blocked.computedStyle
       .propertyValue(property, of: paragraph, pseudoElement: nil, in: tree)
   }
 }

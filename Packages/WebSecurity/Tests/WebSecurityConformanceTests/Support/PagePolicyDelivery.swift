@@ -8,9 +8,8 @@ import ScriptEngineInterface
 final class PagePolicyDelivery: ContentSecurityPolicyDelivery {
   private let policies: PagePolicies
 
-  /// The policies of the headers the server sends with the page.
-  init(servedHeaders: [HeaderEntry]) {
-    policies = PagePolicies(servedHeaders: servedHeaders)
+  init(policies: PagePolicies) {
+    self.policies = policies
   }
 
   func hasHeaderDeliveredPolicy(document: NodeID, in tree: DOMTree) -> Bool {

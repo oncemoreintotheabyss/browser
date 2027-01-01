@@ -1,0 +1,1 @@
+- The page tests check each frame's document against policies of its own (#3904).

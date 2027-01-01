@@ -15,7 +15,8 @@ import Testing
     let fetcher = FixtureFileFetcher(root: Self.fixtures)
     let page = TestharnessPage(path: "frame-referrer.any.js", root: Self.fixtures)
     let fetches = PageFetches(fetcher: fetcher)
-    let frames = PageFrames(page: page, timers: VirtualTimers(), fetches: fetches)
+    let frames = DocumentFrames(
+      frames: PageFrames(page: page, timers: VirtualTimers(), fetches: fetches))
     let client = ResourceClient(url: "https://example.org/page.html", referrerPolicy: "unsafe-url")
 
     frames.loadFrame(
@@ -34,8 +35,9 @@ import Testing
   @Test func aNavigationsRequestCarriesTheBlobItsURLNamed() {
     let fetcher = FixtureFileFetcher(root: Self.fixtures)
     let page = TestharnessPage(path: "frame-referrer.any.js", root: Self.fixtures)
-    let frames = PageFrames(
-      page: page, timers: VirtualTimers(), fetches: PageFetches(fetcher: fetcher))
+    let frames = DocumentFrames(
+      frames: PageFrames(
+        page: page, timers: VirtualTimers(), fetches: PageFetches(fetcher: fetcher)))
     let blob = ResourceBlob(bytes: Array("<p>Hi".utf8), type: "text/html")
     let url = "blob:https://example.org/6d1f1c7e-0d6f-4c7e-9d0e-3b1f8a5c2e47"
 
@@ -51,8 +53,9 @@ import Testing
   @Test func aSubmissionsRequestPostsItsBody() {
     let fetcher = FixtureFileFetcher(root: Self.fixtures)
     let page = TestharnessPage(path: "frame-referrer.any.js", root: Self.fixtures)
-    let frames = PageFrames(
-      page: page, timers: VirtualTimers(), fetches: PageFetches(fetcher: fetcher))
+    let frames = DocumentFrames(
+      frames: PageFrames(
+        page: page, timers: VirtualTimers(), fetches: PageFetches(fetcher: fetcher)))
     let submission = POSTResource(body: Array("a=b".utf8), contentType: "text/plain")
 
     for post in [submission, nil] {

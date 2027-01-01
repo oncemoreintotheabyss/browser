@@ -1,0 +1,1 @@
+- Fetched the resource of a link element a script inserts when its rel is icon or preload, and fired a preload's load or error event (#3909).

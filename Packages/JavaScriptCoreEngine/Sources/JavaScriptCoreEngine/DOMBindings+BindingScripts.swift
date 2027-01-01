@@ -42,6 +42,7 @@ extension DOMBindings {
     "HTMLCanvasElement",
     "HTMLIFrameElement",
     "HTMLImageElement",
+    "ResourceLinkTypes",
     "LinkedResources",
     "HTMLLinkElement",
     "HTMLMediaElement",

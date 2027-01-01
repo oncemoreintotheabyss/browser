@@ -1,10 +1,16 @@
-// HTMLLinkElement: its reflected `href`, `rel`, `crossOrigin`, `integrity`, `referrerPolicy`,
-// `type`, and `disabled`. What the element fetches is in LinkedResources.js.
+// HTMLLinkElement: its reflected `href`, `rel`, `as`, `crossOrigin`, `integrity`,
+// `referrerPolicy`, `type`, and `disabled`. What the element fetches is in LinkedResources.js.
 // https://html.spec.whatwg.org/multipage/semantics.html#the-link-element
 (function (native, bindings) {
   "use strict";
 
   const { corsSetting, referrerPolicy } = bindings.linkAttributes;
+
+  // The preload and module preload destinations.
+  const destinations = [
+    "audioworklet", "fetch", "font", "image", "json", "paintworklet", "script",
+    "serviceworker", "sharedworker", "style", "text", "track", "worker"
+  ];
 
   function reflectString(prototype, property, attribute) {
     Object.defineProperty(prototype, property, {
@@ -26,6 +32,14 @@
     }
     set href(value) { this.setAttribute("href", bindings.usvString(value)); }
 
+    // Limited to only known values, so an unknown one reads as the empty string.
+    // https://html.spec.whatwg.org/multipage/semantics.html#attr-link-as
+    get as() {
+      const value = (this.getAttribute("as") ?? "").toLowerCase();
+      return destinations.includes(value) ? value : "";
+    }
+    set as(value) { this.setAttribute("as", String(value)); }
+
     get crossOrigin() { return corsSetting(this); }
     set crossOrigin(value) {
       if (value === null) this.removeAttribute("crossorigin");
@@ -42,7 +56,8 @@
     }
   }
   reflectString(HTMLLinkElement.prototype, "rel", "rel");
-  bindings.defineTokenList(HTMLLinkElement.prototype, "relList", "rel");
+  const supportedTypes = bindings.resourceLinkTypes.map(({ keyword }) => keyword);
+  bindings.defineTokenList(HTMLLinkElement.prototype, "relList", "rel", supportedTypes);
   reflectString(HTMLLinkElement.prototype, "integrity", "integrity");
   reflectString(HTMLLinkElement.prototype, "type", "type");
   bindings.expose("HTMLLinkElement", HTMLLinkElement);

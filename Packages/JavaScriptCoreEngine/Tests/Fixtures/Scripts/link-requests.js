@@ -20,7 +20,7 @@ const disabled = styleSheetLink("disabled", { rel: "stylesheet", href: "disabled
 document.head.appendChild(disabled);
 
 styleSheetLink("detached", { rel: "stylesheet", href: "detached.css" });
-document.head.appendChild(styleSheetLink("icon", { rel: "icon", href: "icon.png" }));
+document.head.appendChild(styleSheetLink("license", { rel: "license", href: "license.html" }));
 document.head.appendChild(styleSheetLink("other-type", { rel: "stylesheet", href: "other.css", type: "text/plain" }));
 document.head.appendChild(styleSheetLink("empty", { rel: "stylesheet", href: "" }));
 

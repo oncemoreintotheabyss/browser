@@ -1,5 +1,5 @@
 // The external resources a `link` element links to: when a `link` whose `rel` has one of the
-// link types below is connected and has an `href`, the resource is fetched through the page's
+// link types in ResourceLinkTypes.js is connected and has an `href`, the resource is fetched through the page's
 // Fetch (DOMBindings+LinkedResources.swift) with the type's destination, and the type says
 // which event fires at the element when it is answered.
 // https://html.spec.whatwg.org/multipage/semantics.html#fetching-and-processing-a-resource-from-a-link-element
@@ -28,38 +28,11 @@
   // What `HTMLLinkElement`'s reflected attributes read.
   bindings.linkAttributes = { corsSetting, referrerPolicy };
 
-  // `rel`'s keywords are split on ASCII whitespace and compared ASCII case-insensitively.
-  function keywords(element) {
-    const rel = element.getAttribute("rel") ?? "";
-    return rel.split(/[\t\n\f\r ]+/).map((keyword) => keyword.toLowerCase());
-  }
-
-  // A `type` that is present and not empty must name CSS for the sheet to be fetched.
-  // https://html.spec.whatwg.org/multipage/links.html#link-type-stylesheet
-  function isCSSType(element) {
-    const type = element.getAttribute("type");
-    if (type === null || type === "") return true;
-    return type.split(";")[0].trim().toLowerCase() === "text/css";
-  }
-
-  // Each link type: its keyword; the destination its request has for an element, or null when
-  // the element's other attributes say not to fetch; the event its answer fires, or null for
-  // none; and the attributes whose change fetches it again, while the link is connected.
-  const linkTypes = [
-    {
-      keyword: "stylesheet",
-      destination: (element) => element.hasAttribute("disabled") || !isCSSType(element) ? null : "style",
-      event: ({ isStyleSheet }) => isStyleSheet ? "load" : "error",
-      fetchingAttributes: ["crossorigin", "disabled", "href", "rel", "type"]
-    }
-  ];
-
   function fire(element, type) {
     element.dispatchEvent(bindings.trusted(new bindings.interfaces.Event(type)));
   }
 
-  // Each element's latest fetch for each link type: an answer to one that a later one has
-  // overtaken does nothing.
+  // Each element's latest fetch for each link type.
   const fetches = new WeakMap();
 
   function fetchesOf(element) {
@@ -78,7 +51,7 @@
   function obtain(element, linkType) {
     const byType = fetchesOf(element);
     byType.delete(linkType);
-    if (!element.isConnected || !keywords(element).includes(linkType.keyword)) return;
+    if (!element.isConnected || !bindings.linkTypes(element).includes(linkType.keyword)) return;
     const destination = linkType.destination(element);
     const written = element.getAttribute("href");
     if (destination === null || written === null || written === "") return;
@@ -96,24 +69,34 @@
     const current = {};
     byType.set(linkType, current);
     native.fetchLinkedResource(fields, (arrived, isStyleSheet) => {
-      if (byType.get(linkType) !== current) return;
-      const event = linkType.event({ arrived, isStyleSheet });
+      const isLatest = byType.get(linkType) === current;
+      const event = linkType.event({ arrived, isLatest, isStyleSheet });
       if (event !== null) fire(element, event);
     });
+  }
+
+  // Whether a changed attribute fetches the link type again, or for the first time. A `rel`
+  // does only when it gains or loses the type's keyword, so that setting it to what it is,
+  // as a `load` handler may, does not fetch again and again.
+  function needsFetch(element, linkType, attribute) {
+    if (linkType.fetchingAttributes.includes(attribute)) return true;
+    const wasFetched = fetchesOf(element).has(linkType);
+    if (attribute === "rel") return wasFetched !== bindings.linkTypes(element).includes(linkType.keyword);
+    return !wasFetched && linkType.enablingAttributes.includes(attribute);
   }
 
   // The link became connected.
   bindings.linkConnected = function (handle) {
     const element = bindings.wrap(handle);
-    for (const linkType of linkTypes) obtain(element, linkType);
+    for (const linkType of bindings.resourceLinkTypes) obtain(element, linkType);
   };
 
   bindings.linkAttributeChanged = function (handle, qualifiedName) {
     const element = bindings.wrap(handle);
     if (!element.isConnected) return;
     const name = qualifiedName.toLowerCase();
-    for (const linkType of linkTypes) {
-      if (linkType.fetchingAttributes.includes(name)) obtain(element, linkType);
+    for (const linkType of bindings.resourceLinkTypes) {
+      if (needsFetch(element, linkType, name)) obtain(element, linkType);
     }
   };
 })

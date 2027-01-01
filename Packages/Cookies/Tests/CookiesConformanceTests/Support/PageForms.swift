@@ -18,6 +18,23 @@ struct PageForms: FormEntryEncoding {
     return MultipartBody(boundary: form.boundary, bytes: form.body)
   }
 
+  func encodeSubmission(
+    of entries: [FormDataEntry], as encodingType: FormEncodingType
+  ) -> POSTResource {
+    let entries = entries.map(Self.formEntry)
+    switch encodingType {
+    case .multipart:
+      let form = MultipartForm(entries)
+      return POSTResource(body: form.body, contentType: form.contentType)
+    case .plainText:
+      return POSTResource(
+        body: Array(PlainTextForm(entries).body.utf8), contentType: PlainTextForm.contentType)
+    case .urlEncoded:
+      return POSTResource(
+        body: Array(URLEncodedForm(entries).body.utf8), contentType: URLEncodedForm.contentType)
+    }
+  }
+
   private static func formEntry(_ entry: FormDataEntry) -> FormEntry {
     switch entry.value {
     case .string(let value):

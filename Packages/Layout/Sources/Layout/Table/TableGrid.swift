@@ -21,7 +21,8 @@ struct TableGrid {
   /// The `table-column` boxes, and the `table-column-group` boxes without any.
   var columnBoxes: [TableColumnBox] = []
 
-  /// The number of columns, once those nothing tells apart are merged.
+  /// The number of columns: in the automatic algorithm, once those nothing
+  /// tells apart are merged.
   var columnCount = 0
 
   init(table: Box) {
@@ -56,7 +57,12 @@ struct TableGrid {
     }
     endLoose()
     groups = [header].compactMap(\.self) + body + [footer].compactMap(\.self)
-    mergeColumns()
+    if table.hasFixedTableLayout {
+      let ends = groups.flatMap(\.rows).flatMap(\.cells).map(\.columns.upperBound)
+      columnCount = max(ends.max() ?? 0, columnBoxes.last?.columns.upperBound ?? 0)
+    } else {
+      mergeColumns()
+    }
   }
 
   private static func group(_ box: Box) -> RowGroup {

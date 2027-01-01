@@ -53,8 +53,16 @@ struct TableMeasure {
   /// not a percentage counts as 0 for `width` and as no limit for
   /// `max-width`.
   private static func percentage(_ style: ComputedStyle) -> Double {
-    guard case .lengthPercentage(.percentage(let width)) = style.width else { return 0 }
-    guard case .lengthPercentage(.percentage(let limit)) = style.maxWidth else { return width }
-    return min(width, limit)
+    guard let width = percentage(style.width.lengthPercentage) else { return 0 }
+    return min(width, percentage(style.maxWidth.lengthPercentage) ?? .infinity)
+  }
+
+  /// The percentage a value is, or nil for a length or a mix of the two, which
+  /// counts as `auto`.
+  private static func percentage(_ value: LengthPercentage?) -> Double? {
+    switch value {
+    case .percentage(let percent), .calculation(pixels: 0, let percent): percent
+    case .calculation, .expression, .length, nil: nil
+    }
   }
 }

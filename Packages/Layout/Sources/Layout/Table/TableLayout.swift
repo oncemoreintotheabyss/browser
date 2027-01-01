@@ -21,8 +21,10 @@ struct TableLayout {
 
   func layout(contentOrigin: Point) -> BlockContents {
     let grid = TableGrid(table: table)
-    let columns = TableColumns(table: table, measurer: blockLayout.measurer)
-      .tracks(in: inside.width)
+    let columns =
+      table.hasFixedTableLayout
+      ? FixedTableColumns(table: table).tracks(in: inside.width)
+      : TableColumns(table: table, measurer: blockLayout.measurer).tracks(in: inside.width)
     var contents = BlockContents()
     var top = 0.0
     for caption in grid.captions {

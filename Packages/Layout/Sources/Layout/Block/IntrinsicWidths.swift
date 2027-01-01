@@ -70,7 +70,7 @@ struct IntrinsicWidths {
     }
     if box.isFlexContainer { return flexContentSizes(of: box) }
     if box.isGridContainer { return gridContentSizes(of: box) }
-    if box.isTable { return TableColumns(table: box, measurer: measurer).tableSizes }
+    if box.isTable { return tableContentSizes(of: box) }
     if box.children.contains(where: \.isInFlowBlockLevel) {
       // "The min-content inline size of a block container box is the largest
       // min-content contribution of its in-flow or floated children"; and

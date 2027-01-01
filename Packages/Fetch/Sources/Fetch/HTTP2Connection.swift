@@ -36,18 +36,28 @@ actor HTTP2Connection {
   var goAwayLastStreamID: UInt32?
   var slotWaiters: [CheckedContinuation<Void, Never>] = []
   var windowWaiters: [CheckedContinuation<Void, Never>] = []
+  let uptime: Uptime
+  let idleTime: Duration
+  /// When the last stream ended, or the connection started.
+  var idleSince: Duration?
+  /// Closes the connection once it has been idle for `idleTime`; nil while a stream is open.
+  var expiry: Task<Void, Never>?
   private var outbox: [[UInt8]] = []
   var isWriting = false
 
   init(
     transport: any HTTP1Transport,
     localStreamWindow: Int = 1 << 20,
-    localConnectionWindow: Int = 1 << 24
+    localConnectionWindow: Int = 1 << 24,
+    uptime: Uptime = .continuous(),
+    idleTime: Duration = defaultIdleTime
   ) {
     self.transport = transport
     self.localStreamWindow = localStreamWindow
     self.localConnectionWindow = localConnectionWindow
     connectionReceiveWindow = localConnectionWindow
+    self.uptime = uptime
+    self.idleTime = idleTime
   }
 
   /// Sends the connection preface and this end's settings, and starts reading.
@@ -64,6 +74,7 @@ actor HTTP2Connection {
     }
     enqueue(preface)
     Task { await self.read() }
+    noteIfIdle()
   }
 
   /// Whether a new request may start here: the connection has not failed and the server has

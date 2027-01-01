@@ -223,6 +223,7 @@ extension HTTP2Connection {
   func fail(_ error: NetworkError) {
     guard failure == nil else { return }
     failure = error
+    expiry?.cancel()
     // The server may have processed these requests: whether one is sent again is the
     // client's choice, by its method.
     for streamID in streams.keys {
@@ -237,6 +238,7 @@ extension HTTP2Connection {
   /// against the limit.
   func finish(_ streamID: UInt32, failure: HTTP2StreamFailure) {
     guard let stream = streams.removeValue(forKey: streamID) else { return }
+    noteIfIdle()
     if let waiter = stream.headWaiter {
       waiter.resume(throwing: failure)
     } else if let waiter = stream.bodyWaiter {

@@ -1,0 +1,1 @@
+- Let a page's scripts read the style its linked and imported stylesheets give, by waiting for them up to a second.

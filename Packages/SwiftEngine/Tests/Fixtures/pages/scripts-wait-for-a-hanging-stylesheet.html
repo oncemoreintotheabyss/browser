@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Script after a stylesheet that never comes</title>
+<link rel="stylesheet" href="tall.hanging.css">
+<link rel="stylesheet" href="read-later.css">
+<script>
+document.documentElement.setAttribute(
+  "data-head", getComputedStyle(document.documentElement).getPropertyValue("--later"));
+</script>
+</head>
+<body>
+<p>Text</p>
+</body>
+</html>

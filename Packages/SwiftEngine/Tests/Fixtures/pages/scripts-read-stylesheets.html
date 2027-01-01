@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scripts read stylesheets fixture</title>
+<link rel="stylesheet" href="read-by-scripts.slow.css">
+<script>
+// Each script sees the stylesheets before it and not those after it.
+const before = getComputedStyle(document.documentElement);
+const order = [before.getPropertyValue("--linked"), before.getPropertyValue("--imported"),
+  before.getPropertyValue("--later")];
+document.documentElement.setAttribute("data-head", order.join("|"));
+</script>
+<link rel="stylesheet" href="read-later.css">
+</head>
+<body>
+<script>
+document.documentElement.setAttribute(
+  "data-body", getComputedStyle(document.documentElement).getPropertyValue("--later"));
+</script>
+</body>
+</html>

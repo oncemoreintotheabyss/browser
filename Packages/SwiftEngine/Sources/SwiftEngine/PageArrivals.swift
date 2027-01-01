@@ -14,9 +14,9 @@ final class PageArrivals: Sendable {
   /// What has landed so far.
   private struct Landed {
     /// The stylesheets the page was first shown with; nil until it is.
-    var shown: [Stylesheet]?
+    var shown: LoadedStylesheets?
     /// All the stylesheets, once every one has arrived.
-    var all: [Stylesheet]?
+    var all: LoadedStylesheets?
     var images = PageImages()
     var imagesAreIn: Bool
   }
@@ -25,7 +25,7 @@ final class PageArrivals: Sendable {
   let policy: DocumentInlinePolicy?
   private let subresources: KeptSubresources
   /// The author stylesheets, all of them, however long they take.
-  let stylesheets: Task<[Stylesheet], Never>
+  let stylesheets: Task<LoadedStylesheets, Never>
   let updates: AsyncStream<PreparedDocument>
   private let continuation: AsyncStream<PreparedDocument>.Continuation
   private let landed: Mutex<Landed>
@@ -42,7 +42,7 @@ final class PageArrivals: Sendable {
       Landed(images: imageLoader.soFar, imagesAreIn: imageLoader.missing.isEmpty))
     (updates, continuation) = AsyncStream.makeStream(bufferingPolicy: .bufferingNewest(1))
     stylesheets = Task {
-      await DocumentStylesheets.authorStylesheets(
+      await DocumentStylesheets.load(
         in: document.tree.dom, document: document.document, loader: subresources.stylesheets,
         policy: policy)
     }
@@ -71,7 +71,7 @@ final class PageArrivals: Sendable {
   /// The caller says whether they are all, since it can know before the task that records it
   /// here has run.
   func show(
-    with stylesheets: [Stylesheet], areAll: Bool
+    with stylesheets: LoadedStylesheets, areAll: Bool
   ) -> (document: PreparedDocument, isComplete: Bool) {
     landed.withLock { landed in
       landed.shown = stylesheets
@@ -87,7 +87,7 @@ final class PageArrivals: Sendable {
   }
 
   /// Records all the stylesheets, unless the page was shown with them.
-  private func stylesheetsLanded(_ all: [Stylesheet]) {
+  private func stylesheetsLanded(_ all: LoadedStylesheets) {
     landed.withLock { landed in
       guard landed.all == nil else { return }
       landed.all = all
@@ -109,8 +109,12 @@ final class PageArrivals: Sendable {
   }
 
   private func prepared(_ landed: Landed) -> PreparedDocument {
-    PreparedDocument(
-      loaded: document, stylesheets: landed.all ?? landed.shown ?? [], images: landed.images,
-      policy: policy, subresources: subresources)
+    let stylesheets = landed.all ?? landed.shown ?? LoadedStylesheets()
+    return PreparedDocument(
+      loaded: document,
+      stylesheets: DocumentStylesheets.authorStylesheets(
+        in: document.tree.dom, document: document.document, loaded: stylesheets, policy: policy),
+      loadedStylesheets: stylesheets, images: landed.images, policy: policy,
+      subresources: subresources)
   }
 }

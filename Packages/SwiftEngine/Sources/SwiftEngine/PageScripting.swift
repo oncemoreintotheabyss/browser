@@ -27,10 +27,16 @@ struct PageScripting {
     var live: LiveDocument?
   }
 
-  /// `environment` is what the document will be styled for, which its scripts read.
-  func run(_ fetched: FetchedDocument, environment: MediaEnvironment) async -> Result {
+  /// `environment` is what the document will be styled for, which its scripts read, with the
+  /// stylesheets `loadingStylesheets` waits for. Each script sees those of them that are before
+  /// it in the document, since the rest are not parsed yet.
+  func run(
+    _ fetched: FetchedDocument, environment: MediaEnvironment,
+    loadingStylesheets: @Sendable () async -> LoadedStylesheets = { LoadedStylesheets() }
+  ) async -> Result {
     var document = fetched.document
     guard Self.needsScripting(document) else { return Result(document: document) }
+    async let stylesheets = loadingStylesheets()
     let sources = ExternalScripts.sources(in: document.tree, document: document.document)
     let scripts = await fetcher.scripts(
       sources, baseURL: document.url, fallbackEncoding: document.encoding,
@@ -39,6 +45,7 @@ struct PageScripting {
     let computedStyle = PageComputedStyle(
       environment: environment, policy: policy, textMeasurer: textMeasurer)
     let timers = PageTimers()
+    computedStyle.stylesheets = await stylesheets
     let host = documentHost(policy: policy, computedStyle: computedStyle, timers: timers)
     let realm = engine.makeWindowRealm(console: ConsoleLog.write, document: host)
     var runner = PageScriptRunner(

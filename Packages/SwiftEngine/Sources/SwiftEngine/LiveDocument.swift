@@ -75,6 +75,12 @@ final class LiveDocument {
     set { computedStyle.environment = newValue }
   }
 
+  /// The stylesheets that have been loaded for it, which its scripts read its style with.
+  var stylesheets: LoadedStylesheets {
+    get { computedStyle.stylesheets }
+    set { computedStyle.stylesheets = newValue }
+  }
+
   /// Runs `task`, a task that may run the document's scripts: an event, a timer, an answer.
   func run(_ task: () -> Void) {
     task()

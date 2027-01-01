@@ -46,6 +46,16 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(with.policyDelivery != nil)
   }
 
+  @Test func thePageGivesAHostAnotherWhenItsDocumentsPolicyContainerIsAnother() {
+    let host = DocumentHost(
+      selectors: NoSelectors(), computedStyle: NoComputedStyle(),
+      policyDelivery: FixedPolicyDelivery(isHeaderDelivered: false))
+    let delivery = FixedPolicyDelivery(isHeaderDelivered: true)
+    host.policyDelivery = delivery
+
+    #expect(host.policyDelivery === delivery)
+  }
+
   @Test func theAnswerIsForTheDocumentAsked() {
     var tree = DocumentTree()
     let document = tree.parseDocument("<p>text</p>")

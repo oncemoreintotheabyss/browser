@@ -12,6 +12,11 @@ import DocumentParser
 /// is the host, so that a binding called from a script reaches the same tree the page has.
 /// Whoever holds the tree `inout` (the parser, while it is paused at a `</script>`) lends it
 /// with ``lending(_:_:)`` for as long as a script runs.
+///
+/// A frame's window gets a host with the services of its parent's. Those whose answers depend
+/// on the document's policy container (its Content Security Policy, above all) are `var`s: the
+/// page replaces them on the host ``FrameNavigation/makeWindow()`` gives it, before it parses
+/// the document, and the engine reads each one when it needs it.
 @MainActor
 public final class DocumentHost {
   /// The page's tree, while the host holds it.
@@ -37,7 +42,7 @@ public final class DocumentHost {
   public let selectors: any SelectorParsing
 
   /// Answers `getComputedStyle()`.
-  public let computedStyle: any ComputedStyleReading
+  public var computedStyle: any ComputedStyleReading
 
   /// Schedules the window's timers. Without one, the realm has no `setTimeout()` or
   /// `setInterval()`.
@@ -53,7 +58,7 @@ public final class DocumentHost {
   public let urlPatterns: (any URLPatternCompiling)?
 
   /// The page's Fetch. Without it, the realm has no `fetch()`.
-  public let fetcher: (any ResourceFetching)?
+  public var fetcher: (any ResourceFetching)?
 
   /// The form encodings. Without them, the realm has no `URLSearchParams` class, and its
   /// bodies cannot be forms.
@@ -84,11 +89,11 @@ public final class DocumentHost {
 
   /// Loads the documents an iframe's `src` and `srcdoc` name. Without it, every iframe's
   /// window keeps its initial about:blank document.
-  public let frames: (any FrameLoading)?
+  public var frames: (any FrameLoading)?
 
   /// Runs the `script` elements a script inserts. Without it, they never run and fire no
   /// events.
-  public let scripts: (any ScriptElementLoading)?
+  public var scripts: (any ScriptElementLoading)?
 
   /// Decodes the images `img` elements fetch. Without it, an image loads for any answer
   /// but a network error, and has no natural size.
@@ -96,23 +101,23 @@ public final class DocumentHost {
 
   /// Answers a document's base URL. Without it, the engine resolves against the document's
   /// fallback base URL, and `base` elements are not read.
-  public let baseURLs: (any DocumentBaseURLs)?
+  public var baseURLs: (any DocumentBaseURLs)?
 
   /// Answers the document's Content Security Policy checks for Trusted Types. Without it,
   /// nothing requires trusted types and every policy may be created.
-  public let trustedTypes: (any TrustedTypesEnforcement)?
+  public var trustedTypes: (any TrustedTypesEnforcement)?
 
   /// Answers how the document's Content Security Policies were delivered. Without it, no
   /// policy came in a header, so no element's nonce is hidden.
-  public let policyDelivery: (any ContentSecurityPolicyDelivery)?
+  public var policyDelivery: (any ContentSecurityPolicyDelivery)?
 
   /// Checks an event handler content attribute against the document's Content Security
   /// Policy. Without it, every handler's text is taken.
-  public let eventHandlerAttributes: (any EventHandlerAttributeChecking)?
+  public var eventHandlerAttributes: (any EventHandlerAttributeChecking)?
 
   /// Checks the document's inline styles against its Content Security Policy. Without it,
   /// every one applies, and `style` elements fire no events.
-  public let inlineStyles: (any InlineStyleChecking)?
+  public var inlineStyles: (any InlineStyleChecking)?
 
   /// Fires the Content Security Policy violations the page reports at the document. The
   /// engine whose bindings reach the page through this host sets it; it is held weakly, as
@@ -133,7 +138,7 @@ public final class DocumentHost {
   public let sanitizing: (any HTMLSanitizing)?
 
   /// Connects the realm's `WebSocket` objects. Without it, every connection fails.
-  public let webSockets: (any WebSocketConnecting)?
+  public var webSockets: (any WebSocketConnecting)?
 
   /// Answers the window's viewport, scroll position, frame, and screen. Without it, the
   /// engine has no geometry of the page's to read.

@@ -14,15 +14,20 @@ final class ManualFrames: FrameLoading {
   }
 
   /// Loads the navigation at `index` as a page would: parses the fixture `page` into its
-  /// window with the URL `url`, runs the fixture `script` there, then finishes it. Returns
-  /// whether the navigation still had a window to load.
+  /// window with the URL `url`, runs the fixture `script` there, then finishes it.
+  /// `prepare` changes the window's host before it has the document. Returns whether the
+  /// navigation still had a window to load.
   @discardableResult
-  func load(_ index: Int, page: String, url: String, script: String) throws(ScriptError) -> Bool {
+  func load(
+    _ index: Int, page: String, url: String, script: String,
+    prepare: (DocumentHost) -> Void = { _ in }
+  ) throws(ScriptError) -> Bool {
     let navigation = navigations[index]
     guard let window = navigation.makeWindow() else {
       navigation.finish()
       return false
     }
+    prepare(window.host)
     var tree = DocumentTree()
     let document = tree.parseDocument(Fixture.page(page))
     tree.dom.setURL(url, of: document)

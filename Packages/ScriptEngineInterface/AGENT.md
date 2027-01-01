@@ -35,6 +35,7 @@ Exposed, all plain data or `@MainActor` protocols:
 - `FrameLoading`, which a `DocumentHost` optionally carries as `frames` (for an iframe's `src` and `srcdoc`): the engine decides when an iframe navigates and resolves its `src`, and hands the page a `FrameSource` (a URL or `srcdoc` markup) and a `FrameNavigation`.
   The same carries an auxiliary window's navigation (#2438), whose `destination` is "document" rather than "iframe".
   The page fetches the document, asks the navigation's `makeWindow()` for the `FrameWindow` (a realm and a host with no document) that replaces the iframe's window, parses the document into that host running its scripts in that realm, and then calls `finish()`, as a task, which fires the iframe's `load`.
+  The host has the services of the parent's; the page replaces those that depend on the document's policy container (#4034), which are `var`s: `fetcher`, `frames`, `scripts`, `computedStyle`, `baseURLs`, `webSockets`, and the Content Security Policy checks.
   A navigation the engine abandoned since gives no window, and its `finish()` does nothing.
   A navigation's `sandboxesOrigin` says the iframe's `sandbox` attribute lacks `allow-same-origin`, so the page gives the document a new opaque origin.
   Its `client` is the iframe's document, as the client of the navigation's request and the document a srcdoc document inherits its referrer policy from.

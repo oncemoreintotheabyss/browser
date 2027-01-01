@@ -220,6 +220,11 @@ private struct NoForms: FormEntryEncoding {
   func encodeMultipart(_ entries: [FormDataEntry]) -> MultipartBody {
     MultipartBody(boundary: "", bytes: [])
   }
+  func encodeSubmission(
+    of entries: [FormDataEntry], as encodingType: FormEncodingType
+  ) -> POSTResource {
+    POSTResource(body: [], contentType: "")
+  }
 }
 
 /// A MIME type parser that fails on everything: these tests only carry it.

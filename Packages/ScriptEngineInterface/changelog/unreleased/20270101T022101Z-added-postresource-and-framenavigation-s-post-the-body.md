@@ -1,0 +1,1 @@
+- Added `POSTResource` and `FrameNavigation`'s `post`, the body and content type a form's submission posts (#3974).

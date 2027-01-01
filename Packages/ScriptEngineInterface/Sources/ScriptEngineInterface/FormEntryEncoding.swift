@@ -1,6 +1,7 @@
 /// The encodings of a form's entry list that a realm's classes need: the
 /// `application/x-www-form-urlencoded` parser and serializer, for `URLSearchParams` and a
-/// body's `formData()`, and the `multipart/form-data` encoding of a `FormData` body.
+/// body's `formData()`, the `multipart/form-data` encoding of a `FormData` body, and a form
+/// submission's body in the form's `enctype`.
 ///
 /// The page supplies them, so that neither this seam nor a script engine depends on a form
 /// encoding implementation.
@@ -23,6 +24,15 @@ public protocol FormEntryEncoding {
   ///
   /// https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#multipart/form-data-encoding-algorithm
   func encodeMultipart(_ entries: [FormDataEntry]) -> MultipartBody
+
+  /// What submitting a form with `entries` posts when its `enctype` is `encodingType`. In the
+  /// two encodings of name-value pairs, a file is its name and newlines are CR LF. The body
+  /// of `urlEncoded` is also the query a GET submission gives its URL.
+  ///
+  /// https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#submit-body
+  func encodeSubmission(
+    of entries: [FormDataEntry], as encodingType: FormEncodingType
+  ) -> POSTResource
 }
 
 /// One name-value pair of an `application/x-www-form-urlencoded` list.

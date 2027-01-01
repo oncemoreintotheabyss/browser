@@ -1,0 +1,1 @@
+- Added `FormEntryEncoding`'s `encodeSubmission(of:as:)`, a form's entries encoded as its `enctype` asks (#3974).

@@ -1,10 +1,12 @@
-import ScriptEngineInterface
+public import ScriptEngineInterface
 import WebURL
 
-/// This package's parser and the `URL` interface's setters, as a page's `URL` class asks for
-/// them through `ScriptEngineInterface`'s seam.
-struct PageURLs: URLParsing {
-  func parse(_ input: String, base: String?) -> ParsedURL? {
+/// This package's parser and the `URL` interface's setters, as a page's `URL`, `Request`, and
+/// `location` ask for them through `ScriptEngineInterface`'s seam.
+public struct PageURLs: URLParsing {
+  public init() {}
+
+  public func parse(_ input: String, base: String?) -> ParsedURL? {
     var baseURL: WebURL?
     if let base {
       guard let parsedBase = WebURL(base) else { return nil }
@@ -13,7 +15,7 @@ struct PageURLs: URLParsing {
     return WebURL(input, base: baseURL).map(Self.parsed)
   }
 
-  func setting(_ attribute: URLAttribute, to value: String, on href: String) -> ParsedURL? {
+  public func setting(_ attribute: URLAttribute, to value: String, on href: String) -> ParsedURL? {
     guard var url = WebURL(href) else { return nil }
     switch attribute {
     case .hash: url.attributes.hash = value

@@ -34,6 +34,8 @@ Everything public is a `Sendable`, `Hashable` value type:
 
 A `WebURL` can only be made by the parser and changed by the standard's setters, so it is always valid and normalized, and equal URLs have equal serializations.
 
+For pages: `PageURLs`, in a product of its own, `DocumentURLs`, is `ScriptEngineInterface`'s `URLParsing` over this parser, which a page's `URL`, `Request`, and `location` go through.
+
 For the `URLPattern` package:
 
 - `URLComponentCanonicalizer`: the basic URL parser run on one piece of a URL with a state override on a dummy URL, the URL parser half of the URL Pattern Standard's encoding callbacks.
@@ -77,7 +79,7 @@ The expected failures are listed per upstream file in `Tests/ExpectedFailures/wp
 The IDNA results depend on the ICU of the machine running the tests.
 
 `urltestdata.json` and `urltestdata-javascript-only.json` run through ConformanceRunner's `JSONDataFile` adapter.
-The files marked "run whole" test the JavaScript `URL` class itself: `URLPageTests` runs them through WPTTestharness, in JavaScriptCore, whose `URL` reaches this package through `PageURLs` and whose `URLSearchParams` reaches FormEncoding through `PageForms` (test-only dependencies), and matches their subtests to upstream's by name.
+The files marked "run whole" test the JavaScript `URL` class itself: `URLPageTests` runs them through WPTTestharness, in JavaScriptCore, whose `URL` reaches this package through `PageURLs` and whose `URLSearchParams` reaches FormEncoding through `PageForms` (a test-only dependency), and matches their subtests to upstream's by name.
 The other files go through `ConformanceRatchet`, which hands their outcomes to a `Ratchet`: a file's tests not run are skipped as `not ported N` up to its upstream total, and a repeated name is numbered.
 
 Not run here: the `URLSearchParams` tests (out of scope; FormEncoding runs and reports `urlencoded-parser.any.js` and the `urlsearchparams-*.any.js` files, so they are left out of this package's report), the XHR, `sendBeacon()`, `window.open()`, and `Location` subtests of `failure.html`, which Fetch runs against wptserve and reports in the "wpt url" row (#2040, #2121, #2360), so they are left out of this package's share of the file, `idlharness.any.js`, which fetches the IDL it tests from wptserve, so Fetch runs and reports it in the "wpt url" row (#1608), and the files that need a browsing context (`data-uri-fragment.html`, `javascript-urls.window.js`).

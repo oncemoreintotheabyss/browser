@@ -89,7 +89,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 
 | Package        | Depends on                                                                                                                        | Spec                                    | What it does                                       | Status     |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------- | ---------- |
-| WebURL         | Infra                                                                                                                             | WHATWG URL: living, settled             | WHATWG URL parsing                                 | works      |
+| WebURL         | Infra, ScriptEngineInterface                                                                                                      | WHATWG URL: living, settled             | WHATWG URL parsing                                 | works      |
 | TextEncoding   | Infra                                                                                                                             | WHATWG Encoding: living, settled        | Every WHATWG Encoding decoder and encoder          | works      |
 | 🍁 Infra       |                                                                                                                                   | WHATWG Infra: living, settled           | Shared strings, bytes, JSON, base64, namespaces    | works      |
 | HTMLParser     | Infra                                                                                                                             | HTML parsing: living, settled           | Tokenizer and tree builder                         | works      |
@@ -181,6 +181,9 @@ Each package nests the packages it depends on. The ones at the top level are wha
             - 🍁 Infra
             - WebURL
                - 🍁 Infra
+               - ScriptEngineInterface
+                  - DocumentParser ↑
+                  - DOM ↑
          - 🍁 HPACK
          - 🍁 Infra
          - MIMESniffing
@@ -289,9 +292,7 @@ Each package nests the packages it depends on. The ones at the top level are wha
       - DocumentParser ↑
       - DOM ↑
       - 🍁 Infra
-      - ScriptEngineInterface
-         - DocumentParser ↑
-         - DOM ↑
+      - ScriptEngineInterface ↑
    - JSParser ↑
    - Layout ↑
    - MIMESniffing ↑

@@ -47,20 +47,30 @@ final class CookieHelperServer: ResourceFetching {
   private func serveFile(
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
   ) {
-    let path = WebURL(request.url)?.path.serialized ?? ""
-    guard WPTNotRunYetTests.fetchedFolders.contains(where: { path.hasPrefix("/\($0)/") }) else {
-      Task { @MainActor in
-        completion(ResourceResponse(status: 404, statusText: "Not Found", urlList: [request.url]))
-      }
+    guard Self.isFetched(request.url) else {
+      Task { @MainActor in completion(Self.notFound(request)) }
       return
     }
     files.fetch(request, completion: completion)
   }
 
-  /// A network error: the cookiestore pages reach the handlers only with `fetch()`, never with a
-  /// synchronous `XMLHttpRequest`, and the store answers only asynchronously.
+  /// A page's own scripts are files. The handlers are a network error: the cookiestore pages
+  /// reach them only with `fetch()`, never with a synchronous `XMLHttpRequest`, and the store
+  /// answers only asynchronously.
   func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
-    nil
+    guard let url = WebURL(request.url), Self.handler(for: url) == nil else { return nil }
+    return Self.isFetched(request.url)
+      ? files.fetchSynchronously(request) : Self.notFound(request)
+  }
+
+  /// Whether `url` is in a folder `script/bootstrap` fetches.
+  private static func isFetched(_ url: String) -> Bool {
+    let path = WebURL(url)?.path.serialized ?? ""
+    return WPTNotRunYetTests.fetchedFolders.contains { path.hasPrefix("/\($0)/") }
+  }
+
+  private static func notFound(_ request: ResourceRequest) -> ResourceResponse {
+    ResourceResponse(status: 404, statusText: "Not Found", urlList: [request.url])
   }
 
   private typealias Handler =

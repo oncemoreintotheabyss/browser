@@ -38,6 +38,12 @@ final class PageFrames {
       policy: PageScriptPolicy(checking: policies?.scriptPolicy))
   }
 
+  /// What fetches the external scripts in the markup of a document at `page`; nil when the
+  /// run has no fetcher, and they are read from the checkout.
+  func scriptFetches(for page: TestharnessPage) -> ParserScriptFetches? {
+    fetches.map { ParserScriptFetches(fetches: $0, origin: page.origin) }
+  }
+
   /// How many documents are still to load.
   private var pending = 0
   private var idleActions: [@MainActor () -> Void] = []

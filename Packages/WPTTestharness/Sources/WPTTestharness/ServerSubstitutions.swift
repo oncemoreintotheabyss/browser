@@ -46,15 +46,25 @@ struct ServerSubstitutions {
   /// replaced when its name or its query asks for that.
   static func served(_ text: String, at url: String) -> String {
     let request = ServerRequest(url: url)
-    let fileName = request.path.split(separator: "/").last ?? ""
-    let isPiped = request.parameters["pipe"]?.hasPrefix("sub") == true
-    guard fileName.contains(".sub.") || isPiped else { return text }
+    guard apply(to: request) else { return text }
+    let isPiped = isPiped(request)
     let isMarkup = markupExtensions.contains(
-      String(fileName.split(separator: ".").last ?? ""))
+      String(request.path.split(separator: ".").last ?? ""))
     // `pipe=sub` escapes unless it says `sub(none)`.
     let escapesValues = isMarkup || (isPiped && request.parameters["pipe"] != "sub(none)")
     var substitutions = Self(request: request, escapesValues: escapesValues)
     return substitutions.apply(to: text)
+  }
+
+  /// Whether the server replaces the templates of the file it sends for `request`: its name
+  /// has `.sub.` in it, or its query asks.
+  static func apply(to request: ServerRequest) -> Bool {
+    let fileName = request.path.split(separator: "/").last ?? ""
+    return fileName.contains(".sub.") || isPiped(request)
+  }
+
+  private static func isPiped(_ request: ServerRequest) -> Bool {
+    request.parameters["pipe"]?.hasPrefix("sub") == true
   }
 
   /// A `.sub.headers` file's text for a page asked for at `url`, its values as they are.

@@ -14,7 +14,12 @@ import ScriptEngineInterface
 public struct PageScriptRunner: ScriptElementHandling {
   private let realm: any ScriptRealm
   private let documentURL: String
-  private let externalScripts: [String: ScriptSource]
+
+  /// The fetched scripts, by `src` as written. Each ``runScript(_:startLine:in:)`` reads its
+  /// own, so a caller that can fetch while the parser waits may set a script just before the
+  /// call that needs it, instead of every script before the parse.
+  public var externalScripts: [String: ScriptSource]
+
   private let reportError: @MainActor (ScriptError) -> Void
   private let allowsInlineScript: @MainActor (NodeID, String, DOMTree) -> Bool
   private let document: DocumentHost?

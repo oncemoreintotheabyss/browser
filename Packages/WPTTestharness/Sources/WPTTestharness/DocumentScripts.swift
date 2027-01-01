@@ -32,6 +32,10 @@ struct DocumentScripts: ScriptElementHandling {
   /// the inline ones.
   var policy = PageScriptPolicy(checking: nil)
 
+  /// What fetches its external scripts; nil to run those the runner was given, read from the
+  /// checkout.
+  var fetches: ParserScriptFetches?
+
   /// Runs `script` unless the page's policy blocks it; a blocked external script's result is
   /// null, so its `error` fires, as "execute the script element" does.
   mutating func runScript(_ script: NodeID, startLine: Int?, in tree: inout DocumentTree) {
@@ -40,7 +44,22 @@ struct DocumentScripts: ScriptElementHandling {
       host?.scriptElementEvents?.fireError(at: script)
       return
     }
+    prepareExternal(script, in: &tree)
     runner.runScript(script, startLine: startLine, in: &tree)
+  }
+
+  /// Fetches `script` when it is external and the run has a fetcher and a URL parser. An
+  /// empty `src` names no script, and fires `error`.
+  private mutating func prepareExternal(_ script: NodeID, in tree: inout DocumentTree) {
+    guard let fetches, let host, host.urls != nil else { return }
+    switch InsertedScript(script, in: tree.dom) {
+    case .external(let source):
+      fetches.fetch(source, of: script, for: &runner, in: &tree, host: host)
+    case .emptySource:
+      host.scriptElementEvents?.fireError(at: script)
+    case nil, .inline:
+      break
+    }
   }
 
   /// Gives `document` its URL and its origin and, when it is a srcdoc document, its about

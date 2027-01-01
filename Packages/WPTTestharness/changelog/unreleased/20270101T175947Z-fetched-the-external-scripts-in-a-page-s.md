@@ -1,0 +1,1 @@
+- Fetched the external scripts in a page's and a frame's markup through the run's fetcher, as scripts, with an error event when one cannot be had.

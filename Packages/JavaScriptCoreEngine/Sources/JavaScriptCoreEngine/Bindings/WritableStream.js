@@ -439,7 +439,10 @@
   }
 
   // What another realm's methods make for a stream of this one.
-  const realm = { writer: (streamObject) => new WritableStreamDefaultWriter(streamObject) };
+  const realm = {
+    writer: (streamObject) => new WritableStreamDefaultWriter(streamObject),
+    send: (streamObject) => bindings.sendWritableStream(streamObject),
+  };
 
   for (const [constructor, tag] of [
     [WritableStream, "WritableStream"],

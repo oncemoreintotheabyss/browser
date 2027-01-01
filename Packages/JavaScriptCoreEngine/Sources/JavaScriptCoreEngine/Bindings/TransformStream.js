@@ -307,6 +307,16 @@
     Object.defineProperty(constructor.prototype, Symbol.toStringTag, { value: tag, configurable: true });
   }
 
+  // For TransferredStreams.js: a transform stream's two sides, and one received over them,
+  // which has no controller of its own.
+  // https://streams.spec.whatwg.org/#ts-transfer
+  bindings.transformStreamState = (object) => streams.get(object);
+  bindings.makeTransformStream = function (readable, writable) {
+    const object = Object.create(TransformStream.prototype);
+    streams.set(object, { readable, writable });
+    return object;
+  };
+
   bindings.expose("TransformStream", TransformStream);
   bindings.expose("TransformStreamDefaultController", TransformStreamDefaultController);
 })

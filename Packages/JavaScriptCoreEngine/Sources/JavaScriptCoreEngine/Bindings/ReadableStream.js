@@ -233,6 +233,7 @@
     tee: (streamObject, cloneForBranch2) =>
       (streams.get(streamObject).controller.isByteController
         ? bindings.byteStreamTee(streamObject) : tee(streamObject, cloneForBranch2)),
+    send: (streamObject) => bindings.sendReadableStream(streamObject),
   };
 
   const acquireReader = (streamObject) => check(streams, streamObject).realm.defaultReader(streamObject);
@@ -886,9 +887,10 @@
     }, { highWaterMark: 0 });
   };
 
-  // For TransformStream: a stream's state and stored error, and whether its controller can
-  // close or enqueue and has backpressure.
+  // For TransformStream and TransferredStreams.js: a pipe, a stream's state and stored error,
+  // and whether its controller can close or enqueue and has backpressure.
   // https://streams.spec.whatwg.org/#readable-stream-default-controller-has-backpressure
+  bindings.pipeStream = pipe;
   bindings.readableStreamState = (object) => streams.get(object);
   bindings.readableCanCloseOrEnqueue = (controllerObject) => canCloseOrEnqueue(controllers.get(controllerObject));
   bindings.readableHasBackpressure = function (controllerObject) {

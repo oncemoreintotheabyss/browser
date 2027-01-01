@@ -119,7 +119,7 @@ enum UserAgentStylesheet {
     /* HTML: br { display-outside: newline; } and
        wbr { display-outside: break-opportunity; }, which no specification
        defines. */
-    br::before { content: "\\A"; white-space: pre-line; }
+    br::before { content: "\\A"; white-space: pre-line; clear: inherit; }
     wbr::before { content: "\\200B"; }
     br[clear=left i] { clear: left; }
     br[clear=right i] { clear: right; }

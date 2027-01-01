@@ -1,0 +1,1 @@
+- Made the line break of a br inherit its clear.

@@ -1,0 +1,29 @@
+viewport 200x300
+block node=0 (0,0) 200x140
+  block node=1 (0,0) 200x60
+    line (20,0) 160x10 baseline=8
+      text node=4 (20,0) 10x10 baseline=8 "a"
+      inline node=5 (30,0) 0x10
+        inline node=6 (30,0) 0x10
+    block node=2 (0,0) 20x30
+    block node=3 (180,0) 20x50
+    line (0,30) 180x10 baseline=8
+      text node=8 (0,30) 10x10 baseline=8 "b"
+      inline node=9 (10,30) 0x10
+        inline node=10 (10,30) 0x10
+    line (0,50) 200x10 baseline=8
+      text node=12 (0,50) 10x10 baseline=8 "c"
+  block node=13 (0,60) 200x40
+    line (20,60) 180x10 baseline=8
+      text node=15 (20,60) 10x10 baseline=8 "d"
+      inline node=16 (30,60) 0x10
+        inline node=17 (30,60) 0x10
+    block node=14 (0,60) 20x40
+  block node=19 (0,100) 200x20
+    line (20,100) 180x10 baseline=8
+      text node=21 (20,100) 10x10 baseline=8 "e"
+      inline node=22 (30,100) 0x10
+        inline node=23 (30,100) 0x10
+    block node=20 (0,100) 20x40
+    line (20,110) 180x10 baseline=8
+      text node=25 (20,110) 10x10 baseline=8 "f"

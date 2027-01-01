@@ -1,0 +1,1 @@
+- Added clear on a br: the line after it starts below the floats.

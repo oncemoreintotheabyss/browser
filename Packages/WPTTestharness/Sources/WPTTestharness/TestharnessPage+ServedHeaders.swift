@@ -8,10 +8,13 @@ extension TestharnessPage {
   /// does. A line is split at its first colon and each side trimmed; a blank line is skipped.
   public var servedHeaders: [HeaderEntry] { headers(of: path, askedForAt: url) }
 
-  /// The headers the server would send with the file at `url`: none for another site's URL, or
-  /// a handler the server runs.
+  /// The headers the server would send with the file at `url`, those its `pipe` parameter sets
+  /// included: none for another site's URL, or a handler the server runs.
   func servedHeaders(at url: String) -> [HeaderEntry] {
-    servedPath(at: url).map { headers(of: $0, askedForAt: url) } ?? []
+    guard let path = servedPath(at: url) else { return [] }
+    let headers = headers(of: path, askedForAt: url)
+    guard let pipeline = ServerRequest(url: url).parameters["pipe"] else { return headers }
+    return ServerPipes(pipeline).applied(to: headers)
   }
 
   private func headers(of path: String, askedForAt url: String) -> [HeaderEntry] {

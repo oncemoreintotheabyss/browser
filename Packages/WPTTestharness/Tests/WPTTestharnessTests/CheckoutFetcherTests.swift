@@ -22,4 +22,23 @@ import WPTTestharness
     let text = String(decoding: response.body, as: UTF8.self)
     #expect(text.contains(#"["Pass", "a=b"]"#), "\(text)")
   }
+
+  /// `headers/plain.html` has an `X-Directory: all` and an `X-Plain: one` of its own.
+  @Test func aHeaderPipeSetsAHeaderAndAppendsWhenAsked() throws {
+    let fetcher = CheckoutFetcher(
+      page: TestharnessPage(path: "headers/plain.html", root: Self.fixtures))
+    let pipes =
+      "header(x-plain,two)|header(X-Plain,a%5C,%20(b,True)|sub|header(X-Directory,some,False)"
+    let url = TestharnessPage.origin + "/headers/plain.html?word=x&pipe=" + pipes
+
+    let response = try #require(fetcher.fetchSynchronously(ResourceRequest(url: url)))
+
+    let headers = response.headers.filter { $0.name.lowercased().hasPrefix("x-") }
+    #expect(
+      headers == [
+        HeaderEntry(name: "x-plain", value: "two"),
+        HeaderEntry(name: "X-Plain", value: "a, (b"),
+        HeaderEntry(name: "X-Directory", value: "some"),
+      ])
+  }
 }

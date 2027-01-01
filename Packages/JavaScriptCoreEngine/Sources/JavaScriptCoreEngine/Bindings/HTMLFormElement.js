@@ -1,7 +1,6 @@
-// HTMLFormElement's submit(), requestSubmit(), and reset(), and the form submission algorithm up to
-// building the form's entry list: the `submit` event, unless submit() asked, then the entry
-// list and its `formdata` event. The navigation that would send the entries is not made yet
-// (#2276), and no constraint validation runs.
+// HTMLFormElement's submit(), requestSubmit(), and reset(), and the form submission algorithm:
+// the `submit` event, unless submit() asked, then the entry list and its `formdata` event,
+// then the navigation that sends the entries (FormNavigation.js). No constraint validation runs.
 // https://html.spec.whatwg.org/multipage/forms.html#the-form-element
 // https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm
 (function (native, bindings) {
@@ -14,7 +13,7 @@
 
   // Submits `form` from `submitter` (the form itself when no button submits it).
   bindings.submitForm = function (form, submitter, submittedFromSubmitMethod) {
-    if (!native.isConnected(form)) return;
+    if (cannotNavigate(form) || bindings.isConstructingEntryList(form)) return;
     if (!submittedFromSubmitMethod) {
       if (firingSubmissionEvents.has(form)) return;
       firingSubmissionEvents.add(form);
@@ -28,10 +27,16 @@
       } finally {
         firingSubmissionEvents.delete(form);
       }
-      if (!continues) return;
+      if (!continues || cannotNavigate(form)) return;
     }
-    bindings.constructEntryList(form, submitter === form ? null : submitter);
+    const entries = bindings.constructEntryList(form, submitter === form ? null : submitter);
+    if (entries === null || cannotNavigate(form)) return;
+    bindings.navigateForm(form, submitter, entries);
   };
+
+  // https://html.spec.whatwg.org/multipage/links.html#cannot-navigate
+  const cannotNavigate = (form) => bindings.detached || !native.isConnected(form) ||
+    native.nodeDocument(form) !== native.document();
 
   // The forms being reset: their locked for reset flags.
   const lockedForReset = new Set();
@@ -155,6 +160,6 @@
   reflectString(HTMLFormElement.prototype, "name", "name");
   reflectString(HTMLFormElement.prototype, "rel", "rel");
   reflectString(HTMLFormElement.prototype, "target", "target");
-  bindings.defineTokenList(HTMLFormElement.prototype, "relList", "rel");
+  bindings.defineTokenList(HTMLFormElement.prototype, "relList", "rel", ["noopener", "noreferrer", "opener"]);
   bindings.expose("HTMLFormElement", HTMLFormElement);
 })

@@ -1,0 +1,1 @@
+- A link or form inside a frame sends its own document's referrer and referrer policy, not its parent's (#3975).

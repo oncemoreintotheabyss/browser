@@ -1,0 +1,1 @@
+- Submitting a form navigates the window its target chooses, with its entries in the URL's query or posted in its `enctype` (#3975).

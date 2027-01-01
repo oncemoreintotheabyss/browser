@@ -112,6 +112,7 @@
 
   // The forms whose entry lists are being built: their constructing entry list flags.
   const constructing = new Set();
+  bindings.isConstructingEntryList = (form) => constructing.has(form);
 
   // The form's entry list, after a `formdata` event at the form has seen it; null when the form
   // is building one already.

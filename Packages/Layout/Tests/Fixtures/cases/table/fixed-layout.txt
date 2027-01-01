@@ -1,0 +1,97 @@
+viewport 400x600
+block node=0 (0,0) 400x90
+  block node=1 (0,0) 300x20 margin=[0 100 0 0]
+    block node=3 (0,0) 300x20
+      block node=4 (0,0) 300x10
+        block node=5 (0,0) 100x10
+          line (0,0) 100x10 baseline=8
+            text node=6 (0,0) 10x10 baseline=8 "a"
+        block node=7 (100,0) 60x10
+          line (100,0) 60x10 baseline=8
+            text node=8 (100,0) 10x10 baseline=8 "b"
+        block node=9 (160,0) 70x10
+          line (160,0) 70x10 baseline=8
+            text node=10 (160,0) 90x10 baseline=8 "ccccccccc"
+        block node=11 (230,0) 70x10
+          line (230,0) 70x10 baseline=8
+            text node=12 (230,0) 10x10 baseline=8 "d"
+      block node=13 (0,10) 300x10
+        block node=14 (0,10) 100x10
+          line (0,10) 100x10 baseline=8
+            text node=15 (0,10) 10x10 baseline=8 "e"
+        block node=16 (100,10) 60x10
+          line (100,10) 60x10 baseline=8
+            text node=17 (100,10) 10x10 baseline=8 "f"
+        block node=18 (160,10) 70x10
+          line (160,10) 70x10 baseline=8
+            text node=19 (160,10) 10x10 baseline=8 "g"
+        block node=20 (230,10) 70x10
+          line (230,10) 70x10 baseline=8
+            text node=21 (230,10) 10x10 baseline=8 "h"
+  block node=22 (0,20) 100x10 margin=[0 300 0 0]
+    block node=23 (0,20) 100x10
+      block node=24 (0,20) 100x10
+        block node=25 (0,20) 50x10
+          line (0,20) 50x10 baseline=8
+            text node=26 (0,20) 10x10 baseline=8 "a"
+        block node=27 (50,20) 50x10
+          line (50,20) 50x10 baseline=8
+            text node=28 (50,20) 10x10 baseline=8 "b"
+  block node=29 (0,30) 200x10 margin=[0 200 0 0]
+    block node=30 (0,30) 200x10
+      block node=31 (0,30) 200x10
+        block node=32 (0,30) 80x10
+          line (0,30) 80x10 baseline=8
+            text node=33 (0,30) 10x10 baseline=8 "a"
+        block node=34 (80,30) 120x10
+          line (80,30) 120x10 baseline=8
+            text node=35 (80,30) 10x10 baseline=8 "b"
+  block node=36 (0,40) 100x10 margin=[0 300 0 0]
+    block node=37 (0,40) 100x10
+      block node=38 (0,40) 100x10
+        block node=39 (0,40) 60x10
+          line (0,40) 60x10 baseline=8
+            text node=40 (0,40) 10x10 baseline=8 "a"
+        block node=41 (60,40) 10x10
+          line (60,40) 10x10 baseline=8
+            text node=42 (60,40) 10x10 baseline=8 "b"
+        block node=43 (70,40) 30x10
+          line (70,40) 30x10 baseline=8
+            text node=44 (70,40) 10x10 baseline=8 "c"
+  block node=45 (0,50) 200x20 margin=[0 200 0 0]
+    block node=46 (0,50) 200x20
+      block node=47 (0,50) 200x10
+        block node=48 (0,50) 100x10
+          line (0,50) 100x10 baseline=8
+            text node=49 (0,50) 10x10 baseline=8 "a"
+        block node=50 (100,50) 100x10
+          line (100,50) 100x10 baseline=8
+            text node=51 (100,50) 10x10 baseline=8 "b"
+      block node=52 (0,60) 200x10
+        block node=53 (0,60) 50x10
+          line (0,60) 50x10 baseline=8
+            text node=54 (0,60) 10x10 baseline=8 "c"
+        block node=55 (50,60) 50x10
+          line (50,60) 50x10 baseline=8
+            text node=56 (50,60) 10x10 baseline=8 "d"
+        block node=57 (100,60) 100x10
+          line (100,60) 100x10 baseline=8
+            text node=58 (100,60) 10x10 baseline=8 "e"
+  block node=59 (0,70) 400x10
+    block node=60 (0,70) 400x10
+      block node=61 (0,70) 400x10
+        block node=62 (0,70) 300x10
+          line (0,70) 300x10 baseline=8
+            text node=63 (0,70) 10x10 baseline=8 "a"
+        block node=64 (300,70) 100x10
+          line (300,70) 100x10 baseline=8
+            text node=65 (300,70) 10x10 baseline=8 "b"
+  block node=66 (0,80) 40x10 margin=[0 360 0 0]
+    block node=67 (0,80) 40x10
+      block node=68 (0,80) 40x10
+        block node=69 (0,80) 30x10
+          line (0,80) 30x10 baseline=8
+            text node=70 (0,80) 30x10 baseline=8 "aaa"
+        block node=71 (30,80) 10x10
+          line (30,80) 10x10 baseline=8
+            text node=72 (30,80) 10x10 baseline=8 "b"

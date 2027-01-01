@@ -12,12 +12,8 @@ struct TableColumnBox {
   /// Whether the columns are kept when no cell tells them apart: they have a
   /// width other than `auto` and zero.
   var hasWidth: Bool {
-    switch style.width {
-    case .auto: false
-    case .lengthPercentage(.length(let pixels)): pixels > 0
-    case .lengthPercentage(.percentage(let percent)): percent > 0
-    default: true
-    }
+    let measure = TableMeasure(column: style)
+    return measure.percentage > 0 || measure.isConstrained && measure.maximum > 0
   }
 }
 

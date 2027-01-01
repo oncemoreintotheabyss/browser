@@ -171,7 +171,6 @@ flexbox_stf-table-caption.html
 flexbox_stf-table-cell.html
 flexbox_stf-table-row-group.html
 flexbox_stf-table-row.html
-flexbox_table-fixed-layout.html
 flexbox_visibility-collapse-line-wrapping.html
 flexbox_visibility-collapse.html
 gap-007-lr.html

@@ -4,7 +4,6 @@ absolute-tables-003.html
 absolute-tables-004.html
 absolute-tables-005.html
 absolute-tables-height-quirks-001.html
-column-track-merging.html
 height-distribution/extra-height-given-to-all-row-groups-003.html
 height-distribution/extra-height-given-to-all-row-groups-004.html
 percent-height-overflow-auto-in-restricted-block-size-cell.html
@@ -16,15 +15,12 @@ tentative/baseline-td.html
 tentative/caption.html
 tentative/colgroup-col.html
 tentative/colspan-redistribution.html
-tentative/column-widths.html
 tentative/element-sizing.html
 tentative/rowspan-height-redistribution.html
 tentative/table-minmax.html
 tentative/table-rows-with-zero-columns.html
 tentative/table-width-redistribution-fixed-padding.html
-tentative/table-width-redistribution-fixed.html
 tentative/table-width-redistribution.html
 tentative/tbody-height-redistribution.html
-tentative/td-box-sizing-001.html
 tentative/td-box-sizing-002.html
 tentative/td-box-sizing-003.html

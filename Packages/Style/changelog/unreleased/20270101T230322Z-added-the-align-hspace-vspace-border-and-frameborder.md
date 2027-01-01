@@ -1,0 +1,1 @@
+- Added the `align`, `hspace`, `vspace`, `border` and `frameborder` attributes of images and other embedded content, and `width` and `height` on `embed`, `iframe`, `video` and image buttons.

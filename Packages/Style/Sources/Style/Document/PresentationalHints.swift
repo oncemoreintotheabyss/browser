@@ -6,7 +6,7 @@ import StyleOutput
 /// that need parsing and so cannot be user-agent rules: `li value` as
 /// `counter-set: list-item value`, and `ol start` and `reversed` as a
 /// `counter-reset` of `list-item`. Also `font size` (``LegacyFontSize``),
-/// the image dimensions (``ImageDimensions``), the tables' attributes
+/// embedded content's attributes (``EmbeddedHints``), the tables' attributes
 /// (``TableHints``), the margins of `body` (``BodyMarginHints``), and the
 /// colors and background images (``ColorHints``).
 enum PresentationalHints {
@@ -19,8 +19,8 @@ enum PresentationalHints {
     case "body":
       return BodyMarginHints.declarations(of: element, in: dom)
         + ColorHints.declarations(of: element, in: dom)
-    case "img", "object":
-      return ImageDimensions.declarations(of: element, in: dom)
+    case "embed", "iframe", "img", "input", "object", "video":
+      return EmbeddedHints.declarations(of: element, in: dom)
     case "col", "table", "tbody", "td", "tfoot", "th", "thead", "tr":
       return TableHints.declarations(of: element, in: dom)
         + ColorHints.declarations(of: element, in: dom)

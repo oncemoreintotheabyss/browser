@@ -1,0 +1,127 @@
+html
+  display: block;
+  head
+    display: none;
+    title
+      display: none;
+      "HTML Standard, section 15.4.3: attributes for embedded content and images"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    img
+      display: block;
+      float: left;
+      margin-bottom: 5%;
+      margin-left: 10px;
+      margin-right: 10px;
+      margin-top: 5%;
+      width: 30px;
+    "\n"
+    img
+      border-bottom-style: solid;
+      border-bottom-width: 2px;
+      border-left-style: solid;
+      border-left-width: 2px;
+      border-right-style: solid;
+      border-right-width: 2px;
+      border-top-style: solid;
+      border-top-width: 2px;
+      display: block;
+      float: right;
+    "\n"
+    img
+      alignment-baseline: middle;
+    "\n"
+    img
+      alignment-baseline: middle;
+    "\n"
+    img
+      alignment-baseline: middle;
+    "\n"
+    img
+      alignment-baseline: middle;
+    "\n"
+    img
+      alignment-baseline: text-top;
+    "\n"
+    img
+      baseline-shift: top;
+    "\n"
+    img
+      baseline-shift: bottom;
+    "\n"
+    img
+    "\n"
+    img
+    "\n"
+    object
+      border-bottom-style: solid;
+      border-bottom-width: 1px;
+      border-left-style: solid;
+      border-left-width: 1px;
+      border-right-style: solid;
+      border-right-width: 1px;
+      border-top-style: solid;
+      border-top-width: 1px;
+      display: block;
+      float: left;
+      margin-left: 4px;
+      margin-right: 4px;
+    "\n"
+    iframe
+      border-bottom-style: inset;
+      border-left-style: inset;
+      border-right-style: inset;
+      border-top-style: inset;
+      display: block;
+      float: right;
+      height: 50%;
+      width: 200px;
+    "\n"
+    iframe
+      border-bottom-style: inset;
+      border-left-style: inset;
+      border-right-style: inset;
+      border-top-style: inset;
+    "\n"
+    iframe
+      border-bottom-style: inset;
+      border-bottom-width: 2px;
+      border-left-style: inset;
+      border-left-width: 2px;
+      border-right-style: inset;
+      border-right-width: 2px;
+      border-top-style: inset;
+      border-top-width: 2px;
+    "\n"
+    input
+      border-bottom-style: solid;
+      border-bottom-width: 3px;
+      border-left-style: solid;
+      border-left-width: 3px;
+      border-right-style: solid;
+      border-right-width: 3px;
+      border-top-style: solid;
+      border-top-width: 3px;
+      display: block;
+      float: left;
+      width: 20px;
+    "\n"
+    input
+      display: inline-block;
+    "\n"
+    video
+      height: 180px;
+      width: 320px;
+    "\n"
+    embed
+      display: block;
+      float: left;
+      margin-bottom: 3px;
+      margin-top: 3px;
+      width: 50px;
+    "\n"

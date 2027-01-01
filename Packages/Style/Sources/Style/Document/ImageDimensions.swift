@@ -1,7 +1,7 @@
 import DOM
 import StyleOutput
 
-/// An `img` or `object` element's `width` and `height` attributes as
+/// Embedded content's `width` and `height` attributes as
 /// presentational hints.
 ///
 /// [HTML Standard, section 15.4.3](https://html.spec.whatwg.org/multipage/rendering.html#attributes-for-embedded-content-and-images):

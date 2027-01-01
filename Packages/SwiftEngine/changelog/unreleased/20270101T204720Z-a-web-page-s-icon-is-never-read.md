@@ -1,0 +1,1 @@
+- A web page's icon is never read from a file: URL; a file: page's still is.

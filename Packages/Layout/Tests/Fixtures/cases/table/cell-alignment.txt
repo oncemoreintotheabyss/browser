@@ -1,0 +1,44 @@
+viewport 400x600
+block node=0 (0,0) 400x138
+  block node=1 (0,0) 40x20 margin=[0 360 0 0]
+    block node=2 (0,0) 40x20
+      block node=3 (0,0) 40x20
+        block node=4 (0,0) 10x20
+          line (0,8) 10x10 baseline=8
+            text node=5 (0,8) 10x10 baseline=8 "a"
+        block node=6 (10,0) 20x20
+          line (10,0) 20x20 baseline=16
+            text node=7 (10,0) 20x20 baseline=16 "b"
+        block node=8 (30,0) 10x20
+          line (30,5) 10x10 baseline=8
+            text node=9 (30,5) 10x10 baseline=8 "c"
+  block node=10 (0,20) 20x50 margin=[0 380 0 0]
+    block node=11 (0,20) 20x50
+      block node=12 (0,20) 20x50
+        block node=13 (0,20) 10x50
+          line (0,40) 10x10 baseline=8
+            text node=14 (0,40) 10x10 baseline=8 "d"
+        block node=15 (10,20) 10x50
+          line (10,20) 10x10 baseline=8
+            text node=16 (10,20) 10x10 baseline=8 "e"
+  block node=17 (0,70) 30x48 margin=[0 370 0 0]
+    block node=18 (0,70) 30x48
+      block node=19 (0,70) 30x48
+        block node=20 (0,70) 10x48 padding=[0 0 30 0]
+          line (0,78) 10x10 baseline=8
+            text node=21 (0,78) 10x10 baseline=8 "f"
+        block node=22 (10,70) 20x48
+          line (10,70) 20x20 baseline=16
+            text node=23 (10,70) 20x20 baseline=16 "g"
+  block node=24 (0,118) 400x20
+    line (0,118) 400x20 baseline=8
+      text node=25 (0,118) 10x10 baseline=8 "h"
+      atomicInline node=26 (10,118) 10x20
+        block node=27 (10,118) 10x10
+          block node=28 (10,118) 10x10
+            line (10,118) 10x10 baseline=8
+              text node=29 (10,118) 10x10 baseline=8 "i"
+        block node=30 (10,128) 10x10
+          block node=31 (10,128) 10x10
+            line (10,128) 10x10 baseline=8
+              text node=32 (10,128) 10x10 baseline=8 "j"

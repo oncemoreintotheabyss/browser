@@ -1,0 +1,1 @@
+- Added baseline alignment of table cells, and of inline tables by their first row.

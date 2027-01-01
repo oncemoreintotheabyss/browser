@@ -1,0 +1,1 @@
+- Fixed the contents of a cell with a height staying at its top.

@@ -8,6 +8,9 @@ import StyleOutput
 /// overflow property has a computed value other than visible, in which case
 /// the baseline is the bottom margin edge."
 ///
+/// "The baseline of an 'inline-table' is the baseline of the first row of the
+/// table."
+///
 /// [CSS Inline 3, baseline-source](https://drafts.csswg.org/css-inline-3/#baseline-source):
 /// `first` and `last` pick the first or the last line's baseline, and `auto` "specifies
 /// last-baseline alignment for inline-block". The bottom margin edge of a box whose `overflow`
@@ -35,6 +38,7 @@ struct AtomicBaseline {
     switch style.baselineSource {
     case .first: return fragment.firstBaseline
     case .last: return fragment.lastBaseline
+    case .auto where fragment.tableBaseline != nil: return fragment.tableBaseline
     case .auto:
       let visible = style.overflowX == .visible && style.overflowY == .visible
       return visible ? fragment.lastBaseline : nil
@@ -43,9 +47,11 @@ struct AtomicBaseline {
 }
 
 extension BoxFragment {
-  /// The baseline of the first line box in normal flow inside the box,
-  /// measured down from the top of its border box, or nil when it has none.
+  /// The baseline of the first line box or table row in normal flow inside
+  /// the box, measured down from the top of its border box, or nil when it
+  /// has none.
   var firstBaseline: Double? {
+    if let tableBaseline { return tableBaseline }
     for child in children {
       switch child {
       case .line(let line):

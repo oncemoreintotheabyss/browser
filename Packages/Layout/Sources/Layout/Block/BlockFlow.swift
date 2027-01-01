@@ -18,6 +18,9 @@ struct LaidOutBlock: Sendable {
   /// collapse through it.
   var collapsesThrough: Bool
 
+  /// The height of the box's contents, whatever its own height.
+  var contentHeight = 0.0
+
   /// How far relative positioning moves the fragment once it is placed.
   var relativeOffset = Point.zero
 }

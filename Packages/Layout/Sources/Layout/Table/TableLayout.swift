@@ -41,6 +41,9 @@ struct TableLayout {
     for group in grid.groups {
       let rows = TableRows(layout: self, columns: columns).layout(group.rows)
       let origin = Point(x: contentOrigin.x + spacing.horizontal, y: contentOrigin.y + top)
+      if contents.tableBaseline == nil {
+        contents.tableBaseline = rows.baseline.map { origin.y + $0 }
+      }
       if !group.rows.isEmpty { top += rows.height + spacing.vertical }
       guard let groupBox = group.box else {
         contents.fragments += rows.fragments.map {

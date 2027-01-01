@@ -50,6 +50,10 @@ public struct BoxFragment: Sendable, Hashable, Codable {
   /// The fragments inside this one, in the order the box tree has them.
   public var children: [Fragment]
 
+  /// A table's baseline, its first row's, down from the top of `borderBox`;
+  /// nil for a box whose baselines are its lines'.
+  var tableBaseline: Double?
+
   /// The padding box, in the same coordinates as `borderBox`: what
   /// `overflow` clips to and what a background fills by default along with
   /// the border area.

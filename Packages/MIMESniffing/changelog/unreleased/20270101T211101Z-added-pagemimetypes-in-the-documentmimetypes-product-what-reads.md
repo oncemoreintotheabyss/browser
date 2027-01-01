@@ -1,0 +1,1 @@
+- Added `PageMIMETypes`, in the `DocumentMIMETypes` product: what reads the MIME types of a page's bodies.

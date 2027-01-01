@@ -20,6 +20,8 @@ Exposed, all `Sendable`:
 - `MIMETypeSniffer`: `computedMIMEType(of:metadata:)` (the MIME type sniffing algorithm, which is also sniffing in a browsing context), `unknownMIMEType(of:sniffsScriptable:)`, `textOrBinary(_:)`, `matchImageTypePattern(_:)`, `matchAudioOrVideoTypePattern(_:)`, `matchFontTypePattern(_:)`, `matchArchiveTypePattern(_:)`, and the context rules `imageMIMEType(of:supplied:)`, `audioOrVideoMIMEType(of:supplied:)`, `fontMIMEType(of:supplied:)`.
   `supportedEssences` is what the user agent "supports"; `resourceHeaderLength` is 1445, and every method reads only that many bytes.
 
+For pages: `PageMIMETypes`, in a product of its own, `DocumentMIMETypes`, is `ScriptEngineInterface`'s `MIMETypeParsing` over `MIMEType`, which reads the types of a page's request and response bodies.
+
 Consumed: Infra's ASCII lowercase, for type, subtype, and parameter names.
 HTTP whitespace and HTTP token code points are Fetch's terms, not Infra's, so they stay here.
 The test target uses `TextEncoding` to name the encoding a `charset` parameter yields, as the WPT data expects.

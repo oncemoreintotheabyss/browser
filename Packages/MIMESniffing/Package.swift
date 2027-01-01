@@ -12,10 +12,18 @@ let package = Package(
     .library(
       name: "MIMESniffing",
       targets: ["MIMESniffing"]
-    )
+    ),
+    // What reads the MIME types of a page's bodies, for whoever connects a script
+    // engine to a page.
+    .library(
+      name: "DocumentMIMETypes",
+      targets: ["DocumentMIMETypes"]
+    ),
   ],
   dependencies: [
     .package(path: "../Infra"),
+    // DocumentMIMETypes and the tests: the seam a page goes through.
+    .package(path: "../ScriptEngineInterface"),
     // Tests only: the conformance ratchets.
     .package(path: "../ConformanceRunner"),
     // Tests only: web-platform-tests' MIME type data names the encoding a `charset` yields.
@@ -31,9 +39,19 @@ let package = Package(
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
     ),
+    .target(
+      name: "DocumentMIMETypes",
+      dependencies: ["MIMESniffing", "ScriptEngineInterface"],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
     .testTarget(
       name: "MIMESniffingTests",
-      dependencies: ["ConformanceRunner", "MIMESniffing", "TextEncoding", "WPTSubtests"],
+      dependencies: [
+        "ConformanceRunner", "DocumentMIMETypes", "MIMESniffing", "ScriptEngineInterface",
+        "TextEncoding", "WPTSubtests",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

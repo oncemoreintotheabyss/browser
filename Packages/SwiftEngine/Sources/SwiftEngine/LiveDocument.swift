@@ -57,7 +57,8 @@ final class LiveDocument {
     run { host.finishLoading() }
   }
 
-  /// Stops them for good, when it no longer is, and cancels the fetches under way.
+  /// Stops them for good, when it no longer is, and cancels its fetches and closes its
+  /// WebSocket connections.
   func stop() {
     taskEnded = nil
     stopTasks()
@@ -67,6 +68,7 @@ final class LiveDocument {
     timers.stop()
     tasks.stop()
     (host.fetcher as? PageFetcher)?.cancelAll()
+    (host.webSockets as? PageWebSockets)?.closeAll()
   }
 
   /// The document as it is now.

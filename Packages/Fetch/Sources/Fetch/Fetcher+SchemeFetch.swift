@@ -41,8 +41,12 @@ extension Fetcher {
 
   /// `file:` URLs, which the standard leaves "as an exercise for the reader": a `GET` reads
   /// the file, and its extension, through UniformTypeIdentifiers, gives `Content-Type`. A
-  /// file that cannot be read, a folder, and any other method are network errors.
+  /// file that cannot be read, a folder, any other method, and a request from a document that
+  /// is no file itself are network errors.
   static func fileFetch(_ request: Request) -> Response {
+    guard mayReadFiles(request) else {
+      return .networkError(NetworkError(.blocked, "a web page may not read a file: URL"))
+    }
     guard request.method == .get else {
       return .networkError("only GET can fetch a file: URL")
     }
@@ -61,5 +65,17 @@ extension Fetcher {
       headerList.append(name: "Content-Type", value: mimeType)
     }
     return Response(statusMessage: "OK", headerList: headerList, body: .bytes(Array(data)))
+  }
+
+  /// Whether `request` may read the reader's files: one from a `file:` document, or from a
+  /// srcdoc document inside one, or the browser's own navigation of a tab, as from the address
+  /// bar. Everything else may not, whoever made it: a request with no client, and one from a
+  /// `data:`, `blob:`, or `about:` document, which any page can make. A web page would
+  /// otherwise read the files that are scripts and stylesheets, and learn which others exist.
+  private static func mayReadFiles(_ request: Request) -> Bool {
+    guard let client = request.client else {
+      return request.isBrowserInitiated && request.isTopLevelNavigation
+    }
+    return (client.srcdocAncestorURL ?? client.creationURL).scheme == "file"
   }
 }

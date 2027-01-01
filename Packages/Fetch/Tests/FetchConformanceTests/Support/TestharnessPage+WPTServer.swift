@@ -13,9 +13,12 @@ import WPTTestharness
 extension TestharnessPage {
   /// Runs the page in JavaScriptCore with this package's rules, its fetches going to this
   /// run's wptserve (`WPTPageFetcher`), while holding one of `WPTPageSlots`' slots, or all of
-  /// them when it runs `alone`.
+  /// them when it runs `alone`. With `fetchesDocument`, the page's own document comes from
+  /// wptserve too, rather than from the checkout.
   @MainActor
-  func runAgainstWPTServer(alone: Bool = false) async throws -> TestharnessResults {
+  func runAgainstWPTServer(
+    alone: Bool = false, fetchesDocument: Bool = false
+  ) async throws -> TestharnessResults {
     let server = try #require(WPTServer.current)
     let fetcher = try await pageFetcher(server)
     let slots = WPTPageSlots.shared
@@ -27,7 +30,7 @@ extension TestharnessPage {
         forms: PageForms(), mimeTypes: PageMIMETypes(), encodings: PageEncodings(),
         base64: PageBase64(), documentCookies: StoredDocumentCookies(store: fetcher.cookies),
         images: PageImages(), baseURLs: PageBaseURLs(),
-        referrerPolicy: fetcher.headerReferrerPolicy,
+        referrerPolicy: fetcher.headerReferrerPolicy, fetchesDocument: fetchesDocument,
         fetcher: fetcher)
       if alone { await slots.giveAll() } else { await slots.give() }
       return results

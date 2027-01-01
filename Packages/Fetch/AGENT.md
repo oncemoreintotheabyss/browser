@@ -108,6 +108,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   So do the pages that test a cross-origin script in the markup (#4066): `corb/script-js-mislabeled-as-html*.sub.html` and `orb/tentative/script-*.sub.html`, of which the UTF-16 one fails until ORB knows the element's charset (#4109).
   `orb/tentative/status.sub.html` would pass only because something is missing, so it is not run: it wants `error` from a `video`, as every media load gives.
   Each page's `Fetcher` keeps its cookies in an `InMemoryCookieStore` of its own, which the page's `document.cookie` reads and writes.
+- `fetch/content-length/content-length.html`, run whole the same way with its own document fetched from wptserve too, since its response is what it tests (`WPTOwnDocumentTests`, #4048).
 - `cookies/samesite/fetch.https.html`, run whole the same way (`WPTCookiePageTests`, #2623) and reported in Cookies' "wpt cookies" row: Cookies cannot depend on Fetch.
   Its two subtests that expect a request to be cross-site after a cross-site redirect are upstream errata: draft-ietf-httpbis-rfc6265bis-22 5.2 looks only at the current URL, as every shipping engine does.
   A script test's `// META: pac=` file is fetched from wptserve and given to the page's `Fetcher` (`WPTPageFetcher(proxyAutoConfiguration:)`), so `request-bad-port.any.js` reaches wptserve as its proxy; a forward proxy on a test server's host name connects to 127.0.0.1 like its other endpoints.

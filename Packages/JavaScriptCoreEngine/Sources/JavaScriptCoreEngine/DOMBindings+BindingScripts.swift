@@ -11,6 +11,7 @@ extension DOMBindings {
     "TextEncoder",
     "DOMException",
     "Base64",
+    "Crypto",
     "DOMStringMap",
     "DOMTokenList",
     "Event",

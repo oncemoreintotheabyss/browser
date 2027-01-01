@@ -130,6 +130,7 @@ final class DOMBindings {
     installMIMETypeFunctions()
     installTextEncodingFunctions()
     installBase64Functions()
+    installRandomByteFunctions()
     installCookieStoreFunctions()
     installDocumentCookieFunctions()
     installDocumentPropertyFunctions()

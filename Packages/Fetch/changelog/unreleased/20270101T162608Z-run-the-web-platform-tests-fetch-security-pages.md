@@ -1,0 +1,1 @@
+- Run the web-platform-tests `fetch/security` pages that submit forms with dangling markup and load URLs with embedded credentials.

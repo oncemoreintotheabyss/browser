@@ -1,0 +1,20 @@
+[
+  {
+    "id": "      <div>        <form action=\"/resource-timing/resources/document-navigated.html\" method=\"post\">          <input type=\"submit\">          <textarea name=\"dangling\">    ",
+    "upstreamExpects": "Submitting a form whose unclosed control swallows the markup after it fires `error` at the form",
+    "correct": "It fires `submit`, and the form is submitted",
+    "evidence": "HTML's form submission algorithm does not look for an unclosed control and never fires `error` at a form; the check is a proposal upstream's test was written for. Every shipping engine submits the form: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail."
+  },
+  {
+    "id": "      <form action=\"/resource-timing/resources/document-navigated.html\" method=\"post\" id=\"form\">        <input type=\"submit\">      </form>      <textarea name=\"dangling\" form=\"form\">    ",
+    "upstreamExpects": "Submitting a form whose unclosed control swallows the markup after it fires `error` at the form",
+    "correct": "It fires `submit`, and the form is submitted",
+    "evidence": "HTML's form submission algorithm does not look for an unclosed control and never fires `error` at a form; the check is a proposal upstream's test was written for. Every shipping engine submits the form: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail."
+  },
+  {
+    "id": "      <form action=\"/resource-timing/resources/document-navigated.html\" method=\"post\">        <input type=\"submit\">        <textarea name=\"dangling\">    ",
+    "upstreamExpects": "Submitting a form whose unclosed control swallows the markup after it fires `error` at the form",
+    "correct": "It fires `submit`, and the form is submitted",
+    "evidence": "HTML's form submission algorithm does not look for an unclosed control and never fires `error` at a form; the check is a proposal upstream's test was written for. Every shipping engine submits the form: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail."
+  }
+]

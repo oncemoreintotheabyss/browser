@@ -1,0 +1,1 @@
+- Ran web-platform-tests' Fetch Metadata pages for a link element's icon, prefetch, and preload.

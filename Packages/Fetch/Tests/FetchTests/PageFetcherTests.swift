@@ -82,6 +82,21 @@ import WebURL
     #expect(sent.headerList.get("Sec-Fetch-Site") == "same-origin")
   }
 
+  /// A `link` element's icon, preload, or prefetch of a `file:` URL is refused a web page,
+  /// and a local page gets it.
+  @Test(arguments: [
+    ("image", ""), ("font", ""), ("script", ""), ("style", ""), ("track", ""), ("", ""),
+    ("", "prefetch"),
+  ])
+  func onlyALocalPagesLinkReadsAFile(_ destination: String, _ initiator: String) async {
+    let request = ResourceRequest(
+      url: Fixtures.root.appending(path: "Files/page.html").absoluteString, mode: "no-cors",
+      initiator: initiator, destination: destination)
+
+    #expect(await response(request, from: fetcher(pageURL: "https://page.test/")) == nil)
+    #expect(await response(request, from: fetcher(pageURL: "file:///page.html")) != nil)
+  }
+
   @Test func scriptsDoNotSeeAnOpaqueResponse() async {
     let response = await response(
       ResourceRequest(url: "http://fixture.test/top.txt", mode: "no-cors"), from: fetcher())

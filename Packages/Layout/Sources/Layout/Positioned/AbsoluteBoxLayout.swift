@@ -111,8 +111,7 @@ struct AbsoluteBoxLayout {
   /// Section 10.3.7: "the shrink-to-fit width is min(max(preferred minimum
   /// width, available width), preferred width)".
   private func shrinkToFit(_ box: Box, available: Double) -> Double {
-    let contents = IntrinsicWidths(measurer: blockLayout.measurer).contentSizes(of: box)
-    return min(max(contents.minimum, available), contents.maximum)
+    IntrinsicWidths(measurer: blockLayout.measurer).contentSizes(of: box).fitContent(available)
   }
 
   /// The horizontal equation. Percentages refer to the containing block's

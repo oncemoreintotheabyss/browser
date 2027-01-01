@@ -18,10 +18,11 @@ struct TableGrid {
   var captions: [Box] = []
   var groups: [RowGroup] = []
 
-  /// The number of columns: as many as the cells reach across.
-  var columnCount: Int {
-    groups.flatMap(\.rows).flatMap(\.cells).map(\.columns.upperBound).max() ?? 0
-  }
+  /// The `table-column` boxes, and the `table-column-group` boxes without any.
+  var columnBoxes: [TableColumnBox] = []
+
+  /// The number of columns, once those nothing tells apart are merged.
+  var columnCount = 0
 
   init(table: Box) {
     var header: RowGroup?
@@ -36,6 +37,8 @@ struct TableGrid {
       switch child.tablePart {
       case .tableCaption:
         captions.append(child)
+      case .tableColumn, .tableColumnGroup:
+        columnBoxes.add(child)
       case .tableRow:
         loose.append(child)
       case .tableHeaderGroup where header == nil:

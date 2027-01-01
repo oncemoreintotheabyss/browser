@@ -49,8 +49,7 @@ extension BlockWidth {
   /// "min(max-content size, max(min-content size, stretch-fit size))",
   /// which is CSS 2's shrink-to-fit width.
   func fitContent(_ available: Double) -> Double {
-    let sizes = contents()
-    return min(max(sizes.minimum, available), sizes.maximum)
+    contents().fitContent(available)
   }
 
   /// `width` within `max-width`, then `min-width` (CSS 2, section 10.4).

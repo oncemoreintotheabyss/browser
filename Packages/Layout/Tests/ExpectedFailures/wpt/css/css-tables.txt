@@ -5,14 +5,10 @@ absolute-tables-004.html
 absolute-tables-005.html
 absolute-tables-height-quirks-001.html
 column-track-merging.html
-fixed-layout-excess-width-distribution-001.html
-fractional-percent-width.html
 height-distribution/extra-height-given-to-all-row-groups-003.html
 height-distribution/extra-height-given-to-all-row-groups-004.html
 percent-height-overflow-auto-in-restricted-block-size-cell.html
-percent-width-ignored-001.tentative.html
 percent-width-ignored-002.tentative.html
-percent-width-ignored-003.tentative.html
 table-min-max-width-intrinsic-contribution-border-padding.html
 table-min-max-width-intrinsic-contribution.html
 tentative/baseline-table.html

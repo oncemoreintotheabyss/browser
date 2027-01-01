@@ -1,0 +1,1 @@
+- A page's Content Security Policy decides which event handler attributes (`onclick`) become handlers.

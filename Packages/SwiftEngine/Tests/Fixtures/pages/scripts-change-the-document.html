@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before the script</title>
+<style>
+#measured { width: 50vw }
+.hidden { display: none }
+</style>
+</head>
+<body>
+<p id="measured" class="hidden">Hidden until the script.</p>
+<button id="button" onclick="document.body.setAttribute('data-clicked', 'yes')">Press</button>
+<script nonce="abc">
+const measured = document.querySelector("p.hidden");
+measured.classList.remove("hidden");
+measured.style.color = "rgb(4, 0, 0)";
+document.querySelector("title").textContent = "After the script";
+const added = document.createElement("p");
+added.id = "added";
+added.textContent = getComputedStyle(measured).width + " " + getComputedStyle(measured).display;
+document.body.append(added);
+document.getElementById("button").dispatchEvent(new Event("click"));
+</script>
+</body>
+</html>

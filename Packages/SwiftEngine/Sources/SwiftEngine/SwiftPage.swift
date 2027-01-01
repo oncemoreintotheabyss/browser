@@ -6,6 +6,7 @@ import Fetch
 import Foundation
 import JavaScriptCoreEngine
 import ScriptEngineInterface
+import Style
 import SwiftUI
 import Typesetting
 import WebURL
@@ -128,7 +129,8 @@ final class SwiftPage: Page {
       textMeasurer: textMeasurer, subresources: fetcher.subresourceFetcher,
       timeLimit: stylesheetTimeLimit)
     scripting = PageScripting(
-      engine: JavaScriptCoreEngine(), fetcher: ScriptFetcher(fetcher: fetcher.subresourceFetcher))
+      engine: JavaScriptCoreEngine(), fetcher: ScriptFetcher(fetcher: fetcher.subresourceFetcher),
+      textMeasurer: textMeasurer)
   }
 
   isolated deinit {
@@ -226,7 +228,7 @@ final class SwiftPage: Page {
           }
           return
         }
-        let scripted = await scripting.run(fetched)
+        let scripted = await scripting.run(fetched, environment: styleEnvironment)
         guard isCurrentNavigation(number) else { return }
         let loaded = scripted.document
         let title = await preparation.title(of: loaded)
@@ -267,6 +269,13 @@ final class SwiftPage: Page {
     }
     commit(stages.first, title: title, rendered: rendering, kind: kind, rest: stages.rest)
     return true
+  }
+
+  /// What the page is styled for now: its viewport, or a common window's before its content
+  /// view has given one.
+  private var styleEnvironment: MediaEnvironment {
+    MediaEnvironment(
+      viewport: viewport?.size ?? Size(width: 800, height: 600), scale: viewport?.scale ?? 1)
   }
 
   private func isCurrentNavigation(_ number: Int) -> Bool {

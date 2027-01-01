@@ -7,7 +7,7 @@ This file adds what is specific to this package.
 
 The repo's own engine behind `EngineInterface` (plan component A5, milestones E-5 and E-6): a page that loads a URL with `DocumentLoader`, fetches its linked and imported stylesheets through Fetch, styles it with `Style` (with real font metrics), lays it out with `Layout` and Typesetting's real `TextMeasurer`, paints it with `Paint`, and shows the display list with Raster's `DisplayListView`; follows clicked links; keeps a session history for back and forward.
 
-Not here: any stage's own logic (each stage is its package's), scripts (none run), subresources other than stylesheets (images, fonts), forms, find, zoom, and the browser's UI.
+Not here: any stage's own logic (each stage is its package's), the DOM scripts see (JavaScriptCoreEngine's bindings), subresources other than stylesheets (images, fonts), forms, find, zoom, and the browser's UI.
 
 ## Contract
 
@@ -53,6 +53,9 @@ Consumed: `Engine`, `Page`, `NavigationFailure` from EngineInterface; `DocumentL
   `SelectionCommands` answers the Edit menu's Copy (`selectedText`, built from the laid-out lines by `SelectedText`) and Select All on macOS, and resolves the accent color for the highlight.
   Each change paints the shown rendering again off the main actor with a `TextSelectionHighlight` (`RenderedPage.painted(highlighting:)`), one paint at a time, latest wins, and shows it as a new rendering, so the visible bands draw again.
 - Scripts (`PageScripting`): when the parsed document has a `script` or `noscript` element, `ScriptFetcher` fetches its external classic scripts (`ExternalScripts`) all at once off the main actor, `JavaScriptCoreEngine` makes a window realm, and the page's text (the body decoded with the encoding loading settled on, `FetchedDocument.text`) is parsed again on the main actor with a `PageScriptRunner`, scripting enabled.
+  The scripts read and change the document as far as it is parsed, through the realm's `DocumentHost` (`PageScripting+Document`): `PageSelectors`, `PageComputedStyle` for the page's viewport, and `PageStyleDeclarations`, from Style's `PageStyle`.
+  What they leave is what is styled and shown, so nothing is restyled for them, but nothing runs after the parse either: the host has no timers (#2693) and the document no loading events (#2695), and a change to the shown document would not be drawn (#4017).
+  An event handler content attribute is checked against the document's Content Security Policy as it is set (`EventHandlerPolicy`).
   The realm is kept on the page (`scriptRealm`) while its document is shown.
   Console output and uncaught exceptions go to the unified log, category `Console` (`ConsoleLog`).
 - Timings go to the unified log, subsystem `io.github.oncemoreintotheabyss.SwiftEngine`, category `Timing`: fetch and parse, parse, parse with scripts, and style plus layout plus paint per render.

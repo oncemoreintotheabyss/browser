@@ -40,12 +40,13 @@ private final class RecordingEngine: PageScriptEngine {
     let engine = RecordingEngine()
     let scripting = PageScripting(
       engine: engine,
-      fetcher: ScriptFetcher(fetcher: TransportSubresourceFetcher(transport: FixtureTransport())))
+      fetcher: ScriptFetcher(fetcher: TransportSubresourceFetcher(transport: FixtureTransport())),
+      textMeasurer: FixedWidthTextMeasurer())
     var fetched = try await DocumentFetcher(transport: FixtureTransport())
       .fetchedDocument(at: FixtureTransport.url("inline-policies.html"))
     fetched.headers = Self.headers
 
-    _ = await scripting.run(fetched)
+    _ = await scripting.run(fetched, environment: .testPage)
 
     #expect(engine.ran == ["console.log(\"nonced\")"])
   }
@@ -54,11 +55,12 @@ private final class RecordingEngine: PageScriptEngine {
     let engine = RecordingEngine()
     let scripting = PageScripting(
       engine: engine,
-      fetcher: ScriptFetcher(fetcher: TransportSubresourceFetcher(transport: FixtureTransport())))
+      fetcher: ScriptFetcher(fetcher: TransportSubresourceFetcher(transport: FixtureTransport())),
+      textMeasurer: FixedWidthTextMeasurer())
     let fetched = try await DocumentFetcher(transport: FixtureTransport())
       .fetchedDocument(at: FixtureTransport.url("inline-policies.html"))
 
-    _ = await scripting.run(fetched)
+    _ = await scripting.run(fetched, environment: .testPage)
 
     #expect(engine.ran == ["console.log(\"nonced\")", "console.log(\"plain\")"])
   }

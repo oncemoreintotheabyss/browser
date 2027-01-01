@@ -90,7 +90,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 | Package        | Depends on                                                                                                                        | Spec                                    | What it does                                       | Status     |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------- | ---------- |
 | WebURL         | Infra, ScriptEngineInterface                                                                                                      | WHATWG URL: living, settled             | WHATWG URL parsing                                 | works      |
-| TextEncoding   | Infra                                                                                                                             | WHATWG Encoding: living, settled        | Every WHATWG Encoding decoder and encoder          | works      |
+| TextEncoding   | Infra, ScriptEngineInterface                                                                                                      | WHATWG Encoding: living, settled        | Every WHATWG Encoding decoder and encoder          | works      |
 | 🍁 Infra       |                                                                                                                                   | WHATWG Infra: living, settled           | Shared strings, bytes, JSON, base64, namespaces    | works      |
 | HTMLParser     | Infra                                                                                                                             | HTML parsing: living, settled           | Tokenizer and tree builder                         | works      |
 | DOM            | Infra                                                                                                                             | WHATWG DOM: never ending                | The node tree                                      | works      |
@@ -205,6 +205,7 @@ Each package nests the packages it depends on. The ones at the top level are wha
       - MIMESniffing ↑
       - TextEncoding
          - 🍁 Infra
+         - ScriptEngineInterface ↑
       - WebURL ↑
    - DocumentParser ↑
    - DOM ↑

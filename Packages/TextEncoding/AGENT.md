@@ -30,6 +30,8 @@ Exposed, all `Sendable` value types:
   `DecoderErrorMode` chooses between U+FFFD and throwing `DecodingFailure`.
 - `TextDecoder`: the semantics of the JavaScript `TextDecoder` object (byte order mark stripping, `ignoreBOM`, `fatal`, `stream`), for the binding layer to wrap.
 
+For pages: `PageEncodings`, in a product of its own, `DocumentEncodings`, is `ScriptEngineInterface`'s `TextEncodings` over these, which a page's `TextDecoder` and `TextEncoder` go through.
+
 Consumed: Infra's ASCII whitespace stripping and ASCII lowercase, for labels.
 
 ## Conformance

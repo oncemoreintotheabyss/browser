@@ -1,3 +1,4 @@
+import DocumentEncodings
 import JavaScriptCoreEngine
 import Testing
 import WPTTestharness

@@ -78,8 +78,13 @@ struct LineFitter {
 
   private func fits(_ line: FittedLine) -> Bool {
     // A width that is not a number constrains nothing.
-    !(width(of: line) > availableWidth)
+    !(width(of: line) > availableWidth + Self.tolerance)
   }
+
+  /// How much wider than the available width a line may be and still fit. A
+  /// box is often exactly as wide as its text, whose width was added up in
+  /// another order, so rounding must not break the line.
+  private static let tolerance = 1e-6
 
   /// The width of a line's content and edges. A tab ends at a stop that
   /// depends on where it starts, so the text between tabs is measured

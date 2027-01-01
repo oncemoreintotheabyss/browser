@@ -1,0 +1,1 @@
+Reloaded cross-site auxiliary navigations are strictly same-site

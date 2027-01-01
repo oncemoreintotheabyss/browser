@@ -10,9 +10,8 @@ import StyleOutput
 /// `BlockWidth.resolvedTable`; this places what is inside its content box,
 /// as `BlockLayout.layoutContents` does for flow layout. Rows and row
 /// groups get fragments of their own, so their backgrounds are painted
-/// under the cells. There is no `border-spacing` yet (it is 0), cells take
-/// one column and one row each, and captions go above the rows inside the
-/// table's box.
+/// under the cells. There is no `border-spacing` yet (it is 0), and captions
+/// go above the rows inside the table's box.
 struct TableLayout {
   let blockLayout: BlockLayout
   let table: Box

@@ -35,6 +35,10 @@ struct Box: Hashable, Sendable {
   /// box. A replaced box has no children: its content box is the image.
   var replaced: ReplacedContent?
 
+  /// How many columns and rows the box takes as a table cell: `colspan` and
+  /// `rowspan`.
+  var tableSpan = TableSpan.single
+
   /// The `::marker` box of a list item whose `list-style-position` is
   /// `outside`: none, or one. It is not among the children: it is out of
   /// flow, placed beside the item's first line box once the item is laid

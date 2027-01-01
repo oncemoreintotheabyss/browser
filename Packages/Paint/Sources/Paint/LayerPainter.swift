@@ -126,8 +126,10 @@ struct LayerPainter {
   }
 
   /// Step 3: the backgrounds and borders of the in-flow, non-positioned,
-  /// block-level descendants of a box, in tree order.
-  private mutating func paintBlockBackgrounds(in placed: PlacedBox) {
+  /// block-level descendants of a box, in tree order, apart from a table's
+  /// (`paintTableBackgrounds`).
+  mutating func paintBlockBackgrounds(in placed: PlacedBox) {
+    if holdsTableRows(placed.box) { return paintTableBackgrounds(in: placed) }
     for child in placed.box.children {
       guard case .box(let box) = child, isInFlowBlock(box) else { continue }
       let childPlaced = PlacedBox(box: box, parentOrigin: placed.origin)
@@ -232,7 +234,7 @@ struct LayerPainter {
   /// transparent, nothing is drawn), but still affects layout. Furthermore,
   /// descendants of the element will be visible if they have
   /// 'visibility: visible'." `collapse` means the same outside tables.
-  private mutating func paintDecorations(of placed: PlacedBox) {
+  mutating func paintDecorations(of placed: PlacedBox) {
     guard let node = placed.box.node else { return }
     let style = styledTree.style(of: node)
     guard style.visibility == .visible else { return }
@@ -265,7 +267,7 @@ struct LayerPainter {
   }
 
   /// Runs `paint` with the box's overflow clip pushed, if it has one.
-  private mutating func clipped(_ placed: PlacedBox, _ paint: (inout Self) -> Void) {
+  mutating func clipped(_ placed: PlacedBox, _ paint: (inout Self) -> Void) {
     let clip = ownClip(of: placed, isRoot: false)
     if let clip {
       commands.append(clip)
@@ -301,7 +303,7 @@ struct LayerPainter {
 
   /// Whether a box is an in-flow, non-positioned, block-level box: what
   /// steps 4 and 7 of appendix E walk.
-  private func isInFlowBlock(_ box: BoxFragment) -> Bool {
+  func isInFlowBlock(_ box: BoxFragment) -> Bool {
     box.kind == .block && !isLayer(box) && !isFloat(box)
   }
 }

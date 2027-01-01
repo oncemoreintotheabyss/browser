@@ -1,0 +1,344 @@
+{
+  "description": "Blocks in a block that aligns them (HTML, \"align descendants\"), in Ahem at 10 in a 200-wide viewport. In the first, which centers: a 100-wide block is 50 from the left and its text \"aa\" is centered in it; one with a 20 left margin keeps it and centers the rest, 60; one with an auto left margin is not aligned, 100; one wider than its container is not either, 0. In the second, which aligns right inside one that centers, the nearest decides: 100. In the third, which aligns left from right to left, 0. In the last, which centers, a 60-wide table is at 70, a 160-wide flex container at 20 with its items at its start, 0 and 40, and an absolutely positioned box at its static position, 0.",
+  "source": "own",
+  "viewport": {
+    "width": 200,
+    "height": 200
+  },
+  "tree": {
+    "root": {
+      "node": 0,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 9,
+          "style": {
+            "display": "block",
+            "text-align": "-webkit-center",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 1,
+              "style": {
+                "display": "block",
+                "width": 100,
+                "text-align": "-webkit-center",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 2,
+                  "text": "aa"
+                }
+              ]
+            },
+            {
+              "node": 3,
+              "style": {
+                "display": "block",
+                "width": 100,
+                "margin-left": 20,
+                "text-align": "-webkit-center",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 4,
+                  "text": "b"
+                }
+              ]
+            },
+            {
+              "node": 5,
+              "style": {
+                "display": "block",
+                "width": 100,
+                "margin-left": "auto",
+                "text-align": "-webkit-center",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 6,
+                  "text": "c"
+                }
+              ]
+            },
+            {
+              "node": 7,
+              "style": {
+                "display": "block",
+                "width": 300,
+                "text-align": "-webkit-center",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 8,
+                  "text": "d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 13,
+          "style": {
+            "display": "block",
+            "text-align": "-webkit-center",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 12,
+              "style": {
+                "display": "block",
+                "text-align": "-webkit-right",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 10,
+                  "style": {
+                    "display": "block",
+                    "width": 100,
+                    "text-align": "-webkit-right",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  },
+                  "children": [
+                    {
+                      "node": 11,
+                      "text": "e"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 16,
+          "style": {
+            "display": "block",
+            "text-align": "-webkit-left",
+            "direction": "rtl",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 14,
+              "style": {
+                "display": "block",
+                "width": 100,
+                "text-align": "-webkit-left",
+                "direction": "rtl",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 15,
+                  "text": "f"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 112,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "-webkit-center"
+          },
+          "children": [
+            {
+              "node": 104,
+              "style": {
+                "display": "table",
+                "width": 60,
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "text-align": "-webkit-center"
+              },
+              "children": [
+                {
+                  "node": 103,
+                  "style": {
+                    "display": "table-row",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10,
+                    "text-align": "-webkit-center"
+                  },
+                  "children": [
+                    {
+                      "node": 101,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10,
+                        "text-align": "-webkit-center"
+                      },
+                      "children": [
+                        {
+                          "node": 102,
+                          "text": "g"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": 109,
+              "style": {
+                "display": "flex",
+                "width": 160,
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "text-align": "-webkit-center"
+              },
+              "children": [
+                {
+                  "node": 105,
+                  "style": {
+                    "display": "block",
+                    "width": 40,
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10,
+                    "text-align": "-webkit-center"
+                  },
+                  "children": [
+                    {
+                      "node": 106,
+                      "text": "h"
+                    }
+                  ]
+                },
+                {
+                  "node": 107,
+                  "style": {
+                    "display": "block",
+                    "width": 40,
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10,
+                    "text-align": "-webkit-center"
+                  },
+                  "children": [
+                    {
+                      "node": 108,
+                      "text": "i"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": 110,
+              "style": {
+                "display": "block",
+                "width": 40,
+                "position": "absolute",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "text-align": "-webkit-center"
+              },
+              "children": [
+                {
+                  "node": 111,
+                  "text": "j"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

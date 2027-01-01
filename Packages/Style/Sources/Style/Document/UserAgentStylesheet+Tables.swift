@@ -38,12 +38,12 @@ extension UserAgentStylesheet {
     table[align=left i] { float: left; }
     table[align=right i] { float: right; }
     table[align=center i] { margin-inline: auto; }
-    :is(thead, tbody, tfoot, tr, td, th):is([align=center i], [align=middle i],
-    [align=absmiddle i]) {
-      text-align: center;
+    :is(thead, tbody, tfoot, tr, td, th)[align=absmiddle i] { text-align: center; }
+    :is(thead, tbody, tfoot, tr, td, th):is([align=center i], [align=middle i]) {
+      text-align: -webkit-center;
     }
-    :is(thead, tbody, tfoot, tr, td, th)[align=left i] { text-align: left; }
-    :is(thead, tbody, tfoot, tr, td, th)[align=right i] { text-align: right; }
+    :is(thead, tbody, tfoot, tr, td, th)[align=left i] { text-align: -webkit-left; }
+    :is(thead, tbody, tfoot, tr, td, th)[align=right i] { text-align: -webkit-right; }
     :is(thead, tbody, tfoot, tr, td, th)[align=justify i] { text-align: justify; }
     caption[align=bottom i] { caption-side: bottom; }
     :is(thead, tbody, tfoot, tr, td, th)[valign=top i] { vertical-align: top; }

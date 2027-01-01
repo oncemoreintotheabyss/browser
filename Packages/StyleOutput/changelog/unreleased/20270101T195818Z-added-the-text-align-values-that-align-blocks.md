@@ -1,0 +1,1 @@
+- Added the text-align values that align blocks too: -webkit-center, -webkit-left, and -webkit-right.

@@ -147,9 +147,23 @@ struct BlockWidth {
   /// property of the containing block has the value 'ltr', the specified
   /// value of 'margin-right' is ignored and the value is calculated so as to
   /// make the equality true. If the value of 'direction' is 'rtl', this
-  /// happens to 'margin-left' instead."
+  /// happens to 'margin-left' instead." Where the containing block aligns the
+  /// blocks in it, a box narrower than it goes to that side or the center
+  /// instead, its margins kept
+  /// ([HTML, "align descendants"](https://html.spec.whatwg.org/multipage/rendering.html#align-descendants)).
   private func overConstrained(content: Double, left: Double, right: Double) -> Solution {
     let remaining = containingBlock.width - edges.horizontal - content
+    let free = remaining - left - right
+    switch containingBlock.textAlign {
+    case .blocksCenter where free > 0:
+      return Solution(
+        content: content, marginLeft: left + free / 2, marginRight: right + free / 2)
+    case .blocksLeft where free > 0:
+      return Solution(content: content, marginLeft: left, marginRight: remaining - left)
+    case .blocksRight where free > 0:
+      return Solution(content: content, marginLeft: remaining - right, marginRight: right)
+    default: break
+    }
     switch containingBlock.direction {
     case .leftToRight:
       return Solution(content: content, marginLeft: left, marginRight: remaining - left)

@@ -1,0 +1,40 @@
+viewport 200x200
+block node=0 (0,0) 200x80
+  block node=1 (0,0) 200x40
+    block node=2 (50,0) 100x10 margin=[0 50 0 50]
+      line (50,0) 100x10 baseline=8
+        text node=3 (90,0) 20x10 baseline=8 "aa"
+    block node=4 (60,10) 100x10 margin=[0 40 0 60]
+      line (60,10) 100x10 baseline=8
+        text node=5 (105,10) 10x10 baseline=8 "b"
+    block node=6 (100,20) 100x10 margin=[0 0 0 100]
+      line (100,20) 100x10 baseline=8
+        text node=7 (145,20) 10x10 baseline=8 "c"
+    block node=8 (0,30) 300x10 margin=[0 -100 0 0]
+      line (0,30) 300x10 baseline=8
+        text node=9 (145,30) 10x10 baseline=8 "d"
+  block node=10 (0,40) 200x10
+    block node=11 (0,40) 200x10
+      block node=12 (100,40) 100x10 margin=[0 0 0 100]
+        line (100,40) 100x10 baseline=8
+          text node=13 (190,40) 10x10 baseline=8 "e"
+  block node=14 (0,50) 200x10
+    block node=15 (0,50) 100x10 margin=[0 100 0 0]
+      line (0,50) 100x10 baseline=8
+        text node=16 (0,50) 10x10 baseline=8 "f"
+  block node=17 (0,60) 200x20
+    block node=18 (70,60) 60x10 margin=[0 70 0 70]
+      block node=19 (70,60) 60x10
+        block node=20 (70,60) 60x10
+          line (70,60) 60x10 baseline=8
+            text node=21 (95,60) 10x10 baseline=8 "g"
+    block node=22 (20,70) 160x10 margin=[0 20 0 20]
+      block node=23 (20,70) 40x10
+        line (20,70) 40x10 baseline=8
+          text node=24 (35,70) 10x10 baseline=8 "h"
+      block node=25 (60,70) 40x10
+        line (60,70) 40x10 baseline=8
+          text node=26 (75,70) 10x10 baseline=8 "i"
+  block node=27 (0,80) 40x10
+    line (0,80) 40x10 baseline=8
+      text node=28 (15,80) 10x10 baseline=8 "j"

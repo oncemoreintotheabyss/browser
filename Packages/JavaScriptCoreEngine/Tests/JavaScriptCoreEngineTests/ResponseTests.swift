@@ -79,6 +79,18 @@ import Testing
     )
   }
 
+  @Test func oneWindowsMethodsReadAnothersBodyIntoObjectsOfItsOwn() throws {
+    let page = DocumentPage(
+      "bindings.html", headerRules: FakeHeaderRules(), forms: PageForms(),
+      mimeTypes: PageMIMETypes())
+    try page.run("frame-bodies.js")
+
+    #expect(
+      page.messages == [
+        "true true true text/plain true b true text true true false true true true true true"
+      ])
+  }
+
   @Test func withoutFormEncodingsOrAMIMETypeParserFormAndBlobBodiesThrow() throws {
     let page = DocumentPage("bindings.html", headerRules: FakeHeaderRules())
     try page.run("body-without-forms.js")

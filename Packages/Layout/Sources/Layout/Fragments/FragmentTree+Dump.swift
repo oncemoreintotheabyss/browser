@@ -12,7 +12,8 @@ extension FragmentTree {
   /// viewport, like `getBoundingClientRect()` in a browser, and unlike the
   /// rectangles in the tree, which are relative to the parent fragment.
   /// Numbers are rounded to a thousandth of a pixel. Edge sizes are top,
-  /// right, bottom, left, and are left out when all four are zero.
+  /// right, bottom, left, and are left out when all four are zero. A table
+  /// with captions also says where in it its bordered box is.
   public func dump() -> String {
     var lines = ["viewport \(Dump.number(viewport.width))x\(Dump.number(viewport.height))"]
     if let root {
@@ -54,11 +55,18 @@ enum Dump {
     switch fragment {
     case .box(let box):
       edges("margin", box.margin) + edges("border", box.border) + edges("padding", box.padding)
+        + (box.tableGrid.map(grid) ?? "")
     case .line(let line):
       " baseline=\(number(line.baseline))"
     case .text(let text):
       " baseline=\(number(text.baseline)) \(text.text.debugDescription)"
     }
+  }
+
+  /// A table's bordered box, relative to the table's own.
+  static func grid(_ box: Rectangle) -> String {
+    " grid=(\(number(box.origin.x)),\(number(box.origin.y)))"
+      + " \(number(box.size.width))x\(number(box.size.height))"
   }
 
   /// One set of edge sizes, or nothing when they are all zero.

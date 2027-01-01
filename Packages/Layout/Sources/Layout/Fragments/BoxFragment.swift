@@ -50,29 +50,48 @@ public struct BoxFragment: Sendable, Hashable, Codable {
   /// The fragments inside this one, in the order the box tree has them.
   public var children: [Fragment]
 
+  /// A table with captions has them inside `borderBox`, which is then its
+  /// wrapper box, around the box that its border, padding, and background
+  /// belong to: this one, relative to the top-left corner of `borderBox`. Nil
+  /// for every other box, whose border is at the edge of `borderBox`.
+  ///
+  /// [CSS Tables 3, section 2.1.1](https://drafts.csswg.org/css-tables-3/#table-wrapper-box)
+  public var tableGrid: Rectangle?
+
   /// A table's baseline, its first row's, down from the top of `borderBox`;
   /// nil for a box whose baselines are its lines'.
   var tableBaseline: Double?
+
+  /// The box the border's outer edge follows, in the same coordinates as
+  /// `borderBox`: a table's `tableGrid`, or `borderBox` itself.
+  public var decorationBox: Rectangle {
+    guard var box = tableGrid else { return borderBox }
+    box.origin.x += borderBox.origin.x
+    box.origin.y += borderBox.origin.y
+    return box
+  }
 
   /// The padding box, in the same coordinates as `borderBox`: what
   /// `overflow` clips to and what a background fills by default along with
   /// the border area.
   public var paddingBox: Rectangle {
-    Rectangle(
-      left: borderBox.origin.x + border.left,
-      top: borderBox.origin.y + border.top,
-      width: borderBox.size.width - border.horizontal,
-      height: borderBox.size.height - border.vertical
+    let box = decorationBox
+    return Rectangle(
+      left: box.origin.x + border.left,
+      top: box.origin.y + border.top,
+      width: box.size.width - border.horizontal,
+      height: box.size.height - border.vertical
     )
   }
 
   /// The content box, in the same coordinates as `borderBox`.
   public var contentBox: Rectangle {
-    Rectangle(
-      left: borderBox.origin.x + border.left + padding.left,
-      top: borderBox.origin.y + border.top + padding.top,
-      width: borderBox.size.width - border.horizontal - padding.horizontal,
-      height: borderBox.size.height - border.vertical - padding.vertical
+    let box = decorationBox
+    return Rectangle(
+      left: box.origin.x + border.left + padding.left,
+      top: box.origin.y + border.top + padding.top,
+      width: box.size.width - border.horizontal - padding.horizontal,
+      height: box.size.height - border.vertical - padding.vertical
     )
   }
 
@@ -84,6 +103,7 @@ public struct BoxFragment: Sendable, Hashable, Codable {
     margin: EdgeSizes = .zero,
     border: EdgeSizes = .zero,
     padding: EdgeSizes = .zero,
+    tableGrid: Rectangle? = nil,
     children: [Fragment] = []
   ) {
     self.kind = kind
@@ -92,6 +112,7 @@ public struct BoxFragment: Sendable, Hashable, Codable {
     self.margin = margin
     self.border = border
     self.padding = padding
+    self.tableGrid = tableGrid
     self.children = children
   }
 }

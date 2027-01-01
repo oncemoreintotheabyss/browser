@@ -10,5 +10,7 @@ A cell's own `height` does not count below its baseline, so a tall cell aligned 
 A cell that spans columns or rows widens them only when together they are too small for it, cells that span fewer first: columns as a table as wide as the cell would share it, and rows each in proportion to its size.
 Rows with nothing else in them give it all to the last one; the spec does not say what to do with rows of no height.
 Rows and row groups have fragments, so Paint draws their backgrounds under the cells with no change.
-Rejected for now: a separate table wrapper box holding captions (captions are inside the table's box, above the rows, until the wrapper is needed for `caption-side` and the table's borders).
+A table with captions has one fragment, its wrapper box, whose `tableGrid` is the box with the border, padding, and background; so its position, size, transform, and stacking are the wrapper's, as CSS Tables 3 asks, with nothing to look up twice.
+Rejected: a fragment for each of the two boxes, since everything that finds a box by its node expects one.
+Margins between captions do not collapse, and a table is at least as wide as its captions, both as upstream's `tentative/caption.html` has it; the specification collapses the margins.
 Every other gap is an issue.

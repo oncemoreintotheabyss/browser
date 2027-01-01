@@ -35,8 +35,10 @@ struct BlockLayout {
     let edges = BoxEdges(style: box.style, containingBlockWidth: containingBlock.width)
     let width = width ?? usedWidth(of: box, edges: edges, in: containingBlock)
     var height = BlockHeight(style: box.style, edges: edges, containingBlock: containingBlock)
+    let captions = TableCaptions(
+      of: box, width: width.content + edges.horizontal, blockLayout: self)
     if let specifiedHeight {
-      height.specified = specifiedHeight
+      height.specified = max(0, specifiedHeight - captions.height)
     }
     let legend = renderedLegend(of: box, edges: edges, width: width.content)
     height = height.shortened(by: legend?.spill ?? 0)
@@ -45,14 +47,8 @@ struct BlockLayout {
     let inside = childContainingBlock(
       of: adjacency, width: width.content, in: containingBlock)
     let (marginTop, marginBottom) = Self.verticalMargins(of: box.style, in: containingBlock)
-    let contents: BlockContents
-    if box.establishesBlockFormattingContext {
-      var own = FloatContext()
-      contents = layoutContents(adjacency, in: inside, frame: .formattingContextRoot, floats: &own)
-    } else {
-      let frame = position.frame(marginTop: marginTop, marginLeft: width.marginLeft)
-      contents = layoutContents(adjacency, in: inside, frame: frame, floats: &floats)
-    }
+    let frame = position.frame(marginTop: marginTop, marginLeft: width.marginLeft)
+    let contents = layoutOwnContents(adjacency, in: inside, frame: frame, floats: &floats)
     var result = LaidOutBlock(
       fragment: BoxFragment(
         kind: box.kind == .atomicInline ? .atomicInline : .block,
@@ -76,8 +72,22 @@ struct BlockLayout {
     let contentHeight = settleVertically(&result, contents: contents, adjacency: adjacency)
     result.fragment.borderBox.size.width += edges.horizontal
     result.fragment.borderBox.size.height = contentHeight + contentEdges.vertical
+    captions.wrap(&result)
     OutsideMarker(blockLayout: self).place(of: box, in: &result.fragment, containingBlock: inside)
     return result
+  }
+
+  /// Lays out what is inside a box whose border box is at `frame` in the
+  /// block formatting context of `floats`, unless it establishes its own.
+  private func layoutOwnContents(
+    _ adjacency: MarginAdjacency, in inside: ContainingBlock, frame: BlockFrame,
+    floats: inout FloatContext
+  ) -> BlockContents {
+    guard adjacency.box.establishesBlockFormattingContext else {
+      return layoutContents(adjacency, in: inside, frame: frame, floats: &floats)
+    }
+    var own = FloatContext()
+    return layoutContents(adjacency, in: inside, frame: .formattingContextRoot, floats: &own)
   }
 
   /// The containing block a box forms for its children: its content

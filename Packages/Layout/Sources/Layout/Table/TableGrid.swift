@@ -1,4 +1,4 @@
-/// A table's boxes sorted out for layout: its captions, and its rows by
+/// A table's boxes sorted out for layout: its rows by
 /// row group in the order they are laid out (CSS 2, section 17.2: a
 /// `table-header-group` comes before every other row and a
 /// `table-footer-group` after, the first of each only; rows directly in
@@ -15,7 +15,6 @@ struct TableGrid {
     var rows: [Row]
   }
 
-  var captions: [Box] = []
   var groups: [RowGroup] = []
 
   /// The `table-column` boxes, and the `table-column-group` boxes without any.
@@ -36,8 +35,6 @@ struct TableGrid {
     }
     for child in table.children {
       switch child.tablePart {
-      case .tableCaption:
-        captions.append(child)
       case .tableColumn, .tableColumnGroup:
         columnBoxes.add(child)
       case .tableRow:

@@ -23,6 +23,16 @@ struct PlacedBox {
     Rectangle(origin: origin, size: box.borderBox.size)
   }
 
+  /// The box to paint the background, border, and shadows of: for a table
+  /// with captions, the bordered box inside it, and otherwise this one.
+  var decorated: PlacedBox {
+    guard box.tableGrid != nil else { return self }
+    var decorated = self
+    decorated.box.borderBox = box.decorationBox
+    decorated.box.tableGrid = nil
+    return decorated
+  }
+
   /// The padding box, in absolute coordinates.
   var paddingBox: Rectangle {
     let padding = box.paddingBox

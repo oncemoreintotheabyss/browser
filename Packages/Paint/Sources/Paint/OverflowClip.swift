@@ -43,7 +43,7 @@ enum OverflowClip {
       return .pushClip(rectangle: clip)
     }
     let radii = CornerRadii(style: style, borderBox: snapping.snap(placed.borderBox))
-    guard !radii.isZero else { return .pushClip(rectangle: clip) }
+    guard !radii.isZero, placed.box.tableGrid == nil else { return .pushClip(rectangle: clip) }
     return .pushRoundedClip(
       roundedRectangle: radii.inset(by: placed.box.border).rounding(clip))
   }
@@ -61,7 +61,10 @@ enum OverflowClip {
     let clipsY = isContained || (!isRoot && style.overflowY != .visible)
     guard clipsX || clipsY else { return nil }
 
-    var clip = snapping.snap(placed.paddingBox)
+    // A table's `overflow` is its wrapper box's, captions and all (CSS Tables
+    // 3, section 3.6.1).
+    let isWrapper = placed.box.tableGrid != nil
+    var clip = snapping.snap(isWrapper ? placed.borderBox : placed.paddingBox)
     if !clipsX {
       clip.origin.x -= unclippedExtent
       clip.size.width += 2 * unclippedExtent

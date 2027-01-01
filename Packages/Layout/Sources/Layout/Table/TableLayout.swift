@@ -1,7 +1,7 @@
 import DisplayList
 import StyleOutput
 
-/// Lays out a table's contents: its captions, then its rows, each cell in
+/// Lays out a table's rows, each cell in
 /// its column at the column's width, each row as tall as its tallest cell.
 ///
 /// [CSS 2, chapter 17](https://drafts.csswg.org/css2/#tables)
@@ -11,8 +11,8 @@ import StyleOutput
 /// as `BlockLayout.layoutContents` does for flow layout. Rows and row
 /// groups get fragments of their own, so their backgrounds are painted
 /// under the cells. `border-spacing` goes around every cell; a row reaches
-/// from its first cell to its last, without the spacing around them. Captions
-/// go above the rows inside the table's box.
+/// from its first cell to its last, without the spacing around them. The
+/// captions go around the table's border (``TableCaptions``).
 struct TableLayout {
   let blockLayout: BlockLayout
   let table: Box
@@ -27,15 +27,6 @@ struct TableLayout {
       : TableColumns(table: table, measurer: blockLayout.measurer).tracks(in: inside.width)
     var contents = BlockContents()
     var top = 0.0
-    for caption in grid.captions {
-      var unused = FloatContext()
-      var fragment = blockLayout.layout(caption, in: inside, at: .origin, floats: &unused).fragment
-      top += fragment.margin.top
-      fragment.borderBox.origin.x += contentOrigin.x
-      fragment.borderBox.origin.y = contentOrigin.y + top
-      top += fragment.borderBox.size.height + fragment.margin.bottom
-      contents.fragments.append(.box(fragment))
-    }
     let spacing = table.cellSpacing
     if grid.groups.contains(where: { !$0.rows.isEmpty }) { top += spacing.vertical }
     for group in grid.groups {

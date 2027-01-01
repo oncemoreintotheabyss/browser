@@ -239,7 +239,7 @@ struct LayerPainter {
     let style = styledTree.style(of: node)
     guard style.visibility == .visible else { return }
     let decorations = BoxDecorations(
-      placed: placed,
+      placed: placed.decorated,
       style: style,
       snapping: snapping,
       styledTree: styledTree,

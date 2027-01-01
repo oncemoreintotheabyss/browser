@@ -1,0 +1,1 @@
+- Table captions are outside the border and background of their table.

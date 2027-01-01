@@ -1,0 +1,1 @@
+- Added `PageForms`, in the `DocumentForms` product: what a page's `URLSearchParams` and form bodies go through.

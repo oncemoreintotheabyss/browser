@@ -23,6 +23,8 @@ Exposed, all `Sendable` values:
 - `URLSearchParams`: `init()`, `init(_:)` from a query string (one leading `?` removed) or from a list of `URLSearchParams.Pair` (`name`, `value`), `init(urlEncoded:)` from bytes (nothing removed, for a body); `list`, `size`, `serialized`; `append(name:value:)`, `delete(name:value:)`, `get(_:)`, `getAll(_:)`, `has(name:value:)`, `set(name:value:)`, `sort()`.
   Names and values compare code point by code point.
 
+For pages: `PageForms`, in a product of its own, `DocumentForms`, is `ScriptEngineInterface`'s `FormEntryEncoding` over these encodings, which a page's `URLSearchParams` and form bodies go through.
+
 Consumed: `Infra`, for "is" and "code unit less than".
 Otherwise the standard library only.
 The tests use WebURL, and to run pages, WPTTestharness, JavaScriptCoreEngine, Fetch, and MIMESniffing.

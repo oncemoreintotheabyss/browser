@@ -1,0 +1,230 @@
+html
+  display: block;
+  head
+    display: none;
+    title
+      display: none;
+      "No doctype: quirks mode"
+    "\n"
+    style
+      display: none;
+      "\n  body { font: italic bold 20px/2 serif; text-align: right; white-space: pre; }\n"
+    "\n"
+  body
+    display: block;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 2;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    text-align: right;
+    text-wrap-mode: nowrap;
+    white-space-collapse: preserve;
+    form
+      display: block;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 2;
+      margin-bottom: 20px;
+      text-align: right;
+      text-wrap-mode: nowrap;
+      white-space-collapse: preserve;
+      "form"
+    "\n"
+    li
+      display: list-item;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 2;
+      list-style-position: inside;
+      text-align: right;
+      text-wrap-mode: nowrap;
+      white-space-collapse: preserve;
+      li::marker
+        font-size: 20px;
+        font-style: italic;
+        font-weight: 700;
+        line-height: 2;
+        list-style-position: inside;
+        text-align: right;
+        text-wrap-mode: nowrap;
+        white-space-collapse: preserve;
+        "• "
+      "inside"
+    "\n"
+    ul
+      counter-reset: list-item 0;
+      display: block;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 2;
+      margin-bottom: 20px;
+      margin-top: 20px;
+      padding-left: 40px;
+      text-align: right;
+      text-wrap-mode: nowrap;
+      white-space-collapse: preserve;
+      li
+        display: list-item;
+        font-size: 20px;
+        font-style: italic;
+        font-weight: 700;
+        line-height: 2;
+        text-align: right;
+        text-wrap-mode: nowrap;
+        white-space-collapse: preserve;
+        li::marker
+          font-size: 20px;
+          font-style: italic;
+          font-weight: 700;
+          line-height: 2;
+          text-align: right;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          "• "
+        "outside"
+        ol
+          counter-reset: list-item 0;
+          display: block;
+          font-size: 20px;
+          font-style: italic;
+          font-weight: 700;
+          line-height: 2;
+          list-style-type: decimal;
+          padding-left: 40px;
+          text-align: right;
+          text-wrap-mode: nowrap;
+          white-space-collapse: preserve;
+          li
+            display: list-item;
+            font-size: 20px;
+            font-style: italic;
+            font-weight: 700;
+            line-height: 2;
+            list-style-type: decimal;
+            text-align: right;
+            text-wrap-mode: nowrap;
+            white-space-collapse: preserve;
+            li::marker
+              font-size: 20px;
+              font-style: italic;
+              font-weight: 700;
+              line-height: 2;
+              list-style-type: decimal;
+              text-align: right;
+              text-wrap-mode: nowrap;
+              white-space-collapse: preserve;
+              "1. "
+            "outside"
+    "\n"
+    table
+      border-spacing: 2px;
+      box-sizing: border-box;
+      display: table;
+      "\n  "
+      tbody
+        alignment-baseline: middle;
+        border-spacing: 2px;
+        display: table-row-group;
+        tr
+          alignment-baseline: middle;
+          border-spacing: 2px;
+          display: table-row;
+          "\n    "
+          td
+            alignment-baseline: middle;
+            border-spacing: 2px;
+            display: table-cell;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            width: 100px;
+            "wraps"
+          "\n    "
+          td
+            alignment-baseline: middle;
+            border-spacing: 2px;
+            display: table-cell;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            text-wrap-mode: nowrap;
+            width: 50%;
+            "does not"
+          "\n    "
+          td
+            alignment-baseline: middle;
+            border-spacing: 2px;
+            display: table-cell;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            text-wrap-mode: nowrap;
+            "does not"
+          "\n    "
+          th
+            alignment-baseline: middle;
+            border-spacing: 2px;
+            display: table-cell;
+            font-weight: 700;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            text-align: center;
+            text-wrap-mode: nowrap;
+            "does not"
+          "\n  "
+        "\n"
+    "\n"
+    input
+      box-sizing: border-box;
+      display: inline-block;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 700;
+      text-wrap-mode: nowrap;
+      white-space-collapse: preserve;
+    input
+      display: inline-block;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 700;
+      text-wrap-mode: nowrap;
+      white-space-collapse: preserve;
+    textarea
+      box-sizing: border-box;
+      display: inline-block;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 700;
+      white-space-collapse: preserve;
+    "\n"
+    img
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 2;
+      margin-right: 3px;
+      text-align: right;
+      text-wrap-mode: nowrap;
+      white-space-collapse: preserve;
+    img
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 2;
+      margin-left: 3px;
+      text-align: right;
+      text-wrap-mode: nowrap;
+      white-space-collapse: preserve;
+    "\n"

@@ -1,0 +1,1 @@
+- Added the rules HTML's stylesheet has for quirks mode: tables do not inherit the font, line height, white space, or alignment around them.

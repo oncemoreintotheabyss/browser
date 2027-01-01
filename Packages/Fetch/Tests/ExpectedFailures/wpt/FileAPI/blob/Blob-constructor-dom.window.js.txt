@@ -1,0 +1,1 @@
+A platform object that supports indexed properties should be treated as a sequence for the blobParts argument (overwritten 'length'.)

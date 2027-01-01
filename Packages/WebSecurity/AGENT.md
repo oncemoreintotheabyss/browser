@@ -65,6 +65,12 @@ Permissions Policy ([spec](https://w3c.github.io/webappsec-permissions-policy/),
   `PermissionsPolicyDeclaredOrigin.of(documentOrigin:isDocumentOriginSandboxed:sandbox:hasSrcdoc:src:)` (7.2's declared origin).
 - `PermissionsPolicy.Container.potentialViolations(declaredOrigin:allowAttribute:srcAttribute:)` (9.12), returning `PermissionsPolicyPotentialViolation`s (`feature`, `disposition`, `endpoint`, `allowAttribute`, `srcAttribute`; 9.14) to report.
 
+Storage Access ([spec](https://privacycg.github.io/storage-access/), read on 2027-01-01):
+
+- `StorageAccessContext`, a document and its top-level origin: `canAccessUnpartitionedCookies(setting:permission:)` (what `hasStorageAccess()` answers), `requestDecision(setting:permission:hasTransientActivation:)` (what `requestStorageAccess()` does: grant, deny, or prompt), and `keepsStorageAccess(…)` for a navigation.
+- `StorageAccessEligibility`, which Fetch keeps on a request: `init(client:requestOrigin:url:isAllowedByPermissionsPolicy:)` and `redirected(from:to:)`.
+  Nothing calls either yet: the bindings are #2673, the headers #2672.
+
 HTML sanitization's configuration ([HTML](https://html.spec.whatwg.org/#html-sanitization), read on 2026-12-25; the Sanitizer API moved there from WICG):
 
 - `SanitizerConfig`, a canonical configuration: `init?(configuring:permissiveDefaults:)` ("configure", nil where the constructor throws), the `Sanitizer` methods as mutating methods returning whether they changed it (`allowElement`, `removeElement`, `replaceElementWithChildren`, `allowAttribute`, `removeAttribute`, `allowProcessingInstruction`, `removeProcessingInstruction`, `setComments`, `setDataAttributes`, `setJavascriptURLs`, `removeUnsafe`), `sortedForGet`, and `forParsing(_:safe:)` ("get a sanitizer config from options" once the options have given a configuration).

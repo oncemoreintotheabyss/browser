@@ -88,13 +88,12 @@ final class PageRun {
     return tree
   }
 
-  /// Fires `DOMContentLoaded`, and `load` once `frames` has loaded every iframe's document,
-  /// with the host holding the tree.
+  /// Completes the document and fires `load` once `frames` has loaded every iframe's
+  /// document, with the host holding the tree.
   ///
   /// https://html.spec.whatwg.org/multipage/parsing.html#the-end
-  func fireLoadEvents(waitingFor frames: PageFrames) {
-    runHarnessScript(TestharnessPage.domContentLoaded)
-    frames.whenIdle { [weak self] in self?.runHarnessScript(TestharnessPage.windowLoad) }
+  func finishLoading(waitingFor frames: PageFrames) {
+    frames.whenIdle { [weak self] in self?.host.finishLoading() }
   }
 
   var results: TestharnessResults {

@@ -50,10 +50,11 @@ struct FrameDocument {
     let document = markup.parse(html, into: &tree, scripts: &runner)
     tree.dom.setURL(url, of: document)
     runner.prepare(document, in: &tree)
+    // No script may have run to name it, and the end of parsing fires events at it.
+    window.host.document = document
     runner.runner.finishParsing(in: &tree)
     window.host.tree = tree
-    window.host.document = document
-    try? window.realm.runClassicScript(ScriptSource(text: TestharnessPage.loadEvents, url: url))
+    window.host.finishLoading()
     navigation.finish()
   }
 

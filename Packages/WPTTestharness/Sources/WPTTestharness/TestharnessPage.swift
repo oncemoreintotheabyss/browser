@@ -118,7 +118,7 @@ public struct TestharnessPage: Sendable {
     timers.onAdvance = { [weak run] in run?.advanceClock(to: $0) }
     var tree = run.parse(html, as: markup, scripts: scripts, policy: policy)
     host.lending(&tree) {
-      run.fireLoadEvents(waitingFor: frames)
+      run.finishLoading(waitingFor: frames)
       timers.run(until: { run.isFinished }, limit: Self.timeLimit)
     }
     return run.results
@@ -210,7 +210,7 @@ public struct TestharnessPage: Sendable {
     // could lend it.
     host.tree = run.parse(
       html, as: markup, scripts: scripts, referrerPolicy: referrerPolicy, policy: policy)
-    run.fireLoadEvents(waitingFor: frames)
+    run.finishLoading(waitingFor: frames)
     while !run.isFinished {
       if let driver, driver.isBusy {
         if let answer = await driver.nextAnswer() { run.settle(answer) }
@@ -249,22 +249,4 @@ public struct TestharnessPage: Sendable {
     }
     return true
   }
-
-  /// "The end" of parsing, for the events a test page waits on: `DOMContentLoaded` at the
-  /// document, then `load` at the window. The engine does not fire its own events yet
-  /// (issue 421), so the page glue fires them as a script.
-  ///
-  /// https://html.spec.whatwg.org/multipage/parsing.html#the-end
-  static let loadEvents = domContentLoaded + windowLoad
-
-  /// `DOMContentLoaded`, which comes as soon as parsing ends.
-  static let domContentLoaded = """
-    document.dispatchEvent(new Event("DOMContentLoaded", { bubbles: true }));
-
-    """
-
-  /// The window's `load`, which waits for the document's iframes to load.
-  static let windowLoad = """
-    window.dispatchEvent(new Event("load"));
-    """
 }

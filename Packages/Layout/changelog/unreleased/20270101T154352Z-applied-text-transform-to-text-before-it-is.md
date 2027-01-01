@@ -1,0 +1,1 @@
+- Applied `text-transform` to text before it is shaped: case, full-width, and full-size kana, with selection still on the document's own text.

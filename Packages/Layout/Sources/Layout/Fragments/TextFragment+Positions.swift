@@ -26,10 +26,13 @@ extension TextFragment {
   /// none of it does. In right-to-left text the part is still one stretch:
   /// a fragment is one run at one level. A code unit is in the part when
   /// what it stands for overlaps `range`: a collapsed space is selected
-  /// with any of the spaces it stands for.
+  /// with any of the spaces it stands for, and every letter that one became
+  /// (`text-transform` writes ß as SS) with that one.
   public func horizontalExtent(ofSource range: Range<Int>) -> ClosedRange<Double>? {
     let covered = sourceOffsets.indices.dropLast().filter { index in
-      sourceOffsets[index] < range.upperBound && sourceOffsets[index + 1] > range.lowerBound
+      let start = sourceOffsets[index]
+      let end = sourceOffsets[(index + 1)...].first { $0 > start } ?? start
+      return start < range.upperBound && end > range.lowerBound
     }
     guard let first = covered.first, let last = covered.last else { return nil }
     let edges = [first, last + 1].map { caretPositions[$0] }

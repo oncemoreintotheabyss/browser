@@ -1,0 +1,12 @@
+{
+  "description": "A capital ß is two letters, both standing for the ß; the collapsed spaces after them still stand for theirs. Ahem at 10 pixels.",
+  "source": "own",
+  "viewport": { "width": 800, "height": 600 },
+  "tree": {
+    "root": {
+      "node": 1,
+      "style": { "display": "block", "font-family": [{ "name": "Ahem" }], "font-size": 10, "text-transform": ["uppercase"] },
+      "children": [{ "node": 2, "text": "straße  x" }]
+    }
+  }
+}

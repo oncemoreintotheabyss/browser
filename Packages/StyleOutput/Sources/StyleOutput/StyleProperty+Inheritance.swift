@@ -42,6 +42,7 @@ extension StyleProperty {
       .tabSize,
       .textAlign,
       .textCombineUpright,
+      .textIndent,
       .textShadow,
       .textSizeAdjust,
       .textTransform,

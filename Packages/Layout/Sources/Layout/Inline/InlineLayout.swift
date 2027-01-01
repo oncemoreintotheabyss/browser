@@ -60,6 +60,9 @@ struct InlineLayout {
     /// How many lines, existing or not, are done.
     var lineCount = 0
 
+    /// Whether the line above ended at a forced break.
+    var followsForcedBreak = false
+
     /// The floats already met on a line.
     var metFloats: Set<Int> = []
 
@@ -145,7 +148,7 @@ struct InlineLayout {
           finish(line, state: &state)
           return .some(nil)
         }
-        if line.width > band.width, band.isShortened,
+        if line.width > band.width - indent(state), band.isShortened,
           let below = state.floats.context.nextBottom(below: state.top)
         {
           // The line goes below the floats, but the floats met while
@@ -169,18 +172,27 @@ struct InlineLayout {
       return nil
     }
 
+    /// The next line's indentation.
+    private func indent(_ state: LinesState) -> Double {
+      container.textIndent.indentation(
+        isFirstLine: state.lineCount == 0, followsForcedBreak: state.followsForcedBreak,
+        in: state.frame.width)
+    }
+
     /// The line from `state.start`, at the width the floats leave, which
     /// narrows as floats met on it are placed beside it.
     private mutating func fill(_ state: inout LinesState) -> TextLine? {
-      var width = state.floats.band.width
+      let indent = indent(state)
+      var width = state.floats.band.width - indent
       while let line = source.line(from: state.start, width: width) {
         guard let (index, offset) = firstUnmetFloat(on: line, met: state.metFloats) else {
           return line
         }
         state.metFloats.insert(index)
         let used = LinePosition(line: line).left(of: offsetBeforeSpaces(offset))
-        if let narrower = state.floats.floatMet(index, usedWidth: used) {
-          width = narrower
+        let usedWidth = used == 0 ? 0 : used + indent
+        if let narrower = state.floats.floatMet(index, usedWidth: usedWidth) {
+          width = narrower - indent
         }
       }
       return nil
@@ -247,12 +259,14 @@ struct InlineLayout {
       let band = state.floats.band
       // Spaces before a forced break hang only if they would overflow
       // (CSS Text 3, section 4.1.2: "conditionally hang").
-      let spacesFit = line.endsWithForcedBreak && placed.width <= band.width
+      let indent = indent(state)
+      let spacesFit = line.endsWithForcedBreak && placed.width <= band.width - indent
       return LineBoxBuilder(
         content: content,
         measurer: measurer,
         container: container,
-        available: band.width
+        available: band.width,
+        indent: indent
       ).line(
         placed.items,
         width: placed.width,
@@ -264,6 +278,7 @@ struct InlineLayout {
     private func finish(_ line: TextLine, state: inout LinesState) {
       state.start = line.range.upperBound
       state.lineCount += 1
+      state.followsForcedBreak = line.endsWithForcedBreak
       state.floats.finishLine(bottom: state.top)
       let clear = content.clear(afterBreakOf: line).physical(in: container.direction)
       if let floatsBottom = state.floats.context.clearance(clear) {

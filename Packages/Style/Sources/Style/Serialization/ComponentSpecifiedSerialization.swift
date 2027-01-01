@@ -72,6 +72,7 @@ public enum ComponentSpecifiedSerialization {
       CounterSpecifiedSerialization.value(of: components, defaultValue: 0)
     case "object-position": BackgroundSpecifiedSerialization.value(of: name, components)
     case "text-decoration-line": TextDecorationSpecifiedSerialization.line(components)
+    case "text-indent": TextIndentProperty.specifiedValue(of: components)
     default: nil
     }
   }

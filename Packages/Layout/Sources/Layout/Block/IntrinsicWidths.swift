@@ -214,8 +214,13 @@ struct IntrinsicWidths {
       : measurer.measurer.lines(of: Self.measured(content.paragraph), availableWidth: available)
     var floats = FloatWidths(content: content)
     var widest = 0.0
-    for line in lines {
-      widest = max(widest, floats.width(besideLineOf: line.width, on: line, stacked: stacked))
+    var followsForcedBreak = false
+    for (index, line) in lines.enumerated() {
+      let indent = box.style.textIndent.indentation(
+        isFirstLine: index == 0, followsForcedBreak: followsForcedBreak, in: 0)
+      let width = floats.width(besideLineOf: line.width + indent, on: line, stacked: stacked)
+      widest = max(widest, width)
+      followsForcedBreak = line.endsWithForcedBreak
     }
     return max(widest, floats.width(besideLineOf: 0, on: nil, stacked: stacked))
   }

@@ -14,6 +14,10 @@ struct LineBoxBuilder {
   /// The width of the line box.
   let available: Double
 
+  /// How far the content starts from the line box's start edge:
+  /// `text-indent`.
+  var indent = 0.0
+
   /// The line fragment for `items`, which take `width`, of which
   /// `hangingWidth` hangs at the end. `origin` is the top-left corner of the
   /// line box in the block container's border box.
@@ -89,8 +93,13 @@ struct LineBoxBuilder {
   /// contents are start-aligned". `justify` is laid out as `start`:
   /// justification is not done yet.
   private func alignmentOffset(contentWidth: Double) -> Double {
-    let free = available - contentWidth
+    let free = available - indent - contentWidth
     let isRightToLeft = container.direction == .rightToLeft
+    return (isRightToLeft ? 0 : indent) + shareOnLeft(of: free, isRightToLeft: isRightToLeft)
+  }
+
+  /// How much of the free space beside the content goes on its left.
+  private func shareOnLeft(of free: Double, isRightToLeft: Bool) -> Double {
     if free < 0 {
       return isRightToLeft ? free : 0
     }

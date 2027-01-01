@@ -1,0 +1,180 @@
+{
+  "description": "text-indent in Ahem at 10 in a 100-wide viewport. First, 20: \"aaa bbb\" and \"ccc\": the first line has 80 left, so \"aaa bbb\" at 20, \"ccc\" at 0. Second, 20 hanging: \"ddd\" at 0 and \"eee eee\" at 20. Third, 10% centered: \"ff\" is centered in the 90 left, at 45. Fourth, 20 right to left: \"gg\" ends 20 from the right edge, at 60. Fifth, -50: \"hh\" at -50. Sixth, 20: an anonymous block after a block is not indented, \"jj\" at 0, and the block before it is, \"ii\" at 20. Seventh, a float shrinks to fit: 20 and \"kk\", 40 wide.",
+  "source": "own",
+  "viewport": {
+    "width": 100,
+    "height": 300
+  },
+  "tree": {
+    "root": {
+      "node": 0,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 1,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-indent": 20
+          },
+          "children": [
+            {
+              "node": 2,
+              "text": "aaa bbb ccc"
+            }
+          ]
+        },
+        {
+          "node": 3,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-indent": {
+              "amount": 20,
+              "keywords": [
+                "hanging"
+              ]
+            }
+          },
+          "children": [
+            {
+              "node": 4,
+              "text": "ddd ddd eee eee"
+            }
+          ]
+        },
+        {
+          "node": 5,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-indent": {
+              "percent": 10
+            },
+            "text-align": "center"
+          },
+          "children": [
+            {
+              "node": 6,
+              "text": "ff"
+            }
+          ]
+        },
+        {
+          "node": 7,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-indent": 20,
+            "direction": "rtl"
+          },
+          "children": [
+            {
+              "node": 8,
+              "text": "gg"
+            }
+          ]
+        },
+        {
+          "node": 9,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-indent": -50
+          },
+          "children": [
+            {
+              "node": 10,
+              "text": "hh"
+            }
+          ]
+        },
+        {
+          "node": 13,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-indent": 20
+          },
+          "children": [
+            {
+              "node": 11,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "text-indent": 20
+              },
+              "children": [
+                {
+                  "node": 12,
+                  "text": "ii"
+                }
+              ]
+            },
+            {
+              "node": 14,
+              "text": "jj"
+            }
+          ]
+        },
+        {
+          "node": 15,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-indent": 20,
+            "float": "left"
+          },
+          "children": [
+            {
+              "node": 16,
+              "text": "kk"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

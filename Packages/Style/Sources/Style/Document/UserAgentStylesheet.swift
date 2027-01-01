@@ -174,7 +174,7 @@ enum UserAgentStylesheet {
 
     /* 15.3.10 Form controls */
     input, button, textarea { line-height: initial; }
-    input, select, button, textarea { text-transform: initial; }
+    input, select, button, textarea { text-transform: initial; text-indent: initial; }
     input, select, textarea { text-align: initial; }
     input:is([type=reset i], [type=button i], [type=submit i]), button {
       text-align: center;

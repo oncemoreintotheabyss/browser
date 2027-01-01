@@ -326,7 +326,7 @@ final class SwiftPage: Page {
       // Progress goes on moving as the late stylesheets and images land.
       awaitLateStylesheets(rest)
     } else {
-      finishLoading(progress: 1)
+      finishLoadingShownDocument()
     }
     loadIcon(of: document.loaded)
   }

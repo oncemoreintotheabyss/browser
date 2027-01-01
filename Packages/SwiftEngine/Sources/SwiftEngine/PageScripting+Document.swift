@@ -1,7 +1,5 @@
 import PageStyle
 import ScriptEngineInterface
-import Style
-import Typesetting
 
 extension PageScripting {
   /// What a page's scripts reach their document through: its tree, its selectors, its computed
@@ -9,11 +7,12 @@ extension PageScripting {
   ///
   /// It has no timers (#2693), `fetch()` or URL parser (#1450), cookies (#2977), or loader for
   /// the scripts and frames its scripts insert, so their classes and events are missing.
-  func documentHost(policy: DocumentInlinePolicy, environment: MediaEnvironment) -> DocumentHost {
+  func documentHost(
+    policy: DocumentInlinePolicy, computedStyle: PageComputedStyle
+  ) -> DocumentHost {
     DocumentHost(
       selectors: PageSelectors(),
-      computedStyle: PageComputedStyle(
-        environment: environment, policy: policy, textMeasurer: textMeasurer),
+      computedStyle: computedStyle,
       styleDeclarations: PageStyleDeclarations(),
       eventHandlerAttributes: EventHandlerPolicy(policy: policy)
     )

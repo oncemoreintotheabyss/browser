@@ -22,7 +22,8 @@ import WebURL
 @Observable
 final class SwiftPage: Page {
   private(set) var currentURL: URL?
-  private(set) var title = ""
+  /// The document's title. A script's change of it is set in `SwiftPage+Changes`.
+  var title = ""
   private(set) var isLoading = false
   private(set) var estimatedProgress = 0.0
   private(set) var lastNavigationFailure: NavigationFailure?
@@ -99,8 +100,11 @@ final class SwiftPage: Page {
   @ObservationIgnored let scripting: PageScripting
   @ObservationIgnored var document: PreparedDocument?
 
-  /// The realm the shown document's scripts ran in, kept for as long as it is shown.
-  @ObservationIgnored var scriptRealm: (any ScriptRealm)?
+  /// The shown document's scripts, kept for as long as it is shown; nil when it has none.
+  @ObservationIgnored private(set) var live: LiveDocument?
+  /// Showing what they have changed, while there is anything to show. Set in
+  /// `SwiftPage+Changes`.
+  @ObservationIgnored var changes: Task<Void, Never>?
   /// Where the page is shown, or nil until its content view has said; a
   /// document that arrives before then is rendered when it does.
   @ObservationIgnored var viewport: Viewport?
@@ -136,9 +140,13 @@ final class SwiftPage: Page {
   isolated deinit {
     navigation?.task.cancel()
     lateStylesheets?.cancel()
+    changes?.cancel()
     document?.subresources.cancel()
     iconLoad?.cancel()
   }
+
+  /// Whether a navigation is under way.
+  var isNavigating: Bool { navigation != nil }
 
   var canGoBack: Bool { history.canGoBack }
 
@@ -232,13 +240,7 @@ final class SwiftPage: Page {
         }
         let scripted = await scripting.run(fetched, environment: styleEnvironment)
         guard isCurrentNavigation(number) else { return }
-        let loaded = scripted.document
-        let title = await preparation.title(of: loaded)
-        guard
-          await prepareAndCommit(
-            loaded, client: fetched.client, title: title, navigation: number, kind: kind)
-        else { return }
-        scriptRealm = scripted.realm
+        await prepareAndCommit(scripted, client: fetched.client, navigation: number, kind: kind)
       } catch {
         guard let self, self.isCurrentNavigation(number) else { return }
         navigation = nil
@@ -251,11 +253,13 @@ final class SwiftPage: Page {
   }
 
   /// Prepares and renders a navigation's document, then commits it, unless the navigation is
-  /// no longer the latest by then. Whether it committed.
+  /// no longer the latest by then.
   private func prepareAndCommit(
-    _ loaded: LoadedDocument, client: RequestClient?, title: String, navigation number: Int,
+    _ scripted: PageScripting.Result, client: RequestClient?, navigation number: Int,
     kind: NavigationKind
-  ) async -> Bool {
+  ) async {
+    let loaded = scripted.document
+    let title = await preparation.title(of: loaded)
     let stages = await preparation.prepare(loaded, client: client) { [weak self] fraction in
       Task { @MainActor in
         self?.advanceProgress(to: 0.1 + 0.8 * fraction, navigation: number)
@@ -268,17 +272,26 @@ final class SwiftPage: Page {
     guard isCurrentNavigation(number) else {
       stages.rest?.cancel()
       stages.first.subresources.cancel()
-      return false
+      return
     }
+    replaceLiveDocument(with: scripted.live)
     commit(stages.first, title: title, rendered: rendering, kind: kind, rest: stages.rest)
-    return true
   }
 
   /// What the page is styled for now: its viewport, or a common window's before its content
   /// view has given one.
-  private var styleEnvironment: MediaEnvironment {
+  var styleEnvironment: MediaEnvironment {
     MediaEnvironment(
       viewport: viewport?.size ?? Size(width: 800, height: 600), scale: viewport?.scale ?? 1)
+  }
+
+  /// The scripts of the document about to be committed take over from the last one's.
+  private func replaceLiveDocument(with live: LiveDocument?) {
+    stopShowingChanges()
+    self.live?.taskEnded = nil
+    self.live = live
+    live?.environment = styleEnvironment
+    live?.taskEnded = { [weak self] in self?.scriptTaskEnded() }
   }
 
   private func isCurrentNavigation(_ number: Int) -> Bool {

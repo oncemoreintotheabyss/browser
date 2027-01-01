@@ -15,8 +15,15 @@ extension SwiftPage {
         return
       }
       lateStylesheets = nil
-      finishLoading(progress: 1)
+      finishLoadingShownDocument()
     }
+  }
+
+  /// Ends the loading the shown document was still doing, unless it is a navigation that is
+  /// loading now.
+  func finishLoadingShownDocument() {
+    guard isLoading, !isNavigating else { return }
+    finishLoading(progress: 1)
   }
 
   /// Renders each update of `rest` while the document numbered `documentCount` is shown.

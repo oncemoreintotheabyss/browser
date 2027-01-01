@@ -43,7 +43,7 @@ private final class RecordingEngine: PageScriptEngine {
     let result = await scripting.run(fetched, environment: .testPage)
 
     #expect(engine.ran == ["console.log(\"external\");\n", "console.log(\"inline\")"])
-    #expect(result.realm != nil)
+    #expect(result.live != nil)
   }
 
   @Test func aScriptServedWithAnErrorStatusIsNotRun() async throws {
@@ -67,7 +67,7 @@ private final class RecordingEngine: PageScriptEngine {
     let fetched = try await fetcher.fetchedDocument(at: FixtureTransport.url("second.html"))
     let result = await scripting.run(fetched, environment: .testPage)
 
-    #expect(result.realm == nil)
+    #expect(result.live == nil)
     #expect(result.document.document == fetched.document.document)
     #expect(engine.ran.isEmpty)
   }

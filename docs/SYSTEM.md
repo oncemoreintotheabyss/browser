@@ -52,7 +52,7 @@ ScriptRealm (ScriptEngineInterface) ─ JavaScriptCoreEngine: a JSContext with w
  ▼
 DocumentHost: the tree being parsed, with selectors and computed style from Style's PageStyle
  ▼
-the document as the scripts left it: styled, laid out, and shown once
+the document as the scripts left it: styled, laid out, and shown, and again when one changes it later
 ```
 
 ## How the project's own JavaScript engine runs (not yet connected to pages)

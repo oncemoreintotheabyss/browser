@@ -13,6 +13,7 @@ extension SwiftPage {
       zoom: zoom, topInset: topInset)
     guard changed != viewport else { return }
     viewport = changed
+    live?.environment = styleEnvironment
     renderAgainIfNeeded()
   }
 

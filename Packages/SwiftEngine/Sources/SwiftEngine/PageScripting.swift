@@ -2,6 +2,7 @@ import DOM
 import DocumentLoader
 import DocumentParser
 import PageScripts
+import PageStyle
 import ScriptEngineInterface
 import Style
 import Typesetting
@@ -19,22 +20,25 @@ struct PageScripting {
   /// Measures text for the font-relative lengths of the styles the scripts read.
   let textMeasurer: any TextMeasuring
 
-  /// The document as its scripts left it, and the realm they ran in.
+  /// The document as its scripts left it, and the document they can still run in, when it has
+  /// any.
   struct Result {
     var document: LoadedDocument
-    var realm: (any ScriptRealm)?
+    var live: LiveDocument?
   }
 
   /// `environment` is what the document will be styled for, which its scripts read.
   func run(_ fetched: FetchedDocument, environment: MediaEnvironment) async -> Result {
     var document = fetched.document
-    guard Self.needsScripting(document) else { return Result(document: document, realm: nil) }
+    guard Self.needsScripting(document) else { return Result(document: document) }
     let sources = ExternalScripts.sources(in: document.tree, document: document.document)
     let scripts = await fetcher.scripts(
       sources, baseURL: document.url, fallbackEncoding: document.encoding,
       client: fetched.client)
     let policy = DocumentInlinePolicy(cspList: fetched.client.cspList)
-    let host = documentHost(policy: policy, environment: environment)
+    let computedStyle = PageComputedStyle(
+      environment: environment, policy: policy, textMeasurer: textMeasurer)
+    let host = documentHost(policy: policy, computedStyle: computedStyle)
     let realm = engine.makeWindowRealm(console: ConsoleLog.write, document: host)
     var runner = PageScriptRunner(
       realm: realm,
@@ -54,7 +58,9 @@ struct PageScripting {
     runner.finishParsing(in: &tree)
     document.tree = tree
     document.document = node
-    return Result(document: document, realm: realm)
+    return Result(
+      document: document,
+      live: LiveDocument(document, realm: realm, host: host, computedStyle: computedStyle))
   }
 
   /// Whether parsing with scripts would change anything: there is a script to run, or a

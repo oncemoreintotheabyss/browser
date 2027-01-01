@@ -1,0 +1,1 @@
+- Made `FontFeature.optionalLigaturesOff` public, for Paint to shape spaced text as it was measured.

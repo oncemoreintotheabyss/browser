@@ -12,26 +12,21 @@ public struct SystemGlyphRunShaper: GlyphRunShaping {
   /// Creates a shaper. It holds nothing; Typesetting remembers fonts.
   public init() {}
 
-  public func glyphRuns(of text: String, style: ComputedStyle, origin: Point, color: Color)
-    -> [GlyphRun]
-  {
-    glyphRuns(of: text, style: style, origin: origin, color: color, direction: .leftToRight)
-  }
-
   public func glyphRuns(
-    of text: String,
-    style: ComputedStyle,
-    origin: Point,
-    color: Color,
-    direction: TextDirection
+    of text: String, style: ComputedStyle, color: Color, at placement: TextPlacement
   ) -> [GlyphRun] {
     guard let font = resolver.resolve(FontRequest(style)) else { return [] }
+    let origin = placement.origin
     var penX = origin.x
     var runs: [GlyphRun] = []
     // `TextShaper` gives the runs in drawing order, left to right, in
     // either direction.
-    for shaped in shaper.shape(text, font: font, direction: direction) {
-      runs.append(shaped.glyphRun(origin: Point(x: penX, y: origin.y), color: color))
+    let features = style.letterSpacing == 0 ? [] : FontFeature.optionalLigaturesOff
+    for shaped in shaper.shape(text, font: font, direction: placement.direction, features: features)
+    {
+      let run =
+        placement.caretPositions.map { shaped.placed(at: $0, start: penX - origin.x) } ?? shaped
+      runs.append(run.glyphRun(origin: Point(x: penX, y: origin.y), color: color))
       penX += shaped.advance
     }
     return runs
@@ -49,7 +44,9 @@ public struct SystemGlyphRunShaper: GlyphRunShaping {
 
 /// A shaper used only for its default metrics.
 private struct AhemMetrics: GlyphRunShaping {
-  func glyphRuns(of text: String, style: ComputedStyle, origin: Point, color: Color) -> [GlyphRun] {
+  func glyphRuns(
+    of text: String, style: ComputedStyle, color: Color, at placement: TextPlacement
+  ) -> [GlyphRun] {
     []
   }
 }

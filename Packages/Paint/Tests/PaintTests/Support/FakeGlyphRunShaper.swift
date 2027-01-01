@@ -10,29 +10,26 @@ import Typesetting
 /// shows which text was drawn.
 ///
 /// Right-to-left text comes out in visual order, the last character
-/// leftmost, as a real shaper draws it.
+/// leftmost, as a real shaper draws it. Caret positions are looked up by
+/// code point, so they are for text without surrogate pairs.
 struct FakeGlyphRunShaper: GlyphRunShaping {
-  func glyphRuns(of text: String, style: ComputedStyle, origin: Point, color: Color) -> [GlyphRun] {
-    glyphRuns(of: text, style: style, origin: origin, color: color, direction: .leftToRight)
-  }
-
   func glyphRuns(
-    of text: String,
-    style: ComputedStyle,
-    origin: Point,
-    color: Color,
-    direction: TextDirection
+    of text: String, style: ComputedStyle, color: Color, at placement: TextPlacement
   ) -> [GlyphRun] {
+    let isRightToLeft = placement.direction == .rightToLeft
     let size = style.fontSize
     let scalars = Array(text.unicodeScalars)
-    let visual = direction == .rightToLeft ? scalars.reversed() : scalars
+    let visual = isRightToLeft ? scalars.reversed() : scalars
+    // The edge at the visual left of a character is the caret after it in
+    // right-to-left text.
+    let lefts = placement.caretPositions.map { isRightToLeft ? $0.dropFirst().reversed() : $0 }
     let glyphs = visual.enumerated().map { index, scalar in
       Glyph(
         identifier: UInt16(truncatingIfNeeded: scalar.value),
-        position: Point(x: Double(index) * size, y: 0)
+        position: Point(x: lefts?[index] ?? Double(index) * size, y: 0)
       )
     }
     let font = Font(source: .installed(postScriptName: "FixedWidth"), size: size)
-    return [GlyphRun(font: font, origin: origin, glyphs: glyphs, color: color)]
+    return [GlyphRun(font: font, origin: placement.origin, glyphs: glyphs, color: color)]
   }
 }

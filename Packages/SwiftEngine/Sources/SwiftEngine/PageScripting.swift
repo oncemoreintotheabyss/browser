@@ -2,6 +2,8 @@ import Cookies
 import DOM
 import DocumentLoader
 import DocumentParser
+import Fetch
+import PageFetching
 import PageScripts
 import PageStyle
 import ScriptEngineInterface
@@ -23,6 +25,9 @@ struct PageScripting {
 
   /// Where `document.cookie` reads and writes; without one it reads "" and ignores writes.
   var cookieStore: (any SynchronousCookieStore)?
+
+  /// What the scripts' `fetch()` and `XMLHttpRequest` go through; without one a page has none.
+  var requestFetcher: Fetcher?
 
   /// The document as its scripts left it, and the document they can still run in, when it has
   /// any.
@@ -50,7 +55,12 @@ struct PageScripting {
       environment: environment, policy: policy, textMeasurer: textMeasurer)
     let timers = PageTimers()
     computedStyle.stylesheets = await stylesheets
-    let host = documentHost(policy: policy, computedStyle: computedStyle, timers: timers)
+    let tasks = PageTasks()
+    let pageFetcher = requestFetcher.map {
+      PageFetcher(fetcher: $0, client: fetched.client, runTask: tasks.run)
+    }
+    let host = documentHost(
+      policy: policy, computedStyle: computedStyle, timers: timers, fetcher: pageFetcher)
     let realm = engine.makeWindowRealm(console: ConsoleLog.write, document: host)
     let runner = PageScriptRunner(
       realm: realm,
@@ -76,7 +86,8 @@ struct PageScripting {
     return Result(
       document: document,
       live: LiveDocument(
-        document, realm: realm, host: host, computedStyle: computedStyle, timers: timers))
+        document, realm: realm, host: host, computedStyle: computedStyle, timers: timers,
+        tasks: tasks))
   }
 
   /// Whether parsing with scripts would change anything: there is a script to run, or a

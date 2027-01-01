@@ -7,7 +7,9 @@ import WebURL
 /// touches the network. A file's MIME type comes from its extension; a name
 /// with no file behind it fails the way a host that cannot be found does.
 /// A name like `report.attachment.html` is served as an attachment named
-/// `saved` with the same extension. A name with `.404.` in it is served with a 404 status. A
+/// `saved` with the same extension. An HTML file is served as UTF-8, unless it has
+/// `.no-charset.` in its name, when its own `<meta charset>` says.
+/// A name with `.404.` in it is served with a 404 status. A
 /// name starting `via-http-` is served as if redirected through the same
 /// path over `http` and back. A name with `.slow.` in it is answered after
 /// `slowDelay`. A name with `.hanging.` in it is answered only after
@@ -30,7 +32,8 @@ struct FixtureTransport: HTTPTransport {
       switch fileExtension {
       case "bin": "application/octet-stream"
       case "css": "text/css"
-      case "html": "text/html; charset=utf-8"
+      case "html":
+        name.contains(".no-charset.") ? "text/html" : "text/html; charset=utf-8"
       case "png": "image/png"
       default: "text/plain"
       }

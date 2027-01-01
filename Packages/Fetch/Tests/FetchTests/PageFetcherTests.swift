@@ -87,6 +87,19 @@ import WebURL
     #expect(response?.url == "http://page.test/top.txt")
   }
 
+  @Test func aClosedPagesFetchesAreNotAnswered() async throws {
+    let fetcher = fetcher()
+    var answers = 0
+    fetcher.fetch(ResourceRequest(url: "http://page.test/top.txt")) { _ in answers += 1 }
+    _ = fetcher.fetchStreaming(ResourceRequest(url: "http://page.test/top.txt")) { _ in
+      answers += 1
+    }
+    fetcher.cancelAll()
+    try await Task.sleep(for: .milliseconds(50))
+
+    #expect(answers == 0)
+  }
+
   @Test func aBeaconToHTTPFromHTTPSIsMixedContent() {
     let secure = fetcher(pageURL: "https://page.test/")
 

@@ -52,6 +52,7 @@ For pages, the `PageFetching` library, for whoever connects a script engine to a
 
 - `PageFetcher`: `init(fetcher:client:translation:retriesBody:runTask:)`, a page's requests over a `Fetcher` as `ScriptEngineInterface`'s `ResourceFetching`, from the page's `RequestClient` or the frame's document that made each.
   `runTask` runs each answer as one of the page's tasks; `translation` (`PageURLTranslation`) and `retriesBody` are for a page whose server is not where its URLs say, as a test page's is.
+  `cancelAll()` ends the fetches of a page that is closed: none is answered, and their connections close.
 - `PageHeaderRules`: Fetch's header rules as `ScriptEngineInterface`'s `FetchHeaderRules`, for a page's `Headers`, `Request`, `Response`, and `fetch()` (#1969).
 
 Test support, the `WPTPageFetching` library, for other packages' test targets only (#1929):

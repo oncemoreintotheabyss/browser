@@ -1,0 +1,1 @@
+- PageFetcher.cancelAll() ends the fetches of a page that is closed.

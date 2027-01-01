@@ -10,8 +10,8 @@ import WebURL
 /// that made it, and each answer is what scripts may see of the response.
 @MainActor
 public final class PageFetcher: ResourceFetching {
-  /// Runs an answer as one of the page's tasks.
-  public typealias TaskRunner = @MainActor (@MainActor () -> Void) -> Void
+  /// Runs an answer as one of the page's tasks, now or later.
+  public typealias TaskRunner = @MainActor (@escaping @MainActor () -> Void) -> Void
 
   /// Whether a safe request whose body failed with an error goes out once more, asked as it
   /// fails.
@@ -22,6 +22,10 @@ public final class PageFetcher: ResourceFetching {
   private let requests: PageRequests
   private let responses: PageResponses
   private let runTask: TaskRunner
+
+  /// The fetches that have no answer yet, and the bodies scripts still hold.
+  private var unanswered: [ObjectIdentifier: PageFetch] = [:]
+  private var bodies: [WeakBody] = []
 
   /// How long a synchronous request may block the main thread before it is a network error.
   public static let synchronousTimeLimit = DispatchTimeInterval.seconds(60)
@@ -56,8 +60,9 @@ public final class PageFetcher: ResourceFetching {
       completion(nil)
       return
     }
-    Task { [responses, runTask] in
+    start(PageFetch()) { [responses, runTask] in
       let response = await responses.whole(request)
+      guard !Task.isCancelled else { return }
       runTask { completion(response) }
     }
   }
@@ -74,7 +79,7 @@ public final class PageFetcher: ResourceFetching {
       completion(nil)
       return fetch
     }
-    fetch.task = Task { [responses, runTask] in
+    start(fetch) { [weak self, responses, runTask] in
       let (head, readAhead) = await responses.readingAhead(request)
       guard !Task.isCancelled else {
         readAhead.cancel()
@@ -86,9 +91,38 @@ public final class PageFetcher: ResourceFetching {
       }
       let body = PageResponseBody(readAhead, runTask: runTask)
       fetch.body = body
+      self?.keep(body)
       runTask { completion(StreamedResourceResponse(head: head, body: body)) }
     }
     return fetch
+  }
+
+  /// Cancels every fetch of a page that is closed or navigated away from: none is answered,
+  /// and their connections close.
+  public func cancelAll() {
+    for fetch in unanswered.values { fetch.cancel() }
+    for body in bodies { body.body?.cancel() }
+    unanswered = [:]
+    bodies = []
+  }
+
+  /// Runs `steps` as `fetch`'s task, which holds the fetch until they end, so that no other
+  /// fetch takes its identity before then.
+  private func start(_ fetch: PageFetch, steps: @escaping @MainActor () async -> Void) {
+    unanswered[ObjectIdentifier(fetch)] = fetch
+    fetch.task = Task { [weak self] in
+      await steps()
+      self?.unanswered[ObjectIdentifier(fetch)] = nil
+    }
+  }
+
+  private func keep(_ body: PageResponseBody) {
+    bodies.removeAll { $0.body == nil }
+    bodies.append(WeakBody(body: body))
+  }
+
+  private struct WeakBody {
+    weak var body: PageResponseBody?
   }
 
   /// Blocks the main thread until the server answers, or `synchronousTimeLimit` passes and the

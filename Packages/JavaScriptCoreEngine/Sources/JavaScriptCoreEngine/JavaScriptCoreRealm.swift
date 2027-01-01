@@ -9,7 +9,7 @@ final class JavaScriptCoreRealm: ScriptRealm {
   let context: JSContext
 
   /// The DOM bindings over the page's document, if the realm has one.
-  private let bindings: DOMBindings?
+  let bindings: DOMBindings?
 
   /// A realm whose window is an iframe's when `parent` is the window that holds the iframe,
   /// and a top-level window's otherwise. An iframe's window is made with its iframe's

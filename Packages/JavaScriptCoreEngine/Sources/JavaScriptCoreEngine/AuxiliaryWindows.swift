@@ -71,7 +71,8 @@ final class AuxiliaryWindows {
         navigations[window] = nil
       },
       client: opener.host.resourceClient, destination: "document",
-      referrerPolicy: request.referrerPolicy, blobURLEntry: opener.blobURLEntry(of: request.url))
+      referrerPolicy: request.referrerPolicy, blobURLEntry: opener.blobURLEntry(of: request.url),
+      post: request.post)
     frames.loadFrame(.url(request.url), navigation: navigation)
   }
 

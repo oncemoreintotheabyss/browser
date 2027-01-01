@@ -66,7 +66,7 @@ extension DOMBindings {
     guard childWindows.window(of: element) != nil else { return }
     navigate(
       element, to: .url(request.url), isInitialInsertion: false,
-      referrerPolicy: request.referrerPolicy)
+      referrerPolicy: request.referrerPolicy, post: request.post)
   }
 
   /// Gives each newly connected iframe its window and processes its attributes, as HTML's
@@ -119,7 +119,8 @@ extension DOMBindings {
 
   /// Navigates the iframe's window to `source` through the page's ``FrameLoading``.
   private func navigate(
-    _ element: NodeID, to source: FrameSource, isInitialInsertion: Bool, referrerPolicy: String = ""
+    _ element: NodeID, to source: FrameSource, isInitialInsertion: Bool,
+    referrerPolicy: String = "", post: POSTResource? = nil
   ) {
     guard let frames = host.frames, source != .url("about:blank") else {
       childWindows.endNavigation(of: element)
@@ -138,7 +139,7 @@ extension DOMBindings {
         fireFrameLoad(at: element)
       },
       sandboxesOrigin: sandboxesOrigin(element), client: host.resourceClient,
-      referrerPolicy: referrerPolicy, blobURLEntry: blobURLEntry(of: source))
+      referrerPolicy: referrerPolicy, blobURLEntry: blobURLEntry(of: source), post: post)
     frames.loadFrame(source, navigation: navigation)
   }
 

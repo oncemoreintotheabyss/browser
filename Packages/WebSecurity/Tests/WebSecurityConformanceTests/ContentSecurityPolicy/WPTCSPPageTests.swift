@@ -3,6 +3,7 @@ import Foundation
 import JavaScriptCoreEngine
 import PageStyle
 import Testing
+import WPTPagePolicies
 import WPTSubtests
 import WPTTestharness
 
@@ -101,7 +102,7 @@ import WPTTestharness
     let policies = PageDocumentPolicies(page: page)
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
-      computedStyle: policies.inlineStyles.computedStyle,
+      computedStyle: policies.computedStyle,
       headerRules: PermissiveHeaderRules(),
       urls: PageURLs(), forms: PageForms(), encodings: PageEncodings(),
       styleDeclarations: PageStyleDeclarations(),

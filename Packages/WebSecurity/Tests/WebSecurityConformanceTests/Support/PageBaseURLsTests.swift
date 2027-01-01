@@ -2,6 +2,8 @@ import DocumentParser
 import Foundation
 import Testing
 
+@testable import WPTPagePolicies
+
 @MainActor
 @Suite struct PageBaseURLsTests {
   /// The base URL of the fixture's document, whose own URL is `about:blank`.

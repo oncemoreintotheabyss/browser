@@ -2,6 +2,7 @@ import ConformanceRunner
 import JavaScriptCoreEngine
 import PageStyle
 import Testing
+import WPTPagePolicies
 import WPTSubtests
 import WPTTestharness
 

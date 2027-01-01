@@ -1,23 +1,27 @@
-import DOM
-import ScriptEngineInterface
-import WPTTestharness
+public import DOM
+public import PageStyle
+public import ScriptEngineInterface
+public import WPTTestharness
 
 /// The Content Security Policies of one document of a page run through `WPTTestharness`
 /// (`PagePolicies`) and every check of them this package has, which the page and each of its
 /// frames' documents has one of.
 @MainActor
-final class PageDocumentPolicies: DocumentPolicies {
+public final class PageDocumentPolicies: DocumentPolicies {
   private let policies: PagePolicies
 
   /// The inline styles blocked in any of the run's documents, and the computed style they
   /// share.
-  let inlineStyles: BlockedInlineStyles
+  private let inlineStyles: BlockedInlineStyles
 
-  let scriptPolicy: (any ScriptPolicyChecking)?
-  let requestPolicy: (any RequestPolicyChecking)?
+  /// The computed style of the run's documents, where no blocked inline style applies.
+  public var computedStyle: PageComputedStyle { inlineStyles.computedStyle }
+
+  public let scriptPolicy: (any ScriptPolicyChecking)?
+  public let requestPolicy: (any RequestPolicyChecking)?
 
   /// The page's, which the headers the server sends with it deliver.
-  convenience init(page: TestharnessPage) {
+  public convenience init(page: TestharnessPage) {
     self.init(
       policies: PagePolicies(servedHeaders: page.servedHeaders),
       inlineStyles: BlockedInlineStyles())
@@ -30,9 +34,9 @@ final class PageDocumentPolicies: DocumentPolicies {
     requestPolicy = PageRequestChecks(policies: policies)
   }
 
-  var sandboxesOrigin: Bool { policies.sandboxesOrigin }
+  public var sandboxesOrigin: Bool { policies.sandboxesOrigin }
 
-  func setServices(of host: DocumentHost) {
+  public func setServices(of host: DocumentHost) {
     host.baseURLs = PageBaseURLs(policies: policies)
     host.eventHandlerAttributes = PageHandlerChecks(policies: policies)
     host.inlineStyles = PageInlineStyles(policies: policies, blocked: inlineStyles)
@@ -41,12 +45,12 @@ final class PageDocumentPolicies: DocumentPolicies {
     host.webSockets = PageWebSockets(policies: policies)
   }
 
-  func delivered(by headers: [HeaderEntry]) -> any DocumentPolicies {
+  public func delivered(by headers: [HeaderEntry]) -> any DocumentPolicies {
     PageDocumentPolicies(
       policies: PagePolicies(servedHeaders: headers), inlineStyles: inlineStyles)
   }
 
-  func inherited(from document: NodeID, in tree: DOMTree) -> any DocumentPolicies {
+  public func inherited(from document: NodeID, in tree: DOMTree) -> any DocumentPolicies {
     PageDocumentPolicies(
       policies: PagePolicies(inheriting: policies.list(of: document, in: tree)),
       inlineStyles: inlineStyles)

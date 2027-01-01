@@ -1,0 +1,1 @@
+- Added PageFetcher to PageFetching: a page's fetch() and XMLHttpRequest requests over Fetcher, for the app and the tests alike.

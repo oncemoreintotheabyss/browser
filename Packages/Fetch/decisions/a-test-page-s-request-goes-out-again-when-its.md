@@ -8,5 +8,5 @@ A response that never came within the timeout ("no response within N seconds") r
 So does any other failure of an unsafe method once its connection was made.
 It matches the transport's message text, since `NetworkError.Kind` has no case for a connect timeout and adding one is a contract change for a test-only need.
 A body that fails after its head is not resent by `WPTResendingNetwork`: by then `Fetcher` has handed the response on.
-A safe request whose body stalls ("no response within N seconds" after its head) goes out once more from `WPTPageFetcher`, where the body is read whole: the URL-tagged log (#1996) showed an `.h2.` page's seven heads arrive and then nothing on the connection for ten seconds.
+A safe request whose body stalls ("no response within N seconds" after its head) goes out once more, as `WPTPageFetcher` asks of `PageFetcher`, where the body is read whole: the URL-tagged log (#1996) showed an `.h2.` page's seven heads arrive and then nothing on the connection for ten seconds.
 Rejected: a longer timeout (see the sixteen-slots decision), and fewer page slots, which slows every run to cover a rare stall.

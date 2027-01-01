@@ -1,0 +1,1 @@
+- Made PageScriptRunner.externalScripts settable, so a caller can fetch a script as the parser reaches it.

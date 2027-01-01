@@ -1,0 +1,1 @@
+- Page runs read and write `document.cookie` in the fetcher's cookie store, so a cookie a page sets is sent with its requests (#3921).

@@ -101,7 +101,8 @@ let package = Package(
     .testTarget(
       name: "FetchConformanceTests",
       dependencies: [
-        "ConformanceRunner", "DocumentParser", "DOM", "Fetch", "FetchTestSupport", "FormEncoding",
+        "ConformanceRunner", .product(name: "DocumentCookies", package: "Cookies"),
+        "DocumentParser", "DOM", "Fetch", "FetchTestSupport", "FormEncoding",
         "HTMLElements", "HTMLParser", "Images", "Infra", "JavaScriptCoreEngine", "JSParser",
         "MIMESniffing",
         "ScriptEngineInterface", "Selectors", "Style", "TextEncoding", "WebSecurity", "WebURL",

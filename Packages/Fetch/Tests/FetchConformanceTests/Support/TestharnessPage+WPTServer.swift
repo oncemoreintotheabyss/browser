@@ -1,3 +1,4 @@
+import DocumentCookies
 import Fetch
 import Foundation
 import JavaScriptCoreEngine
@@ -22,7 +23,8 @@ extension TestharnessPage {
         engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
         computedStyle: NoPageComputedStyle(), headerRules: PageHeaderRules(), urls: PageURLs(),
         forms: PageForms(), mimeTypes: PageMIMETypes(), encodings: PageEncodings(),
-        base64: PageBase64(), images: PageImages(), baseURLs: PageBaseURLs(),
+        base64: PageBase64(), documentCookies: StoredDocumentCookies(store: fetcher.cookies),
+        images: PageImages(), baseURLs: PageBaseURLs(),
         referrerPolicy: fetcher.headerReferrerPolicy,
         fetcher: fetcher)
       if alone { await slots.giveAll() } else { await slots.give() }

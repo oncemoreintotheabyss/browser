@@ -53,7 +53,7 @@ public final class WPTPageFetcher: ResourceFetching {
     }
     fetcher = Fetcher(
       network: UsualPortsNetwork(network: WPTResendingNetwork(network: network), ports: ports),
-      cookieStore: InMemoryCookieStore(),
+      cookieStore: cookies,
       javaScriptSyntax: javaScriptSyntax)
     guard let url = WebURL(pageURL) else { throw WPTServerError("\(pageURL) is not a URL") }
     self.pageURL = Self.moved(url, toRun: true, ports: ports)
@@ -64,6 +64,9 @@ public final class WPTPageFetcher: ResourceFetching {
       pageURL: self.pageURL,
       metaReferrerPolicy: WPTPageMetaReferrer.policy(path: path, wptFolder: wptFolder))
   }
+
+  /// The cookies its requests send and its responses set, for the page's `document.cookie`.
+  public let cookies = InMemoryCookieStore()
 
   /// Whether `Fetcher` would block a request from the page to `url` as mixed content: a
   /// beacon from an `https` page to an `http` URL, which `sendBeacon()` then does not send.

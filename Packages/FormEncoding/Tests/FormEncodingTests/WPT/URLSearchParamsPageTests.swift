@@ -1,4 +1,5 @@
 import ConformanceRunner
+import DocumentForms
 import JavaScriptCoreEngine
 import Testing
 import WPTSubtests

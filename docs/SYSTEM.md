@@ -95,7 +95,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 | HTMLParser     | Infra                                                                                                                             | HTML parsing: living, settled           | Tokenizer and tree builder                         | works      |
 | DOM            | Infra                                                                                                                             | WHATWG DOM: never ending                | The node tree                                      | works      |
 | DocumentParser | DOM, HTMLParser, Infra                                                                                                            | HTML: never ending                      | HTML into the DOM, and serialization               | works      |
-| FormEncoding   | Infra                                                                                                                             | HTML form submission: finite            | Form bodies; urlencoded parser; URLSearchParams    | works      |
+| FormEncoding   | Infra, ScriptEngineInterface                                                                                                      | HTML form submission: finite            | Form bodies; urlencoded parser; URLSearchParams    | works      |
 | CSSParser      | Infra, TextEncoding                                                                                                               | CSS Syntax 3: living, settled           | CSS Syntax: tokenizer and parser                   | works      |
 | Selectors      | CSSParser, Infra                                                                                                                  | Selectors 4 and 5: never ending         | Selector parsing, specificity, matching            | works      |
 | 🍁 StyleOutput |                                                                                                                                   | ours, the contract from Style to Layout | The styled tree                                    | works      |
@@ -218,6 +218,7 @@ Each package nests the packages it depends on. The ones at the top level are wha
    - Fetch ↑
    - FormEncoding
       - 🍁 Infra
+      - ScriptEngineInterface ↑
    - WebSecurity ↑
    - WebURL ↑
 - JSONBenchmark

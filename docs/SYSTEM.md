@@ -179,17 +179,19 @@ Each package nests the packages it depends on. The ones at the top level are wha
       - Fetch
          - Cookies
             - 🍁 Infra
+            - ScriptEngineInterface
+               - DocumentParser ↑
+               - DOM ↑
             - WebURL
                - 🍁 Infra
-               - ScriptEngineInterface
-                  - DocumentParser ↑
-                  - DOM ↑
+               - ScriptEngineInterface ↑
          - 🍁 HPACK
          - 🍁 Infra
          - MIMESniffing
             - 🍁 Infra
          - QPACK
             - 🍁 HPACK
+         - ScriptEngineInterface ↑
          - WebSecurity
             - 🍁 Infra
             - 🍁 JSNumerics

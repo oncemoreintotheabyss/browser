@@ -28,8 +28,9 @@
     DataCloneError: 25
   };
 
-  // Each exception's name and message, which only the prototype's getters read.
-  const states = new WeakMap();
+  // Each exception's name and message, which the prototype's getters and a structured clone
+  // read, of whatever realm the exception is.
+  const states = bindings.sharedWeakMap("domExceptions");
 
   function state(object) {
     const found = states.get(object);
@@ -147,6 +148,7 @@
     value: "QuotaExceededError", configurable: true
   });
 
+  bindings.domExceptionState = (object) => states.get(object);
   bindings.makeDOMException = (name, message) => new DOMException(message, name);
   bindings.makeQuotaExceededError = (message, quota, requested) =>
     new QuotaExceededError(message, { quota, requested });

@@ -1,0 +1,1 @@
+- Cloned the `Blob`s, `File`s, `FileList`s, and `DOMException`s a page posts to another window, and refused what cannot be cloned.

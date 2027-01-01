@@ -220,6 +220,8 @@ enum PropertyParsingPages {
     "css/css-text/parsing/tab-size-invalid.html",
     "css/css-text/parsing/text-align-computed.html",
     "css/css-text/parsing/text-align-invalid.html",
+    "css/css-text/parsing/text-transform-computed.html",
+    "css/css-text/parsing/text-transform-invalid.html",
     "css/css-text/parsing/text-wrap-computed.html",
     "css/css-text/parsing/text-wrap-invalid.html",
     "css/css-text/parsing/text-wrap-mode-computed.html",

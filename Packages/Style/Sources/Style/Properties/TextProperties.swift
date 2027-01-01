@@ -48,6 +48,14 @@ enum TextProperties {
       &cursor, ValueGrammar.keywords(of: TextAlign.self).union(["match-parent"]))
   }
 
+  /// `text-transform`: `none`, `math-auto`, or a case, `full-width`, and
+  /// `full-size-kana` in any order (CSS Text 4, section 2.1).
+  static let textTransform = PropertyDefinition.longhand(.textTransform) { cursor in
+    FontVariantProperties.keywordSet(&cursor, initial: "none") {
+      TextTransform(keywords: $0)?.keywords
+    }
+  }
+
   /// CSS Text 4, section 5.1.
   static let textWrapMode = PropertyDefinition.keyword(
     .textWrapMode, ValueGrammar.keywords(of: TextWrapMode.self))

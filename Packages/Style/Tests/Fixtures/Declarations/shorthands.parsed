@@ -379,6 +379,7 @@ all: initial
   text-decoration-thickness: initial
   text-shadow: initial
   text-size-adjust: initial
+  text-transform: initial
   text-underline-offset: initial
   text-wrap-mode: initial
   text-wrap-style: initial

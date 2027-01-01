@@ -1,0 +1,1 @@
+- Parsed and computed text-transform, and serialized it for getComputedStyle().

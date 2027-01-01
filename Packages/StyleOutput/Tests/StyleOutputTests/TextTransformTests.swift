@@ -14,7 +14,10 @@ import Testing
 
   @Test(arguments: [
     (["full-size-kana", "uppercase"], ["uppercase", "full-size-kana"]),
-    (["full-width", "full-size-kana", "lowercase"], ["lowercase", "full-width", "full-size-kana"]),
+    (
+      ["full-width", "full-size-kana", "lowercase"],
+      ["lowercase", "full-width", "full-size-kana"]
+    ),
     (["math-auto"], ["math-auto"]),
     ([], []),
   ])

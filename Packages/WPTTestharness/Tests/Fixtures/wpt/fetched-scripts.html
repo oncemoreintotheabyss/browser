@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<title>The external scripts in a page's markup</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+window.ran = [];
+window.failed = [];
+document.addEventListener("error", (event) => {
+  window.failed.push(event.target.id);
+}, true);
+</script>
+<script src="http://www1.web-platform.test:8000/support/fetched-script.js" crossorigin></script>
+<script defer src="data:text/javascript,window.ran.push('deferred data')"></script>
+<script src="data:text/javascript,window.ran.push('data')"></script>
+<script id="missing" src="support/missing.js"></script>
+<script id="empty" src=""></script>
+<script>window.ran.push("inline");</script>
+<script>
+test(() => {
+  assert_array_equals(window.ran, ["www1", "data", "inline"]);
+}, "a script is fetched from wherever its URL names, before the scripts after it run");
+
+promise_test(async () => {
+  await new Promise((resolve) => addEventListener("load", resolve));
+  assert_array_equals(window.ran, ["www1", "data", "inline", "deferred data"]);
+}, "a deferred script is fetched and runs after parsing");
+
+promise_test(async () => {
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert_array_equals(window.failed, ["missing", "empty"]);
+}, "a script that is not found, or whose src is empty, fires error");
+
+promise_test(async () => {
+  const frame = document.createElement("iframe");
+  frame.srcdoc = `<script src="data:text/javascript,parent.postMessage('ran', '*')"><\/script>`;
+  const message = new Promise((resolve) => addEventListener("message", resolve));
+  document.body.appendChild(frame);
+  assert_equals((await message).data, "ran");
+}, "a frame's scripts are fetched too");
+</script>

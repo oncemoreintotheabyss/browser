@@ -180,7 +180,8 @@ public struct TestharnessPage: Sendable {
     // The host keeps the tree from here on: answers come between awaits, where no one else
     // could lend it.
     host.tree = run.parse(
-      html, as: markup, scripts: scripts, referrerPolicy: referrerPolicy, policies: policies)
+      html, as: markup, scripts: scripts, referrerPolicy: referrerPolicy, policies: policies,
+      fetches: frames.scriptFetches(for: self))
     run.finishLoading(waitingFor: frames)
     while !run.isFinished {
       if let driver, driver.isBusy {

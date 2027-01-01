@@ -3,9 +3,14 @@ import ScriptEngineInterface
 
 /// A fetcher that answers each request later, from a task of its own as a network would,
 /// with a `200` whose body is the request URL's path: enough to show that a page's fetches
-/// go to the fetcher its caller gives and that the page waits for the answers.
+/// go to the fetcher its caller gives and that the page waits for the answers. A script is
+/// the fixture file at its path, since a page's own script comes through the fetcher too.
 @MainActor
 final class PathEchoFetcher: ResourceFetching {
+  private let files = FixtureFileFetcher(
+    root: URL(filePath: #filePath)
+      .deletingLastPathComponent().deletingLastPathComponent().appending(path: "Fixtures/wpt"))
+
   func fetch(
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
   ) {
@@ -17,6 +22,7 @@ final class PathEchoFetcher: ResourceFetching {
   }
 
   func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
+    if request.destination == "script" { return files.fetchSynchronously(request) }
     let path = URL(string: request.url)?.path() ?? ""
     return ResourceResponse(status: 200, body: Array(path.utf8), urlList: [request.url])
   }

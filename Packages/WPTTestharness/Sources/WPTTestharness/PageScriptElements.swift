@@ -58,41 +58,20 @@ final class PageScriptElements: ScriptElementLoading {
           .resourceRequest
         request.blobURLEntry = preparation.blobURLEntry
         fetches.fetch(request) { response in
-          Self.finish(preparation, with: response, host: host)
+          let script = ScriptResponse.source(of: element, from: response, host: host)
+          Self.finish(preparation, with: script)
         }
       } else {
-        let text = page.servedFile(at: url)
-        runAsTask { Self.finish(preparation, text: text, url: url) }
+        let script = page.servedFile(at: url).map { ScriptSource(text: $0, url: url) }
+        runAsTask { Self.finish(preparation, with: script) }
       }
     }
   }
 
-  /// "Fetch a classic script", from its response on: a network error, or a status that is
-  /// not ok, fires `error`; otherwise the body, decoded by the `charset` its `Content-Type`
-  /// names or else UTF-8, runs, and `load` fires.
-  ///
-  /// https://html.spec.whatwg.org/multipage/webappapis.html#fetch-a-classic-script
-  private static func finish(
-    _ preparation: ScriptElementPreparation, with response: ResourceResponse?,
-    host: DocumentHost
-  ) {
-    guard let response, response.type == "opaque" || (200...299).contains(response.status)
-    else { return preparation.fireError() }
-    // "Extract a MIME type" reads the header list's values combined, carrying a charset
-    // from one value to the next.
-    let contentTypes = response.headers.filter { $0.name.lowercased() == "content-type" }
-    let combined = contentTypes.map(\.value).joined(separator: ", ")
-    let mimeType = contentTypes.isEmpty ? nil : host.mimeTypes?.extract(fromContentType: combined)
-    let charset = mimeType?.parameters["charset"] ?? "utf-8"
-    let text =
-      host.encodings?.decode(response.body, fallbackLabel: charset)
-      ?? String(decoding: response.body, as: UTF8.self)
-    finish(preparation, text: text, url: response.url)
-  }
-
-  private static func finish(_ preparation: ScriptElementPreparation, text: String?, url: String) {
-    guard let text else { return preparation.fireError() }
-    preparation.run(ScriptSource(text: text, url: url))
+  /// Runs `script` and fires `load`, or fires `error` when there is none.
+  private static func finish(_ preparation: ScriptElementPreparation, with script: ScriptSource?) {
+    guard let script else { return preparation.fireError() }
+    preparation.run(script)
     preparation.fireLoad()
   }
 

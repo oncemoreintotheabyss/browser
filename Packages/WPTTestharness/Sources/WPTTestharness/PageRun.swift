@@ -65,10 +65,12 @@ final class PageRun {
   /// Parses `html` as `markup` says, running its scripts, and returns the tree.
   /// `referrerPolicy` is the one the page's response gave its policy container, which its
   /// `<meta name="referrer">` elements replace. `policy` checks its scripts against its
-  /// Content Security Policy.
+  /// Content Security Policy. Its external scripts are fetched through `fetches`, or are all
+  /// in `scripts` when that is nil.
   func parse(
     _ html: String, as markup: PageMarkup, scripts: [String: ScriptSource],
-    referrerPolicy: String = "", policies: (any DocumentPolicies)? = nil
+    referrerPolicy: String = "", policies: (any DocumentPolicies)? = nil,
+    fetches: ParserScriptFetches? = nil
   ) -> DocumentTree {
     guard let realm else { return DocumentTree() }
     let policy = PageScriptPolicy(checking: policies?.scriptPolicy)
@@ -83,7 +85,8 @@ final class PageRun {
       aboutBaseURL: nil,
       origin: URLOrigin.origin(
         of: url, isSandboxed: policies?.sandboxesOrigin == true, urls: host.urls),
-      host: host, referrerPolicy: referrerPolicy, documentURL: url, policy: policy)
+      host: host, referrerPolicy: referrerPolicy, documentURL: url, policy: policy,
+      fetches: fetches)
     var tree = DocumentTree()
     let document = markup.parse(html, into: &tree, scripts: &runner)
     runner.prepare(document, in: &tree)

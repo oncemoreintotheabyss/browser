@@ -54,7 +54,8 @@ struct FrameDocument {
       aboutBaseURL: url == "about:srcdoc" ? baseURL : nil,
       origin: URLOrigin.origin(
         of: originURL, isSandboxed: sandboxesOrigin, urls: window.host.urls),
-      host: window.host, referrerPolicy: referrerPolicy, documentURL: url, policy: policy)
+      host: window.host, referrerPolicy: referrerPolicy, documentURL: url, policy: policy,
+      fetches: frames.scriptFetches(for: page))
     var tree = DocumentTree()
     let document = markup.parse(html, into: &tree, scripts: &runner)
     tree.dom.setURL(url, of: document)

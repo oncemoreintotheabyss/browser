@@ -1,0 +1,1 @@
+- Let the page give a frame's document policy checks of its own: the services of a `DocumentHost` that depend on its policy container can be replaced.

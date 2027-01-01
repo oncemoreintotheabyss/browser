@@ -130,7 +130,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 
 | Package          | Depends on                                                                                             | Spec                                         | What it does                                             | Status  |
 | ---------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------- | -------------------------------------------------------- | ------- |
-| MIMESniffing     | Infra                                                                                                  | WHATWG MIME Sniffing: living, settled        | MIME types and the MIME Sniffing standard                | works   |
+| MIMESniffing     | Infra, ScriptEngineInterface                                                                           | WHATWG MIME Sniffing: living, settled        | MIME types and the MIME Sniffing standard                | works   |
 | Cookies          | Infra, ScriptEngineInterface, WebURL                                                                   | RFC 6265bis: finite                          | The cookie draft, with SQLite storage                    | works   |
 | WebSecurity      | Infra, JSNumerics, WebURL                                                                              | CSP grows; mixed content and HSTS are finite | CSP, mixed content, HSTS, permissions, structured fields | works   |
 | Fetch            | Cookies, DOM, HPACK, Infra, MIMESniffing, QPACK, ScriptEngineInterface, WebSecurity, WebURL, Zstandard | WHATWG Fetch: never ending; HTTP/1.1: finite | Requests, responses, redirects, its own HTTP/1.1         | partial |
@@ -190,6 +190,7 @@ Each package nests the packages it depends on. The ones at the top level are wha
          - 🍁 Infra
          - MIMESniffing
             - 🍁 Infra
+            - ScriptEngineInterface ↑
          - QPACK
             - 🍁 HPACK
          - ScriptEngineInterface ↑

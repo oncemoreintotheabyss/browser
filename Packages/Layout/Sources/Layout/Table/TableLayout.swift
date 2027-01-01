@@ -10,7 +10,8 @@ import StyleOutput
 /// `BlockWidth.resolvedTable`; this places what is inside its content box,
 /// as `BlockLayout.layoutContents` does for flow layout. Rows and row
 /// groups get fragments of their own, so their backgrounds are painted
-/// under the cells. There is no `border-spacing` yet (it is 0), and captions
+/// under the cells. `border-spacing` goes around every cell; a row reaches
+/// from its first cell to its last, without the spacing around them. Captions
 /// go above the rows inside the table's box.
 struct TableLayout {
   let blockLayout: BlockLayout
@@ -23,7 +24,7 @@ struct TableLayout {
     let columns = TableColumns(
       table: table, widths: IntrinsicWidths(measurer: blockLayout.measurer)
     )
-    .widths(sharing: inside.width)
+    .tracks(in: inside.width)
     var contents = BlockContents()
     var top = 0.0
     for caption in grid.captions {
@@ -35,23 +36,24 @@ struct TableLayout {
       top += fragment.borderBox.size.height + fragment.margin.bottom
       contents.fragments.append(.box(fragment))
     }
+    let spacing = table.cellSpacing
+    if grid.groups.contains(where: { !$0.rows.isEmpty }) { top += spacing.vertical }
     for group in grid.groups {
       let rows = TableRows(layout: self, columns: columns).layout(group.rows)
+      let origin = Point(x: contentOrigin.x + spacing.horizontal, y: contentOrigin.y + top)
+      if !group.rows.isEmpty { top += rows.height + spacing.vertical }
       guard let groupBox = group.box else {
         contents.fragments += rows.fragments.map {
-          moved($0, by: Point(x: contentOrigin.x, y: contentOrigin.y + top))
+          moved($0, by: origin)
         }
-        top += rows.height
         continue
       }
       let fragment = BoxFragment(
         kind: .block, node: groupBox.node,
         borderBox: Rectangle(
-          origin: Point(x: contentOrigin.x, y: contentOrigin.y + top),
-          size: Size(width: columns.reduce(0, +), height: rows.height)),
+          origin: origin, size: Size(width: columns.extent, height: rows.height)),
         children: rows.fragments)
       contents.fragments.append(.box(fragment))
-      top += rows.height
     }
     contents.height = top
     contents.hasInFlowChildren = !contents.fragments.isEmpty

@@ -1,0 +1,1 @@
+- Laid out `border-spacing` around table cells.

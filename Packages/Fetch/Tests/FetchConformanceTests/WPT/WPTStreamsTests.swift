@@ -5,8 +5,8 @@ import WPTPageFetching
 /// `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore, where the bindings'
 /// `ReadableStream` (byte streams and BYOB readers included), `WritableStream`, `TransformStream`,
 /// the queuing strategies, and `pipeTo()`
-/// are a body's streams. The files whose every subtest needs transfers or workers are not run
-/// yet (`WPTNotRunYetTests` counts them).
+/// are a body's streams. The files whose every subtest needs a worker, a worklet, or a
+/// WebAssembly module in a message are not run yet (`WPTNotRunYetTests` counts them).
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"),
   .timeLimit(WPTPageSlots.suiteTimeLimit))
@@ -55,11 +55,21 @@ struct WPTStreamsTests {
     "streams/readable-streams/garbage-collection.any.js",
     "streams/readable-streams/general.any.js",
     "streams/readable-streams/global.html",
+    "streams/readable-streams/owning-type-message-port.tentative.any.js",
+    "streams/readable-streams/owning-type-video-frame.tentative.any.js",
+    "streams/readable-streams/owning-type.tentative.any.js",
     "streams/readable-streams/patched-global.any.js",
     "streams/readable-streams/read-task-handling.window.js",
     "streams/readable-streams/reentrant-strategies.any.js",
     "streams/readable-streams/tee.any.js",
     "streams/readable-streams/templated.any.js",
+    "streams/transferable/readable-stream.html",
+    "streams/transferable/reason.html",
+    "streams/transferable/transfer-with-messageport.window.js",
+    "streams/transferable/transform-stream-members.any.js",
+    "streams/transferable/transform-stream.html",
+    "streams/transferable/window.html",
+    "streams/transferable/writable-stream.html",
     "streams/transform-streams/backpressure.any.js",
     "streams/transform-streams/cancel.any.js",
     "streams/transform-streams/errors.any.js",

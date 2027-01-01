@@ -1,0 +1,2 @@
+Second branch of owning ReadableStream tee should end up into errors with transfer only values
+Transferred MessageChannel works as expected

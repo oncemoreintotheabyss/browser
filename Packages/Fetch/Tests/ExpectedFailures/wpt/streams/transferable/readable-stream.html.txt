@@ -1,0 +1,2 @@
+cancel should abort a pending read()
+cancel should be propagated to the original

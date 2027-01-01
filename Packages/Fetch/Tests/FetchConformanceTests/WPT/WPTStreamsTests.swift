@@ -5,13 +5,14 @@ import WPTPageFetching
 /// `WPTFetchClassesTests` runs `fetch/api/`: in JavaScriptCore, where the bindings'
 /// `ReadableStream` (byte streams and BYOB readers included), `WritableStream`, `TransformStream`,
 /// the queuing strategies, and `pipeTo()`
-/// are a body's streams. The files whose every subtest needs transfers, frames, or workers are
-/// not run yet (`WPTNotRunYetTests` counts them).
+/// are a body's streams. The files whose every subtest needs transfers or workers are not run
+/// yet (`WPTNotRunYetTests` counts them).
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"),
   .timeLimit(WPTPageSlots.suiteTimeLimit))
 struct WPTStreamsTests {
   static let files = [
+    "streams/callback-incumbent.html",
     "streams/idlharness.any.js",
     "streams/piping/abort.any.js",
     "streams/piping/close-propagation-backward.any.js",
@@ -26,6 +27,8 @@ struct WPTStreamsTests {
     "streams/piping/then-interception.any.js",
     "streams/piping/throwing-options.any.js",
     "streams/piping/transform-streams.any.js",
+    "streams/queuing-strategies-size-function-navigation.window.js",
+    "streams/queuing-strategies-size-function-per-global.window.js",
     "streams/queuing-strategies.any.js",
     "streams/readable-byte-streams/bad-buffers-and-views.any.js",
     "streams/readable-byte-streams/construct-byob-request.any.js",
@@ -45,11 +48,13 @@ struct WPTStreamsTests {
     "streams/readable-streams/constructor.any.js",
     "streams/readable-streams/count-queuing-strategy-integration.any.js",
     "streams/readable-streams/crashtests/garbage-collection.any.js",
+    "streams/readable-streams/cross-realm-crash.window.js",
     "streams/readable-streams/default-reader.any.js",
     "streams/readable-streams/floating-point-total-queue-size.any.js",
     "streams/readable-streams/from.any.js",
     "streams/readable-streams/garbage-collection.any.js",
     "streams/readable-streams/general.any.js",
+    "streams/readable-streams/global.html",
     "streams/readable-streams/patched-global.any.js",
     "streams/readable-streams/read-task-handling.window.js",
     "streams/readable-streams/reentrant-strategies.any.js",
@@ -60,6 +65,7 @@ struct WPTStreamsTests {
     "streams/transform-streams/errors.any.js",
     "streams/transform-streams/flush.any.js",
     "streams/transform-streams/general.any.js",
+    "streams/transform-streams/invalid-realm.tentative.window.js",
     "streams/transform-streams/lipfuzz.any.js",
     "streams/transform-streams/patched-global.any.js",
     "streams/transform-streams/properties.any.js",

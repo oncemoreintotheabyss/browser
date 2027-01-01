@@ -217,6 +217,7 @@ extension WPTXMLHttpRequestTests {
     "xhr/security-consideration.sub.html",
     "xhr/send-accept-language.htm",
     "xhr/send-accept.htm",
+    "xhr/send-after-setting-document-domain.htm",
     "xhr/send-authentication-basic-cors-not-enabled.htm",
     "xhr/send-authentication-basic-cors.htm",
     "xhr/send-authentication-basic-repeat-no-args.htm",

@@ -21,6 +21,7 @@ struct WPTCORSPageTests {
     "cors/client-hint-request-headers.htm",
     "cors/cors-safelisted-request-header.any.js",
     "cors/credentials-flag.htm",
+    "cors/image-tainting-in-cross-origin-iframe.sub.html",
     "cors/late-upload-events.htm",
     "cors/origin.htm",
     "cors/preflight-failure.htm",

@@ -4,7 +4,6 @@ import WPTPageFetching
 /// web-platform-tests' `beacon/` files, run whole through `WPTTestharness` against wptserve as
 /// `WPTFetchClassesTests` runs `fetch/api/`, through the bindings' `navigator.sendBeacon()`, and
 /// reported as "wpt beacon" (#2123), the frame subtests through the bindings' iframe windows.
-/// `beacon-navigate.https.window.js` is not run: it navigates the page.
 @Suite(
   .enabled(if: WPTServer.isAvailable, "needs wptserve: run script/test"),
   .timeLimit(WPTPageSlots.suiteTimeLimit))
@@ -12,6 +11,7 @@ struct WPTBeaconTests {
   static let files = [
     "beacon/beacon-basic.https.window.js",
     "beacon/beacon-cors.https.window.js",
+    "beacon/beacon-navigate.https.window.js",
     "beacon/beacon-redirect.https.window.js",
     "beacon/beacon-url-encoding-euc-kr.https.html",
     "beacon/headers/header-content-type-and-body.html",

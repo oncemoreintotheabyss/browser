@@ -29,6 +29,7 @@ Exposed to the browser engine (the document glue, bindings) and to script engine
   `runUntilIdle()`, `renderFrame()`, and `advance(by:)`, which stops at every timer deadline and frame on the way.
 - `MainActorHost<Engine>`: drives a loop on the main actor for the app.
   `start()`, `stop()`, `wake()` (after queuing work from outside the loop's tasks), `requestRendering()`, `renderingOpportunity()` (for the app's display link), and `runReadyWork()`, one round of what it does between sleeps.
+  `leastSleep` makes its timers fire together and less often, for a page that is not showing.
 - `TaskSource`, `DocumentID`, `Microtask` (`.callback`, `.job`, `.steps`), `TaskSteps`, `CallbackArguments`, `DOMHighResTimeStamp`.
 - `EventLoopClock`, with `ManualClock` for tests and `ContinuousEventLoopClock` for the app.
 

@@ -220,7 +220,6 @@ struct WPTFetchClassesTests {
     "fetch/metadata/generated/element-video.sub.html",
     "fetch/metadata/generated/window-location.https.sub.html",
     "fetch/metadata/generated/window-location.sub.html",
-    "fetch/metadata/navigation.https.sub.html",
     "fetch/metadata/window-open.https.sub.html",
     "fetch/nosniff/image.html",
     "fetch/nosniff/script.html",

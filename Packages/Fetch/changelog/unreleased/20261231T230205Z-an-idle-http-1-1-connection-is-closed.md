@@ -1,0 +1,1 @@
+- An idle HTTP/1.1 connection is closed when its 30 seconds pass, rather than when the next request to its host comes (#3903).

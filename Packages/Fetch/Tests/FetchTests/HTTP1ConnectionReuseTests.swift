@@ -1,4 +1,3 @@
-import Synchronization
 import Testing
 import WebURL
 
@@ -159,9 +158,9 @@ import WebURL
   }
 
   @Test func idleConnectionsExpireAndAreLimited() throws {
-    let now = Mutex(Duration.zero)
+    let clock = ManualUptime()
     let pool = HTTP1ConnectionPool(
-      limits: .init(idlePerEndpoint: 1, idleTime: .seconds(30)), uptime: { now.withLock { $0 } })
+      limits: .init(idlePerEndpoint: 1, idleTime: .seconds(30)), uptime: clock.uptime)
     let endpoint = try HTTP1Endpoint(url: WebURL("http://scripted.test/")!)
     let first = ScriptedTransport(turns: [], pieceSize: 1)
     let second = ScriptedTransport(turns: [], pieceSize: 1)
@@ -169,7 +168,7 @@ import WebURL
     pool.put(second, for: endpoint)
     #expect(second.isClosedByClient)
     #expect(pool.idleCount(endpoint) == 1)
-    now.withLock { $0 = .seconds(31) }
+    clock.move(to: .seconds(31))
     #expect(pool.take(endpoint) == nil)
     #expect(first.isClosedByClient)
   }

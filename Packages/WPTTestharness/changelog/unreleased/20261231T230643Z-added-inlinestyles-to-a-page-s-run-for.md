@@ -1,0 +1,1 @@
+- Added `inlineStyles` to a page's run, for the caller's checks of its inline styles.

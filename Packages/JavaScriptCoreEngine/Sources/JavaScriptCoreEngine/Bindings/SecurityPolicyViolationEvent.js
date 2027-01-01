@@ -67,14 +67,17 @@
     else bindings.queueTask(fire);
   };
 
-  // Fires the events at once, for a caller already in a task of its own.
-  bindings.fireViolations = function (violations) {
+  // Fires the events at once, for a caller already in a task of its own: at the violations'
+  // element, given by its handle, unless it has none or it is no longer in the document.
+  bindings.fireViolations = function (violations, handle) {
     const document = globalThis.document;
     if (document === undefined || document === null) return;
-    fireViolations(document, violations);
+    const element = handle === undefined ? null : bindings.wrap(handle);
+    const isInDocument = element !== null && element.isConnected && element.ownerDocument === document;
+    fireViolations(document, violations, isInDocument ? element : document);
   };
 
-  function fireViolations(document, violations) {
+  function fireViolations(document, violations, target = document) {
     for (const violation of violations) {
       const event = new SecurityPolicyViolationEvent("securitypolicyviolation", {
         bubbles: true,
@@ -88,7 +91,7 @@
         disposition: violation.disposition,
         statusCode: 200,
       });
-      document.dispatchEvent(bindings.trusted(event));
+      target.dispatchEvent(bindings.trusted(event));
     }
   };
 

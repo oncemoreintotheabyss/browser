@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<title>Inline styles under the page's Content Security Policy</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<script>
+const loaded = async_test("a style element the policy allows fires load");
+const blocked = async_test("a style element the policy blocks, after the last script, fires error");
+</script>
+<style onload="loaded.done()">.allowed {}</style>
+<style onload="blocked.unreached_func()()" onerror="blocked.done()">.blocked {}</style>

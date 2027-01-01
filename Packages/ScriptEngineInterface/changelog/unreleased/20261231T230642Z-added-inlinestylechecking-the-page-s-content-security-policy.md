@@ -1,0 +1,1 @@
+- Added `InlineStyleChecking`, the page's Content Security Policy checks of its inline styles.

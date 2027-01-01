@@ -110,6 +110,10 @@ public final class DocumentHost {
   /// Policy. Without it, every handler's text is taken.
   public let eventHandlerAttributes: (any EventHandlerAttributeChecking)?
 
+  /// Checks the document's inline styles against its Content Security Policy. Without it,
+  /// every one applies, and `style` elements fire no events.
+  public let inlineStyles: (any InlineStyleChecking)?
+
   /// Fires the Content Security Policy violations the page reports at the document. The
   /// engine whose bindings reach the page through this host sets it; it is held weakly, as
   /// those bindings hold the host.
@@ -159,6 +163,7 @@ public final class DocumentHost {
     trustedTypes: (any TrustedTypesEnforcement)? = nil,
     policyDelivery: (any ContentSecurityPolicyDelivery)? = nil,
     eventHandlerAttributes: (any EventHandlerAttributeChecking)? = nil,
+    inlineStyles: (any InlineStyleChecking)? = nil,
     sanitizing: (any HTMLSanitizing)? = nil,
     webSockets: (any WebSocketConnecting)? = nil,
     windowGeometry: (any WindowGeometryReading)? = nil
@@ -186,6 +191,7 @@ public final class DocumentHost {
     self.trustedTypes = trustedTypes
     self.policyDelivery = policyDelivery
     self.eventHandlerAttributes = eventHandlerAttributes
+    self.inlineStyles = inlineStyles
     self.sanitizing = sanitizing
     self.webSockets = webSockets
     self.windowGeometry = windowGeometry

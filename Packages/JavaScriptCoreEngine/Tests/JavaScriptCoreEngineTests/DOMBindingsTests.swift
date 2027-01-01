@@ -27,6 +27,7 @@ final class DocumentPage {
     trustedTypes: (any TrustedTypesEnforcement)? = nil,
     policyDelivery: (any ContentSecurityPolicyDelivery)? = nil,
     eventHandlerAttributes: (any EventHandlerAttributeChecking)? = nil,
+    inlineStyles: (any InlineStyleChecking)? = nil,
     sanitizing: (any HTMLSanitizing)? = nil,
     webSockets: (any WebSocketConnecting)? = nil,
     windowGeometry: (any WindowGeometryReading)? = nil
@@ -42,7 +43,7 @@ final class DocumentPage {
       documentCookies: documentCookies, styleDeclarations: styleDeclarations, frames: frames,
       scripts: scripts, images: images, baseURLs: baseURLs, trustedTypes: trustedTypes,
       policyDelivery: policyDelivery, eventHandlerAttributes: eventHandlerAttributes,
-      sanitizing: sanitizing, webSockets: webSockets,
+      inlineStyles: inlineStyles, sanitizing: sanitizing, webSockets: webSockets,
       windowGeometry: windowGeometry)
     realm = JavaScriptCoreEngine().makeWindowRealm(
       console: { [unowned self] in self.messages.append($0.text) }, document: host)

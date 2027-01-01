@@ -92,6 +92,7 @@ public struct TestharnessPage: Sendable {
     trustedTypes: (any TrustedTypesEnforcement)? = nil,
     policyDelivery: (any ContentSecurityPolicyDelivery)? = nil,
     eventHandlerAttributes: (any EventHandlerAttributeChecking)? = nil,
+    inlineStyles: (any InlineStyleChecking)? = nil,
     sanitizing: (any HTMLSanitizing)? = nil,
     webSockets: (any WebSocketConnecting)? = nil,
     windowGeometry: (any WindowGeometryReading)? = nil,
@@ -109,8 +110,8 @@ public struct TestharnessPage: Sendable {
       styleDeclarations: styleDeclarations, frames: frames,
       scripts: PageScriptElements(page: self, timers: timers, policy: policy), baseURLs: baseURLs,
       trustedTypes: trustedTypes, policyDelivery: policyDelivery,
-      eventHandlerAttributes: eventHandlerAttributes, sanitizing: sanitizing,
-      webSockets: webSockets, windowGeometry: windowGeometry)
+      eventHandlerAttributes: eventHandlerAttributes, inlineStyles: inlineStyles,
+      sanitizing: sanitizing, webSockets: webSockets, windowGeometry: windowGeometry)
     let run = PageRun(url: url, engine: engine, host: host)
     // Weak: the run keeps the host, which keeps the timers, and a cycle would keep the realm
     // and its JavaScript heap after the run (#2878).
@@ -135,7 +136,7 @@ public struct TestharnessPage: Sendable {
   /// `trustedTypes`, when given, answers its Content Security Policy checks for Trusted Types,
   /// and `policyDelivery` whether its documents' policies came in a header, for nonce hiding.
   /// `eventHandlerAttributes`, when given, checks its event handler content attributes against
-  /// their Content Security Policy.
+  /// their Content Security Policy, and `inlineStyles` its inline styles.
   /// `sanitizing`, when given, configures its `Sanitizer` objects. `webSockets`, when given,
   /// connects its `WebSocket` objects. `windowGeometry`, when given, is its window's viewport,
   /// frame, and screen. `scriptPolicy`, when given, checks its documents' scripts against
@@ -160,6 +161,7 @@ public struct TestharnessPage: Sendable {
     trustedTypes: (any TrustedTypesEnforcement)? = nil,
     policyDelivery: (any ContentSecurityPolicyDelivery)? = nil,
     eventHandlerAttributes: (any EventHandlerAttributeChecking)? = nil,
+    inlineStyles: (any InlineStyleChecking)? = nil,
     sanitizing: (any HTMLSanitizing)? = nil,
     webSockets: (any WebSocketConnecting)? = nil,
     windowGeometry: (any WindowGeometryReading)? = nil,
@@ -192,8 +194,8 @@ public struct TestharnessPage: Sendable {
       cookieStore: cookies, documentCookies: documentCookies,
       styleDeclarations: styleDeclarations, frames: frames, scripts: scriptElements, images: images,
       baseURLs: baseURLs, trustedTypes: trustedTypes, policyDelivery: policyDelivery,
-      eventHandlerAttributes: eventHandlerAttributes, sanitizing: sanitizing,
-      webSockets: webSockets, windowGeometry: windowGeometry)
+      eventHandlerAttributes: eventHandlerAttributes, inlineStyles: inlineStyles,
+      sanitizing: sanitizing, webSockets: webSockets, windowGeometry: windowGeometry)
     policedFetches?.host = host
     let run = PageRun(url: url, engine: engine, host: host, testDriver: driver)
     if let wallClock { run.follow(wallClock) }

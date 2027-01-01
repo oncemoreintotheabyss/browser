@@ -44,8 +44,8 @@ extension DOMBindings {
     }
   }
 
-  /// Lets the frames, images, media, and links that watch an attribute in no namespace know
-  /// that `name` changed on `element`, as `setAttribute()` and `removeAttribute()` do.
+  /// Lets the frames, images, media, links, and inline styles that watch an attribute in no
+  /// namespace know that `name` changed on `element`, as `setAttribute()` and `removeAttribute()` do.
   func attributeChanged(_ name: String, of element: NodeID, isRemoval: Bool = false) {
     frameAttributeChanged(name, of: element, isRemoval: isRemoval)
     imageAttributeChanged(name, of: element)
@@ -53,6 +53,7 @@ extension DOMBindings {
     linkAttributeChanged(name, of: element)
     nonceAttributeChanged(name, of: element)
     eventHandlerAttributeChanged(name, of: element)
+    styleAttributeChanged(name, of: element)
   }
 
   /// Sets or clears the event handler of an HTML element whose `on<type>` attribute changed,

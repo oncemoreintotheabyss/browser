@@ -75,6 +75,7 @@ extension DOMBindings {
     define("setData") { [unowned self] arguments in
       guard let node = arguments.node(0) else { return .nothing }
       self.host.tree.dom.setData(arguments.string(1), of: node)
+      self.updateInlineStyles()
       return .nothing
     }
   }

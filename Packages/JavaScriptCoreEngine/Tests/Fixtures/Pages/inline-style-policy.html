@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Inline styles under a policy</title>
+<style id="allowed-sheet">.allowed {}</style>
+<style id="blocked-sheet">.blocked {}</style>
+<style id="nonced-sheet" nonce="good">.blocked-but-nonced {}</style>
+<style id="other-type" type="text/plain">.blocked {}</style>
+</head>
+<body>
+<p id="parsed" style="color: blocked"></p>
+<p id="fine" style="color: lime"></p>
+</body>
+</html>

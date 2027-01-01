@@ -60,6 +60,9 @@ Exposed, all plain data or `@MainActor` protocols:
   Without one, no policy came in a header, and no nonce is hidden.
 - `EventHandlerAttributeChecking`, which a `DocumentHost` optionally carries as `eventHandlerAttributes` (#3687): Content Security Policy's "should element's inline behavior be blocked" for an event handler content attribute, type "script attribute", which the engine asks in the attribute's change steps with the element, the attribute's name, and its value, giving an `InlineBehaviorCheck` (blocked, and the violations the engine fires in a task).
   A blocked attribute leaves the handler as it was; without one, every handler's text is taken.
+- `InlineStyleChecking`, which a `DocumentHost` optionally carries as `inlineStyles` (#3968): the same check for a `style` element's text and a `style` attribute, which the engine asks as each is set, saying which ones the parser set, since a later `<meta>` policy does not apply to those.
+  The page keeps what it blocked for its cascade, and the engine tells it when a script's `element.style` makes an attribute apply again.
+  Without one, every inline style applies, and `style` elements fire no `load` or `error`.
 - `SecurityPolicyViolationReporting`, which the engine gives a `DocumentHost` as its weak `violationReporting` (#3676): the page reports the `SecurityPolicyViolation`s it finds outside the engine (preparing the document's `script` elements, #3660), and the engine fires a `securitypolicyviolation` event at the document for each, in a task.
   Until the engine sets it, the page has nowhere to report them.
 - `ScriptElementEvents`, which the engine gives a `DocumentHost` as its weak `scriptElementEvents` (#3707): the page fires `error` at a `script` element the parser inserted and the page runs, when its result is null (a failed fetch, or one the page's Content Security Policy blocked), and the engine fires it in a task.

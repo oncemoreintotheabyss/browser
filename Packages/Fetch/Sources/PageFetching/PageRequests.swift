@@ -45,17 +45,18 @@ struct PageRequests: Sendable {
   }
 
   /// The request's client: the page, for a request from the page's own document or one that
-  /// names no document; for one from an iframe's document, that document, with its URL,
-  /// origin, and referrer policy, and the page's other policies.
+  /// names no document; for one from an iframe's or a popup's document, that document, with its URL,
+  /// origin, referrer policy, and ancestors, and the page's other policies.
   private func requestClient(for document: ResourceClient?, origin: RequestOrigin)
     -> RequestClient
   {
     guard let document, let url = WebURL(document.url).map(translation.outgoing),
-      url != client.creationURL
+      url != client.creationURL || !document.ancestorOrigins.isEmpty
     else { return client }
     var frame = client
     frame.creationURL = url
     if case .origin(let documentOrigin) = origin { frame.origin = documentOrigin }
+    frame.setAncestorOrigins(document.ancestorOrigins.map(self.origin))
     frame.srcdocAncestorURL = document.srcdocAncestorURL.flatMap { WebURL($0) }
       .map(translation.outgoing)
     frame.referrerPolicy = ReferrerPolicy(rawValue: document.referrerPolicy) ?? .none

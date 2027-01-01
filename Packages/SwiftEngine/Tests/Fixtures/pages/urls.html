@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>URLs fixture</title>
+<script>
+const root = document.documentElement;
+const url = new URL("../other?q=1#end", document.URL);
+url.port = "8443";
+root.setAttribute("data-url", url.href);
+const headers = new Headers({ "X-One": "1" });
+headers.append("x-one", "2");
+root.setAttribute("data-headers", headers.get("X-One"));
+root.setAttribute("data-request", new Request("first.html").url);
+root.setAttribute("data-host", location.host);
+const query = new URLSearchParams("name=a+b");
+root.setAttribute("data-query", query.get("name"));
+root.setAttribute("data-text", new TextDecoder("windows-1252").decode(new Uint8Array([0xE9])));
+const form = new FormData();
+form.append("name", "value");
+root.setAttribute("data-form", form.get("name"));
+root.setAttribute("data-response", new Response("body", { status: 201 }).status);
+root.setAttribute("data-bytes", new TextEncoder().encode("é").join());
+root.setAttribute("data-base64", btoa("page") + atob("cGFnZQ=="));
+</script>
+</head>
+<body></body>
+</html>

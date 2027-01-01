@@ -1,0 +1,1 @@
+- Gave a page's scripts URL, URLSearchParams, Headers, Request, Response, FormData, TextDecoder, TextEncoder, atob(), and btoa().

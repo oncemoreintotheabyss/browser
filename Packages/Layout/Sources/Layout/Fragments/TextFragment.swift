@@ -41,6 +41,11 @@ public struct TextFragment: Sendable, Hashable, Codable {
   /// right-to-left text they go down: the start is at the right.
   public var caretPositions: [Double]
 
+  /// How much wider `text-align: justify` made each space in `text`, which
+  /// `caretPositions` counts already, or nil on a line that is not
+  /// justified.
+  public var spaceJustification: Double?
+
   /// Creates a text fragment. With no source offsets or caret positions
   /// given, `text` stands for the text node's text from its start, and its
   /// code units are equally wide, left to right.
@@ -51,7 +56,8 @@ public struct TextFragment: Sendable, Hashable, Codable {
     text: String,
     bidiLevel: UInt8 = 0,
     sourceOffsets: [Int]? = nil,
-    caretPositions: [Double]? = nil
+    caretPositions: [Double]? = nil,
+    spaceJustification: Double? = nil
   ) {
     let length = text.utf16.count
     self.node = node
@@ -59,6 +65,7 @@ public struct TextFragment: Sendable, Hashable, Codable {
     self.baseline = baseline
     self.text = text
     self.bidiLevel = bidiLevel
+    self.spaceJustification = spaceJustification
     self.sourceOffsets = sourceOffsets ?? Array(0...length)
     self.caretPositions =
       caretPositions

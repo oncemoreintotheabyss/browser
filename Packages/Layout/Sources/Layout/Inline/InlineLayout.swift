@@ -257,6 +257,9 @@ struct InlineLayout {
 
     private func build(_ placed: PlacedLine, line: TextLine, state: LinesState) -> LineFragment {
       let band = state.floats.band
+      let justified = justified(line, state: state)
+      let placed =
+        justified.map { placement.place($0.line, absolutes: absolutes(on: line)) } ?? placed
       // Spaces before a forced break hang only if they would overflow
       // (CSS Text 3, section 4.1.2: "conditionally hang").
       let indent = indent(state)
@@ -266,13 +269,27 @@ struct InlineLayout {
         measurer: measurer,
         container: container,
         available: band.width,
-        indent: indent
+        indent: indent,
+        spaceJustification: justified?.perSpace
       ).line(
         placed.items,
         width: placed.width,
         hangingWidth: spacesFit ? 0 : placed.hangingWidth,
         origin: lineOrigin(state)
       )
+    }
+
+    /// The line with its spaces widened to fill the line box, under
+    /// `text-align: justify`: not the last line nor one before a forced break,
+    /// which `text-align-last: auto` leaves at the start.
+    private func justified(_ line: TextLine, state: LinesState)
+      -> (line: TextLine, perSpace: Double)?
+    {
+      guard container.textAlign == .justify, !line.endsWithForcedBreak,
+        line.range.upperBound < content.length
+      else { return nil }
+      return Justification(text: placement.leaves.text)
+        .justified(line, to: state.floats.band.width - indent(state))
     }
 
     private func finish(_ line: TextLine, state: inout LinesState) {

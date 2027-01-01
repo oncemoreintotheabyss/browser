@@ -18,6 +18,9 @@ struct LineBoxBuilder {
   /// `text-indent`.
   var indent = 0.0
 
+  /// How much wider justification made each space, or nil when it did not.
+  var spaceJustification: Double?
+
   /// The line fragment for `items`, which take `width`, of which
   /// `hangingWidth` hangs at the end. `origin` is the top-left corner of the
   /// line box in the block container's border box.
@@ -56,7 +59,8 @@ struct LineBoxBuilder {
       measurer: measurer,
       lineTop: extent.top,
       lineBottom: extent.bottom,
-      offset: alignmentOffset(contentWidth: width - hangingWidth)
+      offset: alignmentOffset(contentWidth: width - hangingWidth),
+      spaceJustification: spaceJustification
     )
     return LineFragment(
       rectangle: Rectangle(
@@ -90,8 +94,8 @@ struct LineBoxBuilder {
   /// `start` and `end` are the line's start and end edges for the block
   /// container's `direction`. "If (after justification, if any) the inline
   /// contents of a line box are too long to fit within it, then the
-  /// contents are start-aligned". `justify` is laid out as `start`:
-  /// justification is not done yet.
+  /// contents are start-aligned". A justified line has no free space left,
+  /// and the others under `justify` are at the start.
   private func alignmentOffset(contentWidth: Double) -> Double {
     let free = available - indent - contentWidth
     let isRightToLeft = container.direction == .rightToLeft

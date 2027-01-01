@@ -16,6 +16,9 @@ struct FragmentPlacement {
   /// How far `text-align` moves everything right.
   let offset: Double
 
+  /// How much wider justification made each space, or nil when it did not.
+  var spaceJustification: Double?
+
   /// The fragment for `item`, whose parent's baseline is `parentBaseline`
   /// below the line's baseline and whose parent fragment's top-left corner
   /// is at `parentOrigin` in the line box.
@@ -44,7 +47,8 @@ struct FragmentPlacement {
           text: text.text,
           bidiLevel: text.level,
           sourceOffsets: content.sourceOffsets(of: text.range),
-          caretPositions: text.caretPositions
+          caretPositions: text.caretPositions,
+          spaceJustification: spaceJustification
         )
       )
     case .inline(let piece):

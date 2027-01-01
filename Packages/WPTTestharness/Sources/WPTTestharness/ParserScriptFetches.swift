@@ -32,7 +32,7 @@ struct ParserScriptFetches {
   ) {
     let document = tree.dom.nodeDocument(of: element)
     let url = host.urls?.parse(source, base: Self.baseURL(of: document, in: tree, host: host))?.href
-    if let url, url.hasPrefix(harnessPrefix) { return }
+    if let url, staysFromCheckout(url, isRead: runner.externalScripts[source] != nil) { return }
     host.document = document
     let script = url.flatMap { url in
       host.lending(&tree) {
@@ -44,6 +44,15 @@ struct ParserScriptFetches {
     }
     runner.externalScripts[source] = script
     if script == nil { host.scriptElementEvents?.fireError(at: element) }
+  }
+
+  /// Whether the script at `url` stays the one read from the checkout, if there is one: the
+  /// harness's own, and one `isRead` that has the server's hosts and ports written into it.
+  /// The page's URL has the server's usual ports (`ServerSubstitutions`), so a script that
+  /// names the ports the run's server really has would not agree with it.
+  private func staysFromCheckout(_ url: String, isRead: Bool) -> Bool {
+    url.hasPrefix(harnessPrefix)
+      || (isRead && ServerSubstitutions.apply(to: ServerRequest(url: url)))
   }
 
   private static func baseURL(

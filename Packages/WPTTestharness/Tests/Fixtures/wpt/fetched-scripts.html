@@ -12,13 +12,18 @@ document.addEventListener("error", (event) => {
 <script src="http://www1.web-platform.test:8000/support/fetched-script.js" crossorigin></script>
 <script defer src="data:text/javascript,window.ran.push('deferred data')"></script>
 <script src="data:text/javascript,window.ran.push('data')"></script>
-<script id="missing" src="support/missing.js"></script>
+<script src="support/hosts.sub.js"></script>
+<script id="missing"src="support/missing.js"></script>
 <script id="empty" src=""></script>
 <script>window.ran.push("inline");</script>
 <script>
 test(() => {
   assert_array_equals(window.ran, ["www1", "data", "inline"]);
 }, "a script is fetched from wherever its URL names, before the scripts after it run");
+
+test(() => {
+  assert_equals(HOSTS.split(" ")[0], "web-platform.test");
+}, "a script the server writes its hosts into is the checkout's");
 
 promise_test(async () => {
   await new Promise((resolve) => addEventListener("load", resolve));

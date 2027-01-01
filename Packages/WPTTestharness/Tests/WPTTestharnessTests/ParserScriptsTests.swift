@@ -41,7 +41,7 @@ private struct NoComputedStyle: ComputedStyleReading {
       urls: FoundationURLs(), encodings: PageEncodings(), fetcher: fetcher)
 
     #expect(
-      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 4),
+      results.caseResults.map(\.outcome) == Array(repeating: .pass, count: 5),
       "\(results.caseResults)")
     let script = try #require(
       fetcher.requests.first { $0.url.hasSuffix("/support/fetched-script.js") })
@@ -50,5 +50,6 @@ private struct NoComputedStyle: ComputedStyleReading {
     #expect(script.origin == .tuple(TestharnessPage.origin))
     #expect(script.client?.url == page.url)
     #expect(!fetcher.requests.contains { $0.url.contains("/resources/") })
+    #expect(!fetcher.requests.contains { $0.url.hasSuffix("/support/hosts.sub.js") })
   }
 }

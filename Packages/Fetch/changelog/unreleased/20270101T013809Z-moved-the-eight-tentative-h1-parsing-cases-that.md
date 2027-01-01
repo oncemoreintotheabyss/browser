@@ -1,0 +1,1 @@
+- Moved the eight tentative `h1-parsing` cases that contradict RFC 9112 to upstream errata, each checked as corrected (#2598).

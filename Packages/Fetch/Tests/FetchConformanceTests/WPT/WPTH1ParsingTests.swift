@@ -23,8 +23,12 @@ import Testing
   ]
 
   /// The fetch half of `h1-parsing.tentative.html`: one of six characters inserted at each of
-  /// seventeen positions of a response.
+  /// seventeen positions of a response. An erratum's `corrected` is what the test's own table
+  /// says of a response that should fetch: "Valid".
   @Test func characterAtEachPosition() throws {
+    let ratchet = Ratchet(upstreamPath: "wpt/fetch/h1-parsing/h1-parsing.tentative.html")
+    var errata = try ratchet.errata()
+    let errataCount = errata.count
     var outcomes: [(name: String, passed: Bool)] = []
     for character in Self.characters {
       for position in Self.positions {
@@ -36,10 +40,17 @@ import Testing
           isValid
           ? "\(character) at <\(position)> should fetch without an error"
           : "\(character) at <\(position)> should result in Network Error (fetch)"
-        outcomes.append((name, isValid ? Self.isOK(feed) : feed.failure != nil))
+        var passed = isValid ? Self.isOK(feed) : feed.failure != nil
+        if let erratum = errata.removeValue(forKey: name) {
+          #expect(!passed, "\(name) passes: delete its erratum")
+          #expect(try erratum.corrected(as: String.self) == "Valid")
+          passed = Self.isOK(feed)
+        }
+        outcomes.append((name, passed))
       }
     }
-    try Ratchet(upstreamPath: "wpt/fetch/h1-parsing/h1-parsing.tentative.html").check(outcomes)
+    #expect(errata.isEmpty, "Errata that name no case: \(errata.keys.sorted())")
+    try ratchet.check(cases: Ratchet.numbered(outcomes), errata: errataCount)
   }
 
   /// `lone-cr.window.js`: a CR not followed by LF before the body is a network error.

@@ -32,4 +32,20 @@ import Typesetting
   @Test func findsNothingInEmptyText() {
     #expect(WordBoundaries.word(at: 0, in: "") == 0..<0)
   }
+
+  @Test(arguments: [
+    ("Hello, (big) world.", ["Hello", "big", "world"]),
+    ("don't in·hèrn foo_bar", ["don't", "in·hèrn", "foo_bar"]),
+    ("well-known 1st", ["well", "known", "1st"]),
+    ("(u.s.a.) ⓐbc 𐐨b", ["u.s.a", "ⓐbc", "𐐨b"]),
+    ("", []),
+    (" …", []),
+  ])
+  func listsTheWords(text: String, expected: [String]) {
+    let codeUnits = Array(text.utf16)
+
+    let words = WordBoundaries.words(in: text)
+
+    #expect(words.map { String(decoding: codeUnits[$0], as: UTF16.self) } == expected)
+  }
 }

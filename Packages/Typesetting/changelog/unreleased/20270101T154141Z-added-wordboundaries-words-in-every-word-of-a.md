@@ -1,0 +1,1 @@
+- Added `WordBoundaries.words(in:)`, every word of a text, for capitalizing each.

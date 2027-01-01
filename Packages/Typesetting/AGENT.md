@@ -21,6 +21,7 @@ Exposed to other packages, all `Sendable` plain data unless noted:
 - Shaping: `TextShaper` (`shape(_:font:direction:) -> [ShapedRun]`, `shape(_:font:direction:features:)`, `metrics(of:)`), `FontFeature`, `ShapedRun`, `ShapedGlyph`, `TextDirection`.
   `ShapedRun.glyphRun(origin:color:)` gives the display list's `GlyphRun`.
 - Words, for selecting one: `WordBoundaries.word(at:in:)`, the UTF-16 range of the word at an offset (or the white space, or the one character, when there is no word there).
+- Every word of a text, for capitalizing each: `WordBoundaries.words(in:)`, by Unicode's default rules, which divide less than the words for selecting do.
 - Measuring, what Layout depends on: the protocol `TextMeasuring` with `lines(of: Paragraph, availableWidth:) -> [TextLine]` and `metrics(of: FontRequest) -> FontMetrics?`.
   `TextMeasurer` conforms with the system's fonts, and remembers each paragraph it has measured, shared by its copies, so make one per page or document rather than per call; `FixedWidthTextMeasurer` is the fake for tests.
   Every conformer also has `minContentWidth(of:)` and `maxContentWidth(of:)`.

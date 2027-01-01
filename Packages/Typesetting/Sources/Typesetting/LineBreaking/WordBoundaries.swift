@@ -1,11 +1,27 @@
 import CoreFoundation
 
-/// Where words are in text, for selecting a word: CoreFoundation's word
+/// Where words are in text, for selecting a word or capitalizing each: CoreFoundation's word
 /// tokenizer (`kCFStringTokenizerUnitWord`, public in
 /// `CFStringTokenizer.h`), which follows UAX #29's word boundaries and
 /// finds words in Thai, Lao, Khmer, Myanmar, Chinese, and Japanese with the
 /// system's dictionaries, as `DictionaryWordBreaks` does for line breaking.
 public enum WordBoundaries {
+  /// The UTF-16 ranges of the words in `text`, in order, without the white space and punctuation
+  /// between them.
+  ///
+  /// These are words by Unicode's default rules (UAX #29), where `in·hèrn` and `foo_bar` are one
+  /// word each. Selecting one takes CoreFoundation's smaller words, which divide them.
+  public static func words(in text: String) -> [Range<Int>] {
+    let codeUnits = Array(text.utf16)
+    let tokenizer = tokenizer(for: text, unit: kCFStringTokenizerUnitWordBoundary)
+    var words: [Range<Int>] = []
+    while !CFStringTokenizerAdvanceToNextToken(tokenizer).isEmpty {
+      let token = currentToken(of: tokenizer)
+      if holdsALetterOrNumber(codeUnits[token]) { words.append(token) }
+    }
+    return words
+  }
+
   /// The UTF-16 range of the word that holds the code unit at `offset` in
   /// `text`, or the one just before `offset` when the code unit at it is in
   /// no word (`offset` is the end of a word). Outside words: the run of
@@ -15,18 +31,31 @@ public enum WordBoundaries {
     let codeUnits = Array(text.utf16)
     guard !codeUnits.isEmpty else { return 0..<0 }
     let clamped = min(max(offset, 0), codeUnits.count)
-    let string = text as CFString
-    let tokenizer = CFStringTokenizerCreate(
-      nil, string, CFRange(location: 0, length: codeUnits.count),
-      CFOptionFlags(kCFStringTokenizerUnitWord), nil)
+    let tokenizer = tokenizer(for: text, unit: kCFStringTokenizerUnitWord)
     for candidate in [clamped, clamped - 1] where codeUnits.indices.contains(candidate) {
       if !CFStringTokenizerGoToTokenAtIndex(tokenizer, candidate).isEmpty {
-        let token = CFStringTokenizerGetCurrentTokenRange(tokenizer)
-        return token.location..<(token.location + token.length)
+        return currentToken(of: tokenizer)
       }
     }
     let index = min(clamped, codeUnits.count - 1)
     return whiteSpace(around: index, in: codeUnits) ?? character(at: index, in: text)
+  }
+
+  private static func tokenizer(for text: String, unit: CFOptionFlags) -> CFStringTokenizer {
+    CFStringTokenizerCreate(
+      nil, text as CFString, CFRange(location: 0, length: text.utf16.count),
+      unit, nil)
+  }
+
+  private static func holdsALetterOrNumber(_ codeUnits: ArraySlice<UInt16>) -> Bool {
+    String(decoding: codeUnits, as: UTF16.self).unicodeScalars.contains {
+      $0.properties.isAlphabetic || $0.properties.numericType != nil
+    }
+  }
+
+  private static func currentToken(of tokenizer: CFStringTokenizer) -> Range<Int> {
+    let token = CFStringTokenizerGetCurrentTokenRange(tokenizer)
+    return token.location..<(token.location + token.length)
   }
 
   /// The run of white space that holds `index`, or nil when the code unit

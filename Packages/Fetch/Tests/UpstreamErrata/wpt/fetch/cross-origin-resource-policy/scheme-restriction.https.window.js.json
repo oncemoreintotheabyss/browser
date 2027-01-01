@@ -1,0 +1,8 @@
+[
+  {
+    "id": "Cross-Origin-Resource-Policy does not block Mixed Content <img>",
+    "upstreamExpects": "An `img` on an `https` page loads from an `http` URL",
+    "correct": "The image's request is upgraded to `https`, which wptserve does not speak on its `http` port, so the image fires `error`",
+    "evidence": "Mixed Content 4.1, \"Upgrade a mixed content request to a potentially trustworthy URL, if appropriate\", sets an image request's scheme to `https` and keeps its port; the test predates it. Every shipping engine fires `error`: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, Firefox 162, and Safari 27.3 all fail."
+  }
+]

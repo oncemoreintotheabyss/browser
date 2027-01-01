@@ -1,0 +1,1 @@
+- Run the web-platform-tests pages that need popups, stylesheets, canvas, and frames that navigate.

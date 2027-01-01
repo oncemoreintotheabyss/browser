@@ -1,0 +1,1 @@
+- Added run(fetchesDocument:), which fetches a page's own document through the run's fetcher.

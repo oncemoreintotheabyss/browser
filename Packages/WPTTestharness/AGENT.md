@@ -72,6 +72,8 @@ It drives only the page's own window: a command for another context rejects.
 - `run(engine:selectors:computedStyle:headerRules:urls:urlPatterns:forms:mimeTypes:encodings:base64:cookieStore:documentCookies:styleDeclarations:images:baseURLs:referrerPolicy:fetcher:) async`: the same, with the page's `fetch()` going to the caller's `ResourceFetching` (Fetch's tests back it with Fetch against wptserve).
   `images`, when given, is the page's `ImageDecoding`, which decodes what its `img` elements fetch (#2465).
   `referrerPolicy` is the policy the page's response's `Referrer-Policy` header gives it, which its srcdoc documents inherit; the empty string by default.
+  `fetchesDocument:` has the page's own document come from the fetcher too, requested as a navigation with no client (#4048), for a page that tests its own response; it counts towards the documents a run loads.
+  It is not the default: a `.sub.` page from wptserve names the ports that server really has, which the page's URL does not.
   A streamed fetch's answer and each answer to a read of its body wait to run as tasks of the page's run too; once the page cancels the fetch or its body, the run no longer waits on them, so an aborted body that never ends does not hold the page.
   With `policies:`, each document's `requestPolicy`, a `RequestPolicyChecking` (#3883), checks each request its window makes (`fetch()`, `XMLHttpRequest`, images, media, style sheets) before it reaches the fetcher (`PolicedFetches`), and a blocked one is a network error.
   So is the navigation of an iframe of the document, which then loads an empty document; the requests an initial about:blank document makes are not checked.

@@ -127,7 +127,9 @@ public struct TestharnessPage: Sendable {
   /// `baseURLs`, when given, answers the document base URL its URLs resolve against.
   /// `sanitizing`, when given, configures its `Sanitizer` objects. `windowGeometry`, when
   /// given, is its window's viewport, frame, and screen. `policies`, when given, are its
-  /// Content Security Policies, which each of its frames' documents gets its own from.
+  /// Content Security Policies, which each of its frames' documents gets its own from. With
+  /// `fetchesDocument`, the page's own document comes from `fetcher` too, as it was served,
+  /// not from the checkout.
   @MainActor
   public func run(
     engine: any PageScriptEngine,
@@ -150,16 +152,17 @@ public struct TestharnessPage: Sendable {
     policies: (any DocumentPolicies)? = nil,
     testDriver: (any TestDriving)? = nil,
     referrerPolicy: String = "",
+    fetchesDocument: Bool = false,
     fetcher: any ResourceFetching
   ) async throws -> TestharnessResults {
-    let html = try html()
     let driver = testDriver.map { PageTestDriver(driver: $0, url: url) }
-    let scripts = try PageScriptFiles(page: self).sources(
-      for: html, drivesTestDriver: driver != nil)
     let timers = VirtualTimers()
     let fetches = PageFetches(fetcher: fetcher, wallClock: wallClock)
     let cookies = cookieStore.map { PageCookies(cookies: $0, wallClock: wallClock) }
     let frames = PageFrames(page: self, timers: timers, fetches: fetches)
+    let html = fetchesDocument ? frames.fetchPage() : try html()
+    let scripts = try PageScriptFiles(page: self).sources(
+      for: html, drivesTestDriver: driver != nil)
     let host = DocumentHost(
       selectors: selectors, computedStyle: computedStyle, timers: timers,
       headerRules: headerRules, urls: urls, urlPatterns: urlPatterns, forms: forms,

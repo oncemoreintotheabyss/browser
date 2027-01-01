@@ -60,6 +60,17 @@ final class PageFrames {
   static let maximumLoads = 200
   private var loads = 0
 
+  /// The markup of the page's own document, fetched as a navigation, which counts as one of
+  /// the run's loads; empty for a network error, or when the run has no fetcher. The request
+  /// has no client: no document sent it.
+  func fetchPage() -> String {
+    loads += 1
+    let request = ResourceRequest(
+      url: page.url, mode: "navigate", credentials: "include", destination: "document")
+    guard let response = fetches?.fetchSynchronously(request) else { return "" }
+    return String(decoding: response.body, as: UTF8.self)
+  }
+
   /// A document's policies, given its response's headers.
   typealias PoliciesOfResponse = @MainActor ([HeaderEntry]) -> (any DocumentPolicies)?
 

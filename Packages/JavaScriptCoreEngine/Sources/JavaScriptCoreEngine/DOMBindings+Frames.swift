@@ -134,8 +134,14 @@ extension DOMBindings {
         fireFrameLoad(at: element)
       },
       sandboxesOrigin: sandboxesOrigin(element), client: host.resourceClient,
-      referrerPolicy: referrerPolicy)
+      referrerPolicy: referrerPolicy, blobURLEntry: blobURLEntry(of: source))
     frames.loadFrame(source, navigation: navigation)
+  }
+
+  /// The blob a navigation's `blob:` URL names; nil for any other source.
+  private func blobURLEntry(of source: FrameSource) -> ResourceBlob? {
+    guard case .url(let url) = source else { return nil }
+    return blobURLEntry(of: url)
   }
 
   /// Whether the iframe's `sandbox` attribute sets the sandboxed origin browsing context

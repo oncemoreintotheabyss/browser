@@ -45,6 +45,15 @@ import Testing
     #expect(link.referrerPolicy == "no-referrer")
   }
 
+  @Test func aNavigationCarriesTheBlobItsURLNamed() {
+    let blob = ResourceBlob(bytes: Array("<p>Hi".utf8), type: "text/html")
+    let plain = FrameNavigation(makeWindow: { nil }, finish: {})
+    let toBlob = FrameNavigation(makeWindow: { nil }, finish: {}, blobURLEntry: blob)
+
+    #expect(plain.blobURLEntry == nil)
+    #expect(toBlob.blobURLEntry == blob)
+  }
+
   @Test func aSourceIsAURLOrSrcdocMarkup() {
     #expect(FrameSource.url("https://example.org/") != FrameSource.srcdoc("https://example.org/"))
   }

@@ -24,6 +24,12 @@ public final class ScriptElementPreparation {
   /// https://w3c.github.io/trusted-types/dist/spec/#prepare-the-script-text
   public let sourceText: String?
 
+  /// The blob a `blob:` ``sourceURL`` named when the engine parsed it, which the page puts on
+  /// the request it makes, or nil: a URL whose blob was never made or was revoked names none.
+  ///
+  /// https://url.spec.whatwg.org/#concept-url-blob-entry
+  public let blobURLEntry: ResourceBlob?
+
   private let runner: @MainActor (ScriptSource) -> Void
   private let finisher: @MainActor (Bool) -> Void
 
@@ -31,12 +37,14 @@ public final class ScriptElementPreparation {
     element: NodeID,
     sourceURL: String?,
     sourceText: String? = nil,
+    blobURLEntry: ResourceBlob? = nil,
     run: @escaping @MainActor (ScriptSource) -> Void,
     finish: @escaping @MainActor (Bool) -> Void
   ) {
     self.element = element
     self.sourceURL = sourceURL
     self.sourceText = sourceText
+    self.blobURLEntry = blobURLEntry
     runner = run
     finisher = finish
   }

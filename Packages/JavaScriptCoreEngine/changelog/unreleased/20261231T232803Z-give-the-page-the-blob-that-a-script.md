@@ -1,0 +1,1 @@
+- Give the page the blob that a script element's, an iframe's, or an opened window's `blob:` URL names.

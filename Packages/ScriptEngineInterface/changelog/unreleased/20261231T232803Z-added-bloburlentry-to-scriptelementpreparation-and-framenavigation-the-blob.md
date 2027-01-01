@@ -1,0 +1,1 @@
+- Added `blobURLEntry` to `ScriptElementPreparation` and `FrameNavigation`: the blob a `blob:` URL named when the engine parsed it.

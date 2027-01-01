@@ -36,13 +36,21 @@ public final class FrameNavigation {
   /// https://html.spec.whatwg.org/multipage/links.html#following-hyperlinks-2
   public let referrerPolicy: String
 
+  /// The blob the navigation's `blob:` URL named when the engine parsed it, which the page
+  /// puts on the request it makes, or nil: a URL whose blob was never made or was revoked
+  /// names none.
+  ///
+  /// https://url.spec.whatwg.org/#concept-url-blob-entry
+  public let blobURLEntry: ResourceBlob?
+
   public init(
     makeWindow: @escaping @MainActor () -> FrameWindow?,
     finish: @escaping @MainActor () -> Void,
     sandboxesOrigin: Bool = false,
     client: ResourceClient? = nil,
     destination: String = "iframe",
-    referrerPolicy: String = ""
+    referrerPolicy: String = "",
+    blobURLEntry: ResourceBlob? = nil
   ) {
     windowMaker = makeWindow
     finisher = finish
@@ -50,6 +58,7 @@ public final class FrameNavigation {
     self.client = client
     self.destination = destination
     self.referrerPolicy = referrerPolicy
+    self.blobURLEntry = blobURLEntry
   }
 
   /// The new window the document goes in, which replaces the iframe's current one, or nil

@@ -78,8 +78,10 @@ extension DOMBindings {
   private func preparation(for element: NodeID, sourceText: String? = nil)
     -> ScriptElementPreparation
   {
-    ScriptElementPreparation(
-      element: element, sourceURL: scriptSourceURL(of: element), sourceText: sourceText,
+    let sourceURL = scriptSourceURL(of: element)
+    return ScriptElementPreparation(
+      element: element, sourceURL: sourceURL, sourceText: sourceText,
+      blobURLEntry: sourceURL.flatMap { blobURLEntry(of: $0) },
       run: { [weak self] script in
         var script = script
         script.element = element

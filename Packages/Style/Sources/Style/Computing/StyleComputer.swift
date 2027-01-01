@@ -23,6 +23,8 @@ struct StyleComputer {
   /// The page's supported color schemes, from its `meta name=color-scheme`
   /// (HTML, section 4.2.5.4): what `color-scheme: normal` supports.
   var pageColorSchemes = ColorSchemeValue.normal
+  /// The system colors the page sets for its links.
+  var linkColors = LinkColors()
   /// The element's used color scheme, once its `color-scheme` is computed.
   var usedColorScheme = ColorScheme.light
   /// The element's place among its siblings, when something may ask for
@@ -92,8 +94,8 @@ struct StyleComputer {
         declared, customProperties,
         element: ElementContext(
           currentColor: property == .color ? parent.style.color : style.color,
-          colorScheme: computer.usedColorScheme, lengths: lengths,
-          treeCounting: treeCounting))
+          colorScheme: computer.usedColorScheme, linkColors: linkColors,
+          lengths: lengths, treeCounting: treeCounting))
       values[property] = value
       computer.apply(value, to: property, in: &style)
     }

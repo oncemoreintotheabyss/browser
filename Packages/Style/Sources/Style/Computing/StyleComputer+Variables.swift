@@ -31,6 +31,8 @@ extension StyleComputer {
     var currentColor: AbsoluteColor
     /// The used color scheme, for `light-dark()` and the system colors.
     var colorScheme: ColorScheme
+    /// The system colors the page sets for its links.
+    var linkColors: LinkColors
     /// The relative lengths of math functions that must resolve to a
     /// number.
     var lengths: LengthContext
@@ -59,9 +61,11 @@ extension StyleComputer {
     }
     let reparsed = ColorParser.$currentColor.withValue(element?.currentColor) {
       ColorParser.$colorScheme.withValue(element?.colorScheme) {
-        CalculationEvaluator.$relativeLengths.withValue(element?.lengths) {
-          TreeCounting.$current.withValue(element?.treeCounting) {
-            DeclarationParser.parseValue(substituted, as: definition)
+        ColorParser.$linkColors.withValue(element?.linkColors ?? LinkColors()) {
+          CalculationEvaluator.$relativeLengths.withValue(element?.lengths) {
+            TreeCounting.$current.withValue(element?.treeCounting) {
+              DeclarationParser.parseValue(substituted, as: definition)
+            }
           }
         }
       }

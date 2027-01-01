@@ -6,5 +6,6 @@ An element's used color scheme is CSS Color Adjust 1, section 2.1's: the user's 
 `color`'s initial value is `CanvasText` in the used scheme, which the root takes when nothing sets its color.
 `StyledDocument.colorScheme` is the root's used scheme and `canvasColor` its `Canvas`, for Paint's `canvasColor`.
 A dark scheme's system colors are Chromium's (`Canvas` #121212, `CanvasText` white, `LinkText` #9e9eff, `VisitedText` #d0adf0, and so on), with `Mark`, `MarkText`, and `GrayText` as in light.
+A `body`'s `link`, `vlink`, and `alink` attributes are the document's `LinkText`, `VisitedText`, and `ActiveText` in either scheme (`LinkColors`, HTML, section 15.3.2), and reach the parser the same way (`ColorParser.linkColors`).
 Known limit: a system color is resolved where it is declared and inherited as a color, so a child with another scheme keeps its parent's `CanvasText`; browsers keep the keyword until used, which needs `StyleOutput` to carry system colors.
 Rejected: a `StyleOutput` property for the scheme and a dark canvas in Paint (Paint already takes the canvas color, and nothing else downstream needs the scheme); resolving system colors once per document from the root's scheme (wrong inside an element with its own `color-scheme`, which is what sites use to theme parts of a page).

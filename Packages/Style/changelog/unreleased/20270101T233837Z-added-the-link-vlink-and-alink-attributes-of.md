@@ -1,0 +1,1 @@
+- Added the `link`, `vlink`, and `alink` attributes of `body`, which set the page's link colors.

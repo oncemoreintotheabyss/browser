@@ -46,7 +46,8 @@ extension StyledTreeBuilder {
       isRoot: isRoot,
       containerDisplay: container,
       fontMetrics: resolver.fontMetrics,
-      pageColorSchemes: pageColorSchemes
+      pageColorSchemes: pageColorSchemes,
+      linkColors: linkColors
     )
     if ruleSet.usesTreeCounting
       || styleAttribute.contains(where: { RuleSet.usesTreeCounting($0.declaration) })
@@ -115,7 +116,8 @@ extension StyledTreeBuilder {
       isRoot: false,
       containerDisplay: container,
       fontMetrics: resolver.fontMetrics,
-      pageColorSchemes: pageColorSchemes
+      pageColorSchemes: pageColorSchemes,
+      linkColors: linkColors
     )
     if ruleSet.usesTreeCounting { computer.treeCounting = treeCounting(of: element) }
     let computed = resolver.compute(ruleSet.declarations(of: matches), computer: computer)

@@ -43,6 +43,8 @@ struct StyledTreeBuilder {
   private(set) var root: StyleComputer.RootFont?
   /// The page's supported color schemes, from its `meta name=color-scheme`.
   private(set) var pageColorSchemes = ColorSchemeValue.normal
+  /// The system colors the page's `body` sets for its links.
+  private(set) var linkColors = LinkColors()
 
   /// The last parent hashed for a cache key, and its hash: siblings share
   /// a parent, and comparing one parent with the same one is a few pointer
@@ -118,6 +120,7 @@ struct StyledTreeBuilder {
       return StyledDocument(tree: tree, nodes: nodes, styledNodes: styledNodes)
     }
     pageColorSchemes = Self.pageColorSchemes(in: dom, document: document)
+    linkColors = LinkColors(root: rootElement, in: dom)
     let rootStyle = computeElement(rootElement, parent: .initial, container: nil, isRoot: true)
     let rootMetrics = resolver.fontMetrics?.metrics(of: rootStyle.style) ?? .fallback
     root = StyleComputer.RootFont(

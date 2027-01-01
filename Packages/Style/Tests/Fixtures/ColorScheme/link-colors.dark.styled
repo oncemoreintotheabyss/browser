@@ -1,0 +1,65 @@
+html
+  color: rgb(255, 255, 255);
+  display: block;
+  head
+    color: rgb(255, 255, 255);
+    display: none;
+    title
+      color: rgb(255, 255, 255);
+      display: none;
+      "HTML Standard, section 15.3.2: the link colors of body"
+    "\n"
+    style
+      color: rgb(255, 255, 255);
+      display: none;
+      "\n  :root { color-scheme: light dark; }\n  .visited { color: VisitedText; }\n  .active { color: activetext; }\n  .mixed { color: color-mix(in srgb, LinkText, black); }\n  .own { color: green; }\n  .after::after { content: \"x\"; color: VisitedText; }\n"
+    "\n"
+  body
+    color: rgb(255, 255, 255);
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    a
+      color: rgb(255, 102, 0);
+      text-decoration-line: underline;
+      "link"
+    "\n"
+    a.own
+      color: rgb(0, 128, 0);
+      text-decoration-line: underline;
+      "link"
+    "\n"
+    p.visited
+      color: rgb(128, 0, 128);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "visited"
+    "\n"
+    p.active
+      color: rgb(255, 158, 158);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "active"
+    "\n"
+    p.mixed
+      color: color(srgb 0.5 0.2 0);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "mixed"
+    "\n"
+    p.after
+      color: rgb(255, 255, 255);
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "after"
+      p.after::after
+        color: rgb(128, 0, 128);
+        "x"
+    "\n"

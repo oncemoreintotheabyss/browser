@@ -22,6 +22,7 @@ let package = Package(
     .package(path: "../DocumentParser"),
     .package(path: "../DOM"),
     .package(path: "../EngineInterface"),
+    .package(path: "../EventLoop"),
     .package(path: "../Fetch"),
     .package(path: "../Images"),
     .package(path: "../Infra"),
@@ -45,9 +46,10 @@ let package = Package(
       name: "SwiftEngine",
       dependencies: [
         "Cookies", "CSSParser", "DisplayList", "DocumentLoader", "DocumentParser", "DOM",
-        "EngineInterface", "Fetch", "Images", "Infra", "JavaScriptCoreEngine", "JSParser", "Layout",
-        "MIMESniffing", "PageScripts", "Paint", "Raster", "ScriptEngineInterface", "Style",
-        "StyleOutput", "TextEncoding", "Typesetting", "WebSecurity", "WebURL",
+        "EngineInterface", "EventLoop", "Fetch", "Images", "Infra", "JavaScriptCoreEngine",
+        "JSParser", "Layout", "MIMESniffing", "PageScripts", "Paint", "Raster",
+        "ScriptEngineInterface", "Style", "StyleOutput", "TextEncoding", "Typesetting",
+        "WebSecurity", "WebURL",
         .product(name: "PageStyle", package: "Style"),
       ],
       swiftSettings: [

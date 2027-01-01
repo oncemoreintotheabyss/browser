@@ -65,7 +65,7 @@ JSBytecode: register bytecode
 JSInterpreter on JSHeap (NaN-boxed values, mark-sweep garbage collector)
 ```
 
-`EventLoop` models the HTML event loop the interpreter and the page will share, and `WebIDL` parses the interface definitions the DOM bindings will be generated from. Neither is wired in yet.
+`EventLoop` models the HTML event loop: it runs the Swift engine's page timers today, and the interpreter and the page will share it. `WebIDL` parses the interface definitions the DOM bindings will be generated from, and is not wired in yet.
 
 ## Packages
 
@@ -75,15 +75,15 @@ Status: **works** means it does its job for the pages and programs tried so far;
 
 ### App
 
-| Package               | Depends on                                                                                                                                                                                                                                                                               | Spec                          | What it does                                                   | Status  |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | -------------------------------------------------------------- | ------- |
-| 🍁 EngineInterface    |                                                                                                                                                                                                                                                                                          | ours                          | The protocol every engine implements; the app talks only to it | works   |
-| ScriptEngineInterface | DocumentParser, DOM                                                                                                                                                                                                                                                                      | ours                          | The seam between the rendering engine and a JavaScript engine  | works   |
-| 🍁 BrowserData        |                                                                                                                                                                                                                                                                                          | ours                          | History, bookmarks, sessions, settings on SQLite               | works   |
-| BrowserUI             | BrowserData, EngineInterface                                                                                                                                                                                                                                                             | ours                          | Windows, tabs, address bar, menus, settings                    | works   |
-| WebKitEngine          | EngineInterface                                                                                                                                                                                                                                                                          | ours, wrapping WebKit         | WebKit behind `EngineInterface`                                | works   |
-| JavaScriptCoreEngine  | DocumentParser, DOM, Infra, ScriptEngineInterface                                                                                                                                                                                                                                        | ours, wrapping JavaScriptCore | JavaScriptCore behind `ScriptEngineInterface`                  | partial |
-| SwiftEngine           | Cookies, CSSParser, DisplayList, DocumentLoader, DocumentParser, DOM, EngineInterface, Fetch, Images, Infra, JavaScriptCoreEngine, JSParser, Layout, MIMESniffing, PageScripts, Paint, Raster, ScriptEngineInterface, Style, StyleOutput, TextEncoding, Typesetting, WebSecurity, WebURL | ours, the glue                | The project's own engine behind `EngineInterface`              | partial |
+| Package               | Depends on                                                                                                                                                                                                                                                                                          | Spec                          | What it does                                                   | Status  |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | -------------------------------------------------------------- | ------- |
+| 🍁 EngineInterface    |                                                                                                                                                                                                                                                                                                     | ours                          | The protocol every engine implements; the app talks only to it | works   |
+| ScriptEngineInterface | DocumentParser, DOM                                                                                                                                                                                                                                                                                 | ours                          | The seam between the rendering engine and a JavaScript engine  | works   |
+| 🍁 BrowserData        |                                                                                                                                                                                                                                                                                                     | ours                          | History, bookmarks, sessions, settings on SQLite               | works   |
+| BrowserUI             | BrowserData, EngineInterface                                                                                                                                                                                                                                                                        | ours                          | Windows, tabs, address bar, menus, settings                    | works   |
+| WebKitEngine          | EngineInterface                                                                                                                                                                                                                                                                                     | ours, wrapping WebKit         | WebKit behind `EngineInterface`                                | works   |
+| JavaScriptCoreEngine  | DocumentParser, DOM, Infra, ScriptEngineInterface                                                                                                                                                                                                                                                   | ours, wrapping JavaScriptCore | JavaScriptCore behind `ScriptEngineInterface`                  | partial |
+| SwiftEngine           | Cookies, CSSParser, DisplayList, DocumentLoader, DocumentParser, DOM, EngineInterface, EventLoop, Fetch, Images, Infra, JavaScriptCoreEngine, JSParser, Layout, MIMESniffing, PageScripts, Paint, Raster, ScriptEngineInterface, Style, StyleOutput, TextEncoding, Typesetting, WebSecurity, WebURL | ours, the glue                | The project's own engine behind `EngineInterface`              | partial |
 
 ### Rendering engine
 
@@ -106,7 +106,7 @@ Status: **works** means it does its job for the pages and programs tried so far;
 | Paint          | DisplayList, Layout, StyleOutput, Typesetting                                                                                     | ours, following CSS painting order      | Fragment tree to display list                      | partial    |
 | Raster         | DisplayList, Typesetting                                                                                                          | ours, on CoreGraphics                   | Display list to pixels                             | works      |
 | Images         | DisplayList, MIMESniffing                                                                                                         | image formats through ImageIO: finite   | Image sniffing and decoding                        | works      |
-| 🍁 EventLoop   |                                                                                                                                   | HTML event loop: never ending           | The HTML event loop                                | groundwork |
+| 🍁 EventLoop   |                                                                                                                                   | HTML event loop: never ending           | The HTML event loop                                | partial    |
 | DocumentLoader | DocumentParser, DOM, Fetch, HTMLParser, Infra, MIMESniffing, TextEncoding, WebURL                                                 | HTML loading: never ending              | Bytes to a parsed document, with encoding sniffing | works      |
 | PageScripts    | DocumentParser, DOM, Infra, ScriptEngineInterface                                                                                 | HTML scripting: never ending            | Which `script` elements run, and when              | partial    |
 | RenderPage     | CSSParser, DisplayList, DocumentLoader, DOM, Images, Layout, Paint, Raster, Style, StyleOutput, TextEncoding, Typesetting, WebURL | ours, the pipeline                      | Command-line tool: HTML in, PNG out                | works      |
@@ -167,7 +167,6 @@ Each package nests the packages it depends on. The ones at the top level are wha
 - BrowserUI
    - 🍁 BrowserData
    - 🍁 EngineInterface
-- 🍁 EventLoop
 - HeadlessShell
    - DocumentLoader
       - DocumentParser
@@ -282,6 +281,7 @@ Each package nests the packages it depends on. The ones at the top level are wha
    - DocumentParser ↑
    - DOM ↑
    - 🍁 EngineInterface
+   - 🍁 EventLoop
    - Fetch ↑
    - Images ↑
    - 🍁 Infra

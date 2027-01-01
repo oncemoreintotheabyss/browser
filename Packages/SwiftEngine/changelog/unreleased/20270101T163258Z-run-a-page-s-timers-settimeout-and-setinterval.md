@@ -1,0 +1,1 @@
+- Run a page's timers: `setTimeout()` and `setInterval()`, about once a second in a tab that is not showing.

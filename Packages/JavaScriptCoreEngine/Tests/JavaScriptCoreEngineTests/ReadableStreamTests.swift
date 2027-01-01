@@ -16,10 +16,17 @@ import Testing
     )
   }
 
+  @Test func streamsWorkWithoutWhatAPageHasPatched() throws {
+    let page = DocumentPage("bindings.html")
+    try page.run("stream-patched-globals.js")
+
+    #expect(page.messages == ["quiet, 0 looks | 1,2,3,1,2,3"])
+  }
+
   @Test func aStreamOfOneRealmWorksInAnother() throws {
     let page = DocumentPage("bindings.html")
     try page.run("frame-streams.js")
 
-    #expect(page.messages == ["true true true true true true chunk PIPED"])
+    #expect(page.messages == ["true true true true true true chunk true true PIPED"])
   }
 }

@@ -12,6 +12,8 @@
   // Calls a page's function without looking up its own call or apply, which a page may
   // replace.
   const apply = Reflect.apply;
+  const { react } = bindings;
+  const { Promise } = globalThis;
   const closeSentinel = Symbol("close");
 
   function check(map, object) {
@@ -36,7 +38,7 @@
   }
 
   function rejected(promise) {
-    promise.promise.catch(() => {});
+    react(promise.promise, undefined, () => {});
     return promise;
   }
 
@@ -107,7 +109,7 @@
     }
     const result = controller.abortAlgorithm(abortRequest.reason);
     clearAlgorithms(controller);
-    result.then(() => {
+    react(result, () => {
       abortRequest.promise.resolve(undefined);
       rejectCloseAndClosedIfNeeded(stream);
     }, (reason) => {
@@ -171,7 +173,7 @@
     controller.queue.shift();
     const result = controller.closeAlgorithm();
     clearAlgorithms(controller);
-    result.then(() => {
+    react(result, () => {
       stream.inFlightCloseRequest.resolve(undefined);
       stream.inFlightCloseRequest = undefined;
       if (stream.state === "erroring") {
@@ -197,7 +199,7 @@
   function processWrite(controller, chunk) {
     const stream = controller.stream;
     stream.inFlightWriteRequest = stream.writeRequests.shift();
-    controller.writeAlgorithm(chunk).then(() => {
+    react(controller.writeAlgorithm(chunk), () => {
       stream.inFlightWriteRequest.resolve(undefined);
       stream.inFlightWriteRequest = undefined;
       const { size } = controller.queue.shift();
@@ -378,7 +380,7 @@
           typeof underlyingSink !== "object" && typeof underlyingSink !== "function") {
         throw new TypeError("The underlying sink must be an object");
       }
-      const sink = underlyingSink ?? {};
+      const sink = underlyingSink ?? { __proto__: null };
       const abortMethod = method(sink, "abort");
       const closeMethod = method(sink, "close");
       const startMethod = method(sink, "start");
@@ -407,7 +409,7 @@
       // "A promise resolved with" the result: a new promise, which adopts a promise two
       // microtasks later, where Promise.resolve() would hand the same promise back.
       // https://webidl.spec.whatwg.org/#a-promise-resolved-with
-      new Promise((resolve) => resolve(started)).then(() => {
+      react(new Promise((resolve) => resolve(started)), () => {
         controller.started = true;
         advanceQueueIfNeeded(controller);
       }, (reason) => {

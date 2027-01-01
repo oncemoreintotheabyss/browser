@@ -22,6 +22,7 @@
     constructor() {
       let pendingHighSurrogate = "";
       const transform = new TransformStream({
+        __proto__: null,
         // https://encoding.spec.whatwg.org/#encode-and-enqueue-a-chunk
         transform(chunk, controller) {
           let input = pendingHighSurrogate + `${chunk}`;

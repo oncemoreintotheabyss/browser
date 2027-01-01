@@ -159,7 +159,12 @@
       const body = bodies.get(this);
       if (body === undefined) throw new TypeError("Illegal invocation");
       if (bindings.isBodyUnusable(body)) throw new TypeError("Body has already been read");
-      if (!hasBody(body)) return new bindings.interfaces.ReadableStream({ start(controller) { controller.close(); } });
+      if (!hasBody(body)) {
+        return new bindings.interfaces.ReadableStream({
+          __proto__: null,
+          start(controller) { controller.close(); },
+        });
+      }
       const decoded = this.body.pipeThrough(new bindings.interfaces.TextDecoderStream());
       body.used = true;
       return decoded;

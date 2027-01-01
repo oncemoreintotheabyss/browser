@@ -25,6 +25,10 @@ seen.push(childReader instanceof child.ReadableStreamDefaultReader);
 (async () => {
   const { value } = await reader.read();
   seen.push(value);
+  const waiting = [reader.read(), reader.read()];
+  childController.enqueue.call(controller, "later");
+  childController.close.call(controller);
+  for (const result of await Promise.all(waiting)) seen.push(result instanceof child.Object);
   const written = [];
   const source = new ReadableStream({
     start(given) {

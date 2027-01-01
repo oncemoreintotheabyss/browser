@@ -6,6 +6,8 @@
 (function (native, bindings) {
   "use strict";
 
+  const { react } = bindings;
+  const { Promise } = globalThis;
   const pipeFreely = { preventAbort: false, preventCancel: false, preventClose: false, signal: undefined };
 
   // https://streams.spec.whatwg.org/#abstract-opdef-packandpostmessage
@@ -37,6 +39,7 @@
   function readableOver(port) {
     let controller;
     const stream = new bindings.interfaces.ReadableStream({
+      __proto__: null,
       start(given) { controller = given; },
       pull() { post(port, "pull", undefined); },
       cancel(reason) {
@@ -44,7 +47,7 @@
         bindings.closeMessagePort(port);
         return posted;
       },
-    }, { highWaterMark: 0 });
+    }, { __proto__: null, highWaterMark: 0 });
     const listen = () => bindings.listenToMessagePort(port, ({ type, value }) => {
       if (type === "chunk") {
         controller.enqueue(value);
@@ -66,11 +69,12 @@
     const awaitPull = () => { writeAllowed = new Promise((resolve) => { allowWrite = resolve; }); };
     awaitPull();
     const stream = new bindings.interfaces.WritableStream({
+      __proto__: null,
       start(given) { controller = given; },
       write(chunk) {
-        return writeAllowed.then(() => {
+        return react(writeAllowed, () => {
           awaitPull();
-          return postHandlingError(port, "chunk", chunk).catch((reason) => {
+          return react(postHandlingError(port, "chunk", chunk), undefined, (reason) => {
             bindings.closeMessagePort(port);
             throw reason;
           });
@@ -101,7 +105,7 @@
     const [near, far] = bindings.entangledMessagePorts();
     const { stream, listen } = writableOver(near);
     listen();
-    bindings.pipeStream(streamObject, stream, pipeFreely).catch(() => {});
+    react(bindings.pipeStream(streamObject, stream, pipeFreely), undefined, () => {});
     return far;
   };
 
@@ -111,7 +115,7 @@
     const [near, far] = bindings.entangledMessagePorts();
     const { stream, listen } = readableOver(near);
     listen();
-    bindings.pipeStream(stream, streamObject, pipeFreely).catch(() => {});
+    react(bindings.pipeStream(stream, streamObject, pipeFreely), undefined, () => {});
     return far;
   };
 

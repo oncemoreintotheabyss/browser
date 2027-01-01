@@ -135,6 +135,7 @@
       const { bytes } = state(this);
       let offset = 0;
       return new bindings.interfaces.ReadableStream({
+        __proto__: null,
         type: "bytes",
         pull(controller) {
           if (offset >= bytes.length) {

@@ -20,6 +20,7 @@
     constructor(label = "utf-8", options = undefined) {
       const decoder = new TextDecoder(label, options);
       const transform = new TransformStream({
+        __proto__: null,
         // https://encoding.spec.whatwg.org/#decode-and-enqueue-a-chunk
         transform(chunk, controller) {
           // decode() reads undefined as no input; a chunk must be a buffer source.

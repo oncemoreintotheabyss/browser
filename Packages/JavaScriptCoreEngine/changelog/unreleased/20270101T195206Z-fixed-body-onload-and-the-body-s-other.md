@@ -1,0 +1,1 @@
+- Fixed `<body onload>` and the body's other window handlers not running in a page whose scripts never reach the body.

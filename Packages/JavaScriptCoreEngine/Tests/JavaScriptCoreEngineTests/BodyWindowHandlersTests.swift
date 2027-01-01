@@ -18,6 +18,14 @@ import Testing
       ])
   }
 
+  @Test func theBodysLoadHandlerRunsWhenNoScriptHasReachedTheBody() {
+    let page = DocumentPage("body-load-handler.html")
+
+    page.host.finishLoading()
+
+    #expect(page.messages == ["body onload load true"])
+  }
+
   @Test func aFramesetsWindowHandlersAreTheWindows() throws {
     let page = DocumentPage("event-handlers.html")
 

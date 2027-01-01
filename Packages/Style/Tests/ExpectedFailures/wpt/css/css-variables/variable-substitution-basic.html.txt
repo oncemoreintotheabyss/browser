@@ -1,1 +1,0 @@
-You can't build up a single token where part of it is provided by a variable (percentages)

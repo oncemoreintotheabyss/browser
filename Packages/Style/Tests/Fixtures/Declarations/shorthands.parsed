@@ -382,6 +382,7 @@ all: initial
   text-decoration-line: initial
   text-decoration-style: initial
   text-decoration-thickness: initial
+  text-indent: initial
   text-shadow: initial
   text-size-adjust: initial
   text-transform: initial

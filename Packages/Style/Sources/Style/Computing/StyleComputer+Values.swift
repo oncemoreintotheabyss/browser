@@ -45,7 +45,7 @@ extension StyleComputer {
     case .overscrollBehaviorX, .overscrollBehaviorY, .overscrollContainerType, .scrollbarColor,
       .scrollbarWidth:
       computeScroll(value, for: property, in: &style)
-    case .letterSpacing, .tabSize, .wordSpacing:
+    case .letterSpacing, .tabSize, .textIndent, .wordSpacing:
       computeTextSpacing(value, for: property, in: &style)
     case .scrollInitialTarget, .scrollMarginBottom, .scrollMarginLeft, .scrollMarginRight,
       .scrollMarginTop, .scrollPaddingBottom, .scrollPaddingLeft, .scrollPaddingRight,

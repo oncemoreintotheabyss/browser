@@ -44,6 +44,7 @@ extension ComputedStyle {
     scale(\.right, by: factor)
     scale(\.rowGap, by: factor)
     scale(\.tabSize, by: factor)
+    scale(\.textIndent, by: factor)
     scale(\.top, by: factor)
     scale(\.width, by: factor)
     scale(\.wordSpacing, by: factor)

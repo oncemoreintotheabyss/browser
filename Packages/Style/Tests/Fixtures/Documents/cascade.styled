@@ -57,6 +57,7 @@ html
       font-style: italic;
       margin-bottom: 16px;
       margin-top: 16px;
+      text-indent: 16px;
       "user example"
     "\n"
     p#layered

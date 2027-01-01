@@ -12,6 +12,9 @@ enum TextSerialization {
     case .lineBreak: style.lineBreak.rawValue
     case .overflowWrap: style.overflowWrap.rawValue
     case .textAlign: style.textAlign.rawValue
+    case .textIndent:
+      ([ComputedValueSerialization.lengthPercentage(style.textIndent.amount)]
+        + style.textIndent.keywords).joined(separator: " ")
     case .textSizeAdjust: textSizeAdjust(style.textSizeAdjust)
     case .textTransform:
       style.textTransform == .none ? "none" : style.textTransform.keywords.joined(separator: " ")

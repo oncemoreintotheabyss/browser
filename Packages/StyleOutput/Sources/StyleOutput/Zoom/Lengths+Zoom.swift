@@ -100,6 +100,12 @@ extension TextDecorationThickness: LengthScalable {
   }
 }
 
+extension TextIndent: LengthScalable {
+  func scaled(by factor: Double) -> Self {
+    Self(amount.scaled(by: factor), isEachLine: isEachLine, isHanging: isHanging)
+  }
+}
+
 extension TextUnderlineOffset: LengthScalable {
   func scaled(by factor: Double) -> Self {
     if case .length(let pixels) = self { .length(pixels * factor) } else { self }

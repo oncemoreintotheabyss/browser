@@ -1,8 +1,0 @@
-vh length applied to text-indent
-vh length applied to text-indent: getComputedStyle returns a non-zero px-based value
-vmax length applied to text-indent
-vmax length applied to text-indent: getComputedStyle returns a non-zero px-based value
-vmin length applied to text-indent
-vmin length applied to text-indent: getComputedStyle returns a non-zero px-based value
-vw length applied to text-indent
-vw length applied to text-indent: getComputedStyle returns a non-zero px-based value

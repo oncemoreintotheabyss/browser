@@ -208,6 +208,7 @@ enum PropertyRegistry {
     "text-decoration-line": TextDecorationProperties.textDecorationLine,
     "text-decoration-style": TextDecorationProperties.textDecorationStyle,
     "text-decoration-thickness": TextDecorationProperties.textDecorationThickness,
+    "text-indent": TextIndentProperty.definition,
     "text-shadow": ShadowProperties.textShadow,
     "text-size-adjust": TextSizeAdjustProperty.definition,
     "text-transform": TextProperties.textTransform,

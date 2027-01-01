@@ -91,6 +91,7 @@ extension PropertyParsingPages {
     "css/css-text/parsing/overflow-wrap-valid.html",
     "css/css-text/parsing/tab-size-valid.html",
     "css/css-text/parsing/text-align-valid.html",
+    "css/css-text/parsing/text-indent-valid.html",
     "css/css-text/parsing/text-transform-valid.html",
     "css/css-text/parsing/text-wrap-mode-valid.html",
     "css/css-text/parsing/text-wrap-valid.html",

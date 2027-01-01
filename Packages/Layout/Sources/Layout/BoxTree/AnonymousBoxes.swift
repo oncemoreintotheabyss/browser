@@ -21,14 +21,14 @@ enum AnonymousBoxes {
     var run: [Box] = []
     for child in container.children {
       if child.isInFlowBlockLevel {
-        result.children.append(contentsOf: anonymousBlock(holding: run, in: container))
+        result.children.append(contentsOf: anonymousBlock(holding: run, in: result))
         result.children.append(child)
         run = []
       } else {
         run.append(child)
       }
     }
-    result.children.append(contentsOf: anonymousBlock(holding: run, in: container))
+    result.children.append(contentsOf: anonymousBlock(holding: run, in: result))
     return result
   }
 
@@ -39,6 +39,8 @@ enum AnonymousBoxes {
   /// that a float among text is placed with the line it is on. A run of
   /// nothing but floats and white space gets no box: the floats become
   /// children of the container among its blocks.
+  ///
+  /// `container` has the children before the run.
   private static func anonymousBlock(holding run: [Box], in container: Box) -> [Box] {
     guard !run.allSatisfy(\.isCollapsibleWhiteSpaceOrOutOfFlow) else {
       return run.filter(\.isOutOfFlow)
@@ -48,6 +50,9 @@ enum AnonymousBoxes {
     // value."
     var style = ComputedStyle(inheritingFrom: container.style)
     style.display = .block
+    // "The first line of an anonymous block box is only affected if it is the
+    // first child of its parent element." (CSS Text 3, section 8.1)
+    if container.children.contains(where: \.isInFlowBlockLevel) { style.textIndent = .zero }
     return [Box(kind: .block, node: nil, style: style, children: run)]
   }
 

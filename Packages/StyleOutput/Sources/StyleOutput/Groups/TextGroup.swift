@@ -19,6 +19,7 @@ struct TextGroup: Hashable, Sendable {
   var tabSize = TabSize.number(8)
   var textAlign = TextAlign.start
   var textCombineUpright = TextCombineUpright.none
+  var textIndent = TextIndent.zero
   var textShadow: [Shadow] = []
   var textSizeAdjust = TextSizeAdjust.auto
   var textTransform = TextTransform.none
@@ -56,6 +57,7 @@ struct TextGroup: Hashable, Sendable {
     textAlign = try container.value(of: .textAlign, default: textAlign)
     textCombineUpright = try container.value(
       of: .textCombineUpright, default: textCombineUpright)
+    textIndent = try container.value(of: .textIndent, default: textIndent)
     textShadow = try container.value(of: .textShadow, default: textShadow)
     textSizeAdjust = try container.value(of: .textSizeAdjust, default: textSizeAdjust)
     textTransform = try container.value(of: .textTransform, default: textTransform)
@@ -101,6 +103,7 @@ struct TextGroup: Hashable, Sendable {
     try container.encode(textAlign, as: .textAlign, unless: initial.textAlign)
     try container.encode(
       textCombineUpright, as: .textCombineUpright, unless: initial.textCombineUpright)
+    try container.encode(textIndent, as: .textIndent, unless: initial.textIndent)
     try container.encode(textShadow, as: .textShadow, unless: initial.textShadow)
     try container.encode(textSizeAdjust, as: .textSizeAdjust, unless: initial.textSizeAdjust)
     try container.encode(textTransform, as: .textTransform, unless: initial.textTransform)
@@ -214,6 +217,12 @@ extension ComputedStyle {
   public var scrollbarColor: ScrollbarColor {
     get { text.value.scrollbarColor }
     set { text.value.scrollbarColor = newValue }
+  }
+
+  /// `text-indent`. Initial value: `0`.
+  public var textIndent: TextIndent {
+    get { text.value.textIndent }
+    set { text.value.textIndent = newValue }
   }
 
   /// `tab-size`. Initial value: 8.

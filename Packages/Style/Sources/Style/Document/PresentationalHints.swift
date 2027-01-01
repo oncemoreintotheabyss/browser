@@ -7,7 +7,8 @@ import StyleOutput
 /// `counter-set: list-item value`, and `ol start` and `reversed` as a
 /// `counter-reset` of `list-item`. Also `font size` (``LegacyFontSize``),
 /// the image dimensions (``ImageDimensions``), the tables' attributes
-/// (``TableHints``), and the colors and background images (``ColorHints``).
+/// (``TableHints``), the margins of `body` (``BodyMarginHints``), and the
+/// colors and background images (``ColorHints``).
 enum PresentationalHints {
   static func declarations(of element: NodeID, in dom: DOMTree) -> [CascadeDeclaration] {
     guard dom.namespaceURI(of: element) == .htmlNamespace else { return [] }
@@ -16,7 +17,8 @@ enum PresentationalHints {
       return LegacyFontSize.declarations(of: element, in: dom)
         + ColorHints.declarations(of: element, in: dom)
     case "body":
-      return ColorHints.declarations(of: element, in: dom)
+      return BodyMarginHints.declarations(of: element, in: dom)
+        + ColorHints.declarations(of: element, in: dom)
     case "img", "object":
       return ImageDimensions.declarations(of: element, in: dom)
     case "col", "table", "tbody", "td", "tfoot", "th", "thead", "tr":

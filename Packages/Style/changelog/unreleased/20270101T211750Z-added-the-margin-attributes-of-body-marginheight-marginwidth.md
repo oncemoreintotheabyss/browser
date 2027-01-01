@@ -1,0 +1,1 @@
+- Added the margin attributes of body: marginheight, marginwidth, topmargin, and leftmargin.

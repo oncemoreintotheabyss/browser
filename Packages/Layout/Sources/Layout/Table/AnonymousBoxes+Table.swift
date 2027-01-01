@@ -19,8 +19,11 @@ extension AnonymousBoxes {
     case .tableRowGroup, .tableHeaderGroup, .tableFooterGroup:
       return wrapping(box, keeping: [.tableRow], in: .tableRow)
     case .tableColumn, .tableColumnGroup:
+      // A group holds columns and nothing else; a column holds nothing.
       var columns = box
-      columns.children = []
+      columns.children = box.children.filter {
+        box.tablePart == .tableColumnGroup && $0.tablePart == .tableColumn
+      }
       return columns
     case .rubyBase, .rubyBaseContainer, .rubyText, .rubyTextContainer:
       // Laid out as inline boxes (`Display.laidOut`), so not met here.

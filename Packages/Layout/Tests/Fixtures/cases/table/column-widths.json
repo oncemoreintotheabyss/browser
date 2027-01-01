@@ -1,0 +1,802 @@
+{
+  "description": "Column widths from col and colgroup, and percentage widths of cells, in Ahem at 10 in a 400-wide viewport. First: a colgroup of 60 stands for a col of its own 30 and one of auto width, which takes the group's 60; a third column has no col and is 10. Second: a col of 40 over \"aa bb\" (20 at least, 50 at most): the col decides, 40. Third: the same in a table 30 wide, which takes the col's width from it: 30. Fourth: 400 wide, a 25% cell takes 100, a cell of 50 keeps 50 and the auto cell takes the 250 left. Fifth: auto width, a 20% cell with 20 of text: the table grows to 100, so the other cell is 80. Sixth: 400 wide, a 50% cell spans two columns, 10 and 30 of text, which take 50 and 150 of its 200 by those, and the last the 200 left. Seventh: percentages of 80 and 60 in a 200-wide table: the second is held to 20, so 160 and 40. Eighth: two cells of 50 and 100 in a 300-wide table share the 150 over in proportion, 100 and 200.",
+  "source": "own",
+  "viewport": {
+    "width": 400,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 0,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 12,
+          "style": {
+            "display": "table",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 3,
+              "style": {
+                "display": "table-column-group",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "width": 60
+              },
+              "children": [
+                {
+                  "node": 1,
+                  "style": {
+                    "display": "table-column",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10,
+                    "width": 30
+                  }
+                },
+                {
+                  "node": 2,
+                  "style": {
+                    "display": "table-column",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  }
+                }
+              ]
+            },
+            {
+              "node": 11,
+              "style": {
+                "display": "table-row-group",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 10,
+                  "style": {
+                    "display": "table-row",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  },
+                  "children": [
+                    {
+                      "node": 4,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10
+                      },
+                      "children": [
+                        {
+                          "node": 5,
+                          "text": "a"
+                        }
+                      ]
+                    },
+                    {
+                      "node": 6,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10
+                      },
+                      "children": [
+                        {
+                          "node": 7,
+                          "text": "b"
+                        }
+                      ]
+                    },
+                    {
+                      "node": 8,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10
+                      },
+                      "children": [
+                        {
+                          "node": 9,
+                          "text": "c"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 18,
+          "style": {
+            "display": "table",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 13,
+              "style": {
+                "display": "table-column",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "width": 40
+              }
+            },
+            {
+              "node": 17,
+              "style": {
+                "display": "table-row-group",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 16,
+                  "style": {
+                    "display": "table-row",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  },
+                  "children": [
+                    {
+                      "node": 14,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10
+                      },
+                      "children": [
+                        {
+                          "node": 15,
+                          "text": "aa bb"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 24,
+          "style": {
+            "display": "table",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "width": 30
+          },
+          "children": [
+            {
+              "node": 19,
+              "style": {
+                "display": "table-column",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "width": 40
+              }
+            },
+            {
+              "node": 23,
+              "style": {
+                "display": "table-row-group",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 22,
+                  "style": {
+                    "display": "table-row",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  },
+                  "children": [
+                    {
+                      "node": 20,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10
+                      },
+                      "children": [
+                        {
+                          "node": 21,
+                          "text": "aa bb"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 33,
+          "style": {
+            "display": "table",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "width": 400
+          },
+          "children": [
+            {
+              "node": 32,
+              "style": {
+                "display": "table-row-group",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 31,
+                  "style": {
+                    "display": "table-row",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  },
+                  "children": [
+                    {
+                      "node": 25,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10,
+                        "width": {
+                          "percent": 25
+                        }
+                      },
+                      "children": [
+                        {
+                          "node": 26,
+                          "text": "a"
+                        }
+                      ]
+                    },
+                    {
+                      "node": 27,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10,
+                        "width": 50
+                      },
+                      "children": [
+                        {
+                          "node": 28,
+                          "text": "b"
+                        }
+                      ]
+                    },
+                    {
+                      "node": 29,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10
+                      },
+                      "children": [
+                        {
+                          "node": 30,
+                          "text": "c"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 40,
+          "style": {
+            "display": "table",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 39,
+              "style": {
+                "display": "table-row-group",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 38,
+                  "style": {
+                    "display": "table-row",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  },
+                  "children": [
+                    {
+                      "node": 34,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10,
+                        "width": {
+                          "percent": 20
+                        }
+                      },
+                      "children": [
+                        {
+                          "node": 35,
+                          "text": "aa"
+                        }
+                      ]
+                    },
+                    {
+                      "node": 36,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10
+                      },
+                      "children": [
+                        {
+                          "node": 37,
+                          "text": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 54,
+          "style": {
+            "display": "table",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "width": 400
+          },
+          "children": [
+            {
+              "node": 53,
+              "style": {
+                "display": "table-row-group",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 45,
+                  "style": {
+                    "display": "table-row",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  },
+                  "children": [
+                    {
+                      "node": 41,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10,
+                        "width": {
+                          "percent": 50
+                        }
+                      },
+                      "span": {
+                        "columns": 2
+                      },
+                      "children": [
+                        {
+                          "node": 42,
+                          "text": "a"
+                        }
+                      ]
+                    },
+                    {
+                      "node": 43,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10
+                      },
+                      "children": [
+                        {
+                          "node": 44,
+                          "text": "b"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "node": 52,
+                  "style": {
+                    "display": "table-row",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  },
+                  "children": [
+                    {
+                      "node": 46,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10
+                      },
+                      "children": [
+                        {
+                          "node": 47,
+                          "text": "c"
+                        }
+                      ]
+                    },
+                    {
+                      "node": 48,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10
+                      },
+                      "children": [
+                        {
+                          "node": 49,
+                          "text": "ddd"
+                        }
+                      ]
+                    },
+                    {
+                      "node": 50,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10
+                      },
+                      "children": [
+                        {
+                          "node": 51,
+                          "text": "e"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 61,
+          "style": {
+            "display": "table",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "width": 200
+          },
+          "children": [
+            {
+              "node": 60,
+              "style": {
+                "display": "table-row-group",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 59,
+                  "style": {
+                    "display": "table-row",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  },
+                  "children": [
+                    {
+                      "node": 55,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10,
+                        "width": {
+                          "percent": 80
+                        }
+                      },
+                      "children": [
+                        {
+                          "node": 56,
+                          "text": "a"
+                        }
+                      ]
+                    },
+                    {
+                      "node": 57,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10,
+                        "width": {
+                          "percent": 60
+                        }
+                      },
+                      "children": [
+                        {
+                          "node": 58,
+                          "text": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 68,
+          "style": {
+            "display": "table",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "width": 300
+          },
+          "children": [
+            {
+              "node": 67,
+              "style": {
+                "display": "table-row-group",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 66,
+                  "style": {
+                    "display": "table-row",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  },
+                  "children": [
+                    {
+                      "node": 62,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10,
+                        "width": 50
+                      },
+                      "children": [
+                        {
+                          "node": 63,
+                          "text": "a"
+                        }
+                      ]
+                    },
+                    {
+                      "node": 64,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10,
+                        "width": 100
+                      },
+                      "children": [
+                        {
+                          "node": 65,
+                          "text": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

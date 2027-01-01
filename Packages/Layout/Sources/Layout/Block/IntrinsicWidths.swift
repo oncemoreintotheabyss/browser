@@ -15,6 +15,17 @@ struct IntrinsicSizes: Hashable, Sendable {
   var minimum: Double
   var maximum: Double
 
+  /// The widest the box gets around its contents when there is room, where that
+  /// is not its max-content width: a table's, which its columns' percentages
+  /// make wider, without that counting in a box around it.
+  var fitContentLimit: Double?
+
+  /// The shrink-to-fit width in `available`
+  /// ([CSS 2, section 10.3.5](https://drafts.csswg.org/css2/#float-width)).
+  func fitContent(_ available: Double) -> Double {
+    min(max(minimum, available), fitContentLimit ?? maximum)
+  }
+
   static let zero = Self(minimum: 0, maximum: 0)
 }
 
@@ -59,7 +70,7 @@ struct IntrinsicWidths {
     }
     if box.isFlexContainer { return flexContentSizes(of: box) }
     if box.isGridContainer { return gridContentSizes(of: box) }
-    if box.isTable { return TableColumns(table: box, widths: self).tableSizes }
+    if box.isTable { return TableColumns(table: box, measurer: measurer).tableSizes }
     if box.children.contains(where: \.isInFlowBlockLevel) {
       // "The min-content inline size of a block container box is the largest
       // min-content contribution of its in-flow or floated children"; and

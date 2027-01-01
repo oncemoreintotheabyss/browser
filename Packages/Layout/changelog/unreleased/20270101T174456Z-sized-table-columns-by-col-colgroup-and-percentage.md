@@ -1,0 +1,1 @@
+- Sized table columns by `col`, `colgroup`, and percentage widths on cells.

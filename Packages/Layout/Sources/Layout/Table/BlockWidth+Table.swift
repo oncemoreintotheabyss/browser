@@ -11,7 +11,7 @@ extension BlockWidth {
       let marginLeft = margin(style.marginLeft) ?? 0
       let marginRight = margin(style.marginRight) ?? 0
       let available = containingBlock.width - marginLeft - marginRight - edges.horizontal
-      solution = solved(width: min(max(columns.minimum, available), columns.maximum))
+      solution = solved(width: columns.fitContent(available))
     }
     if solution.content < columns.minimum {
       solution = solved(width: columns.minimum)

@@ -1,0 +1,1 @@
+- Test pages take their selectors from Style's `PageStyle`.

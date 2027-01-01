@@ -4,10 +4,11 @@ import Selectors
 import Style
 
 /// The page's selectors, as its scripts reach them through `querySelector()`, `matches()`,
-/// and `closest()`: parsed by `SelectorParser`, matched over Style's `DOMSelectorTree`, as
-/// Style's own pages have them.
-struct PageSelectors: SelectorParsing {
-  func parseSelectorList(_ text: String) throws(DOMError) -> any ElementSelector {
+/// and `closest()`: parsed by `SelectorParser`, matched over Style's `DOMSelectorTree`.
+public struct PageSelectors: SelectorParsing {
+  public init() {}
+
+  public func parseSelectorList(_ text: String) throws(DOMError) -> any ElementSelector {
     guard let list = SelectorParser().parseSelectorList(text) else { throw .syntax }
     return ParsedSelectors(list: list)
   }

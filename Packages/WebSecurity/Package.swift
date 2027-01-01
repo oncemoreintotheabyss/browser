@@ -37,11 +37,9 @@ let package = Package(
     .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../ScriptEngineInterface"),
     .package(path: "../WPTTestharness"),
-    // Tests only: the selectors the sanitizer-api pages query their documents with.
-    .package(path: "../Selectors"),
-    // Tests only: also the style the content-security-policy pages' scripts read.
+    // Tests only: the selectors the sanitizer-api pages query their documents with, and
+    // the style the content-security-policy pages' scripts read, from Style's PageStyle.
     .package(path: "../Style"),
-    .package(path: "../StyleOutput"),
     // Tests only: decodes the .sub.dat files the sanitizer-api pages fetch.
     .package(path: "../TextEncoding"),
   ],
@@ -67,8 +65,7 @@ let package = Package(
       dependencies: [
         "ConformanceRunner", "DocumentParser", "DOM", "FormEncoding", "HTMLElements", "HTMLParser",
         "Infra", "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface",
-        "Selectors", "Style", "StyleOutput", "TextEncoding",
-        "WebSecurity", "WebURL", "WPTSubtests", "WPTTestharness",
+        "Style", "TextEncoding", "WebSecurity", "WebURL", "WPTSubtests", "WPTTestharness",
         .product(name: "PageStyle", package: "Style"),
       ],
       swiftSettings: [

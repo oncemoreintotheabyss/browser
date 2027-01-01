@@ -1,5 +1,6 @@
 import Foundation
 import JavaScriptCoreEngine
+import PageStyle
 import ScriptEngineInterface
 import Testing
 

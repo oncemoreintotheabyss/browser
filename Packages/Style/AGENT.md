@@ -54,6 +54,8 @@ Exposed:
 ### `PageStyle`
 
 A library of its own, so that the `Style` library does not depend on ScriptEngineInterface: `PageStyleDeclarations()`, ScriptEngineInterface's `StyleDeclarationParsing` (`element.style` and `CSS.supports()`) answered by `DeclarationParser`, for any package's page tests and the app's page.
+`PageSelectors()` is its `SelectorParsing` (`querySelector()`, `matches()`, `closest()`), over Selectors and `DOMSelectorTree`.
+`PageComputedStyle(environment:policy:textMeasurer:)` is its `ComputedStyleReading` (`getComputedStyle()`): it keeps the last document it styled until the tree, `environment`, or `policy` changes.
 
 ### `print-styles`
 
@@ -93,12 +95,12 @@ The remaining failures are `::first-line` and `::first-letter`, interaction (`:h
 **The `:lang()` files of `css/selectors/i18n` run the same way.** `SelectorsLangTests` parses each `css3-selectors-lang-*.html` with `DocumentParser`, styles it, and runs its script with `TestScriptEvaluator`, which reads an element's `offsetWidth` from its computed style: 0 when it makes no box, its border-box width when `width`, padding, and borders are pixel lengths, and a failure when it would need layout.
 `css3-selectors-lang-014.html` fails: it asserts with an array literal, which the reader does not parse.
 
-**The other `css/selectors` pages that check matching through computed style run as a browser would.** `SelectorsPageTests` runs the files it lists through `WPTTestharness`: parsed by `DocumentParser`, their scripts run in JavaScriptCore with upstream's `testharness.js`, selectors from `Selectors` (`PageSelectors`), and `getComputedStyle()` from this package (`PageComputedStyle`, which styles the whole page on each read).
+**The other `css/selectors` pages that check matching through computed style run as a browser would.** `SelectorsPageTests` runs the files it lists through `WPTTestharness`: parsed by `DocumentParser`, their scripts run in JavaScriptCore with upstream's `testharness.js`, selectors from `Selectors` (`PageSelectors`), and `getComputedStyle()` from this package (`PageComputedStyle`, which styles the whole page again after each change).
 Same ratchet.
 Custom properties are read from `StyledDocument.customPropertyValue(_:of:)`, since `ComputedStyle` does not carry them.
 The failures use `document.styleSheets` or `CSSStyleSheet`, which the bindings do not have; are XHTML, which the adapter parses as HTML; or need `:placeholder-shown` and the `:is()` pseudo-class combinations of `is-where-pseudo-classes.html`.
 
-**The `css/selectors/invalidation` pages run the same way.** `InvalidationPageTests` runs each testharness file of the folder: its script changes the DOM and reads `getComputedStyle()`, and `PageComputedStyle` styles the whole page on each read, so the files test which elements match after a change, not how little is restyled.
+**The `css/selectors/invalidation` pages run the same way.** `InvalidationPageTests` runs each testharness file of the folder: its script changes the DOM and reads `getComputedStyle()`, and `PageComputedStyle` styles the whole page again after each change, so the files test which elements match after a change, not how little is restyled.
 The folder's reftests are reported as not run yet; `has-complexity.html`, whose 50,000 elements under `:has()` rules were quadratic to match, runs since Selectors answers `:has()` once per anchor (#2060).
 They add up with the other `css/selectors` rows (`WPTRow.selectorsInvalidation`), and `Selectors` leaves the folder out of its row.
 

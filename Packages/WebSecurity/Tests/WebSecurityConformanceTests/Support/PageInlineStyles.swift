@@ -1,4 +1,5 @@
 import DOM
+import PageStyle
 import ScriptEngineInterface
 import Style
 import WebSecurity
@@ -6,21 +7,20 @@ import WebSecurity
 /// This package's Content Security Policy checks of a page's inline styles (`CSPList`), as a
 /// page run through `WPTTestharness` asks for them as each is set, over the page's policies
 /// (`PagePolicies`): "should element's inline behavior be blocked" for a `style` element and
-/// for a `style` attribute. It keeps what it blocked, for the page's computed style.
+/// for a `style` attribute. What it blocked does not apply in the page's computed style.
 @MainActor
 final class PageInlineStyles: InlineStyleChecking {
   private let policies: PagePolicies
-  private var blockedSheets: Set<InlineStyle> = []
-  private var blockedAttributes: Set<InlineStyle> = []
+  private var checked = CheckedInlineStyles() {
+    didSet { computedStyle.policy = checked }
+  }
+
+  /// The page's computed style, at 800 by 600, by what the checks so far allow.
+  let computedStyle = PageComputedStyle(environment: MediaEnvironment(width: 800, height: 600))
 
   /// The policies of the headers the server sends with the page.
   init(servedHeaders: [HeaderEntry]) {
     policies = PagePolicies(servedHeaders: servedHeaders)
-  }
-
-  /// What the checks so far allow, for Style's cascade.
-  var policy: any InlineStylePolicy {
-    CheckedInlineStyles(blockedSheets: blockedSheets, blockedAttributes: blockedAttributes)
   }
 
   func styleElement(
@@ -31,8 +31,8 @@ final class PageInlineStyles: InlineStyleChecking {
       of: tree.nodeDocument(of: element), in: tree,
       forParserInserted: isParserInserted ? element : nil)
     let result = check(style, type: .style, nonce: nonce, by: list, in: tree)
-    blockedSheets.remove(style)
-    if result.isBlocked { blockedSheets.insert(style) }
+    checked.blockedSheets.remove(style)
+    if result.isBlocked { checked.blockedSheets.insert(style) }
     return result
   }
 
@@ -44,14 +44,14 @@ final class PageInlineStyles: InlineStyleChecking {
       of: tree.nodeDocument(of: element), in: tree,
       forParserInserted: isParserInserted ? element : nil)
     let result = check(style, type: .styleAttribute, nonce: "", by: list, in: tree)
-    blockedAttributes.remove(style)
-    if result.isBlocked { blockedAttributes.insert(style) }
+    checked.blockedAttributes.remove(style)
+    if result.isBlocked { checked.blockedAttributes.insert(style) }
     return result
   }
 
   func styleAttributeApplies(_ element: NodeID, in tree: DOMTree) {
     let value = tree.attribute("style", of: element) ?? ""
-    blockedAttributes.remove(InlineStyle(element, text: value, in: tree))
+    checked.blockedAttributes.remove(InlineStyle(element, text: value, in: tree))
   }
 
   private func check(
@@ -84,8 +84,8 @@ private struct InlineStyle: Hashable, Sendable {
 
 /// Every inline style but those a check blocked.
 private struct CheckedInlineStyles: InlineStylePolicy {
-  let blockedSheets: Set<InlineStyle>
-  let blockedAttributes: Set<InlineStyle>
+  var blockedSheets: Set<InlineStyle> = []
+  var blockedAttributes: Set<InlineStyle> = []
 
   func allowsStyleElement(_ element: NodeID, text: String, in tree: DOMTree) -> Bool {
     !blockedSheets.contains(InlineStyle(element, text: text, in: tree))

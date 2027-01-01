@@ -49,8 +49,8 @@ let package = Package(
     .package(path: "../HTMLElements"),
     // Tests only: decodes the images a test page's img elements fetch.
     .package(path: "../Images"),
-    // Tests only: the selectors a test page's querySelector() parses and matches.
-    .package(path: "../Selectors"),
+    // Tests only: the selectors a test page's querySelector() parses and matches, from
+    // Style's PageStyle.
     .package(path: "../Style"),
     // WPTPageFetching and the tests: what a page fetches through.
     .package(path: "../ScriptEngineInterface"),
@@ -105,8 +105,9 @@ let package = Package(
         "DocumentParser", "DOM", "Fetch", "FetchTestSupport", "FormEncoding",
         "HTMLElements", "HTMLParser", "Images", "Infra", "JavaScriptCoreEngine", "JSParser",
         "MIMESniffing",
-        "ScriptEngineInterface", "Selectors", "Style", "TextEncoding", "WebSecurity", "WebURL",
+        "ScriptEngineInterface", "TextEncoding", "WebSecurity", "WebURL",
         "WPTPageFetching", "WPTSubtests", "WPTTestharness",
+        .product(name: "PageStyle", package: "Style"),
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

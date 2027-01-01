@@ -17,8 +17,9 @@ let package = Package(
       name: "Style",
       targets: ["Style"]
     ),
-    // `element.style` and `CSS.supports()` for a page's scripts: Style behind
-    // ScriptEngineInterface's `StyleDeclarationParsing`.
+    // What a page's scripts ask of Style and Selectors: `element.style`,
+    // `CSS.supports()`, `getComputedStyle()`, and `querySelector()`, behind
+    // ScriptEngineInterface's protocols.
     .library(
       name: "PageStyle",
       targets: ["PageStyle"]
@@ -30,7 +31,8 @@ let package = Package(
     .package(path: "../CSSParser"),
     .package(path: "../DOM"),
     // For the command-line tool and the tests: documents are read from
-    // HTML. The library takes a DOMTree and does not depend on it.
+    // HTML. The library takes a DOMTree and does not depend on it. PageStyle
+    // is handed the page's DocumentTree.
     .package(path: "../DocumentParser"),
     .package(path: "../Infra"),
     .package(path: "../Selectors"),
@@ -42,7 +44,7 @@ let package = Package(
     // For the tests: css/selectors pages run in JavaScriptCore with testharness.js.
     .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../WPTTestharness"),
-    // For PageStyle: the seam a page's scripts reach style declarations through.
+    // For PageStyle: the seam a page's scripts reach style through.
     .package(path: "../ScriptEngineInterface"),
   ],
   targets: [
@@ -55,7 +57,10 @@ let package = Package(
     ),
     .target(
       name: "PageStyle",
-      dependencies: ["CSSParser", "ScriptEngineInterface", "Style"],
+      dependencies: [
+        "CSSParser", "DocumentParser", "DOM", "ScriptEngineInterface", "Selectors", "Style",
+        "StyleOutput", "Typesetting",
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

@@ -1,0 +1,1 @@
+- Added `PageSelectors` and `PageComputedStyle` to `PageStyle`, for any page's `querySelector()` and `getComputedStyle()`; a page is styled again only after something changed.

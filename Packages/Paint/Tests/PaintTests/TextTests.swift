@@ -143,19 +143,21 @@ import Typesetting
     #expect(page.paint(root) == [whiteCanvas])
   }
 
-  @Test func spacedTextIsDrawnWhereLayoutPutEachCharacter() {
+  @Test(arguments: [(4.0, nil), (0.0, 3.0)])
+  func spacedTextIsDrawnWhereLayoutPutEachCharacter(letterSpacing: Double, justification: Double?) {
     var page = TestPage()
     let paragraph = page.element(
       style {
         $0.color = AbsoluteColor(blue)
-        $0.letterSpacing = 4
+        $0.letterSpacing = letterSpacing
       })
     let fragment = TextFragment(
       node: page.text("Hey", in: paragraph),
       rectangle: Rectangle(left: 0, top: 2, width: 56, height: 16),
       baseline: 12.8,
       text: "Hey",
-      caretPositions: [0, 20, 40, 56]
+      caretPositions: [0, 20, 40, 56],
+      spaceJustification: justification
     )
     let root = block(
       page.root, 0, 0, 100, 40,

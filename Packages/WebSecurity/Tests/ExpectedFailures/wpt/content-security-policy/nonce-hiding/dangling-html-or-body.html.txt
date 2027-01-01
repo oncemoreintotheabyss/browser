@@ -1,2 +1,1 @@
-Nonces don't leak via CSS side-channels when a dangling body is injected.
 Nonces don't leak via CSS side-channels when a dangling html is injected.

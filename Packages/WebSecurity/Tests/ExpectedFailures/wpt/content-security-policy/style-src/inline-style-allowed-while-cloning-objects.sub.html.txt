@@ -1,0 +1,5 @@
+(harness)
+Test that violation report event was fired
+inline-style-allowed-while-cloning-objects 12
+inline-style-allowed-while-cloning-objects 14
+non-HTML namespace

@@ -1,0 +1,2 @@
+(harness)
+Expecting logs: ["violated-directive=style-src-elem","violated-directive=style-src-elem","PASS"]

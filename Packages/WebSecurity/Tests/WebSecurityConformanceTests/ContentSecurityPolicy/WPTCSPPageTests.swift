@@ -1,6 +1,7 @@
 import ConformanceRunner
 import Foundation
 import JavaScriptCoreEngine
+import PageStyle
 import Testing
 import WPTSubtests
 import WPTTestharness
@@ -11,11 +12,12 @@ import WPTTestharness
 /// page's policies (`PageScriptChecks`), as is each event handler content attribute
 /// (`PageHandlerChecks`) and each request its window makes (`PageRequestChecks`,
 /// `PageWebSockets`), and its nonces hidden when a header delivered one
-/// (`PagePolicyDelivery`). What it fetches is answered from the checkout (`CheckoutFetcher`),
-/// so a page that needs a redirect or a handler the server runs fails.
+/// (`PagePolicyDelivery`). The style its scripts read is Style's, less the inline styles its
+/// policies block (`PageComputedStyle`). What it fetches is answered from the checkout
+/// (`CheckoutFetcher`), so a page that needs a redirect or a handler the server runs fails.
 ///
 /// The directories listed are those whose pages check what a policy does to scripts,
-/// event handlers, nonces, and requests, less the files `PortedFiles` reports. A page's header
+/// styles, event handlers, nonces, and requests, less the files `PortedFiles` reports. A page's header
 /// policies are those of the headers served with it, a `.sub.headers` file's with wptserve's
 /// substitutions applied (`TestharnessPage.servedHeaders`). A page in another encoding than
 /// UTF-8 is left out.
@@ -48,6 +50,8 @@ import WPTTestharness
     "content-security-policy/script-src-attr-elem",
     "content-security-policy/securitypolicyviolation",
     "content-security-policy/strict-dynamic-url",
+    "content-security-policy/style-src",
+    "content-security-policy/style-src-attr-elem",
     "content-security-policy/svg",
     "content-security-policy/unsafe-hashes",
     "content-security-policy/url-hashes",
@@ -94,8 +98,10 @@ import WPTTestharness
     let headers = page.servedHeaders
     let results = try await page.run(
       engine: JavaScriptCoreEngine(), selectors: PageSelectors(),
-      computedStyle: NoPageComputedStyle(), headerRules: PermissiveHeaderRules(),
+      computedStyle: PageComputedStyle(servedHeaders: headers),
+      headerRules: PermissiveHeaderRules(),
       urls: PageURLs(), forms: PageForms(), encodings: PageEncodings(),
+      styleDeclarations: PageStyleDeclarations(),
       policyDelivery: PagePolicyDelivery(servedHeaders: headers),
       eventHandlerAttributes: PageHandlerChecks(servedHeaders: headers),
       webSockets: PageWebSockets(servedHeaders: headers),

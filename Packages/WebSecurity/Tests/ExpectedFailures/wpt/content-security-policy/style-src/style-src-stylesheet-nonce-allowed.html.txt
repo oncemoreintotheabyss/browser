@@ -1,0 +1,1 @@
+Stylesheet link should load with correct nonce

@@ -1,0 +1,3 @@
+(harness)
+Should fire a security policy violation event
+The inline style should not be applied

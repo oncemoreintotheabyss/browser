@@ -1,0 +1,4 @@
+(harness)
+Inline style sheet should be created with null child node
+Inline style should be applied
+Inline style should be created with empty-string child node

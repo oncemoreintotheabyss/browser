@@ -1,0 +1,3 @@
+(harness)
+Should fire securitypolicyviolation
+stylenonce-blocked

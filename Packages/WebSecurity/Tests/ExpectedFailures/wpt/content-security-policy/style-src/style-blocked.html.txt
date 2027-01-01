@@ -1,0 +1,3 @@
+(harness)
+Violated directive is script-src-elem.
+document.styleSheets should contain an item for the blocked CSS.

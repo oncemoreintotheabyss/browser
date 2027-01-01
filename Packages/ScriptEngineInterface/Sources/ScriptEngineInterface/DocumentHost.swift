@@ -42,7 +42,7 @@ public final class DocumentHost {
   public let selectors: any SelectorParsing
 
   /// Answers `getComputedStyle()`.
-  public var computedStyle: any ComputedStyleReading
+  public let computedStyle: any ComputedStyleReading
 
   /// Schedules the window's timers. Without one, the realm has no `setTimeout()` or
   /// `setInterval()`.
@@ -57,7 +57,8 @@ public final class DocumentHost {
   /// The URL patterns. Without them, the realm has no `URLPattern` class.
   public let urlPatterns: (any URLPatternCompiling)?
 
-  /// The page's Fetch. Without it, the realm has no `fetch()`.
+  /// The page's Fetch. Without it, the realm has no `fetch()`: the engine asks whether there
+  /// is one as it makes the realm, so the page may replace it later, but not add it.
   public var fetcher: (any ResourceFetching)?
 
   /// The form encodings. Without them, the realm has no `URLSearchParams` class, and its

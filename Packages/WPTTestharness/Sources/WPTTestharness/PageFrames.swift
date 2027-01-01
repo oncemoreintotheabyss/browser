@@ -75,8 +75,8 @@ final class PageFrames: FrameLoading {
   private func fetch(_ url: String, through fetches: PageFetches, navigation: FrameNavigation) {
     let request = ResourceRequest(
       url: url, mode: "navigate", credentials: "include",
-      referrerPolicy: navigation.referrerPolicy, destination: navigation.destination,
-      client: navigation.client)
+      referrerPolicy: navigation.referrerPolicy, blobURLEntry: navigation.blobURLEntry,
+      destination: navigation.destination, client: navigation.client)
     // Auxiliary windows' documents load in the order the windows were opened, and iframes' in
     // the order they were requested, so a page whose result depends on the order gives the
     // same one on every run.

@@ -54,8 +54,9 @@ final class PageScriptElements: ScriptElementLoading {
           for: element, url: url, isParserInserted: false, in: dom, reportingTo: host)
       else { return runAsTask { preparation.fireError() } }
       if let fetches {
-        let request = ScriptRequest(element, url: url, in: dom, client: host.resourceClient)
+        var request = ScriptRequest(element, url: url, in: dom, client: host.resourceClient)
           .resourceRequest
+        request.blobURLEntry = preparation.blobURLEntry
         fetches.fetch(request) { response in
           Self.finish(preparation, with: response, host: host)
         }

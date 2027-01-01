@@ -35,6 +35,7 @@ extension HTTP2Connection {
       waiter.resume(returning: piece)
     } else if stream.isRemoteEnded {
       streams[streamID] = nil
+      noteIfIdle()
       wakeWaiters()
       waiter.resume(returning: nil)
     }

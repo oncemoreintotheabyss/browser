@@ -1,0 +1,1 @@
+- An HTTP/2 connection with no open stream is closed after 170 seconds, with a GOAWAY, rather than when its server closes it (#3969).

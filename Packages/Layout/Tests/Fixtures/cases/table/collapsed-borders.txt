@@ -1,0 +1,54 @@
+viewport 400x600
+block node=0 (0,0) 400x84
+  block node=1 (0,0) 30x18 margin=[0 370 0 0] border=[2 2 2 2]
+    block node=2 (2,2) 26x14
+      block node=3 (2,2) 13x14 border=[2 1 2 2]
+        line (4,4) 10x10 baseline=8
+          text node=4 (4,4) 10x10 baseline=8 "a"
+      block node=5 (15,2) 13x14 border=[2 2 2 1]
+        line (16,4) 10x10 baseline=8
+          text node=6 (16,4) 10x10 baseline=8 "b"
+  block node=7 (0,18) 36x10 margin=[0 364 0 0]
+    block node=8 (0,18) 36x10
+      block node=9 (0,18) 10x10
+        line (0,18) 10x10 baseline=8
+          text node=10 (0,18) 10x10 baseline=8 "c"
+      block node=11 (10,18) 13x10 border=[0 3 0 0]
+        line (10,18) 10x10 baseline=8
+          text node=12 (10,18) 10x10 baseline=8 "d"
+      block node=13 (23,18) 13x10 border=[0 0 0 3]
+        line (26,18) 10x10 baseline=8
+          text node=14 (26,18) 10x10 baseline=8 "e"
+  block node=15 (0,28) 26x20 margin=[0 374 0 0]
+    block node=16 (0,28) 26x10
+      block node=17 (0,28) 13x20 border=[0 3 0 0]
+        line (0,28) 10x10 baseline=8
+          text node=18 (0,28) 10x10 baseline=8 "f"
+      block node=19 (13,28) 13x10 border=[0 0 0 3]
+        line (16,28) 10x10 baseline=8
+          text node=20 (16,28) 10x10 baseline=8 "g"
+    block node=21 (0,38) 26x10
+      block node=22 (13,38) 13x10 border=[0 0 0 1]
+        line (14,38) 12x10 baseline=8
+          text node=23 (14,38) 10x10 baseline=8 "h"
+  block node=24 (0,48) 28x26 margin=[0 372 0 0] border=[1 0 0 0]
+    block node=27 (0,49) 28x25
+      block node=28 (0,49) 28x13
+        block node=29 (0,49) 14x13 border=[1 4 2 0]
+          line (0,50) 10x10 baseline=8
+            text node=30 (0,50) 10x10 baseline=8 "i"
+        block node=31 (14,49) 14x13 border=[1 0 2 4]
+          line (18,50) 10x10 baseline=8
+            text node=32 (18,50) 10x10 baseline=8 "j"
+      block node=33 (0,62) 28x12
+        block node=34 (0,62) 28x12 border=[2 0 0 0]
+          line (0,64) 28x10 baseline=8
+            text node=35 (0,64) 10x10 baseline=8 "k"
+  block node=36 (0,74) 24x10 margin=[0 376 0 0]
+    block node=37 (0,74) 24x10
+      block node=38 (12,74) 12x10 border=[0 0 0 2]
+        line (14,74) 10x10 baseline=8
+          text node=39 (14,74) 10x10 baseline=8 "l"
+      block node=40 (0,74) 12x10 border=[0 2 0 0]
+        line (0,74) 10x10 baseline=8
+          text node=41 (0,74) 10x10 baseline=8 "m"

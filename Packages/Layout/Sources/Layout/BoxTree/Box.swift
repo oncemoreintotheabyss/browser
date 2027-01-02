@@ -39,6 +39,9 @@ struct Box: Hashable, Sendable {
   /// `rowspan`.
   var tableSpan = TableSpan.single
 
+  /// The borders of a table whose borders collapse, or nil for any other box.
+  var collapsedBorders: CollapsedBorders?
+
   /// The `::marker` box of a list item whose `list-style-position` is
   /// `outside`: none, or one. It is not among the children: it is out of
   /// flow, placed beside the item's first line box once the item is laid

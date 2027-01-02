@@ -30,7 +30,7 @@ import WPTSubtests
     .union(WPTBeaconTests.files).union(WPTReferrerPolicyFrameTests.files)
     .union(WPTOwnDocumentTests.files)
     .union(WPTFetchLaterTests.files).union(WPTCookiePageTests.files)
-    .union(WPTContentSecurityPolicyTests.files)
+    .union(WPTContentSecurityPolicyTests.files).union(WPTReferrerPolicyGenericTests.files)
 
   /// The upstream test files whose cases a ratchet here checks, other than the pages run whole
   /// (`WPTFetchClassesTests`, `WPTXMLHttpRequestTests`, `WPTCORSPageTests`): ported by hand, or

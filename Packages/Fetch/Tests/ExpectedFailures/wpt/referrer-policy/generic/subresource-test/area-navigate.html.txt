@@ -1,0 +1,1 @@
+Area is responding with HTTP headers

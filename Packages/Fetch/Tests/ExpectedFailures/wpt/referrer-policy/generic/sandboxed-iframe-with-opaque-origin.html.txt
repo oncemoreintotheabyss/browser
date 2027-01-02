@@ -1,0 +1,3 @@
+Sandboxed iframe with opaque origin doesn't send referrers on navigation
+Sandboxed iframe with opaque origin doesn't send referrers to subresources
+Sandboxed iframe with tuple origin sends referrers on navigation

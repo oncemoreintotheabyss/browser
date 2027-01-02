@@ -26,7 +26,9 @@ extension StyledTreeBuilder {
     let defaults =
       QuirksModeStylesheet.declarations(of: element, matcher: matcher, filter: ancestorFilter)
       + TableHints.centering(of: element, in: matcher.tree.tree, parent: parent.style)
-    let hints = PresentationalHints.declarations(of: element, in: matcher.tree.tree)
+    let hints =
+      MarginQuirks.declarations(of: element, in: matcher.tree.tree)
+      + PresentationalHints.declarations(of: element, in: matcher.tree.tree)
     let isCacheable =
       styleAttribute.isEmpty && defaults.isEmpty && hints.isEmpty && !isRoot
       && !ruleSet.usesTreeCounting

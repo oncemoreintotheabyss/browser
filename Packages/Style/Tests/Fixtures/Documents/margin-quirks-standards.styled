@@ -1,0 +1,200 @@
+html
+  display: block;
+  head
+    display: none;
+    title
+      display: none;
+      "A doctype: every margin stays"
+    "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    "\n"
+    "\n"
+    h1
+      display: block;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 21.44px;
+      margin-top: 21.44px;
+      "first in the page"
+    "\n"
+    p
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+      "not first"
+    "\n"
+    table
+      border-spacing: 2px;
+      box-sizing: border-box;
+      display: table;
+      "\n  "
+      tbody
+        alignment-baseline: middle;
+        border-spacing: 2px;
+        display: table-row-group;
+        tr
+          alignment-baseline: middle;
+          border-spacing: 2px;
+          display: table-row;
+          "\n    "
+          td
+            alignment-baseline: middle;
+            border-spacing: 2px;
+            display: table-cell;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            " "
+            p
+              border-spacing: 2px;
+              display: block;
+              margin-bottom: 16px;
+              margin-top: 16px;
+              "first and last"
+            " "
+          "\n    "
+          td
+            alignment-baseline: middle;
+            border-spacing: 2px;
+            display: table-cell;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            p
+              border-spacing: 2px;
+              display: block;
+              margin-bottom: 16px;
+              margin-top: 16px;
+              "first"
+            p
+              border-spacing: 2px;
+              display: block;
+              margin-bottom: 16px;
+              margin-top: 16px;
+              "last"
+          "\n    "
+          td
+            alignment-baseline: middle;
+            border-spacing: 2px;
+            display: table-cell;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "text"
+            p
+              border-spacing: 2px;
+              display: block;
+              margin-bottom: 16px;
+              margin-top: 16px;
+              "after text, last"
+          "\n    "
+          td
+            alignment-baseline: middle;
+            border-spacing: 2px;
+            display: table-cell;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            ul
+              border-spacing: 2px;
+              counter-reset: list-item 0;
+              display: block;
+              margin-bottom: 16px;
+              margin-top: 16px;
+              padding-left: 40px;
+              li
+                border-spacing: 2px;
+                display: list-item;
+                text-align: left;
+                li::marker
+                  border-spacing: 2px;
+                  text-align: left;
+                  text-wrap-mode: nowrap;
+                  white-space-collapse: preserve;
+                  "• "
+                "first and last, not a p"
+          "\n    "
+          td
+            alignment-baseline: middle;
+            border-spacing: 2px;
+            display: table-cell;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            p
+              border-spacing: 2px;
+              display: block;
+              margin-bottom: 16px;
+              margin-top: 16px;
+              " "
+            "blank and first"
+          "\n    "
+          td
+            alignment-baseline: middle;
+            border-spacing: 2px;
+            display: table-cell;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            "blank and last"
+            ul
+              border-spacing: 2px;
+              counter-reset: list-item 0;
+              display: block;
+              margin-bottom: 16px;
+              margin-top: 16px;
+              padding-left: 40px;
+          "\n    "
+          td
+            alignment-baseline: middle;
+            border-spacing: 2px;
+            display: table-cell;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            div
+              border-spacing: 2px;
+              display: block;
+              p
+                border-spacing: 2px;
+                display: block;
+                margin-bottom: 16px;
+                margin-top: 16px;
+                "not a child of the cell"
+          "\n    "
+          td
+            alignment-baseline: middle;
+            border-spacing: 2px;
+            display: table-cell;
+            padding-bottom: 1px;
+            padding-left: 1px;
+            padding-right: 1px;
+            padding-top: 1px;
+            p
+              border-spacing: 2px;
+              display: block;
+              margin-bottom: 5px;
+              margin-left: 5px;
+              margin-right: 5px;
+              margin-top: 5px;
+              "styled"
+          "\n  "
+        "\n"
+    "\n"
+    p
+      display: block;
+      margin-bottom: 16px;
+      margin-top: 16px;
+    "\n"

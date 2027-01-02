@@ -1,0 +1,1 @@
+- Read a frame's Referrer-Policy by the header's grammar.

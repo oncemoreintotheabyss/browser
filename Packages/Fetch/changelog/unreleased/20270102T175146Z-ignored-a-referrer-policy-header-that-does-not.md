@@ -1,0 +1,1 @@
+- Ignored a Referrer-Policy header that does not match its grammar.

@@ -28,23 +28,11 @@ public final class WebSocketChannel: Sendable {
       (metadata?.additionalServerHeaders ?? []).map { Header(name: $0.0, value: $0.1) })
   }
 
-  /// Opens a connection to `url`, a `ws` or `wss` URL, offering `protocols` and sending
-  /// `headers` with the handshake, directly. A server that refuses the handshake, or that is
-  /// not reached within `timeout`, is a network error.
-  public static func open(
-    url: WebURL,
-    protocols: [String],
-    headers: HeaderList,
-    timeout: Duration
-  ) async throws(NetworkError) -> WebSocketChannel {
-    try await open(
-      url: url, protocols: protocols, headers: headers, timeout: timeout,
-      route: .direct)
-  }
-
-  /// As above, along `route`, and with the TLS options of a `wss` connection: a test's own
-  /// certificate authority. A proxy that cannot be used is a network error too; the
-  /// connection is never made around it.
+  /// Opens a connection to `url`, a `ws` or `wss` URL, along `route`, offering `protocols` and
+  /// sending `headers` with the handshake. A server that refuses the handshake, or that is not
+  /// reached within `timeout`, is a network error, and so is a proxy that cannot be used; the
+  /// connection is never made around it. `tls` has the TLS options of a `wss` connection: a
+  /// test's own certificate authority.
   static func open(
     url: WebURL,
     protocols: [String],

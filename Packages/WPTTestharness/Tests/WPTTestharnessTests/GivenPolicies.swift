@@ -11,6 +11,7 @@ final class GivenPolicies: DocumentPolicies {
   var policyDelivery: (any ContentSecurityPolicyDelivery)?
   var eventHandlerAttributes: (any EventHandlerAttributeChecking)?
   var inlineStyles: (any InlineStyleChecking)?
+  var webSockets: (any WebSocketConnecting)?
 
   let sandboxesOrigin = false
 
@@ -20,7 +21,8 @@ final class GivenPolicies: DocumentPolicies {
     trustedTypes: (any TrustedTypesEnforcement)? = nil,
     policyDelivery: (any ContentSecurityPolicyDelivery)? = nil,
     eventHandlerAttributes: (any EventHandlerAttributeChecking)? = nil,
-    inlineStyles: (any InlineStyleChecking)? = nil
+    inlineStyles: (any InlineStyleChecking)? = nil,
+    webSockets: (any WebSocketConnecting)? = nil
   ) {
     self.scriptPolicy = scriptPolicy
     self.requestPolicy = requestPolicy
@@ -28,6 +30,7 @@ final class GivenPolicies: DocumentPolicies {
     self.policyDelivery = policyDelivery
     self.eventHandlerAttributes = eventHandlerAttributes
     self.inlineStyles = inlineStyles
+    self.webSockets = webSockets
   }
 
   func setServices(of host: DocumentHost) {
@@ -35,6 +38,7 @@ final class GivenPolicies: DocumentPolicies {
     host.policyDelivery = policyDelivery
     host.eventHandlerAttributes = eventHandlerAttributes
     host.inlineStyles = inlineStyles
+    if let webSockets { host.webSockets = webSockets }
   }
 
   func delivered(by headers: [HeaderEntry]) -> any DocumentPolicies { self }

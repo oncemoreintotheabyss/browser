@@ -18,8 +18,10 @@ struct TextGroup: Hashable, Sendable {
   var scrollbarColor = ScrollbarColor.auto
   var tabSize = TabSize.number(8)
   var textAlign = TextAlign.start
+  var textAlignLast = TextAlignLast.auto
   var textCombineUpright = TextCombineUpright.none
   var textIndent = TextIndent.zero
+  var textJustify = TextJustify.auto
   var textShadow: [Shadow] = []
   var textSizeAdjust = TextSizeAdjust.auto
   var textTransform = TextTransform.none
@@ -55,9 +57,11 @@ struct TextGroup: Hashable, Sendable {
     scrollbarColor = try container.value(of: .scrollbarColor, default: scrollbarColor)
     tabSize = try container.value(of: .tabSize, default: tabSize)
     textAlign = try container.value(of: .textAlign, default: textAlign)
+    textAlignLast = try container.value(of: .textAlignLast, default: textAlignLast)
     textCombineUpright = try container.value(
       of: .textCombineUpright, default: textCombineUpright)
     textIndent = try container.value(of: .textIndent, default: textIndent)
+    textJustify = try container.value(of: .textJustify, default: textJustify)
     textShadow = try container.value(of: .textShadow, default: textShadow)
     textSizeAdjust = try container.value(of: .textSizeAdjust, default: textSizeAdjust)
     textTransform = try container.value(of: .textTransform, default: textTransform)
@@ -101,9 +105,11 @@ struct TextGroup: Hashable, Sendable {
     try container.encode(scrollbarColor, as: .scrollbarColor, unless: initial.scrollbarColor)
     try container.encode(tabSize, as: .tabSize, unless: initial.tabSize)
     try container.encode(textAlign, as: .textAlign, unless: initial.textAlign)
+    try container.encode(textAlignLast, as: .textAlignLast, unless: initial.textAlignLast)
     try container.encode(
       textCombineUpright, as: .textCombineUpright, unless: initial.textCombineUpright)
     try container.encode(textIndent, as: .textIndent, unless: initial.textIndent)
+    try container.encode(textJustify, as: .textJustify, unless: initial.textJustify)
     try container.encode(textShadow, as: .textShadow, unless: initial.textShadow)
     try container.encode(textSizeAdjust, as: .textSizeAdjust, unless: initial.textSizeAdjust)
     try container.encode(textTransform, as: .textTransform, unless: initial.textTransform)
@@ -225,6 +231,12 @@ extension ComputedStyle {
     set { text.value.textIndent = newValue }
   }
 
+  /// `text-justify`. Initial value: `auto`.
+  public var textJustify: TextJustify {
+    get { text.value.textJustify }
+    set { text.value.textJustify = newValue }
+  }
+
   /// `tab-size`. Initial value: 8.
   public var tabSize: TabSize {
     get { text.value.tabSize }
@@ -235,6 +247,12 @@ extension ComputedStyle {
   public var textAlign: TextAlign {
     get { text.value.textAlign }
     set { text.value.textAlign = newValue }
+  }
+
+  /// `text-align-last`. Initial value: `auto`.
+  public var textAlignLast: TextAlignLast {
+    get { text.value.textAlignLast }
+    set { text.value.textAlignLast = newValue }
   }
 
   /// `text-combine-upright`. Initial value: `none`. Nothing lays out

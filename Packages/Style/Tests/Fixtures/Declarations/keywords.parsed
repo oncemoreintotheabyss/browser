@@ -78,6 +78,18 @@ text-align: match-parent
   text-align: match-parent
 text-align: justify-all
   text-align: justify
+text-align-last: justify
+  text-align-last: justify
+text-align-last: match-parent
+  text-align-last: match-parent
+text-align-last: justify-all
+  invalid
+text-justify: inter-word
+  text-justify: inter-word
+text-justify: distribute
+  text-justify: inter-character
+text-justify: normal
+  invalid
 direction: rtl
   direction: rtl
 writing-mode: vertical-rl

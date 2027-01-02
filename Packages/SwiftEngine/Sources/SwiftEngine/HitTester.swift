@@ -18,13 +18,14 @@ struct HitTester: Sendable {
   /// and positioned boxes, which Paint draws in another order. Children are
   /// searched even outside their parent, since fragments may overflow it.
   /// A line box, or an anonymous box, under the point gives the node of its
-  /// nearest ancestor that has one.
+  /// nearest ancestor that has one. What comes after a clamp point does not
+  /// show, so it is not under any point.
   func node(at point: Point) -> StyledNodeID? {
     guard let root = fragmentTree.root else { return nil }
     return Self.node(at: point, in: .box(root), parentOrigin: .zero)
   }
 
-  /// The lowest bottom edge of any fragment, or of the root's margin box:
+  /// The lowest bottom edge of any fragment that shows, or of the root's margin box:
   /// the height of the page's content, for scrolling.
   var contentHeight: Double {
     guard let root = fragmentTree.root else { return 0 }
@@ -59,7 +60,7 @@ struct HitTester: Sendable {
     parentOrigin: Point
   ) -> StyledNodeID? {
     let rectangle = absolute(fragment.rectangle, from: parentOrigin)
-    for child in fragment.children.reversed() {
+    for child in fragment.shownChildren.reversed() {
       if let found = node(at: point, in: child, parentOrigin: rectangle.origin) {
         return found
       }
@@ -69,8 +70,8 @@ struct HitTester: Sendable {
 
   private static func lowestEdge(of fragment: Fragment, parentOrigin: Point) -> Double {
     let rectangle = absolute(fragment.rectangle, from: parentOrigin)
-    return fragment.children.reduce(rectangle.origin.y + rectangle.size.height) { lowest, child in
-      max(lowest, lowestEdge(of: child, parentOrigin: rectangle.origin))
+    return fragment.shownChildren.reduce(rectangle.origin.y + rectangle.size.height) {
+      max($0, lowestEdge(of: $1, parentOrigin: rectangle.origin))
     }
   }
 

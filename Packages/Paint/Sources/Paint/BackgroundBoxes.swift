@@ -9,21 +9,33 @@ struct BackgroundBoxes {
   let paddingBox: Rectangle
   let contentBox: Rectangle
 
+  /// The radii of the border box's corners; the other boxes' are inside them.
+  private let radii: CornerRadii
+  private let border: EdgeSizes
+  private let padding: EdgeSizes
+
   /// The glyph runs of the box's text, for `background-clip: text`
   /// (``BackgroundText``); empty when no layer clips to text.
   let text: [GlyphRun]
 
-  init(placed: PlacedBox, snapping: PixelSnapping, text: [GlyphRun] = []) {
+  init(
+    placed: PlacedBox, snapping: PixelSnapping, radii: CornerRadii = .zero, text: [GlyphRun] = []
+  ) {
     borderBox = snapping.snap(placed.borderBox)
     paddingBox = snapping.snap(placed.paddingBox)
     let content = placed.box.contentBox
     contentBox = snapping.snap(
       Rectangle(origin: placed.parentOrigin.offset(by: content.origin), size: content.size))
+    self.radii = radii
+    border = placed.box.border
+    padding = placed.box.padding
     self.text = text
   }
 
   /// Where a layer with this `background-clip` is painted: the box it
-  /// names; for `border-area`, each side of the border box outside the
+  /// names, its corners rounded as that edge's are (CSS Backgrounds 3,
+  /// section 4.3: "backgrounds clip to the curve specified by
+  /// background-clip"); for `border-area`, each side of the border box outside the
   /// padding box (top, right, bottom, left) that has a width; for `text`,
   /// the glyphs of the box's text inside its border box; for
   /// `border-area text`, both. Empty when there is nothing to paint in.
@@ -37,9 +49,9 @@ struct BackgroundBoxes {
     switch clip {
     case .borderArea: borderArea
     case .borderAreaText: borderArea + glyphs
-    case .borderBox: [.rectangle(borderBox)]
-    case .contentBox: [.rectangle(contentBox)]
-    case .paddingBox: [.rectangle(paddingBox)]
+    case .borderBox: [.box(radii.rounding(borderBox))]
+    case .contentBox: [.box(radii.inset(by: border).inset(by: padding).rounding(contentBox))]
+    case .paddingBox: [.box(radii.inset(by: border).rounding(paddingBox))]
     case .text: glyphs
     }
   }
@@ -79,7 +91,7 @@ struct BackgroundBoxes {
     )
     return [top, right, bottom, left]
       .filter { $0.size.width > 0 && $0.size.height > 0 }
-      .map { .rectangle($0) }
+      .map { .box(RoundedRectangle(rectangle: $0)) }
   }
 
   private var glyphs: [BackgroundClipRegion] {

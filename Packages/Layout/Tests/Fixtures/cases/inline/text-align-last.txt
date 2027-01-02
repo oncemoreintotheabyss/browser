@@ -1,0 +1,28 @@
+viewport 64x300
+block node=0 (0,0) 64x100
+  block node=1 (0,0) 64x10
+    line (0,0) 64x10 baseline=8
+      text node=2 (0,0) 64x10 baseline=8 "aa b"
+  block node=3 (0,10) 64x20
+    line (0,10) 64x10 baseline=8
+      text node=4 (0,10) 64x10 baseline=8 "aa bb"
+    line (0,20) 64x10 baseline=8
+      text node=4 (22,20) 20x10 baseline=8 "cc"
+  block node=5 (0,30) 64x20
+    line (0,30) 64x10 baseline=8
+      text node=6 (0,30) 64x10 baseline=8 "aa bb"
+    line (0,40) 64x10 baseline=8
+      text node=6 (44,40) 20x10 baseline=8 "cc"
+  block node=7 (0,50) 64x20
+    line (0,50) 64x10 baseline=8
+      text node=8 (7,50) 50x10 baseline=8 "aa bb"
+    line (0,60) 64x10 baseline=8
+      text node=8 (22,60) 20x10 baseline=8 "cc"
+  block node=9 (0,70) 64x10
+    line (0,70) 64x10 baseline=8
+      text node=10 (0,70) 30x10 baseline=8 "aaa"
+  block node=11 (0,80) 64x20
+    line (0,80) 64x10 baseline=8
+      text node=12 (24,80) 40x10 baseline=8 "aa b"
+    line (0,90) 64x10 baseline=8
+      text node=12 (44,90) 20x10 baseline=8 "cc"

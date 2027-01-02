@@ -116,22 +116,7 @@ extension Fetcher {
   /// https://fetch.spec.whatwg.org/#byte-serializing-a-request-origin
   static func serializedOrigin(_ request: Request) -> String? {
     guard case .origin(let origin) = request.origin else { return nil }
-    return isRedirectTainted(request) ? "null" : origin.serialized
-  }
-
-  /// Whether the request's redirect-taint is not "same-origin": some URL in its URL list is of
-  /// another origin than the one before it, and the request's origin is not the same as that
-  /// earlier one either.
-  ///
-  /// https://fetch.spec.whatwg.org/#concept-request-tainted-origin
-  static func isRedirectTainted(_ request: Request) -> Bool {
-    for (lastURL, url) in zip(request.urlList, request.urlList.dropFirst())
-    where !SameOrigin.check(url.origin, lastURL.origin)
-      && !SameOrigin.check(request.origin, lastURL)
-    {
-      return true
-    }
-    return false
+    return RedirectTaint(of: request) == .sameOrigin ? origin.serialized : "null"
   }
 
   /// Steps 16 to 18 and 25, the cache mode's request headers. With no HTTP cache, only the

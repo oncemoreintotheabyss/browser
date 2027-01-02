@@ -52,28 +52,30 @@ struct HTTP1Head: Sendable {
   /// Adds the field lines of the header section to the response's header list.
   ///
   /// A line that starts with whitespace continues the field before it (obsolete line folding,
-  /// replaced by a space, RFC 9112 section 5.2). Every other line is an error, as WPT
-  /// `fetch/h1-parsing` expects: whitespace before the first field (section 2.2), a line
-  /// whose name is not a token or that has no colon, and a NUL anywhere (RFC 9110 section
-  /// 5.5). The line endings have already turned away CR and LF.
+  /// replaced by a space, RFC 9112 section 5.2). As browsers do, whitespace between a name and
+  /// its colon is dropped, and a field whose name is still not a token is skipped, with the
+  /// lines that continue it. Every other line is an error, as WPT `fetch/h1-parsing` expects:
+  /// whitespace before the first field (section 2.2), a line with no colon, and a NUL anywhere
+  /// (RFC 9110 section 5.5). The line endings have already turned away CR and LF.
   mutating func addFieldLines(_ lines: [[UInt8]]) throws(HTTP1Failure) {
-    var headers: [Header] = []
+    var fields: [Header] = []
     for line in lines {
       let text = line.isomorphicDecoded()
       guard !line.contains(0x00) else { throw .malformed("a NUL in a field line") }
       if let first = text.unicodeScalars.first, HTTPByte.isTabOrSpace(first) {
-        guard !headers.isEmpty else { throw .malformed("whitespace before the first field") }
-        headers[headers.count - 1].value += " " + Header.normalize(text)
+        guard !fields.isEmpty else { throw .malformed("whitespace before the first field") }
+        fields[fields.count - 1].value += " " + Header.normalize(text)
         continue
       }
-      guard let colon = text.firstIndex(of: ":"), Header.isName(String(text[..<colon])) else {
+      guard let colon = text.firstIndex(of: ":") else {
         throw .malformed("not a field line: \(text.prefix(100))")
       }
-      let name = String(text[..<colon])
+      // The line starts with no whitespace, so only what is before the colon is dropped.
+      let name = Header.normalize(String(text[..<colon]))
       let value = Header.normalize(String(text[text.index(after: colon)...]))
-      headers.append(Header(name: name, value: value))
+      fields.append(Header(name: name, value: value))
     }
-    response.headerList = HeaderList(headers)
+    response.headerList = HeaderList(fields.filter { Header.isName($0.name) })
   }
 
   /// Whether the connection stays open after this response (RFC 9112 section 9.3): not when

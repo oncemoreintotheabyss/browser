@@ -29,7 +29,9 @@ Foundation and CryptoKit from the system.
 [http-tests/cache-tests](https://github.com/http-tests/cache-tests) (BSD-3-Clause, Mark Nottingham) at `3942fbfe1f6d23406e55b4120cde61da98080539`, the tests a browser's cache runs (not `browser_skip`, not `cdn_only`).
 `script/test` runs them from the committed export; `script/bootstrap` fetches the suite only for the report's commit.
 
-`CacheTestsConformanceTests` runs each test the way the suite's browser runner does: `CacheTestRun` ports `test-engine/client/test.mjs` (requests, `checkResponse`, the body check, `checkServerRequests`), and `CacheTestServer` ports `test-engine/server/handle-test.mjs` as a fake network under `Fetcher`, with `PrivateCache` in Fetch's default cache mode, each request with a client (the test page, as in the browser runner, so stale-while-revalidate responses are served), a yield after each response so a background revalidation finishes, and a `TestClock` that a pause moves by three seconds.
+`CacheTestsConformanceTests` runs each test the way the suite's browser runner does: `CacheTestRun` ports `test-engine/client/test.mjs` (requests, `checkResponse`, the body check, `checkServerRequests`), and `CacheTestServer` runs upstream's own `test-engine/server/handle-test.mjs` in JavaScriptCore as a network under `Fetcher`, with `PrivateCache` in Fetch's default cache mode, each request with a client (the test page, as in the browser runner, so stale-while-revalidate responses are served), a yield after each response so a background revalidation finishes, and a `TestClock` that a pause moves by three seconds.
+The server's modules are committed as one plain script, `Tests/Fixtures/cache-tests/server.js`, made by `script/export-cache-tests`, which is rerun when the suite's pin moves and stops at an import or export form it does not know.
+The few parts of Node the server uses are ours, in `Tests/Fixtures/cache-tests-node/node-parts.js`, with the test clock as its time: a pause moves the clock.
 Failure messages are upstream's; `CONFORMANCE_VERBOSE=1 script/test` prints them.
 
 Every suite file runs.

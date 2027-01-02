@@ -1,0 +1,1 @@
+Iframe is responding with HTTP headers

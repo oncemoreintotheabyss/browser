@@ -130,7 +130,7 @@ struct LayerPainter {
   /// (`paintTableBackgrounds`).
   mutating func paintBlockBackgrounds(in placed: PlacedBox) {
     if holdsTableCells(placed.box) { return paintTableBackgrounds(in: placed) }
-    for child in placed.box.children {
+    for child in placed.box.shownChildren {
       guard case .box(let box) = child, isInFlowBlock(box) else { continue }
       let childPlaced = PlacedBox(box: box, parentOrigin: placed.origin)
       paintDecorations(of: childPlaced)
@@ -143,7 +143,7 @@ struct LayerPainter {
   /// a new stacking context". Floats are found through the in-flow blocks
   /// around them; a float inside a float is painted with it.
   private mutating func paintFloats(in placed: PlacedBox) {
-    for child in placed.box.children {
+    for child in placed.box.shownChildren {
       guard case .box(let box) = child, box.kind == .block, !isLayer(box) else { continue }
       let childPlaced = PlacedBox(box: box, parentOrigin: placed.origin)
       if isFloat(box) {
@@ -158,7 +158,7 @@ struct LayerPainter {
   /// line.
   private mutating func paintInlineContent(in placed: PlacedBox) {
     paintReplacedContent(of: placed)
-    for child in placed.box.children {
+    for child in placed.box.shownChildren {
       guard case .box(let box) = child else {
         let lineOrigin = placed.origin.offset(by: child.rectangle.origin)
         line = Rectangle(origin: lineOrigin, size: child.rectangle.size)
@@ -261,9 +261,7 @@ struct LayerPainter {
     }
     let image = ReplacedImage(
       placed: placed, content: content, style: styledTree.style(of: node), snapping: snapping)
-    if let command = image.command {
-      commands.append(command)
-    }
+    commands += image.commands
   }
 
   /// Runs `paint` with the box's overflow clip pushed, if it has one.

@@ -23,6 +23,8 @@ struct BoxGroup: Hashable, Sendable {
   var tableLayout = TableLayoutMode.auto
   var textOverflow = TextOverflow.clip
   var transform: [TransformFunction] = []
+  var webkitBoxOrient = WebKitBoxOrient.horizontal
+  var webkitLineClamp = MaximumLines.none
   var whiteSpaceTrim = WhiteSpaceTrim.none
   var zIndex = ZIndex.auto
   var zoom = 1.0
@@ -52,6 +54,8 @@ struct BoxGroup: Hashable, Sendable {
     tableLayout = try container.value(of: .tableLayout, default: tableLayout)
     textOverflow = try container.value(of: .textOverflow, default: textOverflow)
     transform = try container.value(of: .transform, default: transform)
+    webkitBoxOrient = try container.value(of: .webkitBoxOrient, default: webkitBoxOrient)
+    webkitLineClamp = try container.value(of: .webkitLineClamp, default: webkitLineClamp)
     whiteSpaceTrim = try container.value(of: .whiteSpaceTrim, default: whiteSpaceTrim)
     zIndex = try container.value(of: .zIndex, default: zIndex)
     zoom = try container.value(of: .zoom, default: zoom)
@@ -83,6 +87,10 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(tableLayout, as: .tableLayout, unless: initial.tableLayout)
     try container.encode(textOverflow, as: .textOverflow, unless: initial.textOverflow)
     try container.encode(transform, as: .transform, unless: initial.transform)
+    try container.encode(
+      webkitBoxOrient, as: .webkitBoxOrient, unless: initial.webkitBoxOrient)
+    try container.encode(
+      webkitLineClamp, as: .webkitLineClamp, unless: initial.webkitLineClamp)
     try container.encode(whiteSpaceTrim, as: .whiteSpaceTrim, unless: initial.whiteSpaceTrim)
     try container.encode(zIndex, as: .zIndex, unless: initial.zIndex)
     try container.encode(zoom, as: .zoom, unless: initial.zoom)
@@ -222,6 +230,19 @@ extension ComputedStyle {
   public var textOverflow: TextOverflow {
     get { box.value.textOverflow }
     set { box.value.textOverflow = newValue }
+  }
+
+  /// `-webkit-box-orient`. Initial value: `horizontal`.
+  public var webkitBoxOrient: WebKitBoxOrient {
+    get { box.value.webkitBoxOrient }
+    set { box.value.webkitBoxOrient = newValue }
+  }
+
+  /// `-webkit-line-clamp`. Initial value: `none`. ``lineClamp`` says whether
+  /// it takes effect.
+  public var webkitLineClamp: MaximumLines {
+    get { box.value.webkitLineClamp }
+    set { box.value.webkitLineClamp = newValue }
   }
 
   /// `transform`, its functions in the order written, the first applying

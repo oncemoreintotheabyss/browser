@@ -1,0 +1,106 @@
+{
+  "description": "The ellipsis of -webkit-line-clamp: 1 is aligned with the rest of its line: to the right, in the center, at the left end of a right-to-left line, and with the words pushed apart to leave it room.",
+  "source": "own",
+  "viewport": {
+    "width": 200,
+    "height": 400
+  },
+  "tree": {
+    "root": {
+      "node": 0,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 1,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical",
+            "-webkit-line-clamp": 1,
+            "width": 50,
+            "text-align": "right"
+          },
+          "children": [
+            {
+              "node": 2,
+              "text": "aa bbbb"
+            }
+          ]
+        },
+        {
+          "node": 3,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical",
+            "-webkit-line-clamp": 1,
+            "width": 50,
+            "text-align": "center"
+          },
+          "children": [
+            {
+              "node": 4,
+              "text": "aa bbbb"
+            }
+          ]
+        },
+        {
+          "node": 5,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical",
+            "-webkit-line-clamp": 1,
+            "width": 50,
+            "direction": "rtl"
+          },
+          "children": [
+            {
+              "node": 6,
+              "text": "aa bbbb"
+            }
+          ]
+        },
+        {
+          "node": 7,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical",
+            "-webkit-line-clamp": 1,
+            "width": 60,
+            "text-align": "justify"
+          },
+          "children": [
+            {
+              "node": 8,
+              "text": "a b bbbb"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

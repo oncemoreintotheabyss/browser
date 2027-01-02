@@ -87,6 +87,7 @@ struct BlockLayout {
       return layoutContents(adjacency, in: inside, frame: frame, floats: &floats)
     }
     var own = FloatContext()
+    own.lineClamp = adjacency.box.lineClamp.map { LineClamp(limit: $0) }
     return layoutContents(adjacency, in: inside, frame: .formattingContextRoot, floats: &own)
   }
 

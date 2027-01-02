@@ -58,6 +58,10 @@ struct FloatContext: Sendable {
   /// box. See ``ProvisionalFloats``.
   var provisional: [StyledNodeID: Point] = [:]
 
+  /// The lines counted in this context, when a line-clamp container
+  /// establishes it.
+  var lineClamp: LineClamp?
+
   /// Whether no float has been placed.
   var isEmpty: Bool { floats.isEmpty }
 

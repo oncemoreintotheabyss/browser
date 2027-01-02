@@ -1,0 +1,171 @@
+{
+  "description": "display: -webkit-box at 10 in a 100-wide viewport. First: a flex container's row, two 20-wide items side by side. Second: with -webkit-box-orient: vertical, a column of two 100-wide items. Third: with -webkit-line-clamp as well it is a block container, which looks the same while nothing is cut.",
+  "source": "own",
+  "viewport": {
+    "width": 100,
+    "height": 300
+  },
+  "tree": {
+    "root": {
+      "node": 0,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 5,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 1,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 2,
+                  "text": "aa"
+                }
+              ]
+            },
+            {
+              "node": 3,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 4,
+                  "text": "bb"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 10,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical"
+          },
+          "children": [
+            {
+              "node": 6,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 7,
+                  "text": "aa"
+                }
+              ]
+            },
+            {
+              "node": 8,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 9,
+                  "text": "bb"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 15,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical",
+            "-webkit-line-clamp": 9
+          },
+          "children": [
+            {
+              "node": 11,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 12,
+                  "text": "aa"
+                }
+              ]
+            },
+            {
+              "node": 13,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 14,
+                  "text": "bb"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

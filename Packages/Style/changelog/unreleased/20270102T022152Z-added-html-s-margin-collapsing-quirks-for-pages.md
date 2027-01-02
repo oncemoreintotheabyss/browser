@@ -1,0 +1,1 @@
+- Added HTML's margin collapsing quirks for pages in quirks mode.

@@ -1,0 +1,1 @@
+- Ran web-platform-tests' hand-written `referrer-policy/generic/` pages that need no refresh, history traversal, or worker.

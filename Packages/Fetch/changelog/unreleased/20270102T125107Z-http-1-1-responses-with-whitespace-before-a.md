@@ -1,0 +1,1 @@
+- HTTP/1.1 responses with whitespace before a header's colon load, and a header whose name is not a token is skipped, as other browsers do.

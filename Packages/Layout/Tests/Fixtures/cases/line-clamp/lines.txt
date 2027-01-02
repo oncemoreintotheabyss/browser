@@ -1,0 +1,29 @@
+viewport 200x400
+block node=0 (0,0) 200x70
+  block node=1 (0,0) 50x20 margin=[0 150 0 0]
+    line (0,0) 50x10 baseline=8
+      text node=2 (0,0) 40x10 baseline=8 "aaaa"
+    line (0,10) 50x10 baseline=8
+      text node=1 (40,10) 10x10 baseline=8 "…"
+      text node=2 (0,10) 40x10 baseline=8 "bbbb"
+    line (0,20) 50x10 baseline=8 suppressed
+      text node=2 (0,20) 40x10 baseline=8 "cccc"
+    line (0,30) 50x10 baseline=8 suppressed
+      text node=2 (0,30) 40x10 baseline=8 "dddd"
+  block node=3 (0,20) 50x20 margin=[0 150 0 0]
+    line (0,20) 50x10 baseline=8
+      text node=4 (0,20) 40x10 baseline=8 "aaaa"
+    line (0,30) 50x10 baseline=8
+      text node=4 (0,30) 40x10 baseline=8 "bbbb"
+  block node=5 (0,40) 50x20 margin=[0 150 0 0]
+    line (0,40) 50x10 baseline=8
+      text node=6 (0,40) 40x10 baseline=8 "aaaa"
+    line (0,50) 50x10 baseline=8
+      text node=5 (0,50) 10x10 baseline=8 "…"
+    line (0,60) 50x10 baseline=8 suppressed
+      text node=6 (0,60) 50x10 baseline=8 "bbbbb"
+    line (0,70) 50x10 baseline=8 suppressed
+      text node=6 (0,70) 40x10 baseline=8 "cccc"
+  block node=7 (0,60) 200x10
+    line (0,60) 200x10 baseline=8
+      text node=8 (0,60) 20x10 baseline=8 "zz"

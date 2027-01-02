@@ -20,12 +20,6 @@ struct LineTruncator {
   /// lost in adding up widths.
   private static let tolerance = 0.01
 
-  /// What replaces the content hidden at one edge.
-  private struct Mark {
-    var text: String
-    var width: Double
-  }
-
   /// What `line`, whose content goes from `contentLeft` to `contentRight`,
   /// hides, or nil when its content fits or is only clipped.
   func truncation(
@@ -40,7 +34,8 @@ struct LineTruncator {
     if let leftWidth = left?.width, let rightWidth = right?.width, leftWidth + rightWidth > width {
       if style.direction == .leftToRight { left = nil } else { right = nil }
     }
-    let spans = line.children.flatMap { LineSpan.spans(of: $0, offset: 0) }
+    let ellipsis = line.ellipsis.map { [Fragment.text($0)] } ?? []
+    let spans = (line.children + ellipsis).flatMap { LineSpan.spans(of: $0, offset: 0) }
     guard !spans.isEmpty, left != nil || right != nil else { return nil }
     var truncation = LineTruncation()
     if let right {
@@ -58,31 +53,21 @@ struct LineTruncator {
   }
 
   /// The text of an edge's mark and its width, or nil for `clip`.
-  private func mark(_ mark: TextOverflow.Mark) -> Mark? {
-    let text: String
+  private func mark(_ mark: TextOverflow.Mark) -> LineMark? {
     switch mark {
     case .clip: return nil
-    case .ellipsis: text = "\u{2026}"
-    case .string(let string): text = string
+    case .ellipsis: return measurer.ellipsis(for: overflow.node, style: style)
+    case .string(let text):
+      return LineMark(
+        node: overflow.node, text: text, width: measurer.width(of: text, in: style))
     }
-    return Mark(text: text, width: measurer.width(of: text, in: style))
   }
 
-  /// The mark's text, on the line's baseline: "The ellipsis is styled and
-  /// baseline-aligned according to the block." Nothing for an empty string.
-  private func fragment(for mark: Mark, at left: Double, on line: LineFragment) -> [TextFragment] {
+  /// The mark's text, on the line's baseline. Nothing for an empty string.
+  private func fragment(
+    for mark: LineMark, at left: Double, on line: LineFragment
+  ) -> [TextFragment] {
     guard !mark.text.isEmpty else { return [] }
-    let extents = measurer.extents(of: style)
-    return [
-      TextFragment(
-        node: overflow.node,
-        rectangle: Rectangle(
-          left: left, top: line.baseline - extents.ascent, width: mark.width,
-          height: extents.ascent + extents.descent),
-        baseline: extents.ascent,
-        text: mark.text,
-        bidiLevel: style.direction == .rightToLeft ? 1 : 0
-      )
-    ]
+    return [measurer.fragment(for: mark, at: left, on: line, style: style)]
   }
 }

@@ -1,0 +1,1 @@
+- Align the last line of a block, and a line before a forced break, as `text-align-last` says.

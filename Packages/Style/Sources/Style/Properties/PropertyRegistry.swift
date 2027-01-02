@@ -11,6 +11,8 @@ enum PropertyRegistry {
   }
 
   private static let definitions: [String: PropertyDefinition] = [
+    "-webkit-box-orient": WebKitBoxProperties.boxOrient,
+    "-webkit-line-clamp": WebKitBoxProperties.lineClamp,
     "-webkit-text-fill-color": TextFillColorProperty.definition,
     "align-content": FlexProperties.alignContent,
     "align-items": FlexProperties.alignItems,
@@ -202,6 +204,7 @@ enum PropertyRegistry {
     "tab-size": TextProperties.tabSize,
     "table-layout": TableProperties.tableLayout,
     "text-align": TextProperties.textAlign,
+    "text-align-last": TextProperties.textAlignLast,
     "text-combine-upright": TextCombineUprightProperty.definition,
     "text-decoration": TextDecorationProperties.textDecoration,
     "text-decoration-color": TextDecorationProperties.textDecorationColor,
@@ -209,6 +212,7 @@ enum PropertyRegistry {
     "text-decoration-style": TextDecorationProperties.textDecorationStyle,
     "text-decoration-thickness": TextDecorationProperties.textDecorationThickness,
     "text-indent": TextIndentProperty.definition,
+    "text-justify": TextJustifyProperty.definition,
     "text-overflow": TextOverflowProperty.definition,
     "text-shadow": ShadowProperties.textShadow,
     "text-size-adjust": TextSizeAdjustProperty.definition,

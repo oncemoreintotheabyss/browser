@@ -1,0 +1,1 @@
+- Stopped sending `SameSite=Strict` and `Lax` cookies with a request that was redirected through another site, as Safari and the Fetch standard do; a top-level navigation still sends its `Lax` ones.

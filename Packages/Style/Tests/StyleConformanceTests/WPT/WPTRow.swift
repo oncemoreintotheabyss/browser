@@ -308,7 +308,10 @@ struct WPTRow: Sendable {
       }
       let padded = try WPTPortedFile(file: file).padded(
         ported, notPorted: .other("not ported"))
-      try ratchet(path).check(padded, sourceLocation: sourceLocation)
+      let ratchet = ratchet(path)
+      let errata = try WPTPageErrata(of: ratchet.row)
+      let corrected = errata.applied(to: padded, sourceLocation: sourceLocation)
+      try ratchet.check(corrected, errata: errata.count, sourceLocation: sourceLocation)
     }
   }
 

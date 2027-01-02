@@ -11,6 +11,10 @@ enum JustificationClass {
   /// Korean puts spaces between its words.
   case clustered
 
+  /// Scripts that "do not admit gaps between their letters": Arabic and the
+  /// like.
+  case cursive
+
   /// A word separator, which widens itself.
   case space
 
@@ -27,6 +31,8 @@ enum JustificationClass {
       return nil
     } else if Self.clusteredScripts.contains(scalar.script) {
       self = .clustered
+    } else if Self.cursiveScripts.contains(scalar.script) {
+      self = .cursive
     } else {
       self = scalar.isWide ? .block : .other
     }
@@ -36,9 +42,16 @@ enum JustificationClass {
     "Hangul", "Khmer", "Lana", "Lao", "Myanmar", "New_Tai_Lue", "Tai_Le", "Tai_Viet", "Thai",
   ]
 
-  private static let clusteredScripts = Set(
-    clusteredScriptNames.map { u_getPropertyValueEnum(UCHAR_SCRIPT, $0) }
-  )
+  private static let cursiveScriptNames = [
+    "Arabic", "Hanifi_Rohingya", "Mandaic", "Mongolian", "Nko", "Phags_Pa", "Syriac",
+  ]
+
+  private static let clusteredScripts = scripts(named: clusteredScriptNames)
+  private static let cursiveScripts = scripts(named: cursiveScriptNames)
+
+  private static func scripts(named names: [String]) -> Set<Int32> {
+    Set(names.map { u_getPropertyValueEnum(UCHAR_SCRIPT, $0) })
+  }
 }
 
 extension Unicode.Scalar {

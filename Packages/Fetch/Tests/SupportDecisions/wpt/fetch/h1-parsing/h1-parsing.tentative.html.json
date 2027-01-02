@@ -1,0 +1,27 @@
+[
+  {
+    "id": "COLON at <leading> should result in Network Error (fetch)",
+    "supported": false,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/3995, accepted as shipping browsers do"
+  },
+  {
+    "id": "HTAB at <before-colon> should result in Network Error (fetch)",
+    "supported": false,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/3995, accepted as shipping browsers do"
+  },
+  {
+    "id": "HTAB at <in-name> should result in Network Error (fetch)",
+    "supported": false,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/3995, accepted as shipping browsers do"
+  },
+  {
+    "id": "SP at <before-colon> should result in Network Error (fetch)",
+    "supported": false,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/3995, accepted as shipping browsers do"
+  },
+  {
+    "id": "SP at <in-name> should result in Network Error (fetch)",
+    "supported": false,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/3995, accepted as shipping browsers do"
+  }
+]

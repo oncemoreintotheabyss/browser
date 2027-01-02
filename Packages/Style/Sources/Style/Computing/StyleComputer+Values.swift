@@ -36,7 +36,7 @@ extension StyleComputer {
     case .counterIncrement, .counterReset, .counterSet:
       computeCounters(value, for: property, in: &style)
     case .columnSpan, .hyphenateLimitChars, .hyphenateLimitLines, .initialLetter, .maxLines,
-      .textCombineUpright:
+      .textCombineUpright, .webkitLineClamp:
       computeLineCount(value, for: property, in: &style)
     case .offsetAnchor, .offsetDistance, .offsetPath, .offsetPosition, .offsetRotate:
       computeMotion(value, for: property, in: &style)

@@ -1,0 +1,1 @@
+- Clicks pass through lines and boxes cut by a line clamp.

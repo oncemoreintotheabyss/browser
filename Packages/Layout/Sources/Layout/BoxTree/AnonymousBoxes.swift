@@ -54,7 +54,9 @@ enum AnonymousBoxes {
     // first child of its parent element." (CSS Text 3, section 8.1)
     if container.children.contains(where: \.isInFlowBlockLevel) { style.textIndent = .zero }
     let overflow = LineOverflow(of: container)
-    return [Box(kind: .block, node: nil, style: style, children: run, lineOverflow: overflow)]
+    var box = Box(kind: .block, node: nil, style: style, children: run, lineOverflow: overflow)
+    box.enclosingNode = container.node ?? container.enclosingNode
+    return [box]
   }
 
   /// Breaks an inline box around the block-level boxes inside it.

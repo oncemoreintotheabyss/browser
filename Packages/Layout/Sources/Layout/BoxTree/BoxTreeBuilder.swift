@@ -63,7 +63,10 @@ struct BoxTreeBuilder {
       return [Box(kind: .text(text), node: node, style: computedStyle)]
     }
     var style = computedStyle
-    style.display = computedStyle.display.laidOut
+    style.display = computedStyle.displayWithoutWebKitBox.laidOut
+    if case .box(_, .webkitBox, _) = computedStyle.display {
+      style.flexDirection = computedStyle.webkitBoxDirection
+    }
     if let content = tree.replacedContent(of: node) {
       return replacedBoxes(for: node, style: style, content: content)
     }
@@ -76,6 +79,7 @@ struct BoxTreeBuilder {
     case .box, .layoutInternal:
       var box = Box(kind: kind(for: style.display), node: node, style: style)
       box.isFieldset = tree.elementName(of: node) == "fieldset"
+      box.lineClamp = computedStyle.lineClamp
       box.tableSpan = tree.tableSpan(of: node)
       if box.isOutOfFlow {
         // Out-of-flow boxes are blockified (CSS 2, section 9.7). Style has

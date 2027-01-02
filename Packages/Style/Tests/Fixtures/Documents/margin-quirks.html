@@ -1,0 +1,18 @@
+<title>No doctype: margins at the edges of cells and the page</title>
+<body>
+<!-- a comment and white space are not substantial -->
+<h1>first in the page</h1>
+<p>not first</p>
+<table>
+  <tr>
+    <td> <p>first and last</p> </td>
+    <td><p>first</p><p>last</p></td>
+    <td>text<p>after text, last</p></td>
+    <td><ul><li>first and last, not a p</li></ul></td>
+    <td><p> </p>blank and first</td>
+    <td>blank and last<ul><!-- --></ul></td>
+    <td><div><p>not a child of the cell</p></div></td>
+    <td><p style="margin: 5px">styled</p></td>
+  </tr>
+</table>
+<p></p>

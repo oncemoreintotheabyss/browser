@@ -6,14 +6,12 @@ extension AnonymousBoxes {
   /// of children a table or row group cannot hold goes in an anonymous
   /// row, and a run a row cannot hold in an anonymous cell. Cells and
   /// captions are block containers, with their inline runs wrapped as any
-  /// block container's are.
-  ///
-  /// Not done yet: an anonymous table around rows or cells whose parent is
-  /// not a table part.
+  /// block container's are. ``wrappingTableParts(in:)`` adds the tables
+  /// around parts that have none.
   static func fixingTable(_ box: Box) -> Box {
     switch box.tablePart {
     case .tableCell, .tableCaption:
-      return wrappingInlineRuns(in: box)
+      return wrappingInlineRuns(in: wrappingTableParts(in: box))
     case .tableRow:
       return wrapping(box, keeping: [.tableCell], in: .tableCell)
     case .tableRowGroup, .tableHeaderGroup, .tableFooterGroup:

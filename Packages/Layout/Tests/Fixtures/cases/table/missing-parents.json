@@ -1,0 +1,323 @@
+{
+  "description": "Table parts whose parent is not a table get an anonymous one: a block-level table around each run of them in a block, white space between them included, and an inline table in an inline box. A row inside a row is in an anonymous cell, in a table of its own.",
+  "source": "own",
+  "viewport": {
+    "width": 400,
+    "height": 600
+  },
+  "tree": {
+    "root": {
+      "node": 0,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 5,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 1,
+              "style": {
+                "display": "table-cell",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "padding-left": 5
+              },
+              "children": [
+                {
+                  "node": 2,
+                  "text": "a"
+                }
+              ]
+            },
+            {
+              "node": 6,
+              "text": " "
+            },
+            {
+              "node": 3,
+              "style": {
+                "display": "table-cell",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 4,
+                  "text": "bb"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 12,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 9,
+              "style": {
+                "display": "table-row",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 7,
+                  "style": {
+                    "display": "table-cell",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  },
+                  "children": [
+                    {
+                      "node": 8,
+                      "text": "c"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": 13,
+              "text": "t"
+            },
+            {
+              "node": 10,
+              "style": {
+                "display": "table-cell",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 11,
+                  "text": "d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 19,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 20,
+              "text": "x"
+            },
+            {
+              "node": 18,
+              "style": {
+                "display": "inline",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 14,
+                  "style": {
+                    "display": "table-cell",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  },
+                  "children": [
+                    {
+                      "node": 15,
+                      "text": "e"
+                    }
+                  ]
+                },
+                {
+                  "node": 16,
+                  "style": {
+                    "display": "table-cell",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  },
+                  "children": [
+                    {
+                      "node": 17,
+                      "text": "f"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": 21,
+              "text": "y"
+            }
+          ]
+        },
+        {
+          "node": 31,
+          "style": {
+            "display": "table",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 30,
+              "style": {
+                "display": "table-row-group",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 29,
+                  "style": {
+                    "display": "table-row",
+                    "font-family": [
+                      {
+                        "name": "Ahem"
+                      }
+                    ],
+                    "font-size": 10
+                  },
+                  "children": [
+                    {
+                      "node": 22,
+                      "style": {
+                        "display": "table-cell",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10
+                      },
+                      "children": [
+                        {
+                          "node": 23,
+                          "text": "g"
+                        }
+                      ]
+                    },
+                    {
+                      "node": 28,
+                      "style": {
+                        "display": "table-row",
+                        "font-family": [
+                          {
+                            "name": "Ahem"
+                          }
+                        ],
+                        "font-size": 10
+                      },
+                      "children": [
+                        {
+                          "node": 24,
+                          "style": {
+                            "display": "table-cell",
+                            "font-family": [
+                              {
+                                "name": "Ahem"
+                              }
+                            ],
+                            "font-size": 10
+                          },
+                          "children": [
+                            {
+                              "node": 25,
+                              "text": "h"
+                            }
+                          ]
+                        },
+                        {
+                          "node": 26,
+                          "style": {
+                            "display": "table-cell",
+                            "font-family": [
+                              {
+                                "name": "Ahem"
+                              }
+                            ],
+                            "font-size": 10
+                          },
+                          "children": [
+                            {
+                              "node": 27,
+                              "text": "i"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

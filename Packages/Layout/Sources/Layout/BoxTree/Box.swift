@@ -88,8 +88,10 @@ struct Box: Hashable, Sendable {
     return false
   }
 
-  /// The table part the box is, or nil when it is none.
+  /// The table part the box is, or nil when it is none. A text box carries
+  /// its parent's style, so it is never one itself.
   var tablePart: DisplayInternal? {
+    if case .text = kind { return nil }
     if case .layoutInternal(let part) = style.display { return part }
     return nil
   }

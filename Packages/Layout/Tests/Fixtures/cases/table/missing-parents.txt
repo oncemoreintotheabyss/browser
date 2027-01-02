@@ -1,0 +1,53 @@
+viewport 400x600
+block node=0 (0,0) 400x60
+  block node=1 (0,0) 400x10
+    block anonymous (0,0) 35x10 margin=[0 365 0 0]
+      block anonymous (0,0) 35x10
+        block node=2 (0,0) 15x10 padding=[0 0 0 5]
+          line (5,0) 10x10 baseline=8
+            text node=3 (5,0) 10x10 baseline=8 "a"
+        block node=5 (15,0) 20x10
+          line (15,0) 20x10 baseline=8
+            text node=6 (15,0) 20x10 baseline=8 "bb"
+  block node=7 (0,10) 400x30
+    block anonymous (0,10) 10x10 margin=[0 390 0 0]
+      block node=8 (0,10) 10x10
+        block node=9 (0,10) 10x10
+          line (0,10) 10x10 baseline=8
+            text node=10 (0,10) 10x10 baseline=8 "c"
+    block anonymous (0,20) 400x10
+      line (0,20) 400x10 baseline=8
+        text node=11 (0,20) 10x10 baseline=8 "t"
+    block anonymous (0,30) 10x10 margin=[0 390 0 0]
+      block anonymous (0,30) 10x10
+        block node=12 (0,30) 10x10
+          line (0,30) 10x10 baseline=8
+            text node=13 (0,30) 10x10 baseline=8 "d"
+  block node=14 (0,40) 400x10
+    line (0,40) 400x10 baseline=8
+      text node=15 (0,40) 10x10 baseline=8 "x"
+      inline node=16 (10,40) 20x10
+        atomicInline anonymous (10,40) 20x10
+          block anonymous (10,40) 20x10
+            block node=17 (10,40) 10x10
+              line (10,40) 10x10 baseline=8
+                text node=18 (10,40) 10x10 baseline=8 "e"
+            block node=19 (20,40) 10x10
+              line (20,40) 10x10 baseline=8
+                text node=20 (20,40) 10x10 baseline=8 "f"
+      text node=21 (30,40) 10x10 baseline=8 "y"
+  block node=22 (0,50) 30x10 margin=[0 370 0 0]
+    block node=23 (0,50) 30x10
+      block node=24 (0,50) 30x10
+        block node=25 (0,50) 10x10
+          line (0,50) 10x10 baseline=8
+            text node=26 (0,50) 10x10 baseline=8 "g"
+        block anonymous (10,50) 20x10
+          block anonymous (10,50) 20x10
+            block node=27 (10,50) 20x10
+              block node=28 (10,50) 10x10
+                line (10,50) 10x10 baseline=8
+                  text node=29 (10,50) 10x10 baseline=8 "h"
+              block node=30 (20,50) 10x10
+                line (20,50) 10x10 baseline=8
+                  text node=31 (20,50) 10x10 baseline=8 "i"

@@ -22,7 +22,7 @@ struct BoxTreeBuilder {
     box.isRoot = true
     box.children = tree.children(of: root).flatMap(boxes)
     takeOutsideMarker(from: &box)
-    return AnonymousBoxes.wrappingInlineRuns(in: box)
+    return AnonymousBoxes.wrappingInlineRuns(in: AnonymousBoxes.wrappingTableParts(in: box))
   }
 
   /// Moves a list item's `::marker` box out of its children when
@@ -92,6 +92,7 @@ struct BoxTreeBuilder {
       if box.isFlexContainer { return [AnonymousBoxes.wrappingFlexItems(in: box)] }
       if box.isGridContainer { return [AnonymousBoxes.wrappingGridItems(in: box)] }
       if box.isTable || box.tablePart != nil { return [AnonymousBoxes.fixingTable(box)] }
+      box = AnonymousBoxes.wrappingTableParts(in: box)
       return box.kind == .inline
         ? AnonymousBoxes.splittingAroundBlocks(box)
         : [AnonymousBoxes.wrappingInlineRuns(in: box)]

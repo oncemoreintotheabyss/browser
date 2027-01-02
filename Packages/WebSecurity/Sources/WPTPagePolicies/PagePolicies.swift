@@ -1,5 +1,6 @@
 import DOM
 import Foundation
+import MIMESniffing
 import ScriptEngineInterface
 import WebSecurity
 import WebURL
@@ -18,6 +19,9 @@ final class PagePolicies {
   /// The origin `'self'` stands for when it is not the document's URL's: the one it stands for
   /// in the policies the document inherited.
   private let inheritedSelfOrigin: WebURL.Origin?
+
+  /// The response's `X-Frame-Options` values, got, decoded, and split; nil for none.
+  private let frameOptions: [String]?
 
   /// The `<meta>` elements found delivering a policy. An about:blank document made in this one
   /// has a tree of its own, whose elements may have the same IDs, so an element counts only
@@ -42,12 +46,42 @@ final class PagePolicies {
         responseURL: WebURL("http://web-platform.test:8000/")!
       ).policies
     inheritedSelfOrigin = nil
+    let options = values("x-frame-options")
+    frameOptions =
+      options.isEmpty ? nil : MIMEType.splitHeaderValue(options.joined(separator: ", "))
   }
 
   /// A clone of `list`, the policies of the document this one is made in.
   init(inheriting list: CSPList) {
     initialPolicies = list.policies
     inheritedSelfOrigin = list.selfOrigin
+    frameOptions = nil
+  }
+
+  /// Whether the response at `url` that delivered the policies may be framed in documents with
+  /// `ancestorOrigins`, its parent's first, by its `frame-ancestors` directives and its
+  /// `X-Frame-Options`; `origin` is the one its document would have. Policies a document
+  /// inherited came with no response of its own to check. A violation is not reported (#671).
+  ///
+  /// https://w3c.github.io/webappsec-csp/#frame-ancestors-navigation-response
+  /// https://html.spec.whatwg.org/multipage/document-lifecycle.html#the-x-frame-options-header
+  func allowsFraming(
+    at url: String, origin: DocumentOrigin, ancestorOrigins: [DocumentOrigin]
+  ) -> Bool {
+    guard inheritedSelfOrigin == nil, let url = WebURL(url) else { return true }
+    let list = CSPList(policies: initialPolicies, selfOrigin: url.origin)
+    let ancestors = ancestorOrigins.map(Self.webOrigin)
+    return !list.shouldBlockNavigationResponse(at: url, ancestorOrigins: ancestors).isBlocked
+      && XFrameOptions.allowsFraming(
+        values: frameOptions, cspList: list, destinationOrigin: Self.webOrigin(origin),
+        containerOrigins: ancestors)
+  }
+
+  private static func webOrigin(_ origin: DocumentOrigin) -> WebURL.Origin {
+    switch origin {
+    case .opaque: .opaque
+    case .tuple(let serialized): WebURL(serialized)?.origin ?? .opaque
+    }
   }
 
   /// Whether a header delivered a policy, enforced or report-only.

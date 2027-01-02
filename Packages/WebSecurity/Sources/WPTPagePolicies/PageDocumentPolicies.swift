@@ -37,6 +37,12 @@ public final class PageDocumentPolicies: DocumentPolicies {
 
   public var sandboxesOrigin: Bool { policies.sandboxesOrigin }
 
+  public func allowsFraming(
+    at url: String, origin: DocumentOrigin, ancestorOrigins: [DocumentOrigin]
+  ) -> Bool {
+    policies.allowsFraming(at: url, origin: origin, ancestorOrigins: ancestorOrigins)
+  }
+
   /// The document's CSP list as it is now, for a caller whose fetcher checks each request
   /// itself, at each redirect and on its response too, in place of ``requestPolicy``.
   public func cspList(of document: NodeID, in tree: DOMTree) -> CSPList {

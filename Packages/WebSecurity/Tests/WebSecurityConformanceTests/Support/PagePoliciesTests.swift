@@ -100,4 +100,50 @@ import WebURL
     #expect(!sandboxes("Content-Security-Policy-Report-Only", "sandbox"))
     #expect(!sandboxes("Content-Security-Policy", "script-src 'self'"))
   }
+
+  /// Whether a response at `https://example.org/` with these headers loads in a frame whose
+  /// containers have `ancestors`.
+  private func isFramed(
+    _ headers: [(name: String, value: String)], in ancestors: [String]
+  ) -> Bool {
+    PagePolicies(servedHeaders: headers.map { HeaderEntry(name: $0.name, value: $0.value) })
+      .allowsFraming(
+        at: "https://example.org/frame.html", origin: .tuple("https://example.org"),
+        ancestorOrigins: ancestors.map { DocumentOrigin.tuple($0) })
+  }
+
+  @Test func frameAncestorsIsCheckedAgainstEveryAncestor() {
+    let policy = [(name: "Content-Security-Policy", value: "frame-ancestors 'self'")]
+    let reportOnly = [(name: "Content-Security-Policy-Report-Only", value: policy[0].value)]
+    let nested = ["https://example.org", "https://example.com"]
+
+    #expect(isFramed(policy, in: []))
+    #expect(isFramed(policy, in: ["https://example.org"]))
+    #expect(!isFramed(policy, in: nested))
+    #expect(isFramed(reportOnly, in: nested))
+  }
+
+  @Test func frameOptionsAreSplitAndYieldToFrameAncestors() {
+    let options = { (value: String) in (name: "X-Frame-Options", value: value) }
+    let policy = (name: "Content-Security-Policy", value: "frame-ancestors *")
+    let sameOrigin = ["https://example.org"]
+
+    #expect(!isFramed([options("DENY")], in: sameOrigin))
+    #expect(isFramed([options("DENY")], in: []))
+    #expect(isFramed([options("SAMEORIGIN, sameorigin")], in: sameOrigin))
+    #expect(!isFramed([options("SAMEORIGIN"), options("ALLOWALL")], in: sameOrigin))
+    #expect(!isFramed([options("SAMEORIGIN")], in: ["https://example.com"]))
+    #expect(isFramed([options("DENY"), policy], in: sameOrigin))
+  }
+
+  @Test func inheritedPoliciesDoNotCheckFraming() throws {
+    let parents = CSPList(
+      contentSecurityPolicy: ["frame-ancestors 'none'"], contentSecurityPolicyReportOnly: [],
+      responseURL: try #require(WebURL("https://example.org/page.html")))
+
+    #expect(
+      PagePolicies(inheriting: parents).allowsFraming(
+        at: "about:srcdoc", origin: .tuple("https://example.org"),
+        ancestorOrigins: [.tuple("https://example.org")]))
+  }
 }

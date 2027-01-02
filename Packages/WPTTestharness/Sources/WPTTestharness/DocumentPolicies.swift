@@ -25,6 +25,18 @@ public protocol DocumentPolicies: AnyObject {
   /// https://html.spec.whatwg.org/multipage/browsers.html#csp-derived-sandboxing-flags
   var sandboxesOrigin: Bool { get }
 
+  /// Whether the document may load in a frame, by the response that delivered these policies:
+  /// its `frame-ancestors` directives and its `X-Frame-Options`. Always, for policies the
+  /// document inherited. `url` is the response's, `origin` the one the document would have,
+  /// and `ancestorOrigins` those of the documents the frame is in, its parent's first; empty
+  /// for a popup.
+  ///
+  /// https://html.spec.whatwg.org/multipage/document-lifecycle.html#the-x-frame-options-header
+  /// https://w3c.github.io/webappsec-csp/#frame-ancestors-navigation-response
+  func allowsFraming(
+    at url: String, origin: DocumentOrigin, ancestorOrigins: [DocumentOrigin]
+  ) -> Bool
+
   /// Gives the document's host the services that answer for its policies: `trustedTypes`,
   /// `policyDelivery`, `eventHandlerAttributes`, `inlineStyles`, `webSockets`, and
   /// `baseURLs`. One it leaves alone is the page's. The run replaces the host's fetcher,

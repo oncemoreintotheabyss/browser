@@ -34,13 +34,33 @@ struct FrameDocument {
   /// window's: the harness of the page does not see them. Nor does it see the window's own
   /// `testharnessreport.js`, which is not run, so that only the page reports results.
   /// `frames`, the run's, gives the window what its own requests, frames, and scripts go
-  /// through.
+  /// through. A document whose response may not be framed there loads as an error document
+  /// instead: an empty one with an opaque origin.
   func load(into navigation: FrameNavigation, of frames: PageFrames) {
     guard let window = navigation.makeWindow() else { return navigation.finish() }
+    let sandboxesOrigin = navigation.sandboxesOrigin || policies?.sandboxesOrigin == true
+    let origin = URLOrigin.origin(
+      of: originURL, isSandboxed: sandboxesOrigin, urls: window.host.urls)
+    if allowsFraming(in: window, origin: origin) {
+      load(into: window, origin: origin, of: frames)
+    } else {
+      FrameDocument(html: "", url: url, baseURL: baseURL)
+        .load(into: window, origin: .opaque(OpaqueOriginID()), of: frames)
+    }
+    navigation.finish()
+  }
+
+  /// Whether the document's response lets the documents `window` is framed in frame it.
+  private func allowsFraming(in window: FrameWindow, origin: DocumentOrigin?) -> Bool {
+    policies?.allowsFraming(
+      at: url, origin: origin ?? .opaque(OpaqueOriginID()),
+      ancestorOrigins: window.host.ancestorOrigins) ?? true
+  }
+
+  private func load(into window: FrameWindow, origin: DocumentOrigin?, of frames: PageFrames) {
     window.host.referrer = referrer
     frames.connect(window.host, policies: policies)
     let policy = PageScriptPolicy(checking: policies?.scriptPolicy)
-    let sandboxesOrigin = navigation.sandboxesOrigin || policies?.sandboxesOrigin == true
     let page = scriptPage(of: frames.page)
     let scripts = ((try? PageScriptFiles(page: page).sources(for: html)) ?? [:])
       .filter { !$0.value.url.hasSuffix(PageScriptFiles.reportPath) }
@@ -52,9 +72,8 @@ struct FrameDocument {
         },
         document: window.host),
       aboutBaseURL: url == "about:srcdoc" ? baseURL : nil,
-      origin: URLOrigin.origin(
-        of: originURL, isSandboxed: sandboxesOrigin, urls: window.host.urls),
-      host: window.host, referrerPolicy: referrerPolicy, documentURL: url, policy: policy,
+      origin: origin, host: window.host, referrerPolicy: referrerPolicy, documentURL: url,
+      policy: policy,
       fetches: frames.scriptFetches(for: page))
     var tree = DocumentTree()
     let document = markup.parse(html, into: &tree, scripts: &runner)
@@ -65,7 +84,6 @@ struct FrameDocument {
     runner.runner.finishParsing(in: &tree)
     window.host.tree = tree
     window.host.finishLoading()
-    navigation.finish()
   }
 
   /// How the document is parsed: by its URL's extension, as wptserve's content type for the

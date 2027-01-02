@@ -30,7 +30,7 @@ let package = Package(
     // Tests only: read the generated security-features pages' markup and script.
     .package(path: "../HTMLParser"),
     .package(path: "../JSParser"),
-    // Tests only: Fetch's "get, decode, and split" for the X-Frame-Options values.
+    // WPTPagePolicies and the tests: Fetch's "get, decode, and split" for the X-Frame-Options values.
     .package(path: "../MIMESniffing"),
     // Tests only: counts the subtests of the files not run yet.
     .package(path: "../WPTSubtests"),
@@ -61,8 +61,8 @@ let package = Package(
     .target(
       name: "WPTPagePolicies",
       dependencies: [
-        "DOM", "HTMLElements", "ScriptEngineInterface", "Style", "WebSecurity", "WebURL",
-        "WPTTestharness",
+        "DOM", "HTMLElements", "MIMESniffing", "ScriptEngineInterface", "Style", "WebSecurity",
+        "WebURL", "WPTTestharness",
         .product(name: "PageStyle", package: "Style"),
       ],
       swiftSettings: [

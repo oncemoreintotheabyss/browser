@@ -1,0 +1,1 @@
+- The partitioned, third-party, schemeful same-site, and origin-bound cookie pages run in Fetch, which reports them.

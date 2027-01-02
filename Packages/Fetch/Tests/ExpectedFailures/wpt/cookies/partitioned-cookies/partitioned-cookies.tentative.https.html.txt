@@ -1,0 +1,2 @@
+Partitioned cookies are not accessible on a different top-level site via DOM
+Partitioned cookies are not accessible on a different top-level site via HTTP

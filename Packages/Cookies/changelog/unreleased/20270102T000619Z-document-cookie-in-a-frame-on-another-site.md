@@ -1,0 +1,1 @@
+- document.cookie in a frame on another site no longer reads or sets SameSite=Strict and Lax cookies.

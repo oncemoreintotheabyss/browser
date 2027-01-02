@@ -179,7 +179,7 @@ Every window counts as a top-level one: an iframe's document has a quota of its 
 `QuotaExceededError` (#2790), a `DOMException` with its `quota` and `requested`.
 Its text response is decoded by the host's `TextEncodings.decode`, so a byte order mark overrides the charset there, not in the bindings.
 The window's `cookieStore` and `CookieStore` when the host has `CookieStoreAccess` (#1212): the methods convert their arguments and the page answers, running the method steps and the algorithms (Cookies' `ScriptCookieStore`).
-`document.cookie` (#2974): the host's `DocumentCookieAccess` reads and writes the cookie string for the document's URL, synchronously.
+`document.cookie` (#2974): the host's `DocumentCookieAccess` reads and writes the cookie string for the document's URL, synchronously, given the origins of the document and its ancestors.
 A cookie-averse document reads "" and ignores writes: any document but the window's own, and any whose URL is not HTTP(S).
 Without the seam, the attribute reads "" too.
 The opaque-origin `SecurityError` is not thrown, since every document with an opaque origin the bindings make (a sandboxed iframe aside) has a URL that is not HTTP(S).

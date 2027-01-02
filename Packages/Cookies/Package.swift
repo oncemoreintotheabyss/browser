@@ -51,7 +51,7 @@ let package = Package(
     ),
     .target(
       name: "DocumentCookies",
-      dependencies: ["Cookies", "Infra", "ScriptEngineInterface", "WebURL"],
+      dependencies: ["Cookies", "DOM", "Infra", "ScriptEngineInterface", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
@@ -69,7 +69,7 @@ let package = Package(
     // Unit tests: `swift test --filter CookiesTests` is the fast loop.
     .testTarget(
       name: "CookiesTests",
-      dependencies: ["Cookies", "CookiesTestSupport", "DocumentCookies", "WebURL"],
+      dependencies: ["Cookies", "CookiesTestSupport", "DocumentCookies", "DOM", "WebURL"],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]

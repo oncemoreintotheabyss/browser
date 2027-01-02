@@ -1,0 +1,1 @@
+- The last letter before an ellipsis is no longer cut where it leans past its width.

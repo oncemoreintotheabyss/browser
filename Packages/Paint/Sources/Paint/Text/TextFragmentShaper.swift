@@ -29,12 +29,20 @@ struct TextFragmentShaper {
     )
   }
 
-  /// The fragment's glyph runs, none of them empty.
-  func glyphRuns(of text: TextFragment, parentOrigin: Point) -> [GlyphRun] {
+  /// The fragment's glyph runs, none of them empty, less what `text-overflow`
+  /// hides when it is on a line with a `visiblePart`.
+  func glyphRuns(
+    of text: TextFragment, parentOrigin: Point, visiblePart: VisiblePart? = nil
+  ) -> [GlyphRun] {
     guard text.text.contains(where: { $0 != " " && $0 != "\t" }) else { return [] }
     let style = styledTree.style(of: text.node)
-    let isSpaced =
-      style.letterSpacing != 0 || style.wordSpacing != 0 || text.spaceJustification != nil
+    let origin = origin(of: text, parentOrigin: parentOrigin)
+    let visible = visiblePart?.characters(of: text, at: origin.x)
+    let isCut = visible.map { $0 != 0..<text.text.utf16.count } ?? false
+    // A cut fragment is shaped without ligatures, whose letters Layout measured
+    // with them, so its glyphs go by the carets as well.
+    let goesByCarets =
+      isCut || style.letterSpacing != 0 || style.wordSpacing != 0 || text.spaceJustification != nil
     // A right-to-left fragment's text is in logical order (Layout's
     // contract): shaping it right to left puts its glyphs in visual order.
     return textShaper.glyphRuns(
@@ -42,9 +50,10 @@ struct TextFragmentShaper {
       style: style,
       color: Color(style.webkitTextFillColor.resolved(currentColor: style.color)),
       at: TextPlacement(
-        origin: origin(of: text, parentOrigin: parentOrigin),
+        origin: origin,
         direction: text.isRightToLeft ? .rightToLeft : .leftToRight,
-        caretPositions: isSpaced ? text.caretPositions : nil
+        caretPositions: goesByCarets ? text.caretPositions : nil,
+        visibleCharacters: isCut ? visible : nil
       )
     ).filter { !$0.glyphs.isEmpty }
   }

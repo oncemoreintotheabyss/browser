@@ -55,9 +55,11 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
   Fragments of only spaces and tabs are skipped.
   Runs from fallback fonts follow each other by their advances.
   A fragment with an odd bidi level (`isRightToLeft`) is shaped right to left, so its logical-order text comes out in visual order with Arabic joined and mirrored characters mirrored (`TextPlacement.direction`).
-- Fragments after a clamp point (`isSuppressed`) are not painted, and the `ellipsis` of the last line that shows is painted after its children, inside its `text-overflow` clip.
-- `text-overflow`: a line with a `truncation` is clipped to its visible part, positioned boxes on it included, and its marks are drawn after it (`LayerPainter+TextOverflow`).
-  Slanted ink is cut at the edge ([#4220](https://github.com/oncemoreintotheabyss/browser/issues/4220)), and a `background-clip: text` background still shows the hidden text ([#4219](https://github.com/oncemoreintotheabyss/browser/issues/4219)).
+- Fragments after a clamp point (`isSuppressed`) are not painted, and the `ellipsis` of the last line that shows is painted after its children, and hidden by `text-overflow` as they are.
+- `text-overflow`: on a line with a `truncation`, only what is in its `VisiblePart` is painted, and its marks after it (`LayerPainter+TextOverflow`).
+  Hidden characters have no glyphs, in the line and in a `background-clip: text` clip, so the ink of the last one that shows is whole.
+  Highlights, decorations, and boxes that cross the edge are clipped there, and so is every positioned box on the line.
+  Where the edge falls inside a ligature the font requires, the whole glyph is drawn.
 - Text decorations (CSS Text Decoration 3 and 4): each text fragment takes the decorations of its element and of the ancestors they propagate from, stopping after an atomic inline, a float, or an absolutely positioned box (`TextDecorationPainter`).
   Each decorating box draws in its own `text-decoration-color` (`currentcolor` its own `color`), style, and thickness (`auto` and `from-font` the font's underline thickness, at least one device pixel), from its own font's metrics (`GlyphRunShaping.fontMetrics(of:)`): underlines at the font's underline position moved by `text-underline-offset`, overlines at the ascent, line-throughs at half the x-height, across the whole fragment, spaces included.
   Underlines and overlines are painted before the text, line-throughs after, outer boxes' first.

@@ -88,15 +88,20 @@ struct PlaceholderSearch {
     path: [Int],
     origin: Point
   ) -> FoundPlaceholder.Ancestor {
-    FoundPlaceholder.Ancestor(
+    // A table's `position` is its wrapper box's, which has no border (CSS
+    // Tables 3, section 3.6.1).
+    let paddingBox =
+      box.tableGrid == nil
+      ? Rectangle(
+        origin: Point(x: origin.x + box.border.left, y: origin.y + box.border.top),
+        size: box.paddingBox.size)
+      : Rectangle(origin: origin, size: box.borderBox.size)
+    return FoundPlaceholder.Ancestor(
       path: path,
       node: box.node,
       kind: box.kind,
       origin: origin,
-      paddingBox: Rectangle(
-        origin: Point(x: origin.x + box.border.left, y: origin.y + box.border.top),
-        size: box.paddingBox.size
-      ),
+      paddingBox: paddingBox,
       contentBox: Rectangle(
         origin: Point(
           x: origin.x + box.border.left + box.padding.left,

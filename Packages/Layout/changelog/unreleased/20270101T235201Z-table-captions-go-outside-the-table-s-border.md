@@ -1,0 +1,1 @@
+- Table captions go outside the table's border, above it or below it as `caption-side` says, and a table is at least as wide as they need.

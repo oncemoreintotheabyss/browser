@@ -1,0 +1,49 @@
+viewport 400x600
+block node=0 (0,0) 400x158
+  block node=1 (0,0) 56x46 margin=[0 344 0 0] border=[5 5 5 5] padding=[3 3 3 3] grid=(0,10) 56x26
+    block node=2 (0,0) 56x10
+      line (0,0) 56x10 baseline=8
+        text node=3 (0,0) 20x10 baseline=8 "aa"
+    block node=6 (8,18) 40x10
+      block node=7 (8,18) 40x10
+        block node=8 (8,18) 40x10
+          line (8,18) 40x10 baseline=8
+            text node=9 (8,18) 40x10 baseline=8 "cccc"
+    block node=4 (0,36) 56x10
+      line (0,36) 56x10 baseline=8
+        text node=5 (0,36) 20x10 baseline=8 "bb"
+  block node=10 (0,46) 60x40 margin=[0 340 0 0] border=[5 5 5 5] grid=(0,20) 60x20
+    block node=11 (0,46) 60x20
+      line (0,46) 60x10 baseline=8
+        text node=12 (0,46) 60x10 baseline=8 "dddddd"
+      line (0,56) 60x10 baseline=8
+        text node=12 (0,56) 20x10 baseline=8 "ee"
+    block node=13 (5,71) 50x10
+      block node=14 (5,71) 50x10
+        block node=15 (5,71) 50x10
+          line (5,71) 50x10 baseline=8
+            text node=16 (5,71) 10x10 baseline=8 "f"
+  block node=17 (0,93) 80x45 margin=[7 320 0 0] grid=(0,35) 80x10
+    block node=18 (10,97) 70x10 margin=[4 0 6 10]
+      line (10,97) 70x10 baseline=8
+        text node=19 (10,97) 10x10 baseline=8 "g"
+    block node=20 (0,118) 80x10 margin=[5 0 0 0]
+      line (0,118) 80x10 baseline=8
+        text node=21 (0,118) 10x10 baseline=8 "h"
+    block node=22 (0,128) 80x10
+      block node=23 (0,128) 80x10
+        block node=24 (0,128) 80x10
+          line (0,128) 80x10 baseline=8
+            text node=25 (0,128) 10x10 baseline=8 "i"
+  block node=26 (0,138) 400x20
+    line (0,138) 400x20 baseline=18
+      text node=27 (0,148) 10x10 baseline=8 "x"
+      atomicInline node=28 (10,138) 10x20 grid=(0,10) 10x10
+        block node=29 (10,138) 10x10
+          line (10,138) 10x10 baseline=8
+            text node=30 (10,138) 10x10 baseline=8 "j"
+        block node=31 (10,148) 10x10
+          block node=32 (10,148) 10x10
+            block node=33 (10,148) 10x10
+              line (10,148) 10x10 baseline=8
+                text node=34 (10,148) 10x10 baseline=8 "k"

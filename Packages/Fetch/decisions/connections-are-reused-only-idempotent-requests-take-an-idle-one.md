@@ -8,4 +8,5 @@ Idle connections are closed after 30 seconds, six kept per endpoint, the clock p
 One task per pool sleeps until the oldest is due, and only while any is idle, so a pool at rest wakes nothing.
 The pool belongs to a `NetworkFrameworkHTTP` value, shared by its copies; the app's engine keeps one for its lifetime.
 When no value holds the pool any more it closes its idle connections, since Network.framework keeps a connection open until it is cancelled; a pooled connection holds its pool weakly for that.
-Rejected: retrying every method that got no response (a `POST` might have been processed), and a `Connection: keep-alive` header, which HTTP/1.1 does not need.
+An HTTP/1.1 request says `Connection: keep-alive`, which the protocol does not need but every shipping browser sends and web-platform-tests check for (#4279).
+Rejected: retrying every method that got no response (a `POST` might have been processed).

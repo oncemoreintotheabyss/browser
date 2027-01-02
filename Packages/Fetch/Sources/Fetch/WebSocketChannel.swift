@@ -123,8 +123,8 @@ public final class WebSocketChannel: Sendable {
     let received = OneShotResult<WebSocketChannelEvent>()
     let event = try? await received.wait(
       start: {
-        connection.receiveMessage { content, context, _, error in
-          received.deliver(.success(Self.event(content, context, error)))
+        connection.receiveMessage { content, context, _, _ in
+          received.deliver(.success(Self.event(content, context)))
         }
       },
       onCancel: { [connection] in connection.cancel() })
@@ -140,15 +140,15 @@ public final class WebSocketChannel: Sendable {
   }
 
   private static func event(
-    _ content: Data?, _ context: NWConnection.ContentContext?, _ error: NWError?
+    _ content: Data?, _ context: NWConnection.ContentContext?
   ) -> WebSocketChannelEvent {
     let bytes = Array(content ?? Data())
-    // A server that closes the TCP connection right after its Close frame gets the frame here
-    // with the error that followed it, so a Close frame or a message counts even with an error.
+    // What a server sent just before the connection ended comes with the error of its end, so
+    // a frame counts even with an error. An empty message has no content, just as a connection
+    // that ended without a frame has none, but only a frame has metadata.
     guard
       let metadata = context?.protocolMetadata(definition: NWProtocolWebSocket.definition)
-        as? NWProtocolWebSocket.Metadata,
-      error == nil || content != nil || metadata.opcode == .close
+        as? NWProtocolWebSocket.Metadata
     else { return .closed(code: 1006, reason: "", wasClean: false) }
     switch metadata.opcode {
     case .text: return .message(.text(String(decoding: bytes, as: UTF8.self)))

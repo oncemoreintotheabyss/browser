@@ -1,0 +1,1 @@
+- Box shadows, background images and gradients, and images follow the box's rounded corners.

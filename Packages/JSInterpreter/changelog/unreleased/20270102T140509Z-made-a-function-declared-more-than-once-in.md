@@ -1,0 +1,1 @@
+- Made a function declared more than once in a sloppy mode block callable after the block, each declaration assigning it as it is reached.

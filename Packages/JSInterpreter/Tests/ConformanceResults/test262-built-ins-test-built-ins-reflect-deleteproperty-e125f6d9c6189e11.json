@@ -7,7 +7,7 @@
   "package" : "JSInterpreter",
   "passing" : 22,
   "path" : "test/built-ins/Reflect/deleteProperty",
-  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "revision" : "1ad4043dde692c50c4fe9da7501784ff1526f403",
   "skipReasons" : {
 
   },

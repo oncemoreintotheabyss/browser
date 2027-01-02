@@ -5,6 +5,8 @@ extension Display {
   /// [CSS Display 4, section 2, the table of short and full
   /// values](https://drafts.csswg.org/css-display-4/#the-display-properties)
   public static let keywords: [(keyword: String, display: Display)] = [
+    ("-webkit-box", .box(outside: .block, inside: .webkitBox, isListItem: false)),
+    ("-webkit-inline-box", .box(outside: .inline, inside: .webkitBox, isListItem: false)),
     ("block", .block),
     ("block ruby", .box(outside: .block, inside: .ruby, isListItem: false)),
     ("contents", .contents),

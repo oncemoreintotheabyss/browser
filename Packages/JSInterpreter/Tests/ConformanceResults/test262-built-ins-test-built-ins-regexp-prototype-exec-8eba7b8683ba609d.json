@@ -2,18 +2,18 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 8,
   "name" : "test262 built-ins",
   "package" : "JSInterpreter",
   "passing" : 158,
   "path" : "test/built-ins/RegExp/prototype/exec",
-  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "revision" : "1ad4043dde692c50c4fe9da7501784ff1526f403",
   "skipReasons" : {
 
   },
   "skipped" : 0,
   "spec" : "ecmascript",
   "suite" : "test262",
-  "total" : 158,
-  "upstreamTotal" : 158
+  "total" : 166,
+  "upstreamTotal" : 166
 }

@@ -52,7 +52,7 @@ extension BoxFragment {
   /// has none.
   var firstBaseline: Double? {
     if let tableBaseline { return tableBaseline }
-    for child in children {
+    for child in shownChildren {
       switch child {
       case .line(let line):
         return line.rectangle.origin.y + line.baseline
@@ -70,7 +70,7 @@ extension BoxFragment {
   /// The baseline of the last line box in normal flow inside the box,
   /// measured down from the top of its border box, or nil when it has none.
   var lastBaseline: Double? {
-    for child in children.reversed() {
+    for child in shownChildren.reversed() {
       switch child {
       case .line(let line):
         return line.rectangle.origin.y + line.baseline

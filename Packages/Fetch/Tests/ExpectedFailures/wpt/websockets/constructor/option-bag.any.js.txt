@@ -1,0 +1,1 @@
+Option bag with protocols array should be accepted

@@ -43,8 +43,10 @@ public enum ComponentSpecifiedSerialization {
     if let border = BorderSpecifiedSerialization.longhandValues(of: name, components) {
       return border
     }
-    if let list = ListStyleSpecifiedSerialization.longhandValues(of: name, components) {
-      return list
+    if let values = ListStyleSpecifiedSerialization.longhandValues(of: name, components)
+      ?? OverflowClipMarginSerialization.longhandValues(of: name, components)
+    {
+      return values
     }
     if let names = ShorthandLonghandNames.sides(of: name) ?? ShorthandLonghandNames.pair(of: name) {
       return sideValues(names, components)
@@ -65,7 +67,8 @@ public enum ComponentSpecifiedSerialization {
     case "color-scheme": colorScheme(components)
     case "content": ContentSpecifiedSerialization.value(of: components)
     case "grid-auto-flow": gridAutoFlow(components)
-    case "grid-template-areas", "grid-template-columns", "grid-template-rows", "text-overflow":
+    case "grid-template-areas", "grid-template-columns", "grid-template-rows", "object-fit",
+      "text-overflow":
       parsedValue(of: name, components)
     case "counter-increment":
       CounterSpecifiedSerialization.value(of: components, defaultValue: 1)
@@ -74,6 +77,8 @@ public enum ComponentSpecifiedSerialization {
     case "object-position": BackgroundSpecifiedSerialization.value(of: name, components)
     case "text-decoration-line": TextDecorationSpecifiedSerialization.line(components)
     case "text-indent": TextIndentProperty.specifiedValue(of: components)
+    case "transform-origin", "-webkit-transform-origin":
+      BackgroundSpecifiedSerialization.transformOrigin(of: components)
     default: nil
     }
   }

@@ -5,15 +5,15 @@
   "expectedFailures" : 0,
   "name" : "test262 language",
   "package" : "JSInterpreter",
-  "passing" : 105,
+  "passing" : 113,
   "path" : "test/language/expressions/async-arrow-function",
-  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "revision" : "1ad4043dde692c50c4fe9da7501784ff1526f403",
   "skipReasons" : {
 
   },
   "skipped" : 0,
   "spec" : "ecmascript",
   "suite" : "test262",
-  "total" : 105,
-  "upstreamTotal" : 105
+  "total" : 113,
+  "upstreamTotal" : 113
 }

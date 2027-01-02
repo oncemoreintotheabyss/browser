@@ -12,6 +12,14 @@ enum BoxShorthandSerialization {
       return shortestSides(
         sides.map { ComputedValueSerialization.resolvedValue(of: $0, in: style) })
     }
+    if name == "overflow-clip-margin" {
+      let sides = [
+        style.overflowClipMarginTop, style.overflowClipMarginRight,
+        style.overflowClipMarginBottom, style.overflowClipMarginLeft,
+      ]
+      return OverflowClipMarginSerialization.shorthandValue(
+        sides.map(OverflowClipMarginSerialization.value))
+    }
     guard let pair = pair(of: name) else { return nil }
     let first = ComputedValueSerialization.value(of: pair.first, in: style)
     let second = ComputedValueSerialization.value(of: pair.second, in: style)

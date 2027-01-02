@@ -41,6 +41,10 @@ final class GivenPolicies: DocumentPolicies {
     if let webSockets { host.webSockets = webSockets }
   }
 
+  func allowsFraming(
+    at url: String, origin: DocumentOrigin, ancestorOrigins: [DocumentOrigin]
+  ) -> Bool { true }
+
   func delivered(by headers: [HeaderEntry]) -> any DocumentPolicies { self }
 
   func inherited(from document: NodeID, in tree: DOMTree) -> any DocumentPolicies { self }

@@ -1,0 +1,28 @@
+transform-origin: left
+  transform-origin: [0% 50%, 0px]
+transform-origin: top
+  transform-origin: [50% 0%, 0px]
+transform-origin: 10px
+  transform-origin: [10px 50%, 0px]
+transform-origin: bottom right
+  transform-origin: [100% 100%, 0px]
+transform-origin: 1em 25% 3px
+  transform-origin: [1em 25%, 3px]
+transform-origin: center top 2px
+  transform-origin: [50% 0%, 2px]
+transform-origin: top 10px
+  invalid
+transform-origin: left 10px top 20px
+  invalid
+transform-origin: left 1px
+  transform-origin: [0% 1px, 0px]
+transform-origin: 1px 2px 3%
+  invalid
+transform-origin: 1px 2px 3px 4px
+  invalid
+transform-origin: none
+  invalid
+-webkit-transform-origin: 0 0
+  transform-origin: [0px 0px, 0px]
+-webkit-transform: rotate(5deg)
+  transform: transform rotate(5)

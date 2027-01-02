@@ -18,7 +18,6 @@
 -webkit-box-align #3529
 -webkit-box-flex #3529
 -webkit-box-ordinal-group #3529
--webkit-box-orient #3529
 -webkit-box-pack #3529
 -webkit-box-shadow #3529
 -webkit-box-sizing #3529
@@ -43,8 +42,6 @@
 -webkit-text-stroke #3529
 -webkit-text-stroke-color #3529
 -webkit-text-stroke-width #3529
--webkit-transform #3529
--webkit-transform-origin #3529
 -webkit-transform-style #3529
 -webkit-transition #2838
 -webkit-transition-delay #2838

@@ -1,0 +1,1 @@
+- Lines and boxes after a line clamp are not painted, and the last line's ellipsis is.

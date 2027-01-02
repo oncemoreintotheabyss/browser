@@ -53,7 +53,6 @@ balance/balance-start-bias-001.html
 balance/balance-start-bias-002.html
 balance/balance-start-bias-003.html
 balance/balance-zero-size.html
-balance/webkit-box-no-balance.html
 baseline-outside-flex-item.html
 baseline-synthesis-001.html
 baseline-synthesis-002.html
@@ -103,8 +102,6 @@ flex-svg-no-intrinsic-column-001.html
 flexbox-align-self-baseline-compatability.html
 flexbox-align-self-baseline-horiz-006.xhtml
 flexbox-align-self-baseline-horiz-008.xhtml
-flexbox-align-self-horiz-001-block.xhtml
-flexbox-align-self-horiz-001-table.xhtml
 flexbox-align-self-horiz-002.xhtml
 flexbox-align-self-horiz-003.xhtml
 flexbox-align-self-stretch-vert-001.html

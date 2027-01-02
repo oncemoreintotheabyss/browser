@@ -1,0 +1,272 @@
+{
+  "description": "-webkit-line-clamp: 2 over blocks. First: the second line is the second block's first, which keeps its padding; the third block is suppressed and its margin gives no height. Second: the first block's one line is followed by a flow-root with two lines, which are not counted, so the clamp point is before the last block. Third: the second line ends the second block, and gets an ellipsis because a block follows.",
+  "source": "own",
+  "viewport": {
+    "width": 200,
+    "height": 400
+  },
+  "tree": {
+    "root": {
+      "node": 0,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 7,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical",
+            "-webkit-line-clamp": 2,
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 1,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 2,
+                  "text": "aa"
+                }
+              ]
+            },
+            {
+              "node": 3,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "padding-top": 3,
+                "padding-bottom": 4
+              },
+              "children": [
+                {
+                  "node": 4,
+                  "text": "bb cccc dd"
+                }
+              ]
+            },
+            {
+              "node": 5,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "margin-top": 7
+              },
+              "children": [
+                {
+                  "node": 6,
+                  "text": "ee"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 16,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical",
+            "-webkit-line-clamp": 2,
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 8,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 9,
+                  "text": "aa"
+                }
+              ]
+            },
+            {
+              "node": 10,
+              "style": {
+                "display": "flow-root",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 11,
+                  "text": "bb cccc"
+                }
+              ]
+            },
+            {
+              "node": 12,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 13,
+                  "text": "ee"
+                }
+              ]
+            },
+            {
+              "node": 14,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 15,
+                  "text": "ff"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 23,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical",
+            "-webkit-line-clamp": 2,
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 17,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "margin-bottom": 5
+              },
+              "children": [
+                {
+                  "node": 18,
+                  "text": "aa"
+                }
+              ]
+            },
+            {
+              "node": 19,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "margin-bottom": 6
+              },
+              "children": [
+                {
+                  "node": 20,
+                  "text": "bb"
+                }
+              ]
+            },
+            {
+              "node": 21,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 22,
+                  "text": "cc"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "node": 24,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 25,
+              "text": "zz"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+- Added `RoundedRectangle.spread(by:)`, the shape of a box shadow with a spread: small corners grow by less than the spread.

@@ -36,6 +36,14 @@ enum BackgroundSpecifiedSerialization {
     return position(parts)
   }
 
+  /// A `transform-origin`: a position of one or two parts, then its depth when there is one.
+  static func transformOrigin(of components: [CSSComponentValue]) -> String? {
+    guard let position = position(of: Array(components.prefix(2))) else { return nil }
+    guard components.count == 3 else { return position }
+    guard let depth = SpecifiedComponent.length(components[2]) else { return nil }
+    return depth == "0px" ? position : position + " " + depth
+  }
+
   private static func part(_ component: CSSComponentValue) -> String? {
     if case .identifier(let keyword) = component.tokenKind { return keyword.asciiLowercased() }
     return SpecifiedComponent.length(component)

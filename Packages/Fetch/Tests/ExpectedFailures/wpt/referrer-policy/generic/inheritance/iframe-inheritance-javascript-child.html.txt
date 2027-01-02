@@ -1,0 +1,5 @@
+(harness)
+Referrer Policy: iframes with javascript url reuse referrer policy
+Referrer Policy: iframes with javascript url reuse referrer policy 1
+Referrer Policy: iframes with javascript url reuse referrer policy 2
+Referrer Policy: iframes with javascript url reuse referrer policy 3

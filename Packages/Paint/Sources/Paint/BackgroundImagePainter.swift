@@ -47,7 +47,7 @@ struct BackgroundImagePainter {
     guard let paintingArea else {
       return boxes.regions(of: Self.value(style.backgroundClip, layer))
     }
-    return [.rectangle(snapping.snap(paintingArea))]
+    return [.box(RoundedRectangle(rectangle: snapping.snap(paintingArea)))]
   }
 
   /// The copies of a layer's image that reach into one region of its clip,

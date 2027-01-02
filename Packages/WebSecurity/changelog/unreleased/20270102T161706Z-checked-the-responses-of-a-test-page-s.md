@@ -1,0 +1,1 @@
+- Checked the responses of a test page's frames against frame-ancestors and X-Frame-Options.

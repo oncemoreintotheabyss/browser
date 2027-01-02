@@ -1,0 +1,1 @@
+WebSockets: close() when connecting

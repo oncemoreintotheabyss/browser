@@ -1,0 +1,2 @@
+does-not-get-value-of-dropped-results.js sloppy
+does-not-get-value-of-dropped-results.js strict

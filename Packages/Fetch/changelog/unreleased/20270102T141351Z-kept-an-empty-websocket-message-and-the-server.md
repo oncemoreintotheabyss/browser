@@ -1,0 +1,1 @@
+- Kept an empty WebSocket message, and the server's close behind it, when the connection ends before they are read.

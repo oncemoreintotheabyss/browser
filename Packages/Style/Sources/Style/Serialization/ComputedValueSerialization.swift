@@ -42,6 +42,7 @@ public enum ComputedValueSerialization {
       .maxWidth, .minHeight, .minWidth, .width:
       SizeSerialization.value(of: property, in: style)
     case .transform: TransformSerialization.computedValue(of: style.transform)
+    case .transformOrigin: TransformSerialization.origin(style.transformOrigin)
     case .animationDelay: times(style.animationDelay)
     case .animationDuration: times(style.animationDuration)
     case .transitionDelay: times(style.transitionDelay)

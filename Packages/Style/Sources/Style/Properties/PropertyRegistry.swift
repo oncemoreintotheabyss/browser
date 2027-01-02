@@ -11,6 +11,8 @@ enum PropertyRegistry {
   }
 
   private static let definitions: [String: PropertyDefinition] = [
+    "-webkit-box-orient": WebKitBoxProperties.boxOrient,
+    "-webkit-line-clamp": WebKitBoxProperties.lineClamp,
     "-webkit-text-fill-color": TextFillColorProperty.definition,
     "align-content": FlexProperties.alignContent,
     "align-items": FlexProperties.alignItems,
@@ -152,6 +154,7 @@ enum PropertyRegistry {
     "max-width": SizeProperties.maxWidth,
     "min-height": SizeProperties.minHeight,
     "min-width": SizeProperties.minWidth,
+    "object-fit": ObjectFitProperty.definition,
     "object-position": ObjectPositionProperty.definition,
     "offset": OffsetShorthand.definition,
     "offset-anchor": OffsetAnchorProperty.definition,
@@ -164,6 +167,15 @@ enum PropertyRegistry {
     "orphans": FragmentationProperties.orphans,
     "overflow": BoxProperties.overflow,
     "overflow-anchor": OverflowAnchorProperty.definition,
+    "overflow-clip-margin": OverflowClipMarginProperties.overflowClipMargin,
+    "overflow-clip-margin-bottom": OverflowClipMarginProperties.physical(
+      .overflowClipMarginBottom),
+    "overflow-clip-margin-left": OverflowClipMarginProperties.physical(
+      .overflowClipMarginLeft),
+    "overflow-clip-margin-right": OverflowClipMarginProperties.physical(
+      .overflowClipMarginRight),
+    "overflow-clip-margin-top": OverflowClipMarginProperties.physical(
+      .overflowClipMarginTop),
     "overflow-wrap": TextProperties.overflowWrap,
     "overflow-x": BoxProperties.overflowX,
     "overflow-y": BoxProperties.overflowY,
@@ -202,6 +214,7 @@ enum PropertyRegistry {
     "tab-size": TextProperties.tabSize,
     "table-layout": TableProperties.tableLayout,
     "text-align": TextProperties.textAlign,
+    "text-align-last": TextProperties.textAlignLast,
     "text-combine-upright": TextCombineUprightProperty.definition,
     "text-decoration": TextDecorationProperties.textDecoration,
     "text-decoration-color": TextDecorationProperties.textDecorationColor,
@@ -220,6 +233,7 @@ enum PropertyRegistry {
     "text-wrap-style": TextProperties.textWrapStyle,
     "top": .longhand(.top, SpacingProperties.insetValue),
     "transform": TransformProperties.transform,
+    "transform-origin": TransformOriginProperty.definition,
     "transition-delay": TimingProperties.transitionDelay,
     "transition-duration": TimingProperties.transitionDuration,
     "transition-timing-function": TimingProperties.transitionTimingFunction,

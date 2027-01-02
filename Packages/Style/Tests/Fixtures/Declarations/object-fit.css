@@ -1,0 +1,8 @@
+object-fit: cover;
+object-fit: scale-down;
+object-fit: contain scale-down;
+object-fit: scale-down cover;
+object-fit: fill scale-down;
+object-fit: contain cover;
+object-fit: cover cover;
+object-fit: auto;

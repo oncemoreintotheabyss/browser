@@ -1,0 +1,163 @@
+{
+  "description": "-webkit-line-clamp: 1 with floats. First: the ellipsis goes beside the float on the line. Second: a float taller than the line adds no height to the box. Third: a float after the clamp point is suppressed.",
+  "source": "own",
+  "viewport": {
+    "width": 200,
+    "height": 400
+  },
+  "tree": {
+    "root": {
+      "node": 0,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 3,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical",
+            "-webkit-line-clamp": 1,
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 1,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "float": "right",
+                "width": 10
+              },
+              "children": [
+                {
+                  "node": 2,
+                  "text": "f"
+                }
+              ]
+            },
+            {
+              "node": 4,
+              "text": "aa bb cc"
+            }
+          ]
+        },
+        {
+          "node": 7,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical",
+            "-webkit-line-clamp": 1,
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 5,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "float": "left",
+                "width": 10,
+                "height": 30
+              },
+              "children": [
+                {
+                  "node": 6,
+                  "text": "f"
+                }
+              ]
+            },
+            {
+              "node": 8,
+              "text": "aa bb cc"
+            }
+          ]
+        },
+        {
+          "node": 11,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical",
+            "-webkit-line-clamp": 1,
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 12,
+              "text": "aa bbbb "
+            },
+            {
+              "node": 9,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "float": "left"
+              },
+              "children": [
+                {
+                  "node": 10,
+                  "text": "f"
+                }
+              ]
+            },
+            {
+              "node": 13,
+              "text": "cc"
+            }
+          ]
+        },
+        {
+          "node": 14,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 15,
+              "text": "zz"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

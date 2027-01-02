@@ -22,7 +22,7 @@ extension Painter {
     if shadow.isInset {
       context.addPath(box)
       context.clip()
-      let hole = RoundedRectanglePath(Self.grown(shadow.box, by: -shadow.spread)).path
+      let hole = RoundedRectanglePath(shadow.box.spread(by: -shadow.spread)).path
       castShadow(shadow.offset, blur: shadow.blur, color: shadow.color) {
         let frame = CGMutablePath()
         frame.addRect(surround.offsetBy(dx: -shadow.offset.x, dy: -shadow.offset.y))
@@ -36,7 +36,7 @@ extension Painter {
       outside.addPath(box)
       context.addPath(outside)
       context.clip(using: .evenOdd)
-      let caster = RoundedRectanglePath(Self.grown(shadow.box, by: shadow.spread)).path
+      let caster = RoundedRectanglePath(shadow.box.spread(by: shadow.spread)).path
       castShadow(shadow.offset, blur: shadow.blur, color: shadow.color) {
         context.addPath(caster)
         context.fillPath()
@@ -76,27 +76,5 @@ extension Painter {
     context.translateBy(x: -distance, y: 0)
     drawCaster()
     context.translateBy(x: distance, y: 0)
-  }
-
-  /// A rounded rectangle grown by `distance` on every side (shrunk when it
-  /// is negative), its corner radii with it: CSS Backgrounds 3, section
-  /// 6.1.1, for a spread. A square corner stays square.
-  static func grown(_ rounded: RoundedRectangle, by distance: Double) -> RoundedRectangle {
-    let rectangle = rounded.rectangle
-    func corner(_ radii: Size) -> Size {
-      guard radii.width > 0 || radii.height > 0 else { return radii }
-      return Size(width: max(0, radii.width + distance), height: max(0, radii.height + distance))
-    }
-    return RoundedRectangle(
-      rectangle: Rectangle(
-        left: rectangle.origin.x - distance,
-        top: rectangle.origin.y - distance,
-        width: max(0, rectangle.size.width + 2 * distance),
-        height: max(0, rectangle.size.height + 2 * distance)),
-      topLeft: corner(rounded.topLeft),
-      topRight: corner(rounded.topRight),
-      bottomRight: corner(rounded.bottomRight),
-      bottomLeft: corner(rounded.bottomLeft)
-    )
   }
 }

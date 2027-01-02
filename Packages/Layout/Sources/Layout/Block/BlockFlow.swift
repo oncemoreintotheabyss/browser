@@ -55,6 +55,10 @@ struct BlockFlow {
   /// Where the container is in the block formatting context.
   let frame: BlockFrame
 
+  /// Whether the children placed now come after the clamp point of a
+  /// line-clamp container that was in an earlier one.
+  var isPastClampPoint = false
+
   /// The placed children. Only ``ProvisionalFloats`` changes them from
   /// outside.
   var fragments: [Fragment] = []
@@ -175,6 +179,8 @@ struct BlockFlow {
   /// Keeps a float's place among the children. Where it goes is known once
   /// it is placed in the float context.
   mutating func add(_ float: LaidOutFloat) {
+    var float = float
+    if isPastClampPoint { float.block.fragment.isSuppressed = true }
     floats.append((fragments.count, float))
   }
 
@@ -199,6 +205,7 @@ struct BlockFlow {
 
   private mutating func append(_ child: LaidOutBlock, top: Double) {
     var fragment = child.fragment
+    if isPastClampPoint { fragment.isSuppressed = true }
     fragment.borderBox.origin.x += contentOrigin.x + child.relativeOffset.x
     fragment.borderBox.origin.y = contentOrigin.y + top + child.relativeOffset.y
     fragments.append(.box(fragment))

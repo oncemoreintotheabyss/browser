@@ -1,0 +1,3 @@
+DOMParser().parseFromString should not affect creator document's referrer policy
+Document.parseHTMLUnsafe() should not affect creator document's referrer policy
+Parsing <meta name='referrer'> inside <template> should not affect creator document's referrer policy

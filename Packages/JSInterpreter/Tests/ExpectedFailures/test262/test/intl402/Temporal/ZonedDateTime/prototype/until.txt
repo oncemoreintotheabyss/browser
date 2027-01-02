@@ -1,2 +1,4 @@
 argument-at-limits.js sloppy
 argument-at-limits.js strict
+equal-time-zones-matching-durations.js sloppy
+equal-time-zones-matching-durations.js strict

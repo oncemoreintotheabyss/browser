@@ -38,7 +38,9 @@ public final class WPTPageFetcher: ResourceFetching {
     proxyAutoConfiguration: ProxyAutoConfiguration? = nil,
     policies: @escaping PageFetcher.PolicyLookup = { _ in nil }
   ) throws {
-    let usual = ["http": [8000, 8001], "https": [8443, 8444], "h2": [9000]]
+    let usual = [
+      "http": [8000, 8001], "https": [8443, 8444], "h2": [9000], "ws": [8666], "wss": [8667],
+    ]
     let ports = usual.flatMap { scheme, ports in
       zip(ports, server.ports[scheme] ?? []).map { (usual: $0, run: $1) }
     }
@@ -56,17 +58,21 @@ public final class WPTPageFetcher: ResourceFetching {
     let path = url.path.serialized
     let headers = WPTPageHeaders(path: path, wptFolder: wptFolder)
     headerReferrerPolicy = ReferrerPolicy(header: headers.headerList).rawValue
+    let client = headers.client(
+      pageURL: url,
+      metaReferrerPolicy: WPTPageMetaReferrer.policy(path: path, wptFolder: wptFolder))
+    webSockets = PageWebSockets(fetcher: fetcher, client: client)
     page = PageFetcher(
-      fetcher: fetcher,
-      client: headers.client(
-        pageURL: url,
-        metaReferrerPolicy: WPTPageMetaReferrer.policy(path: path, wptFolder: wptFolder)),
-      policies: policies,
+      fetcher: fetcher, client: client, policies: policies,
       retriesBody: { error, url in
         WPTNetworkLog.bodyFailure(error, url: url)
         return Self.isStall(error)
       })
   }
+
+  /// The page's `WebSocket` connections, for `TestharnessPage.run(webSockets:)`, whose caller
+  /// closes those the page leaves open.
+  public let webSockets: PageWebSockets
 
   /// The cookies its requests send and its responses set, for the page's `document.cookie`.
   public let cookies = InMemoryCookieStore()

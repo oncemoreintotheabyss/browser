@@ -59,7 +59,11 @@ extension BlockLayout {
       )
       contents = layoutLines(of: box, in: containingBlock, frame: lineFrame, floats: &floats)
     }
-    if box.establishesBlockFormattingContext, let bottom = floats.lowestBottom {
+    // "its automatic block size will not take into account any visually
+    // suppressed boxes, nor any clipped float" (CSS Overflow 4, section 5.3.1).
+    if box.establishesBlockFormattingContext, !floats.isPastClampPoint,
+      let bottom = floats.lowestBottom
+    {
       contents.floatsBottom = bottom - frame.top - contentOrigin.y
     }
     return contents
@@ -88,12 +92,24 @@ extension BlockLayout {
       // where the margins above end.
       floats.placeQueued(at: flow.frame.top)
     }
-    for child in box.children where !child.isCollapsibleWhiteSpace {
+    let clampOutside = floats.lineClamp
+    var flowAtClampPoint: BlockFlow?
+    for (index, child) in box.children.enumerated() where !child.isCollapsibleWhiteSpace {
+      if let clampOutside, !clampOutside.isPassed {
+        floats.lineClamp?.isFollowed =
+          clampOutside.isFollowed
+          || box.children[(index + 1)...].contains(where: \.isInFlowBlockLevel)
+      }
       layoutChild(child, in: containingBlock, flow: &flow, floats: &floats)
       if !floats.provisional.isEmpty {
         flow.moveSettledFloats(context: &floats)
       }
+      if clampOutside?.isPassed == false, floats.isPastClampPoint, flowAtClampPoint == nil {
+        flowAtClampPoint = flow
+        flow.isPastClampPoint = true
+      }
     }
+    floats.lineClamp?.isFollowed = clampOutside?.isFollowed ?? false
     // Floats still waiting go where the margins gathered so far end, unless
     // those margins collapse with the container's own top margin and that
     // with its parent's, when they wait on: the container is placed at its
@@ -103,13 +119,15 @@ extension BlockLayout {
       flow.moveSettledFloats(context: &floats)
     }
     flow.finish(floatContext: &floats)
+    // The box ends where the clamp point is.
+    let end = flowAtClampPoint ?? flow
     return BlockContents(
       fragments: flow.fragments,
-      height: flow.cursor,
-      escapedTop: flow.escapedTop,
-      trailing: flow.trailing,
+      height: end.cursor,
+      escapedTop: end.escapedTop,
+      trailing: end.trailing,
       hasInFlowChildren: box.children.contains(where: \.isInFlowBlockLevel),
-      hasOnlyCollapsedThroughChildren: flow.hasOnlyCollapsedThroughChildren
+      hasOnlyCollapsedThroughChildren: end.hasOnlyCollapsedThroughChildren
     )
   }
 
@@ -187,7 +205,11 @@ extension BlockLayout {
       }
     )
     let content = builder.build(box.children, container: box.style)
-    let lines = InlineLayout(measurer: measurer, overflow: LineOverflow(of: box)).layout(
+    var layout = InlineLayout(measurer: measurer, overflow: LineOverflow(of: box))
+    if floats.lineClamp != nil, let node = box.node ?? box.enclosingNode {
+      layout.ellipsis = measurer.ellipsis(for: node, style: box.style)
+    }
+    let lines = layout.layout(
       content,
       container: box.style,
       frame: frame,

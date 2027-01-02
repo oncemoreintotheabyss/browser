@@ -66,6 +66,10 @@ extension ComputedStyle {
     scale(\.offsetDistance, by: factor)
     scale(\.offsetPath, by: factor)
     scale(\.offsetPosition, by: factor)
+    scale(\.overflowClipMarginBottom, by: factor)
+    scale(\.overflowClipMarginLeft, by: factor)
+    scale(\.overflowClipMarginRight, by: factor)
+    scale(\.overflowClipMarginTop, by: factor)
     scale(\.scrollMarginBottom, by: factor)
     scale(\.scrollMarginLeft, by: factor)
     scale(\.scrollMarginRight, by: factor)
@@ -78,6 +82,7 @@ extension ComputedStyle {
     scale(\.textShadow, by: factor)
     scale(\.textUnderlineOffset, by: factor)
     scale(\.transform, by: factor)
+    scale(\.transformOrigin, by: factor)
   }
 
   /// Scales one property, writing it only when that changes it, so that a

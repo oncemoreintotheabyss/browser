@@ -1,10 +1,11 @@
 /// Annex B.3.2: in sloppy mode code, a function declared directly in a block is also bound with
 /// `var` in the enclosing function or Script, if replacing the declaration with `var` of the same
-/// name would be no early error and the name is not a parameter. In a function, a block function
-/// named `arguments` is not bound with `var` either (B.3.2.1).
+/// name would be no early error and the name is not a parameter. A function declared more than once
+/// in its block is bound too, as engines do, though the letter of B.3.2 rules it out. In a
+/// function, a block function named `arguments` is not bound with `var` (B.3.2.1).
 extension JSScopeAnalyzer {
   mutating func applyAnnexBFunctionHoisting() {
-    for candidate in annexBCandidates where !repeatedFunctionBindings.contains(candidate.binding) {
+    for candidate in annexBCandidates {
       let name = self[candidate.binding].name
       guard let variableScope = annexBVariableScope(for: name, outside: candidate.block) else {
         continue
@@ -25,8 +26,8 @@ extension JSScopeAnalyzer {
   }
 
   /// The scope a `var` of `name` in `block` would belong to, or nil if a scope between them declares
-  /// `name` in a way such a `var` would conflict with. The block itself is skipped: a repeated
-  /// function declaration there was ruled out already, and nothing else can share its name.
+  /// `name` in a way such a `var` would conflict with. The block itself is skipped: only other
+  /// declarations of the same function can share its name there.
   private func annexBVariableScope(for name: JSNameID, outside block: JSScopeID) -> JSScopeID? {
     guard var scopeID = self[block].parent else { return nil }
     while true {

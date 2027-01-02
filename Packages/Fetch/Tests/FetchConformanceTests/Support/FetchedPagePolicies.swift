@@ -67,6 +67,12 @@ final class FetchedDocumentPolicies: DocumentPolicies {
   var requestPolicy: (any RequestPolicyChecking)? { nil }
   var sandboxesOrigin: Bool { policies.sandboxesOrigin }
 
+  func allowsFraming(
+    at url: String, origin: DocumentOrigin, ancestorOrigins: [DocumentOrigin]
+  ) -> Bool {
+    policies.allowsFraming(at: url, origin: origin, ancestorOrigins: ancestorOrigins)
+  }
+
   func setServices(of host: DocumentHost) {
     policies.setServices(of: host)
     if let policies = policies as? PageDocumentPolicies { run.add(host, policies: policies) }

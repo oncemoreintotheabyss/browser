@@ -5,7 +5,8 @@ import Synchronization
 /// A WebSocket server on a loopback port, for the WebSocket channel tests. It accepts the
 /// first subprotocol a client offers, answers with a `Set-Cookie` header, and echoes each
 /// message back, except these texts: "close" makes it close with 4000 and "bye", and
-/// "headers" sends back the request's `Cookie` and `Origin` header fields, one per line.
+/// "headers" sends back the request's `Cookie` and `Origin` header fields, one per line, and
+/// "host" its `Host`.
 /// A client offering the subprotocol "reject" is turned away. With `tls` options it speaks
 /// `wss`.
 final class WebSocketTestServer: Sendable {
@@ -66,6 +67,9 @@ final class WebSocketTestServer: Sendable {
         send(Data("bye".utf8), opcode: .close, closeCode: .applicationCode(4000), on: connection)
       case .text where bytes == Data("headers".utf8):
         send(Data(headerLines.utf8), opcode: .text, on: connection)
+      case .text where bytes == Data("host".utf8):
+        let host = handshakes.lastHeaders.first { $0.name.lowercased() == "host" }
+        send(Data((host?.value ?? "").utf8), opcode: .text, on: connection)
       default:
         send(bytes, opcode: metadata.opcode, on: connection)
       }

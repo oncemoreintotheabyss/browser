@@ -115,6 +115,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case maxWidth = "max-width"
   case minHeight = "min-height"
   case minWidth = "min-width"
+  case objectFit = "object-fit"
   case objectPosition = "object-position"
   case offsetAnchor = "offset-anchor"
   case offsetDistance = "offset-distance"
@@ -125,6 +126,10 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case order
   case orphans
   case overflowAnchor = "overflow-anchor"
+  case overflowClipMarginBottom = "overflow-clip-margin-bottom"
+  case overflowClipMarginLeft = "overflow-clip-margin-left"
+  case overflowClipMarginRight = "overflow-clip-margin-right"
+  case overflowClipMarginTop = "overflow-clip-margin-top"
   case overflowWrap = "overflow-wrap"
   case overflowX = "overflow-x"
   case overflowY = "overflow-y"
@@ -156,6 +161,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case tabSize = "tab-size"
   case tableLayout = "table-layout"
   case textAlign = "text-align"
+  case textAlignLast = "text-align-last"
   case textCombineUpright = "text-combine-upright"
   case textDecorationColor = "text-decoration-color"
   case textDecorationLine = "text-decoration-line"
@@ -172,10 +178,13 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case textWrapStyle = "text-wrap-style"
   case top
   case transform
+  case transformOrigin = "transform-origin"
   case transitionDelay = "transition-delay"
   case transitionDuration = "transition-duration"
   case transitionTimingFunction = "transition-timing-function"
   case visibility
+  case webkitBoxOrient = "-webkit-box-orient"
+  case webkitLineClamp = "-webkit-line-clamp"
   case webkitTextFillColor = "-webkit-text-fill-color"
   case whiteSpaceCollapse = "white-space-collapse"
   case whiteSpaceTrim = "white-space-trim"

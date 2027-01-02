@@ -52,6 +52,15 @@ enum PhysicalSide: CaseIterable {
     }
   }
 
+  var overflowClipMargin: StyleProperty {
+    switch self {
+    case .bottom: .overflowClipMarginBottom
+    case .left: .overflowClipMarginLeft
+    case .right: .overflowClipMarginRight
+    case .top: .overflowClipMarginTop
+    }
+  }
+
   var padding: StyleProperty {
     switch self {
     case .bottom: .paddingBottom
@@ -127,6 +136,7 @@ extension LogicalProperty {
     case .borderWidth(let logical): return side(logical).borderWidth
     case .inset(let logical): return side(logical).inset
     case .margin(let logical): return side(logical).margin
+    case .overflowClipMargin(let logical): return side(logical).overflowClipMargin
     case .padding(let logical): return side(logical).padding
     case .scrollMargin(let logical): return side(logical).scrollMargin
     case .scrollPadding(let logical): return side(logical).scrollPadding

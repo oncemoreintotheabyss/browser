@@ -49,6 +49,17 @@ package struct TestServerAccess: Sendable {
     name.hasSuffix(".") ? String(name.dropLast()) : name
   }
 
+  /// Has a WebSocket's opening handshake to `url`, when this serves its host, go to 127.0.0.1
+  /// under the host's own name: in `Host`, which Network.framework takes from `headers` in
+  /// place of the one it makes from the URL, and in `tls`.
+  func route(_ url: inout WebURL, headers: inout HeaderList, tls: NWProtocolTLS.Options) {
+    guard let host = url.host, serves(host) else { return }
+    let port = url.port.map { ":\($0)" } ?? ""
+    headers.append(name: "Host", value: host.serialized + port)
+    configure(tls, for: host.serialized, queue: NetworkFrameworkTransport.testServerQueue)
+    url.attributes.hostname = "127.0.0.1"
+  }
+
   /// Sends `host` as the TLS server name, since the connection goes to an address, and
   /// trusts the certificate authority alone, for that name.
   func configure(_ tls: NWProtocolTLS.Options, for host: String, queue: DispatchQueue) {

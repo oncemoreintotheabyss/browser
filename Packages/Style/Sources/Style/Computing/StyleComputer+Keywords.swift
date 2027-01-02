@@ -39,8 +39,6 @@ extension StyleComputer {
       style.update(\.scale, to: scale)
     case (.textOverflow, .textOverflow(let overflow)):
       style.update(\.textOverflow, to: overflow)
-    case (.transform, .transform(let functions)):
-      style.update(\.transform, to: transform(functions, in: style))
     case (.orphans, .integer(let integer)):
       style.update(\.orphans, to: integer)
     case (.widows, .integer(let integer)):
@@ -91,16 +89,19 @@ extension StyleComputer {
     case .listStylePosition: set(\.listStylePosition, keyword, &style)
     case .overflowAnchor: set(\.overflowAnchor, keyword, &style)
     case .overflowWrap: set(\.overflowWrap, keyword, &style)
+    case .objectFit: set(\.objectFit, keyword, &style)
     case .overflowX: set(\.overflowX, keyword, &style)
     case .overflowY: set(\.overflowY, keyword, &style)
     case .position: set(\.position, keyword, &style)
     case .textAlign: style.update(\.textAlign, to: textAlign(keyword))
+    case .textAlignLast: style.update(\.textAlignLast, to: textAlignLast(keyword))
     case .textJustify: set(\.textJustify, keyword, &style)
     case .textSizeAdjust: style.update(\.textSizeAdjust, to: keyword == "none" ? .none : .auto)
     case .textTransform: style.update(\.textTransform, to: .none)
     case .textWrapMode: set(\.textWrapMode, keyword, &style)
     case .textWrapStyle: set(\.textWrapStyle, keyword, &style)
     case .visibility: set(\.visibility, keyword, &style)
+    case .webkitBoxOrient: set(\.webkitBoxOrient, keyword, &style)
     case .whiteSpaceCollapse: set(\.whiteSpaceCollapse, keyword, &style)
     case .whiteSpaceTrim: style.update(\.whiteSpaceTrim, to: .none)
     case .wordBreak: set(\.wordBreak, keyword, &style)
@@ -129,6 +130,18 @@ extension StyleComputer {
     if isRoot { return .start }
     let isLeftToRight = parent.style.direction == .leftToRight
     switch parent.style.textAlign {
+    case .start: return isLeftToRight ? .left : .right
+    case .end: return isLeftToRight ? .right : .left
+    case let other: return other
+    }
+  }
+
+  /// `match-parent` is resolved as it is for `text-align`.
+  private func textAlignLast(_ keyword: String) -> TextAlignLast {
+    guard keyword == "match-parent" else { return TextAlignLast(rawValue: keyword) ?? .auto }
+    if isRoot { return .start }
+    let isLeftToRight = parent.style.direction == .leftToRight
+    switch parent.style.textAlignLast {
     case .start: return isLeftToRight ? .left : .right
     case .end: return isLeftToRight ? .right : .left
     case let other: return other

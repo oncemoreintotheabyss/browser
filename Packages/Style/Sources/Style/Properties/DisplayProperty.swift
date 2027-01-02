@@ -18,9 +18,13 @@ enum DisplayProperty {
   }
 
   /// `<display-internal>`, `<display-box>`, and `<display-legacy>`, which
-  /// stand alone.
+  /// stand alone, and the `-webkit-` keywords of the Compatibility Standard.
   private static func singleKeyword(_ keyword: String) -> Display? {
     switch keyword {
+    case "-webkit-box": .box(outside: .block, inside: .webkitBox, isListItem: false)
+    case "-webkit-flex": .box(outside: .block, inside: .flex, isListItem: false)
+    case "-webkit-inline-box": .box(outside: .inline, inside: .webkitBox, isListItem: false)
+    case "-webkit-inline-flex": .box(outside: .inline, inside: .flex, isListItem: false)
     case "contents": .contents
     case "inline-block": .inlineBlock
     case "inline-flex": .box(outside: .inline, inside: .flex, isListItem: false)
@@ -43,7 +47,7 @@ enum DisplayProperty {
         isListItem = true
       } else if let value = DisplayOutside(rawValue: keyword), outside == nil {
         outside = value
-      } else if let value = DisplayInside(rawValue: keyword), inside == nil {
+      } else if let value = DisplayInside(rawValue: keyword), value != .webkitBox, inside == nil {
         inside = value
       } else {
         return nil

@@ -53,6 +53,18 @@ import Testing
     #expect(commands == [whiteCanvas, transform(2, 0, 0, 3, -40, -50)] + box + [.popTransform])
   }
 
+  /// Percentages are of the box, and lengths from its top left corner.
+  @Test func transformOriginMovesThePointItTurnsAbout() {
+    let commands = painted {
+      $0.scale = .factors(scaleX: 2, scaleY: 2, scaleZ: 1)
+      $0.transform = [.scale(horizontal: 2, vertical: 1)]
+      $0.transformOrigin = TransformOrigin(
+        horizontal: .percentage(percent: 100), vertical: .length(pixels: 0), depth: 5)
+    }
+
+    #expect(commands == [whiteCanvas, transform(4, 0, 0, 2, -150, -20)] + box + [.popTransform])
+  }
+
   @Test func scaleAppliesOutsideTheTransform() {
     let commands = painted {
       $0.scale = .factors(scaleX: 2, scaleY: 2, scaleZ: 1)

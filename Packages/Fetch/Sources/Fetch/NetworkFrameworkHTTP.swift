@@ -77,7 +77,8 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
   public func openWebSocket(_ request: Request) async throws -> Response {
     let settings = await autoConfigurationScripts.resolve(proxySettings ?? .system)
     let route = settings.route(for: try HTTP1Endpoint(url: request.currentURL))
-    return try await Fetcher.obtainWebSocketConnection(request, route: route)
+    return try await Fetcher.obtainWebSocketConnection(
+      request, route: route, testServer: testServer)
   }
 }
 

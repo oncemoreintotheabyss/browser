@@ -22,7 +22,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
 - `Command`: one step.
   Drawing: `fillRectangle`, `fillRoundedRectangle`, `fillGradient`, `drawBorder`, `drawBoxShadow`, `drawGlyphRun`, `drawTextShadow`, `drawImage`.
   State: `pushClip`, `pushRoundedClip`, `pushGlyphClip` (the union of glyph runs' outlines, for `background-clip: text`), `popClip`, `pushTransform`, `popTransform`, `pushOpacity`, `popOpacity`.
-- Geometry: `Point`, `Size`, `Rectangle`, `RoundedRectangle`, `AffineTransform`.
+- Geometry: `Point`, `Size`, `Rectangle`, `RoundedRectangle` (with the shape a shadow's spread gives it, `spread(by:)`), `AffineTransform`.
 - Color: `Color`, `ColorSpace`.
 - Borders: `Border`, `BorderEdge`, `BorderStyle`.
 - Text: `GlyphRun`, `Glyph`, `Font`, `FontSource`, `FontVariation`, `FontIdentifier`.

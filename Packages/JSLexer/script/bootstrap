@@ -7,6 +7,6 @@
 set -e
 cd "$(dirname "$0")/.."
 
-../../script/fetch-suite test262 https://github.com/tc39/test262 44cb9212bee64bec2775f53af2c988662818eb66 \
+../../script/fetch-suite test262 https://github.com/tc39/test262 1ad4043dde692c50c4fe9da7501784ff1526f403 \
   test/language \
   test/annexB/language

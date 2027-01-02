@@ -36,7 +36,7 @@ extension StyleComputer {
     case .counterIncrement, .counterReset, .counterSet:
       computeCounters(value, for: property, in: &style)
     case .columnSpan, .hyphenateLimitChars, .hyphenateLimitLines, .initialLetter, .maxLines,
-      .textCombineUpright:
+      .textCombineUpright, .webkitLineClamp:
       computeLineCount(value, for: property, in: &style)
     case .offsetAnchor, .offsetDistance, .offsetPath, .offsetPosition, .offsetRotate:
       computeMotion(value, for: property, in: &style)
@@ -56,7 +56,8 @@ extension StyleComputer {
     }
   }
 
-  /// The alignment, table, flex, and grid properties, then the rest as keywords.
+  /// The alignment, table, flex, and grid properties, `overflow-clip-margin`, and the
+  /// transform ones, then the rest as keywords.
   private func computeLayoutValue(
     _ value: SpecifiedValue, for property: StyleProperty, in style: inout ComputedStyle
   ) {
@@ -71,6 +72,11 @@ extension StyleComputer {
     case .gridAutoColumns, .gridAutoFlow, .gridAutoRows, .gridColumnEnd, .gridColumnStart,
       .gridRowEnd, .gridRowStart, .gridTemplateAreas, .gridTemplateColumns, .gridTemplateRows:
       computeGrid(value, for: property, in: &style)
+    case .overflowClipMarginBottom, .overflowClipMarginLeft, .overflowClipMarginRight,
+      .overflowClipMarginTop:
+      computeOverflowClipMargin(value, for: property, in: &style)
+    case .transform, .transformOrigin:
+      computeTransform(value, in: &style)
     default:
       computeKeyword(value, for: property, in: &style)
     }

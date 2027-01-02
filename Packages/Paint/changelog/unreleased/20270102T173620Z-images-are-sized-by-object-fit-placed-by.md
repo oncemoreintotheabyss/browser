@@ -1,0 +1,1 @@
+- Images are sized by `object-fit`, placed by `object-position`, and clipped to their content box.

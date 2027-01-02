@@ -119,7 +119,19 @@ import WebURL
     request.headerList.append(name: "Accept", value: "*/*")
     let text = String(decoding: HTTP1Request.bytes(for: request), as: UTF8.self)
     let expected = [
-      "GET /a/b?c=d HTTP/1.1", "Host: example.test:8080", "Accept: */*",
+      "GET /a/b?c=d HTTP/1.1", "Host: example.test:8080", "Connection: keep-alive",
+      "Accept: */*", "Accept-Encoding: identity", "", "",
+    ]
+    #expect(text == expected.joined(separator: "\r\n"))
+  }
+
+  /// A request with a `Connection` of its own, as a WebSocket handshake has, keeps only that.
+  @Test func anHTTP1RequestsOwnConnectionHeaderStands() {
+    var request = Request(url: WebURL("http://example.test/")!)
+    request.headerList.append(name: "Connection", value: "Upgrade")
+    let text = String(decoding: HTTP1Request.bytes(for: request), as: UTF8.self)
+    let expected = [
+      "GET / HTTP/1.1", "Host: example.test", "Connection: Upgrade",
       "Accept-Encoding: identity", "", "",
     ]
     #expect(text == expected.joined(separator: "\r\n"))
@@ -136,8 +148,8 @@ import WebURL
     ])
     let text = String(decoding: HTTP1Request.bytes(for: request), as: UTF8.self)
     let expected = [
-      "GET / HTTP/1.1", "Host: example.test", "THIS-is-A-test: 1, 2", "Accept: */*",
-      "Set-Cookie: a, b", "Accept-Encoding: identity", "", "",
+      "GET / HTTP/1.1", "Host: example.test", "Connection: keep-alive", "THIS-is-A-test: 1, 2",
+      "Accept: */*", "Set-Cookie: a, b", "Accept-Encoding: identity", "", "",
     ]
     #expect(text == expected.joined(separator: "\r\n"))
   }

@@ -72,6 +72,10 @@ public enum DisplayInside: String, Sendable, Hashable, Codable, CaseIterable {
   case ruby
 
   case table
+
+  /// The 2009 flexible box, `-webkit-box`: see
+  /// ``ComputedStyle/displayWithoutWebKitBox``.
+  case webkitBox = "-webkit-box"
 }
 
 /// The layout-internal display types: the parts of a table and of ruby.

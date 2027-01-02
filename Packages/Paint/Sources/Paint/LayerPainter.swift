@@ -37,6 +37,10 @@ struct LayerPainter {
   /// The line box being painted, absolute, for selection highlights.
   private var line: Rectangle?
 
+  /// The part of that line `text-overflow` leaves visible, or nil when it
+  /// hides nothing.
+  var visiblePart: VisiblePart?
+
   init(
     styledTree: StyledTree,
     snapping: PixelSnapping,
@@ -130,7 +134,7 @@ struct LayerPainter {
   /// (`paintTableBackgrounds`).
   mutating func paintBlockBackgrounds(in placed: PlacedBox) {
     if holdsTableCells(placed.box) { return paintTableBackgrounds(in: placed) }
-    for child in placed.box.children {
+    for child in placed.box.shownChildren {
       guard case .box(let box) = child, isInFlowBlock(box) else { continue }
       let childPlaced = PlacedBox(box: box, parentOrigin: placed.origin)
       paintDecorations(of: childPlaced)
@@ -143,7 +147,7 @@ struct LayerPainter {
   /// a new stacking context". Floats are found through the in-flow blocks
   /// around them; a float inside a float is painted with it.
   private mutating func paintFloats(in placed: PlacedBox) {
-    for child in placed.box.children {
+    for child in placed.box.shownChildren {
       guard case .box(let box) = child, box.kind == .block, !isLayer(box) else { continue }
       let childPlaced = PlacedBox(box: box, parentOrigin: placed.origin)
       if isFloat(box) {
@@ -158,7 +162,7 @@ struct LayerPainter {
   /// line.
   private mutating func paintInlineContent(in placed: PlacedBox) {
     paintReplacedContent(of: placed)
-    for child in placed.box.children {
+    for child in placed.box.shownChildren {
       guard case .box(let box) = child else {
         let lineOrigin = placed.origin.offset(by: child.rectangle.origin)
         line = Rectangle(origin: lineOrigin, size: child.rectangle.size)
@@ -182,13 +186,19 @@ struct LayerPainter {
     guard case .box(let box) = fragment, !isLayer(box) else { return }
     let placed = PlacedBox(box: box, parentOrigin: parentOrigin)
     guard box.kind == .atomicInline else {
-      paintDecorations(of: placed)
+      paintVisiblePart(of: placed.borderBox) { $0.paintDecorations(of: placed) }
       for child in box.children {
         paintInlineLevel(child, parentOrigin: placed.origin)
       }
       return
     }
-    paintAtomically(placed)
+    paintVisiblePart(of: placed.borderBox) {
+      // Its own lines hide nothing of this one.
+      let outside = $0.visiblePart
+      $0.visiblePart = nil
+      $0.paintAtomically(placed)
+      $0.visiblePart = outside
+    }
   }
 
   /// A run of text, in its parent element's `color` and font, with its
@@ -207,7 +217,9 @@ struct LayerPainter {
     if let highlight = selection?.rectangle(for: text, parentOrigin: parentOrigin, line: line),
       let color = selection?.color
     {
-      commands.append(.fillRectangle(rectangle: snapping.snap(highlight), color: color))
+      paintVisiblePart(of: highlight) {
+        $0.commands.append(.fillRectangle(rectangle: $0.snapping.snap(highlight), color: color))
+      }
     }
     let shaper = TextFragmentShaper(
       styledTree: styledTree, textShaper: textShaper, snapping: snapping)
@@ -216,13 +228,17 @@ struct LayerPainter {
       styledTree: styledTree, textShaper: textShaper, snapping: snapping)
     let decorating = decorations.decoratingStyles(of: text.node)
     let rectangle = Rectangle(origin: origin, size: text.rectangle.size)
-    let runs = shaper.glyphRuns(of: text, parentOrigin: parentOrigin)
+    let runs = shaper.glyphRuns(of: text, parentOrigin: parentOrigin, visiblePart: visiblePart)
     commands += textShadows(of: runs, style: style)
-    commands += decorations.commands(
-      for: decorating, rectangle: rectangle, baseline: origin.y, layer: .underText)
+    func decorate(_ painter: inout Self, _ layer: TextDecorationPainter.Layer) {
+      let lines = decorations.commands(
+        for: decorating, rectangle: rectangle, baseline: origin.y, layer: layer)
+      guard !lines.isEmpty else { return }
+      painter.paintVisiblePart(of: rectangle) { $0.commands += lines }
+    }
+    decorate(&self, .underText)
     commands += runs.map { .drawGlyphRun(glyphRun: $0) }
-    commands += decorations.commands(
-      for: decorating, rectangle: rectangle, baseline: origin.y, layer: .overText)
+    decorate(&self, .overText)
   }
 
   /// A box's background and border, unless it is not visible or is a table's
@@ -261,9 +277,7 @@ struct LayerPainter {
     }
     let image = ReplacedImage(
       placed: placed, content: content, style: styledTree.style(of: node), snapping: snapping)
-    if let command = image.command {
-      commands.append(command)
-    }
+    commands += image.commands
   }
 
   /// Runs `paint` with the box's overflow clip pushed, if it has one.

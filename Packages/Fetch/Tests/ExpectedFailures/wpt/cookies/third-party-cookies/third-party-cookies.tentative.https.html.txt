@@ -1,0 +1,4 @@
+3P embed: Cookies are not accessible via DOM
+3P fetch: Cookies are not accessible via HTTP
+3P fetch: Cross site window setting HTTP cookies
+Cross site embed setting DOM cookies

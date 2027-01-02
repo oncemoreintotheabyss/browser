@@ -72,7 +72,7 @@ final class NetworkFrameworkTransport: HTTP1Transport {
   }
 
   /// Where `TestServerAccess` checks wptserve's certificates.
-  private static let testServerQueue = DispatchQueue(label: "Fetch.TestServerAccess")
+  static let testServerQueue = DispatchQueue(label: "Fetch.TestServerAccess")
 
   private static func tlsParameters(
     _ tls: NWProtocolTLS.Options, _ applicationProtocols: [String]

@@ -1,0 +1,1 @@
+Cookies should be bound to their origin's port.

@@ -125,6 +125,10 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case order
   case orphans
   case overflowAnchor = "overflow-anchor"
+  case overflowClipMarginBottom = "overflow-clip-margin-bottom"
+  case overflowClipMarginLeft = "overflow-clip-margin-left"
+  case overflowClipMarginRight = "overflow-clip-margin-right"
+  case overflowClipMarginTop = "overflow-clip-margin-top"
   case overflowWrap = "overflow-wrap"
   case overflowX = "overflow-x"
   case overflowY = "overflow-y"

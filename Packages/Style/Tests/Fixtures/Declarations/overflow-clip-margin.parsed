@@ -1,0 +1,42 @@
+overflow-clip-margin: 10px
+  overflow-clip-margin-top: [padding-box, 10px]
+  overflow-clip-margin-right: [padding-box, 10px]
+  overflow-clip-margin-bottom: [padding-box, 10px]
+  overflow-clip-margin-left: [padding-box, 10px]
+overflow-clip-margin: content-box
+  overflow-clip-margin-top: [content-box, 0px]
+  overflow-clip-margin-right: [content-box, 0px]
+  overflow-clip-margin-bottom: [content-box, 0px]
+  overflow-clip-margin-left: [content-box, 0px]
+overflow-clip-margin: 1em border-box
+  overflow-clip-margin-top: [border-box, 1em]
+  overflow-clip-margin-right: [border-box, 1em]
+  overflow-clip-margin-bottom: [border-box, 1em]
+  overflow-clip-margin-left: [border-box, 1em]
+overflow-clip-margin: -2px padding-box
+  overflow-clip-margin-top: [padding-box, -2px]
+  overflow-clip-margin-right: [padding-box, -2px]
+  overflow-clip-margin-bottom: [padding-box, -2px]
+  overflow-clip-margin-left: [padding-box, -2px]
+overflow-clip-margin: 0
+  overflow-clip-margin-top: [padding-box, 0px]
+  overflow-clip-margin-right: [padding-box, 0px]
+  overflow-clip-margin-bottom: [padding-box, 0px]
+  overflow-clip-margin-left: [padding-box, 0px]
+overflow-clip-margin: 10%
+  invalid
+overflow-clip-margin: margin-box
+  invalid
+overflow-clip-margin: 1px 2px
+  invalid
+overflow-clip-margin: content-box padding-box
+  invalid
+overflow-clip-margin-top: content-box 3px
+  overflow-clip-margin-top: [content-box, 3px]
+overflow-clip-margin-inline-start: 1em
+  overflow-clip-margin-inline-start: [padding-box, 1em]
+overflow-clip-margin-block: border-box
+  overflow-clip-margin-block-start: [border-box, 0px]
+  overflow-clip-margin-block-end: [border-box, 0px]
+overflow-clip-margin-inline: 1px 2px
+  invalid

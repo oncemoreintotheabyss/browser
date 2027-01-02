@@ -68,6 +68,10 @@ extension RadialGradient.Size: LengthScalable {
   }
 }
 
+extension OverflowClipMargin: LengthScalable {
+  func scaled(by factor: Double) -> Self { Self(box: box, offset: offset * factor) }
+}
+
 extension Shadow: LengthScalable {
   func scaled(by factor: Double) -> Self {
     Self(

@@ -97,6 +97,8 @@ extension StyleProperty {
       .opacity,
       .order,
       .overflowAnchor,
+      .overflowClipMarginBottom, .overflowClipMarginLeft, .overflowClipMarginRight,
+      .overflowClipMarginTop,
       .overflowX, .overflowY,
       .overscrollBehaviorX, .overscrollBehaviorY, .overscrollContainerType,
       .paddingBottom, .paddingLeft, .paddingRight, .paddingTop,

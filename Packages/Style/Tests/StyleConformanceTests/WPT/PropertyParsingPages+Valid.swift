@@ -68,6 +68,7 @@ extension PropertyParsingPages {
     "css/css-logical/parsing/min-block-size-valid.html",
     "css/css-logical/parsing/min-inline-size-valid.html",
     "css/css-logical/parsing/padding-block-inline-valid.html",
+    "css/css-overflow/parsing/overflow-clip-margin.html",
     "css/css-overflow/parsing/overflow-valid.html",
     "css/css-overflow/parsing/text-overflow-valid.html",
     "css/css-overflow/parsing/webkit-line-clamp-valid.html",

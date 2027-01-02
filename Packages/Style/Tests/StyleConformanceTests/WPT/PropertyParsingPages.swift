@@ -176,6 +176,7 @@ enum PropertyParsingPages {
     "css/css-logical/parsing/padding-block-inline-computed.html",
     "css/css-logical/parsing/padding-block-inline-invalid.html",
     "css/css-logical/parsing/padding-block-inline-shorthand.html",
+    "css/css-overflow/parsing/overflow-clip-margin-computed.html",
     "css/css-overflow/parsing/overflow-computed.html",
     "css/css-overflow/parsing/overflow-invalid.html",
     "css/css-overflow/parsing/text-overflow-computed.html",

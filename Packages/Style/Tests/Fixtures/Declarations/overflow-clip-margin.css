@@ -1,0 +1,13 @@
+overflow-clip-margin: 10px;
+overflow-clip-margin: content-box;
+overflow-clip-margin: 1em border-box;
+overflow-clip-margin: -2px padding-box;
+overflow-clip-margin: 0;
+overflow-clip-margin: 10%;
+overflow-clip-margin: margin-box;
+overflow-clip-margin: 1px 2px;
+overflow-clip-margin: content-box padding-box;
+overflow-clip-margin-top: content-box 3px;
+overflow-clip-margin-inline-start: 1em;
+overflow-clip-margin-block: border-box;
+overflow-clip-margin-inline: 1px 2px;

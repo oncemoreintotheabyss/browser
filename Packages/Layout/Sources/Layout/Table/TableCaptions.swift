@@ -50,6 +50,11 @@ struct TableCaptions {
       left: 0, top: heightAbove, width: size.width, height: size.height)
     table.fragment.borderBox.size.height += height
     table.fragment.tableBaseline = table.fragment.tableBaseline.map { $0 + heightAbove }
+    table.fragment.collapsedBorders = table.fragment.collapsedBorders?.map {
+      var piece = $0
+      piece.rectangle.origin.y += heightAbove
+      return piece
+    }
     table.contentHeight += height
   }
 

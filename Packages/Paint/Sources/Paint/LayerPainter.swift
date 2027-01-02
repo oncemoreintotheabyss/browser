@@ -307,3 +307,10 @@ struct LayerPainter {
     box.kind == .block && !isLayer(box) && !isFloat(box)
   }
 }
+
+extension LayerPainter {
+  /// Adds commands made in another file.
+  mutating func append(_ more: [Command]) {
+    commands += more
+  }
+}

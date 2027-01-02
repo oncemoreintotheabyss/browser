@@ -31,7 +31,7 @@ extension AnonymousBoxes {
         .tableCaption, .tableColumn, .tableColumnGroup, .tableFooterGroup, .tableHeaderGroup,
         .tableRow, .tableRowGroup,
       ]
-      return wrapping(box, keeping: parts, in: .tableRow)
+      return wrapping(box, keeping: parts, in: .tableRow).collapsingBorders()
     }
   }
 

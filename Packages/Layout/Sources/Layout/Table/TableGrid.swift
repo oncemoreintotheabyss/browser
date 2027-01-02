@@ -20,6 +20,11 @@ struct TableGrid {
   /// The `table-column` boxes, and the `table-column-group` boxes without any.
   var columnBoxes: [TableColumnBox] = []
 
+  /// The `table-column` boxes and the `table-column-group` boxes, with their
+  /// own styles, for their borders.
+  var columnBorders: [TableColumnBox] = []
+  var columnGroupBorders: [TableColumnBox] = []
+
   /// The number of columns: in the automatic algorithm, once those nothing
   /// tells apart are merged.
   var columnCount = 0
@@ -36,7 +41,7 @@ struct TableGrid {
     for child in table.children {
       switch child.tablePart {
       case .tableColumn, .tableColumnGroup:
-        columnBoxes.add(child)
+        addColumns(child)
       case .tableRow:
         loose.append(child)
       case .tableHeaderGroup where header == nil:
@@ -59,6 +64,29 @@ struct TableGrid {
       columnCount = max(ends.max() ?? 0, columnBoxes.last?.columns.upperBound ?? 0)
     } else {
       mergeColumns()
+    }
+    if let borders = table.collapsedBorders {
+      apply(borders, direction: table.style.direction)
+    }
+  }
+
+  /// Adds a `table-column` or `table-column-group` after the columns already
+  /// here.
+  private mutating func addColumns(_ box: Box) {
+    let count = columnBoxes.count
+    columnBoxes.add(box)
+    let added = columnBoxes[count...]
+    let members = box.children.filter { $0.tablePart == .tableColumn }
+    if box.tablePart == .tableColumnGroup {
+      columnBorders += zip(members, added).map {
+        TableColumnBox(style: $0.style, columns: $1.columns)
+      }
+      guard let first = added.first, let last = added.last else { return }
+      columnGroupBorders.append(
+        TableColumnBox(
+          style: box.style, columns: first.columns.lowerBound..<last.columns.upperBound))
+    } else {
+      columnBorders += added
     }
   }
 

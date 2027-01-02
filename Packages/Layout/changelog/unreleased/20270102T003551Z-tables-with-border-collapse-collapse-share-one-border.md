@@ -1,0 +1,1 @@
+- Tables with `border-collapse: collapse` share one border between neighboring cells, the one CSS's rules pick.

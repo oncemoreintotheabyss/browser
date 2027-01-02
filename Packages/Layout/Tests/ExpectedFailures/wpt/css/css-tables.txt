@@ -22,5 +22,4 @@ tentative/table-rows-with-zero-columns.html
 tentative/table-width-redistribution-fixed-padding.html
 tentative/table-width-redistribution.html
 tentative/tbody-height-redistribution.html
-tentative/td-box-sizing-002.html
 tentative/td-box-sizing-003.html

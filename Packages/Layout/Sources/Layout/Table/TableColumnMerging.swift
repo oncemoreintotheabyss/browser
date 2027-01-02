@@ -24,7 +24,12 @@ extension TableGrid {
       keptBefore[columns.lowerBound]..<keptBefore[columns.upperBound]
     }
     columnCount = keptBefore[end]
-    columnBoxes = columnBoxes.map { TableColumnBox(style: $0.style, columns: merged($0.columns)) }
+    func merged(_ boxes: [TableColumnBox]) -> [TableColumnBox] {
+      boxes.map { TableColumnBox(style: $0.style, columns: merged($0.columns)) }
+    }
+    columnBoxes = merged(columnBoxes)
+    columnBorders = merged(columnBorders)
+    columnGroupBorders = merged(columnGroupBorders)
     for group in groups.indices {
       for row in groups[group].rows.indices {
         for cell in groups[group].rows[row].cells.indices {

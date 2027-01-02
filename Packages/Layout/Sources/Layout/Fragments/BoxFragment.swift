@@ -58,6 +58,12 @@ public struct BoxFragment: Sendable, Hashable, Codable {
   /// [CSS Tables 3, section 2.1.1](https://drafts.csswg.org/css-tables-3/#table-wrapper-box)
   public var tableGrid: Rectangle?
 
+  /// For a table whose borders collapse, the borders to paint over its cells'
+  /// backgrounds, in order. `border` is then half of them, the room they take
+  /// inside this box, and is not painted; nor is it in the cells, where this
+  /// is empty. Nil for a box that paints its own border.
+  public var collapsedBorders: [CollapsedBorderPiece]?
+
   /// A table's baseline, its first row's, down from the top of `borderBox`;
   /// nil for a box whose baselines are its lines'.
   var tableBaseline: Double?

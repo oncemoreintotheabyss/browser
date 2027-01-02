@@ -11,6 +11,7 @@ extension LayerPainter {
     for part in [DisplayInternal.tableRowGroup, .tableRow, .tableCell] {
       paintTableLayer(part, in: placed)
     }
+    paintCollapsedBorders(of: placed)
   }
 
   /// Whether the box is a table, or a part of one that holds rows.

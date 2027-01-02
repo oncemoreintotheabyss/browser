@@ -1,0 +1,1 @@
+- A table whose borders collapse draws each of them once.

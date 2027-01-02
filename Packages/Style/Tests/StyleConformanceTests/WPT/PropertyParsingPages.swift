@@ -222,6 +222,8 @@ enum PropertyParsingPages {
     "css/css-text/parsing/tab-size-invalid.html",
     "css/css-text/parsing/text-align-computed.html",
     "css/css-text/parsing/text-align-invalid.html",
+    "css/css-text/parsing/text-align-last-computed.html",
+    "css/css-text/parsing/text-align-last-invalid.html",
     "css/css-text/parsing/text-indent-computed.html",
     "css/css-text/parsing/text-indent-invalid.html",
     "css/css-text/parsing/text-justify-computed-legacy.html",

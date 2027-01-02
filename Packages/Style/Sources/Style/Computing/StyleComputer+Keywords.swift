@@ -95,6 +95,7 @@ extension StyleComputer {
     case .overflowY: set(\.overflowY, keyword, &style)
     case .position: set(\.position, keyword, &style)
     case .textAlign: style.update(\.textAlign, to: textAlign(keyword))
+    case .textAlignLast: style.update(\.textAlignLast, to: textAlignLast(keyword))
     case .textJustify: set(\.textJustify, keyword, &style)
     case .textSizeAdjust: style.update(\.textSizeAdjust, to: keyword == "none" ? .none : .auto)
     case .textTransform: style.update(\.textTransform, to: .none)
@@ -129,6 +130,18 @@ extension StyleComputer {
     if isRoot { return .start }
     let isLeftToRight = parent.style.direction == .leftToRight
     switch parent.style.textAlign {
+    case .start: return isLeftToRight ? .left : .right
+    case .end: return isLeftToRight ? .right : .left
+    case let other: return other
+    }
+  }
+
+  /// `match-parent` is resolved as it is for `text-align`.
+  private func textAlignLast(_ keyword: String) -> TextAlignLast {
+    guard keyword == "match-parent" else { return TextAlignLast(rawValue: keyword) ?? .auto }
+    if isRoot { return .start }
+    let isLeftToRight = parent.style.direction == .leftToRight
+    switch parent.style.textAlignLast {
     case .start: return isLeftToRight ? .left : .right
     case .end: return isLeftToRight ? .right : .left
     case let other: return other

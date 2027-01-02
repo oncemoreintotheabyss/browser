@@ -8,8 +8,11 @@ struct LineBoxBuilder {
   let measurer: StyledTextMeasurer
 
   /// The block container's style: the strut's font and line height, and
-  /// `text-align` and `direction`.
+  /// `direction`.
   let container: ComputedStyle
+
+  /// How the line is aligned: `text-align`, or `text-align-last`.
+  let alignment: TextAlign
 
   /// The width of the line box.
   let available: Double
@@ -122,7 +125,7 @@ struct LineBoxBuilder {
     if free < 0 {
       return isRightToLeft ? free : 0
     }
-    switch container.textAlign {
+    switch alignment {
     case .blocksCenter, .center: return free / 2
     case .blocksLeft, .left: return 0
     case .blocksRight, .right: return free

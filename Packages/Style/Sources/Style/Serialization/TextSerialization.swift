@@ -12,6 +12,7 @@ enum TextSerialization {
     case .lineBreak: style.lineBreak.rawValue
     case .overflowWrap: style.overflowWrap.rawValue
     case .textAlign: style.textAlign.rawValue
+    case .textAlignLast: style.textAlignLast.rawValue
     case .textJustify: style.textJustify.rawValue
     case .textIndent:
       ([ComputedValueSerialization.lengthPercentage(style.textIndent.amount)]

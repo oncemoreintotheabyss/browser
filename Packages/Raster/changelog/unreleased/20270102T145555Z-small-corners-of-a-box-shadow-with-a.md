@@ -1,0 +1,1 @@
+- Small corners of a box shadow with a large spread are no longer too round.

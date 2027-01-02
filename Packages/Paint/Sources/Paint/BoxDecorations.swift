@@ -44,16 +44,18 @@ struct BoxDecorations {
     let borderBox = snapping.snap(placed.borderBox)
     let radii = CornerRadii(style: style, borderBox: borderBox)
     let shadows = style.boxShadow.reversed()
-    commands += shadows.filter { !$0.isInset }.map { boxShadow($0, box: borderBox) }
+    commands += shadows.filter { !$0.isInset }.map { boxShadow($0, box: radii.rounding(borderBox)) }
     if paintsBackground {
-      let boxes = BackgroundBoxes(placed: placed, snapping: snapping, text: backgroundText)
-      commands += backgroundColor(in: boxes, radii: radii)
+      let boxes = BackgroundBoxes(
+        placed: placed, snapping: snapping, radii: radii, text: backgroundText)
+      commands += backgroundColor(in: boxes)
       commands += BackgroundImagePainter(
         styledTree: styledTree, style: style, snapping: snapping, boxes: boxes
       ).commands()
     }
     let paddingBox = snapping.snap(placed.paddingBox)
-    commands += shadows.filter(\.isInset).map { boxShadow($0, box: paddingBox) }
+    let paddingEdge = radii.inset(by: placed.box.border).rounding(paddingBox)
+    commands += shadows.filter(\.isInset).map { boxShadow($0, box: paddingEdge) }
     // A table whose borders collapse paints them for its cells and itself.
     if placed.box.collapsedBorders == nil,
       let border = border(outside: borderBox, radii: radii)
@@ -79,7 +81,7 @@ struct BoxDecorations {
   /// The background color, within the bottom layer's `background-clip`:
   /// a fill of each rectangle it is, or of the border box inside the
   /// glyphs it is.
-  private func backgroundColor(in boxes: BackgroundBoxes, radii: CornerRadii) -> [Command] {
+  private func backgroundColor(in boxes: BackgroundBoxes) -> [Command] {
     let background = style.backgroundColor.resolved(currentColor: style.color)
     guard background.alpha > 0 else { return [] }
     let color = Color(background)
@@ -87,15 +89,13 @@ struct BoxDecorations {
     return regions.flatMap { region -> [Command] in
       let bounds = region.bounds
       guard bounds.size.width > 0, bounds.size.height > 0 else { return [] }
-      guard case .rectangle = region else {
+      guard case .box(let box) = region else {
         return region.clipping([.fillRectangle(rectangle: bounds, color: color)])
       }
-      // Rounded only when clipped to the border box: the inner corners of
-      // a padding or content box are not worked out yet.
       return [
-        radii.isZero || bounds != boxes.borderBox
+        box.isSquare
           ? .fillRectangle(rectangle: bounds, color: color)
-          : .fillRoundedRectangle(roundedRectangle: radii.rounding(bounds), color: color)
+          : .fillRoundedRectangle(roundedRectangle: box, color: color)
       ]
     }
   }
@@ -110,12 +110,12 @@ struct BoxDecorations {
   }
 
   /// One box shadow of this box, its color's `currentcolor` the box's
-  /// `color`. The box's corners are square until `border-radius` reaches
-  /// Paint.
-  private func boxShadow(_ shadow: Shadow, box: Rectangle) -> Command {
+  /// `color`: cast by the border box when it is outer, and by what surrounds
+  /// the padding box when it is inner, their corners rounded.
+  private func boxShadow(_ shadow: Shadow, box: RoundedRectangle) -> Command {
     .drawBoxShadow(
       boxShadow: BoxShadow(
-        box: RoundedRectangle(rectangle: box),
+        box: box,
         offset: Point(x: shadow.offsetX, y: shadow.offsetY),
         blur: shadow.blur,
         spread: shadow.spread,

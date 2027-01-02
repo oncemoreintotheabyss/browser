@@ -45,6 +45,7 @@ A fragment tree keeps the viewport it was laid out for; the picture is still the
 `--html` reads the file as a local file (UTF-8 detection on, no `Content-Type` but `application/xhtml+xml` for a `.xht` or `.xhtml` file, which is parsed as XML), styles it for a viewport of `--width` by `--height` with the user agent style sheet, the page's `style` elements, and the stylesheets it links to (`<link rel=stylesheet>`) and imports (`@import`), read from the file system relative to the HTML file, and goes on as `--styled-tree` does.
 Font-relative units (`ex`, `ch`, `cap`, `ic`) use the system's font metrics.
 Each `img` element's `src` is resolved against the file's URL and read when it names a local file, decoded with `Images`, and handed to Raster (`LocalImages`); an image that is not a file, missing, or undecodable stays an empty box sized by its attributes.
+The images styles name (`StyledTree.imageReferences`) are read the same way, each relative to its stylesheet; one that does not load draws nothing.
 An `object` element's `data` is read the same way and shows its image as an `img` would; when it is not a file or not an image, the `object` keeps its fallback content (nested documents are not shown).
 Scripts are not run, and nothing outside a `file` URL is fetched.
 

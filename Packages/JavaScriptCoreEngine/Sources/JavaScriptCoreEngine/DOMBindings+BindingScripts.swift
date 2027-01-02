@@ -72,6 +72,7 @@ extension DOMBindings {
     "ReplacedWindow",
     "Performance",
     "Location",
+    "WindowName",
     "WindowOpen",
     "WindowStop",
     "Timers",

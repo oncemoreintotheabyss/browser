@@ -1,7 +1,7 @@
 // The window's open() and close(), and its closed and opener. open() runs the window open
-// steps as far as parsing the URL, which throws a `SyntaxError` on failure, then opens a new
-// auxiliary window, whatever the target and features, navigated to the URL unless it is
-// empty. Defined only when the page gives a URL parser.
+// steps, without reading the features: it parses the URL, which throws a `SyntaxError` on
+// failure, and navigates the window the target chooses, a new one if there is none, to it
+// unless it is empty. Defined only when the page gives a URL parser.
 // https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-open
 // https://html.spec.whatwg.org/multipage/nav-history-apis.html#window-open-steps
 (function (native, bindings) {
@@ -34,7 +34,8 @@
   Object.defineProperty(globalThis, "open", {
     value: function open(url = "", target = "_blank", features = "") {
       const input = bindings.usvString(url);
-      let parsed = "about:blank";
+      const name = `${target}` || "_blank";
+      let parsed = "";
       if (input !== "") {
         const result = native.parseURL(input, native.documentBaseURL());
         if (result.length === 0) {
@@ -42,7 +43,7 @@
         }
         parsed = result[0];
       }
-      return native.openWindow(false, parsed);
+      return native.navigateTarget(name, false, parsed);
     },
     writable: true,
     configurable: true,

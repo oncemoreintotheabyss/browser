@@ -1,2 +1,3 @@
+(harness)
 Popup being navigated to about:blank was cross-origin.
 Popup being navigated to about:blank was same-origin.

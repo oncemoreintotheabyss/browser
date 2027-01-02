@@ -20,42 +20,16 @@ extension DOMBindings {
       let index = arguments.values.first.map { Int($0.toInt32()) } ?? -1
       return .object(self.childWindows.window(at: index))
     }
-    // `navigateFrame(url, referrerPolicy, contentType, body, isFromDocument)`: navigates this
-    // window's iframe, or this auxiliary window, to `url`, its request with `referrerPolicy`
-    // when there is one, posting `body` when there is one, and from this window's document
-    // when `isFromDocument`; false for a top-level window.
+    // `navigateFrame(url)`: navigates this window's iframe, or this auxiliary window, to
+    // `url`, for its `location`; false for a top-level window.
     define("navigateFrame") { [unowned self] arguments in
       guard let navigatesFrame else { return .boolean(false) }
-      var request = arguments.navigation(from: 0)
-      if arguments.boolean(4) { request.client = host.resourceClient }
-      navigatesFrame(request)
+      navigatesFrame(arguments.navigation(from: 0))
       return .boolean(true)
     }
-    // `navigateNamedFrame(name, url, referrerPolicy)`: navigates the window of the document's
-    // first iframe, in tree order, whose `name` is `name`, to `url`; false when no iframe with
-    // a window has that name.
-    define("navigateNamedFrame") { [unowned self] arguments in
-      .boolean(navigateFrame(named: arguments.string(0), to: arguments.navigation(from: 1)))
-    }
   }
 
-  /// Navigates the window of the first iframe of the document named `name` as `request`
-  /// asks, and returns whether there was one: the child navigable a hyperlink's `target` chooses.
-  ///
-  /// https://html.spec.whatwg.org/multipage/document-sequences.html#the-rules-for-choosing-a-navigable
-  private func navigateFrame(named name: String, to request: NavigationRequest) -> Bool {
-    guard !name.isEmpty, let document = host.document else { return false }
-    let dom = host.tree.dom
-    let frames = dom.elements(withLocalName: "iframe", namespace: .htmlNamespace, in: document)
-    let named = frames.first {
-      dom.attribute("name", of: $0) == name && childWindows.window(of: $0) != nil
-    }
-    guard let named else { return false }
-    navigateFrame(of: named, to: request)
-    return true
-  }
-
-  /// Navigates `element`'s window as `request` asks, for its `location` or a hyperlink, when
+  /// Navigates `element`'s window as `request` asks, for its `location` or a `target`, when
   /// the iframe still has a window.
   ///
   /// https://html.spec.whatwg.org/multipage/nav-history-apis.html#location-object-navigate
@@ -197,10 +171,11 @@ extension DOMBindings {
     shared.invokeMethod("stopFetches", withArguments: [])
   }
 
-  /// Detaches the window: it has no parent or top, its `blob:` URLs are revoked, and its
-  /// iframes' windows are detached too.
+  /// Detaches the window: it has no parent, top, or name, its `blob:` URLs are revoked, and
+  /// its iframes' windows are detached too.
   func detach() {
     shared.setValue(true, forProperty: "detached")
+    navigable = nil
     if shared.hasProperty("revokeOwnBlobURLs") {
       shared.invokeMethod("revokeOwnBlobURLs", withArguments: [])
     }

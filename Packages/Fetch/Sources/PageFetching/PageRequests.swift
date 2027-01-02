@@ -7,13 +7,12 @@ import WebURL
 struct PageRequests: Sendable {
   /// The page, with its policies.
   let client: RequestClient
-  let translation: PageURLTranslation
 
   /// The request, or nil when its URL does not parse.
   func request(for resource: ResourceRequest) -> Request? {
     guard let url = WebURL(resource.url) else { return nil }
-    if isBrowsersNavigation(resource) { return .navigation(to: translation.outgoing(url)) }
-    var request = Request(url: translation.outgoing(url))
+    if isBrowsersNavigation(resource) { return .navigation(to: url) }
+    var request = Request(url: url)
     request.method = Method(resource.method)
     request.headerList = HeaderList(resource.headers.map { Header(name: $0.name, value: $0.value) })
     request.body = resource.body
@@ -50,7 +49,7 @@ struct PageRequests: Sendable {
   private func requestClient(for document: ResourceClient?, origin: RequestOrigin)
     -> RequestClient
   {
-    guard let document, let url = WebURL(document.url).map(translation.outgoing),
+    guard let document, let url = WebURL(document.url),
       url != client.creationURL || !document.ancestorOrigins.isEmpty
     else { return client }
     var frame = client
@@ -58,7 +57,6 @@ struct PageRequests: Sendable {
     if case .origin(let documentOrigin) = origin { frame.origin = documentOrigin }
     frame.setAncestorOrigins(document.ancestorOrigins.map(self.origin))
     frame.srcdocAncestorURL = document.srcdocAncestorURL.flatMap { WebURL($0) }
-      .map(translation.outgoing)
     frame.referrerPolicy = ReferrerPolicy(rawValue: document.referrerPolicy) ?? .none
     return frame
   }
@@ -69,8 +67,7 @@ struct PageRequests: Sendable {
     switch documentOrigin {
     case nil: client.origin
     case .opaque: .opaque
-    case .tuple(let serialized):
-      WebURL(serialized).map { translation.outgoing($0).origin } ?? .opaque
+    case .tuple(let serialized): WebURL(serialized)?.origin ?? .opaque
     }
   }
 
@@ -78,7 +75,7 @@ struct PageRequests: Sendable {
     switch referrer {
     case "client": .client
     case "no-referrer": .noReferrer
-    default: WebURL(referrer).map { .url(translation.outgoing($0)) } ?? .client
+    default: WebURL(referrer).map { .url($0) } ?? .client
     }
   }
 }

@@ -11,4 +11,7 @@ protocol PageWallClock: AnyObject, Sendable {
 
   /// Told each time the clock moves.
   var onMove: (@MainActor () -> Void)? { get set }
+
+  /// Runs `action` once the clock reaches `instant`.
+  func run(at instant: ContinuousClock.Instant, _ action: @escaping @MainActor () -> Void)
 }

@@ -1,0 +1,1 @@
+- Added webSockets: to a page's async run: the WebSocketConnecting its WebSocket objects connect through, whose events run as tasks while the virtual clock waits for them.

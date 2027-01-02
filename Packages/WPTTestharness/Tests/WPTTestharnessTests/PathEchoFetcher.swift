@@ -43,7 +43,8 @@ struct FoundationURLs: URLParsing {
     else { return nil }
     guard let host = url.host() else { return ParsedURL(href: url.absoluteString, origin: "null") }
     let port = url.port.map { ":\($0)" } ?? ""
-    return ParsedURL(href: url.absoluteString, origin: "\(scheme)://\(host)\(port)")
+    return ParsedURL(
+      href: url.absoluteString, origin: "\(scheme)://\(host)\(port)", protocol: "\(scheme):")
   }
 
   func setting(_ attribute: URLAttribute, to value: String, on href: String) -> ParsedURL? {

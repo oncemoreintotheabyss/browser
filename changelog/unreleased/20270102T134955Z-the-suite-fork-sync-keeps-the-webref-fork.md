@@ -1,0 +1,1 @@
+- The suite fork sync keeps the webref fork's `curated` branch in step with upstream too.

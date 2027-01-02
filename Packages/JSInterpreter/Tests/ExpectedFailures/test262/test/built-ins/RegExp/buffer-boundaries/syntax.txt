@@ -1,0 +1,4 @@
+u-mode.js sloppy
+u-mode.js strict
+v-mode.js sloppy
+v-mode.js strict

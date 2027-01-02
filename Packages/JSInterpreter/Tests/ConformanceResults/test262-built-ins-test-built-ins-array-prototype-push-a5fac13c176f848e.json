@@ -5,15 +5,15 @@
   "expectedFailures" : 0,
   "name" : "test262 built-ins",
   "package" : "JSInterpreter",
-  "passing" : 48,
+  "passing" : 50,
   "path" : "test/built-ins/Array/prototype/push",
-  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "revision" : "1ad4043dde692c50c4fe9da7501784ff1526f403",
   "skipReasons" : {
 
   },
   "skipped" : 0,
   "spec" : "ecmascript",
   "suite" : "test262",
-  "total" : 48,
-  "upstreamTotal" : 48
+  "total" : 50,
+  "upstreamTotal" : 50
 }

@@ -5,15 +5,15 @@
   "expectedFailures" : 0,
   "name" : "test262 reject",
   "package" : "JSParser",
-  "passing" : 24,
+  "passing" : 32,
   "path" : "test/language/expressions/class/async-method",
-  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "revision" : "1ad4043dde692c50c4fe9da7501784ff1526f403",
   "skipReasons" : {
 
   },
   "skipped" : 0,
   "spec" : "ecmascript",
   "suite" : "test262",
-  "total" : 24,
-  "upstreamTotal" : 24
+  "total" : 32,
+  "upstreamTotal" : 32
 }

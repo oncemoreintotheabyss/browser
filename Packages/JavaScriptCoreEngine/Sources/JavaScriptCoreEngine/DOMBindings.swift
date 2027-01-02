@@ -30,6 +30,9 @@ final class DOMBindings {
   /// The windows of the document's iframes.
   let childWindows: ChildWindows
 
+  /// The window's place among the page's windows; nil once the window is detached.
+  var navigable: Navigable?
+
   /// For an iframe's window, navigates its iframe, as its parent's bindings do for a new
   /// `src`; nil for a top-level window, which cannot navigate.
   var navigatesFrame: (@MainActor (NavigationRequest) -> Void)?
@@ -108,6 +111,7 @@ final class DOMBindings {
     installScriptTextFunctions()
     installFrameFunctions()
     installAuxiliaryWindowFunctions()
+    installTargetNavigationFunctions()
     installImageFunctions()
     installCanvasFunctions()
     installMediaFunctions()

@@ -47,6 +47,12 @@ final class ChildWindows {
     windows[element] == nil ? nil : proxies[element]
   }
 
+  /// Each iframe's navigable, with its target name.
+  private var navigablesByElement: [NodeID: Navigable] = [:]
+
+  /// The navigables of the document's iframes, in tree order.
+  var navigables: [Navigable] { order.compactMap { navigablesByElement[$0] } }
+
   /// How many of the document's iframes have a window.
   var count: Int { windows.count }
 
@@ -78,6 +84,7 @@ final class ChildWindows {
     for element in removed.keys {
       windows[element] = nil
       proxies[element] = nil
+      navigablesByElement[element] = nil
       navigations[element] = nil
     }
     // The unload listeners run before the window is detached, and may change the document.
@@ -116,6 +123,7 @@ final class ChildWindows {
     detached += windows.values
     windows = [:]
     proxies = [:]
+    navigablesByElement = [:]
     order = []
     navigations = [:]
   }
@@ -197,9 +205,13 @@ final class ChildWindows {
     let proxy =
       proxies[element] ?? parent.shared.invokeMethod("makeWindowProxy", withArguments: [])
     proxies[element] = proxy
+    let name = parent.host.tree.dom.attribute("name", of: element) ?? ""
+    let navigable =
+      navigablesByElement[element] ?? Navigable(parent: parent.navigable, name: name)
+    navigablesByElement[element] = navigable
     return JavaScriptCoreRealm(
       contextGroup: contextGroup, agent: agent, console: console, document: host,
-      parent: parent.window, windowProxy: proxy,
+      navigable: navigable, parent: parent.window, windowProxy: proxy,
       navigatesFrame: { [weak parent] in
         parent?.navigateFrame(of: element, to: $0)
       })

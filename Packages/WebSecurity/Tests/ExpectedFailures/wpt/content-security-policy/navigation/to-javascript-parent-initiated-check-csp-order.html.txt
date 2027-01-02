@@ -5,4 +5,4 @@ Executing the javascript URL should violate the parent's CSP for\u{A}          a
 Executing the javascript URL should violate the parent's CSP for\u{A}          area[target=otherTabWithScriptSrcNone].href
 Executing the javascript URL should violate the parent's CSP for\u{A}          iframe.contentWindow.location.href
 Executing the javascript URL should violate the parent's CSP for\u{A}          iframe.src
-Executing the javascript URL should violate the parent's CSP for\u{A}          location.href
+Executing the javascript URL should violate the parent's CSP for\u{A}          otherTabWithScriptSrcNone.location.href

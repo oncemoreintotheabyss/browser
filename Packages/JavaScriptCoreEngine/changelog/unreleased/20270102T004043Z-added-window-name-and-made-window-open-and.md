@@ -1,0 +1,1 @@
+- Added window.name, and made window.open() and a target attribute find any open window of that name instead of only the document's own iframes.

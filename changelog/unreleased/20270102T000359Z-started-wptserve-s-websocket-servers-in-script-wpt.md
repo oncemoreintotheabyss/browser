@@ -1,0 +1,1 @@
+- Started wptserve's WebSocket servers in script/wpt-server, and ended its servers when their run is killed.

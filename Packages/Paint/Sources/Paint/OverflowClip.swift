@@ -6,19 +6,18 @@ import StyleOutput
 /// `overflow-y`.
 ///
 /// [CSS Overflow 3, section 3.1](https://drafts.csswg.org/css-overflow-3/#overflow-properties):
-/// with `hidden`, `scroll`, or `auto` "the box's content is clipped to its
-/// padding box", and with `clip` to its overflow clip edge, which is the
-/// padding box while `overflow-clip-margin` is 0 (it is not in the computed
-/// style yet). The properties apply to block containers, so an inline box
-/// clips nothing. A value of `visible` on one axis leaves that axis
-/// unclipped, which only happens next to `clip`: the rectangle then reaches
-/// ``unclippedExtent`` past the padding box on that axis.
+/// the box's content is clipped to its overflow clip edge, which is its padding
+/// edge unless `overflow-clip-margin` moves it (``OverflowClipEdge``). The
+/// properties apply to block containers, so an inline box clips nothing. A
+/// value of `visible` on one axis leaves that axis unclipped, which only
+/// happens next to `clip`: the rectangle then reaches ``unclippedExtent`` past
+/// the edge on that axis.
 ///
 /// The root element's `overflow` applies to the viewport (section 3.3), and
 /// the viewport is the surface, so the root's `overflow` clips nothing here.
 /// Its used value is then `visible`, which paint containment turns into
 /// `clip` ([CSS Containment 2, section 3.5](https://drafts.csswg.org/css-contain-2/#containment-paint)),
-/// so a root with paint containment clips to its padding box.
+/// so a root with paint containment clips to its overflow clip edge.
 enum OverflowClip {
   /// How far an axis that is not clipped reaches, in CSS pixels, both ways:
   /// far past any surface Raster can make (16384 device pixels).
@@ -28,8 +27,10 @@ enum OverflowClip {
   ///
   /// [CSS Backgrounds 3, section 5.3](https://drafts.csswg.org/css-backgrounds-3/#corner-clipping):
   /// "the content of the element is clipped to the appropriate curve" when
-  /// `overflow` clips: the padding edge, rounded by the radii inside the
-  /// border. A box clipped on one axis only keeps a square clip.
+  /// `overflow` clips. "The overflow clip edge is shaped in the corners exactly
+  /// the same way as an outer box-shadow with a spread radius of the same
+  /// cumulative offset from the box's border edge" (CSS Overflow 4, section
+  /// 3.2). A box clipped on one axis only keeps a square clip.
   static func push(
     for placed: PlacedBox,
     style: ComputedStyle,
@@ -42,10 +43,17 @@ enum OverflowClip {
     guard isContained || (style.overflowX != .visible && style.overflowY != .visible) else {
       return .pushClip(rectangle: clip)
     }
-    let radii = CornerRadii(style: style, borderBox: snapping.snap(placed.borderBox))
+    let borderBox = snapping.snap(placed.borderBox)
+    let radii = CornerRadii(style: style, borderBox: borderBox)
     guard !radii.isZero, placed.box.tableGrid == nil else { return .pushClip(rectangle: clip) }
-    return .pushRoundedClip(
-      roundedRectangle: radii.inset(by: placed.box.border).rounding(clip))
+    let border = placed.box.border
+    let outset = OverflowClipEdge(style: style, border: border, padding: placed.box.padding).outset
+    var edge = radii.rounding(borderBox).spread(
+      top: outset.top - border.top, right: outset.right - border.right,
+      bottom: outset.bottom - border.bottom, left: outset.left - border.left)
+    edge.rectangle = clip
+    return edge.isSquare
+      ? .pushClip(rectangle: clip) : .pushRoundedClip(roundedRectangle: edge)
   }
 
   /// The absolute clip rectangle of a box, or nil when it clips nothing.
@@ -64,7 +72,13 @@ enum OverflowClip {
     // A table's `overflow` is its wrapper box's, captions and all (CSS Tables
     // 3, section 3.6.1).
     let isWrapper = placed.box.tableGrid != nil
-    var clip = snapping.snap(isWrapper ? placed.borderBox : placed.paddingBox)
+    let outset = OverflowClipEdge(
+      style: style, border: isWrapper ? .zero : placed.box.border,
+      padding: isWrapper ? .zero : placed.box.padding
+    ).outset
+    let edge = RoundedRectangle(rectangle: isWrapper ? placed.borderBox : placed.paddingBox)
+      .spread(top: outset.top, right: outset.right, bottom: outset.bottom, left: outset.left)
+    var clip = snapping.snap(edge.rectangle)
     if !clipsX {
       clip.origin.x -= unclippedExtent
       clip.size.width += 2 * unclippedExtent

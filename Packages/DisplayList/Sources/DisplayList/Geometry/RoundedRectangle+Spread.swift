@@ -10,25 +10,31 @@ extension RoundedRectangle {
   /// says so of outer shadows only; `box-shadow-radius-001.html` in
   /// web-platform-tests holds inner ones to it too.
   public func spread(by distance: Double) -> Self {
+    spread(top: distance, right: distance, bottom: distance, left: distance)
+  }
+
+  /// This rectangle with each edge moved out by its own distance, and its
+  /// corners shaped as ``spread(by:)`` shapes them.
+  public func spread(top: Double, right: Double, bottom: Double, left: Double) -> Self {
     let edge = rectangle.size
-    func corner(_ radius: Size) -> Size {
+    func corner(_ radius: Size, horizontal: Double, vertical: Double) -> Size {
       let coverage =
         edge.width > 0 && edge.height > 0
         ? 2 * min(radius.width / edge.width, radius.height / edge.height) : 0
       return Size(
-        width: Self.adjusted(radius.width, by: distance, coverage: coverage),
-        height: Self.adjusted(radius.height, by: distance, coverage: coverage))
+        width: Self.adjusted(radius.width, by: horizontal, coverage: coverage),
+        height: Self.adjusted(radius.height, by: vertical, coverage: coverage))
     }
     return Self(
       rectangle: Rectangle(
-        left: rectangle.origin.x - distance,
-        top: rectangle.origin.y - distance,
-        width: max(0, edge.width + 2 * distance),
-        height: max(0, edge.height + 2 * distance)),
-      topLeft: corner(topLeft),
-      topRight: corner(topRight),
-      bottomRight: corner(bottomRight),
-      bottomLeft: corner(bottomLeft)
+        left: rectangle.origin.x - left,
+        top: rectangle.origin.y - top,
+        width: max(0, edge.width + left + right),
+        height: max(0, edge.height + top + bottom)),
+      topLeft: corner(topLeft, horizontal: left, vertical: top),
+      topRight: corner(topRight, horizontal: right, vertical: top),
+      bottomRight: corner(bottomRight, horizontal: right, vertical: bottom),
+      bottomLeft: corner(bottomLeft, horizontal: left, vertical: bottom)
     )
   }
 

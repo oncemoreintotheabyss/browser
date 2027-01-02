@@ -1,0 +1,1 @@
+- Added text-overflow with clip, ellipsis, and strings.

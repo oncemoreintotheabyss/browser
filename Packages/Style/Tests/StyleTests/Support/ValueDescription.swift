@@ -58,6 +58,7 @@ enum ValueDescription {
       "scale " + [scaleX, scaleY, scaleZ].map(number).joined(separator: " ")
     case .shadows(let shadows): self.shadows(shadows)
     case .textDecorationLine(let line): textDecorationLine(line)
+    case .textOverflow(let overflow): "\(overflow)"
     case .times(let times): "times " + times.map { number($0) + "s" }.joined(separator: ", ")
     case .tokens(let tokens): "tokens(\(tokens.count))"
     case .transform(let functions):

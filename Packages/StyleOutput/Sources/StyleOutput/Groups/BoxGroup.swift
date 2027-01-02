@@ -21,6 +21,7 @@ struct BoxGroup: Hashable, Sendable {
   var position = Position.static
   var scale = Scale.none
   var tableLayout = TableLayoutMode.auto
+  var textOverflow = TextOverflow.clip
   var transform: [TransformFunction] = []
   var whiteSpaceTrim = WhiteSpaceTrim.none
   var zIndex = ZIndex.auto
@@ -49,6 +50,7 @@ struct BoxGroup: Hashable, Sendable {
     position = try container.value(of: .position, default: position)
     scale = try container.value(of: .scale, default: scale)
     tableLayout = try container.value(of: .tableLayout, default: tableLayout)
+    textOverflow = try container.value(of: .textOverflow, default: textOverflow)
     transform = try container.value(of: .transform, default: transform)
     whiteSpaceTrim = try container.value(of: .whiteSpaceTrim, default: whiteSpaceTrim)
     zIndex = try container.value(of: .zIndex, default: zIndex)
@@ -79,6 +81,7 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(position, as: .position, unless: initial.position)
     try container.encode(scale, as: .scale, unless: initial.scale)
     try container.encode(tableLayout, as: .tableLayout, unless: initial.tableLayout)
+    try container.encode(textOverflow, as: .textOverflow, unless: initial.textOverflow)
     try container.encode(transform, as: .transform, unless: initial.transform)
     try container.encode(whiteSpaceTrim, as: .whiteSpaceTrim, unless: initial.whiteSpaceTrim)
     try container.encode(zIndex, as: .zIndex, unless: initial.zIndex)
@@ -213,6 +216,12 @@ extension ComputedStyle {
   public var tableLayout: TableLayoutMode {
     get { box.value.tableLayout }
     set { box.value.tableLayout = newValue }
+  }
+
+  /// `text-overflow`. Initial value: `clip`.
+  public var textOverflow: TextOverflow {
+    get { box.value.textOverflow }
+    set { box.value.textOverflow = newValue }
   }
 
   /// `transform`, its functions in the order written, the first applying

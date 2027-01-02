@@ -37,6 +37,8 @@ extension StyleComputer {
       style.update(\.textTransform, to: TextTransform(keywords: keywords) ?? .none)
     case (.scale, .scale(let scale)):
       style.update(\.scale, to: scale)
+    case (.textOverflow, .textOverflow(let overflow)):
+      style.update(\.textOverflow, to: overflow)
     case (.transform, .transform(let functions)):
       style.update(\.transform, to: transform(functions, in: style))
     case (.orphans, .integer(let integer)):

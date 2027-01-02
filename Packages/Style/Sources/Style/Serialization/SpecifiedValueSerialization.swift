@@ -129,6 +129,7 @@ public enum SpecifiedValueSerialization {
     case .keywords(let keywords): keywords.joined(separator: " ")
     case .length(let length): self.length(length)
     case .number(let number): self.number(number)
+    case .textOverflow(let overflow): TextOverflowProperty.serialized(overflow)
     case .whiteSpaceTrim(let trim): TextShorthandSerialization.whiteSpaceTrim(trim)
     default: nil
     }

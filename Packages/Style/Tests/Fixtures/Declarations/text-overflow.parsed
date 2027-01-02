@@ -1,0 +1,18 @@
+text-overflow: Ellipsis
+  text-overflow: end(StyleOutput.TextOverflow.Mark.ellipsis)
+text-overflow: clip
+  text-overflow: end(StyleOutput.TextOverflow.Mark.clip)
+text-overflow: "-"
+  text-overflow: end(StyleOutput.TextOverflow.Mark.string("-"))
+text-overflow: clip ellipsis
+  text-overflow: sides(left: StyleOutput.TextOverflow.Mark.clip, right: StyleOutput.TextOverflow.Mark.ellipsis)
+text-overflow: "<" ">"
+  text-overflow: sides(left: StyleOutput.TextOverflow.Mark.string("<"), right: StyleOutput.TextOverflow.Mark.string(">"))
+text-overflow: auto
+  invalid
+text-overflow: fade
+  invalid
+text-overflow: clip ellipsis clip
+  invalid
+text-overflow: ellipsis, clip
+  invalid

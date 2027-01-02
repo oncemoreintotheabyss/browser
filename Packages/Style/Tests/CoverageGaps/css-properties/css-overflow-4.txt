@@ -13,4 +13,3 @@ overflow-clip-margin-inline-start #3563
 overflow-clip-margin-left #3563
 overflow-clip-margin-right #3563
 overflow-clip-margin-top #3563
-text-overflow #3523

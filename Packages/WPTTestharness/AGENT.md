@@ -82,6 +82,11 @@ It drives only the page's own window: a command for another context rejects.
   It also takes `cookieStore:`, the caller's `PageCookieStoreAccess` for the window's `cookieStore`; as with fetches, each answer waits to run as a task of the page's run, and so does each change it reports (`observeChanges(_:)`).
   Before each task the run has the caller report every change made so far (`reportChanges()`), so a change `document.cookie` made, which no answer waits on, comes before a later timer fires.
   And `documentCookies:`, the caller's `DocumentCookieAccess` for `document.cookie`, which answers at once, as the attribute is synchronous; without one, `document.cookie` reads "" and ignores writes.
+  And `webSockets:` (#4230), the caller's `WebSocketConnecting` for the page's `WebSocket` objects, whose connections the run watches (`WatchedWebSockets`).
+  The clock does not move while a connection opens or closes; once every connection is open and nothing has come or been sent for three seconds of real time, it does, and a page's connections hold it for a minute in all.
+  `policies` that set the host's `webSockets` replace the caller's, and the run does not watch those: they must answer before `connect` returns.
+  Only the page's own window has it: a frame's or popup's has no connections yet (#4231).
+  The caller closes the connections the page leaves open.
   And `testDriver:`, the caller's `TestDriving`, which answers `test_driver.get_all_cookies()`, `get_named_cookie()` (the first of all the cookies with that name), and `delete_all_cookies()` for the page's URL, with `TestDriverCookie`s as WebDriver serializes them; without one, the commands reject as upstream's do.
 - `TestharnessPage.servedHeaders` (#3684): the headers wptserve would send with the page, as `HeaderEntry`s: its directory's `__dir__.headers`, then its own `.headers`, each read from `.sub.headers` with `ServerSubstitutions` applied when there is one, as wptserve's `load_headers` does.
   A caller that applies a header itself (a Content Security Policy) reads them here rather than the file.

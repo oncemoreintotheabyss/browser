@@ -114,6 +114,12 @@ final class PageFetches: ResourceFetching {
     return true
   }
 
+  /// Ends the run's wait for an answer without one, so that a task something else queued runs.
+  func endWait() {
+    waiting?.resume()
+    waiting = nil
+  }
+
   /// Lets an answer that has come reach the page's fetches, without running it: a wait for the
   /// network, however short, so the time it takes is told as one.
   func yieldToAnswers() async {

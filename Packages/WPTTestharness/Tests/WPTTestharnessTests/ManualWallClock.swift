@@ -14,6 +14,12 @@ final class ManualWallClock: PageWallClock {
 
   var onMove: (@MainActor () -> Void)?
 
+  /// Told each time a run starts to wait, with how long for, so that a test can answer the
+  /// wait or move the clock on.
+  var onWait: (@MainActor (Duration) -> Void)?
+
+  private var waits: [(instant: ContinuousClock.Instant, action: @MainActor () -> Void)] = []
+
   var now: ContinuousClock.Instant { start + elapsed }
 
   var millisecondsSince1970: Int {
@@ -23,5 +29,13 @@ final class ManualWallClock: PageWallClock {
   func move(by duration: Duration) {
     elapsed += duration
     onMove?()
+    let over = waits.filter { $0.instant <= now }
+    waits.removeAll { $0.instant <= now }
+    for wait in over { wait.action() }
+  }
+
+  func run(at instant: ContinuousClock.Instant, _ action: @escaping @MainActor () -> Void) {
+    waits.append((instant: instant, action: action))
+    onWait?(instant - now)
   }
 }

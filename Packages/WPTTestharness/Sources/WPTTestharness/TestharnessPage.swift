@@ -129,7 +129,10 @@ public struct TestharnessPage: Sendable {
   /// given, is its window's viewport, frame, and screen. `policies`, when given, are its
   /// Content Security Policies, which each of its frames' documents gets its own from. With
   /// `fetchesDocument`, the page's own document comes from `fetcher` too, as it was served,
-  /// not from the checkout.
+  /// not from the checkout. `webSockets`, when given, connects the page's `WebSocket` objects:
+  /// the virtual clock waits for a connection as it does for a fetch, but only a few seconds
+  /// for one that is open and quiet (`WatchedWebSockets`). `policies` that set the host's
+  /// `webSockets` replace it. The caller closes what the page leaves open.
   @MainActor
   public func run(
     engine: any PageScriptEngine,
@@ -153,12 +156,14 @@ public struct TestharnessPage: Sendable {
     testDriver: (any TestDriving)? = nil,
     referrerPolicy: String = "",
     fetchesDocument: Bool = false,
+    webSockets: (any WebSocketConnecting)? = nil,
     fetcher: any ResourceFetching
   ) async throws -> TestharnessResults {
     let driver = testDriver.map { PageTestDriver(driver: $0, url: url) }
     let timers = VirtualTimers()
     let fetches = PageFetches(fetcher: fetcher, wallClock: wallClock)
     let cookies = cookieStore.map { PageCookies(cookies: $0, wallClock: wallClock) }
+    let sockets = webSockets.map { WatchedWebSockets(webSockets: $0, wallClock: wallClock) }
     let frames = PageFrames(page: self, timers: timers, fetches: fetches)
     let html = fetchesDocument ? frames.fetchPage() : try html()
     let scripts = try PageScriptFiles(page: self).sources(
@@ -169,7 +174,7 @@ public struct TestharnessPage: Sendable {
       mimeTypes: mimeTypes, encodings: encodings, base64: base64,
       cookieStore: cookies, documentCookies: documentCookies,
       styleDeclarations: styleDeclarations, images: images, baseURLs: baseURLs,
-      sanitizing: sanitizing, windowGeometry: windowGeometry)
+      sanitizing: sanitizing, webSockets: sockets, windowGeometry: windowGeometry)
     frames.connect(host, policies: policies)
     let run = PageRun(url: url, engine: engine, host: host, testDriver: driver)
     if let wallClock { run.follow(wallClock) }
@@ -180,6 +185,8 @@ public struct TestharnessPage: Sendable {
     timers.onAdvance = { offset.timersSkipped(to: $0) }
     fetches.onWaited = { offset.waitedForNetwork($0) }
     cookies?.onWaited = { offset.waitedForNetwork($0) }
+    sockets?.onWaited = { offset.waitedForNetwork($0) }
+    sockets?.onEvent = { fetches.endWait() }
     // The host keeps the tree from here on: answers come between awaits, where no one else
     // could lend it.
     host.tree = run.parse(
@@ -191,7 +198,9 @@ public struct TestharnessPage: Sendable {
         if let answer = await driver.nextAnswer() { run.settle(answer) }
         continue
       }
-      guard await runNextTask(timers: timers, fetches: fetches, cookies: cookies) else { break }
+      let hasRun = await runNextTask(
+        timers: timers, fetches: fetches, cookies: cookies, sockets: sockets)
+      guard hasRun else { break }
     }
     return run.results
   }
@@ -199,13 +208,15 @@ public struct TestharnessPage: Sendable {
   /// Runs the page's next task: a cookie change or a cookie call's answer, then a fetch's
   /// answer that has come, then a timer already due, then, waiting for it, a fetch's answer,
   /// or the next timer when it is due within a few milliseconds and the answer is slow, and
-  /// only when no fetch is waiting, the next timer, moving the clock. False when nothing is
-  /// left to run.
+  /// only when no fetch is waiting, the next timer, moving the clock, once the page's
+  /// WebSocket connections have had their time to tell it something. What a connection tells
+  /// its `WebSocket` is a timer already due. False when nothing is left to run.
   @MainActor
   private func runNextTask(
     timers: VirtualTimers,
     fetches: PageFetches,
-    cookies: PageCookies?
+    cookies: PageCookies?,
+    sockets: WatchedWebSockets?
   ) async -> Bool {
     cookies?.reportChanges()
     if let cookies, cookies.isBusy {
@@ -214,11 +225,15 @@ public struct TestharnessPage: Sendable {
       await fetches.deliverNext()
     } else if timers.fireDue() {
       // Lets an answer that has come reach the page's fetches before the next task.
-      if fetches.isBusy { await fetches.yieldToAnswers() }
+      if fetches.isBusy || sockets?.isBusy == true { await fetches.yieldToAnswers() }
     } else if fetches.isBusy {
       let deadline = timers.deadlineWhileWaiting()
       let answered = await fetches.deliverNext(until: deadline)
       if !answered, deadline != nil { _ = timers.fireNext(limit: Self.timeLimit) }
+    } else if let sockets, sockets.isBusy {
+      let deadline = timers.deadlineWhileWaiting(now: sockets.now)
+      if await sockets.waitForEvent(until: deadline) { return true }
+      return timers.fireNext(limit: Self.timeLimit)
     } else {
       return timers.fireNext(limit: Self.timeLimit)
     }

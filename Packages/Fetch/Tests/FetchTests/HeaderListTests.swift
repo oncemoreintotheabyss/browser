@@ -62,6 +62,7 @@ import Testing
     #expect(!Header.isName("invalidĀ"))
     #expect(!Header.isName(""))
     #expect(!Header.isName("name with space"))
+    #expect(!Header.isName("trailing-space "))
     #expect(Header.isName("!#$%&'*+-.^_`|~"))
     #expect(!Header.isValue("a\0b"))
     #expect(!Header.isValue("a\nb"))

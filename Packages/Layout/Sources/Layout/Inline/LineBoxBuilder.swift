@@ -18,7 +18,7 @@ struct LineBoxBuilder {
   /// `text-indent`.
   var indent = 0.0
 
-  /// How much wider justification made each space, or nil when it did not.
+  /// How much room justification added at each opportunity, or nil when it did not.
   var spaceJustification: Double?
 
   /// The `text-overflow` of the line, or nil when nothing of it is hidden.

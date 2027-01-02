@@ -16,7 +16,7 @@ struct FragmentPlacement {
   /// How far `text-align` moves everything right.
   let offset: Double
 
-  /// How much wider justification made each space, or nil when it did not.
+  /// How much room justification added at each opportunity, or nil when it did not.
   var spaceJustification: Double?
 
   /// The fragment for `item`, whose parent's baseline is `parentBaseline`

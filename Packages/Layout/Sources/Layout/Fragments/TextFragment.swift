@@ -41,9 +41,9 @@ public struct TextFragment: Sendable, Hashable, Codable {
   /// right-to-left text they go down: the start is at the right.
   public var caretPositions: [Double]
 
-  /// How much wider `text-align: justify` made each space in `text`, which
-  /// `caretPositions` counts already, or nil on a line that is not
-  /// justified.
+  /// How much room `text-align: justify` added at each place on the line that
+  /// takes any: a space, or a gap between characters in text without them.
+  /// `caretPositions` counts it already. Nil on a line that is not justified.
   public var spaceJustification: Double?
 
   /// Creates a text fragment. With no source offsets or caret positions

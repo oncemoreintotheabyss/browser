@@ -113,6 +113,7 @@ Draft 22 5.6.3 strips the leading dot of `Domain=.`, leaving an empty domain, wh
 Ported results are reported as the "wpt cookies" row, each file against its upstream total counted by `WPTSubtests` (the size cases of `value.html` are left out of that file's count and reported on their own), and `WPTNotRunYetTests` reports every other test file in `cookies/` as not run yet, so the row measures the whole directory.
 Subtests are counted from scripts read only from the folders `script/bootstrap` fetches (`WPTNotRunYetTests.fetchedFolders`); a file whose helper lies outside them counts as a lower bound.
 The `samesite/` pages that need a server run in Fetch, which reports them in the same row (`WPTNotRunYetTests.filesRunElsewhere`).
+The two `samesite/get_*-default-samesite.html` pages, which only need testdriver's cookie commands, run whole here (`WPTTestDriverCookieTests`, #4175), with the same store and driver as the `cookiestore` files below.
 Not ported: the `schemeful-same-site/`, `partitioned-cookies/`, and `third-party-cookies/` folders (they test how a browser computes a request's same-site status, which the caller supplies here), and the other `document.cookie` tests (they need frames, navigation, or a DOM).
 
 The ratchet runs on ConformanceRunner (`Support/Ratchet.swift`, whose `Ratchet` and `Outcome` shadow ConformanceRunner's in this target; a file's tests not run are skipped as `not ported N` up to its upstream total).
@@ -125,7 +126,7 @@ A frame shares its page's `cookieStore`, with the page's URL, until each documen
 A page that imports a child window's subtests (`fetch_tests_from_window`) reports them too; upstream's count leaves them out (#3752), so they are not checked.
 Subtests only a service worker registers are skipped; the failures left need `history`, fragment navigation, service workers, `element.style`, or a frame's own origin.
 Its `document.cookie` reads and writes the same store at once, through `SynchronousCookieStore` (`StoredDocumentCookies`).
-Its `test_driver` cookie commands are answered from the same store (`StoreTestDriver`): every cookie a same-site HTTP request to the page's URL would carry, HttpOnly ones too, with each cookie's domain as stored and a `Default` same-site flag reported as `None`.
+Its `test_driver` cookie commands are answered from the same store (`StoreTestDriver`): every cookie a same-site HTTP request to the page's URL would carry, HttpOnly ones too, with each cookie's domain as stored and a `Default` same-site flag reported as `Lax`, which is how the store holds it.
 `WPTCookieStoreNotRunYetTests` reports the other `cookiestore` files as skipped, and `WPTStorageAccessNotRunYetTests` every `storage-access-api` file, a case per subtest counted by `WPTSubtests`.
 
 ## Decisions

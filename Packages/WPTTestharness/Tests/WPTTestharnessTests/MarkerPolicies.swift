@@ -5,7 +5,8 @@ import WPTTestharness
 /// A document's policies as a list of markers, which its response's `X-Blocks` header names:
 /// a request whose URL holds one is blocked, with a violation that names the marker, and so is
 /// an inline script whose text starts with a comment of one. `opaque` is a marker too, of a
-/// `sandbox` that gives the document an opaque origin.
+/// `sandbox` that gives the document an opaque origin. A marker that lists the origins of the
+/// documents a frame is in, its parent's first, blocks the document there.
 @MainActor
 final class MarkerPolicies: DocumentPolicies {
   private let markers: [String]
@@ -17,6 +18,12 @@ final class MarkerPolicies: DocumentPolicies {
   var scriptPolicy: (any ScriptPolicyChecking)? { self }
   var requestPolicy: (any RequestPolicyChecking)? { self }
   var sandboxesOrigin: Bool { markers.contains("opaque") }
+
+  func allowsFraming(
+    at url: String, origin: DocumentOrigin, ancestorOrigins: [DocumentOrigin]
+  ) -> Bool {
+    !markers.contains(ancestorOrigins.map(\.serialized).joined(separator: " "))
+  }
 
   func setServices(of host: DocumentHost) {
     host.baseURLs = MarkerBaseURLs(markers: markers)

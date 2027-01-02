@@ -30,11 +30,11 @@ private struct NoComputedStyle: ComputedStyleReading {
   private static let package = URL(filePath: #filePath)
     .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
 
-  private func outcomes(fetcher: (TestharnessPage) -> any ResourceFetching) async throws
-    -> [CaseResult]
-  {
+  private func outcomes(
+    of path: String = "frame-policies.html", fetcher: (TestharnessPage) -> any ResourceFetching
+  ) async throws -> [CaseResult] {
     let page = TestharnessPage(
-      path: "frame-policies.html", root: Self.package.appending(path: "Tests/Fixtures/wpt"),
+      path: path, root: Self.package.appending(path: "Tests/Fixtures/wpt"),
       resources: Self.package.appending(path: "Suites/wpt/resources"))
     return try await page.run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
@@ -47,6 +47,15 @@ private struct NoComputedStyle: ComputedStyleReading {
     let results = try await outcomes { FixtureFileFetcher(root: $0.root) }
 
     #expect(results.map(\.outcome) == Array(repeating: .pass, count: 6), "\(results)")
+  }
+
+  /// A response the policies it delivers do not let be framed loads an error document (#3905).
+  @Test func aResponseThatMayNotBeFramedLoadsAnErrorDocument() async throws {
+    let results = try await outcomes(of: "frame-framing.html") {
+      FixtureFileFetcher(root: $0.root)
+    }
+
+    #expect(results.map(\.outcome) == Array(repeating: .pass, count: 3), "\(results)")
   }
 
   @Test func theCheckoutsHeadersDeliverAFramesPolicies() async throws {

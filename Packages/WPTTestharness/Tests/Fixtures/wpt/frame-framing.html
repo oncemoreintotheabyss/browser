@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<title>Frames whose responses the caller's policies do not let be framed</title>
+<script src="/resources/testharness.js"></script>
+<script src="/resources/testharnessreport.js"></script>
+<body>
+<script>
+const shown = [];
+addEventListener("message", ({ data }) => shown.push(data));
+
+// Loads a frame in `parent`, a document, then gives its tasks time to run.
+async function loadFrame(src, parent = document) {
+  const frame = parent.createElement("iframe");
+  frame.src = src;
+  await new Promise((resolve) => {
+    frame.onload = resolve;
+    parent.body.appendChild(frame);
+  });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  return frame;
+}
+
+promise_test(async () => {
+  shown.length = 0;
+  const frame = await loadFrame("/support/unframed-in-page.html");
+  assert_array_equals(shown, []);
+  assert_equals(frame.contentWindow.origin, "null");
+}, "a blocked response loads an empty document with an opaque origin");
+
+promise_test(async () => {
+  shown.length = 0;
+  const frame = await loadFrame("/support/unframed-in-frame.html");
+  assert_array_equals(shown, ["shown"]);
+  assert_equals(frame.contentWindow.origin, origin);
+}, "a response its policies let be framed loads");
+
+promise_test(async () => {
+  const parent = await loadFrame("/support/frame.html");
+  shown.length = 0;
+  const frame = await loadFrame("/support/unframed-in-frame.html", parent.contentDocument);
+  assert_array_equals(shown, []);
+  assert_equals(frame.contentWindow.origin, "null");
+}, "the origins asked about are those of every document the frame is in");
+</script>

@@ -1,0 +1,1 @@
+- Loaded an error document for a frame whose response its policies do not let be framed.

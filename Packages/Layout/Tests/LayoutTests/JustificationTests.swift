@@ -1,4 +1,5 @@
 import DisplayList
+import StyleOutput
 import Testing
 import Typesetting
 
@@ -8,14 +9,15 @@ import Typesetting
 /// is 10 wide, and each line is widened by 60.
 @Suite struct JustificationTests {
   /// How far apart the characters of a justified line are, beyond 10 each.
-  private func gaps(_ text: String) throws -> [Double] {
+  private func gaps(_ text: String, _ textJustify: TextJustify = .auto) throws -> [Double] {
     let font = FontRequest(families: [.generic(.serif)], size: 10)
     let line = try #require(
       FixedWidthTextMeasurer().lines(
         of: Paragraph(text: text, font: font, style: ParagraphStyle(whiteSpace: .nowrap)),
         availableWidth: .infinity
       ).first)
-    let justification = Justification(text: Array(text.utf16))
+    let justification = Justification(
+      text: Array(text.utf16), textJustify: { _, _ in textJustify })
     guard let justified = justification.justified(line, to: line.width + 60)?.line else {
       return []
     }
@@ -76,6 +78,20 @@ import Typesetting
     #expect(try gaps("سلام") == [])
   }
 
+  @Test func interWordWidensOnlySpaces() throws {
+    #expect(try gaps("漢字 ab", .interWord) == [0, 0, 60, 0])
+    #expect(try gaps("漢字", .interWord) == [])
+  }
+
+  @Test func interCharacterWidensEveryGap() throws {
+    #expect(try gaps("ab 漢", .interCharacter) == [20, 20, 20])
+    #expect(try gaps("سلام", .interCharacter) == [])
+  }
+
+  @Test func noneWidensNothing() throws {
+    #expect(try gaps("ab 漢字", .none) == [])
+  }
+
   /// A tab's stop would move, so only what follows the last one does.
   @Test func textBeforeATabStays() throws {
     let text = "a b\tc d"
@@ -86,7 +102,8 @@ import Typesetting
           style: ParagraphStyle(whiteSpace: .pre)),
         availableWidth: .infinity
       ).first)
-    let opportunities = JustificationOpportunities(on: line, of: Array(text.utf16))
+    let opportunities = JustificationOpportunities(
+      on: line, of: Array(text.utf16), textJustify: { _, _ in .auto })
 
     #expect(opportunities.clusters == [5])
   }

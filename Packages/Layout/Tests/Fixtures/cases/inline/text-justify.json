@@ -1,0 +1,166 @@
+{
+  "description": "text-justify at 10 in a 64-wide viewport; \"aa bb\" is 50 wide, so 14 are free. none leaves it there. inter-word puts all 14 after the space. inter-character puts 3.5 in each of the four gaps. Then an inline box \" b\" with none inside inter-character: the gap between its two characters gets nothing, and the line's other three 14/3 each, the block's being the nearest common ancestor. Last, the other way around: only the gap inside the box gets room, all 14.",
+  "source": "own",
+  "viewport": {
+    "width": 64,
+    "height": 300
+  },
+  "tree": {
+    "root": {
+      "node": 0,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 1,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "justify",
+            "text-justify": "none"
+          },
+          "children": [
+            {
+              "node": 2,
+              "text": "aa bb cc"
+            }
+          ]
+        },
+        {
+          "node": 3,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "justify",
+            "text-justify": "inter-word"
+          },
+          "children": [
+            {
+              "node": 4,
+              "text": "aa bb cc"
+            }
+          ]
+        },
+        {
+          "node": 5,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "justify",
+            "text-justify": "inter-character"
+          },
+          "children": [
+            {
+              "node": 6,
+              "text": "aa bb cc"
+            }
+          ]
+        },
+        {
+          "node": 9,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "justify",
+            "text-justify": "inter-character"
+          },
+          "children": [
+            {
+              "node": 10,
+              "text": "aa"
+            },
+            {
+              "node": 7,
+              "style": {
+                "display": "inline",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "text-align": "justify",
+                "text-justify": "none"
+              },
+              "children": [
+                {
+                  "node": 8,
+                  "text": " b"
+                }
+              ]
+            },
+            {
+              "node": 11,
+              "text": "b cc"
+            }
+          ]
+        },
+        {
+          "node": 14,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "justify",
+            "text-justify": "none"
+          },
+          "children": [
+            {
+              "node": 15,
+              "text": "aa"
+            },
+            {
+              "node": 12,
+              "style": {
+                "display": "inline",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "text-align": "justify",
+                "text-justify": "inter-character"
+              },
+              "children": [
+                {
+                  "node": 13,
+                  "text": " b"
+                }
+              ]
+            },
+            {
+              "node": 16,
+              "text": "b cc"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

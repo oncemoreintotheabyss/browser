@@ -1,0 +1,1 @@
+- Justify as `text-justify` asks: nothing, only between words, or between all characters.

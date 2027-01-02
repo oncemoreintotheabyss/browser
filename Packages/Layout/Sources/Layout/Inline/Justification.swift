@@ -1,3 +1,4 @@
+import StyleOutput
 import Typesetting
 
 /// Widens a line so that its content fills the line box.
@@ -9,12 +10,15 @@ struct Justification {
   /// The paragraph's text, in UTF-16 code units.
   let text: [UInt16]
 
+  /// The `text-justify` of a span, or of the nearest common ancestor of two.
+  let textJustify: (Int, Int) -> TextJustify
+
   /// `line` widened to `width`, and how much room each opportunity got: nil
   /// when it has none or is too wide already.
   func justified(_ line: TextLine, to width: Double) -> (line: TextLine, added: Double)? {
     let free = width - line.width
     guard free > 0 else { return nil }
-    let opportunities = JustificationOpportunities(on: line, of: text)
+    let opportunities = JustificationOpportunities(on: line, of: text, textJustify: textJustify)
     guard !opportunities.edges.isEmpty else { return nil }
     let added = free / Double(opportunities.edges.count)
     /// Where what starts or ends at `position` goes.

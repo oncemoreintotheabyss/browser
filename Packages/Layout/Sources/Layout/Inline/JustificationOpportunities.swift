@@ -1,3 +1,4 @@
+import StyleOutput
 import Typesetting
 
 /// The places on a line where justification may add room
@@ -6,7 +7,8 @@ import Typesetting
 ///
 /// Word separators and the sides of block scripts' characters come first. The
 /// sides of clustered scripts' characters are only used on a line with
-/// neither.
+/// neither. That is `text-justify: auto`; the other values use only word
+/// separators, or every gap between characters, or nothing.
 struct JustificationOpportunities {
   /// The clusters that get wider, by the UTF-16 offset each starts at.
   let clusters: Set<Int>
@@ -14,16 +16,18 @@ struct JustificationOpportunities {
   /// The right edge of each of them on the line.
   let edges: [Double]
 
-  init(on line: TextLine, of text: [UInt16]) {
+  /// `textJustify` is the `text-justify` of a span, or of the nearest common
+  /// ancestor of two.
+  init(on line: TextLine, of text: [UInt16], textJustify: (Int, Int) -> TextJustify) {
     let units = Self.units(on: line, of: text)
     var separating: [Unit] = []
     var clustered: [Unit] = []
     for (index, unit) in units.enumerated() {
       let next = index + 1 < units.count ? units[index + 1] : nil
-      switch Self.kind(of: unit, before: next) {
+      switch Self.kind(of: unit, before: next, textJustify: textJustify) {
       case .block, .space: separating.append(unit)
       case .clustered: clustered.append(unit)
-      case .other, nil: break
+      case .cursive, .other, nil: break
       }
     }
     let widened = separating.isEmpty ? clustered : separating
@@ -35,6 +39,7 @@ struct JustificationOpportunities {
   /// inline, which has none.
   private struct Unit {
     var cluster: Int?
+    var span = 0
     var left: Double
     var right: Double
     var scalar: Unicode.Scalar = "\u{FFFC}"
@@ -42,14 +47,29 @@ struct JustificationOpportunities {
   }
 
   /// The kind of opportunity at the right side of `unit`, if there is one.
-  private static func kind(of unit: Unit, before next: Unit?) -> JustificationClass? {
+  private static func kind(
+    of unit: Unit, before next: Unit?, textJustify: (Int, Int) -> TextJustify
+  ) -> JustificationClass? {
     guard unit.cluster != nil else { return nil }
-    if unit.justificationClass == .space { return .space }
-    guard let next, next.cluster != nil, next.justificationClass != .space,
+    if unit.justificationClass == .space {
+      switch textJustify(unit.span, unit.span) {
+      case .auto, .interWord: return .space
+      case .interCharacter, .none: break
+      }
+    }
+    guard let next, next.cluster != nil,
       !(unit.scalar.isDashOrLeader && next.scalar.isDashOrLeader)
     else { return nil }
     let sides = [unit.justificationClass, next.justificationClass]
-    return [.block, .clustered].first(where: sides.contains)
+    switch textJustify(unit.span, next.span) {
+    case .auto:
+      return sides.contains(.space) ? nil : [.block, .clustered].first(where: sides.contains)
+    case .interCharacter:
+      // Only the gap matters here, so it is as good as an ideograph's.
+      return sides == [.cursive, .cursive] ? nil : .block
+    case .interWord, .none:
+      return nil
+    }
   }
 
   /// Everything after the line's last tab, whose stop would move.
@@ -62,6 +82,7 @@ struct JustificationOpportunities {
         guard let (scalar, justificationClass) = classes[cluster.offset] else { return nil }
         return Unit(
           cluster: cluster.offset,
+          span: run.spanIndex,
           left: run.offset + cluster.left,
           right: run.offset + cluster.right,
           scalar: scalar,

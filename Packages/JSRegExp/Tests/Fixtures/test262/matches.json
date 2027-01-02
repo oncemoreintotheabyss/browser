@@ -1,6 +1,6 @@
 {
   "suite": "https://github.com/tc39/test262",
-  "commit": "44cb9212bee64bec2775f53af2c988662818eb66",
+  "commit": "1ad4043dde692c50c4fe9da7501784ff1526f403",
   "description": "Calls of exec and test on a regular expression literal with a string literal, and what each test asserts: whether it matches, and the captures and index.",
   "cases": [
     {
@@ -13,6 +13,48 @@
         "1\\n\\n\\n\\n\\nl"
       ],
       "index": 4
+    },
+    {
+      "file": "annexB/built-ins/RegExp/buffer-boundaries/not-supported-outside-unicode-modes.js",
+      "pattern": "^\\A$",
+      "flags": "",
+      "input": "A",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/buffer-boundaries/not-supported-outside-unicode-modes.js",
+      "pattern": "\\Ax",
+      "flags": "",
+      "input": "x",
+      "matches": false
+    },
+    {
+      "file": "annexB/built-ins/RegExp/buffer-boundaries/not-supported-outside-unicode-modes.js",
+      "pattern": "^\\z$",
+      "flags": "",
+      "input": "z",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/buffer-boundaries/not-supported-outside-unicode-modes.js",
+      "pattern": "x\\z",
+      "flags": "",
+      "input": "x",
+      "matches": false
+    },
+    {
+      "file": "annexB/built-ins/RegExp/buffer-boundaries/not-supported-outside-unicode-modes.js",
+      "pattern": "^\\Z$",
+      "flags": "",
+      "input": "Z",
+      "matches": true
+    },
+    {
+      "file": "annexB/built-ins/RegExp/buffer-boundaries/not-supported-outside-unicode-modes.js",
+      "pattern": "^x\\Z$",
+      "flags": "",
+      "input": "x",
+      "matches": false
     },
     {
       "file": "annexB/built-ins/RegExp/incomplete_hex_unicode_escape.js",
@@ -2305,6 +2347,454 @@
       "index": 0
     },
     {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-u-mode.js",
+      "pattern": "x\\z",
+      "flags": "u",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-u-mode.js",
+      "pattern": "x\\z",
+      "flags": "um",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-u-mode.js",
+      "pattern": "x\\z",
+      "flags": "u",
+      "input": "xy",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-u-mode.js",
+      "pattern": "x\\z",
+      "flags": "um",
+      "input": "xy",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-u-mode.js",
+      "pattern": "\\z",
+      "flags": "u",
+      "input": "",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-u-mode.js",
+      "pattern": "x(?=\\z)",
+      "flags": "u",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-u-mode.js",
+      "pattern": "x(?=\\z)",
+      "flags": "u",
+      "input": "xy",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-u-mode.js",
+      "pattern": "x(?!\\z)",
+      "flags": "u",
+      "input": "x",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-u-mode.js",
+      "pattern": "x(?!\\z)",
+      "flags": "u",
+      "input": "xy",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-u-mode.js",
+      "pattern": "(?<=x\\z)",
+      "flags": "u",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-u-mode.js",
+      "pattern": "(?<=x\\z)",
+      "flags": "u",
+      "input": "xy",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-u-mode.js",
+      "pattern": "(?<!\\z)$",
+      "flags": "u",
+      "input": "x",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-v-mode.js",
+      "pattern": "x\\z",
+      "flags": "v",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-v-mode.js",
+      "pattern": "x\\z",
+      "flags": "vm",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-v-mode.js",
+      "pattern": "x\\z",
+      "flags": "v",
+      "input": "xy",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-v-mode.js",
+      "pattern": "x\\z",
+      "flags": "vm",
+      "input": "xy",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-v-mode.js",
+      "pattern": "\\z",
+      "flags": "v",
+      "input": "",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-v-mode.js",
+      "pattern": "x(?=\\z)",
+      "flags": "v",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-v-mode.js",
+      "pattern": "x(?=\\z)",
+      "flags": "v",
+      "input": "xy",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-v-mode.js",
+      "pattern": "x(?!\\z)",
+      "flags": "v",
+      "input": "x",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-v-mode.js",
+      "pattern": "x(?!\\z)",
+      "flags": "v",
+      "input": "xy",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-v-mode.js",
+      "pattern": "(?<=x\\z)",
+      "flags": "v",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-v-mode.js",
+      "pattern": "(?<=x\\z)",
+      "flags": "v",
+      "input": "xy",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-lower-case-z-matches-end-of-buffer-v-mode.js",
+      "pattern": "(?<!\\z)$",
+      "flags": "v",
+      "input": "x",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-u-mode.js",
+      "pattern": "\\Ax",
+      "flags": "u",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-u-mode.js",
+      "pattern": "\\Ax",
+      "flags": "um",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-u-mode.js",
+      "pattern": "\\Ax",
+      "flags": "u",
+      "input": "yx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-u-mode.js",
+      "pattern": "\\Ax",
+      "flags": "um",
+      "input": "yx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-u-mode.js",
+      "pattern": "\\Ax",
+      "flags": "u",
+      "input": "\\nx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-u-mode.js",
+      "pattern": "\\Ax",
+      "flags": "um",
+      "input": "\\nx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-u-mode.js",
+      "pattern": "\\A",
+      "flags": "u",
+      "input": "",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-u-mode.js",
+      "pattern": "(?=\\Ax)",
+      "flags": "u",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-u-mode.js",
+      "pattern": "x(?=\\A)",
+      "flags": "u",
+      "input": "xx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-u-mode.js",
+      "pattern": "(?<=\\A)x",
+      "flags": "u",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-u-mode.js",
+      "pattern": "(?<=\\A)x",
+      "flags": "u",
+      "input": "yx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-u-mode.js",
+      "pattern": "(?<=\\A)x",
+      "flags": "um",
+      "input": "\\nx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-u-mode.js",
+      "pattern": "(?<=\\Ay)x",
+      "flags": "u",
+      "input": "yx",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-u-mode.js",
+      "pattern": "(?<=\\Ay)x",
+      "flags": "u",
+      "input": "zyx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-v-mode.js",
+      "pattern": "\\Ax",
+      "flags": "v",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-v-mode.js",
+      "pattern": "\\Ax",
+      "flags": "vm",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-v-mode.js",
+      "pattern": "\\Ax",
+      "flags": "v",
+      "input": "yx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-v-mode.js",
+      "pattern": "\\Ax",
+      "flags": "vm",
+      "input": "yx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-v-mode.js",
+      "pattern": "\\Ax",
+      "flags": "v",
+      "input": "\\nx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-v-mode.js",
+      "pattern": "\\Ax",
+      "flags": "vm",
+      "input": "\\nx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-v-mode.js",
+      "pattern": "\\A",
+      "flags": "v",
+      "input": "",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-v-mode.js",
+      "pattern": "(?=\\Ax)",
+      "flags": "v",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-v-mode.js",
+      "pattern": "x(?=\\A)",
+      "flags": "v",
+      "input": "xx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-v-mode.js",
+      "pattern": "(?<=\\A)x",
+      "flags": "v",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-v-mode.js",
+      "pattern": "(?<=\\A)x",
+      "flags": "v",
+      "input": "yx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-v-mode.js",
+      "pattern": "(?<=\\A)x",
+      "flags": "vm",
+      "input": "\\nx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-v-mode.js",
+      "pattern": "(?<=\\Ay)x",
+      "flags": "v",
+      "input": "yx",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-a-matches-start-of-buffer-v-mode.js",
+      "pattern": "(?<=\\Ay)x",
+      "flags": "v",
+      "input": "zyx",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-u-mode.js",
+      "pattern": "x\\Z",
+      "flags": "u",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-u-mode.js",
+      "pattern": "x\\Z",
+      "flags": "um",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-u-mode.js",
+      "pattern": "x\\Z",
+      "flags": "u",
+      "input": "xy",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-u-mode.js",
+      "pattern": "x\\Z",
+      "flags": "um",
+      "input": "xy",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-u-mode.js",
+      "pattern": "\\Z",
+      "flags": "u",
+      "input": "",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-u-mode.js",
+      "pattern": "x\\r\\Z\\n",
+      "flags": "u",
+      "input": "x\\r\\n",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-v-mode.js",
+      "pattern": "x\\Z",
+      "flags": "v",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-v-mode.js",
+      "pattern": "x\\Z",
+      "flags": "vm",
+      "input": "x",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-v-mode.js",
+      "pattern": "x\\Z",
+      "flags": "v",
+      "input": "xy",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-v-mode.js",
+      "pattern": "x\\Z",
+      "flags": "vm",
+      "input": "xy",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-v-mode.js",
+      "pattern": "\\Z",
+      "flags": "v",
+      "input": "",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/buffer-boundaries/slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-v-mode.js",
+      "pattern": "x\\r\\Z\\n",
+      "flags": "v",
+      "input": "x\\r\\n",
+      "matches": true
+    },
+    {
       "file": "built-ins/RegExp/lookBehind/misc.js",
       "pattern": "(abc\\1)",
       "flags": "",
@@ -2667,6 +3157,195 @@
       "pattern": "[//]",
       "flags": "",
       "input": "x",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/character-class-complement-ignorecase.js",
+      "pattern": "[^\\p{ASCII}]",
+      "flags": "iv",
+      "input": "ſ",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/character-class-complement-ignorecase.js",
+      "pattern": "[^\\p{ASCII}]",
+      "flags": "iv",
+      "input": "K",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/character-class-complement-ignorecase.js",
+      "pattern": "[^\\p{ASCII}]",
+      "flags": "iv",
+      "input": "S",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/character-class-complement-ignorecase.js",
+      "pattern": "[^\\p{ASCII}]",
+      "flags": "iv",
+      "input": "k",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/character-class-complement-ignorecase.js",
+      "pattern": "[^\\p{ASCII}]",
+      "flags": "iv",
+      "input": "é",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/character-class-complement-ignorecase.js",
+      "pattern": "[^\\p{ASCII}]",
+      "flags": "iv",
+      "input": "É",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/class-string-disjunction-ignorecase.js",
+      "pattern": "[\\q{a}]",
+      "flags": "iv",
+      "input": "A",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/class-string-disjunction-ignorecase.js",
+      "pattern": "[^\\q{a}]",
+      "flags": "iv",
+      "input": "A",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/class-string-disjunction-ignorecase.js",
+      "pattern": "[\\p{Any}--\\q{K}]",
+      "flags": "iv",
+      "input": "k",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/class-string-disjunction-ignorecase.js",
+      "pattern": "[\\p{ASCII}&&\\q{K}]",
+      "flags": "iv",
+      "input": "k",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/class-string-disjunction-ignorecase.js",
+      "pattern": "^[\\q{sk}--\\q{ſK}]$",
+      "flags": "iv",
+      "input": "sk",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/class-string-disjunction-ignorecase.js",
+      "pattern": "^[\\q{SK}&&\\q{ſK}]$",
+      "flags": "iv",
+      "input": "sk",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/class-string-disjunction-ignorecase.js",
+      "pattern": "^[\\q{sk}--\\q{ſK}]$",
+      "flags": "v",
+      "input": "sk",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/property-escape-complement-ignorecase.js",
+      "pattern": "\\P{ASCII}",
+      "flags": "iv",
+      "input": "ſ",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/property-escape-complement-ignorecase.js",
+      "pattern": "\\P{ASCII}",
+      "flags": "iv",
+      "input": "K",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/property-escape-complement-ignorecase.js",
+      "pattern": "\\P{ASCII}",
+      "flags": "iv",
+      "input": "S",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/property-escape-complement-ignorecase.js",
+      "pattern": "\\P{ASCII}",
+      "flags": "iv",
+      "input": "k",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/property-escape-complement-ignorecase.js",
+      "pattern": "\\P{ASCII}",
+      "flags": "iv",
+      "input": "é",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/property-escape-complement-ignorecase.js",
+      "pattern": "\\P{ASCII}",
+      "flags": "iv",
+      "input": "É",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/property-escape-ignorecase-simple-case-folding.js",
+      "pattern": "\\p{ASCII}",
+      "flags": "iv",
+      "input": "ſ",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/property-escape-ignorecase-simple-case-folding.js",
+      "pattern": "\\p{ASCII}",
+      "flags": "iv",
+      "input": "K",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/property-escape-ignorecase-simple-case-folding.js",
+      "pattern": "[\\p{ASCII}]",
+      "flags": "iv",
+      "input": "ſ",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/property-escape-ignorecase-simple-case-folding.js",
+      "pattern": "[\\p{ASCII}]",
+      "flags": "iv",
+      "input": "K",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/property-escape-ignorecase-simple-case-folding.js",
+      "pattern": "[\\p{Any}--\\p{ASCII}]",
+      "flags": "iv",
+      "input": "ſ",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/property-escape-ignorecase-simple-case-folding.js",
+      "pattern": "[\\p{gc=Lu}&&a]",
+      "flags": "iv",
+      "input": "a",
+      "matches": true
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/property-escape-ignorecase-simple-case-folding.js",
+      "pattern": "\\p{ASCII}",
+      "flags": "v",
+      "input": "ſ",
+      "matches": false
+    },
+    {
+      "file": "built-ins/RegExp/unicodeSets/property-escape-ignorecase-simple-case-folding.js",
+      "pattern": "\\p{ASCII}",
+      "flags": "v",
+      "input": "K",
       "matches": false
     },
     {

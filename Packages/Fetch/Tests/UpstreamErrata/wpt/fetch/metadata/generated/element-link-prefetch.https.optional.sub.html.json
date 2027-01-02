@@ -1,0 +1,74 @@
+[
+  {
+    "id": "sec-fetch-dest attributes: as=audio",
+    "upstreamExpects": "A prefetch with `as=audio` sends `Sec-Fetch-Dest: audio`",
+    "correct": "It sends `Sec-Fetch-Dest: empty`, as a prefetch without `as` does",
+    "evidence": "HTML 4.6.8, link type \"prefetch\", makes its request with \"create link options from element\", which does not read `as`, so the request's destination stays the empty string. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, and Firefox 162 all send `empty`."
+  },
+  {
+    "id": "sec-fetch-dest attributes: as=document",
+    "upstreamExpects": "A prefetch with `as=document` sends `Sec-Fetch-Dest: document`",
+    "correct": "It sends `Sec-Fetch-Dest: empty`, as a prefetch without `as` does",
+    "evidence": "HTML 4.6.8, link type \"prefetch\", makes its request with \"create link options from element\", which does not read `as`, so the request's destination stays the empty string. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, and Firefox 162 all send `empty`."
+  },
+  {
+    "id": "sec-fetch-dest attributes: as=embed",
+    "upstreamExpects": "A prefetch with `as=embed` sends `Sec-Fetch-Dest: embed`",
+    "correct": "It sends `Sec-Fetch-Dest: empty`, as a prefetch without `as` does",
+    "evidence": "HTML 4.6.8, link type \"prefetch\", makes its request with \"create link options from element\", which does not read `as`, so the request's destination stays the empty string. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, and Firefox 162 all send `empty`."
+  },
+  {
+    "id": "sec-fetch-dest attributes: as=fetch",
+    "upstreamExpects": "A prefetch with `as=fetch` sends `Sec-Fetch-Dest: fetch`",
+    "correct": "It sends `Sec-Fetch-Dest: empty`, as a prefetch without `as` does",
+    "evidence": "HTML 4.6.8, link type \"prefetch\", makes its request with \"create link options from element\", which does not read `as`, so the request's destination stays the empty string. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, and Firefox 162 all send `empty`."
+  },
+  {
+    "id": "sec-fetch-dest attributes: as=font",
+    "upstreamExpects": "A prefetch with `as=font` sends `Sec-Fetch-Dest: font`",
+    "correct": "It sends `Sec-Fetch-Dest: empty`, as a prefetch without `as` does",
+    "evidence": "HTML 4.6.8, link type \"prefetch\", makes its request with \"create link options from element\", which does not read `as`, so the request's destination stays the empty string. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, and Firefox 162 all send `empty`."
+  },
+  {
+    "id": "sec-fetch-dest attributes: as=image",
+    "upstreamExpects": "A prefetch with `as=image` sends `Sec-Fetch-Dest: image`",
+    "correct": "It sends `Sec-Fetch-Dest: empty`, as a prefetch without `as` does",
+    "evidence": "HTML 4.6.8, link type \"prefetch\", makes its request with \"create link options from element\", which does not read `as`, so the request's destination stays the empty string. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, and Firefox 162 all send `empty`."
+  },
+  {
+    "id": "sec-fetch-dest attributes: as=object",
+    "upstreamExpects": "A prefetch with `as=object` sends `Sec-Fetch-Dest: object`",
+    "correct": "It sends `Sec-Fetch-Dest: empty`, as a prefetch without `as` does",
+    "evidence": "HTML 4.6.8, link type \"prefetch\", makes its request with \"create link options from element\", which does not read `as`, so the request's destination stays the empty string. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, and Firefox 162 all send `empty`."
+  },
+  {
+    "id": "sec-fetch-dest attributes: as=script",
+    "upstreamExpects": "A prefetch with `as=script` sends `Sec-Fetch-Dest: script`",
+    "correct": "It sends `Sec-Fetch-Dest: empty`, as a prefetch without `as` does",
+    "evidence": "HTML 4.6.8, link type \"prefetch\", makes its request with \"create link options from element\", which does not read `as`, so the request's destination stays the empty string. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, and Firefox 162 all send `empty`."
+  },
+  {
+    "id": "sec-fetch-dest attributes: as=style",
+    "upstreamExpects": "A prefetch with `as=style` sends `Sec-Fetch-Dest: style`",
+    "correct": "It sends `Sec-Fetch-Dest: empty`, as a prefetch without `as` does",
+    "evidence": "HTML 4.6.8, link type \"prefetch\", makes its request with \"create link options from element\", which does not read `as`, so the request's destination stays the empty string. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, and Firefox 162 all send `empty`."
+  },
+  {
+    "id": "sec-fetch-dest attributes: as=track",
+    "upstreamExpects": "A prefetch with `as=track` sends `Sec-Fetch-Dest: track`",
+    "correct": "It sends `Sec-Fetch-Dest: empty`, as a prefetch without `as` does",
+    "evidence": "HTML 4.6.8, link type \"prefetch\", makes its request with \"create link options from element\", which does not read `as`, so the request's destination stays the empty string. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, and Firefox 162 all send `empty`."
+  },
+  {
+    "id": "sec-fetch-dest attributes: as=video",
+    "upstreamExpects": "A prefetch with `as=video` sends `Sec-Fetch-Dest: video`",
+    "correct": "It sends `Sec-Fetch-Dest: empty`, as a prefetch without `as` does",
+    "evidence": "HTML 4.6.8, link type \"prefetch\", makes its request with \"create link options from element\", which does not read `as`, so the request's destination stays the empty string. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, and Firefox 162 all send `empty`."
+  },
+  {
+    "id": "sec-fetch-dest attributes: as=worker",
+    "upstreamExpects": "A prefetch with `as=worker` sends `Sec-Fetch-Dest: worker`",
+    "correct": "It sends `Sec-Fetch-Dest: empty`, as a prefetch without `as` does",
+    "evidence": "HTML 4.6.8, link type \"prefetch\", makes its request with \"create link options from element\", which does not read `as`, so the request's destination stays the empty string. In wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, and Firefox 162 all send `empty`."
+  }
+]

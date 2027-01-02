@@ -1,0 +1,8 @@
+[
+  {
+    "id": "sec-fetch-dest no attributes",
+    "upstreamExpects": "The request for an icon sends `Sec-Fetch-Dest: empty`",
+    "correct": "It sends `Sec-Fetch-Dest: image`",
+    "evidence": "HTML 4.6.8, link type \"icon\", the linked resource fetch setup steps: \"Set request's destination to 'image'\". No shipping engine passes: in wpt.fyi's stable runs of 2027-01-01 (Firefox's of 2026-12-18), Chrome 159, Edge 159, and Firefox 162 send `image`, and Safari 27.3 times out."
+  }
+]

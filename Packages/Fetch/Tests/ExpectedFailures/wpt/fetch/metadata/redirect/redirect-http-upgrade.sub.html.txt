@@ -1,0 +1,5 @@
+(harness)
+Http upgrade embed
+Http upgrade object
+Http upgrade stylesheet
+Http upgrade track

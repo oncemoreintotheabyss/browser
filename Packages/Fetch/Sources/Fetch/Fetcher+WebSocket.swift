@@ -1,3 +1,4 @@
+import Network
 import WebURL
 
 extension Fetcher {
@@ -36,15 +37,21 @@ extension Fetcher {
 
   /// "Obtain a WebSocket connection" and its opening handshake, for HTTP-network fetch:
   /// Network.framework adds the handshake's own header fields, `Sec-WebSocket-Protocol` from
-  /// the request's protocols among them, and checks the server's answer.
+  /// the request's protocols among them, and checks the server's answer. `testServer` is
+  /// wptserve, in tests, which its own host names then reach.
   ///
   /// https://websockets.spec.whatwg.org/#concept-websocket-connection-obtain
-  static func obtainWebSocketConnection(_ request: Request) async throws(NetworkError) -> Response {
+  static func obtainWebSocketConnection(
+    _ request: Request, testServer: TestServerAccess? = nil
+  ) async throws(NetworkError) -> Response {
     var url = request.currentURL
     url.attributes.protocol = url.scheme == "https" ? "wss" : "ws"
+    var headers = request.headerList
+    let tls = NWProtocolTLS.Options()
+    testServer?.route(&url, headers: &headers, tls: tls)
     let channel = try await WebSocketChannel.open(
-      url: url, protocols: request.webSocketProtocols, headers: request.headerList,
-      timeout: webSocketHandshakeTimeout)
+      url: url, protocols: request.webSocketProtocols, headers: headers,
+      timeout: webSocketHandshakeTimeout, tls: tls)
     var response = Response(status: 101, headerList: channel.responseHeaders)
     response.urlList = request.urlList
     response.webSocketChannel = channel

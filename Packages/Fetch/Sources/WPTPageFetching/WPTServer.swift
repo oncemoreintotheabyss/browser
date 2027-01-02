@@ -10,7 +10,7 @@ public struct WPTServer: Decodable, Sendable {
   public var browserHost: String
   /// The alternate hosts by name; `alt` is `not-web-platform.test`.
   public var alternateHosts: [String: String]
-  /// The ports by protocol: `http`, `https`, and `h2`.
+  /// The ports by protocol: `http`, `https`, `h2`, `ws`, and `wss`.
   public var ports: [String: [Int]]
 
   enum CodingKeys: String, CodingKey {

@@ -1,0 +1,1 @@
+- Ran web-platform-tests' websockets pages against wptserve, through a page's WebSocket connections.

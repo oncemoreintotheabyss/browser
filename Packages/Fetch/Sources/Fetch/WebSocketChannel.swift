@@ -28,28 +28,18 @@ public final class WebSocketChannel: Sendable {
       (metadata?.additionalServerHeaders ?? []).map { Header(name: $0.0, value: $0.1) })
   }
 
-  /// Opens a connection to `url`, a `ws` or `wss` URL, offering `protocols` and sending
-  /// `headers` with the handshake. A server that refuses the handshake, or that is not
-  /// reached within `timeout`, is a network error.
-  public static func open(
-    url: WebURL,
-    protocols: [String],
-    headers: HeaderList,
-    timeout: Duration
-  ) async throws(NetworkError) -> WebSocketChannel {
-    try await open(
-      url: url, protocols: protocols, headers: headers, timeout: timeout,
-      tls: NWProtocolTLS.Options())
-  }
-
-  /// As above, with the TLS options of a `wss` connection: a test's own certificate
-  /// authority.
+  /// Opens a connection to `url`, a `ws` or `wss` URL, along `route`, offering `protocols` and
+  /// sending `headers` with the handshake. A server that refuses the handshake, or that is not
+  /// reached within `timeout`, is a network error, and so is a proxy that cannot be used; the
+  /// connection is never made around it. `tls` has the TLS options of a `wss` connection: a
+  /// test's own certificate authority.
   static func open(
     url: WebURL,
     protocols: [String],
     headers: HeaderList,
     timeout: Duration,
-    tls: NWProtocolTLS.Options
+    route: ProxyRoute = .direct,
+    tls: NWProtocolTLS.Options = NWProtocolTLS.Options()
   ) async throws(NetworkError) -> WebSocketChannel {
     guard let endpointURL = URL(string: url.serialized(excludingFragment: true)) else {
       throw NetworkError(.other, "\(url.serialized) is not a URL Network.framework takes")
@@ -60,6 +50,7 @@ public final class WebSocketChannel: Sendable {
     options.setAdditionalHeaders(headers.map { (name: $0.name, value: $0.value) })
     let parameters = url.scheme == "wss" ? NWParameters(tls: tls) : NWParameters.tcp
     parameters.defaultProtocolStack.applicationProtocols.insert(options, at: 0)
+    route.tunneled.configure(parameters)
     let connection = NWConnection(to: .url(endpointURL), using: parameters)
     let queue = DispatchQueue(label: "Fetch.WebSocketChannel")
     try await start(connection, on: queue, timeout: timeout)

@@ -72,8 +72,13 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
     return try await client.send(request)
   }
 
+  /// Opens a `WebSocketChannel` along the route a request to the same server would take, so
+  /// that no connection goes around a proxy.
   public func openWebSocket(_ request: Request) async throws -> Response {
-    try await Fetcher.obtainWebSocketConnection(request, testServer: testServer)
+    let settings = await autoConfigurationScripts.resolve(proxySettings ?? .system)
+    let route = settings.route(for: try HTTP1Endpoint(url: request.currentURL))
+    return try await Fetcher.obtainWebSocketConnection(
+      request, route: route, testServer: testServer)
   }
 }
 

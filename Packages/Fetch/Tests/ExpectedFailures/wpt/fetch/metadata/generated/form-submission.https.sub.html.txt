@@ -1,0 +1,2 @@
+sec-fetch-user - GET with user activation
+sec-fetch-user - POST with user activation

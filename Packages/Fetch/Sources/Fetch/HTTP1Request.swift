@@ -2,8 +2,9 @@ import Infra
 import WebURL
 
 /// An HTTP/1.1 request message (RFC 9112), as bytes: the request line with the origin-form
-/// target, `Host`, the request's header list with one line per name, and its body. There is no `Connection` header:
-/// an HTTP/1.1 connection persists unless one side says `close` (RFC 9112 section 9.3).
+/// target, `Host`, `Connection`, the request's header list with one line per name, and its
+/// body. `Connection` is `keep-alive`, as browsers send it, unless the request has its own:
+/// an HTTP/1.1 connection persists without it (RFC 9112 section 9.3).
 /// Without an `Accept-Encoding`, `identity` asks for no content coding: decoding is Fetch's,
 /// which sends the codings it decodes.
 ///
@@ -17,6 +18,9 @@ enum HTTP1Request {
     var headerList = HeaderList()
     if !request.headerList.contains("Host") {
       headerList.append(name: "Host", value: hostValue(of: url))
+    }
+    if !request.headerList.contains("Connection") {
+      headerList.append(name: "Connection", value: "keep-alive")
     }
     for header in request.headerList.combinedInOrder() {
       headerList.append(header)

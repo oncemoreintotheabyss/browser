@@ -1,1 +1,0 @@
-Cross-scheme WebSockets are cross-site

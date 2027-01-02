@@ -50,10 +50,12 @@ import WebURL
     let settings = ProxySettings(
       socks: ProxyServer(host: "127.0.0.1", port: await proxy.start()))
 
-    await #expect(throws: NetworkError.self) {
-      _ = try await open("ws://socket.test/", settings)
-    }
-    #expect(proxy.firstWords.first?.first == 5)
+    let opening = Task { try await open("ws://socket.test/", settings) }
+    let words = try #require(await proxy.nextFirstWords())
+    opening.cancel()
+
+    #expect(words.first == 5)
+    await #expect(throws: NetworkError.self) { _ = try await opening.value }
   }
 
   @Test func theAutoConfigurationScriptIsAsked() async throws {
@@ -86,20 +88,17 @@ import WebURL
     #expect(proxy.firstWords.isEmpty)
   }
 
-  /// The server could be reached, but the proxy turns the connection away.
-  @Test(arguments: [true, false])
-  func aProxyThatFailsIsNotGoneAround(isListening: Bool) async throws {
-    let server = try WebSocketTestServer()
-    defer { server.stop() }
+  /// A server named by its address (here one kept for documentation) is no exception, and a
+  /// proxy that turns the connection away fails it.
+  @Test func anAddressGoesThroughTheProxyToo() async throws {
     let proxy = try TunnelProxy(target: nil)
     defer { proxy.stop() }
-    let port = isListening ? await proxy.start() : 1
-    let url = try #require(WebURL("ws://127.0.0.1:\(await server.start())/echo"))
+    let settings = ProxySettings(
+      http: ProxyServer(host: "127.0.0.1", port: await proxy.start()))
 
     await #expect(throws: NetworkError.self) {
-      _ = try await WebSocketChannel.open(
-        url: url, protocols: [], headers: [], timeout: .seconds(5),
-        route: .tunnel(ProxyServer(host: "127.0.0.1", port: port)))
+      _ = try await open("ws://192.0.2.1/", settings)
     }
+    #expect(proxy.requestLines.first == "CONNECT 192.0.2.1:80 HTTP/1.1")
   }
 }

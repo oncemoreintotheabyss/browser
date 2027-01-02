@@ -1,0 +1,1 @@
+- Sent WebSocket connections through the proxy settings, as requests are, instead of directly.

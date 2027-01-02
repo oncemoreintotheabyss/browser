@@ -10,6 +10,7 @@ final class TunnelProxy: Sendable {
   private let queue = DispatchQueue(label: "Fetch.TunnelProxy")
   private let target: UInt16?
   private let heads = Mutex<[Data]>([])
+  private let arrivals = AsyncStream<Data>.makeStream()
 
   init(target: UInt16?) throws {
     self.target = target
@@ -18,6 +19,11 @@ final class TunnelProxy: Sendable {
 
   /// The first thing each client said, in order.
   var firstWords: [Data] { heads.withLock { $0 } }
+
+  /// Waits for a client, and gives the first thing it says.
+  func nextFirstWords() async -> Data? {
+    await arrivals.stream.first { _ in true }
+  }
 
   /// The request line of each client's CONNECT.
   var requestLines: [String] {
@@ -38,6 +44,7 @@ final class TunnelProxy: Sendable {
       client.start(queue: queue)
       client.receive(minimumIncompleteLength: 1, maximumLength: 65_536) { [self] data, _, _, _ in
         heads.withLock { $0.append(data ?? Data()) }
+        arrivals.continuation.yield(data ?? Data())
         openTunnel(from: client)
       }
     }

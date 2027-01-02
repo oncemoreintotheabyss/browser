@@ -1,10 +1,10 @@
 import DisplayList
 
-/// One part of the area a background layer is painted within: a rectangle,
-/// or the glyphs of text inside a rectangle. A `background-clip` is one or
+/// One part of the area a background layer is painted within: a box,
+/// its corners rounded or not, or the glyphs of text inside a rectangle. A `background-clip` is one or
 /// more of these (``BackgroundBoxes/regions(of:)``).
 enum BackgroundClipRegion: Equatable {
-  case rectangle(Rectangle)
+  case box(RoundedRectangle)
 
   /// The glyphs of `glyphRuns`, where they are inside `bounds`.
   case glyphs(bounds: Rectangle, glyphRuns: [GlyphRun])
@@ -13,7 +13,7 @@ enum BackgroundClipRegion: Equatable {
   /// positioned and repeated, and what a color fills.
   var bounds: Rectangle {
     switch self {
-    case .rectangle(let rectangle): rectangle
+    case .box(let box): box.rectangle
     case .glyphs(let bounds, _): bounds
     }
   }
@@ -22,8 +22,11 @@ enum BackgroundClipRegion: Equatable {
   /// pushed; each is closed by a ``DisplayList/Command/popClip``.
   var pushes: [Command] {
     switch self {
-    case .rectangle(let rectangle):
-      [.pushClip(rectangle: rectangle)]
+    case .box(let box):
+      [
+        box.isSquare
+          ? .pushClip(rectangle: box.rectangle) : .pushRoundedClip(roundedRectangle: box)
+      ]
     case .glyphs(let bounds, let glyphRuns):
       [.pushClip(rectangle: bounds), .pushGlyphClip(glyphRuns: glyphRuns)]
     }

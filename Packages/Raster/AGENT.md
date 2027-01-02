@@ -48,7 +48,8 @@ What the CoreGraphics backend does with each command:
   CoreGraphics interpolates unpremultiplied, so between two stops whose alphas differ 15 more stops are added along the premultiplied path (`GradientStops`).
   One stop fills with its color; a radial gradient with a zero radius fills with its last.
 - `drawBoxShadow` and `drawTextShadow`: CoreGraphics' shadow, cast by the shape drawn 100,000 pixels to the left with the shadow offset back by as much, so only the shadow lands (`Painter+Shadow`).
-  An outer shadow is clipped to outside its box (even-odd), cast by the box grown by its spread, corner radii grown with it; an inner one is clipped to its box and cast by a frame around the box shrunk by its spread.
+  An outer shadow is clipped to outside its box (even-odd), cast by the box grown by its spread; an inner one is clipped to its box and cast by a frame around the box shrunk by its spread.
+  `RoundedRectangle.spread(by:)` in DisplayList shapes the corners of both.
   Offsets and blur are converted to device pixels, the vertical offset turned back (CoreGraphics applies it as `y`-down in a bitmap context's `y`-up device space; the reference images showed it).
   CSS's blur radius is CoreGraphics' blur amount, as in WebKit.
 - `drawImage`: the source part scaled to the destination with CoreGraphics' default interpolation.

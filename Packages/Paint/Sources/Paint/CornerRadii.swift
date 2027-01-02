@@ -105,3 +105,10 @@ struct CornerRadii: Hashable {
     )
   }
 }
+
+extension RoundedRectangle {
+  /// Whether every corner is square.
+  var isSquare: Bool {
+    [topLeft, topRight, bottomRight, bottomLeft].allSatisfy { $0.width <= 0 || $0.height <= 0 }
+  }
+}

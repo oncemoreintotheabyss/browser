@@ -261,9 +261,7 @@ struct LayerPainter {
     }
     let image = ReplacedImage(
       placed: placed, content: content, style: styledTree.style(of: node), snapping: snapping)
-    if let command = image.command {
-      commands.append(command)
-    }
+    commands += image.commands
   }
 
   /// Runs `paint` with the box's overflow clip pushed, if it has one.

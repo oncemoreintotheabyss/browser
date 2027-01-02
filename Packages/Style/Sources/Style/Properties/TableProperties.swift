@@ -1,3 +1,4 @@
+import CSSParser
 import StyleOutput
 
 /// The properties of tables and their parts:
@@ -12,6 +13,14 @@ enum TableProperties {
     guard let horizontal = length(&cursor) else { return nil }
     guard let vertical = cursor.attempt(length) else { return .list([horizontal]) }
     return .list([horizontal, vertical])
+  }
+
+  /// `border-spacing`'s components as CSSOM writes them: one when both are the
+  /// same.
+  static func spacing(of components: [CSSComponentValue]) -> String? {
+    let lengths = components.compactMap(SpecifiedComponent.length)
+    guard lengths.count == components.count, let first = lengths.first else { return nil }
+    return lengths.allSatisfy { $0 == first } ? first : lengths.joined(separator: " ")
   }
 
   static let captionSide = PropertyDefinition.keyword(

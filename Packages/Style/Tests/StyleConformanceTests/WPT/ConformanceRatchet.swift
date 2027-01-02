@@ -50,6 +50,7 @@ enum ConformanceRatchet {
     "css/css-sizing/parsing",
     "css/css-sizing/stretch",
     "css/css-style-attr",
+    "css/css-tables/parsing",
     "css/css-text/parsing",
     "css/css-text-decor/parsing",
     "css/css-ui/parsing",

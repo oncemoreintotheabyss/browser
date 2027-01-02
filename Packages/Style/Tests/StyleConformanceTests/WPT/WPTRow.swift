@@ -174,6 +174,14 @@ struct WPTRow: Sendable {
     ComputedStylePageTests.files(in: "css/css-position/parsing")
   }
 
+  /// The property files of `css/css-tables`, which check what Style parses and computes.
+  /// The rest of the directory is `Layout`'s row of the same name, which leaves this folder out.
+  static let tablesParsing = WPTRow(
+    name: "wpt css-tables", directory: "css/css-tables/parsing", spec: "css-tables-3"
+  ) {
+    ComputedStylePageTests.files(in: "css/css-tables/parsing")
+  }
+
   static let selectors = WPTRow(
     name: "wpt css/selectors", directory: CSS3SelectorsTests.folder, spec: "selectors-4"
   ) {
@@ -260,6 +268,7 @@ struct WPTRow: Sendable {
     sizeAdjustParsing,
     sizingParsing,
     sizingStretchParsing,
+    tablesParsing,
     textDecorParsing,
     textParsing,
     uiParsing,

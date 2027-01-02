@@ -15,13 +15,18 @@ extension Fetcher {
 
   /// What the cookie store needs to know about the request at its current URL: whether it is
   /// same-site with its client's site for cookies (a request with no client, such as one from
-  /// the address bar, is same-site; RFC 6265bis 5.2). A top-level traversable's navigation is
-  /// a navigation request for a document.
+  /// the address bar, is same-site; RFC 6265bis 5.2), and was not redirected through another
+  /// site (Fetch's "determine the same-site mode"). A top-level traversable's navigation is a
+  /// navigation request for a document.
+  ///
+  /// https://fetch.spec.whatwg.org/#determine-the-same-site-mode
   static func cookieRequest(for request: Request) -> CookieRequest {
     let url = request.currentURL
+    let isCrossSiteTainted = RedirectTaint(of: request) == .crossSite
     return CookieRequest(
       url: url,
-      sameSiteStatus: SameSiteStatus(url: url, siteForCookies: request.client?.siteForCookies),
+      sameSiteStatus: isCrossSiteTainted
+        ? .crossSite : SameSiteStatus(url: url, siteForCookies: request.client?.siteForCookies),
       api: .http,
       method: request.method.rawValue,
       isTopLevelNavigation: request.isTopLevelNavigation

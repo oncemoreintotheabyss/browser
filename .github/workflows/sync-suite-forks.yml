@@ -1,9 +1,11 @@
 # Keeps the project's forks of upstream conformance suites in step with
 # upstream, so script/fetch-suite finds new pins in them. Every fork in the
-# organization is synced; a new fork needs no change here. The forks never
-# carry commits of their own, so a sync is always a fast-forward. Upstream's
-# new tags are copied too (script/sync-fork-tags), so a package that pins a
-# fork by release tag can upgrade; a tag the fork has is never moved.
+# organization has its default branch synced; a new fork needs no change here,
+# unless a package pins a commit of another branch, as ConformanceRunner does
+# of webref's curated. The forks never carry commits of their own, so a sync is
+# always a fast-forward. Upstream's new tags are copied too
+# (script/sync-fork-tags), so a package that pins a fork by release tag can
+# upgrade; a tag the fork has is never moved.
 name: Sync suite forks
 
 on:
@@ -33,13 +35,18 @@ jobs:
           set -e
           failed=0
           for fork in $(gh repo list "$OWNER" --fork --limit 200 --json name --jq '.[].name'); do
-            branch=$(gh api "repos/$OWNER/$fork" --jq .default_branch)
-            if gh api -X POST "repos/$OWNER/$fork/merge-upstream" -f branch="$branch" --jq .message; then
-              echo "$fork: synced $branch"
-            else
-              echo "::error::$fork: could not sync $branch"
-              failed=1
-            fi
+            branches=$(gh api "repos/$OWNER/$fork" --jq .default_branch)
+            case "$fork" in
+              webref) branches="$branches curated" ;;
+            esac
+            for branch in $branches; do
+              if gh api -X POST "repos/$OWNER/$fork/merge-upstream" -f branch="$branch" --jq .message; then
+                echo "$fork: synced $branch"
+              else
+                echo "::error::$fork: could not sync $branch"
+                failed=1
+              fi
+            done
             if ! script/sync-fork-tags "$OWNER/$fork"; then
               echo "::error::$fork: could not copy its new tags"
               failed=1

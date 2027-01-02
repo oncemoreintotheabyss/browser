@@ -108,11 +108,40 @@ import Testing
     #expect(feed.statusMessage == "")
   }
 
+  /// As browsers read one, and a proxy must (RFC 9112 section 5.1).
+  @Test func whitespaceBeforeAFieldsColonIsDropped() throws {
+    let feed = try HTTP1Feed.parseSplitEverywhere("space-before-colon")
+    #expect(feed.headers == ["X-Tab: a", "Content-Length: 5"])
+    #expect(Self.text(feed) == "hello")
+    #expect(feed.isPersistent)
+  }
+
+  @Test func aFieldWithWhitespaceBeforeItsColonFramesTheBodyAsAnyOther() throws {
+    let conflict = try HTTP1Feed.parseSplitEverywhere("space-before-colon-content-length-conflict")
+    #expect(conflict.failure == .malformed)
+    let chunked = try HTTP1Feed.parseSplitEverywhere("space-before-colon-chunked")
+    #expect(Self.text(chunked) == "ok")
+    #expect(!chunked.isPersistent)
+  }
+
+  @Test(arguments: ["field-name-not-a-token", "field-without-a-name"])
+  func aFieldWhoseNameIsNotATokenIsSkipped(name: String) throws {
+    let feed = try HTTP1Feed.parseSplitEverywhere(name)
+    #expect(feed.failure == nil)
+    #expect(feed.headers == ["Content-Length: 0"])
+  }
+
+  @Test func theFoldedLinesOfASkippedFieldAreSkipped() throws {
+    let feed = try HTTP1Feed.parseSplitEverywhere("skipped-field-folded")
+    #expect(feed.headers == ["A: 1", "B: 3 fourth", "Content-Length: 2"])
+    #expect(Self.text(feed) == "ok")
+  }
+
   @Test(arguments: [
     "bare-lf-before-crlf-empty-line", "bare-lf-empty-line-in-crlf-head",
-    "field-before-the-first-starts-with-whitespace", "field-name-not-a-token",
-    "field-without-colon", "four-digit-status-code", "lone-cr", "mixed-line-endings",
-    "nul-in-field-value", "nul-in-reason-phrase",
+    "field-before-the-first-starts-with-whitespace", "field-without-colon",
+    "four-digit-status-code", "lone-cr", "mixed-line-endings", "nul-in-field-value",
+    "nul-in-reason-phrase",
   ])
   func malformedHeadsFail(name: String) throws {
     let feed = try HTTP1Feed.parseSplitEverywhere(name)

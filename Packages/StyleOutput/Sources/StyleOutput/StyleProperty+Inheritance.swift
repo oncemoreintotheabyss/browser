@@ -43,6 +43,7 @@ extension StyleProperty {
       .textAlign,
       .textCombineUpright,
       .textIndent,
+      .textJustify,
       .textShadow,
       .textSizeAdjust,
       .textTransform,

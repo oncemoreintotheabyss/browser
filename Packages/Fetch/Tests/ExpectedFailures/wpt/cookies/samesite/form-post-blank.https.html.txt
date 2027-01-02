@@ -1,2 +1,0 @@
-Cross-site redirecting to same-host top-level form POSTs are cross-site
-Cross-site redirecting to subdomain top-level form POSTs are cross-site

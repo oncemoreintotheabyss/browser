@@ -294,8 +294,11 @@ struct InlineLayout {
       guard container.textAlign == .justify, !line.endsWithForcedBreak,
         line.range.upperBound < content.length
       else { return nil }
-      return Justification(text: placement.leaves.text)
-        .justified(line, to: state.floats.band.width - indent(state))
+      let justification = Justification(
+        text: placement.leaves.text,
+        textJustify: { content.textJustify(between: $0, and: $1, in: container) }
+      )
+      return justification.justified(line, to: state.floats.band.width - indent(state))
     }
 
     private func finish(_ line: TextLine, state: inout LinesState) {

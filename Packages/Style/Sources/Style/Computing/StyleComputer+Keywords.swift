@@ -95,6 +95,7 @@ extension StyleComputer {
     case .overflowY: set(\.overflowY, keyword, &style)
     case .position: set(\.position, keyword, &style)
     case .textAlign: style.update(\.textAlign, to: textAlign(keyword))
+    case .textJustify: set(\.textJustify, keyword, &style)
     case .textSizeAdjust: style.update(\.textSizeAdjust, to: keyword == "none" ? .none : .auto)
     case .textTransform: style.update(\.textTransform, to: .none)
     case .textWrapMode: set(\.textWrapMode, keyword, &style)

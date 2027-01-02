@@ -1,0 +1,27 @@
+[
+  {
+    "id": "(harness)",
+    "supported": false,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/4125, hyperlink auditing is never sent"
+  },
+  {
+    "id": "Cross-origin ping reaches the server and navigation succeeds with a 200 application/json nosniff response",
+    "supported": false,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/4125, hyperlink auditing is never sent"
+  },
+  {
+    "id": "Cross-origin ping reaches the server and navigation succeeds with a 200 text/html nosniff response",
+    "supported": false,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/4125, hyperlink auditing is never sent"
+  },
+  {
+    "id": "Cross-origin ping reaches the server and navigation succeeds with a 200 text/plain nosniff response",
+    "supported": false,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/4125, hyperlink auditing is never sent"
+  },
+  {
+    "id": "Cross-origin ping reaches the server and navigation succeeds with a 204 text/plain nosniff response",
+    "supported": false,
+    "decision": "https://github.com/oncemoreintotheabyss/browser/issues/4125, hyperlink auditing is never sent"
+  }
+]

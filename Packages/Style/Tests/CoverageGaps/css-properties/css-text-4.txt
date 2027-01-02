@@ -9,7 +9,6 @@ text-align-last #3586
 text-autospace #3586
 text-autospace-size #3586
 text-group-align #3586
-text-justify #3586
 text-spacing #3586
 text-spacing-trim #3586
 word-space-transform #3586

@@ -147,6 +147,7 @@ enum PropertyCopier {
     .tableLayout: copier(\.tableLayout),
     .textAlign: copier(\.textAlign),
     .textIndent: copier(\.textIndent),
+    .textJustify: copier(\.textJustify),
     .textOverflow: copier(\.textOverflow),
     .textCombineUpright: copier(\.textCombineUpright),
     .textDecorationColor: copier(\.textDecorationColor),

@@ -1,0 +1,1 @@
+- Ran web-platform-tests' `ping.optional.html`, listed as a support decision: pings are never sent.

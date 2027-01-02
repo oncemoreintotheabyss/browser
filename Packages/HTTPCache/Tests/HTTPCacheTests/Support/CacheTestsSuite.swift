@@ -33,11 +33,16 @@ struct CacheTest: Decodable, Sendable {
 }
 
 /// One request of a test: the members of its object, read by name.
-struct CacheTestRequest: Decodable, Sendable {
+struct CacheTestRequest: Codable, Sendable {
   var members: [String: JSONValue]
 
   init(from decoder: any Decoder) throws {
     members = try decoder.singleValueContainer().decode([String: JSONValue].self)
+  }
+
+  func encode(to encoder: any Encoder) throws {
+    var container = encoder.singleValueContainer()
+    try container.encode(members)
   }
 
   subscript(_ name: String) -> JSONValue? { members[name] }

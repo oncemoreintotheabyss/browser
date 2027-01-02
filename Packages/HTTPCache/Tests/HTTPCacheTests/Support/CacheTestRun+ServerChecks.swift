@@ -3,8 +3,9 @@ import Fetch
 /// `client/test.mjs`'s `checkServerRequests`: what the server saw, against what each request
 /// expected it to see.
 extension CacheTestRun {
-  func checkServerRequests(_ responses: [Received]) throws(CacheTestFailure) {
-    let seen = server.seen
+  func checkServerRequests(_ responses: [Received], seen: [CacheTestSeenRequest])
+    throws(CacheTestFailure)
+  {
     var seenIndex = 0
     for (index, config) in test.requests.enumerated() {
       let number = index + 1
@@ -27,7 +28,7 @@ extension CacheTestRun {
         try CacheTestFailure.check(
           isSetup, request != nil, "request \(number) wasn't sent to server")
         try CacheTestFailure.check(
-          isSetup, request?.headerList.contains(name) == true,
+          isSetup, request?.header(name) != nil,
           "request \(number) doesn't have \(name.lowercased()) header")
       }
       try checkRequestHeaders(request, config: config, number: number)
@@ -43,20 +44,18 @@ extension CacheTestRun {
   }
 
   private func checkRequestHeaders(
-    _ request: CacheTestServer.Seen?, config: CacheTestRequest, number: Int
-  )
-    throws(CacheTestFailure)
-  {
+    _ request: CacheTestSeenRequest?, config: CacheTestRequest, number: Int
+  ) throws(CacheTestFailure) {
     if config.has("expected_request_headers") {
       let isSetup = config.isSetup("expected_request_headers")
       try CacheTestFailure.check(isSetup, request != nil, "request \(number) wasn't sent to server")
       for header in config["expected_request_headers"]?.array ?? [] {
         if let name = header.string {
           try CacheTestFailure.check(
-            isSetup, request?.headerList.contains(name) == true,
+            isSetup, request?.header(name) != nil,
             "Request \(number) \(name) header not present.")
         } else if let parts = header.array, let name = parts.first?.string {
-          let value = request?.headerList.get(name)
+          let value = request?.header(name)
           let expected = parts.count > 1 ? parts[1].text : ""
           try CacheTestFailure.check(
             isSetup, value == expected,
@@ -70,10 +69,10 @@ extension CacheTestRun {
     for header in config["expected_request_headers_missing"]?.array ?? [] {
       if let name = header.string {
         try CacheTestFailure.check(
-          isSetup, request?.headerList.contains(name) != true,
+          isSetup, request?.header(name) == nil,
           "Request \(number) \(name) header present.")
       } else if let parts = header.array, let name = parts.first?.string {
-        let value = request?.headerList.get(name)
+        let value = request?.header(name)
         try CacheTestFailure.check(
           isSetup, value != (parts.count > 1 ? parts[1].text : nil),
           "Request \(number) header \(name) is \"\(value ?? "")\"")
@@ -84,17 +83,18 @@ extension CacheTestRun {
   /// Every response header the server saved, as the client got it: but `Date`, and the
   /// cookie headers a browser hides (`defines.mjs`'s `skipResponseHeaders` and
   /// `forbiddenResponseHeaders`).
-  private func checkSavedHeaders(_ request: CacheTestServer.Seen?, response: Received?, number: Int)
+  private func checkSavedHeaders(_ request: CacheTestSeenRequest?, response: Received?, number: Int)
     throws(CacheTestFailure)
   {
-    guard let request else { return }
     let skipped: Set<String> = ["date", "set-cookie", "set-cookie2"]
-    for header in request.savedHeaders where !skipped.contains(header.name.lowercased()) {
-      let received = response?.headerList.get(header.name)
+    for header in request?.savedHeaders ?? [] {
+      let name = header[0].text
+      guard !skipped.contains(name.lowercased()) else { continue }
+      let value = (header[1].array ?? [header[1]]).map(\.text).joined(separator: ", ")
+      let received = response?.headerList.get(name)
       try CacheTestFailure.check(
-        true, received == header.value,
-        "Response \(number) header \(header.name) is \"\(received ?? "null")\", not \"\(header.value)\""
-      )
+        true, received == value,
+        "Response \(number) header \(name) is \"\(received ?? "null")\", not \"\(value)\"")
     }
   }
 }

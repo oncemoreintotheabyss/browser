@@ -1,0 +1,1 @@
+sec-fetch-storage-access - Cross-site no attributes

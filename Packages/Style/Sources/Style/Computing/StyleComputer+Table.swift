@@ -16,7 +16,8 @@ extension StyleComputer {
       let context = lengths(of: style)
       let pixels = parts.compactMap { part -> Double? in
         guard case .length(let length) = part else { return nil }
-        return context.pixels(length)
+        // A math function may come out negative, and is clamped to the range.
+        return max(0, context.pixels(length))
       }
       guard let horizontal = pixels.first, let vertical = pixels.last else { return }
       style.update(

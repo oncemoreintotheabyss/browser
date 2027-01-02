@@ -10,9 +10,9 @@
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
     "needs scripting" : 5,
-    "not run yet: reftests, scripted pages, and crash tests" : 622
+    "not run yet: reftests, scripted pages, and crash tests" : 582
   },
-  "skipped" : 627,
+  "skipped" : 587,
   "spec" : "css-tables-3",
   "standings" : {
     "tentative" : {
@@ -23,5 +23,5 @@
   },
   "suite" : "wpt",
   "total" : 41,
-  "upstreamTotal" : 668
+  "upstreamTotal" : 628
 }

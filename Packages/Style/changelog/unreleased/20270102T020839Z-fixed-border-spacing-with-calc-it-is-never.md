@@ -1,0 +1,1 @@
+- Fixed border-spacing with calc(): it is never negative, and is written simplified.

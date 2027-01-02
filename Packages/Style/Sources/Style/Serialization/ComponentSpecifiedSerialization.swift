@@ -60,6 +60,7 @@ public enum ComponentSpecifiedSerialization {
     case "background-clip", "background-position-x", "background-position-y",
       "background-repeat", "background-size":
       BackgroundSpecifiedSerialization.value(of: name, components)
+    case "border-spacing": TableProperties.spacing(of: components)
     case "box-shadow", "text-shadow": ShadowSpecifiedSerialization.value(of: components)
     case "color-scheme": colorScheme(components)
     case "content": ContentSpecifiedSerialization.value(of: components)

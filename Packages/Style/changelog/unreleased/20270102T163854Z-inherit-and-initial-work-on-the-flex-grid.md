@@ -1,0 +1,1 @@
+- `inherit` and `initial` work on the flex, grid, alignment, and gap properties, `letter-spacing`, `word-spacing`, `tab-size`, and `line-break`.

@@ -1,0 +1,78 @@
+html
+  display: block;
+  head
+    display: none;
+    "\n"
+    style
+      display: none;
+      "\n#parent {\n  align-content: center;\n  align-items: end;\n  align-self: start;\n  column-gap: 1px;\n  flex: 2 3 4px;\n  flex-flow: column wrap;\n  grid-area: 1 / 2 / 3 / 4;\n  grid-auto-columns: 5px;\n  grid-auto-flow: column;\n  grid-auto-rows: 6px;\n  grid-template: \"a b\" 7px / 8px 9px;\n  justify-content: space-between;\n  justify-items: center;\n  justify-self: end;\n  letter-spacing: 10px;\n  line-break: strict;\n  order: 11;\n  row-gap: 12px;\n  tab-size: 13;\n  word-spacing: 14px;\n}\n#inherit { all: inherit; }\n#initial { all: initial; }\n"
+    "\n"
+  "\n"
+  body
+    display: block;
+    margin-bottom: 8px;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    div#parent
+      align-content: center;
+      align-items: end;
+      align-self: start;
+      column-gap: 1px;
+      display: block;
+      flex-basis: 4px;
+      flex-direction: column;
+      flex-grow: 2;
+      flex-shrink: 3;
+      flex-wrap: wrap;
+      grid-auto-columns: 5px;
+      grid-auto-flow: column;
+      grid-auto-rows: 6px;
+      grid-column-end: 4;
+      grid-column-start: 2;
+      grid-row-end: 3;
+      grid-row-start: 1;
+      grid-template-areas: "a b";
+      grid-template-columns: 8px 9px;
+      grid-template-rows: 7px;
+      justify-content: space-between;
+      justify-items: center;
+      justify-self: end;
+      letter-spacing: 10px;
+      line-break: strict;
+      order: 11;
+      row-gap: 12px;
+      tab-size: 13;
+      word-spacing: 14px;
+      p#inherit
+        align-content: center;
+        align-items: end;
+        align-self: start;
+        column-gap: 1px;
+        display: block;
+        flex-basis: 4px;
+        flex-direction: column;
+        flex-grow: 2;
+        flex-shrink: 3;
+        flex-wrap: wrap;
+        grid-auto-columns: 5px;
+        grid-auto-flow: column;
+        grid-auto-rows: 6px;
+        grid-column-end: 4;
+        grid-column-start: 2;
+        grid-row-end: 3;
+        grid-row-start: 1;
+        grid-template-areas: "a b";
+        grid-template-columns: 8px 9px;
+        grid-template-rows: 7px;
+        justify-content: space-between;
+        justify-items: center;
+        justify-self: end;
+        letter-spacing: 10px;
+        line-break: strict;
+        order: 11;
+        row-gap: 12px;
+        tab-size: 13;
+        word-spacing: 14px;
+      p#initial
+    "\n\n"

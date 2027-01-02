@@ -187,7 +187,7 @@ extension BlockLayout {
       }
     )
     let content = builder.build(box.children, container: box.style)
-    let lines = InlineLayout(measurer: measurer).layout(
+    let lines = InlineLayout(measurer: measurer, overflow: LineOverflow(of: box)).layout(
       content,
       container: box.style,
       frame: frame,

@@ -1,0 +1,1 @@
+- Added text-overflow: a line says which part of it is visible, and where its ellipses go.

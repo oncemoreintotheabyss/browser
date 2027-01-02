@@ -53,7 +53,8 @@ enum AnonymousBoxes {
     // "The first line of an anonymous block box is only affected if it is the
     // first child of its parent element." (CSS Text 3, section 8.1)
     if container.children.contains(where: \.isInFlowBlockLevel) { style.textIndent = .zero }
-    return [Box(kind: .block, node: nil, style: style, children: run)]
+    let overflow = LineOverflow(of: container)
+    return [Box(kind: .block, node: nil, style: style, children: run, lineOverflow: overflow)]
   }
 
   /// Breaks an inline box around the block-level boxes inside it.

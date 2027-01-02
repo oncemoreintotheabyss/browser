@@ -49,6 +49,10 @@ struct Box: Hashable, Sendable {
   /// an optional of itself.
   var outsideMarkers: [Box] = []
 
+  /// The `text-overflow` of the block container an anonymous block is in,
+  /// for its lines, or nil when it has none or the box is not anonymous.
+  var lineOverflow: LineOverflow?
+
   /// Whether this is the root element's box.
   var isRoot = false
 

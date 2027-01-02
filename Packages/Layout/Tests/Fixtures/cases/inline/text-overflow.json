@@ -1,0 +1,388 @@
+{
+  "description": "text-overflow on single lines of Ahem at 10. 1: 50 wide with \"XY\": \"abc\" is visible and XY is at 30. 2: \"abcde\" fits. 3: overflow is visible, so nothing is hidden. 4: right to left: the line overflows to the left, XY is at 0 and the visible part starts at 20. 5: two values and an indent of -20: \"<\" at 0, visible from 10 to 40, \">\" at 40. 6: two inline-blocks 30 wide: the second is hidden whole and XY is at 30. 7: 15 wide: the first character stays, XY at 10. 8: the anonymous block beside a block child has its parent's. 9: across an inline box, as in 1. 10: no room for both marks: only the right one. 11: an empty string hides the character that does not fit whole and shows nothing. 12: an ellipsis. The text and boxes are where they would be without it.",
+  "source": "own",
+  "viewport": {
+    "width": 100,
+    "height": 300
+  },
+  "tree": {
+    "root": {
+      "node": 0,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 1,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "overflow-x": "hidden",
+            "overflow-y": "hidden",
+            "text-overflow": {
+              "string": "XY"
+            },
+            "text-wrap-mode": "nowrap",
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 2,
+              "text": "abcdefgh"
+            }
+          ]
+        },
+        {
+          "node": 3,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "overflow-x": "hidden",
+            "overflow-y": "hidden",
+            "text-overflow": {
+              "string": "XY"
+            },
+            "text-wrap-mode": "nowrap",
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 4,
+              "text": "abcde"
+            }
+          ]
+        },
+        {
+          "node": 5,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "overflow-x": "visible",
+            "overflow-y": "visible",
+            "text-overflow": {
+              "string": "XY"
+            },
+            "text-wrap-mode": "nowrap",
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 6,
+              "text": "abcdefgh"
+            }
+          ]
+        },
+        {
+          "node": 7,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "overflow-x": "hidden",
+            "overflow-y": "hidden",
+            "text-overflow": {
+              "string": "XY"
+            },
+            "text-wrap-mode": "nowrap",
+            "width": 50,
+            "direction": "rtl"
+          },
+          "children": [
+            {
+              "node": 8,
+              "text": "abcdefgh"
+            }
+          ]
+        },
+        {
+          "node": 9,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "overflow-x": "hidden",
+            "overflow-y": "hidden",
+            "text-overflow": [
+              {
+                "string": "<"
+              },
+              {
+                "string": ">"
+              }
+            ],
+            "text-wrap-mode": "nowrap",
+            "width": 50,
+            "text-indent": -20
+          },
+          "children": [
+            {
+              "node": 10,
+              "text": "abcdefgh"
+            }
+          ]
+        },
+        {
+          "node": 13,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "overflow-x": "hidden",
+            "overflow-y": "hidden",
+            "text-overflow": {
+              "string": "XY"
+            },
+            "text-wrap-mode": "nowrap",
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 11,
+              "style": {
+                "display": "inline-block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "width": 30,
+                "height": 5
+              }
+            },
+            {
+              "node": 12,
+              "style": {
+                "display": "inline-block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "width": 30,
+                "height": 5
+              }
+            }
+          ]
+        },
+        {
+          "node": 14,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "overflow-x": "hidden",
+            "overflow-y": "hidden",
+            "text-overflow": {
+              "string": "XY"
+            },
+            "text-wrap-mode": "nowrap",
+            "width": 15
+          },
+          "children": [
+            {
+              "node": 15,
+              "text": "ab"
+            }
+          ]
+        },
+        {
+          "node": 17,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "overflow-x": "hidden",
+            "overflow-y": "hidden",
+            "text-overflow": {
+              "string": "XY"
+            },
+            "text-wrap-mode": "nowrap",
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 18,
+              "text": "abcdefgh"
+            },
+            {
+              "node": 16,
+              "style": {
+                "display": "block",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "height": 5
+              }
+            }
+          ]
+        },
+        {
+          "node": 21,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "overflow-x": "hidden",
+            "overflow-y": "hidden",
+            "text-overflow": {
+              "string": "XY"
+            },
+            "text-wrap-mode": "nowrap",
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 22,
+              "text": "a"
+            },
+            {
+              "node": 19,
+              "style": {
+                "display": "inline",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10
+              },
+              "children": [
+                {
+                  "node": 20,
+                  "text": "bcdefgh"
+                }
+              ]
+            },
+            {
+              "node": 23,
+              "text": "ij"
+            }
+          ]
+        },
+        {
+          "node": 24,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "overflow-x": "hidden",
+            "overflow-y": "hidden",
+            "text-overflow": [
+              {
+                "string": "<<"
+              },
+              {
+                "string": ">>"
+              }
+            ],
+            "text-wrap-mode": "nowrap",
+            "width": 30,
+            "text-indent": -20
+          },
+          "children": [
+            {
+              "node": 25,
+              "text": "abcdefgh"
+            }
+          ]
+        },
+        {
+          "node": 26,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "overflow-x": "hidden",
+            "overflow-y": "hidden",
+            "text-overflow": {
+              "string": ""
+            },
+            "text-wrap-mode": "nowrap",
+            "width": 45
+          },
+          "children": [
+            {
+              "node": 27,
+              "text": "abcdefgh"
+            }
+          ]
+        },
+        {
+          "node": 28,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "overflow-x": "hidden",
+            "overflow-y": "hidden",
+            "text-overflow": "ellipsis",
+            "text-wrap-mode": "nowrap",
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 29,
+              "text": "abcdefgh"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

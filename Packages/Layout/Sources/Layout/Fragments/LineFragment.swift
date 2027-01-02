@@ -20,10 +20,19 @@ public struct LineFragment: Sendable, Hashable, Codable {
   /// relative to the top-left corner of the line box.
   public var children: [Fragment]
 
+  /// What `text-overflow` hides of the line, or nil when it hides nothing.
+  public var truncation: LineTruncation?
+
   /// Creates a line fragment.
-  public init(rectangle: Rectangle, baseline: Double, children: [Fragment] = []) {
+  public init(
+    rectangle: Rectangle,
+    baseline: Double,
+    children: [Fragment] = [],
+    truncation: LineTruncation? = nil
+  ) {
     self.rectangle = rectangle
     self.baseline = baseline
     self.children = children
+    self.truncation = truncation
   }
 }

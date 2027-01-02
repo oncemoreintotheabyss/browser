@@ -14,6 +14,7 @@ struct BoxGroup: Hashable, Sendable {
   var float = FloatSide.none
   var initialLetter = InitialLetter.normal
   var maxLines = MaximumLines.none
+  var objectFit = ObjectFit.fill
   var objectPosition = BackgroundPosition.center
   var opacity = 1.0
   var overflowClipMarginBottom = OverflowClipMargin.zero
@@ -49,6 +50,7 @@ struct BoxGroup: Hashable, Sendable {
     float = try container.value(of: .float, default: float)
     initialLetter = try container.value(of: .initialLetter, default: initialLetter)
     maxLines = try container.value(of: .maxLines, default: maxLines)
+    objectFit = try container.value(of: .objectFit, default: objectFit)
     objectPosition = try container.value(of: .objectPosition, default: objectPosition)
     opacity = try container.value(of: .opacity, default: opacity)
     overflowClipMarginBottom = try container.value(
@@ -90,6 +92,7 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(float, as: .float, unless: initial.float)
     try container.encode(initialLetter, as: .initialLetter, unless: initial.initialLetter)
     try container.encode(maxLines, as: .maxLines, unless: initial.maxLines)
+    try container.encode(objectFit, as: .objectFit, unless: initial.objectFit)
     try container.encode(objectPosition, as: .objectPosition, unless: initial.objectPosition)
     try container.encode(opacity, as: .opacity, unless: initial.opacity)
     try container.encode(
@@ -205,9 +208,15 @@ extension ComputedStyle {
     set { box.value.maxLines = newValue }
   }
 
+  /// `object-fit`. Initial value: `fill`.
+  public var objectFit: ObjectFit {
+    get { box.value.objectFit }
+    set { box.value.objectFit = newValue }
+  }
+
   /// `object-position`. Initial value: `50% 50%`. Where a replaced
   /// element's content sits in its box, resolved as a background layer's
-  /// position is; nothing places it yet.
+  /// position is.
   public var objectPosition: BackgroundPosition {
     get { box.value.objectPosition }
     set { box.value.objectPosition = newValue }

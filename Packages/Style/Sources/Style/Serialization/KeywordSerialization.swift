@@ -29,6 +29,7 @@ enum KeywordSerialization {
     case .listStylePosition: style.listStylePosition.rawValue
     case .listStyleType: listStyleType(style.listStyleType)
     case .opacity: ComputedValueSerialization.number(style.opacity)
+    case .objectFit: style.objectFit.rawValue
     case .overflowX: style.overflowX.rawValue
     case .overflowY: style.overflowY.rawValue
     case .position: style.position.rawValue

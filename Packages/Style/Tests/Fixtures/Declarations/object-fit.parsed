@@ -1,0 +1,16 @@
+object-fit: cover
+  object-fit: cover
+object-fit: scale-down
+  object-fit: scale-down
+object-fit: contain scale-down
+  object-fit: scale-down
+object-fit: scale-down cover
+  object-fit: cover scale-down
+object-fit: fill scale-down
+  invalid
+object-fit: contain cover
+  invalid
+object-fit: cover cover
+  invalid
+object-fit: auto
+  invalid

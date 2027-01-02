@@ -66,7 +66,7 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
   `solid` is a `fillRectangle`, `double` two, `dotted` and `dashed` a `drawBorder` with only its top side.
 - Selected text: with a `TextSelectionHighlight`, a `fillRectangle` in its color right before each text fragment that holds selected text, spanning the selected characters (from the fragment's caret positions, so right-to-left text is right) and the line box's height, snapped like a background.
   Selected spaces are highlighted too.
-- Images: a box whose node has `replacedContent` with an image gets one `drawImage` of the whole image (its pixel size, or its natural size when the pixel size is not given) into its content box, snapped like a background, after its background and border: in step 7 for a block-level one, in its place on the line for an inline one, with its float or layer otherwise.
+- Images: a box whose node has `replacedContent` with an image gets one `drawImage` of the whole image (its pixel size, or its natural size when the pixel size is not given), sized by `object-fit` (`ObjectSize`) and placed by `object-position` in its content box, snapped like a background and clipped to that box when it reaches outside it, after its background and border: in step 7 for a block-level one, in its place on the line for an inline one, with its float or layer otherwise.
   An image not loaded draws nothing; its box still paints its background and border.
 - `visibility: hidden` and `collapse`: the box paints nothing of its own; its descendants still paint if they are visible.
 - `opacity` below 1: a stacking context in a `pushOpacity` group.
@@ -95,7 +95,7 @@ Not painted yet, and what is missing for it:
 - `background-clip: border-area` follows square corners (#4293), and a translucent `border-area text` layer is painted twice where the text overlaps the border; the text clip leaves out text decorations and shadows.
 - Outlines, `filter`, `clip-path`, `transform-origin` (#3524), `translate`, `rotate`, and 3D transforms (#2426): none are in `StyleOutput`'s computed style.
 - A `position: fixed` box, or an absolutely positioned one, inside a transformed box that is not positioned: Layout does not make the transformed box its containing block yet (#2748), so it is painted outside the transform.
-- `object-fit`, `object-position`, and `image-rendering`: not in the computed style, so an image fills its content box with the rasterizer's default scaling.
+- `image-rendering`: not in the computed style, so an image is drawn with the rasterizer's default scaling.
 - Text decorations: a `wavy` line is drawn straight; hanging spaces at the end of a line are decorated with the rest of its fragment; `text-underline-position` and skipping ink are not done.
 - Sticky positioning: Layout lays sticky boxes out as static, since nothing scrolls.
 - The root's and the body's `overflow` propagate to the viewport (CSS Overflow 3, section 3.3); the viewport is the surface, so the root's `overflow` clips nothing (its paint containment does) and the body's `overflow` clips the body as if it were any box.

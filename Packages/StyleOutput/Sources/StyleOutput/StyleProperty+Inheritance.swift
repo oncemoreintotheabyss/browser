@@ -92,7 +92,7 @@ extension StyleProperty {
       .lightingColor,
       .marginBottom, .marginLeft, .marginRight, .marginTop,
       .maxHeight, .maxLines, .maxWidth, .minHeight, .minWidth,
-      .objectPosition,
+      .objectFit, .objectPosition,
       .offsetAnchor, .offsetDistance, .offsetPath, .offsetPosition, .offsetRotate,
       .opacity,
       .order,

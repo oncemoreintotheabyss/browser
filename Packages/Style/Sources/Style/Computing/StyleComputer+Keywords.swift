@@ -91,6 +91,7 @@ extension StyleComputer {
     case .listStylePosition: set(\.listStylePosition, keyword, &style)
     case .overflowAnchor: set(\.overflowAnchor, keyword, &style)
     case .overflowWrap: set(\.overflowWrap, keyword, &style)
+    case .objectFit: set(\.objectFit, keyword, &style)
     case .overflowX: set(\.overflowX, keyword, &style)
     case .overflowY: set(\.overflowY, keyword, &style)
     case .position: set(\.position, keyword, &style)

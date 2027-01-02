@@ -20,4 +20,10 @@ import Testing
         == BackgroundPosition(
           horizontal: .percentage(percent: 50), vertical: .percentage(percent: 50)))
   }
+
+  @Test func objectFitDecodesAndStartsAsFill() throws {
+    let tree = try Fixture.everyProperty.styledTree()
+    #expect(tree.style(of: try #require(tree.root)).objectFit == .coverScaleDown)
+    #expect(ComputedStyle().objectFit == .fill)
+  }
 }

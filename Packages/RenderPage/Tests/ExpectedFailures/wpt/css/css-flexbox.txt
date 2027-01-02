@@ -165,10 +165,6 @@ flexbox-writing-mode-015.html
 flexbox_align-items-stretch-3.html
 flexbox_direction-row-reverse.html
 flexbox_flex-natural-mixed-basis-auto.html
-flexbox_stf-table-caption.html
-flexbox_stf-table-cell.html
-flexbox_stf-table-row-group.html
-flexbox_stf-table-row.html
 flexbox_visibility-collapse-line-wrapping.html
 flexbox_visibility-collapse.html
 gap-007-lr.html

@@ -1,0 +1,1 @@
+- Table rows and cells outside a table get an anonymous one, so elements with only `display: table-cell` sit side by side.

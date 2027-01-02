@@ -37,6 +37,10 @@ struct LayerPainter {
   /// The line box being painted, absolute, for selection highlights.
   private var line: Rectangle?
 
+  /// The part of that line `text-overflow` leaves visible, or nil when it
+  /// hides nothing.
+  var visiblePart: VisiblePart?
+
   init(
     styledTree: StyledTree,
     snapping: PixelSnapping,
@@ -182,13 +186,19 @@ struct LayerPainter {
     guard case .box(let box) = fragment, !isLayer(box) else { return }
     let placed = PlacedBox(box: box, parentOrigin: parentOrigin)
     guard box.kind == .atomicInline else {
-      paintDecorations(of: placed)
+      paintVisiblePart(of: placed.borderBox) { $0.paintDecorations(of: placed) }
       for child in box.children {
         paintInlineLevel(child, parentOrigin: placed.origin)
       }
       return
     }
-    paintAtomically(placed)
+    paintVisiblePart(of: placed.borderBox) {
+      // Its own lines hide nothing of this one.
+      let outside = $0.visiblePart
+      $0.visiblePart = nil
+      $0.paintAtomically(placed)
+      $0.visiblePart = outside
+    }
   }
 
   /// A run of text, in its parent element's `color` and font, with its
@@ -207,7 +217,9 @@ struct LayerPainter {
     if let highlight = selection?.rectangle(for: text, parentOrigin: parentOrigin, line: line),
       let color = selection?.color
     {
-      commands.append(.fillRectangle(rectangle: snapping.snap(highlight), color: color))
+      paintVisiblePart(of: highlight) {
+        $0.commands.append(.fillRectangle(rectangle: $0.snapping.snap(highlight), color: color))
+      }
     }
     let shaper = TextFragmentShaper(
       styledTree: styledTree, textShaper: textShaper, snapping: snapping)
@@ -216,13 +228,17 @@ struct LayerPainter {
       styledTree: styledTree, textShaper: textShaper, snapping: snapping)
     let decorating = decorations.decoratingStyles(of: text.node)
     let rectangle = Rectangle(origin: origin, size: text.rectangle.size)
-    let runs = shaper.glyphRuns(of: text, parentOrigin: parentOrigin)
+    let runs = shaper.glyphRuns(of: text, parentOrigin: parentOrigin, visiblePart: visiblePart)
     commands += textShadows(of: runs, style: style)
-    commands += decorations.commands(
-      for: decorating, rectangle: rectangle, baseline: origin.y, layer: .underText)
+    func decorate(_ painter: inout Self, _ layer: TextDecorationPainter.Layer) {
+      let lines = decorations.commands(
+        for: decorating, rectangle: rectangle, baseline: origin.y, layer: layer)
+      guard !lines.isEmpty else { return }
+      painter.paintVisiblePart(of: rectangle) { $0.commands += lines }
+    }
+    decorate(&self, .underText)
     commands += runs.map { .drawGlyphRun(glyphRun: $0) }
-    commands += decorations.commands(
-      for: decorating, rectangle: rectangle, baseline: origin.y, layer: .overText)
+    decorate(&self, .overText)
   }
 
   /// A box's background and border, unless it is not visible or is a table's

@@ -23,8 +23,10 @@ struct FakeGlyphRunShaper: GlyphRunShaping {
     // The edge at the visual left of a character is the caret after it in
     // right-to-left text.
     let lefts = placement.caretPositions.map { isRightToLeft ? $0.dropFirst().reversed() : $0 }
-    let glyphs = visual.enumerated().map { index, scalar in
-      Glyph(
+    let visible = placement.visibleCharacters ?? scalars.indices
+    let glyphs = visual.enumerated().compactMap { index, scalar -> Glyph? in
+      guard visible.contains(isRightToLeft ? scalars.count - 1 - index : index) else { return nil }
+      return Glyph(
         identifier: UInt16(truncatingIfNeeded: scalar.value),
         position: Point(x: lefts?[index] ?? Double(index) * size, y: 0)
       )

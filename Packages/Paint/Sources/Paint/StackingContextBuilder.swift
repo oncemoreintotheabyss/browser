@@ -99,8 +99,9 @@ struct StackingContextBuilder {
 
   /// The clip that hides what `text-overflow` hides of a line at `origin`.
   private func hiddenOverflow(of fragment: Fragment, at origin: Point) -> [Command] {
-    guard case .line(let line) = fragment, let truncation = line.truncation else { return [] }
-    return [truncation.clip(at: origin)]
+    guard case .line(let line) = fragment, let visiblePart = VisiblePart(of: line, at: origin)
+    else { return [] }
+    return [visiblePart.clip]
   }
 
   private func clip(of placed: PlacedBox) -> [Command] {

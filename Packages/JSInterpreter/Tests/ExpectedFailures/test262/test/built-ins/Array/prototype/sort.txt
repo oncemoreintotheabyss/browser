@@ -1,0 +1,2 @@
+precise-length-1-no-access.js sloppy
+precise-length-1-no-access.js strict

@@ -1,0 +1,2 @@
+equal-time-zones-matching-offsets.js sloppy
+equal-time-zones-matching-offsets.js strict

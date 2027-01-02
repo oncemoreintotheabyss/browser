@@ -1,6 +1,6 @@
 {
   "suite": "https://github.com/tc39/test262",
-  "commit": "44cb9212bee64bec2775f53af2c988662818eb66",
+  "commit": "1ad4043dde692c50c4fe9da7501784ff1526f403",
   "description": "NumericLiteral: the value of a literal, and which source text is not one.",
   "cases": [
     {

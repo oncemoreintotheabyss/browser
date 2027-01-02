@@ -5,15 +5,15 @@
   "expectedFailures" : 4,
   "name" : "test262 intl402",
   "package" : "JSInterpreter",
-  "passing" : 54,
+  "passing" : 56,
   "path" : "test/intl402/Temporal/PlainDateTime/from",
-  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "revision" : "1ad4043dde692c50c4fe9da7501784ff1526f403",
   "skipReasons" : {
 
   },
   "skipped" : 0,
   "spec" : "ecma-402",
   "suite" : "test262",
-  "total" : 58,
-  "upstreamTotal" : 58
+  "total" : 60,
+  "upstreamTotal" : 60
 }

@@ -1,0 +1,8 @@
+u-lastindex-mid-surrogate-indices.js sloppy
+u-lastindex-mid-surrogate-indices.js strict
+u-lastindex-mid-surrogate-sticky.js sloppy
+u-lastindex-mid-surrogate-sticky.js strict
+u-lastindex-mid-surrogate.js sloppy
+u-lastindex-mid-surrogate.js strict
+v-lastindex-mid-surrogate-indices.js sloppy
+v-lastindex-mid-surrogate-indices.js strict

@@ -1,0 +1,12 @@
+slash-lower-case-z-matches-end-of-buffer-u-mode.js sloppy
+slash-lower-case-z-matches-end-of-buffer-u-mode.js strict
+slash-lower-case-z-matches-end-of-buffer-v-mode.js sloppy
+slash-lower-case-z-matches-end-of-buffer-v-mode.js strict
+slash-upper-case-a-matches-start-of-buffer-u-mode.js sloppy
+slash-upper-case-a-matches-start-of-buffer-u-mode.js strict
+slash-upper-case-a-matches-start-of-buffer-v-mode.js sloppy
+slash-upper-case-a-matches-start-of-buffer-v-mode.js strict
+slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-u-mode.js sloppy
+slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-u-mode.js strict
+slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-v-mode.js sloppy
+slash-upper-case-z-matches-lineterminatorsequence-end-of-buffer-v-mode.js strict

@@ -2,18 +2,18 @@
   "area" : "JavaScript",
   "errata" : 0,
   "errors" : 0,
-  "expectedFailures" : 0,
+  "expectedFailures" : 2,
   "name" : "test262 intl402",
   "package" : "JSInterpreter",
   "passing" : 32,
   "path" : "test/intl402/Temporal/ZonedDateTime/prototype/equals",
-  "revision" : "44cb9212bee64bec2775f53af2c988662818eb66",
+  "revision" : "1ad4043dde692c50c4fe9da7501784ff1526f403",
   "skipReasons" : {
 
   },
   "skipped" : 0,
   "spec" : "ecma-402",
   "suite" : "test262",
-  "total" : 32,
-  "upstreamTotal" : 32
+  "total" : 34,
+  "upstreamTotal" : 34
 }

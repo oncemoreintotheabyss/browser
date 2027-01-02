@@ -36,8 +36,14 @@ extension AnonymousBoxes {
   }
 
   /// `box` with its white space between parts dropped, its children that
-  /// are one of `parts` (or positioned out of flow) kept, and each run of
-  /// the others put in an anonymous box of `wrapper`, itself fixed.
+  /// are one of `parts` kept, and each run of the others put in an anonymous
+  /// box of `wrapper`, itself fixed.
+  ///
+  /// An absolutely positioned child is one of the others, whose static
+  /// position is then in an anonymous cell: "For the purposes of these rules,
+  /// out-of-flow elements are represented as inline elements of zero width
+  /// and height."
+  /// ([CSS Tables 3, section 2.2.1](https://drafts.csswg.org/css-tables-3/#fixup-algorithm))
   private static func wrapping(
     _ box: Box, keeping parts: Set<DisplayInternal>, in wrapper: DisplayInternal
   ) -> Box {
@@ -54,9 +60,6 @@ extension AnonymousBoxes {
     }
     for child in box.children {
       if let part = child.tablePart, parts.contains(part) {
-        endRun()
-        result.children.append(child)
-      } else if child.isAbsolutelyPositioned {
         endRun()
         result.children.append(child)
       } else {

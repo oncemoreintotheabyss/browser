@@ -1,0 +1,34 @@
+viewport 400x600
+block node=0 (0,0) 400x70
+  block node=1 (0,0) 40x10 margin=[0 360 0 0]
+    block node=2 (0,0) 40x10
+      block node=3 (0,0) 40x10
+        block node=4 (0,0) 20x10
+        block node=5 (20,0) 20x10
+        block anonymous (40,0) 0x10
+  block node=6 (40,0) 6x4
+  block node=7 (0,10) 40x20 margin=[0 360 0 0]
+    block node=8 (0,10) 40x20
+      block node=9 (0,10) 40x10
+        block node=10 (0,10) 20x10
+      block node=11 (0,20) 40x10
+        block anonymous (0,20) 20x10
+        block node=12 (5,22) 6x4
+        block node=13 (20,20) 20x10
+  block node=14 (0,30) 20x20 margin=[0 380 0 0]
+    block node=15 (0,30) 20x10
+      block node=16 (0,30) 20x10
+    block anonymous (0,40) 20x0
+      block anonymous (0,40) 20x0
+    block node=18 (0,40) 20x10
+      block node=19 (0,40) 20x10
+  block node=17 (0,40) 6x4
+  block node=20 (0,50) 20x20 margin=[0 380 0 0]
+    block node=21 (0,50) 20x20
+      block node=22 (0,50) 20x10
+        block node=23 (0,50) 20x10
+      block anonymous (0,60) 20x0
+        block anonymous (0,60) 20x0
+      block node=25 (0,60) 20x10
+        block node=26 (0,60) 20x10
+  block node=24 (0,60) 6x4

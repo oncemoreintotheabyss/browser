@@ -54,6 +54,8 @@ For pages, the `PageFetching` library, for whoever connects a script engine to a
   `runTask` runs each answer as one of the page's tasks; `translation` (`PageURLTranslation`) and `retriesBody` are for a page whose server is not where its URLs say, as a test page's is.
   `cancelAll()` ends the fetches of a page that is closed: none is answered, and their connections close.
 - `PageHeaderRules`: Fetch's header rules as `ScriptEngineInterface`'s `FetchHeaderRules`, for a page's `Headers`, `Request`, `Response`, and `fetch()` (#1969).
+- `PageWebSockets`: `init(fetcher:client:)`, a document's `WebSocket` connections as `ScriptEngineInterface`'s `WebSocketConnecting`, each with its policy violations reported through its `WebSocket`.
+  `closeAll()` closes those of a document that is gone, with 1001.
 
 Test support, the `WPTPageFetching` library, for other packages' test targets only (#1929):
 

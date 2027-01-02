@@ -23,6 +23,16 @@ public struct LineFragment: Sendable, Hashable, Codable {
   /// What `text-overflow` hides of the line, or nil when it hides nothing.
   public var truncation: LineTruncation?
 
+  /// The ellipsis after the children of the last line that shows in a
+  /// line-clamp container, relative to the line box, or nil on every other
+  /// line. Its `node` is the block container the line is in, whose style it
+  /// has.
+  public var ellipsis: TextFragment?
+
+  /// True for a line after the clamp point of a line-clamp container: see
+  /// ``Fragment/isSuppressed``. Nil for every other line.
+  public var isSuppressed: Bool?
+
   /// Creates a line fragment.
   public init(
     rectangle: Rectangle,

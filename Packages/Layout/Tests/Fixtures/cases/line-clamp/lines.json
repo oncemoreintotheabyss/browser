@@ -1,0 +1,99 @@
+{
+  "description": "-webkit-line-clamp: 2 at 10 in a 50-wide box. First: four words on four lines; the second ends in an ellipsis that just fits, the third and fourth are suppressed, and the next block goes under the second. Second: two lines exactly, so nothing follows and there is no ellipsis. Third: the ellipsis does not fit after the second line's five-letter word, which goes past the clamp point and leaves it alone.",
+  "source": "own",
+  "viewport": {
+    "width": 200,
+    "height": 400
+  },
+  "tree": {
+    "root": {
+      "node": 0,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 1,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical",
+            "-webkit-line-clamp": 2,
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 2,
+              "text": "aaaa bbbb cccc dddd"
+            }
+          ]
+        },
+        {
+          "node": 3,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical",
+            "-webkit-line-clamp": 2,
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 4,
+              "text": "aaaa bbbb"
+            }
+          ]
+        },
+        {
+          "node": 5,
+          "style": {
+            "display": "-webkit-box",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "-webkit-box-orient": "vertical",
+            "-webkit-line-clamp": 2,
+            "width": 50
+          },
+          "children": [
+            {
+              "node": 6,
+              "text": "aaaa bbbbb cccc"
+            }
+          ]
+        },
+        {
+          "node": 7,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10
+          },
+          "children": [
+            {
+              "node": 8,
+              "text": "zz"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

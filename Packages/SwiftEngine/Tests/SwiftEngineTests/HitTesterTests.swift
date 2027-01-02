@@ -54,4 +54,27 @@ import Testing
     let nested = HitTester(fragmentTree: try Fixtures.layoutFragmentTree("nested-blocks"))
     #expect(nested.contentHeight == 284)
   }
+
+  @Test func whatComesAfterAClampPointIsNotThere() {
+    func line(_ node: Int, top: Double) -> LineFragment {
+      let text = TextFragment(
+        node: StyledNodeID(index: node),
+        rectangle: Rectangle(left: 0, top: 0, width: 20, height: 10), baseline: 8, text: "ab")
+      return LineFragment(
+        rectangle: Rectangle(left: 0, top: top, width: 50, height: 10), baseline: 8,
+        children: [.text(text)])
+    }
+    var suppressed = line(2, top: 10)
+    suppressed.isSuppressed = true
+    let clamped = HitTester(
+      fragmentTree: FragmentTree(
+        viewport: Size(width: 50, height: 50),
+        root: BoxFragment(
+          kind: .block, node: StyledNodeID(index: 0),
+          borderBox: Rectangle(left: 0, top: 0, width: 50, height: 10),
+          children: [.line(line(1, top: 0)), .line(suppressed)])))
+    #expect(clamped.node(at: Point(x: 5, y: 5)) == StyledNodeID(index: 1))
+    #expect(clamped.node(at: Point(x: 5, y: 15)) == nil)
+    #expect(clamped.contentHeight == 10)
+  }
 }

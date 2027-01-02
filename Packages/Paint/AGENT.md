@@ -55,6 +55,7 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
   Fragments of only spaces and tabs are skipped.
   Runs from fallback fonts follow each other by their advances.
   A fragment with an odd bidi level (`isRightToLeft`) is shaped right to left, so its logical-order text comes out in visual order with Arabic joined and mirrored characters mirrored (`TextPlacement.direction`).
+- Fragments after a clamp point (`isSuppressed`) are not painted, and the `ellipsis` of the last line that shows is painted after its children, inside its `text-overflow` clip.
 - `text-overflow`: a line with a `truncation` is clipped to its visible part, positioned boxes on it included, and its marks are drawn after it (`LayerPainter+TextOverflow`).
   Slanted ink is cut at the edge ([#4220](https://github.com/oncemoreintotheabyss/browser/issues/4220)), and a `background-clip: text` background still shows the hidden text ([#4219](https://github.com/oncemoreintotheabyss/browser/issues/4219)).
 - Text decorations (CSS Text Decoration 3 and 4): each text fragment takes the decorations of its element and of the ancestors they propagate from, stopping after an atomic inline, a float, or an absolutely positioned box (`TextDecorationPainter`).

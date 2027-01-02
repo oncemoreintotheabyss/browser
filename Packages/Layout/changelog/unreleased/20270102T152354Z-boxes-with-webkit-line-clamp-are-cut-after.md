@@ -1,0 +1,1 @@
+- Boxes with `-webkit-line-clamp` are cut after that many lines, the last ending in an ellipsis.

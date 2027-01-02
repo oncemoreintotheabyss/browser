@@ -27,6 +27,14 @@ struct LineBoxBuilder {
   /// The `text-overflow` of the line, or nil when nothing of it is hidden.
   var overflow: LineOverflow?
 
+  /// The ellipsis after the content, or nil on a line nothing was cut after.
+  ///
+  /// [CSS Overflow 4, section 4.2](https://drafts.csswg.org/css-overflow-4/#block-ellipsis):
+  /// "The block overflow ellipsis is wrapped in an anonymous inline whose
+  /// parent is the block container's root inline box. This inline is assigned
+  /// line-height: 0." So it never makes the line taller.
+  var ellipsis: LineMark?
+
   /// The line fragment for `items`, which take `width`, of which
   /// `hangingWidth` hangs at the end. `origin` is the top-left corner of the
   /// line box in the block container's border box.
@@ -60,7 +68,11 @@ struct LineBoxBuilder {
     for (kind, height) in lineRelative where kind == .bottom {
       extent.top = min(extent.top, extent.bottom - height)
     }
-    let left = alignmentOffset(contentWidth: width - hangingWidth)
+    let contentWidth = width - hangingWidth
+    let ellipsisWidth = ellipsis?.width ?? 0
+    // The ellipsis is at the line's end, and aligned with the rest of it.
+    let start = alignmentOffset(contentWidth: contentWidth + ellipsisWidth)
+    let left = container.direction == .rightToLeft ? start + ellipsisWidth : start
     let placement = FragmentPlacement(
       content: content,
       measurer: measurer,
@@ -69,7 +81,7 @@ struct LineBoxBuilder {
       offset: left,
       spaceJustification: spaceJustification
     )
-    let line = LineFragment(
+    var line = LineFragment(
       rectangle: Rectangle(
         left: origin.x,
         top: origin.y,
@@ -79,7 +91,11 @@ struct LineBoxBuilder {
       baseline: -extent.top,
       children: aligned.map { placement.fragment(for: $0, parentBaseline: 0, parentOrigin: .zero) }
     )
-    return truncated(line, left: left, right: left + width - hangingWidth)
+    if let ellipsis {
+      let edge = container.direction == .rightToLeft ? start : left + contentWidth
+      line.ellipsis = measurer.fragment(for: ellipsis, at: edge, on: line, style: container)
+    }
+    return truncated(line, left: start, right: start + contentWidth + ellipsisWidth)
   }
 
   /// `line` with what `text-overflow` hides of it, whose content goes from

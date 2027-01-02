@@ -2,15 +2,18 @@ import DisplayList
 import Layout
 
 extension LayerPainter {
-  /// A line's fragments, `lineOrigin` being where it is: clipped to the part
-  /// `text-overflow` leaves visible, with the ellipses after them.
+  /// A line's fragments and the ellipsis of a clamped line, `lineOrigin` being
+  /// where it is: clipped to the part `text-overflow` leaves visible, with the
+  /// ellipses after them.
   mutating func paintItems(of line: Fragment, at lineOrigin: Point) {
-    guard case .line(let fragment) = line, let truncation = fragment.truncation else {
-      for item in line.children { paintInlineLevel(item, parentOrigin: lineOrigin) }
+    guard case .line(let fragment) = line else { return }
+    let items = fragment.children + (fragment.ellipsis.map { [.text($0)] } ?? [])
+    guard let truncation = fragment.truncation else {
+      for item in items { paintInlineLevel(item, parentOrigin: lineOrigin) }
       return
     }
     append([truncation.clip(at: lineOrigin)])
-    for item in line.children { paintInlineLevel(item, parentOrigin: lineOrigin) }
+    for item in items { paintInlineLevel(item, parentOrigin: lineOrigin) }
     close(.popClip)
     for mark in truncation.marks { paintInlineLevel(.text(mark), parentOrigin: lineOrigin) }
   }

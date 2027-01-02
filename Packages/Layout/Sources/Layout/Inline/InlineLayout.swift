@@ -44,6 +44,10 @@ struct InlineLayout {
   /// The `text-overflow` of the lines, or nil when nothing of them is hidden.
   var overflow: LineOverflow?
 
+  /// What the last line that shows ends in when the lines are clamped, or nil
+  /// outside a line-clamp container.
+  var ellipsis: LineMark?
+
   /// The line boxes and the floats among them, and the distance from the
   /// top of the content box to the bottom of the last line.
   struct Result {
@@ -53,7 +57,7 @@ struct InlineLayout {
   }
 
   /// What carries over from one line to the next.
-  private struct LinesState {
+  struct LinesState {
     let frame: LineFrame
     var floats: InlineFloats
 
@@ -75,6 +79,10 @@ struct InlineLayout {
     /// The static positions of absolutely positioned boxes on a line that
     /// does not exist, which have no line fragment to go in.
     var staticPositions: [Fragment] = []
+
+    /// The ellipsis the next line ends in, or nil when it is not the last that
+    /// shows.
+    var ellipsis: LineMark?
 
     /// The top of the next line in the block formatting context.
     var top: Double { frame.position.y + offset }
@@ -108,10 +116,13 @@ struct InlineLayout {
     )
     var result = Result()
     var done = false
+    let startsPastClampPoint = floats.isPastClampPoint
     while !done {
-      let line = lines.next(&state)
+      let isSuppressed = !startsPastClampPoint && state.floats.context.isPastClampPoint
+      let line = lines.next(clampedTo: ellipsis, &state)
       done = line == nil
-      if let line = line ?? nil {
+      if var line = line ?? nil {
+        if isSuppressed { line.isSuppressed = true }
         result.fragments.append(.line(line))
         result.hasLines = true
       }
@@ -119,18 +130,19 @@ struct InlineLayout {
       state.staticPositions = []
       // A float's fragment follows the line it was met on.
       for index in state.floats.takePlaced() {
-        let float = content.floats[index].fragment(
+        var float = content.floats[index].fragment(
           in: state.floats.context, containerOrigin: frame.containerOrigin)
+        if isSuppressed { float.isSuppressed = true }
         result.fragments.append(.box(float))
       }
+      if !isSuppressed { result.height = state.offset }
     }
-    result.height = state.offset
     floats = state.floats.context
     return result
   }
 
   /// Fills and builds lines one at a time.
-  private struct Lines {
+  struct Lines {
     let content: InlineContent
     let container: ComputedStyle
     let measurer: StyledTextMeasurer
@@ -153,7 +165,8 @@ struct InlineLayout {
           finish(line, state: &state)
           return .some(nil)
         }
-        if line.width > band.width - indent(state), band.isShortened,
+        let overflows = line.width > band.width - reserved(state)
+        if overflows, band.isShortened,
           let below = state.floats.context.nextBottom(below: state.top)
         {
           // The line goes below the floats, but the floats met while
@@ -168,6 +181,7 @@ struct InlineLayout {
           state.offset = below - state.frame.position.y
           continue
         }
+        if overflows, state.ellipsis != nil { return ellipsisAlone(&state) }
         let fragment = build(placed, line: line, state: state)
         state.offset += fragment.rectangle.size.height
         finish(line, state: &state)
@@ -178,7 +192,7 @@ struct InlineLayout {
     }
 
     /// The next line's indentation.
-    private func indent(_ state: LinesState) -> Double {
+    func indent(_ state: LinesState) -> Double {
       container.textIndent.indentation(
         isFirstLine: state.lineCount == 0, followsForcedBreak: state.followsForcedBreak,
         in: state.frame.width)
@@ -188,7 +202,8 @@ struct InlineLayout {
     /// narrows as floats met on it are placed beside it.
     private mutating func fill(_ state: inout LinesState) -> TextLine? {
       let indent = indent(state)
-      var width = state.floats.band.width - indent
+      let reserved = reserved(state)
+      var width = state.floats.band.width - reserved
       while let line = source.line(from: state.start, width: width) {
         guard let (index, offset) = firstUnmetFloat(on: line, met: state.metFloats) else {
           return line
@@ -197,7 +212,7 @@ struct InlineLayout {
         let used = LinePosition(line: line).left(of: offsetBeforeSpaces(offset))
         let usedWidth = used == 0 ? 0 : used + indent
         if let narrower = state.floats.floatMet(index, usedWidth: usedWidth) {
-          width = narrower - indent
+          width = narrower - reserved
         }
       }
       return nil
@@ -253,7 +268,7 @@ struct InlineLayout {
     }
 
     /// Where the line box goes in the block container's border box.
-    private func lineOrigin(_ state: LinesState) -> Point {
+    func lineOrigin(_ state: LinesState) -> Point {
       Point(
         x: state.floats.band.left - state.frame.position.x + state.frame.origin.x,
         y: state.frame.origin.y + state.offset
@@ -267,18 +282,15 @@ struct InlineLayout {
         justified.map { placement.place($0.line, absolutes: absolutes(on: line)) } ?? placed
       // Spaces before a forced break hang only if they would overflow
       // (CSS Text 3, section 4.1.2: "conditionally hang").
-      let indent = indent(state)
-      let spacesFit = line.endsWithForcedBreak && placed.width <= band.width - indent
-      return LineBoxBuilder(
-        content: content,
-        measurer: measurer,
-        container: container,
-        alignment: alignment(of: line),
-        available: band.width,
-        indent: indent,
-        spaceJustification: justified?.added,
-        overflow: overflow
-      ).line(
+      // Before an ellipsis they always go: those "that would hang
+      // (conditionally or not) had the ellipsis not been inserted get removed"
+      // (CSS Overflow 4, section 4.2).
+      let spacesFit =
+        state.ellipsis == nil && line.endsWithForcedBreak
+        && placed.width <= band.width - indent(state)
+      var builder = builder(state, alignment: alignment(of: line))
+      builder.spaceJustification = justified?.added
+      return builder.line(
         placed.items,
         width: placed.width,
         hangingWidth: spacesFit ? 0 : placed.hangingWidth,
@@ -295,6 +307,19 @@ struct InlineLayout {
       return container.textAlignLast.resolved(textAlign: container.textAlign)
     }
 
+    func builder(_ state: LinesState, alignment: TextAlign) -> LineBoxBuilder {
+      LineBoxBuilder(
+        content: content,
+        measurer: measurer,
+        container: container,
+        alignment: alignment,
+        available: state.floats.band.width,
+        indent: indent(state),
+        overflow: overflow,
+        ellipsis: state.ellipsis
+      )
+    }
+
     /// The line widened to fill the line box, when it is to be justified.
     private func justified(_ line: TextLine, state: LinesState)
       -> (line: TextLine, added: Double)?
@@ -304,7 +329,7 @@ struct InlineLayout {
         text: placement.leaves.text,
         textJustify: { content.textJustify(between: $0, and: $1, in: container) }
       )
-      return justification.justified(line, to: state.floats.band.width - indent(state))
+      return justification.justified(line, to: state.floats.band.width - reserved(state))
     }
 
     private func finish(_ line: TextLine, state: inout LinesState) {

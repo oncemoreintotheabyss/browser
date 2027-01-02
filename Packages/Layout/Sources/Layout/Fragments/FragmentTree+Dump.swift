@@ -17,7 +17,8 @@ extension FragmentTree {
   /// collapsed borders has them before its children. A cell has its column
   /// group and column there, and where each is. A line that `text-overflow`
   /// hides part of says where the visible part starts and ends, and has its
-  /// ellipses before its children.
+  /// ellipses before its children, as has the last line that shows in a
+  /// line-clamp container. What comes after that is `suppressed`.
   public func dump() -> String {
     var lines = ["viewport \(Dump.number(viewport.width))x\(Dump.number(viewport.height))"]
     if let root {
@@ -37,7 +38,7 @@ enum Dump {
     var line = "\(indentation)\(label(of: fragment))"
     line += " (\(number(origin.x)),\(number(origin.y)))"
     line += " \(number(rectangle.size.width))x\(number(rectangle.size.height))"
-    line += details(of: fragment)
+    line += details(of: fragment) + (fragment.isSuppressed ? " suppressed" : "")
     lines.append(line)
     if case .box(let box) = fragment {
       lines += (box.tableColumns ?? []).map {
@@ -48,7 +49,7 @@ enum Dump {
       }
     }
     if case .line(let line) = fragment {
-      for mark in line.truncation?.marks ?? [] {
+      for mark in (line.truncation?.marks ?? []) + [line.ellipsis].compactMap(\.self) {
         append(.text(mark), offset: origin, depth: depth + 1, to: &lines)
       }
     }

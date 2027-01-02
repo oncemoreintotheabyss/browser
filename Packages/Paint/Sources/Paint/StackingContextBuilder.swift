@@ -18,7 +18,7 @@ struct StackingContextBuilder {
     var layer = Layer(
       placed: placed, role: role(of: root, isRoot: true), isRoot: true, clips: [],
       transform: transform)
-    collect(root.children, in: placed, clips: [], into: &layer)
+    collect(root.shownChildren, in: placed, clips: [], into: &layer)
     return layer
   }
 
@@ -50,19 +50,19 @@ struct StackingContextBuilder {
       let innerOrigin = isBlock ? nil : placed.origin
       guard boxRole.isLayer else {
         collect(
-          box.children, in: inner, lineOrigin: innerOrigin, clips: innerClips, into: &context)
+          box.shownChildren, in: inner, lineOrigin: innerOrigin, clips: innerClips, into: &context)
         continue
       }
       var layer = Layer(
         placed: placed, role: boxRole, isRoot: false, clips: clips,
         transform: transform(of: placed, in: containingBoxes(of: box, in: block)))
       if boxRole.isStackingContext {
-        collect(box.children, in: inner, lineOrigin: innerOrigin, clips: [], into: &layer)
+        collect(box.shownChildren, in: inner, lineOrigin: innerOrigin, clips: [], into: &layer)
         context.add(layer)
       } else {
         context.add(layer)
         collect(
-          box.children, in: inner, lineOrigin: innerOrigin, clips: innerClips, into: &context)
+          box.shownChildren, in: inner, lineOrigin: innerOrigin, clips: innerClips, into: &context)
       }
     }
   }

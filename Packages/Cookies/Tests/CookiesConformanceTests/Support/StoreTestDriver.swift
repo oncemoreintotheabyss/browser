@@ -57,11 +57,12 @@ final class StoreTestDriver: TestDriving {
       sameSite: sameSite(cookie.sameSite))
   }
 
+  /// The policy the store holds the cookie to, which for one with no `SameSite` is `Lax`.
   private static func sameSite(_ sameSite: SameSite) -> String {
     switch sameSite {
-    case .lax: "Lax"
+    case .default, .lax: "Lax"
+    case .none: "None"
     case .strict: "Strict"
-    case .default, .none: "None"
     }
   }
 }

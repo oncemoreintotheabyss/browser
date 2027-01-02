@@ -9,7 +9,7 @@ import WPTSubtests
   static let directory = "cookies"
   static let row = "wpt cookies"
 
-  /// The upstream test files whose cases are ported by hand and run.
+  /// The upstream test files whose cases are ported by hand and run, or run whole here.
   static let filesRun: Set<String> = [
     "cookies/attributes/attributes-ctl.sub.html",
     "cookies/attributes/domain.sub.html",
@@ -48,6 +48,8 @@ import WPTSubtests
     "cookies/prefix/__secure.header.https.html",
     "cookies/prefix/document-cookie.non-secure.html",
     "cookies/samesite-none-secure/cookies-without-samesite-must-be-secure.https.html",
+    "cookies/samesite/get_all_cookies-default-samesite.html",
+    "cookies/samesite/get_named_cookie-default-samesite.html",
     "cookies/samesite/multiple-samesite-attributes.https.html",
     "cookies/secure/set-from-dom.https.sub.html",
     "cookies/secure/set-from-dom.sub.html",

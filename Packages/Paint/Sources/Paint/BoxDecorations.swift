@@ -63,6 +63,19 @@ struct BoxDecorations {
     return commands
   }
 
+  /// The background of a table's column or row as one of its cells shows it:
+  /// filling `area`, the cell, with the images placed by this box.
+  func background(filling area: Rectangle) -> [Command] {
+    let bounds = snapping.snap(area)
+    guard bounds.size.width > 0, bounds.size.height > 0 else { return [] }
+    let color = Color(style.backgroundColor.resolved(currentColor: style.color))
+    return (color.alpha > 0 ? [.fillRectangle(rectangle: bounds, color: color)] : [])
+      + BackgroundImagePainter(
+        styledTree: styledTree, style: style, snapping: snapping,
+        boxes: BackgroundBoxes(placed: placed, snapping: snapping), paintingArea: area
+      ).commands()
+  }
+
   /// The background color, within the bottom layer's `background-clip`:
   /// a fill of each rectangle it is, or of the border box inside the
   /// glyphs it is.

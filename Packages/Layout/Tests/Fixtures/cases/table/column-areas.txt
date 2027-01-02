@@ -1,0 +1,38 @@
+viewport 400x600
+block node=0 (0,0) 400x39
+  block node=1 (0,0) 38x29 margin=[0 362 0 0]
+    block node=6 (2,3) 34x23
+      block node=7 (2,3) 34x10
+        block node=8 (2,3) 10x10
+          column node=2 (2,3) 22x23
+          column node=3 (2,3) 10x23
+          line (2,3) 10x10 baseline=8
+            text node=9 (2,3) 10x10 baseline=8 "a"
+        block node=10 (14,3) 10x10
+          column node=2 (2,3) 22x23
+          column node=4 (14,3) 10x23
+          line (14,3) 10x10 baseline=8
+            text node=11 (14,3) 10x10 baseline=8 "b"
+        block node=12 (26,3) 10x10
+          column node=5 (26,3) 10x23
+          line (26,3) 10x10 baseline=8
+            text node=13 (26,3) 10x10 baseline=8 "c"
+      block node=14 (2,16) 34x10
+        block node=15 (2,16) 22x10
+          column node=2 (2,3) 22x23
+          column node=3 (2,3) 10x23
+          line (2,16) 22x10 baseline=8
+            text node=16 (2,16) 20x10 baseline=8 "dd"
+        block node=17 (26,16) 10x10
+          column node=5 (26,3) 10x23
+          line (26,16) 10x10 baseline=8
+            text node=18 (26,16) 10x10 baseline=8 "e"
+  block node=19 (0,29) 20x10 margin=[0 380 0 0]
+    block node=21 (0,29) 20x10
+      block node=22 (10,29) 10x10
+        column node=20 (10,29) 10x10
+        line (10,29) 10x10 baseline=8
+          text node=23 (10,29) 10x10 baseline=8 "f"
+      block node=24 (0,29) 10x10
+        line (0,29) 10x10 baseline=8
+          text node=25 (0,29) 10x10 baseline=8 "g"

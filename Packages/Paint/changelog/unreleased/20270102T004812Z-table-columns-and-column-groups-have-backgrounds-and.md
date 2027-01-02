@@ -1,0 +1,1 @@
+- Table columns and column groups have backgrounds, and those of rows leave the gaps between cells to the table.

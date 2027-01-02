@@ -4,6 +4,7 @@ block node=0 (0,0) 400x90
     block node=3 (0,0) 300x20
       block node=4 (0,0) 300x10
         block node=5 (0,0) 100x10
+          column node=2 (0,0) 100x20
           line (0,0) 100x10 baseline=8
             text node=6 (0,0) 10x10 baseline=8 "a"
         block node=7 (100,0) 60x10
@@ -17,6 +18,7 @@ block node=0 (0,0) 400x90
             text node=12 (230,0) 10x10 baseline=8 "d"
       block node=13 (0,10) 300x10
         block node=14 (0,10) 100x10
+          column node=2 (0,0) 100x20
           line (0,10) 100x10 baseline=8
             text node=15 (0,10) 10x10 baseline=8 "e"
         block node=16 (100,10) 60x10

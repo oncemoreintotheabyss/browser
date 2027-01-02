@@ -46,13 +46,16 @@ block node=0 (0,0) 400x84
     block node=27 (0,49) 28x25
       block node=28 (0,49) 28x13
         block node=29 (0,49) 14x13 border=[1 4 2 0]
+          column node=25 (0,49) 14x25
           line (0,50) 10x10 baseline=8
             text node=30 (0,50) 10x10 baseline=8 "i"
         block node=31 (14,49) 14x13 border=[1 0 2 4]
+          column node=26 (14,49) 14x25
           line (18,50) 10x10 baseline=8
             text node=32 (18,50) 10x10 baseline=8 "j"
       block node=33 (0,62) 28x12
         block node=34 (0,62) 28x12 border=[2 0 0 0]
+          column node=25 (0,49) 14x25
           line (0,64) 28x10 baseline=8
             text node=35 (0,64) 10x10 baseline=8 "k"
   block node=36 (0,74) 24x10 margin=[0 376 0 0]

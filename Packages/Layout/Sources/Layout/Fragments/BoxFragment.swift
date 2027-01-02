@@ -64,6 +64,11 @@ public struct BoxFragment: Sendable, Hashable, Codable {
   /// is empty. Nil for a box that paints its own border.
   public var collapsedBorders: [CollapsedBorderPiece]?
 
+  /// For a table cell, the column group and the column it starts in, in that
+  /// order: their backgrounds go under those of its rows and its own. Nil
+  /// when its table has no boxes for columns.
+  public var tableColumns: [TableColumnArea]?
+
   /// A table's baseline, its first row's, down from the top of `borderBox`;
   /// nil for a box whose baselines are its lines'.
   var tableBaseline: Double?

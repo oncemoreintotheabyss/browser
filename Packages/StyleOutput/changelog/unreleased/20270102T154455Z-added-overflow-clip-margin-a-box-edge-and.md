@@ -1,0 +1,1 @@
+- Added `overflow-clip-margin`, a box edge and an offset on each side.

@@ -16,6 +16,10 @@ struct BoxGroup: Hashable, Sendable {
   var maxLines = MaximumLines.none
   var objectPosition = BackgroundPosition.center
   var opacity = 1.0
+  var overflowClipMarginBottom = OverflowClipMargin.zero
+  var overflowClipMarginLeft = OverflowClipMargin.zero
+  var overflowClipMarginRight = OverflowClipMargin.zero
+  var overflowClipMarginTop = OverflowClipMargin.zero
   var overflowX = Overflow.visible
   var overflowY = Overflow.visible
   var position = Position.static
@@ -47,6 +51,14 @@ struct BoxGroup: Hashable, Sendable {
     maxLines = try container.value(of: .maxLines, default: maxLines)
     objectPosition = try container.value(of: .objectPosition, default: objectPosition)
     opacity = try container.value(of: .opacity, default: opacity)
+    overflowClipMarginBottom = try container.value(
+      of: .overflowClipMarginBottom, default: overflowClipMarginBottom)
+    overflowClipMarginLeft = try container.value(
+      of: .overflowClipMarginLeft, default: overflowClipMarginLeft)
+    overflowClipMarginRight = try container.value(
+      of: .overflowClipMarginRight, default: overflowClipMarginRight)
+    overflowClipMarginTop = try container.value(
+      of: .overflowClipMarginTop, default: overflowClipMarginTop)
     overflowX = try container.value(of: .overflowX, default: overflowX)
     overflowY = try container.value(of: .overflowY, default: overflowY)
     position = try container.value(of: .position, default: position)
@@ -80,6 +92,18 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(maxLines, as: .maxLines, unless: initial.maxLines)
     try container.encode(objectPosition, as: .objectPosition, unless: initial.objectPosition)
     try container.encode(opacity, as: .opacity, unless: initial.opacity)
+    try container.encode(
+      overflowClipMarginBottom, as: .overflowClipMarginBottom,
+      unless: initial.overflowClipMarginBottom)
+    try container.encode(
+      overflowClipMarginLeft, as: .overflowClipMarginLeft,
+      unless: initial.overflowClipMarginLeft)
+    try container.encode(
+      overflowClipMarginRight, as: .overflowClipMarginRight,
+      unless: initial.overflowClipMarginRight)
+    try container.encode(
+      overflowClipMarginTop, as: .overflowClipMarginTop,
+      unless: initial.overflowClipMarginTop)
     try container.encode(overflowX, as: .overflowX, unless: initial.overflowX)
     try container.encode(overflowY, as: .overflowY, unless: initial.overflowY)
     try container.encode(position, as: .position, unless: initial.position)

@@ -8,6 +8,14 @@ enum ScrollSerialization {
     case .overflowAnchor: style.overflowAnchor.rawValue
     case .overscrollBehaviorX: style.overscrollBehaviorX.rawValue
     case .overscrollBehaviorY: style.overscrollBehaviorY.rawValue
+    case .overflowClipMarginBottom:
+      OverflowClipMarginSerialization.value(style.overflowClipMarginBottom)
+    case .overflowClipMarginLeft:
+      OverflowClipMarginSerialization.value(style.overflowClipMarginLeft)
+    case .overflowClipMarginRight:
+      OverflowClipMarginSerialization.value(style.overflowClipMarginRight)
+    case .overflowClipMarginTop:
+      OverflowClipMarginSerialization.value(style.overflowClipMarginTop)
     case .overscrollContainerType: style.overscrollContainerType.rawValue
     case .scrollbarColor: scrollbarColor(style.scrollbarColor)
     case .scrollbarWidth: style.scrollbarWidth.rawValue

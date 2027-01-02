@@ -72,6 +72,7 @@ public enum LogicalProperty: Sendable, Hashable {
   case overscrollBehaviorBlock
   case overscrollBehaviorInline
   case padding(LogicalSide)
+  case overflowClipMargin(LogicalSide)
   case scrollMargin(LogicalSide)
   case scrollPadding(LogicalSide)
 
@@ -94,6 +95,7 @@ public enum LogicalProperty: Sendable, Hashable {
     case .overscrollBehaviorBlock: "overscroll-behavior-block"
     case .overscrollBehaviorInline: "overscroll-behavior-inline"
     case .padding(let side): "padding-\(side.rawValue)"
+    case .overflowClipMargin(let side): "overflow-clip-margin-\(side.rawValue)"
     case .scrollMargin(let side): "scroll-margin-\(side.rawValue)"
     case .scrollPadding(let side): "scroll-padding-\(side.rawValue)"
     }

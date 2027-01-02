@@ -346,6 +346,10 @@ all: initial
   order: initial
   orphans: initial
   overflow-anchor: initial
+  overflow-clip-margin-bottom: initial
+  overflow-clip-margin-left: initial
+  overflow-clip-margin-right: initial
+  overflow-clip-margin-top: initial
   overflow-wrap: initial
   overflow-x: initial
   overflow-y: initial

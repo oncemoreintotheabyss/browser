@@ -43,8 +43,10 @@ public enum ComponentSpecifiedSerialization {
     if let border = BorderSpecifiedSerialization.longhandValues(of: name, components) {
       return border
     }
-    if let list = ListStyleSpecifiedSerialization.longhandValues(of: name, components) {
-      return list
+    if let values = ListStyleSpecifiedSerialization.longhandValues(of: name, components)
+      ?? OverflowClipMarginSerialization.longhandValues(of: name, components)
+    {
+      return values
     }
     if let names = ShorthandLonghandNames.sides(of: name) ?? ShorthandLonghandNames.pair(of: name) {
       return sideValues(names, components)

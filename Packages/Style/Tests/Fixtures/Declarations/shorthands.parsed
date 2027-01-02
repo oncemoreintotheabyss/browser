@@ -336,6 +336,7 @@ all: initial
   max-width: initial
   min-height: initial
   min-width: initial
+  object-fit: initial
   object-position: initial
   offset-anchor: initial
   offset-distance: initial

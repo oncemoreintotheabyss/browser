@@ -135,6 +135,7 @@ enum PropertyCopier {
     .maxWidth: copier(\.maxWidth),
     .minHeight: copier(\.minHeight),
     .minWidth: copier(\.minWidth),
+    .objectFit: copier(\.objectFit),
     .objectPosition: copier(\.objectPosition),
     .offsetAnchor: copier(\.offsetAnchor),
     .offsetDistance: copier(\.offsetDistance),

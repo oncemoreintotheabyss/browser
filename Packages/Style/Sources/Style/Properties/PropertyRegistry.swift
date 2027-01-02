@@ -154,6 +154,7 @@ enum PropertyRegistry {
     "max-width": SizeProperties.maxWidth,
     "min-height": SizeProperties.minHeight,
     "min-width": SizeProperties.minWidth,
+    "object-fit": ObjectFitProperty.definition,
     "object-position": ObjectPositionProperty.definition,
     "offset": OffsetShorthand.definition,
     "offset-anchor": OffsetAnchorProperty.definition,

@@ -118,6 +118,7 @@
       "max-width": "max-content",
       "min-height": "stretch",
       "min-width": 100,
+      "object-fit": "cover scale-down",
       "object-position": [{ "percent": 25 }, 10],
       "offset-anchor": [10, { "percent": 50 }],
       "offset-distance": { "percent": 50 },

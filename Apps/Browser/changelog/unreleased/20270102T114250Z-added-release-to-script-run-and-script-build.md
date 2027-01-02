@@ -1,0 +1,1 @@
+- Added --release to script/run and script/build, which builds the app optimized, for judging its speed.

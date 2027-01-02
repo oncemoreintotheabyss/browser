@@ -1,7 +1,15 @@
 #!/bin/sh
 # Build the macOS app, then launch it.
+#
+#   script/run              the Debug app: quick to rebuild, not optimized
+#   script/run --release    the Release app: optimized, for judging speed
 set -e
 cd "$(dirname "$0")/.."
 
-script/build
-open DerivedData/Build/Products/Debug/Browser.app
+configuration=Debug
+if [ "$1" = "--release" ]; then
+  configuration=Release
+fi
+
+script/build "$@"
+open "DerivedData/Build/Products/$configuration/Browser.app"

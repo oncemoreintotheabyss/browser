@@ -69,6 +69,13 @@ public struct BoxFragment: Sendable, Hashable, Codable {
   /// when its table has no boxes for columns.
   public var tableColumns: [TableColumnArea]?
 
+  /// True for an empty table cell that `empty-cells: hide` hides: "no borders
+  /// or backgrounds are drawn around/behind empty cells", its rows' and
+  /// columns' included. Nil for every other box.
+  ///
+  /// [CSS Tables 3, section 5.2](https://drafts.csswg.org/css-tables-3/#empty-cell-rendering)
+  public var isHiddenEmptyCell: Bool?
+
   /// A table's baseline, its first row's, down from the top of `borderBox`;
   /// nil for a box whose baselines are its lines'.
   var tableBaseline: Double?

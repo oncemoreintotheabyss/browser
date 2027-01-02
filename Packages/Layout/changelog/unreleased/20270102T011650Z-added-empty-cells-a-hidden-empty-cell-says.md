@@ -1,0 +1,1 @@
+- Added empty-cells: a hidden empty cell says so.

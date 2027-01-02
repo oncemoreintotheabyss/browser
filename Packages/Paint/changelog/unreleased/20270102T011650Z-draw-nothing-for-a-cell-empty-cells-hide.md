@@ -1,0 +1,1 @@
+- Draw nothing for a cell empty-cells: hide hides.

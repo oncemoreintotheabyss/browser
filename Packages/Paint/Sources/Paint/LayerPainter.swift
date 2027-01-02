@@ -236,7 +236,8 @@ struct LayerPainter {
   /// descendants of the element will be visible if they have
   /// 'visibility: visible'." `collapse` means the same outside tables.
   mutating func paintDecorations(of placed: PlacedBox) {
-    guard let node = placed.box.node, !isTrack(placed.box) else { return }
+    guard let node = placed.box.node, !isTrack(placed.box), placed.box.isHiddenEmptyCell != true
+    else { return }
     let style = styledTree.style(of: node)
     guard style.visibility == .visible else { return }
     let decorations = BoxDecorations(

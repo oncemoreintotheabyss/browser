@@ -32,7 +32,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values:
   `overflowAnchor` is an `OverflowAnchor`, `auto` or `none`; nothing anchors scrolling yet.
   `textSizeAdjust` is a `TextSizeAdjust`: `"auto"`, `"none"`, or `{ "percent": 150 }` in JSON; nothing inflates text yet.
   `textTransform` is a `TextTransform`: `"none"` or a list of its keywords in JSON; the tree's text is still the document's own, and Layout transforms it.
-  `borderCollapse`, `captionSide`, `emptyCells`, and `tableLayout` are keywords (`tableLayout` a `TableLayoutMode`), and `borderSpacing` a `BorderSpacing`, `[horizontal, vertical]` in pixels in JSON; Layout reads none of them yet.
+  `borderCollapse`, `captionSide`, `emptyCells`, and `tableLayout` are keywords (`tableLayout` a `TableLayoutMode`), and `borderSpacing` a `BorderSpacing`, `[horizontal, vertical]` in pixels in JSON.
   `mathDepth` is an integer, and `mathShift` and `mathStyle` are `MathShift` and `MathStyle`, each `normal` or `compact`; nothing lays out math yet.
   `scrollbarColor` is a `ScrollbarColor` (`"auto"` or `{ "thumb": …, "track": … }` in JSON, inherited) and `scrollbarWidth` a `ScrollbarWidth`; nothing draws scrollbars from them yet.
   `overscrollBehaviorX` and `overscrollBehaviorY` are `OverscrollBehavior`s and `overscrollContainerType` an `OverscrollContainerType`; nothing scrolls past an edge yet.

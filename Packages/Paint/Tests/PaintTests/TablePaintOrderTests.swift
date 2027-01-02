@@ -84,4 +84,25 @@ import Testing
       ]
     )
   }
+
+  /// `empty-cells: hide` (CSS Tables 3, section 5.2).
+  @Test func aHiddenEmptyCellShowsTheTable() {
+    var page = TestPage()
+    let table = page.element(
+      part(.box(outside: .block, inside: .table, isListItem: false), .white))
+    let row = page.element(part(.layoutInternal(.tableRow), green), in: table)
+    let cell = page.element(part(.layoutInternal(.tableCell), blue), in: row)
+    var hidden = block(cell, 0, 0, 40, 10)
+    hidden.isHiddenEmptyCell = true
+    let root = block(
+      page.root, 0, 0, 100, 20,
+      children: [
+        .box(
+          block(
+            table, 0, 0, 100, 20,
+            children: [.box(block(row, 5, 5, 90, 10, children: [.box(hidden)]))]))
+      ]
+    )
+    #expect(page.paint(root) == [whiteCanvas, fill(0, 0, 100, 20, .white)])
+  }
 }

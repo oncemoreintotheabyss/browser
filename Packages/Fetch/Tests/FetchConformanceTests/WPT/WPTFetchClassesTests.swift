@@ -222,6 +222,8 @@ struct WPTFetchClassesTests {
     "fetch/metadata/generated/element-script.sub.html",
     "fetch/metadata/generated/element-video.https.sub.html",
     "fetch/metadata/generated/element-video.sub.html",
+    "fetch/metadata/generated/form-submission.https.sub.html",
+    "fetch/metadata/generated/form-submission.sub.html",
     "fetch/metadata/generated/window-location.https.sub.html",
     "fetch/metadata/generated/window-location.sub.html",
     "fetch/metadata/preload.https.sub.html",

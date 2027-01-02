@@ -146,6 +146,7 @@ enum PropertyCopier {
     .scrollbarWidth: copier(\.scrollbarWidth),
     .tableLayout: copier(\.tableLayout),
     .textAlign: copier(\.textAlign),
+    .textAlignLast: copier(\.textAlignLast),
     .textIndent: copier(\.textIndent),
     .textJustify: copier(\.textJustify),
     .textOverflow: copier(\.textOverflow),

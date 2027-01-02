@@ -156,6 +156,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case tabSize = "tab-size"
   case tableLayout = "table-layout"
   case textAlign = "text-align"
+  case textAlignLast = "text-align-last"
   case textCombineUpright = "text-combine-upright"
   case textDecorationColor = "text-decoration-color"
   case textDecorationLine = "text-decoration-line"

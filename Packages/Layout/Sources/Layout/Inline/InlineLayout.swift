@@ -273,6 +273,7 @@ struct InlineLayout {
         content: content,
         measurer: measurer,
         container: container,
+        alignment: alignment(of: line),
         available: band.width,
         indent: indent,
         spaceJustification: justified?.added,
@@ -285,15 +286,20 @@ struct InlineLayout {
       )
     }
 
-    /// The line widened to fill the line box, under
-    /// `text-align: justify`: not the last line nor one before a forced break,
-    /// which `text-align-last: auto` leaves at the start.
+    /// `text-align`, or for the last line and one before a forced break
+    /// `text-align-last`.
+    private func alignment(of line: TextLine) -> TextAlign {
+      guard line.endsWithForcedBreak || line.range.upperBound >= content.length else {
+        return container.textAlign
+      }
+      return container.textAlignLast.resolved(textAlign: container.textAlign)
+    }
+
+    /// The line widened to fill the line box, when it is to be justified.
     private func justified(_ line: TextLine, state: LinesState)
       -> (line: TextLine, added: Double)?
     {
-      guard container.textAlign == .justify, !line.endsWithForcedBreak,
-        line.range.upperBound < content.length
-      else { return nil }
+      guard alignment(of: line) == .justify else { return nil }
       let justification = Justification(
         text: placement.leaves.text,
         textJustify: { content.textJustify(between: $0, and: $1, in: container) }

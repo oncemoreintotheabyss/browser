@@ -1,0 +1,139 @@
+{
+  "description": "text-align-last at 10 in a 64-wide viewport. First: a last line \"aa b\" justified, its space 34 wide. Second and third: \"aa bb\" justified over 64, and the last line \"cc\" centered at 22, then at the right at 44. Fourth: auto follows text-align: center. Fifth: one word under justify cannot be stretched, and stays at the start. Sixth: both the line before a forced break and the last one are at the end, at 24 and 44.",
+  "source": "own",
+  "viewport": {
+    "width": 64,
+    "height": 300
+  },
+  "tree": {
+    "root": {
+      "node": 0,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 1,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "start",
+            "text-align-last": "justify"
+          },
+          "children": [
+            {
+              "node": 2,
+              "text": "aa b"
+            }
+          ]
+        },
+        {
+          "node": 3,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "justify",
+            "text-align-last": "center"
+          },
+          "children": [
+            {
+              "node": 4,
+              "text": "aa bb cc"
+            }
+          ]
+        },
+        {
+          "node": 5,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "justify",
+            "text-align-last": "right"
+          },
+          "children": [
+            {
+              "node": 6,
+              "text": "aa bb cc"
+            }
+          ]
+        },
+        {
+          "node": 7,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "center",
+            "text-align-last": "auto"
+          },
+          "children": [
+            {
+              "node": 8,
+              "text": "aa bb cc"
+            }
+          ]
+        },
+        {
+          "node": 9,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "justify",
+            "text-align-last": "justify"
+          },
+          "children": [
+            {
+              "node": 10,
+              "text": "aaa"
+            }
+          ]
+        },
+        {
+          "node": 11,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "start",
+            "text-align-last": "end",
+            "white-space-collapse": "preserve-breaks"
+          },
+          "children": [
+            {
+              "node": 12,
+              "text": "aa b\ncc"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

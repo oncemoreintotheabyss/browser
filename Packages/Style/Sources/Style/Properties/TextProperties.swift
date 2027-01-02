@@ -48,6 +48,11 @@ enum TextProperties {
       &cursor, ValueGrammar.keywords(of: TextAlign.self).union(["match-parent"]))
   }
 
+  /// CSS Text 3, section 6.3: `auto | start | end | left | right | center |
+  /// justify | match-parent`. `match-parent` is resolved when computed.
+  static let textAlignLast = PropertyDefinition.keyword(
+    .textAlignLast, ValueGrammar.keywords(of: TextAlignLast.self).union(["match-parent"]))
+
   /// `text-transform`: `none`, `math-auto`, or a case, `full-width`, and
   /// `full-size-kana` in any order (CSS Text 4, section 2.1).
   static let textTransform = PropertyDefinition.longhand(.textTransform) { cursor in

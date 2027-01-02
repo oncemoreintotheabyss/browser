@@ -18,6 +18,7 @@ struct TextGroup: Hashable, Sendable {
   var scrollbarColor = ScrollbarColor.auto
   var tabSize = TabSize.number(8)
   var textAlign = TextAlign.start
+  var textAlignLast = TextAlignLast.auto
   var textCombineUpright = TextCombineUpright.none
   var textIndent = TextIndent.zero
   var textJustify = TextJustify.auto
@@ -56,6 +57,7 @@ struct TextGroup: Hashable, Sendable {
     scrollbarColor = try container.value(of: .scrollbarColor, default: scrollbarColor)
     tabSize = try container.value(of: .tabSize, default: tabSize)
     textAlign = try container.value(of: .textAlign, default: textAlign)
+    textAlignLast = try container.value(of: .textAlignLast, default: textAlignLast)
     textCombineUpright = try container.value(
       of: .textCombineUpright, default: textCombineUpright)
     textIndent = try container.value(of: .textIndent, default: textIndent)
@@ -103,6 +105,7 @@ struct TextGroup: Hashable, Sendable {
     try container.encode(scrollbarColor, as: .scrollbarColor, unless: initial.scrollbarColor)
     try container.encode(tabSize, as: .tabSize, unless: initial.tabSize)
     try container.encode(textAlign, as: .textAlign, unless: initial.textAlign)
+    try container.encode(textAlignLast, as: .textAlignLast, unless: initial.textAlignLast)
     try container.encode(
       textCombineUpright, as: .textCombineUpright, unless: initial.textCombineUpright)
     try container.encode(textIndent, as: .textIndent, unless: initial.textIndent)
@@ -244,6 +247,12 @@ extension ComputedStyle {
   public var textAlign: TextAlign {
     get { text.value.textAlign }
     set { text.value.textAlign = newValue }
+  }
+
+  /// `text-align-last`. Initial value: `auto`.
+  public var textAlignLast: TextAlignLast {
+    get { text.value.textAlignLast }
+    set { text.value.textAlignLast = newValue }
   }
 
   /// `text-combine-upright`. Initial value: `none`. Nothing lays out

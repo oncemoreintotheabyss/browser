@@ -202,6 +202,7 @@ enum PropertyRegistry {
     "tab-size": TextProperties.tabSize,
     "table-layout": TableProperties.tableLayout,
     "text-align": TextProperties.textAlign,
+    "text-align-last": TextProperties.textAlignLast,
     "text-combine-upright": TextCombineUprightProperty.definition,
     "text-decoration": TextDecorationProperties.textDecoration,
     "text-decoration-color": TextDecorationProperties.textDecorationColor,

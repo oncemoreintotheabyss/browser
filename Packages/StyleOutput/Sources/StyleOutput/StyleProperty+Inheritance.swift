@@ -41,6 +41,7 @@ extension StyleProperty {
       .scrollbarColor,
       .tabSize,
       .textAlign,
+      .textAlignLast,
       .textCombineUpright,
       .textIndent,
       .textJustify,

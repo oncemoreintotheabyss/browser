@@ -1,0 +1,8 @@
+[
+  {
+    "id": "Property text-align-last value 'match-parent'",
+    "upstreamExpects": "The computed value is match-parent",
+    "correct": "The computed value is the parent's, auto here, with start and end resolved against the parent's direction",
+    "evidence": "CSS Text 3, 6.3: \"Computed value: keyword as specified, except for match-parent which computes as defined above\", and 6.1 defines it: \"This value behaves the same as inherit (computes to its parent's computed value) except that an inherited value of start or end is interpreted against the parent's direction value\". The system's WebKit on macOS 27.3 computes auto for this page's markup."
+  }
+]

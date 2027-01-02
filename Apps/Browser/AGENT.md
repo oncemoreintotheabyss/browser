@@ -16,6 +16,7 @@ This is the only place that imports an engine package (`WebKitEngine`) next to `
   Add a file to the folder and it is in the target; do not edit `project.pbxproj` to add files.
 - `script/build`: builds the macOS app into `DerivedData/` (ignored by git).
 - `script/run`: builds, then launches the macOS app.
+- Both take `--release` for an optimized build, which is the one to judge speed with; without it they build Debug.
 
 The project depends on `../../Packages/BrowserUI`, `../../Packages/WebKitEngine`, `../../Packages/SwiftEngine`, `../../Packages/BrowserData`, `../../Packages/Cookies`, `../../Packages/WebSecurity`, `../../Packages/Fetch`, `../../Packages/HTTPCache`, and `../../Packages/ProxyCredentials` as local packages.
 

@@ -1,11 +1,25 @@
 #!/bin/sh
 # Build the macOS app into Apps/Browser/DerivedData.
+#
+#   script/build              the Debug app: quick to rebuild, not optimized
+#   script/build --release    the Release app: optimized, for judging speed
 set -e
 cd "$(dirname "$0")/.."
+
+configuration=Debug
+if [ "$1" = "--release" ]; then
+  configuration=Release
+  shift
+fi
+if [ "$#" -gt 0 ]; then
+  echo "usage: script/build [--release]" >&2
+  exit 64
+fi
 
 xcodebuild \
   -project Browser.xcodeproj \
   -scheme Browser \
+  -configuration "$configuration" \
   -destination 'platform=macOS' \
   -derivedDataPath DerivedData \
   -quiet \

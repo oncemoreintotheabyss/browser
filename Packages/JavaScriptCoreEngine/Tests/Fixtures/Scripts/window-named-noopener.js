@@ -1,0 +1,10 @@
+const link = document.createElement("a");
+link.href = "next.html";
+link.target = "apart";
+link.rel = "noopener";
+document.body.append(link);
+link.click();
+link.click();
+link.rel = "";
+link.click();
+link.click();

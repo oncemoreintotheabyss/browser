@@ -50,8 +50,8 @@ Exposed, all `Sendable`:
 
 For pages, the `PageFetching` library, for whoever connects a script engine to a page:
 
-- `PageFetcher`: `init(fetcher:client:translation:retriesBody:runTask:)`, a page's requests over a `Fetcher` as `ScriptEngineInterface`'s `ResourceFetching`, from the page's `RequestClient` or the frame's document that made each.
-  `runTask` runs each answer as one of the page's tasks; `translation` (`PageURLTranslation`) and `retriesBody` are for a page whose server is not where its URLs say, as a test page's is.
+- `PageFetcher`: `init(fetcher:client:retriesBody:runTask:)`, a page's requests over a `Fetcher` as `ScriptEngineInterface`'s `ResourceFetching`, from the page's `RequestClient` or the frame's document that made each.
+  `runTask` runs each answer as one of the page's tasks; `retriesBody` is for a page whose server stalls under load, as a test page's does.
   `cancelAll()` ends the fetches of a page that is closed: none is answered, and their connections close.
 - `PageHeaderRules`: Fetch's header rules as `ScriptEngineInterface`'s `FetchHeaderRules`, for a page's `Headers`, `Request`, `Response`, and `fetch()` (#1969).
 - `PageWebSockets`: `init(fetcher:client:)`, a document's `WebSocket` connections as `ScriptEngineInterface`'s `WebSocketConnecting`, each with its policy violations reported through its `WebSocket`.
@@ -60,7 +60,7 @@ For pages, the `PageFetching` library, for whoever connects a script engine to a
 Test support, the `WPTPageFetching` library, for other packages' test targets only (#1929):
 
 - `WPTServer`: the run's wptserve as `script/wpt-server` describes it (`current`, `isAvailable`, `browserHost`, `alternateHosts`, `ports`), `url(_:subdomain:host:path:)`, and `network(wptFolder:)`, a `NetworkFrameworkHTTP` that reaches it by its host names and trusts the certificate authority in the caller's `Suites/wpt`.
-- `WPTPageFetcher`: `init(pageURL:server:wptFolder:javaScriptSyntax:)`, the `ResourceFetching` a `WPTTestharness` page sends its fetches through: a `PageFetcher` whose `Fetcher` reaches wptserve, and the move of each URL's port (see Conformance).
+- `WPTPageFetcher`: `init(pageURL:server:wptFolder:javaScriptSyntax:)`, the `ResourceFetching` a `WPTTestharness` page sends its fetches through: a `PageFetcher` whose `Fetcher` reaches wptserve over `UsualPortsNetwork`, which moves each request to the run's port.
   Its `headerReferrerPolicy` is the policy the page's `.headers` file gives it, for `TestharnessPage.run(referrerPolicy:)`.
   Each request goes out from the origin its `ResourceRequest` carries, an iframe's document's own (#2283), or the page's when it carries none; the client stays the page's.
 - `WPTServerError`, what they throw.
@@ -230,7 +230,7 @@ Tests that need it use `.enabled(if: WPTServer.isAvailable)`: skipped under a pl
   Digest (RFC 7616) answers `qop=auth` or no `qop`; rejected for now: `auth-int` (it hashes the body, which streams), the `-sess` algorithms, `userhash`, and `username*` for non-ASCII user names.
   Not done: CONNECT and SOCKS credentials, and Negotiate and NTLM.
 - **`blob:` URLs** are fetched from the request's `blobURLEntry`, which whoever parsed the URL resolves against its blob URL store and sets (`WebURL` cannot carry the entry): a `GET` reads the whole blob, or the one range a `Range` header asks for (206); no entry, another method, or a range it cannot satisfy is a network error.
-  A page's `ResourceRequest` carries the entry its realm's store resolved (#2076), which `WPTPageFetcher` hands over, moving the port of the URL a blob URL holds as it moves every other URL's.
+  A page's `ResourceRequest` carries the entry its realm's store resolved (#2076), which `PageFetcher` hands over.
 
 ## Decisions
 

@@ -12,13 +12,12 @@ import WebURL
   private let network = FixtureNetwork()
 
   private func fetcher(
-    pageURL: String = "http://page.test/index.html", translation: PageURLTranslation = .none,
+    pageURL: String = "http://page.test/index.html",
     runTask: @escaping PageFetcher.TaskRunner = { $0() }
   ) -> PageFetcher {
     PageFetcher(
       fetcher: Fetcher(network: network),
-      client: RequestClient(creationURL: WebURL(pageURL)!), translation: translation,
-      runTask: runTask)
+      client: RequestClient(creationURL: WebURL(pageURL)!), runTask: runTask)
   }
 
   private func response(
@@ -128,20 +127,6 @@ import WebURL
       }
     }
     #expect(tasks == 2)
-  }
-
-  @Test func urlsAreTranslatedOnTheWayOutAndBack() async {
-    // The client is where the page really is, as its own URL is translated too.
-    let fetcher = fetcher(
-      pageURL: "http://server.test/index.html",
-      translation: PageURLTranslation(
-        outgoing: { WebURL("http://server.test\($0.path.serialized)") ?? $0 },
-        incoming: { WebURL("http://page.test\($0.path.serialized)") ?? $0 }))
-    let response = await response(
-      ResourceRequest(url: "http://page.test/top.txt"), from: fetcher)
-
-    #expect(network.requests.first?.currentURL.serialized == "http://server.test/top.txt")
-    #expect(response?.url == "http://page.test/top.txt")
   }
 
   @Test func aClosedPagesFetchesAreNotAnswered() async throws {

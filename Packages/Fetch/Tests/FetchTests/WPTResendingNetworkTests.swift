@@ -24,6 +24,10 @@ import WebURL
       }
       return Response(status: 200)
     }
+
+    func openWebSocket(_ request: Request) async throws -> Response {
+      Response(status: 101)
+    }
   }
 
   static let request = Request(url: WebURL("http://web-platform.test:8000/")!)
@@ -69,6 +73,12 @@ import WebURL
       try await WPTResendingNetwork(network: network).send(request)
     }
     #expect(network.sends.load(ordering: .relaxed) == 1)
+  }
+
+  @Test func aWebSocketConnectionIsTheNetworksBelow() async throws {
+    let network = WPTResendingNetwork(network: FailingNetwork([]))
+    let response = try await network.openWebSocket(Self.request)
+    #expect(response.status == 101)
   }
 
   @Test func aResponseThatNeverCameIsNotSentAgain() async throws {

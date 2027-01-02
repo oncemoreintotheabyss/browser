@@ -1,1 +1,0 @@
-Link is responding with HTTP headers

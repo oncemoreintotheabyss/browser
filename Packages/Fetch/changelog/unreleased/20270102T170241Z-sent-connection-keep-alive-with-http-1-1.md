@@ -1,0 +1,1 @@
+- Sent Connection: keep-alive with HTTP/1.1 requests, as browsers do.

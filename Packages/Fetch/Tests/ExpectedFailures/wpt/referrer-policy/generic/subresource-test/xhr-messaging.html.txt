@@ -1,1 +1,0 @@
-XHR is responding with HTTP headers

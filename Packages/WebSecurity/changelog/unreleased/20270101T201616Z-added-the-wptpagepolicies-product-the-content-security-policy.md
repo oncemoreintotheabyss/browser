@@ -1,0 +1,1 @@
+- Added the WPTPagePolicies product: the Content Security Policy checks of a page run through WPTTestharness, for other packages' tests.

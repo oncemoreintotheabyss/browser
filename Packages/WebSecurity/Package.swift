@@ -12,7 +12,13 @@ let package = Package(
     .library(
       name: "WebSecurity",
       targets: ["WebSecurity"]
-    )
+    ),
+    // Test support for other packages: the Content Security Policy checks of a page run
+    // through WPTTestharness.
+    .library(
+      name: "WPTPagePolicies",
+      targets: ["WPTPagePolicies"]
+    ),
   ],
   dependencies: [
     .package(path: "../Infra"),
@@ -28,8 +34,8 @@ let package = Package(
     .package(path: "../MIMESniffing"),
     // Tests only: counts the subtests of the files not run yet.
     .package(path: "../WPTSubtests"),
-    // Tests only: runs the trusted-types pages whole, in JavaScriptCore, judged by upstream's
-    // testharness.js.
+    // WPTPagePolicies and the tests: runs the trusted-types pages whole, in JavaScriptCore,
+    // judged by upstream's testharness.js.
     .package(path: "../DocumentParser"),
     .package(path: "../DOM"),
     .package(path: "../FormEncoding"),
@@ -37,8 +43,9 @@ let package = Package(
     .package(path: "../JavaScriptCoreEngine"),
     .package(path: "../ScriptEngineInterface"),
     .package(path: "../WPTTestharness"),
-    // Tests only: the selectors the sanitizer-api pages query their documents with, and
-    // the style the content-security-policy pages' scripts read, from Style's PageStyle.
+    // WPTPagePolicies and the tests: the selectors the sanitizer-api pages query their
+    // documents with, and the style the content-security-policy pages' scripts read, from
+    // Style's PageStyle.
     .package(path: "../Style"),
     // Tests only: decodes the .sub.dat files the sanitizer-api pages fetch.
     .package(path: "../TextEncoding"),
@@ -47,6 +54,17 @@ let package = Package(
     .target(
       name: "WebSecurity",
       dependencies: ["Infra", "JSNumerics", "WebURL"],
+      swiftSettings: [
+        .enableUpcomingFeature("ApproachableConcurrency")
+      ]
+    ),
+    .target(
+      name: "WPTPagePolicies",
+      dependencies: [
+        "DOM", "HTMLElements", "ScriptEngineInterface", "Style", "WebSecurity", "WebURL",
+        "WPTTestharness",
+        .product(name: "PageStyle", package: "Style"),
+      ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")
       ]
@@ -63,9 +81,10 @@ let package = Package(
     .testTarget(
       name: "WebSecurityConformanceTests",
       dependencies: [
-        "ConformanceRunner", "DocumentParser", "DOM", "FormEncoding", "HTMLElements", "HTMLParser",
-        "Infra", "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface",
-        "Style", "TextEncoding", "WebSecurity", "WebURL", "WPTSubtests", "WPTTestharness",
+        "ConformanceRunner", "DocumentParser", "DOM", "FormEncoding", "HTMLParser", "Infra",
+        "JavaScriptCoreEngine", "JSParser", "MIMESniffing", "ScriptEngineInterface",
+        "TextEncoding", "WebSecurity", "WebURL", "WPTPagePolicies", "WPTSubtests",
+        "WPTTestharness",
         .product(name: "PageStyle", package: "Style"),
       ],
       swiftSettings: [

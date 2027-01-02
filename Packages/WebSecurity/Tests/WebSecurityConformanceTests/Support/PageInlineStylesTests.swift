@@ -3,6 +3,8 @@ import DocumentParser
 import Foundation
 import Testing
 
+@testable import WPTPagePolicies
+
 /// The fixture page's paragraph, and its computed style once its inline styles are checked as
 /// an engine checks them.
 @MainActor

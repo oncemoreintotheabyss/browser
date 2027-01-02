@@ -140,6 +140,7 @@ The document owns its `CSPList` (the policy container's), adds `<meta>` policies
 Run `script/bootstrap` once, then `script/test`.
 The tests are two targets: `WebSecurityTests` holds the unit tests, and `WebSecurityConformanceTests` the ratchets (the generated and ported web-platform-tests files and the structured-field tests), with everything only they need (ConformanceRunner, HTMLParser, JSParser, MIMESniffing, WPTSubtests) and the tests of their own support.
 `swift test --filter WebSecurityTests` is the fast loop; `script/test` runs both.
+The Content Security Policy checks of a page run through WPTTestharness are a product of their own, `WPTPagePolicies` (#4151), so that a package with what this one cannot have, such as Fetch and its wptserve, runs pages with the same checks: give `PageDocumentPolicies(page:)` to the run as its `policies`, and its `computedStyle` as the page's style.
 How many pass is on [the conformance site's networking page](https://oncemoreintotheabyss.github.io/browser/spec/networking/), one row per suite below.
 
 - [httpwg/structured-field-tests](https://github.com/httpwg/structured-field-tests) at `d2631437ac370a3a231be9f1d71aa8bfbf91a007` (BSD 3-clause, IETF Trust), read as data.

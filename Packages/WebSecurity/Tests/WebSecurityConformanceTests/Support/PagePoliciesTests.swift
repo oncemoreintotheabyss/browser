@@ -7,6 +7,8 @@ import WPTTestharness
 import WebSecurity
 import WebURL
 
+@testable import WPTPagePolicies
+
 @MainActor
 @Suite struct PagePoliciesTests {
   private func policies(_ path: String) -> PagePolicies {

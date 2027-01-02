@@ -5,6 +5,8 @@ import ScriptEngineInterface
 import Testing
 import WPTTestharness
 
+@testable import WPTPagePolicies
+
 @MainActor
 @Suite struct PageScriptChecksTests {
   private let checks = PageScriptChecks(policies: PagePolicies(servedHeaders: []))

@@ -4,6 +4,8 @@ import Foundation
 import ScriptEngineInterface
 import Testing
 
+@testable import WPTPagePolicies
+
 @MainActor
 @Suite struct PageHandlerChecksTests {
   private let checks = PageHandlerChecks(policies: PagePolicies(servedHeaders: []))

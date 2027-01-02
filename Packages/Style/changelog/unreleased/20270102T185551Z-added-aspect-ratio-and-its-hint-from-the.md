@@ -1,0 +1,1 @@
+- Added `aspect-ratio`, and its hint from the `width` and `height` of images, videos, and canvases.

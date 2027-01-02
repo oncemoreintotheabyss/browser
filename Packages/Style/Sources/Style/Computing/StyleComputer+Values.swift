@@ -64,6 +64,8 @@ extension StyleComputer {
     switch property {
     case .alignContent, .alignItems, .alignSelf, .justifyContent, .justifyItems, .justifySelf:
       computeAlignment(value, for: property, in: &style)
+    case .aspectRatio:
+      if case .aspectRatio(let ratio) = value { style.update(\.aspectRatio, to: ratio) }
     case .borderCollapse, .borderSpacing, .captionSide, .emptyCells, .tableLayout:
       computeTable(value, for: property, in: &style)
     case .columnGap, .flexBasis, .flexDirection, .flexGrow, .flexShrink, .flexWrap, .order,

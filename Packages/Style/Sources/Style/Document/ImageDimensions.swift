@@ -15,8 +15,9 @@ import StyleOutput
 /// the same name as the attribute, with a value of a CSS length or a
 /// percentage".
 ///
-/// Not yet: the `aspect-ratio` hint the same section asks for, since the
-/// computed style has no `aspect-ratio`.
+/// On the elements whose attributes also "map to the aspect-ratio property
+/// (using dimension rules)", both together are a hint of `auto w / h`, which
+/// keeps an image's place until it has loaded.
 enum ImageDimensions {
   static func declarations(of element: NodeID, in dom: DOMTree) -> [CascadeDeclaration] {
     var declarations: [CascadeDeclaration] = []
@@ -30,6 +31,30 @@ enum ImageDimensions {
           isImportant: false))
     }
     return declarations
+  }
+
+  /// `aspect-ratio: auto w / h` from two attributes that are both numbers.
+  static func aspectRatio(of element: NodeID, in dom: DOMTree) -> [CascadeDeclaration] {
+    guard let width = pixels("width", of: element, in: dom),
+      let height = pixels("height", of: element, in: dom)
+    else { return [] }
+    return [aspectRatio(width: width, height: height)]
+  }
+
+  static func aspectRatio(width: Double, height: Double) -> CascadeDeclaration {
+    CascadeDeclaration(
+      PropertyDeclaration(
+        property: .physical(.aspectRatio),
+        value: .specified(.aspectRatio(.autoOr(width: width, height: height)))),
+      isImportant: false)
+  }
+
+  /// A dimension attribute's value, or nil for a percentage or an error.
+  private static func pixels(_ name: String, of element: NodeID, in dom: DOMTree) -> Double? {
+    guard let text = dom.attribute(localName: name, namespace: nil, of: element),
+      let length = dimension(text), length.percentage == nil
+    else { return nil }
+    return length.terms.first?.value
   }
 
   /// [The rules for parsing dimension values](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#rules-for-parsing-dimension-values):

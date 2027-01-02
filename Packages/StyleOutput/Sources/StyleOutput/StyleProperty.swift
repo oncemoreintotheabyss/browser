@@ -12,6 +12,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case animationDelay = "animation-delay"
   case animationDuration = "animation-duration"
   case animationTimingFunction = "animation-timing-function"
+  case aspectRatio = "aspect-ratio"
   case backgroundAttachment = "background-attachment"
   case backgroundClip = "background-clip"
   case backgroundColor = "background-color"

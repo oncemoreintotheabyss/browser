@@ -42,6 +42,7 @@ enum ValueDescription {
     case .initialLetter(.normal): "normal"
     case .initialLetter(.letter(let size, let sink)): "letter \(number(size)) sink \(sink)"
     case .integer(let integer): "integer \(integer)"
+    case .aspectRatio(let ratio): "\(ratio)"
     case .keyword(let keyword): keyword
     case .keywords(let keywords): "keywords " + keywords.joined(separator: " ")
     case .length(let length): self.length(length)

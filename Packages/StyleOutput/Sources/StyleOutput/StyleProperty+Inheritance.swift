@@ -71,7 +71,7 @@ extension StyleProperty {
       .borderTopLeftRadius, .borderTopRightRadius,
       .bottom,
       .boxShadow,
-      .boxSizing,
+      .aspectRatio, .boxSizing,
       .clear,
       .columnGap,
       .columnSpan,

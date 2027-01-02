@@ -1,0 +1,1 @@
+- Images and other replaced boxes are sized by `aspect-ratio`, so one still loading keeps its place.

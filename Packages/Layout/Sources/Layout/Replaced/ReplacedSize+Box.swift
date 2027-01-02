@@ -12,6 +12,10 @@ extension ReplacedSize {
   /// (`definiteHeight`, a stretched flex item's): they resolve against it.
   /// A width of `stretch` fills the containing block, and without one
   /// behaves as `auto` too.
+  ///
+  /// A ratio given by `aspect-ratio` without `auto` is that of the box
+  /// `box-sizing` names, so under `border-box` the sizes worked with include
+  /// padding and border, which are taken off at the end.
   init(
     of box: Box,
     content: ReplacedContent,
@@ -32,22 +36,45 @@ extension ReplacedSize {
       }
       return widths.contentWidth(value)
     }
-    let limits = Limits(
-      minimumWidth: contentWidth(style.minWidth) ?? 0,
-      maximumWidth: contentWidth(PreferredSize(style.maxWidth)) ?? .infinity,
-      minimumHeight: heights.minimum,
-      maximumHeight: heights.maximum ?? .infinity
-    )
+    var natural = Natural(content, containedBy: style)
+    let sizesBorderBox = natural.prefer(style.aspectRatio) && style.boxSizing == .borderBox
+    let across = sizesBorderBox ? edges.horizontal : 0
+    let down = sizesBorderBox ? edges.vertical : 0
+    natural.width = natural.width.map { $0 + across }
+    natural.height = natural.height.map { $0 + down }
     self.init(
-      width: contentWidth(style.width),
-      height: heights.specified,
-      natural: Natural(content, containedBy: style),
-      limits: limits
+      width: contentWidth(style.width).map { $0 + across },
+      height: heights.specified.map { $0 + down },
+      natural: natural,
+      limits: Limits(
+        minimumWidth: (contentWidth(style.minWidth) ?? 0) + across,
+        maximumWidth: (contentWidth(PreferredSize(style.maxWidth)) ?? .infinity) + across,
+        minimumHeight: heights.minimum + down,
+        maximumHeight: (heights.maximum ?? .infinity) + down)
     )
+    width = max(0, width - across)
+    height = max(0, height - down)
   }
 }
 
 extension ReplacedSize.Natural {
+  /// Takes the ratio `aspect-ratio` prefers, and answers whether it took the place of the
+  /// content's own, or of having none to go by.
+  ///
+  /// [CSS Sizing 4, section 4.2](https://drafts.csswg.org/css-sizing-4/#aspect-ratio-automatic):
+  /// "its automatic sizes are calculated the same as for a replaced element with a natural
+  /// aspect ratio and no natural size in that axis", so the natural height gives way to the
+  /// width and the ratio.
+  mutating func prefer(_ aspectRatio: AspectRatio) -> Bool {
+    guard case .ratio = aspectRatio, let given = aspectRatio.specifiedRatio else {
+      ratio = aspectRatio.preferredRatio(natural: ratio)
+      return false
+    }
+    ratio = given
+    if width != nil { height = nil }
+    return true
+  }
+
   /// The natural size, less what size containment hides.
   ///
   /// [CSS Containment 2, section 3.2](https://drafts.csswg.org/css-contain-2/#containment-size):

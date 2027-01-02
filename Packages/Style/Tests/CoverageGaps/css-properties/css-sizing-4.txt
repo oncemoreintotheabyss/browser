@@ -1,4 +1,3 @@
-aspect-ratio #472
 contain-intrinsic-block-size #3582
 contain-intrinsic-height #3582
 contain-intrinsic-inline-size #3582

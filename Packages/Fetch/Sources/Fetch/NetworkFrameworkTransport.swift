@@ -46,11 +46,7 @@ final class NetworkFrameworkTransport: HTTP1Transport {
     }
     let parameters =
       endpoint.isSecure ? tlsParameters(tls, applicationProtocols) : NWParameters.tcp
-    if let proxy = proxyConfiguration(route) {
-      let context = NWParameters.PrivacyContext(description: "Fetch proxy")
-      context.proxyConfigurations = [proxy]
-      parameters.setPrivacyContext(context)
-    }
+    route.configure(parameters)
     let connection = NWConnection(host: NWEndpoint.Host(host), port: port, using: parameters)
     let transport = NetworkFrameworkTransport(
       connection: connection, timeout: timeout, forwardProxy: nil)
@@ -73,21 +69,6 @@ final class NetworkFrameworkTransport: HTTP1Transport {
       connection: connection, timeout: timeout, forwardProxy: proxy)
     try await transport.start()
     return transport
-  }
-
-  /// Network.framework's proxy for a CONNECT tunnel or SOCKS; nil for a direct connection.
-  private static func proxyConfiguration(_ route: ProxyRoute) -> ProxyConfiguration? {
-    switch route {
-    case .direct, .forward: return nil
-    case .tunnel(let proxy):
-      return ProxyConfiguration(
-        httpCONNECTProxy: .hostPort(
-          host: NWEndpoint.Host(proxy.host), port: NWEndpoint.Port(rawValue: proxy.port) ?? 80))
-    case .socks(let proxy):
-      return ProxyConfiguration(
-        socksv5Proxy: .hostPort(
-          host: NWEndpoint.Host(proxy.host), port: NWEndpoint.Port(rawValue: proxy.port) ?? 1080))
-    }
   }
 
   /// Where `TestServerAccess` checks wptserve's certificates.

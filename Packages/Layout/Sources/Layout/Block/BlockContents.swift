@@ -33,4 +33,7 @@ struct BlockContents: Sendable {
   /// A table's baseline, its first row's, down from the top of its border
   /// box; nil for everything else.
   var tableBaseline: Double?
+
+  /// A table's collapsed borders, as `BoxFragment.collapsedBorders` has them.
+  var collapsedBorders: [CollapsedBorderPiece]?
 }

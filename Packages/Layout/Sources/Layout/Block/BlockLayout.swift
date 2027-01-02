@@ -210,6 +210,7 @@ struct BlockLayout {
     }
     block.contentHeight = contentHeight
     block.fragment.tableBaseline = contents.tableBaseline
+    block.fragment.collapsedBorders = contents.collapsedBorders
     return adjacency.height.used(contentHeight: contentHeight)
   }
 }

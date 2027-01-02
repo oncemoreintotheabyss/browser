@@ -54,7 +54,10 @@ struct BoxDecorations {
     }
     let paddingBox = snapping.snap(placed.paddingBox)
     commands += shadows.filter(\.isInset).map { boxShadow($0, box: paddingBox) }
-    if let border = border(outside: borderBox, radii: radii) {
+    // A table whose borders collapse paints them for its cells and itself.
+    if placed.box.collapsedBorders == nil,
+      let border = border(outside: borderBox, radii: radii)
+    {
       commands.append(.drawBorder(border: border))
     }
     return commands

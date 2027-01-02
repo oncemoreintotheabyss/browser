@@ -27,6 +27,7 @@ struct TableLayout {
       : TableColumns(table: table, measurer: blockLayout.measurer).tracks(in: inside.width)
     var contents = BlockContents()
     var top = 0.0
+    var rowEdges = [contentOrigin.y]
     let spacing = table.cellSpacing
     if grid.groups.contains(where: { !$0.rows.isEmpty }) { top += spacing.vertical }
     for group in grid.groups {
@@ -35,6 +36,7 @@ struct TableLayout {
       if contents.tableBaseline == nil {
         contents.tableBaseline = rows.baseline.map { origin.y + $0 }
       }
+      for height in rows.rowHeights { rowEdges.append((rowEdges.last ?? 0) + height) }
       if !group.rows.isEmpty { top += rows.height + spacing.vertical }
       guard let groupBox = group.box else {
         contents.fragments += rows.fragments.map {
@@ -49,10 +51,19 @@ struct TableLayout {
         children: rows.fragments)
       contents.fragments.append(.box(fragment))
     }
+    contents.collapsedBorders = table.collapsedBorders?.pieces(
+      columnEdges: columnEdges(columns).map { $0 + contentOrigin.x }, rowEdges: rowEdges)
     contents.height = top
     contents.hasInFlowChildren = !contents.fragments.isEmpty
     contents.hasOnlyCollapsedThroughChildren = contents.fragments.isEmpty
     return contents
+  }
+
+  /// The lines before each column and after the last, from the left of the
+  /// first slot, in a table with no spacing between them.
+  private func columnEdges(_ columns: TableTracks) -> [Double] {
+    let edges = (0...columns.sizes.count).map { columns.start(of: $0) }
+    return table.style.direction == .rightToLeft ? edges.map { columns.extent - $0 } : edges
   }
 
   private func moved(_ fragment: Fragment, by offset: Point) -> Fragment {

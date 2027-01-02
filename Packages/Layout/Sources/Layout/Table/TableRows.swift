@@ -61,13 +61,15 @@ struct TableRows {
       $0.borderBox.size.height - $0.border.bottom - $0.padding.bottom
     }
     let baseline = baselines.first.map { $0 ?? contentBottoms.max() ?? 0 }
-    return LaidOutRows(fragments: fragments, height: heights.extent, baseline: baseline)
+    return LaidOutRows(
+      fragments: fragments, height: heights.extent, rowHeights: heights.sizes, baseline: baseline)
   }
 
   struct LaidOutRows {
     var fragments: [Fragment]
     /// From the top of the first row to the end of the last.
     var height: Double
+    var rowHeights: [Double]
     /// The first row's, or nil without rows.
     var baseline: Double?
   }
@@ -133,6 +135,7 @@ struct TableRows {
     )
     var fragment = block.fragment
     fragment.borderBox.origin = .zero
+    if layout.table.collapsedBorders != nil { fragment.collapsedBorders = [] }
     let contentsBottom = edges.border.top + edges.padding.top + block.contentHeight
     return LaidOutCell(
       cell: cell, fragment: fragment, neededHeight: block.contentHeight + edges.vertical,

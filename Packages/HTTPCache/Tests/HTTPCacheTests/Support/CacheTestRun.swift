@@ -22,7 +22,7 @@ struct CacheTestFailure: Error, CustomStringConvertible {
 
 /// One run of a cache test, a port of `test-engine/client/test.mjs` as a browser runs it
 /// (`useBrowserCache`): the requests go through Fetch with a `PrivateCache` in its default
-/// cache mode, to `CacheTestServer`, a pause being three seconds on the test clock.
+/// cache mode, to upstream's own server in `CacheTestServer`, a pause being three seconds on the test clock.
 struct CacheTestRun {
   /// One response as the client got it.
   struct Received {
@@ -39,16 +39,16 @@ struct CacheTestRun {
   let server: CacheTestServer
   let fetcher: Fetcher
 
-  init(_ test: CacheTest) {
+  init(_ test: CacheTest) throws {
     self.test = test
-    server = CacheTestServer(uuid: test.id, requests: test.requests, clock: clock)
+    server = try CacheTestServer(uuid: test.id, requests: test.requests, clock: clock)
     fetcher = Fetcher(network: server, httpCache: PrivateCache(clock: clock))
   }
 
   var uuid: String { test.id }
 
   /// Runs every request and the checks; throws the first failure.
-  func run() async throws(CacheTestFailure) {
+  func run() async throws {
     var responses: [Received] = []
     for (index, config) in test.requests.enumerated() {
       let request = makeRequest(index: index, config: config, previous: responses.last)
@@ -67,7 +67,7 @@ struct CacheTestRun {
       for _ in 0..<1_000 { await Task.yield() }
       if config.flag("pause_after") { clock.advance(seconds: Self.pauseSeconds) }
     }
-    try checkServerRequests(responses)
+    try checkServerRequests(responses, seen: await server.seen())
   }
 
   /// `fetching.mjs`'s `init` and `makeTestUrl`.

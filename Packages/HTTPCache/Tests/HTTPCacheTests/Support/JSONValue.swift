@@ -1,6 +1,6 @@
 /// A JSON value as the cache tests' data has them: header values are strings or numbers
 /// (a number is a date that many seconds from the server's clock), and lists mix both.
-enum JSONValue: Decodable, Sendable, Equatable {
+enum JSONValue: Codable, Sendable, Equatable {
   case bool(Bool)
   case number(Double)
   case string(String)
@@ -22,6 +22,18 @@ enum JSONValue: Decodable, Sendable, Equatable {
       self = .array(array)
     } else {
       self = .object(try container.decode([String: JSONValue].self))
+    }
+  }
+
+  func encode(to encoder: any Encoder) throws {
+    var container = encoder.singleValueContainer()
+    switch self {
+    case .array(let value): try container.encode(value)
+    case .bool(let value): try container.encode(value)
+    case .null: try container.encodeNil()
+    case .number(let value): try container.encode(value)
+    case .object(let value): try container.encode(value)
+    case .string(let value): try container.encode(value)
     }
   }
 

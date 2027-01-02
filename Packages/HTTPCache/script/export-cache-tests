@@ -3,9 +3,10 @@
 
 # Regenerate Tests/Fixtures/cache-tests/ from http-tests/cache-tests at the
 # pinned commit: the suite's tests as JSON, which is what its own
-# test-engine/export.mjs prints, and its license. Run it by hand after changing
-# COMMIT; it evaluates the suite's modules with the jsc shell that ships with
-# macOS, which the tests and CI do not need.
+# test-engine/export.mjs prints; its server as one plain script, which the tests
+# run in JavaScriptCore; and its license. Run it by hand after changing COMMIT;
+# it evaluates the suite's modules with the jsc shell that ships with macOS,
+# which the tests and CI do not need.
 #
 #   script/export-cache-tests
 
@@ -13,6 +14,7 @@ require 'English'
 require 'fileutils'
 require 'json'
 require 'tmpdir'
+require_relative 'lib/plain_script'
 
 COMMIT = '3942fbfe1f6d23406e55b4120cde61da98080539'
 URL = 'https://github.com/http-tests/cache-tests'
@@ -43,4 +45,15 @@ license = File.read(File.join(suite, 'LICENSE'))
 File.write(File.join(destination, 'LICENSE.md'), "# cache-tests license\n\n```text\n#{license.strip}\n```\n")
 File.write(File.join(destination, 'SOURCE.md'),
            "# Source\n\n<#{URL}> at `#{COMMIT}`, exported by `script/export-cache-tests`.\n")
+
+server = PlainScript.new(root: suite)
+server.add('test-engine/server/handle-test.mjs')
+File.write(File.join(destination, 'server.js'), <<~SCRIPT)
+  // #{URL} at #{COMMIT}: its server's
+  // modules as one plain script, made by script/export-cache-tests. Do not edit.
+  #{server}
+  const { handleTest } = modules['test-engine/server/handle-test.mjs']
+  const { setConfig, stash } = modules['test-engine/server/utils.mjs']
+  globalThis.cacheTestServer = { handleTest, setConfig, stash }
+SCRIPT
 puts "Exported #{URL} at #{COMMIT} to #{destination.delete_prefix("#{package}/")}"

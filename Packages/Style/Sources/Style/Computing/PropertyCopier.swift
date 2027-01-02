@@ -197,6 +197,7 @@ enum PropertyCopier {
     .textWrapStyle: copier(\.textWrapStyle),
     .top: copier(\.top),
     .transform: copier(\.transform),
+    .transformOrigin: copier(\.transformOrigin),
     .transitionDelay: copier(\.transitionDelay),
     .transitionDuration: copier(\.transitionDuration),
     .transitionTimingFunction: copier(\.transitionTimingFunction),

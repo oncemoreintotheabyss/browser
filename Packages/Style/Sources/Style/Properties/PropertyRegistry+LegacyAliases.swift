@@ -17,5 +17,7 @@ extension PropertyRegistry {
     "-webkit-flex-wrap": FlexProperties.flexWrap,
     "-webkit-justify-content": FlexProperties.justifyContent,
     "-webkit-order": FlexProperties.order,
+    "-webkit-transform": TransformProperties.transform,
+    "-webkit-transform-origin": TransformOriginProperty.definition,
   ]
 }

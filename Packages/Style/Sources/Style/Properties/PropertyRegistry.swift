@@ -232,6 +232,7 @@ enum PropertyRegistry {
     "text-wrap-style": TextProperties.textWrapStyle,
     "top": .longhand(.top, SpacingProperties.insetValue),
     "transform": TransformProperties.transform,
+    "transform-origin": TransformOriginProperty.definition,
     "transition-delay": TimingProperties.transitionDelay,
     "transition-duration": TimingProperties.transitionDuration,
     "transition-timing-function": TimingProperties.transitionTimingFunction,

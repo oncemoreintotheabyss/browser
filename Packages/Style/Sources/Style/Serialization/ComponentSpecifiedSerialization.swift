@@ -76,6 +76,8 @@ public enum ComponentSpecifiedSerialization {
     case "object-position": BackgroundSpecifiedSerialization.value(of: name, components)
     case "text-decoration-line": TextDecorationSpecifiedSerialization.line(components)
     case "text-indent": TextIndentProperty.specifiedValue(of: components)
+    case "transform-origin", "-webkit-transform-origin":
+      BackgroundSpecifiedSerialization.transformOrigin(of: components)
     default: nil
     }
   }

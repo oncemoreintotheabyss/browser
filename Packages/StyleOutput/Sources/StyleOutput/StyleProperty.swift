@@ -177,6 +177,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case textWrapStyle = "text-wrap-style"
   case top
   case transform
+  case transformOrigin = "transform-origin"
   case transitionDelay = "transition-delay"
   case transitionDuration = "transition-duration"
   case transitionTimingFunction = "transition-timing-function"

@@ -17,6 +17,16 @@ enum TransformSerialization {
     return "matrix(\(entries))"
   }
 
+  /// The two offsets of `transform-origin`, then its depth when there is one.
+  /// Its resolved value is in pixels, but only layout knows the reference box
+  /// a percentage is of, so one stays.
+  static func origin(_ origin: TransformOrigin) -> String {
+    let position = [origin.horizontal, origin.vertical].map(
+      ComputedValueSerialization.lengthPercentage)
+    let depth = origin.depth == 0 ? [] : [ComputedValueSerialization.pixels(origin.depth)]
+    return (position + depth).joined(separator: " ")
+  }
+
   /// A matrix entry as `ComputedValueSerialization` writes numbers, with
   /// what rounds to zero written `0`, never `-0`.
   private static func number(_ value: Double) -> String {

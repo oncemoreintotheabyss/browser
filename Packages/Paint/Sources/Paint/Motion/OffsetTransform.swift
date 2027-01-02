@@ -31,7 +31,9 @@ struct OffsetTransform {
   /// The point of the box that is put on the path; `auto` is the transform
   /// origin.
   private var anchor: Point {
-    guard case .position(let position) = style.offsetAnchor else { return borderBox.center }
+    guard case .position(let position) = style.offsetAnchor else {
+      return BoxTransform.origin(of: borderBox, style: style)
+    }
     return OffsetShapes(box: borderBox, startingPosition: nil).point(position)
   }
 

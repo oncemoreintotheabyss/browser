@@ -56,8 +56,8 @@ extension StyleComputer {
     }
   }
 
-  /// The alignment, table, flex, and grid properties and `overflow-clip-margin`, then the
-  /// rest as keywords.
+  /// The alignment, table, flex, and grid properties, `overflow-clip-margin`, and the
+  /// transform ones, then the rest as keywords.
   private func computeLayoutValue(
     _ value: SpecifiedValue, for property: StyleProperty, in style: inout ComputedStyle
   ) {
@@ -75,6 +75,8 @@ extension StyleComputer {
     case .overflowClipMarginBottom, .overflowClipMarginLeft, .overflowClipMarginRight,
       .overflowClipMarginTop:
       computeOverflowClipMargin(value, for: property, in: &style)
+    case .transform, .transformOrigin:
+      computeTransform(value, in: &style)
     default:
       computeKeyword(value, for: property, in: &style)
     }

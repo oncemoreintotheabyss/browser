@@ -72,7 +72,7 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
 - `opacity` below 1: a stacking context in a `pushOpacity` group.
 - Stacking contexts: the root, a positioned box with an integer `z-index`, `position: fixed` or `sticky`, `opacity` below 1, paint or layout containment, `transform`, `scale`, or `offset-path` other than `none`.
   A positioned box with `z-index: auto` is painted in step 8 and leaves its positioned descendants to the parent stacking context.
-- `transform` and `scale` (CSS Transforms 1 and 2): the box and everything in it is painted inside one `pushTransform`, about the center of its border box, inside the clips of the boxes around it and outside its own opacity group and clip (`BoxTransform`).
+- `transform` and `scale` (CSS Transforms 1 and 2): the box and everything in it is painted inside one `pushTransform`, about the `transform-origin` of its border box, inside the clips of the boxes around it and outside its own opacity group and clip (`BoxTransform`).
   A box whose matrix cannot be inverted is not painted.
   Edges are rounded to device pixels before the transform.
   A non-atomic inline box is not transformed, and the canvas is not, whatever the root's transform is.
@@ -93,7 +93,7 @@ Not painted yet, and what is missing for it:
 - Gradients: interpolation color spaces and hints; a repeating radial gradient whose first copy starts before the center draws the center in its last color before it.
 - Background images: `background-attachment: fixed` and `local`, and one `drawImage` per copy rather than a tiling command.
 - `background-clip: border-area` follows square corners (#4293), and a translucent `border-area text` layer is painted twice where the text overlaps the border; the text clip leaves out text decorations and shadows.
-- Outlines, `filter`, `clip-path`, `transform-origin` (#3524), `translate`, `rotate`, and 3D transforms (#2426): none are in `StyleOutput`'s computed style.
+- Outlines, `filter`, `clip-path`, `translate`, `rotate`, and 3D transforms (#2426): none are in `StyleOutput`'s computed style.
 - A `position: fixed` box, or an absolutely positioned one, inside a transformed box that is not positioned: Layout does not make the transformed box its containing block yet (#2748), so it is painted outside the transform.
 - `object-fit`, `object-position`, and `image-rendering`: not in the computed style, so an image fills its content box with the rasterizer's default scaling.
 - Text decorations: a `wavy` line is drawn straight; hanging spaces at the end of a line are decorated with the rest of its fragment; `text-underline-position` and skipping ink are not done.

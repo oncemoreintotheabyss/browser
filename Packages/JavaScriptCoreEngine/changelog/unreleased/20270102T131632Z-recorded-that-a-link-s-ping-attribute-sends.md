@@ -1,0 +1,1 @@
+- Recorded that a link's `ping` attribute sends nothing, by choice.

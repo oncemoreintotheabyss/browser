@@ -240,6 +240,7 @@ struct WPTFetchClassesTests {
     "fetch/orb/tentative/img-mime-types-coverage.tentative.sub.html",
     "fetch/orb/tentative/known-mime-type.sub.any.js",
     "fetch/orb/tentative/nosniff.sub.any.js",
+    "fetch/orb/tentative/ping.optional.html",
     "fetch/orb/tentative/script-js-unlabeled-gzipped.sub.html",
     "fetch/orb/tentative/script-unlabeled.sub.html",
     "fetch/orb/tentative/script-utf16-without-bom-hint-charset.sub.html",

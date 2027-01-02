@@ -9,18 +9,18 @@
   "path" : "fetch/orb/tentative/ping.optional.html",
   "revision" : "81d7e265a21b36ca4e752e6359d2024d8fffba78",
   "skipReasons" : {
-    "not ported" : 4
+    "not supported, as decided in https://github.com/oncemoreintotheabyss/browser/issues/4125, hyperlink auditing is never sent" : 5
   },
-  "skipped" : 4,
+  "skipped" : 5,
   "spec" : "fetch",
   "standings" : {
     "tentative" : {
       "passing" : 0,
       "total" : 0,
-      "upstreamTotal" : 4
+      "upstreamTotal" : 5
     }
   },
   "suite" : "wpt",
   "total" : 0,
-  "upstreamTotal" : 4
+  "upstreamTotal" : 5
 }

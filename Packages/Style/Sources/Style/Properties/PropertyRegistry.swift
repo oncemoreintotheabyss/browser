@@ -166,6 +166,15 @@ enum PropertyRegistry {
     "orphans": FragmentationProperties.orphans,
     "overflow": BoxProperties.overflow,
     "overflow-anchor": OverflowAnchorProperty.definition,
+    "overflow-clip-margin": OverflowClipMarginProperties.overflowClipMargin,
+    "overflow-clip-margin-bottom": OverflowClipMarginProperties.physical(
+      .overflowClipMarginBottom),
+    "overflow-clip-margin-left": OverflowClipMarginProperties.physical(
+      .overflowClipMarginLeft),
+    "overflow-clip-margin-right": OverflowClipMarginProperties.physical(
+      .overflowClipMarginRight),
+    "overflow-clip-margin-top": OverflowClipMarginProperties.physical(
+      .overflowClipMarginTop),
     "overflow-wrap": TextProperties.overflowWrap,
     "overflow-x": BoxProperties.overflowX,
     "overflow-y": BoxProperties.overflowY,

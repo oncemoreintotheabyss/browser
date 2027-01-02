@@ -44,7 +44,7 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
   `border-area text` paints in both.
   A gradient layer (`LayerSource.gradient`) has the positioning area as its natural size and draws each copy as a `fillGradient` whose geometry `GradientGeometry` works out for that copy's rectangle (CSS Images 3 and 4): the gradient line through the center at the angle, or toward a corner so its middle line meets the other two corners; the ending shape from `RadialSize`; stops fixed up as section 3.5.3 says (`GradientStopList`), repeated end to end for the repeating forms, and the line's ends moved to stops past them.
 - Rounded corners (CSS Backgrounds 3, section 5): `CornerRadii` resolves each corner's percentages against the snapped border box and scales all of them down when adjacent ones overlap (section 5.5).
-  The background, the border's outline, the box's shadows, and an `<img>`'s clip to its content box use them; an `overflow` clip on both axes is a `pushRoundedClip` of the padding box with the radii less the border widths (section 5.2), and the clips pushed again for a positioned descendant are the same commands.
+  The background, the border's outline, the box's shadows, and an `<img>`'s clip to its content box use them; an `overflow` clip on both axes is a `pushRoundedClip` of the overflow clip edge with the corners of a shadow spread as far, and the clips pushed again for a positioned descendant are the same commands.
 - Shadows (CSS Backgrounds 3, section 6.1; CSS Text Decoration 3, section 4): a box's outer `box-shadow`s are `drawBoxShadow` commands around its border box right before its background, its inner ones around its padding box after its background images and before the border; a text fragment's `text-shadow`s are `drawTextShadow` commands for its glyph runs before its decorations and glyphs.
   Each list is painted last shadow first, so the first is on top; `currentcolor` is the element's `color`.
 - Borders: one `drawBorder` per box (or inline box piece) with widths from the fragment and colors (with `currentcolor` resolved) and line styles from the style.
@@ -55,9 +55,11 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
   Fragments of only spaces and tabs are skipped.
   Runs from fallback fonts follow each other by their advances.
   A fragment with an odd bidi level (`isRightToLeft`) is shaped right to left, so its logical-order text comes out in visual order with Arabic joined and mirrored characters mirrored (`TextPlacement.direction`).
-- Fragments after a clamp point (`isSuppressed`) are not painted, and the `ellipsis` of the last line that shows is painted after its children, inside its `text-overflow` clip.
-- `text-overflow`: a line with a `truncation` is clipped to its visible part, positioned boxes on it included, and its marks are drawn after it (`LayerPainter+TextOverflow`).
-  Slanted ink is cut at the edge ([#4220](https://github.com/oncemoreintotheabyss/browser/issues/4220)), and a `background-clip: text` background still shows the hidden text ([#4219](https://github.com/oncemoreintotheabyss/browser/issues/4219)).
+- Fragments after a clamp point (`isSuppressed`) are not painted, and the `ellipsis` of the last line that shows is painted after its children, and hidden by `text-overflow` as they are.
+- `text-overflow`: on a line with a `truncation`, only what is in its `VisiblePart` is painted, and its marks after it (`LayerPainter+TextOverflow`).
+  Hidden characters have no glyphs, in the line and in a `background-clip: text` clip, so the ink of the last one that shows is whole.
+  Highlights, decorations, and boxes that cross the edge are clipped there, and so is every positioned box on the line.
+  Where the edge falls inside a ligature the font requires, the whole glyph is drawn.
 - Text decorations (CSS Text Decoration 3 and 4): each text fragment takes the decorations of its element and of the ancestors they propagate from, stopping after an atomic inline, a float, or an absolutely positioned box (`TextDecorationPainter`).
   Each decorating box draws in its own `text-decoration-color` (`currentcolor` its own `color`), style, and thickness (`auto` and `from-font` the font's underline thickness, at least one device pixel), from its own font's metrics (`GlyphRunShaping.fontMetrics(of:)`): underlines at the font's underline position moved by `text-underline-offset`, overlines at the ascent, line-throughs at half the x-height, across the whole fragment, spaces included.
   Underlines and overlines are painted before the text, line-throughs after, outer boxes' first.
@@ -77,10 +79,10 @@ In the order of [CSS 2, appendix E.2](https://drafts.csswg.org/css2/#painting-or
 - `offset-path` and the other `offset-*` properties (Motion Path 1): a translation that puts the box's anchor on the path and a rotation about it, inside `scale` and outside `transform` (`Motion/`, from `OffsetTransform`).
   The path is drawn in a box of the element that forms the containing block, which `StackingContextBuilder` finds from the box Layout put the fragment in; an absolutely positioned box whose containing block is a positioned inline box gets the block around that instead.
   A URL is `path("m 0 0")`, as for an element that is not a shape, since no SVG shape is drawn.
-- `overflow` other than `visible` on a block container or inline-block: its descendants are clipped to its padding box.
+- `overflow` other than `visible` on a block container or inline-block: its descendants are clipped to its overflow clip edge, the padding edge moved by `overflow-clip-margin` (`OverflowClipEdge`; CSS Overflow 4, section 3.2).
   With `clip` on one axis and `visible` on the other, only one axis is clipped.
   A positioned descendant painted later gets the clips of the boxes between it and its stacking context pushed again.
-- Paint containment (`contain: paint`, `content`, `strict`; CSS Containment 2, section 3.5): the box clips its descendants as `overflow: clip` on both axes would (to the padding box, rounded by its corners; the root too) and is a stacking context at level 0.
+- Paint containment (`contain: paint`, `content`, `strict`; CSS Containment 2, section 3.5): the box clips its descendants as `overflow: clip` on both axes would (to the overflow clip edge, rounded by its corners; the root too) and is a stacking context at level 0.
   It does nothing on an inline box or an internal table box other than a cell (`PaintContainment`, `ContainableBox`).
 - Layout containment (`contain: layout`, `content`, `strict`; CSS Containment 2, section 3.3): the box is a stacking context at level 0 and clips nothing, on the same boxes as paint containment (`LayoutContainment`).
 - Absolute and fixed positioning: Layout places each such box as a child of its containing block's fragment (the root's for a fixed box, which is then at its place in the viewport, since nothing scrolls), so the boxes between it and its stacking context are its containing block chain, and those are the clips it gets.

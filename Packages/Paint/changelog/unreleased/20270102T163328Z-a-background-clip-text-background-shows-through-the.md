@@ -1,0 +1,1 @@
+- A `background-clip: text` background shows through the ellipsis of `text-overflow` or a line clamp, and not through the characters it hides.

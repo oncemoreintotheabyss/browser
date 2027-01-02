@@ -1,0 +1,1 @@
+- `overflow-clip-margin` moves the edge that `overflow: clip` and paint containment cut content at, and moves that of a scroll container inward.

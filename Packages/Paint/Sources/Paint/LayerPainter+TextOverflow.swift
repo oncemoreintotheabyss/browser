@@ -3,34 +3,32 @@ import Layout
 
 extension LayerPainter {
   /// A line's fragments and the ellipsis of a clamped line, `lineOrigin` being
-  /// where it is: clipped to the part `text-overflow` leaves visible, with the
-  /// ellipses after them.
+  /// where it is, less what `text-overflow` hides of them, and the ellipses it
+  /// puts after them.
   mutating func paintItems(of line: Fragment, at lineOrigin: Point) {
     guard case .line(let fragment) = line else { return }
-    let items = fragment.children + (fragment.ellipsis.map { [.text($0)] } ?? [])
-    guard let truncation = fragment.truncation else {
-      for item in items { paintInlineLevel(item, parentOrigin: lineOrigin) }
+    visiblePart = VisiblePart(of: fragment, at: lineOrigin)
+    for item in fragment.children + (fragment.ellipsis.map { [.text($0)] } ?? []) {
+      paintInlineLevel(item, parentOrigin: lineOrigin)
+    }
+    visiblePart = nil
+    for mark in fragment.truncation?.marks ?? [] {
+      paintInlineLevel(.text(mark), parentOrigin: lineOrigin)
+    }
+  }
+
+  /// Runs `paint`, which paints `rectangle` and what surrounds it, unless
+  /// `text-overflow` hides all of it, and in a clip when it hides some.
+  mutating func paintVisiblePart(of rectangle: Rectangle, _ paint: (inout Self) -> Void) {
+    let left = rectangle.origin.x
+    let right = left + rectangle.size.width
+    guard let visiblePart, !visiblePart.showsAll(from: left, to: right) else {
+      paint(&self)
       return
     }
-    append([truncation.clip(at: lineOrigin)])
-    for item in items { paintInlineLevel(item, parentOrigin: lineOrigin) }
+    guard !visiblePart.hidesAll(from: left, to: right) else { return }
+    append([visiblePart.clip])
+    paint(&self)
     close(.popClip)
-    for mark in truncation.marks { paintInlineLevel(.text(mark), parentOrigin: lineOrigin) }
-  }
-}
-
-extension LineTruncation {
-  /// Pushes a clip to the visible part of a line at `lineOrigin`, which
-  /// leaves the sides where nothing is hidden and the line's top and bottom
-  /// open. It is not snapped to pixels: it falls between two characters.
-  func clip(at lineOrigin: Point) -> Command {
-    let left = self.left.map { lineOrigin.x + $0 } ?? -OverflowClip.unclippedExtent
-    let right = self.right.map { lineOrigin.x + $0 } ?? OverflowClip.unclippedExtent
-    return .pushClip(
-      rectangle: Rectangle(
-        left: left,
-        top: lineOrigin.y - OverflowClip.unclippedExtent,
-        width: max(right - left, 0),
-        height: 2 * OverflowClip.unclippedExtent))
   }
 }

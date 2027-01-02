@@ -48,6 +48,8 @@ public enum SpecifiedValueSerialization {
       return GridLineSpecifiedSerialization.shorthandValue(values)
     case "grid": return GridShorthandSpecifiedSerialization.shorthandValue(values)
     case "grid-template": return GridTemplateSpecifiedSerialization.shorthandValue(values)
+    case "overflow-clip-margin", "overflow-clip-margin-block", "overflow-clip-margin-inline":
+      return OverflowClipMarginSerialization.shorthandValue(values)
     case "text-decoration":
       return TextDecorationSpecifiedSerialization.shorthandValue(
         line: values[0], thickness: values[1], style: values[2], color: values[3])
@@ -94,6 +96,7 @@ public enum SpecifiedValueSerialization {
       ShorthandLonghandNames.sides(of: name) ?? ShorthandLonghandNames.pair(of: name)
         ?? BorderSpecifiedSerialization.longhandNames(of: name)
         ?? ListStyleSpecifiedSerialization.longhandNames(of: name)
+        ?? OverflowClipMarginSerialization.longhandNames(of: name)
     }
   }
 

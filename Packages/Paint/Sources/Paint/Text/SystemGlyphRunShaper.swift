@@ -21,11 +21,15 @@ public struct SystemGlyphRunShaper: GlyphRunShaping {
     var runs: [GlyphRun] = []
     // `TextShaper` gives the runs in drawing order, left to right, in
     // either direction.
-    let features = style.letterSpacing == 0 ? [] : FontFeature.optionalLigaturesOff
+    let keepsLigatures = style.letterSpacing == 0 && placement.visibleCharacters == nil
+    let features = keepsLigatures ? [] : FontFeature.optionalLigaturesOff
     for shaped in shaper.shape(text, font: font, direction: placement.direction, features: features)
     {
-      let run =
+      var run =
         placement.caretPositions.map { shaped.placed(at: $0, start: penX - origin.x) } ?? shaped
+      if let visible = placement.visibleCharacters {
+        run.glyphs.removeAll { !visible.contains($0.cluster) }
+      }
       runs.append(run.glyphRun(origin: Point(x: penX, y: origin.y), color: color))
       penX += shaped.advance
     }

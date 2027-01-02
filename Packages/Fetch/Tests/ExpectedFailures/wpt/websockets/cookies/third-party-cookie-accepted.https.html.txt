@@ -1,0 +1,1 @@
+Test that third-party cookies are accepted for WebSockets.

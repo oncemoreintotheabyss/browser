@@ -71,6 +71,10 @@ public struct NetworkFrameworkHTTP: HTTPNetwork {
     )
     return try await client.send(request)
   }
+
+  public func openWebSocket(_ request: Request) async throws -> Response {
+    try await Fetcher.obtainWebSocketConnection(request, testServer: testServer)
+  }
 }
 
 /// Opens Network.framework connections: without ALPN for the HTTP/1.1 pool, and offering `h2`

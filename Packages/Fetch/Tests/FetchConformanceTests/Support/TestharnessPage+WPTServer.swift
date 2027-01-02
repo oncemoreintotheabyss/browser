@@ -35,7 +35,8 @@ extension TestharnessPage {
         images: PageImages(), baseURLs: PageBaseURLs(),
         policies: policies.map { FetchedDocumentPolicies(run: $0, policies: $0.page) },
         referrerPolicy: fetcher.headerReferrerPolicy, fetchesDocument: fetchesDocument,
-        fetcher: fetcher)
+        webSockets: fetcher.webSockets, fetcher: fetcher)
+      fetcher.webSockets.closeAll()
       if alone { await slots.giveAll() } else { await slots.give() }
       return results
     } catch {
@@ -62,13 +63,15 @@ extension TestharnessPage {
       policies: { policies?.policies(for: $0) })
   }
 
-  /// The value of a script test's `// META: pac=` line, among the comment lines it starts
-  /// with; nil for a page, or a script without one.
+  /// The path in the value of a script test's `// META: pac=` line, among the comment lines it
+  /// starts with, which may be relative to the script; nil for a page, or a script without one.
   private func proxyAutoConfigurationPath() throws -> String? {
     guard path.hasSuffix(".js") else { return nil }
     let source = try String(contentsOf: root.appending(path: path), encoding: .utf8)
     let comments = source.split(separator: "\n").prefix { $0.hasPrefix("//") }
     let prefix = "// META: pac="
-    return comments.first { $0.hasPrefix(prefix) }.map { String($0.dropFirst(prefix.count)) }
+    guard let line = comments.first(where: { $0.hasPrefix(prefix) }) else { return nil }
+    let script = try #require(URL(string: url))
+    return URL(string: String(line.dropFirst(prefix.count)), relativeTo: script)?.path()
   }
 }

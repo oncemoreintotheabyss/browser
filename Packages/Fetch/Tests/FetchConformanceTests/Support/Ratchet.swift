@@ -130,6 +130,7 @@ struct Ratchet {
     case "streams": "streams"
     case "subresource-integrity": "sri-2"
     case "url": "url"
+    case "websockets": "websockets"
     case "xhr": "xhr"
     default: nil
     }

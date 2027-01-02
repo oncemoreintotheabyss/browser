@@ -19,6 +19,7 @@ import WPTSubtests
     "referrer-policy",
     "streams",
     "subresource-integrity",
+    "websockets",
     "xhr",
   ]
 
@@ -31,6 +32,7 @@ import WPTSubtests
     .union(WPTOwnDocumentTests.files)
     .union(WPTFetchLaterTests.files).union(WPTCookiePageTests.files)
     .union(WPTContentSecurityPolicyTests.files).union(WPTReferrerPolicyGenericTests.files)
+    .union(WPTWebSocketsTests.files)
 
   /// The upstream test files whose cases a ratchet here checks, other than the pages run whole
   /// (`WPTFetchClassesTests`, `WPTXMLHttpRequestTests`, `WPTCORSPageTests`): ported by hand, or

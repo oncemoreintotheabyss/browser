@@ -146,6 +146,8 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
 - The `fetch/fetch-later/` files run whole the same way (`WPTFetchLaterTests`, #2633), through the bindings' `fetchLater()`; those that put a page in the back/forward cache through `RemoteContextHelper` (`activate-after`, `send-on-deactivate*`), the permissions-policy files, and the worker file are not run.
   The iframe quota failures wait on #2799, the non-trustworthy URL and secure context ones on #2798, the CSP violation event ones on #671, and the `javascript:` popups on #2804.
 - The `eventsource/` `.any.js` and `.window.js` files run whole the same way (`WPTEventSourceTests`, #2061), reported as "wpt eventsource", through the bindings' `EventSource`.
+- The `websockets/` pages run whole the same way (`WPTWebSocketsTests`, #3300), reported as "wpt websockets", their `WebSocket`s connecting to wptserve's `ws:` server (`wss:` for an `.https.` page) through `WPTPageFetcher.webSockets`.
+  Each runs once, with no query, so its `?wss` and `?wpt_flags=h2` variants do not run (#4262); nor do the pages that need workers, the back/forward cache, or `WebSocketStream` (#4263).
   The files in its worker folders that start a worker are not run.
 - `mixed-content/spec.src.json` and `upgrade-insecure-requests/spec.src.json`, the data the generated `gen/` tests come from, run through `Fetcher` with a `RequestClient` for a top-level `https` page and a fake wptserve (`SecurityFeaturesNetwork`, which connects only when a secure scheme meets a secure port and redirects as `subresource.py` does).
   `WebSecurity` reports the same files from its own model of main fetch, so these are checked but not reported (`Ratchet(isReported: false)`).

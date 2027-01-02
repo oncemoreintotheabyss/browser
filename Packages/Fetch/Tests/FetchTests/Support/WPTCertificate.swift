@@ -25,14 +25,19 @@ enum WPTCertificate {
 
   /// TLS options for a client that trusts the certificate's authority, and no other.
   static func clientOptions() throws -> NWProtocolTLS.Options {
+    let options = NWProtocolTLS.Options()
+    try access().configure(
+      options, for: "web-platform.test", queue: DispatchQueue(label: "WPTCertificate"))
+    return options
+  }
+
+  /// How a network reaches a server with the certificate by its host names.
+  static func access() throws -> TestServerAccess {
     let pem = String(decoding: try bytes(of: "cacert.pem"), as: UTF8.self)
     guard
       let access = TestServerAccess(domains: ["web-platform.test"], certificateAuthorityPEM: pem)
     else { throw CocoaError(.fileReadCorruptFile) }
-    let options = NWProtocolTLS.Options()
-    access.configure(
-      options, for: "web-platform.test", queue: DispatchQueue(label: "WPTCertificate"))
-    return options
+    return access
   }
 
   private static func bytes(of file: String) throws -> Data {

@@ -1,0 +1,16 @@
+display: -webkit-box; -webkit-box-orient: vertical; line-clamp: none;
+display: -webkit-inline-box; -webkit-box-orient: vertical; line-clamp: none;
+display: -webkit-box; line-clamp: 2;
+display: -webkit-box; -webkit-box-orient: vertical; line-clamp: 2;
+display: -webkit-inline-box; line-clamp: 2;
+display: -webkit-inline-box; -webkit-box-orient: vertical; line-clamp: 2;
+display: -webkit-box; line-clamp: auto;
+display: -webkit-box; -webkit-box-orient: vertical; line-clamp: auto;
+display: -webkit-inline-box; line-clamp: auto;
+display: -webkit-inline-box; -webkit-box-orient: vertical; line-clamp: auto;
+display: -webkit-box; -webkit-box-orient: vertical; continue: none;
+display: -webkit-inline-box; -webkit-box-orient: vertical; continue: none;
+display: -webkit-box; continue: discard;
+display: -webkit-box; -webkit-box-orient: vertical; continue: discard;
+display: -webkit-inline-box; continue: discard;
+display: -webkit-inline-box; -webkit-box-orient: vertical; continue: discard;

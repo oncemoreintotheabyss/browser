@@ -177,6 +177,8 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case transitionDuration = "transition-duration"
   case transitionTimingFunction = "transition-timing-function"
   case visibility
+  case webkitBoxOrient = "-webkit-box-orient"
+  case webkitLineClamp = "-webkit-line-clamp"
   case webkitTextFillColor = "-webkit-text-fill-color"
   case whiteSpaceCollapse = "white-space-collapse"
   case whiteSpaceTrim = "white-space-trim"

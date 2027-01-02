@@ -53,7 +53,6 @@ balance/balance-start-bias-001.html
 balance/balance-start-bias-002.html
 balance/balance-start-bias-003.html
 balance/balance-zero-size.html
-balance/webkit-box-no-balance.html
 baseline-outside-flex-item.html
 baseline-synthesis-001.html
 baseline-synthesis-002.html

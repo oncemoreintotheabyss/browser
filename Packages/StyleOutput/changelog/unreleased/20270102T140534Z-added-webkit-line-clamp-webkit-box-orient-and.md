@@ -1,0 +1,1 @@
+- Added `-webkit-line-clamp`, `-webkit-box-orient`, and `display: -webkit-box`.

@@ -102,6 +102,7 @@ extension StyleComputer {
     case .textWrapMode: set(\.textWrapMode, keyword, &style)
     case .textWrapStyle: set(\.textWrapStyle, keyword, &style)
     case .visibility: set(\.visibility, keyword, &style)
+    case .webkitBoxOrient: set(\.webkitBoxOrient, keyword, &style)
     case .whiteSpaceCollapse: set(\.whiteSpaceCollapse, keyword, &style)
     case .whiteSpaceTrim: style.update(\.whiteSpaceTrim, to: .none)
     case .wordBreak: set(\.wordBreak, keyword, &style)

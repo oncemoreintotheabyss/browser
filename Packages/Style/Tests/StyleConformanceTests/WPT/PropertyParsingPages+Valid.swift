@@ -70,6 +70,7 @@ extension PropertyParsingPages {
     "css/css-logical/parsing/padding-block-inline-valid.html",
     "css/css-overflow/parsing/overflow-valid.html",
     "css/css-overflow/parsing/text-overflow-valid.html",
+    "css/css-overflow/parsing/webkit-line-clamp-valid.html",
     "css/css-position/parsing/bottom-valid.html",
     "css/css-position/parsing/inset-valid.html",
     "css/css-position/parsing/left-valid.html",

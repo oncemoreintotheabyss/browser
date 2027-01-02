@@ -31,10 +31,13 @@ enum DocumentReferrerPolicy {
   ]
 
   /// "Parse a referrer policy from a Referrer-Policy header": the last of the header values'
-  /// comma-separated tokens that is a policy, or the empty string.
+  /// comma-separated tokens that is a policy, or the empty string, also when any of them has
+  /// a character other than a letter or `-`, which the header's grammar does not allow.
   static func fromHeader(_ values: [String]) -> String {
     let candidates = values.joined(separator: ",").split(separator: ",")
     let trimmed = candidates.map { $0.trimmingCharacters(in: [" ", "\t"]) }
+    guard trimmed.allSatisfy({ $0.allSatisfy { ($0.isASCII && $0.isLetter) || $0 == "-" } })
+    else { return "" }
     return trimmed.last { tokens.contains($0) } ?? ""
   }
 

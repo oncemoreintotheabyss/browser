@@ -21,15 +21,26 @@ public enum ReferrerPolicy: String, Sendable, Hashable, CaseIterable {
   public static let `default` = ReferrerPolicy.strictOriginWhenCrossOrigin
 
   /// "Parse a referrer policy from a `Referrer-Policy` header": the last token that is a
-  /// policy, so new policies can be deployed with fallbacks. `.none` when there is none.
+  /// policy, so new policies can be deployed with fallbacks. `.none` when there is none, or
+  /// when any value does not match the header's grammar, a list of tokens of letters and `-`.
   ///
   /// https://w3c.github.io/webappsec-referrer-policy/#parse-referrer-policy-from-header
   public init(header headerList: HeaderList) {
-    var policy = ReferrerPolicy.none
-    for token in headerList.getDecodeAndSplit("Referrer-Policy") ?? [] {
-      if let parsed = ReferrerPolicy(rawValue: token), parsed != .none { policy = parsed }
+    let tokens = headerList.getDecodeAndSplit("Referrer-Policy") ?? []
+    guard tokens.allSatisfy(Self.matchesTokenGrammar) else {
+      self = .none
+      return
     }
-    self = policy
+    self = tokens.compactMap(ReferrerPolicy.init).last { $0 != .none } ?? .none
+  }
+
+  /// `1*( ALPHA / "-" )`, or nothing: a list may have empty elements (RFC 9110 section 5.6.1).
+  ///
+  /// https://w3c.github.io/webappsec-referrer-policy/#referrer-policy-header
+  private static func matchesTokenGrammar(_ token: String) -> Bool {
+    token.utf8.allSatisfy { byte in
+      (UInt8(ascii: "a")...UInt8(ascii: "z")).contains(byte | 0x20) || byte == UInt8(ascii: "-")
+    }
   }
 
   /// "Determine request's referrer", for a referrer source URL and the request's current URL:

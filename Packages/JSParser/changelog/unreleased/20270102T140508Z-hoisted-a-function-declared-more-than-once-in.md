@@ -1,0 +1,1 @@
+- Hoisted a function declared more than once in a block out of it, as engines do.

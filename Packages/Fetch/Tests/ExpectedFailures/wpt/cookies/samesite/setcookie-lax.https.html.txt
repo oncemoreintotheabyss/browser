@@ -1,1 +1,0 @@
-Cross-site window shouldn't be able to set `SameSite=Lax` or `SameSite=Strict` cookies.

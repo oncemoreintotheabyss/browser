@@ -1,0 +1,1 @@
+- A page's request from a frame or popup now has that document's own site for cookies and mixed content checks, from its ancestors' origins.

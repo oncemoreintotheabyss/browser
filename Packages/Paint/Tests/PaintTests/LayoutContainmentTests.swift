@@ -50,17 +50,19 @@ import Testing
         $0.contain = Containment(layout: true)
         $0.display = .layoutInternal(.tableRow)
       })
+    let cell = page.element(colored(green) { $0.display = .layoutInternal(.tableCell) }, in: row)
     let root = block(
       page.root, 0, 0, 100, 40,
       children: [
         .box(block(positioned, 0, 0, 10, 10)),
-        .box(block(row, 0, 10, 10, 10)),
+        .box(block(row, 0, 10, 10, 10, children: [.box(block(cell, 0, 0, 10, 10))])),
       ]
     )
     #expect(
       page.paint(root) == [
         whiteCanvas,
         fill(0, 10, 10, 10, red),
+        fill(0, 10, 10, 10, green),
         fill(0, 0, 10, 10, blue),
       ]
     )

@@ -7,4 +7,4 @@ Should not have executed the javascript URL for\u{A}        area[target=iframeWi
 Should not have executed the javascript URL for\u{A}        area[target=otherTabWithScriptSrcNone].href with child's CSP "script-src 'none'"
 Should not have executed the javascript URL for\u{A}        iframe.contentWindow.location.href with child's CSP "script-src 'none'"
 Should not have executed the javascript URL for\u{A}        iframe.src with child's CSP "script-src 'none'"
-Should not have executed the javascript URL for\u{A}        location.href with child's CSP "script-src 'none'"
+Should not have executed the javascript URL for\u{A}        otherTabWithScriptSrcNone.location.href with child's CSP "script-src 'none'"

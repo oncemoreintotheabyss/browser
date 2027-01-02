@@ -5,4 +5,4 @@ Should not have executed the javascript url for\u{A}      area[target=iframe].hr
 Should not have executed the javascript url for\u{A}      area[target=otherTab].href
 Should not have executed the javascript url for\u{A}      iframe.contentWindow.location.href
 Should not have executed the javascript url for\u{A}      iframe.src
-Should not have executed the javascript url for\u{A}      location.href
+Should not have executed the javascript url for\u{A}      otherTab.location.href

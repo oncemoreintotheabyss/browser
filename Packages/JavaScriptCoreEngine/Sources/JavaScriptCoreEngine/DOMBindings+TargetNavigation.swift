@@ -1,3 +1,5 @@
+import JavaScriptCore
+
 /// Native functions behind the window a target chooses, for `window.open()`, a hyperlink, and a
 /// form's submission, and behind `window.name`.
 ///

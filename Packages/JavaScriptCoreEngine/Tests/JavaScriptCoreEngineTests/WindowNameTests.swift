@@ -7,14 +7,17 @@ import Testing
 @Suite struct WindowNameTests {
   private let directory = "https://example.org/dir/"
 
-  private func page(_ frames: ManualFrames) -> DocumentPage {
-    DocumentPage(
+  private func page(_ frames: ManualFrames) throws -> DocumentPage {
+    let page = DocumentPage(
       "bindings.html", urls: PageURLs(), frames: frames, url: directory + "page.html")
+    let document = try #require(page.host.document)
+    page.host.tree.dom.setOrigin(.tuple("https://example.org"), of: document)
+    return page
   }
 
   @Test func aNameIsTheIframesThenWhatAScriptSetsAndOutlivesANavigation() throws {
     let frames = ManualFrames()
-    let page = page(frames)
+    let page = try page(frames)
     try page.run("window-name.js")
     try frames.load(
       0, page: "bindings.html", url: directory + "child.html", script: "window-name-child.js")
@@ -26,7 +29,7 @@ import Testing
 
   @Test func openReusesTheWindowItsTargetNames() throws {
     let frames = ManualFrames()
-    let page = page(frames)
+    let page = try page(frames)
     try page.run("window-open-named.js")
 
     #expect(
@@ -42,7 +45,7 @@ import Testing
   /// A window without an opener is in a group of its own, so no other finds it by name.
   @Test func aWindowWithoutAnOpenerIsNotFound() throws {
     let frames = ManualFrames()
-    let page = page(frames)
+    let page = try page(frames)
     try page.run("window-named-noopener.js")
 
     #expect(frames.navigations.count == 4)
@@ -58,7 +61,7 @@ import Testing
   /// So that one site does not read what another left.
   @Test func aNameIsClearedInAnotherOriginOnlyWithoutAnOpener() throws {
     let frames = ManualFrames()
-    let page = page(frames)
+    let page = try page(frames)
     try page.run("window-named-noopener.js")
     for index in [0, 3] {
       try frames.load(

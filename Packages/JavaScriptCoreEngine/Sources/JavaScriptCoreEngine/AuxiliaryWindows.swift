@@ -51,7 +51,7 @@ final class AuxiliaryWindows {
   ///
   /// https://html.spec.whatwg.org/multipage/nav-history-apis.html#window-open-steps
   func open(
-    _ request: NavigationRequest, opener: DOMBindings, name: String, noopener: Bool
+    _ request: NavigationRequest, opener: DOMBindings, name: String = "", noopener: Bool = false
   ) -> JSValue? {
     guard let creator = opener.host.document else { return nil }
     lastWindow += 1

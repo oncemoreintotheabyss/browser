@@ -275,7 +275,7 @@ struct InlineLayout {
         container: container,
         available: band.width,
         indent: indent,
-        spaceJustification: justified?.perSpace,
+        spaceJustification: justified?.added,
         overflow: overflow
       ).line(
         placed.items,
@@ -285,11 +285,11 @@ struct InlineLayout {
       )
     }
 
-    /// The line with its spaces widened to fill the line box, under
+    /// The line widened to fill the line box, under
     /// `text-align: justify`: not the last line nor one before a forced break,
     /// which `text-align-last: auto` leaves at the start.
     private func justified(_ line: TextLine, state: LinesState)
-      -> (line: TextLine, perSpace: Double)?
+      -> (line: TextLine, added: Double)?
     {
       guard container.textAlign == .justify, !line.endsWithForcedBreak,
         line.range.upperBound < content.length

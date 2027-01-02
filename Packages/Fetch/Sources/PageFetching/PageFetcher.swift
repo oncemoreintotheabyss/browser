@@ -17,8 +17,12 @@ public final class PageFetcher: ResourceFetching {
   /// fails.
   public typealias BodyRetry = @Sendable (_ error: any Error, _ url: String?) -> Bool
 
+  /// The policies of the document that makes a request, or nil for those of the page's client.
+  public typealias PolicyLookup = @MainActor (ResourceRequest) -> DocumentRequestPolicies?
+
   private let fetcher: Fetcher
   private let client: RequestClient
+  private let policies: PolicyLookup
   private let requests: PageRequests
   private let responses: PageResponses
   private let runTask: TaskRunner
@@ -31,14 +35,17 @@ public final class PageFetcher: ResourceFetching {
   public static let synchronousTimeLimit = DispatchTimeInterval.seconds(60)
 
   /// A fetcher for the page whose requests have `client`, which says its URL, origin, and
-  /// policies. `runTask` runs each answer.
+  /// policies. `policies` is asked as each request is made, as a document's policies change
+  /// while it is parsed, and each of a page's frames has its own. `runTask` runs each answer.
   public init(
     fetcher: Fetcher, client: RequestClient,
+    policies: @escaping PolicyLookup = { _ in nil },
     retriesBody: @escaping BodyRetry = { _, _ in false },
     runTask: @escaping TaskRunner = { $0() }
   ) {
     self.fetcher = fetcher
     self.client = client
+    self.policies = policies
     requests = PageRequests(client: client)
     responses = PageResponses(fetcher: fetcher, retriesBody: retriesBody)
     self.runTask = runTask
@@ -52,10 +59,23 @@ public final class PageFetcher: ResourceFetching {
       currentURL: parsed, destination: .none, isTopLevelNavigation: false)
   }
 
+  /// The request `resource` asks for, from a client with `policies`, when its document has
+  /// some of its own.
+  private func request(
+    for resource: ResourceRequest, under policies: DocumentRequestPolicies?
+  ) -> Request? {
+    var request = requests.request(for: resource)
+    if let policies {
+      request?.client?.cspList = policies.cspList
+      request?.client?.violationReporter = DocumentViolations(report: policies.report)
+    }
+    return request
+  }
+
   public func fetch(
     _ request: ResourceRequest, completion: @escaping @MainActor (ResourceResponse?) -> Void
   ) {
-    guard let request = requests.request(for: request) else {
+    guard let request = self.request(for: request, under: policies(request)) else {
       completion(nil)
       return
     }
@@ -74,7 +94,7 @@ public final class PageFetcher: ResourceFetching {
     completion: @escaping @MainActor (StreamedResourceResponse?) -> Void
   ) -> any ResourceFetchCancelling {
     let fetch = PageFetch()
-    guard let request = requests.request(for: request) else {
+    guard let request = self.request(for: request, under: policies(request)) else {
       completion(nil)
       return fetch
     }
@@ -126,12 +146,18 @@ public final class PageFetcher: ResourceFetching {
 
   /// Blocks the main thread until the server answers, or `synchronousTimeLimit` passes and the
   /// fetch is cancelled: the fetch runs on a task of its own, off the main actor, which
-  /// `Fetcher` never needs.
+  /// `Fetcher` never needs. Its violations, which the main actor reports, wait for the answer.
   public func fetchSynchronously(_ request: ResourceRequest) -> ResourceResponse? {
-    guard let request = requests.request(for: request) else { return nil }
+    let policies = policies(request)
+    guard var request = self.request(for: request, under: policies) else { return nil }
+    let held = HeldViolations()
+    if policies != nil { request.client?.violationReporter = held }
+    defer {
+      for violation in held.violations { policies?.report(violation) }
+    }
     let responses = responses
     let answer = SynchronousAnswer()
-    let task = Task.detached { answer.give(await responses.whole(request)) }
+    let task = Task.detached { [request] in answer.give(await responses.whole(request)) }
     guard let response = answer.wait(timeout: Self.synchronousTimeLimit) else {
       task.cancel()
       return nil

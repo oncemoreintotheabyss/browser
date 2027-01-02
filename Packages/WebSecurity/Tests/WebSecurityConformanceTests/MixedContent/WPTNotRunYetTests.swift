@@ -58,6 +58,7 @@ import WPTSubtests
       .union(WPTTrustedTypesPageTests.paths)
       .union(WPTSanitizerPageTests.paths)
       .union(WPTCSPPageTests.paths)
+      .union(PagesRunInFetch.paths)
     return directories.flatMap { directory in
       let files = try? WPTTestDirectory(
         path: directory, suiteFolder: suiteFolder, fetchedFolders: fetchedFolders

@@ -31,7 +31,7 @@ import WPTSubtests
     .union(WPTBeaconTests.files).union(WPTReferrerPolicyFrameTests.files)
     .union(WPTOwnDocumentTests.files)
     .union(WPTFetchLaterTests.files).union(WPTCookiePageTests.files)
-    .union(WPTWebSocketsTests.files)
+    .union(WPTContentSecurityPolicyTests.files).union(WPTWebSocketsTests.files)
 
   /// The upstream test files whose cases a ratchet here checks, other than the pages run whole
   /// (`WPTFetchClassesTests`, `WPTXMLHttpRequestTests`, `WPTCORSPageTests`): ported by hand, or
@@ -127,9 +127,9 @@ import WPTSubtests
   }
 
   @Test func everyFileRunIsATestFile() throws {
-    // The url/ and cookies/ files run here go in the "wpt url" and "wpt cookies" rows, whose
-    // other files WebURL and Cookies count.
-    let otherFiles = try ["cookies", "url"].flatMap { directory in
+    // The content-security-policy/, cookies/, and url/ files run here go in the rows of those
+    // names, whose other files WebSecurity, Cookies, and WebURL count.
+    let otherFiles = try ["content-security-policy", "cookies", "url"].flatMap { directory in
       try WPTTestDirectory(path: directory, suiteFolder: Self.suiteFolder).testFiles()
     }
     let paths = Set(try Self.testFiles()).union(otherFiles.map(\.path))

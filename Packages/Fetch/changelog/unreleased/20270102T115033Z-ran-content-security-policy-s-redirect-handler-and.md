@@ -1,0 +1,1 @@
+- Ran `content-security-policy/`'s redirect, handler, and `blob:` pages against wptserve.

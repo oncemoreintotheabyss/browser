@@ -1,0 +1,20 @@
+viewport 98x300
+block node=0 (0,0) 98x60
+  block node=1 (0,0) 98x20
+    line (0,0) 98x10 baseline=8
+      text node=2 (0,0) 98x10 baseline=8 "漢字漢字漢字漢字漢"
+    line (0,10) 98x10 baseline=8
+      text node=2 (0,10) 30x10 baseline=8 "字漢字"
+  block node=3 (0,20) 98x20
+    line (0,20) 98x10 baseline=8
+      text node=4 (0,20) 98x10 baseline=8 "漢字 ab 漢字漢"
+    line (0,30) 98x10 baseline=8
+      text node=4 (0,30) 50x10 baseline=8 "字漢字漢字"
+  block node=5 (0,40) 98x20
+    line (0,40) 98x10 baseline=8
+      text node=6 (0,40) 11x10 baseline=8 "漢"
+      inline node=7 (11,40) 22x10
+        text node=8 (11,40) 22x10 baseline=8 "字漢"
+      text node=9 (33,40) 65x10 baseline=8 "字漢字漢字漢"
+    line (0,50) 98x10 baseline=8
+      text node=9 (0,50) 30x10 baseline=8 "字漢字"

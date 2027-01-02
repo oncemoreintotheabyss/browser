@@ -2,7 +2,7 @@ import Cookies
 import DOM
 import Fetch
 import Foundation
-import PageFetching
+public import PageFetching
 import ScriptEngineInterface
 import WebURL
 
@@ -28,12 +28,15 @@ public final class WPTPageFetcher: ResourceFetching {
   /// every body that is not JSON counts as a script. `proxyAutoConfiguration` is the page's
   /// proxy auto-configuration file (`WPTServer.proxyAutoConfiguration(path:wptFolder:)`),
   /// which sends its requests through wptserve as a proxy; without one they go direct.
+  /// `policies` gives the Content Security Policies of the document each request is from; where
+  /// it gives none, the request has those of the page's `.headers` file.
   public init(
     pageURL: String,
     server: WPTServer,
     wptFolder: URL,
     javaScriptSyntax: (any JavaScriptSyntaxChecking)? = nil,
-    proxyAutoConfiguration: ProxyAutoConfiguration? = nil
+    proxyAutoConfiguration: ProxyAutoConfiguration? = nil,
+    policies: @escaping PageFetcher.PolicyLookup = { _ in nil }
   ) throws {
     let usual = [
       "http": [8000, 8001], "https": [8443, 8444], "h2": [9000], "ws": [8666], "wss": [8667],
@@ -60,7 +63,7 @@ public final class WPTPageFetcher: ResourceFetching {
       metaReferrerPolicy: WPTPageMetaReferrer.policy(path: path, wptFolder: wptFolder))
     webSockets = PageWebSockets(fetcher: fetcher, client: client)
     page = PageFetcher(
-      fetcher: fetcher, client: client,
+      fetcher: fetcher, client: client, policies: policies,
       retriesBody: { error, url in
         WPTNetworkLog.bodyFailure(error, url: url)
         return Self.isStall(error)

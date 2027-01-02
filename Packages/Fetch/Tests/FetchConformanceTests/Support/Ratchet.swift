@@ -119,6 +119,7 @@ struct Ratchet {
     case "beacon": "beacon"
     case "clear-site-data": "clear-site-data"
     case "client-hints": "client-hints-infrastructure"
+    case "content-security-policy": "CSP3"
     case "cookies": "rfc6265bis"
     case "cors": "fetch"
     case "eventsource": "html"

@@ -1,6 +1,6 @@
 extension PropertyParsingPages {
   /// The files of the `parsing` folders of `css-borders`, `css-color-adjust`, `css-content`,
-  /// `css-images`, `css-page`, `css-size-adjust`, `css-text-decor`, `css-viewport/zoom`,
+  /// `css-images`, `css-page`, `css-size-adjust`, `css-tables`, `css-text-decor`, `css-viewport/zoom`,
   /// `css-will-change`, `css-writing-modes`, and `filter-effects` that `ComputedStylePageTests` runs:
   /// those of the properties Style has, and of the gradients `background-image` takes.
   /// The gradient interpolation method and `conic-gradient()` angle files wait, whose invalid
@@ -44,6 +44,21 @@ extension PropertyParsingPages {
     "css/css-size-adjust/parsing/text-size-adjust-computed.html",
     "css/css-size-adjust/parsing/text-size-adjust-invalid.html",
     "css/css-size-adjust/parsing/text-size-adjust-valid.html",
+    "css/css-tables/parsing/border-collapse-computed.html",
+    "css/css-tables/parsing/border-collapse-invalid.html",
+    "css/css-tables/parsing/border-collapse-valid.html",
+    "css/css-tables/parsing/border-spacing-computed.html",
+    "css/css-tables/parsing/border-spacing-invalid.html",
+    "css/css-tables/parsing/border-spacing-valid.html",
+    "css/css-tables/parsing/caption-side-computed.html",
+    "css/css-tables/parsing/caption-side-invalid.html",
+    "css/css-tables/parsing/caption-side-valid.html",
+    "css/css-tables/parsing/empty-cells-computed.html",
+    "css/css-tables/parsing/empty-cells-invalid.html",
+    "css/css-tables/parsing/empty-cells-valid.html",
+    "css/css-tables/parsing/table-layout-computed.html",
+    "css/css-tables/parsing/table-layout-invalid.html",
+    "css/css-tables/parsing/table-layout-valid.html",
     "css/css-text-decor/parsing/text-decoration-color-computed.html",
     "css/css-text-decor/parsing/text-decoration-color-invalid.html",
     "css/css-text-decor/parsing/text-decoration-color-valid.html",

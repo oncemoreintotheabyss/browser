@@ -4,13 +4,14 @@ import Testing
 /// `check-layout-th.js`, under a ratchet (`CheckLayoutRatchet`), with its expected failures in
 /// `Tests/ExpectedFailures/wpt/css/css-tables.txt`. The directory's other test files are counted
 /// in the same record as not run yet, reftests among them, since RenderPage does not run this
-/// directory; `parsing` stays in that count, as Style does not run it.
+/// directory; `parsing` is left out, as Style reports it in its row of the same name.
 struct TablesConformanceTests {
   static let ratchet = CheckLayoutRatchet(
     name: "wpt css-tables",
     path: "css/css-tables",
     spec: "css-tables-3",
-    countsTheRest: true
+    countsTheRest: true,
+    foldersLeftOut: ["parsing/"]
   )
 
   @Test func checkLayoutPagesMatchExpectedFailures() async throws {

@@ -66,6 +66,15 @@ import WPTSubtests
   /// The upstream test files Fetch runs whole against wptserve and reports in this row
   /// (`WPTCookiePageTests`): they need popups, redirects, and a request's same-site status.
   static let filesRunElsewhere: Set<String> = [
+    "cookies/origin-bound-cookies/port-bound-cookies.html",
+    "cookies/origin-bound-cookies/scheme-bound-cookies.https.html",
+    "cookies/partitioned-cookies/partitioned-cookies-a-b-a-embed.tentative.https.html",
+    "cookies/partitioned-cookies/partitioned-cookies-cross-site-subresource-to-same-site-redirect.tentative.https.html",
+    "cookies/partitioned-cookies/partitioned-cookies-parallel-iframes.embed.tentative.https.html",
+    "cookies/partitioned-cookies/partitioned-cookies-same-site-subresource-to-cross-site-redirect.tentative.https.html",
+    "cookies/partitioned-cookies/partitioned-cookies-samesite-attribute.https.html",
+    "cookies/partitioned-cookies/partitioned-cookies-top-level-redirect.tentative.https.html",
+    "cookies/partitioned-cookies/partitioned-cookies.tentative.https.html",
     "cookies/samesite/about-blank-nested.https.html",
     "cookies/samesite/about-blank-subresource.https.html",
     "cookies/samesite/about-blank-toplevel.https.html",
@@ -85,6 +94,12 @@ import WPTSubtests
     "cookies/samesite/setcookie-navigation.https.html",
     "cookies/samesite/window-open-reload.https.html",
     "cookies/samesite/window-open.https.html",
+    "cookies/schemeful-same-site/schemeful-iframe-subresource.tentative.html",
+    "cookies/schemeful-same-site/schemeful-navigation.tentative.html",
+    "cookies/schemeful-same-site/schemeful-subresource.tentative.html",
+    "cookies/schemeful-same-site/schemeful-websockets.sub.tentative.html",
+    "cookies/third-party-cookies/third-party-cookie-heuristics.tentative.https.html",
+    "cookies/third-party-cookies/third-party-cookies.tentative.https.html",
   ]
 
   static let suiteFolder = Suite.url("wpt")

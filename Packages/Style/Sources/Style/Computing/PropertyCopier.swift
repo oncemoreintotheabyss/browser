@@ -167,6 +167,8 @@ enum PropertyCopier {
     .transitionDuration: copier(\.transitionDuration),
     .transitionTimingFunction: copier(\.transitionTimingFunction),
     .visibility: copier(\.visibility),
+    .webkitBoxOrient: copier(\.webkitBoxOrient),
+    .webkitLineClamp: copier(\.webkitLineClamp),
     .webkitTextFillColor: copier(\.webkitTextFillColor),
     .whiteSpaceCollapse: copier(\.whiteSpaceCollapse),
     .whiteSpaceTrim: copier(\.whiteSpaceTrim),

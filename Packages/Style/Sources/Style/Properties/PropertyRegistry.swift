@@ -11,6 +11,8 @@ enum PropertyRegistry {
   }
 
   private static let definitions: [String: PropertyDefinition] = [
+    "-webkit-box-orient": WebKitBoxProperties.boxOrient,
+    "-webkit-line-clamp": WebKitBoxProperties.lineClamp,
     "-webkit-text-fill-color": TextFillColorProperty.definition,
     "align-content": FlexProperties.alignContent,
     "align-items": FlexProperties.alignItems,

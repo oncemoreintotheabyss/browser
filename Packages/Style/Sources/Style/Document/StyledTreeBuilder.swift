@@ -228,7 +228,8 @@ struct StyledTreeBuilder {
     container: Display?,
     steps: inout [Step]
   ) {
-    let childContainer = style.style.display == .contents ? container : style.style.display
+    let childContainer =
+      style.style.display == .contents ? container : style.style.displayWithoutWebKitBox
     appendMarker(of: element, to: styledNode, style: style, container: childContainer)
     appendPseudoElement(
       .before, of: element, to: styledNode, style: style, container: childContainer)

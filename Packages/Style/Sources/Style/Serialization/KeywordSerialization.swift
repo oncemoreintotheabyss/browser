@@ -16,7 +16,7 @@ enum KeywordSerialization {
     case .counterReset: counters(style.counterReset)
     case .counterSet: counters(style.counterSet)
     case .direction: style.direction.rawValue
-    case .display: style.display.keyword ?? "\(style.display)"
+    case .display: style.resolvedDisplay.keyword ?? "\(style.display)"
     case .dominantBaseline: style.dominantBaseline.rawValue
     case .float: style.float.rawValue
     case .fontFamily: style.fontFamily.map(FontFamilySerialization.family).joined(separator: ", ")
@@ -57,6 +57,8 @@ enum KeywordSerialization {
     case .hyphenateLimitLines: hyphenateLimitLines(style.hyphenateLimitLines)
     case .initialLetter: initialLetter(style.initialLetter)
     case .maxLines: maxLines(style.maxLines)
+    case .webkitBoxOrient: style.webkitBoxOrient.rawValue
+    case .webkitLineClamp: maxLines(style.webkitLineClamp)
     case .orphans: String(style.orphans)
     case .textCombineUpright: textCombineUpright(style.textCombineUpright)
     case .widows: String(style.widows)

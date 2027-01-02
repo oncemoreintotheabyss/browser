@@ -117,6 +117,7 @@ extension StyleProperty {
       .top,
       .transform,
       .transitionDelay, .transitionDuration, .transitionTimingFunction,
+      .webkitBoxOrient, .webkitLineClamp,
       .whiteSpaceTrim,
       .width,
       .zIndex,

@@ -63,7 +63,10 @@ struct BoxTreeBuilder {
       return [Box(kind: .text(text), node: node, style: computedStyle)]
     }
     var style = computedStyle
-    style.display = computedStyle.display.laidOut
+    style.display = computedStyle.displayWithoutWebKitBox.laidOut
+    if case .box(_, .webkitBox, _) = computedStyle.display {
+      style.flexDirection = computedStyle.webkitBoxDirection
+    }
     if let content = tree.replacedContent(of: node) {
       return replacedBoxes(for: node, style: style, content: content)
     }

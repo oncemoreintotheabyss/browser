@@ -398,6 +398,8 @@ all: initial
   transition-duration: initial
   transition-timing-function: initial
   visibility: initial
+  -webkit-box-orient: initial
+  -webkit-line-clamp: initial
   -webkit-text-fill-color: initial
   white-space-collapse: initial
   white-space-trim: initial

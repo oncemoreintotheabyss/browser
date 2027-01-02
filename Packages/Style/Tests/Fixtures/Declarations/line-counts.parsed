@@ -16,6 +16,20 @@ max-lines: 0
   invalid
 max-lines: 1.5
   invalid
+-webkit-line-clamp: none
+  -webkit-line-clamp: none
+-webkit-line-clamp: 3
+  -webkit-line-clamp: integer 3
+-webkit-line-clamp: 0
+  invalid
+-webkit-box-orient: vertical
+  -webkit-box-orient: vertical
+display: -webkit-box
+  display: -webkit-box
+display: -webkit-inline-box
+  display: -webkit-inline-box
+display: -webkit-box list-item
+  invalid
 hyphenate-limit-lines: no-limit
   hyphenate-limit-lines: no-limit
 hyphenate-limit-lines: 0

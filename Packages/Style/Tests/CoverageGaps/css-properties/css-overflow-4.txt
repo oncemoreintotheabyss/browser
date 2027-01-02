@@ -1,4 +1,3 @@
--webkit-line-clamp #3563
 block-ellipsis #3563
 continue #3563
 line-clamp #3563

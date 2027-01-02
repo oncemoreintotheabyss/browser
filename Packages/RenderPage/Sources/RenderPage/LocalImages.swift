@@ -12,18 +12,22 @@ import WebURL
 /// it names a file. An `img` whose file is anything else (a network URL, a
 /// missing or undecodable file) stays replaced but not loaded, sized by its
 /// attributes; an `object` whose file is not an image keeps its fallback
-/// content. Each file is decoded once, with `Images`, and gets the next
-/// image number from 1 in tree order.
+/// content. The images its styles name (backgrounds) are read the same way,
+/// each relative to the stylesheet that names it; one that does not load
+/// draws nothing. Each file is decoded once, with `Images`, and gets the next
+/// image number from 1, elements' first and then styles', in tree order.
 struct LocalImages {
-  /// The page's own URL, which `src` and `data` are relative to.
+  /// The page's own URL, which `src`, `data`, and the URLs in its own styles
+  /// are relative to.
   let base: WebURL
 
   /// The files that may be read; any other is treated as missing.
   var readableFiles = ReadableFiles(folders: nil)
 
   /// Marks `styled`'s `img` elements, and its `object` elements whose files
-  /// are images, replaced with what their files hold, and answers the
-  /// decoded images by the numbers the tree now names.
+  /// are images, replaced with what their files hold, records what its
+  /// styles' images hold, and answers the decoded images by the numbers the
+  /// tree now names.
   func load(into styled: inout StyledDocument, dom: DOMTree) -> [ImageIdentifier: CGImage] {
     let images = Set(styled.imageElements(in: dom))
     let objects = Set(styled.objectElements(in: dom))
@@ -38,6 +42,12 @@ struct LocalImages {
     }
     styled.markImages(in: dom) { contents[$0] ?? ReplacedContent() }
     styled.markObjects(in: dom) { contents[$0] }
+    for reference in styled.tree.imageReferences {
+      let stylesheet = reference.baseURL.flatMap { WebURL($0) } ?? base
+      guard let url = WebURL(reference.url, base: stylesheet), let content = files.content(at: url)
+      else { continue }
+      styled.tree.setImage(content, for: reference)
+    }
     return files.images
   }
 }

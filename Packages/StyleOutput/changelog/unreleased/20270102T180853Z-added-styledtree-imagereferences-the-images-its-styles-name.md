@@ -1,0 +1,1 @@
+- Added `StyledTree.imageReferences`, the images its styles name.

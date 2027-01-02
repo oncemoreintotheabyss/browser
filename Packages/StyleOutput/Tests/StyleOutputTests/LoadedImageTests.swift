@@ -15,6 +15,27 @@ import Testing
     #expect(tree.image(for: ImageReference(url: "tile.png")) == nil)
   }
 
+  @Test func listsTheImagesStylesNameOnceEachInOrder() {
+    var tree = StyledTree()
+    let root = tree.setRoot(style: style(.url(tile)), origin: .init(node: 1))
+    let other = ImageReference(url: "other.png")
+    let hidden = ImageReference(url: "hidden.png")
+    var unseen = style(.url(hidden))
+    unseen.display = .none
+    let parent = tree.appendElement(style: unseen, origin: .init(node: 2), to: root)
+    tree.appendElement(style: style(.url(hidden)), origin: .init(node: 3), to: parent)
+    tree.appendElement(
+      style: style(.url(other), .none, .url(tile)), origin: .init(node: 4), to: root)
+
+    #expect(tree.imageReferences == [tile, other])
+  }
+
+  private func style(_ images: BackgroundImage...) -> ComputedStyle {
+    var style = ComputedStyle()
+    style.backgroundImage = images
+    return style
+  }
+
   @Test func readsTheBackgroundsFixture() throws {
     let tree = try Fixture.backgrounds.styledTree()
 

@@ -1,0 +1,1 @@
+- Loads the images a page's styles name, so `url()` backgrounds are drawn.

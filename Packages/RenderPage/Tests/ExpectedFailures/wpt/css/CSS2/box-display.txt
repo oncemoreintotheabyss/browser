@@ -1,7 +1,6 @@
 anonymous-boxes-inheritance-001.xht
 block-in-inline-relpos-001.xht
 block-in-inline-relpos-002.xht
-containing-block-023.xht
 containing-block-028.xht
 root-box-002.xht
 root-box-003.xht

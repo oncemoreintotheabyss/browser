@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+Bad Name: 0
+ first
+A: 1
+Another Bad Name: 2
+ second
+	third
+B: 3
+ fourth
+Content-Length: 2
+
+ok

@@ -82,6 +82,7 @@ extension ComputedStyle {
     scale(\.textShadow, by: factor)
     scale(\.textUnderlineOffset, by: factor)
     scale(\.transform, by: factor)
+    scale(\.transformOrigin, by: factor)
   }
 
   /// Scales one property, writing it only when that changes it, so that a

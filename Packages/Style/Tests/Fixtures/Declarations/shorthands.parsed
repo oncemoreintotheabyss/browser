@@ -398,6 +398,7 @@ all: initial
   text-wrap-style: initial
   top: initial
   transform: initial
+  transform-origin: initial
   transition-delay: initial
   transition-duration: initial
   transition-timing-function: initial

@@ -27,6 +27,7 @@ struct BoxGroup: Hashable, Sendable {
   var tableLayout = TableLayoutMode.auto
   var textOverflow = TextOverflow.clip
   var transform: [TransformFunction] = []
+  var transformOrigin = TransformOrigin.center
   var webkitBoxOrient = WebKitBoxOrient.horizontal
   var webkitLineClamp = MaximumLines.none
   var whiteSpaceTrim = WhiteSpaceTrim.none
@@ -66,6 +67,7 @@ struct BoxGroup: Hashable, Sendable {
     tableLayout = try container.value(of: .tableLayout, default: tableLayout)
     textOverflow = try container.value(of: .textOverflow, default: textOverflow)
     transform = try container.value(of: .transform, default: transform)
+    transformOrigin = try container.value(of: .transformOrigin, default: transformOrigin)
     webkitBoxOrient = try container.value(of: .webkitBoxOrient, default: webkitBoxOrient)
     webkitLineClamp = try container.value(of: .webkitLineClamp, default: webkitLineClamp)
     whiteSpaceTrim = try container.value(of: .whiteSpaceTrim, default: whiteSpaceTrim)
@@ -111,6 +113,7 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(tableLayout, as: .tableLayout, unless: initial.tableLayout)
     try container.encode(textOverflow, as: .textOverflow, unless: initial.textOverflow)
     try container.encode(transform, as: .transform, unless: initial.transform)
+    try container.encode(transformOrigin, as: .transformOrigin, unless: initial.transformOrigin)
     try container.encode(
       webkitBoxOrient, as: .webkitBoxOrient, unless: initial.webkitBoxOrient)
     try container.encode(
@@ -274,6 +277,12 @@ extension ComputedStyle {
   public var transform: [TransformFunction] {
     get { box.value.transform }
     set { box.value.transform = newValue }
+  }
+
+  /// `transform-origin`. Initial value: `50% 50%`.
+  public var transformOrigin: TransformOrigin {
+    get { box.value.transformOrigin }
+    set { box.value.transformOrigin = newValue }
   }
 
   /// `white-space-trim`, the third longhand of `white-space`. Initial value: `none`. Nothing

@@ -50,7 +50,7 @@ The css-parsing-tests failures follow a 2021 draft that has since changed. The c
 - Scroll Snap 2's `scroll-initial-target` decides where a page opens scrolled, less the target's `scroll-margin` and the root's `scroll-padding`, but not where any other scroll container starts ([#3841](https://github.com/oncemoreintotheabyss/browser/issues/3841)).
 - Motion Path's `offset-path`, `offset-anchor`, `offset-distance`, `offset-position`, and `offset-rotate` move a box along a ray, a basic shape, or the edge of its containing block, but not along an SVG shape named by a URL.
 - The transition and animation times are parsed, but nothing applies them: no transitions or animations.
-- `transform` and `scale` move boxes about their center: `transform-origin` ([#3524](https://github.com/oncemoreintotheabyss/browser/issues/3524)), `translate`, and `rotate` are not parsed. 3D transform functions are not parsed ([#2426](https://github.com/oncemoreintotheabyss/browser/issues/2426)).
+- `transform` and `scale` move boxes about their `transform-origin`, but `translate` and `rotate` are not parsed ([#3589](https://github.com/oncemoreintotheabyss/browser/issues/3589)), and `getComputedStyle()` gives an origin's percentages, not pixels ([#4314](https://github.com/oncemoreintotheabyss/browser/issues/4314)). 3D transform functions are not parsed ([#2426](https://github.com/oncemoreintotheabyss/browser/issues/2426)).
 - Container queries: no element is a query container, so the container query units (`cqw` and the rest) always resolve against the viewport.
 
 ## Decisions worth knowing

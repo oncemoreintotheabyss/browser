@@ -42,8 +42,6 @@
 -webkit-text-stroke #3529
 -webkit-text-stroke-color #3529
 -webkit-text-stroke-width #3529
--webkit-transform #3529
--webkit-transform-origin #3529
 -webkit-transform-style #3529
 -webkit-transition #2838
 -webkit-transition-delay #2838

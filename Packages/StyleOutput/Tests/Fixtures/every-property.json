@@ -220,6 +220,7 @@
         { "skew": [10, 0] },
         { "matrix": [1, 0, 0, 1, 5, 6] }
       ],
+      "transform-origin": [{ "percent": 100 }, 4, 2],
       "transition-delay": [-1, 0.5],
       "transition-duration": [2],
       "transition-timing-function": [{ "cubic-bezier": [0.1, 0.7, 1, 0.1] }],

@@ -1,0 +1,1 @@
+- Read `transform-origin`, and `-webkit-transform` and `-webkit-transform-origin` as other names for the properties without the prefix.

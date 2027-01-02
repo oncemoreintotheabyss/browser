@@ -117,7 +117,7 @@ extension StyleProperty {
       .textOverflow,
       .textUnderlineOffset,
       .top,
-      .transform,
+      .transform, .transformOrigin,
       .transitionDelay, .transitionDuration, .transitionTimingFunction,
       .webkitBoxOrient, .webkitLineClamp,
       .whiteSpaceTrim,

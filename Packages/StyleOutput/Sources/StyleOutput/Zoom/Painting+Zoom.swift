@@ -80,6 +80,14 @@ extension Shadow: LengthScalable {
   }
 }
 
+extension TransformOrigin: LengthScalable {
+  func scaled(by factor: Double) -> Self {
+    Self(
+      horizontal: horizontal.scaled(by: factor), vertical: vertical.scaled(by: factor),
+      depth: depth * factor)
+  }
+}
+
 extension TransformFunction: LengthScalable {
   /// The translation of a `matrix()` is in pixels too.
   func scaled(by factor: Double) -> Self {

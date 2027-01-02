@@ -1,0 +1,1 @@
+- Passed script/run's arguments on to the app's, so script/run --release works from the repo root.

@@ -35,6 +35,11 @@ struct WPTResendingNetwork: HTTPNetwork {
     }
   }
 
+  /// A WebSocket connection is opened once, as a failed one is the page's to see.
+  func openWebSocket(_ request: Request) async throws -> Response {
+    try await network.openWebSocket(request)
+  }
+
   private static func seconds(since start: ContinuousClock.Instant) -> Double {
     let elapsed = ContinuousClock.now - start
     return Double(elapsed.components.seconds) + Double(elapsed.components.attoseconds) / 1e18

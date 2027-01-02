@@ -5,7 +5,6 @@ import WebURL
 /// Fetches a page's requests and gives what its scripts may see of each response.
 struct PageResponses: Sendable {
   let fetcher: Fetcher
-  let translation: PageURLTranslation
   let retriesBody: PageFetcher.BodyRetry
 
   /// The response with its body read whole: nil for a network error, or for a body that
@@ -16,7 +15,7 @@ struct PageResponses: Sendable {
       let response = await fetcher.fetch(updating: &sent)
       guard var resource = head(of: response) else { return nil }
       if case .url(let referrer) = sent.referrer {
-        resource.requestReferrer = translation.incoming(referrer).serialized
+        resource.requestReferrer = referrer.serialized
       }
       // An element's request (a script's, a frame's) is the page's own, which reads an
       // opaque response's internal status, headers, and body; `fetch()` and `XMLHttpRequest`,
@@ -59,6 +58,6 @@ struct PageResponses: Sendable {
       type: response.type.rawValue, status: response.status,
       statusText: response.statusMessage,
       headers: response.headerList.map { HeaderEntry(name: $0.name, value: $0.value) },
-      urlList: response.urlList.map { translation.incoming($0).serialized })
+      urlList: response.urlList.map(\.serialized))
   }
 }

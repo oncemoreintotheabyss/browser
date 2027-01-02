@@ -11,8 +11,8 @@ import WebURL
 /// the page's URL as its client.
 ///
 /// The page's URL is on wptserve's usual ports (`TestharnessPage.origin`), but this run's
-/// server listens on ports of its own (`WPTServer`): each URL's port is moved to this run's
-/// on the way out, and back on the way in, so the page sees the ports it expects.
+/// server listens on ports of its own (`WPTServer`): `UsualPortsNetwork` moves a request to this
+/// run's port as it goes out, so the page and `Fetcher` see the ports they expect.
 @MainActor
 public final class WPTPageFetcher: ResourceFetching {
   private let page: PageFetcher
@@ -50,18 +50,14 @@ public final class WPTPageFetcher: ResourceFetching {
       cookieStore: cookies,
       javaScriptSyntax: javaScriptSyntax)
     guard let url = WebURL(pageURL) else { throw WPTServerError("\(pageURL) is not a URL") }
-    let runURL = Self.moved(url, toRun: true, ports: ports)
     let path = url.path.serialized
     let headers = WPTPageHeaders(path: path, wptFolder: wptFolder)
     headerReferrerPolicy = ReferrerPolicy(header: headers.headerList).rawValue
     page = PageFetcher(
       fetcher: fetcher,
       client: headers.client(
-        pageURL: runURL,
+        pageURL: url,
         metaReferrerPolicy: WPTPageMetaReferrer.policy(path: path, wptFolder: wptFolder)),
-      translation: PageURLTranslation(
-        outgoing: { Self.moved($0, toRun: true, ports: ports) },
-        incoming: { Self.moved($0, toRun: false, ports: ports) }),
       retriesBody: { error, url in
         WPTNetworkLog.bodyFailure(error, url: url)
         return Self.isStall(error)
@@ -98,24 +94,5 @@ public final class WPTPageFetcher: ResourceFetching {
   /// stalls.
   nonisolated static func isStall(_ error: any Error) -> Bool {
     (error as? NetworkError)?.kind == .timedOut
-  }
-
-  /// `url` with wptserve's usual port moved to this run's, or back. A `blob:` URL has no
-  /// port, but its origin is the URL its path holds, which moves.
-  private nonisolated static func moved(
-    _ url: WebURL, toRun: Bool, ports: [(usual: Int, run: Int)]
-  ) -> WebURL {
-    if url.scheme == "blob", let inner = WebURL(url.path.serialized), inner.port != nil {
-      let query = url.query.map { "?" + $0 } ?? ""
-      let fragment = url.fragment.map { "#" + $0 } ?? ""
-      let serialized = moved(inner, toRun: toRun, ports: ports).serialized + query + fragment
-      return WebURL("blob:" + serialized) ?? url
-    }
-    guard let port = url.port.map(Int.init),
-      let pair = ports.first(where: { (toRun ? $0.usual : $0.run) == port })
-    else { return url }
-    var moved = url
-    moved.attributes.port = String(toRun ? pair.run : pair.usual)
-    return moved
   }
 }

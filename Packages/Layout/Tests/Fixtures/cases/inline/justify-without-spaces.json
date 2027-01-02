@@ -1,0 +1,98 @@
+{
+  "description": "text-align: justify in text without spaces, at 10 in a 98-wide viewport; an ideograph is 10 wide. First: nine ideographs leave 8, 1 for each gap between them; the last three stay together at the start. Second: \"漢字 ab 漢字漢\" is 90 wide and its 8 go to five places, its two spaces and its three gaps between ideographs, 1.6 each. Third: an inline box around the second and third of nine ideographs starts at 11 and is 22 wide, with the gap after its last one.",
+  "source": "own",
+  "viewport": {
+    "width": 98,
+    "height": 300
+  },
+  "tree": {
+    "root": {
+      "node": 0,
+      "style": {
+        "display": "block"
+      },
+      "children": [
+        {
+          "node": 1,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "justify"
+          },
+          "children": [
+            {
+              "node": 2,
+              "text": "漢字漢字漢字漢字漢字漢字"
+            }
+          ]
+        },
+        {
+          "node": 3,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "justify"
+          },
+          "children": [
+            {
+              "node": 4,
+              "text": "漢字 ab 漢字漢字漢字漢字"
+            }
+          ]
+        },
+        {
+          "node": 7,
+          "style": {
+            "display": "block",
+            "font-family": [
+              {
+                "name": "Ahem"
+              }
+            ],
+            "font-size": 10,
+            "text-align": "justify"
+          },
+          "children": [
+            {
+              "node": 8,
+              "text": "漢"
+            },
+            {
+              "node": 5,
+              "style": {
+                "display": "inline",
+                "font-family": [
+                  {
+                    "name": "Ahem"
+                  }
+                ],
+                "font-size": 10,
+                "text-align": "justify"
+              },
+              "children": [
+                {
+                  "node": 6,
+                  "text": "字漢"
+                }
+              ]
+            },
+            {
+              "node": 9,
+              "text": "字漢字漢字漢字漢字"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

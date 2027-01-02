@@ -1,0 +1,1 @@
+- Justify Chinese, Japanese, and Thai text: `text-align: justify` widens the gaps between characters, not only spaces.

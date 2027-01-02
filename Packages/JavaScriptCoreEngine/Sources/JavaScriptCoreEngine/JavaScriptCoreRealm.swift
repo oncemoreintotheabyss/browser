@@ -18,11 +18,13 @@ final class JavaScriptCoreRealm: ScriptRealm {
   /// interface, so that one realm's objects pass another's brand checks. `navigatesFrame`
   /// navigates an iframe's window's iframe, or an auxiliary window, to a URL, when its
   /// `location` is set. An auxiliary window has its `opener`, and `closesWindow` closes it.
+  /// `navigable` is the place of an iframe's or an auxiliary window; a page's own is new.
   init(
     contextGroup: JSContextGroupRef,
     agent: JSValue,
     console: @escaping ConsoleSink,
     document: DocumentHost?,
+    navigable: Navigable? = nil,
     parent: JSValue? = nil,
     windowProxy: JSValue? = nil,
     opener: JSValue? = nil,
@@ -33,6 +35,8 @@ final class JavaScriptCoreRealm: ScriptRealm {
     self.context = context
     let childWindows = ChildWindows(contextGroup: contextGroup, agent: agent, console: console)
     bindings = document.map { DOMBindings(host: $0, context: context, childWindows: childWindows) }
+    bindings?.navigable = navigable ?? Navigable()
+    bindings?.navigable?.bindings = bindings
     bindings?.navigatesFrame = navigatesFrame
     bindings?.closesWindow = closesWindow
     let runsScript: @MainActor (ScriptSource) -> Void = { [weak self] script in

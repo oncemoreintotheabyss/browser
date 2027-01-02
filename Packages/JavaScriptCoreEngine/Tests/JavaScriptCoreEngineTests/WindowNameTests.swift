@@ -1,0 +1,71 @@
+import DOM
+import ScriptEngineInterface
+import Testing
+
+/// `window.name`, and the window `window.open()` and a `target` attribute find by it (#4101).
+@MainActor
+@Suite struct WindowNameTests {
+  private let directory = "https://example.org/dir/"
+
+  private func page(_ frames: ManualFrames) -> DocumentPage {
+    DocumentPage(
+      "bindings.html", urls: PageURLs(), frames: frames, url: directory + "page.html")
+  }
+
+  @Test func aNameIsTheIframesThenWhatAScriptSetsAndOutlivesANavigation() throws {
+    let frames = ManualFrames()
+    let page = page(frames)
+    try page.run("window-name.js")
+    try frames.load(
+      0, page: "bindings.html", url: directory + "child.html", script: "window-name-child.js")
+    try page.run("window-name-removed.js")
+
+    #expect(
+      page.messages == ["[] first true", "5 string first", "child script", "script", "[]"])
+  }
+
+  @Test func openReusesTheWindowItsTargetNames() throws {
+    let frames = ManualFrames()
+    let page = page(frames)
+    try page.run("window-open-named.js")
+
+    #expect(
+      page.messages == [
+        "popup true true", "false false false", "true true true", "true true true true true",
+        "true", "true false",
+      ])
+    #expect(
+      frames.sources == ["first.html", "second.html", "third.html"].map { .url(directory + $0) })
+    #expect(frames.navigations.map(\.destination) == ["document", "document", "iframe"])
+  }
+
+  /// A window without an opener is in a group of its own, so no other finds it by name.
+  @Test func aWindowWithoutAnOpenerIsNotFound() throws {
+    let frames = ManualFrames()
+    let page = page(frames)
+    try page.run("window-named-noopener.js")
+
+    #expect(frames.navigations.count == 4)
+    for index in 0..<4 {
+      try frames.load(
+        index, page: "bindings.html", url: "\(directory)\(index)", script: "window-name-opened.js",
+        origin: .tuple("https://example.org"))
+    }
+    // The fourth click navigated the third's window, so the third's navigation was abandoned.
+    #expect(page.messages == ["0 [apart] true", "1 [apart] true", "3 [apart] false"])
+  }
+
+  /// So that one site does not read what another left.
+  @Test func aNameIsClearedInAnotherOriginOnlyWithoutAnOpener() throws {
+    let frames = ManualFrames()
+    let page = page(frames)
+    try page.run("window-named-noopener.js")
+    for index in [0, 3] {
+      try frames.load(
+        index, page: "bindings.html", url: "https://other.example/\(index)",
+        script: "window-name-opened.js", origin: .tuple("https://other.example"))
+    }
+
+    #expect(page.messages == ["0 [] true", "3 [apart] false"])
+  }
+}

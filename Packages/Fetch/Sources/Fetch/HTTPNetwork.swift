@@ -11,8 +11,8 @@ public protocol HTTPNetwork: Sendable {
   func send(_ request: Request) async throws -> Response
 
   /// "Obtain a WebSocket connection" for a request in the WebSocket mode, and its opening
-  /// handshake: a 101 response that carries the connection. By default, a `WebSocketChannel`
-  /// over Network.framework to the request's current URL.
+  /// handshake: a 101 response that carries the connection. By default, as
+  /// `NetworkFrameworkHTTP` opens one with the system's proxy settings.
   ///
   /// https://websockets.spec.whatwg.org/#concept-websocket-connection-obtain
   func openWebSocket(_ request: Request) async throws -> Response
@@ -20,6 +20,6 @@ public protocol HTTPNetwork: Sendable {
 
 extension HTTPNetwork {
   public func openWebSocket(_ request: Request) async throws -> Response {
-    try await Fetcher.obtainWebSocketConnection(request)
+    try await NetworkFrameworkHTTP().openWebSocket(request)
   }
 }

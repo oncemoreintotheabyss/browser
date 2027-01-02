@@ -30,7 +30,7 @@ final class PageWebSocket: WebSocketConnection {
     ended: @escaping @MainActor () -> Void
   ) {
     var client = client
-    client.violationReporter = WebSocketViolations { [weak self] in self?.listener?.report([$0]) }
+    client.violationReporter = DocumentViolations { [weak self] in self?.listener?.report([$0]) }
     task = Task {
       if let url = WebURL(request.url),
         let channel = try? await fetcher.establishWebSocketConnection(

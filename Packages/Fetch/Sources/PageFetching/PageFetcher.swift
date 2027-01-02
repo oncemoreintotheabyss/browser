@@ -152,7 +152,9 @@ public final class PageFetcher: ResourceFetching {
     guard var request = self.request(for: request, under: policies) else { return nil }
     let held = HeldViolations()
     if policies != nil { request.client?.violationReporter = held }
-    defer { held.violations.forEach { policies?.report($0) } }
+    defer {
+      for violation in held.violations { policies?.report(violation) }
+    }
     let responses = responses
     let answer = SynchronousAnswer()
     let task = Task.detached { [request] in answer.give(await responses.whole(request)) }

@@ -1,2 +1,0 @@
-(harness)
-Expecting alerts: ["PASS"]

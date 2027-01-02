@@ -15,7 +15,9 @@ extension FragmentTree {
   /// right, bottom, left, and are left out when all four are zero. A table
   /// with captions also says where in it its bordered box is, and one with
   /// collapsed borders has them before its children. A cell has its column
-  /// group and column there, and where each is.
+  /// group and column there, and where each is. A line that `text-overflow`
+  /// hides part of says where the visible part starts and ends, and has its
+  /// ellipses before its children.
   public func dump() -> String {
     var lines = ["viewport \(Dump.number(viewport.width))x\(Dump.number(viewport.height))"]
     if let root {
@@ -45,6 +47,11 @@ enum Dump {
         "\(indentation)  \(label(of: $0, offset: origin))"
       }
     }
+    if case .line(let line) = fragment {
+      for mark in line.truncation?.marks ?? [] {
+        append(.text(mark), offset: origin, depth: depth + 1, to: &lines)
+      }
+    }
     for child in fragment.children {
       append(child, offset: origin, depth: depth + 1, to: &lines)
     }
@@ -67,10 +74,16 @@ enum Dump {
       edges("margin", box.margin) + edges("border", box.border) + edges("padding", box.padding)
         + (box.tableGrid.map(grid) ?? "") + (box.isHiddenEmptyCell == true ? " hidden" : "")
     case .line(let line):
-      " baseline=\(number(line.baseline))"
+      " baseline=\(number(line.baseline))" + (line.truncation.map(visible) ?? "")
     case .text(let text):
       " baseline=\(number(text.baseline)) \(text.text.debugDescription)"
     }
+  }
+
+  /// Where the visible part of a line goes from and to, from its left edge.
+  static func visible(of truncation: LineTruncation) -> String {
+    let edges = [truncation.left, truncation.right].map { $0.map(number) ?? "" }
+    return " visible=[\(edges.joined(separator: ".."))]"
   }
 
   /// One of a table's collapsed borders, whose table is at `offset`.

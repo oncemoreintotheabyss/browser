@@ -383,6 +383,7 @@ all: initial
   text-decoration-style: initial
   text-decoration-thickness: initial
   text-indent: initial
+  text-overflow: initial
   text-shadow: initial
   text-size-adjust: initial
   text-transform: initial

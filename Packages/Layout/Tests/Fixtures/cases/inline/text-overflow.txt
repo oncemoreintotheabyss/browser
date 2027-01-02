@@ -1,0 +1,54 @@
+viewport 100x300
+block node=0 (0,0) 100x125
+  block node=1 (0,0) 50x10 margin=[0 50 0 0]
+    line (0,0) 50x10 baseline=8 visible=[..30]
+      text node=1 (30,0) 20x10 baseline=8 "XY"
+      text node=2 (0,0) 80x10 baseline=8 "abcdefgh"
+  block node=3 (0,10) 50x10 margin=[0 50 0 0]
+    line (0,10) 50x10 baseline=8
+      text node=4 (0,10) 50x10 baseline=8 "abcde"
+  block node=5 (0,20) 50x10 margin=[0 50 0 0]
+    line (0,20) 50x10 baseline=8
+      text node=6 (0,20) 80x10 baseline=8 "abcdefgh"
+  block node=7 (0,30) 50x10 margin=[0 50 0 0]
+    line (0,30) 50x10 baseline=8 visible=[20..]
+      text node=7 (0,30) 20x10 baseline=8 "XY"
+      text node=8 (-30,30) 80x10 baseline=8 "abcdefgh"
+  block node=9 (0,40) 50x10 margin=[0 50 0 0]
+    line (0,40) 50x10 baseline=8 visible=[10..40]
+      text node=9 (40,40) 10x10 baseline=8 ">"
+      text node=9 (0,40) 10x10 baseline=8 "<"
+      text node=10 (-20,40) 80x10 baseline=8 "abcdefgh"
+  block node=11 (0,50) 50x10 margin=[0 50 0 0]
+    line (0,50) 50x10 baseline=8 visible=[..30]
+      text node=11 (30,50) 20x10 baseline=8 "XY"
+      atomicInline node=12 (0,53) 30x5
+      atomicInline node=13 (30,53) 30x5
+  block node=14 (0,60) 15x10 margin=[0 85 0 0]
+    line (0,60) 15x10 baseline=8 visible=[..10]
+      text node=14 (10,60) 20x10 baseline=8 "XY"
+      text node=15 (0,60) 20x10 baseline=8 "ab"
+  block node=16 (0,70) 50x15 margin=[0 50 0 0]
+    block anonymous (0,70) 50x10
+      line (0,70) 50x10 baseline=8 visible=[..30]
+        text node=16 (30,70) 20x10 baseline=8 "XY"
+        text node=17 (0,70) 80x10 baseline=8 "abcdefgh"
+    block node=18 (0,80) 50x5
+  block node=19 (0,85) 50x10 margin=[0 50 0 0]
+    line (0,85) 50x10 baseline=8 visible=[..30]
+      text node=19 (30,85) 20x10 baseline=8 "XY"
+      text node=20 (0,85) 10x10 baseline=8 "a"
+      inline node=21 (10,85) 70x10
+        text node=22 (10,85) 70x10 baseline=8 "bcdefgh"
+      text node=23 (80,85) 20x10 baseline=8 "ij"
+  block node=24 (0,95) 30x10 margin=[0 70 0 0]
+    line (0,95) 30x10 baseline=8 visible=[..10]
+      text node=24 (10,95) 20x10 baseline=8 ">>"
+      text node=25 (-20,95) 80x10 baseline=8 "abcdefgh"
+  block node=26 (0,105) 45x10 margin=[0 55 0 0]
+    line (0,105) 45x10 baseline=8 visible=[..40]
+      text node=27 (0,105) 80x10 baseline=8 "abcdefgh"
+  block node=28 (0,115) 50x10 margin=[0 50 0 0]
+    line (0,115) 50x10 baseline=8 visible=[..40]
+      text node=28 (40,115) 10x10 baseline=8 "…"
+      text node=29 (0,115) 80x10 baseline=8 "abcdefgh"

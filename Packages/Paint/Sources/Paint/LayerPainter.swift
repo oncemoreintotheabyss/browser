@@ -89,7 +89,7 @@ struct LayerPainter {
 
   /// Appends a pop, or, when nothing was drawn since the matching push,
   /// removes that push instead: an empty clip or group draws nothing.
-  private mutating func close(_ pop: Command) {
+  mutating func close(_ pop: Command) {
     switch (commands.last, pop) {
     case (.pushClip?, .popClip), (.pushRoundedClip?, .popClip), (.pushOpacity?, .popOpacity),
       (.pushTransform?, .popTransform):
@@ -162,9 +162,7 @@ struct LayerPainter {
       guard case .box(let box) = child else {
         let lineOrigin = placed.origin.offset(by: child.rectangle.origin)
         line = Rectangle(origin: lineOrigin, size: child.rectangle.size)
-        for item in child.children {
-          paintInlineLevel(item, parentOrigin: lineOrigin)
-        }
+        paintItems(of: child, at: lineOrigin)
         line = nil
         continue
       }
@@ -176,7 +174,7 @@ struct LayerPainter {
 
   /// One fragment on a line: a run of text, a piece of an inline box with
   /// what is inside it, or an inline-block, painted whole.
-  private mutating func paintInlineLevel(_ fragment: Fragment, parentOrigin: Point) {
+  mutating func paintInlineLevel(_ fragment: Fragment, parentOrigin: Point) {
     if case .text(let text) = fragment {
       paintText(text, parentOrigin: parentOrigin)
       return

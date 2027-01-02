@@ -1,0 +1,1 @@
+- Hide what text-overflow hides, and draw the ellipses.

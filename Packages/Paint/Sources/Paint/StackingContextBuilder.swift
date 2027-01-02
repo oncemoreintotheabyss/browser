@@ -37,7 +37,8 @@ struct StackingContextBuilder {
     for fragment in fragments {
       guard case .box(let box) = fragment else {
         let origin = parentOrigin.offset(by: fragment.rectangle.origin)
-        collect(fragment.children, in: block, lineOrigin: origin, clips: clips, into: &context)
+        let lineClips = clips + hiddenOverflow(of: fragment, at: origin)
+        collect(fragment.children, in: block, lineOrigin: origin, clips: lineClips, into: &context)
         continue
       }
       let placed = PlacedBox(box: box, parentOrigin: parentOrigin)
@@ -94,6 +95,12 @@ struct StackingContextBuilder {
       return ContainingBoxes(viewport: viewport)
     }
     return ContainingBoxes(placed: block, style: style)
+  }
+
+  /// The clip that hides what `text-overflow` hides of a line at `origin`.
+  private func hiddenOverflow(of fragment: Fragment, at origin: Point) -> [Command] {
+    guard case .line(let line) = fragment, let truncation = line.truncation else { return [] }
+    return [truncation.clip(at: origin)]
   }
 
   private func clip(of placed: PlacedBox) -> [Command] {

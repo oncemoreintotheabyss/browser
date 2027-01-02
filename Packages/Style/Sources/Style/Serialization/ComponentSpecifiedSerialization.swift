@@ -64,7 +64,7 @@ public enum ComponentSpecifiedSerialization {
     case "color-scheme": colorScheme(components)
     case "content": ContentSpecifiedSerialization.value(of: components)
     case "grid-auto-flow": gridAutoFlow(components)
-    case "grid-template-areas", "grid-template-columns", "grid-template-rows":
+    case "grid-template-areas", "grid-template-columns", "grid-template-rows", "text-overflow":
       parsedValue(of: name, components)
     case "counter-increment":
       CounterSpecifiedSerialization.value(of: components, defaultValue: 1)

@@ -21,6 +21,9 @@ struct LineBoxBuilder {
   /// How much wider justification made each space, or nil when it did not.
   var spaceJustification: Double?
 
+  /// The `text-overflow` of the line, or nil when nothing of it is hidden.
+  var overflow: LineOverflow?
+
   /// The line fragment for `items`, which take `width`, of which
   /// `hangingWidth` hangs at the end. `origin` is the top-left corner of the
   /// line box in the block container's border box.
@@ -54,15 +57,16 @@ struct LineBoxBuilder {
     for (kind, height) in lineRelative where kind == .bottom {
       extent.top = min(extent.top, extent.bottom - height)
     }
+    let left = alignmentOffset(contentWidth: width - hangingWidth)
     let placement = FragmentPlacement(
       content: content,
       measurer: measurer,
       lineTop: extent.top,
       lineBottom: extent.bottom,
-      offset: alignmentOffset(contentWidth: width - hangingWidth),
+      offset: left,
       spaceJustification: spaceJustification
     )
-    return LineFragment(
+    let line = LineFragment(
       rectangle: Rectangle(
         left: origin.x,
         top: origin.y,
@@ -72,6 +76,17 @@ struct LineBoxBuilder {
       baseline: -extent.top,
       children: aligned.map { placement.fragment(for: $0, parentBaseline: 0, parentOrigin: .zero) }
     )
+    return truncated(line, left: left, right: left + width - hangingWidth)
+  }
+
+  /// `line` with what `text-overflow` hides of it, whose content goes from
+  /// `left` to `right`.
+  private func truncated(_ line: LineFragment, left: Double, right: Double) -> LineFragment {
+    guard let overflow else { return line }
+    var line = line
+    line.truncation = LineTruncator(overflow: overflow, style: container, measurer: measurer)
+      .truncation(of: line, contentLeft: left, contentRight: right)
+    return line
   }
 
   /// The heights of the aligned subtrees of every item aligned to the top or

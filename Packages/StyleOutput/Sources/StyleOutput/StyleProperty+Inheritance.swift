@@ -110,6 +110,7 @@ extension StyleProperty {
       .tableLayout,
       .textDecorationColor, .textDecorationLine, .textDecorationStyle,
       .textDecorationThickness,
+      .textOverflow,
       .textUnderlineOffset,
       .top,
       .transform,

@@ -41,6 +41,9 @@ struct LineFrame: Sendable {
 struct InlineLayout {
   let measurer: StyledTextMeasurer
 
+  /// The `text-overflow` of the lines, or nil when nothing of them is hidden.
+  var overflow: LineOverflow?
+
   /// The line boxes and the floats among them, and the distance from the
   /// top of the content box to the bottom of the last line.
   struct Result {
@@ -89,6 +92,7 @@ struct InlineLayout {
       content: content,
       container: container,
       measurer: measurer,
+      overflow: overflow,
       source: LineSource(content: content, measurer: measurer.measurer),
       placement: LinePlacement(content: content, measurer: measurer)
     )
@@ -130,6 +134,7 @@ struct InlineLayout {
     let content: InlineContent
     let container: ComputedStyle
     let measurer: StyledTextMeasurer
+    let overflow: LineOverflow?
     var source: LineSource
     let placement: LinePlacement
 
@@ -270,7 +275,8 @@ struct InlineLayout {
         container: container,
         available: band.width,
         indent: indent,
-        spaceJustification: justified?.perSpace
+        spaceJustification: justified?.perSpace,
+        overflow: overflow
       ).line(
         placed.items,
         width: placed.width,

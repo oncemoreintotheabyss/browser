@@ -69,6 +69,7 @@ public enum SpecifiedValue: Sendable, Hashable {
   case shadows([SpecifiedShadow])
   /// `text-decoration-line` other than `none`.
   case textDecorationLine(TextDecorationLine)
+  case textOverflow(TextOverflow)
   /// A list of times in seconds: `transition-delay` and the other timing
   /// properties.
   case times([Double])

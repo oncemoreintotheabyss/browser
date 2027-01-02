@@ -129,7 +129,7 @@ struct LayerPainter {
   /// block-level descendants of a box, in tree order, apart from a table's
   /// (`paintTableBackgrounds`).
   mutating func paintBlockBackgrounds(in placed: PlacedBox) {
-    if holdsTableRows(placed.box) { return paintTableBackgrounds(in: placed) }
+    if holdsTableCells(placed.box) { return paintTableBackgrounds(in: placed) }
     for child in placed.box.children {
       guard case .box(let box) = child, isInFlowBlock(box) else { continue }
       let childPlaced = PlacedBox(box: box, parentOrigin: placed.origin)
@@ -227,7 +227,8 @@ struct LayerPainter {
       for: decorating, rectangle: rectangle, baseline: origin.y, layer: .overText)
   }
 
-  /// A box's background and border, unless it is not visible.
+  /// A box's background and border, unless it is not visible or is a table's
+  /// row or row group, whose background is painted in its cells.
   ///
   /// [CSS 2, section 11.2](https://drafts.csswg.org/css2/#visibility):
   /// with `visibility: hidden` "The generated box is invisible (fully
@@ -235,7 +236,7 @@ struct LayerPainter {
   /// descendants of the element will be visible if they have
   /// 'visibility: visible'." `collapse` means the same outside tables.
   mutating func paintDecorations(of placed: PlacedBox) {
-    guard let node = placed.box.node else { return }
+    guard let node = placed.box.node, !isTrack(placed.box) else { return }
     let style = styledTree.style(of: node)
     guard style.visibility == .visible else { return }
     let decorations = BoxDecorations(
@@ -289,7 +290,7 @@ struct LayerPainter {
     )
   }
 
-  private func isLayer(_ box: BoxFragment) -> Bool {
+  func isLayer(_ box: BoxFragment) -> Bool {
     guard let node = box.node else { return false }
     return PaintRole(style: styledTree.style(of: node), kind: box.kind, isRoot: false).isLayer
   }

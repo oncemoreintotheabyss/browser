@@ -1,0 +1,1 @@
+- Fixed the backgrounds of table rows and columns around positioned cells and rows.

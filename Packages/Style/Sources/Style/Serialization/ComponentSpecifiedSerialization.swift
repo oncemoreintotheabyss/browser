@@ -58,6 +58,7 @@ public enum ComponentSpecifiedSerialization {
   /// A longhand whose value is a list, written whole.
   private static func wholeValue(of name: String, _ components: [CSSComponentValue]) -> String? {
     switch name {
+    case "aspect-ratio": parsedValue(of: name, components)
     case "background-image": BackgroundImageSpecifiedSerialization.value(of: components)
     case "background-clip", "background-position-x", "background-position-y",
       "background-repeat", "background-size":

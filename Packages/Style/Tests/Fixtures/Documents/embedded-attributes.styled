@@ -115,6 +115,7 @@ html
       display: inline-block;
     "\n"
     video
+      aspect-ratio: auto 320 / 180;
       height: 180px;
       width: 320px;
     "\n"

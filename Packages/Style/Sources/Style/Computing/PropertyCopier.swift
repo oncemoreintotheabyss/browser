@@ -63,6 +63,7 @@ enum PropertyCopier {
     .borderTopWidth: copier(\.borderTopWidth),
     .bottom: copier(\.bottom),
     .boxShadow: copier(\.boxShadow),
+    .aspectRatio: copier(\.aspectRatio),
     .boxSizing: copier(\.boxSizing),
     .captionSide: copier(\.captionSide),
     .clear: copier(\.clear),

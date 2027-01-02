@@ -19,7 +19,7 @@ enum PresentationalHints {
     case "body":
       return BodyMarginHints.declarations(of: element, in: dom)
         + ColorHints.declarations(of: element, in: dom)
-    case "embed", "iframe", "img", "input", "object", "video":
+    case "canvas", "embed", "iframe", "img", "input", "object", "video":
       return EmbeddedHints.declarations(of: element, in: dom)
     case "col", "table", "tbody", "td", "tfoot", "th", "thead", "tr":
       return TableHints.declarations(of: element, in: dom)

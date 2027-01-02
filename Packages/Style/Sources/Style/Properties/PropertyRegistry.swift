@@ -21,6 +21,7 @@ enum PropertyRegistry {
     "animation-delay": TimingProperties.animationDelay,
     "animation-duration": TimingProperties.animationDuration,
     "animation-timing-function": TimingProperties.animationTimingFunction,
+    "aspect-ratio": AspectRatioProperty.definition,
     "background": BackgroundProperties.background,
     "background-attachment": BackgroundProperties.backgroundAttachment,
     "background-clip": BackgroundProperties.backgroundClip,

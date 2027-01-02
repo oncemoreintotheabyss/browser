@@ -50,9 +50,10 @@ enum KeywordSerialization {
     }
   }
 
-  /// The properties that count lines or characters, and `initial-letter`.
+  /// The properties that count lines or characters, `initial-letter`, and `aspect-ratio`.
   private static func lineCount(of property: StyleProperty, in style: ComputedStyle) -> String {
     switch property {
+    case .aspectRatio: aspectRatio(style.aspectRatio)
     case .columnSpan: columnSpan(style.columnSpan)
     case .hyphenateLimitChars: hyphenateLimitChars(style.hyphenateLimitChars)
     case .hyphenateLimitLines: hyphenateLimitLines(style.hyphenateLimitLines)

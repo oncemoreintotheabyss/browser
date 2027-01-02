@@ -1,0 +1,12 @@
+aspect-ratio: auto;
+aspect-ratio: 16;
+aspect-ratio: 16/9;
+aspect-ratio: auto 16 / 9;
+aspect-ratio: 16.3 / 9.4 auto;
+aspect-ratio: calc(8 * 2) / calc(3 - 4);
+aspect-ratio: 0 / 0;
+aspect-ratio: 16 9;
+aspect-ratio: 16 / -9;
+aspect-ratio: 16 /;
+aspect-ratio: 16px / 9px;
+aspect-ratio: auto 1 / 1 auto;

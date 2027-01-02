@@ -5,6 +5,7 @@ struct BoxGroup: Hashable, Sendable {
   var baselineShift = BaselineShift.zero
   var baselineSource = BaselineSource.auto
   var boxShadow: [Shadow] = []
+  var aspectRatio = AspectRatio.auto
   var boxSizing = BoxSizing.contentBox
   var clear = Clear.none
   var columnSpan = ColumnSpan.none
@@ -42,6 +43,7 @@ struct BoxGroup: Hashable, Sendable {
     baselineShift = try container.value(of: .baselineShift, default: baselineShift)
     baselineSource = try container.value(of: .baselineSource, default: baselineSource)
     boxShadow = try container.value(of: .boxShadow, default: boxShadow)
+    aspectRatio = try container.value(of: .aspectRatio, default: aspectRatio)
     boxSizing = try container.value(of: .boxSizing, default: boxSizing)
     clear = try container.value(of: .clear, default: clear)
     columnSpan = try container.value(of: .columnSpan, default: columnSpan)
@@ -84,6 +86,7 @@ struct BoxGroup: Hashable, Sendable {
     try container.encode(baselineShift, as: .baselineShift, unless: initial.baselineShift)
     try container.encode(baselineSource, as: .baselineSource, unless: initial.baselineSource)
     try container.encode(boxShadow, as: .boxShadow, unless: initial.boxShadow)
+    try container.encode(aspectRatio, as: .aspectRatio, unless: initial.aspectRatio)
     try container.encode(boxSizing, as: .boxSizing, unless: initial.boxSizing)
     try container.encode(clear, as: .clear, unless: initial.clear)
     try container.encode(columnSpan, as: .columnSpan, unless: initial.columnSpan)
@@ -153,6 +156,12 @@ extension ComputedStyle {
   public var boxShadow: [Shadow] {
     get { box.value.boxShadow }
     set { box.value.boxShadow = newValue }
+  }
+
+  /// `aspect-ratio`. Initial value: `auto`.
+  public var aspectRatio: AspectRatio {
+    get { box.value.aspectRatio }
+    set { box.value.aspectRatio = newValue }
   }
 
   /// `box-sizing`. Initial value: `content-box`.

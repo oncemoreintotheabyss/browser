@@ -1,0 +1,24 @@
+aspect-ratio: auto
+  aspect-ratio: auto
+aspect-ratio: 16
+  aspect-ratio: ratio(width: 16.0, height: 1.0)
+aspect-ratio: 16/9
+  aspect-ratio: ratio(width: 16.0, height: 9.0)
+aspect-ratio: auto 16 / 9
+  aspect-ratio: autoOr(width: 16.0, height: 9.0)
+aspect-ratio: 16.3 / 9.4 auto
+  aspect-ratio: autoOr(width: 16.3, height: 9.4)
+aspect-ratio: calc(8 * 2) / calc(3 - 4)
+  aspect-ratio: ratio(width: 16.0, height: 0.0)
+aspect-ratio: 0 / 0
+  aspect-ratio: ratio(width: 0.0, height: 0.0)
+aspect-ratio: 16 9
+  invalid
+aspect-ratio: 16 / -9
+  invalid
+aspect-ratio: 16 /
+  invalid
+aspect-ratio: 16px / 9px
+  invalid
+aspect-ratio: auto 1 / 1 auto
+  invalid

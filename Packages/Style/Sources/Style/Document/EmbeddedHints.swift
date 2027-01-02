@@ -4,28 +4,44 @@ import StyleOutput
 
 /// The presentational hints of images and other embedded content: `align`,
 /// `hspace`, `vspace`, `border`, an `iframe`'s `frameborder`, and the
-/// dimension attributes (``ImageDimensions``).
+/// dimension attributes (``ImageDimensions``), which give some of them an
+/// `aspect-ratio` too.
 ///
 /// [HTML Standard, section 15.4.3](https://html.spec.whatwg.org/multipage/rendering.html#attributes-for-embedded-content-and-images)
 enum EmbeddedHints {
   static func declarations(of element: NodeID, in dom: DOMTree) -> [CascadeDeclaration] {
     let dimensions = ImageDimensions.declarations(of: element, in: dom)
+    let ratio = ImageDimensions.aspectRatio(of: element, in: dom)
     switch dom.localName(of: element) {
+    case "canvas":
+      return canvasRatio(element, in: dom)
     case "embed":
       return dimensions + alignment(of: element, in: dom) + spacing(of: element, in: dom)
     case "iframe":
       return dimensions + alignment(of: element, in: dom) + frameBorder(of: element, in: dom)
-    case "img", "object":
-      return dimensions + image(element, in: dom)
+    case "img":
+      return dimensions + ratio + image(element, in: dom)
     case "input":
       // "input elements whose type attribute is in the Image Button state"
       let type = dom.attribute(localName: "type", namespace: nil, of: element)
-      return type?.asciiLowercased() == "image" ? dimensions + image(element, in: dom) : []
+      return type?.asciiLowercased() == "image" ? dimensions + ratio + image(element, in: dom) : []
+    case "object":
+      return dimensions + image(element, in: dom)
     case "video":
-      return dimensions
+      return dimensions + ratio
     default:
       return []
     }
+  }
+
+  /// A `canvas`'s `width` and `height` "map to the aspect-ratio property", both parsed as
+  /// non-negative integers.
+  private static func canvasRatio(_ canvas: NodeID, in dom: DOMTree) -> [CascadeDeclaration] {
+    let sides = ["width", "height"].compactMap {
+      dom.attribute(localName: $0, namespace: nil, of: canvas).flatMap(NonNegativeInteger.parse)
+    }
+    guard sides.count == 2 else { return [] }
+    return [ImageDimensions.aspectRatio(width: Double(sides[0]), height: Double(sides[1]))]
   }
 
   private static func image(_ element: NodeID, in dom: DOMTree) -> [CascadeDeclaration] {

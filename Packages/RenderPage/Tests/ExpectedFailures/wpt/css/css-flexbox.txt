@@ -56,7 +56,6 @@ balance/balance-zero-size.html
 baseline-outside-flex-item.html
 baseline-synthesis-001.html
 baseline-synthesis-002.html
-canvas-contain-size.html
 content-height-with-scrollbars.html
 cross-axis-scrollbar.html
 css-flexbox-row-reverse.html

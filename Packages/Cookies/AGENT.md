@@ -59,6 +59,7 @@ Foundation and the SDK's `SQLite3` module from the system.
 In HTTP-network-or-cache fetch, when credentials are included, before sending: `let value = try await store.cookieString(for: request)` and, if `value` is not empty, append (`Cookie`, `value`) to the request's header list.
 After the response arrives (not for a 1xx), for each `Set-Cookie` value separately (never combined): `try await store.receive(setCookie: value, for: request)`.
 The `CookieRequest` for both is the request's current URL, `SameSiteStatus(url: currentURL, siteForCookies: client's site for cookies, or nil when there is no client)`, `api: .http`, the current method, and `isTopLevelNavigation` true for a navigation request of a top-level traversable.
+A request redirected through another site is `.crossSite` whatever its current URL (Fetch's redirect-taint).
 Each redirect hop is a new request: store that hop's `Set-Cookie`s against that hop's URL before following it.
 
 ## Conformance

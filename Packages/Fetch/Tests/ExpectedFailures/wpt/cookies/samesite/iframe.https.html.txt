@@ -1,4 +1,2 @@
 Cross-site navigating to same-host fetches are cross-site
 Cross-site navigating to subdomain fetches are cross-site-site
-Cross-site redirecting to same-host fetches are cross-site
-Cross-site redirecting to subdomain fetches are cross-site

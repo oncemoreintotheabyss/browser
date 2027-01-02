@@ -20,7 +20,7 @@ import WebURL
   static func cookies(_ request: Request) async throws -> String? {
     let network = FixtureNetwork()
     _ = await Fetcher(network: network, cookieStore: try await store()).fetch(request)
-    return network.requests.first?.headerList.get("Cookie")
+    return network.requests.last?.headerList.get("Cookie")
   }
 
   static func subresource(from page: String, hasCrossSiteAncestor: Bool = false) -> Request {
@@ -58,5 +58,28 @@ import WebURL
     var request = Request(url: WebURL("https://fixture.test/script")!)
     request.credentialsMode = .include
     #expect(try await Self.cookies(request)?.contains("strict=1") == true)
+  }
+
+  /// A page's own request, redirected to `https://fixture.test/script` by `host`.
+  static func redirectedSubresource(through host: String) -> Request {
+    var request = subresource(from: "https://fixture.test/page")
+    request.urlList = [WebURL("https://\(host)/fixture-host-redirect")!]
+    request.origin = .origin(WebURL("https://fixture.test/")!.origin)
+    return request
+  }
+
+  @Test func aRequestRedirectedThroughAnotherSiteIsCrossSite() async throws {
+    #expect(try await Self.cookies(Self.redirectedSubresource(through: "elsewhere.test")) == nil)
+  }
+
+  @Test func aRequestRedirectedWithinItsSiteIsSameSite() async throws {
+    let cookies = try await Self.cookies(Self.redirectedSubresource(through: "www.fixture.test"))
+    #expect(cookies?.contains("strict=1") == true)
+    #expect(cookies?.contains("lax=1") == true)
+  }
+
+  @Test func aTopLevelNavigationRedirectedThroughAnotherSiteGetsLaxCookies() async throws {
+    let request = Request.navigation(to: WebURL("https://elsewhere.test/fixture-host-redirect")!)
+    #expect(try await Self.cookies(request) == "lax=1")
   }
 }

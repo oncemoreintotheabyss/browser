@@ -13,12 +13,11 @@ struct DocumentViolations: CSPViolationReporter {
 }
 
 extension SecurityPolicyViolation {
-  /// The violation of a request, whose blocked URI is a URL.
+  /// The violation as the event for it gives it, its blocked URI as a report has it.
   init(_ violation: CSPViolation) {
-    let blockedURI =
-      if case .url(let url) = violation.resource { CSPViolationReport.stripped(url) } else { "" }
     self.init(
-      effectiveDirective: violation.effectiveDirective, blockedURI: blockedURI,
+      effectiveDirective: violation.effectiveDirective,
+      blockedURI: CSPViolationReport(violation).blockedURL,
       sample: violation.sample, originalPolicy: violation.policy.serialized,
       isReportOnly: violation.disposition == .report)
   }

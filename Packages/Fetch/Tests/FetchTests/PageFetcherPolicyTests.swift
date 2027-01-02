@@ -54,6 +54,17 @@ import WebURL
     #expect(violations.reported.map(\.blockedURI) == [Self.redirected])
   }
 
+  @Test func aBlockedCrossOriginFrameIsNamedByItsOrigin() async {
+    let page = "https://fixture.test/page"
+    let fetcher = fetcher(policy: "frame-src 'self'", of: page)
+    let frame = ResourceRequest(
+      url: "https://elsewhere.test/frame?secret", mode: "navigate", destination: "iframe",
+      client: ResourceClient(url: page))
+
+    #expect(await response(frame, from: fetcher) == nil)
+    #expect(violations.reported.map(\.blockedURI) == ["https://elsewhere.test"])
+  }
+
   @Test func anotherDocumentsPolicyDoesNotApply() async {
     let fetcher = fetcher(policy: "connect-src 'none'", of: "https://fixture.test/frame")
     let url = "https://fixture.test/top.txt"

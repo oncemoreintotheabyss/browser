@@ -1,6 +1,2 @@
-Cross-site redirecting to cross-site top-level form POSTs are cross-site
 Cross-site redirecting to same-host top-level form POSTs are cross-site
 Cross-site redirecting to subdomain top-level form POSTs are cross-site
-Cross-site top-level form POSTs are cross-site
-Same-host redirecting to cross-site top-level form POSTs are cross-site
-Subdomain redirecting to cross-site top-level form POSTs are cross-site

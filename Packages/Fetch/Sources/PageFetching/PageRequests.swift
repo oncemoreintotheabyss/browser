@@ -45,8 +45,8 @@ struct PageRequests: Sendable {
   }
 
   /// The request's client: the page, for a request from the page's own document or one that
-  /// names no document; for one from an iframe's or a popup's document, that document, with its URL,
-  /// origin, referrer policy, and ancestors, and the page's other policies.
+  /// names no document; for one from an iframe's or a popup's document, that document, with
+  /// its URL, origin, referrer policy, and ancestors, and the page's other policies.
   private func requestClient(for document: ResourceClient?, origin: RequestOrigin)
     -> RequestClient
   {

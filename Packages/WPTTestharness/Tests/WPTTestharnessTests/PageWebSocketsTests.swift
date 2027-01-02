@@ -36,11 +36,13 @@ private struct NoComputedStyle: ComputedStyleReading {
 
   private func run(
     _ path: String, webSockets: (any WebSocketConnecting)?,
-    policies: (any DocumentPolicies)? = nil, fetcher: (any ResourceFetching)? = nil
+    policies: (any DocumentPolicies)? = nil, fetcher: (any ResourceFetching)? = nil,
+    clock: ManualWallClock? = nil
   ) async throws -> TestharnessResults {
     let page = TestharnessPage(
       path: path, root: Self.package.appending(path: "Tests/Fixtures/wpt"),
-      resources: Self.package.appending(path: "Suites/wpt/resources"), wallClock: clock)
+      resources: Self.package.appending(path: "Suites/wpt/resources"),
+      wallClock: clock ?? self.clock)
     return try await page.run(
       engine: JavaScriptCoreEngine(), selectors: NoSelectors(), computedStyle: NoComputedStyle(),
       headerRules: PermissiveHeaderRules(), urls: FoundationURLs(), encodings: PageEncodings(),
@@ -133,20 +135,19 @@ private struct NoComputedStyle: ComputedStyleReading {
   }
 
   @Test func aPageWithNoConnectionsRunsAsItDoesWithoutTheService() async throws {
-    var waits = 0
-    clock.onWait = { _ in waits += 1 }
+    for service in [nil, webSockets] {
+      var waits = 0
+      let clock = ManualWallClock()
+      clock.onWait = { _ in waits += 1 }
 
-    let without = try await run(
-      "slow-fetch-clock.any.js", webSockets: nil, fetcher: ClockedFetcher(clock: clock))
-    let results = try await run(
-      "slow-fetch-clock.any.js", webSockets: webSockets,
-      fetcher: ClockedFetcher(clock: ManualWallClock()))
+      let results = try await run(
+        "slow-fetch-clock.any.js", webSockets: service, fetcher: ClockedFetcher(clock: clock),
+        clock: clock)
 
-    #expect(without.harnessStatus == .completed)
-    #expect(results.harnessStatus == .completed)
-    #expect(without.caseResults.map(\.outcome) == [.pass, .pass, .pass])
-    #expect(results.caseResults.map(\.outcome) == [.pass, .pass, .pass])
-    #expect(waits == 0)
+      #expect(results.harnessStatus == .completed)
+      #expect(results.caseResults.map(\.outcome) == [.pass, .pass, .pass])
+      #expect(waits == 0)
+    }
   }
 
   @Test func thePoliciesConnectionsReplaceTheCallers() async throws {

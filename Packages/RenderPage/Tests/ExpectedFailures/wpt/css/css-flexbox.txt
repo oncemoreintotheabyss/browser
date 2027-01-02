@@ -97,7 +97,6 @@ flex-item-z-ordering-002.html
 flex-margin-no-collapse.html
 flex-minimum-width-flex-items-001.xht
 flex-minimum-width-flex-items-003.xht
-flex-minimum-width-flex-items-012.html
 flex-svg-no-intrinsic-column-001.html
 flexbox-align-self-baseline-compatability.html
 flexbox-align-self-baseline-horiz-006.xhtml
@@ -146,7 +145,6 @@ flexbox-justify-content-vert-005.xhtml
 flexbox-justify-content-vert-006.xhtml
 flexbox-justify-content-wmvert-001.xhtml
 flexbox-mbp-horiz-002v.xhtml
-flexbox-min-width-auto-002c.html
 flexbox-min-width-auto-005.html
 flexbox-min-width-auto-006.html
 flexbox-order-only-flexitems.html

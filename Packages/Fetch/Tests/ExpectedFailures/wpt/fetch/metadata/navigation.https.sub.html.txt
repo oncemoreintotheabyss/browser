@@ -1,3 +1,0 @@
-undefined: sec-fetch-dest
-undefined: sec-fetch-mode
-undefined: sec-fetch-site

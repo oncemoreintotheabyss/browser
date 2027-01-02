@@ -108,7 +108,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   So do the pages that test a cross-origin script in the markup (#4066): `corb/script-js-mislabeled-as-html*.sub.html` and `orb/tentative/script-*.sub.html`, of which the UTF-16 one fails until ORB knows the element's charset (#4109).
   `orb/tentative/status.sub.html` would pass only because something is missing, so it is not run: it wants `error` from a `video`, as every media load gives.
   Each page's `Fetcher` keeps its cookies in an `InMemoryCookieStore` of its own, which the page's `document.cookie` reads and writes.
-- `fetch/content-length/content-length.html`, run whole the same way with its own document fetched from wptserve too, since its response is what it tests (`WPTOwnDocumentTests`, #4048).
+- `fetch/content-length/content-length.html` and `fetch/metadata/navigation.https.sub.html`, run whole the same way with their own documents fetched from wptserve too, since that response, or the headers of the request for it, are what they test (`WPTOwnDocumentTests`, #4048).
 - The `cookies/samesite/` pages, run whole the same way (`WPTCookiePageTests`, #2623, #2624) and reported in Cookies' "wpt cookies" row: Cookies cannot depend on Fetch.
   The failures are of two kinds.
   A request back to the page's site after a redirect through another site sends its `SameSite=Strict` and `Lax` cookies, as draft-ietf-httpbis-rfc6265bis-22 5.2 and Chrome do and Fetch's "determine the same-site mode" does not: which to follow is still open (#4134), and the two such cases of `fetch.https.html` are listed as upstream errata until it is decided.
@@ -118,6 +118,7 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   A page's `Referrer-Policy` and `Content-Security-Policy` come from the `.headers` file beside it (`WPTPageHeaders`), as its client's referrer policy and CSP list; a `<meta name="referrer">` in its markup (`WPTPageMetaReferrer`, read with HTMLParser's tokenizer) replaces the header's policy.
   A page's URLs resolve against its document base URL, its first `base` element's, as HTMLElements computes it (`PageBaseURLs`, #3132).
   A request whose `ResourceClient` is a frame's document has that document as its client instead (#2411): its URL, origin, srcdoc ancestor, and referrer policy, with the page's other policies.
+  A top-level navigation that names no client is the page's own, which goes out as the browser's (`Request.navigation(to:)`, #4128).
   Not run: the `.html` pages that need workers, service workers, images, or style sheets, and `idlharness.https.any.js` (WebIDL's).
   A page is served from `http://web-platform.test:8000`, an `.https.` page from `https://web-platform.test:8443`, and an `.h2.` page over HTTP/2 from `https://web-platform.test:9000` (`WPTPageRun.origin`).
   `fetch()` streams: `PageFetcher.fetchStreaming` answers with the head, reads the body ahead of the page into a buffer of up to 1 MB (`PageResponseBody`), as a browser's network layer does, so a body the page never reads still frees its connection, and an abort cancels the fetch or its body, closing the connection (#1911).

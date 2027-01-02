@@ -1,0 +1,1 @@
+- Sent a page's own document as the browser's navigation, with no client, when its request names none.

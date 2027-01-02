@@ -12,6 +12,7 @@ struct PageRequests: Sendable {
   /// The request, or nil when its URL does not parse.
   func request(for resource: ResourceRequest) -> Request? {
     guard let url = WebURL(resource.url) else { return nil }
+    if isBrowsersNavigation(resource) { return .navigation(to: translation.outgoing(url)) }
     var request = Request(url: translation.outgoing(url))
     request.method = Method(resource.method)
     request.headerList = HeaderList(resource.headers.map { Header(name: $0.name, value: $0.value) })
@@ -34,6 +35,13 @@ struct PageRequests: Sendable {
     request.client = requestClient(for: resource.client, origin: request.origin)
     request.isUnsafeRequest = resource.isUnsafeRequest
     return request
+  }
+
+  /// Whether the request is for the page's own document, opened from outside any page, as from
+  /// the address bar: a top-level navigation that no document asked for. A popup's names the
+  /// document that opened it.
+  private func isBrowsersNavigation(_ resource: ResourceRequest) -> Bool {
+    resource.client == nil && resource.mode == "navigate" && resource.destination == "document"
   }
 
   /// The request's client: the page, for a request from the page's own document or one that

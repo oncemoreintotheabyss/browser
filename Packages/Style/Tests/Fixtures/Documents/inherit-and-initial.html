@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+#parent {
+  align-content: center;
+  align-items: end;
+  align-self: start;
+  column-gap: 1px;
+  flex: 2 3 4px;
+  flex-flow: column wrap;
+  grid-area: 1 / 2 / 3 / 4;
+  grid-auto-columns: 5px;
+  grid-auto-flow: column;
+  grid-auto-rows: 6px;
+  grid-template: "a b" 7px / 8px 9px;
+  justify-content: space-between;
+  justify-items: center;
+  justify-self: end;
+  letter-spacing: 10px;
+  line-break: strict;
+  order: 11;
+  row-gap: 12px;
+  tab-size: 13;
+  word-spacing: 14px;
+}
+#inherit { all: inherit; }
+#initial { all: initial; }
+</style>
+</head>
+<body><div id="parent"><p id="inherit"></p><p id="initial"></p></div></body>
+</html>

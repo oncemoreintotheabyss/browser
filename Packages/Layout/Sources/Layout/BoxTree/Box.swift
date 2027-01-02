@@ -53,6 +53,13 @@ struct Box: Hashable, Sendable {
   /// for its lines, or nil when it has none or the box is not anonymous.
   var lineOverflow: LineOverflow?
 
+  /// The element an anonymous block is in, whose style its text marks have,
+  /// or nil when the box is not one.
+  var enclosingNode: StyledNodeID?
+
+  /// How many lines show in a line-clamp container, or nil in any other box.
+  var lineClamp: Int?
+
   /// Whether this is the root element's box.
   var isRoot = false
 

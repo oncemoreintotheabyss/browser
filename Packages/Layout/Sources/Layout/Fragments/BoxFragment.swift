@@ -76,6 +76,11 @@ public struct BoxFragment: Sendable, Hashable, Codable {
   /// [CSS Tables 3, section 5.2](https://drafts.csswg.org/css-tables-3/#empty-cell-rendering)
   public var isHiddenEmptyCell: Bool?
 
+  /// True for a box after the clamp point of a line-clamp container: see
+  /// ``Fragment/isSuppressed``. Nil for every other box, those inside a
+  /// suppressed one included.
+  public var isSuppressed: Bool?
+
   /// A table's baseline, its first row's, down from the top of `borderBox`;
   /// nil for a box whose baselines are its lines'.
   var tableBaseline: Double?

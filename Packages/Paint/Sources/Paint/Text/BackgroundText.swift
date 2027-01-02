@@ -23,7 +23,7 @@ struct BackgroundText {
   }
 
   private func glyphRuns(inChildrenOf box: BoxFragment, origin: Point) -> [GlyphRun] {
-    box.children.flatMap { glyphRuns(in: $0, parentOrigin: origin) }
+    box.shownChildren.flatMap { glyphRuns(in: $0, parentOrigin: origin) }
   }
 
   private func glyphRuns(in fragment: Fragment, parentOrigin: Point) -> [GlyphRun] {

@@ -162,6 +162,7 @@ public enum StyleProperty: String, Sendable, Hashable, Codable, CaseIterable, Co
   case textDecorationStyle = "text-decoration-style"
   case textDecorationThickness = "text-decoration-thickness"
   case textIndent = "text-indent"
+  case textJustify = "text-justify"
   case textOverflow = "text-overflow"
   case textShadow = "text-shadow"
   case textSizeAdjust = "text-size-adjust"

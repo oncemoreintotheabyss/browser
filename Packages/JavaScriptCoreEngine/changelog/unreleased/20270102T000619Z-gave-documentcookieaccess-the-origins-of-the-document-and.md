@@ -1,0 +1,1 @@
+- Gave DocumentCookieAccess the origins of the document and of those it is framed in.

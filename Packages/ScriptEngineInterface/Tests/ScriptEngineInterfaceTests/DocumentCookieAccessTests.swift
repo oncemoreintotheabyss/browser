@@ -8,11 +8,11 @@ import Testing
 private final class CookieStringsByURL: DocumentCookieAccess {
   var cookieStrings: [String: String] = [:]
 
-  func cookieString(for url: String) -> String {
+  func cookieString(for url: String, origins: [DocumentOrigin]) -> String {
     cookieStrings[url] ?? ""
   }
 
-  func receive(cookieString: String, for url: String) {
+  func receive(cookieString: String, for url: String, origins: [DocumentOrigin]) {
     cookieStrings[url] = cookieString
   }
 }
@@ -48,8 +48,10 @@ private struct NoComputedStyle: ComputedStyleReading {
   @Test func aReceivedCookieStringIsReadBackForItsURL() {
     let cookies = CookieStringsByURL()
 
-    cookies.receive(cookieString: "a=1", for: "https://example.com/")
+    let origins = [DocumentOrigin.tuple("https://example.com")]
 
-    #expect(cookies.cookieString(for: "https://example.com/") == "a=1")
+    cookies.receive(cookieString: "a=1", for: "https://example.com/", origins: origins)
+
+    #expect(cookies.cookieString(for: "https://example.com/", origins: origins) == "a=1")
   }
 }

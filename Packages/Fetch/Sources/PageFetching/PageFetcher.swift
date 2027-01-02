@@ -33,15 +33,14 @@ public final class PageFetcher: ResourceFetching {
   /// A fetcher for the page whose requests have `client`, which says its URL, origin, and
   /// policies. `runTask` runs each answer.
   public init(
-    fetcher: Fetcher, client: RequestClient, translation: PageURLTranslation = .none,
+    fetcher: Fetcher, client: RequestClient,
     retriesBody: @escaping BodyRetry = { _, _ in false },
     runTask: @escaping TaskRunner = { $0() }
   ) {
     self.fetcher = fetcher
     self.client = client
-    requests = PageRequests(client: client, translation: translation)
-    responses = PageResponses(
-      fetcher: fetcher, translation: translation, retriesBody: retriesBody)
+    requests = PageRequests(client: client)
+    responses = PageResponses(fetcher: fetcher, retriesBody: retriesBody)
     self.runTask = runTask
   }
 

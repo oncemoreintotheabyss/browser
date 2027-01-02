@@ -1,0 +1,1 @@
+- Moved wptserve's ports under `Fetcher` for test pages, so a page's policies match its requests.

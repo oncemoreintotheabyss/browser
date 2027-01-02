@@ -1,0 +1,1 @@
+- Moved the `content-security-policy/` pages that need a server to Fetch's conformance tests.

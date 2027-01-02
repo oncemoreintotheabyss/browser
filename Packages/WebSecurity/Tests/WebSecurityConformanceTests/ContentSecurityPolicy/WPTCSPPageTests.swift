@@ -16,7 +16,8 @@ import WPTTestharness
 /// (`PagePolicyDelivery`). Each of its frames' documents is checked against policies of its
 /// own (`PageDocumentPolicies`). The style its scripts read is Style's, less the inline styles
 /// its policies block (`PageComputedStyle`). What it fetches is answered from the checkout
-/// (`CheckoutFetcher`), so a page that needs a redirect or a handler the server runs fails.
+/// (`CheckoutFetcher`), so a page that needs a redirect or a handler the server runs fails, or
+/// runs in Fetch instead (`PagesRunInFetch`).
 ///
 /// The directories listed are those whose pages check what a policy does to scripts,
 /// styles, event handlers, nonces, and requests, less the files `PortedFiles` and
@@ -65,6 +66,7 @@ import WPTTestharness
   /// Every test file in the directories that runs here, one argument each.
   static let files: [String] = {
     let runElsewhere = PortedFiles.paths.union(EmbeddedEnforcementConformanceTests.paths)
+      .union(PagesRunInFetch.paths)
     return directories.flatMap { directory in
       let files = try? WPTTestDirectory(
         path: directory, suiteFolder: WPTNotRunYetTests.suiteFolder,

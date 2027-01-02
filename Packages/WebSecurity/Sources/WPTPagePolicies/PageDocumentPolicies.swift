@@ -2,6 +2,7 @@ public import DOM
 public import PageStyle
 public import ScriptEngineInterface
 public import WPTTestharness
+public import WebSecurity
 
 /// The Content Security Policies of one document of a page run through `WPTTestharness`
 /// (`PagePolicies`) and every check of them this package has, which the page and each of its
@@ -35,6 +36,12 @@ public final class PageDocumentPolicies: DocumentPolicies {
   }
 
   public var sandboxesOrigin: Bool { policies.sandboxesOrigin }
+
+  /// The document's CSP list as it is now, for a caller whose fetcher checks each request
+  /// itself, at each redirect and on its response too, in place of ``requestPolicy``.
+  public func cspList(of document: NodeID, in tree: DOMTree) -> CSPList {
+    policies.list(of: document, in: tree)
+  }
 
   public func setServices(of host: DocumentHost) {
     host.baseURLs = PageBaseURLs(policies: policies)

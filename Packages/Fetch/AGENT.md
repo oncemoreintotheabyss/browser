@@ -50,7 +50,9 @@ Exposed, all `Sendable`:
 
 For pages, the `PageFetching` library, for whoever connects a script engine to a page:
 
-- `PageFetcher`: `init(fetcher:client:retriesBody:runTask:)`, a page's requests over a `Fetcher` as `ScriptEngineInterface`'s `ResourceFetching`, from the page's `RequestClient` or the frame's document that made each.
+- `PageFetcher`: `init(fetcher:client:policies:retriesBody:runTask:)`, a page's requests over a `Fetcher` as `ScriptEngineInterface`'s `ResourceFetching`, from the page's `RequestClient` or the frame's document that made each.
+  `policies` gives the `DocumentRequestPolicies` of the document that makes a request (its `CSPList` as it is then, and where its violations are reported); without one, a request has the page's client's.
+  A synchronous request's violations are reported once it is answered, as the main actor is blocked until then.
   `runTask` runs each answer as one of the page's tasks; `retriesBody` is for a page whose server stalls under load, as a test page's does.
   `cancelAll()` ends the fetches of a page that is closed: none is answered, and their connections close.
 - `PageHeaderRules`: Fetch's header rules as `ScriptEngineInterface`'s `FetchHeaderRules`, for a page's `Headers`, `Request`, `Response`, and `fetch()` (#1969).
@@ -60,7 +62,7 @@ For pages, the `PageFetching` library, for whoever connects a script engine to a
 Test support, the `WPTPageFetching` library, for other packages' test targets only (#1929):
 
 - `WPTServer`: the run's wptserve as `script/wpt-server` describes it (`current`, `isAvailable`, `browserHost`, `alternateHosts`, `ports`), `url(_:subdomain:host:path:)`, and `network(wptFolder:)`, a `NetworkFrameworkHTTP` that reaches it by its host names and trusts the certificate authority in the caller's `Suites/wpt`.
-- `WPTPageFetcher`: `init(pageURL:server:wptFolder:javaScriptSyntax:)`, the `ResourceFetching` a `WPTTestharness` page sends its fetches through: a `PageFetcher` whose `Fetcher` reaches wptserve over `UsualPortsNetwork`, which moves each request to the run's port.
+- `WPTPageFetcher`: `init(pageURL:server:wptFolder:javaScriptSyntax:proxyAutoConfiguration:policies:)`, the `ResourceFetching` a `WPTTestharness` page sends its fetches through: a `PageFetcher` whose `Fetcher` reaches wptserve over `UsualPortsNetwork`, which moves each request to the run's port.
   Its `headerReferrerPolicy` is the policy the page's `.headers` file gives it, for `TestharnessPage.run(referrerPolicy:)`.
   Each request goes out from the origin its `ResourceRequest` carries, an iframe's document's own (#2283), or the page's when it carries none; the client stays the page's.
 - `WPTServerError`, what they throw.
@@ -111,6 +113,10 @@ How many pass is on the conformance site's ["wpt fetch"](https://oncemoreintothe
   `orb/tentative/status.sub.html` would pass only because something is missing, so it is not run: it wants `error` from a `video`, as every media load gives.
   Each page's `Fetcher` keeps its cookies in an `InMemoryCookieStore` of its own, which the page's `document.cookie` reads and writes.
 - `fetch/content-length/content-length.html` and `fetch/metadata/navigation.https.sub.html`, run whole the same way with their own documents fetched from wptserve too, since that response, or the headers of the request for it, are what they test (`WPTOwnDocumentTests`, #4048).
+- The `content-security-policy/` pages that need a redirect, a handler's response, or a `blob:` URL's, run whole the same way with their policies enforced (`WPTContentSecurityPolicyTests`, #3906) and reported in WebSecurity's "wpt content-security-policy" row: WebSecurity cannot depend on Fetch.
+  `WPTPageRun(path:enforcesPolicies:)` runs a page so: `Fetcher` checks each document's requests, and WebSecurity's `WPTPagePolicies` checks the rest, a `script` element's request among them, as only it has the element's nonce (`FetchedPagePolicies`).
+  So a script's redirect is not checked.
+  `frame-src-redirect.html` fails on which URL a violation names (#4243), and half of `304-response-should-update-csp.sub.html` for want of an HTTP cache (#4049).
 - The `cookies/samesite/` pages, run whole the same way (`WPTCookiePageTests`, #2623, #2624) and reported in Cookies' "wpt cookies" row: Cookies cannot depend on Fetch.
   The failures are of two kinds.
   A request back to the page's site after a redirect through another site sends its `SameSite=Strict` and `Lax` cookies, as draft-ietf-httpbis-rfc6265bis-22 5.2 and Chrome do and Fetch's "determine the same-site mode" does not: which to follow is still open (#4134), and the two such cases of `fetch.https.html` are listed as upstream errata until it is decided.

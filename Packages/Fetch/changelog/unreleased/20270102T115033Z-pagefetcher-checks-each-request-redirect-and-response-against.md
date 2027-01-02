@@ -1,0 +1,1 @@
+- `PageFetcher` checks each request, redirect, and response against the policies of the document that makes it.

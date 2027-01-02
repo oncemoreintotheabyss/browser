@@ -120,6 +120,7 @@ let package = Package(
         "MIMESniffing", "PageFetching", "ScriptEngineInterface", "TextEncoding", "WebSecurity",
         "WebURL", "WPTPageFetching", "WPTSubtests", "WPTTestharness",
         .product(name: "PageStyle", package: "Style"),
+        .product(name: "WPTPagePolicies", package: "WebSecurity"),
       ],
       swiftSettings: [
         .enableUpcomingFeature("ApproachableConcurrency")

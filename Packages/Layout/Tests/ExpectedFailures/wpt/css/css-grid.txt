@@ -81,7 +81,6 @@ grid-definition/grid-auto-repeat-min-size-003.html
 grid-definition/grid-auto-repeat-min-size-004.html
 grid-definition/grid-percentage-max-size-flex-rows-001.html
 grid-definition/grid-percentage-max-size-flex-rows-002.html
-grid-items/grid-automatic-minimum-intrinsic-aspect-ratio-001.html
 grid-items/grid-item-border-box-sizing-001.html
 grid-items/grid-item-children-percentage-resolution-001.html
 grid-items/grid-item-fixed-max-width-001.html

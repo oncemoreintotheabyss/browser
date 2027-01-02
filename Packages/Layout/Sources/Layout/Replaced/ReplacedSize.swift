@@ -40,6 +40,16 @@ struct ReplacedSize: Hashable, Sendable {
     var maximumWidth = Double.infinity
     var minimumHeight = 0.0
     var maximumHeight = Double.infinity
+
+    /// `width` held within the limits, of which the minimum wins.
+    func width(_ width: Double) -> Double {
+      max(min(width, maximumWidth), minimumWidth)
+    }
+
+    /// `height` held within the limits, of which the minimum wins.
+    func height(_ height: Double) -> Double {
+      max(min(height, maximumHeight), minimumHeight)
+    }
   }
 
   /// The size from the specified `width` and `height` (nil for `auto`) and
@@ -50,16 +60,18 @@ struct ReplacedSize: Hashable, Sendable {
     natural: Natural,
     limits: Limits
   ) {
-    let tentative = Self.tentative(width: specifiedWidth, height: specifiedHeight, natural: natural)
     guard specifiedWidth == nil, specifiedHeight == nil else {
-      // Sections 10.4 and 10.7, each dimension on its own.
-      let maximumWidth = max(limits.minimumWidth, limits.maximumWidth)
-      let maximumHeight = max(limits.minimumHeight, limits.maximumHeight)
-      width = min(max(tentative.width, limits.minimumWidth), maximumWidth)
-      height = min(max(tentative.height, limits.minimumHeight), maximumHeight)
+      // Sections 10.4 and 10.7. A limit stands in for the size it limits, so the `auto` one of
+      // the two follows from the other's used value, and then meets its own limits.
+      let tentative = Self.tentative(
+        width: specifiedWidth.map(limits.width), height: specifiedHeight.map(limits.height),
+        natural: natural)
+      width = limits.width(tentative.width)
+      height = limits.height(tentative.height)
       return
     }
-    self = Self.constrained(tentative, by: limits)
+    self = Self.constrained(
+      Self.tentative(width: nil, height: nil, natural: natural), by: limits)
   }
 
   private init(_ width: Double, _ height: Double) {

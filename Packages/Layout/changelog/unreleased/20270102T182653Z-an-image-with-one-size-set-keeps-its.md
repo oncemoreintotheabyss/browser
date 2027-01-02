@@ -1,0 +1,1 @@
+- An image with one size set keeps its ratio when `max-width`, `min-width`, `max-height`, or `min-height` changes that size.

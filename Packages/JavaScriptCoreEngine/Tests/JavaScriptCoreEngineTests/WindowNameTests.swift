@@ -27,6 +27,19 @@ import Testing
       page.messages == ["[] first true", "5 string first", "child script", "script", "[]"])
   }
 
+  /// Web IDL's attribute getter and setter: no receiver is the accessor's own window, another
+  /// realm's window is that window, and anything else throws before the value is converted.
+  @Test func theAccessorActsOnTheWindowItIsCalledOn() throws {
+    let page = try page(ManualFrames())
+    try page.run("window-name-receiver.js")
+
+    #expect(
+      page.messages == [
+        "own own own other other own", "mine theirs",
+        "true/true true/true true/true true/true true/true 0 mine", "true",
+      ])
+  }
+
   @Test func openReusesTheWindowItsTargetNames() throws {
     let frames = ManualFrames()
     let page = try page(frames)

@@ -5,9 +5,26 @@
 (function (native, bindings) {
   "use strict";
 
+  // Each window's native functions, by its global, shared by every realm.
+  const names = bindings.sharedWeakMap("windowNames");
+  names.set(globalThis, { get: native.targetName, set: native.setTargetName });
+
+  // The functions of the window an accessor is called on: this realm's own for no receiver,
+  // which `==` would also take `document.all` for, or the window the receiver is, of any realm.
+  // https://webidl.spec.whatwg.org/#dfn-attribute-getter
+  function nameOf(receiver) {
+    const isMissing = receiver === undefined || receiver === null;
+    const found = names.get(isMissing ? globalThis : bindings.windowOf(receiver));
+    if (found === undefined) throw new TypeError("Illegal invocation");
+    return found;
+  }
+
   Object.defineProperty(globalThis, "name", {
-    get() { return native.targetName(); },
-    set(value) { native.setTargetName(`${value}`); },
+    get() { return nameOf(this).get(); },
+    set(value) {
+      const target = nameOf(this);
+      target.set(`${value}`);
+    },
     enumerable: true,
     configurable: true
   });

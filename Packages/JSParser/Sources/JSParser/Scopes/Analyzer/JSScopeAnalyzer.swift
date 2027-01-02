@@ -24,9 +24,6 @@ struct JSScopeAnalyzer {
   /// Functions declared in a block in sloppy mode code, which Annex B may also bind with `var`.
   var annexBCandidates: [JSAnnexBCandidate] = []
 
-  /// Block-level function bindings declared more than once in their block.
-  var repeatedFunctionBindings: Set<JSBindingID> = []
-
   /// The scopes that hold a direct `eval` call.
   var directEvalScopes: [JSScopeID] = []
 
@@ -155,9 +152,6 @@ struct JSScopeAnalyzer {
   ) -> JSBindingID {
     if let existing = binding(named: name, in: scopeID) {
       let existingKind = self[existing].kind
-      if kind == .function, existingKind == .function, self[scopeID].kind == .block {
-        repeatedFunctionBindings.insert(existing)
-      }
       if kind == .function, existingKind == .var || existingKind == .parameter {
         self[existing].kind = .function
       }

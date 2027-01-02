@@ -119,6 +119,9 @@ struct TableRows {
       isRightToLeft ? columns.extent - start - columns.extent(of: cell.columns) : start
     fragment.borderBox.origin = Point(x: left, y: 0)
     fragment.tableColumns = columnAreas.areas(for: cell)
+    if cell.isHiddenWhenEmpty, layout.table.collapsedBorders == nil {
+      fragment.isHiddenEmptyCell = true
+    }
     return fragment
   }
 

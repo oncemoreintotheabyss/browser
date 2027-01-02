@@ -23,6 +23,7 @@ Exposed to other packages, all `Sendable`, `Hashable`, `Codable` values except `
 - `Fragment`: one node of the layout tree, an enum: `.box(BoxFragment)`, `.line(LineFragment)`, `.text(TextFragment)`.
   `rectangle`, `node`, and `children` read the fields every case has.
 - `BoxFragment`: `kind` (`block`, `inline`, `atomicInline`), `node`, `borderBox`, `margin`, `border`, `padding`, `children`, and the derived `paddingBox` and `contentBox`.
+  `isHiddenEmptyCell` is true for a cell that `empty-cells: hide` hides, which draws no background or border, its rows' and columns' included.
 - `LineFragment`: one line box.
   `rectangle` (the space the floats leave beside the line inside the block container's content box: the whole content box width when there are none), `baseline` (down from the line's top), `children`.
 - `TextFragment`: a run of one text node's text on one line.

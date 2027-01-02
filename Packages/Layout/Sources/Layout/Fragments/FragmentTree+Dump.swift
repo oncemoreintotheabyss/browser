@@ -65,7 +65,7 @@ enum Dump {
     switch fragment {
     case .box(let box):
       edges("margin", box.margin) + edges("border", box.border) + edges("padding", box.padding)
-        + (box.tableGrid.map(grid) ?? "")
+        + (box.tableGrid.map(grid) ?? "") + (box.isHiddenEmptyCell == true ? " hidden" : "")
     case .line(let line):
       " baseline=\(number(line.baseline))"
     case .text(let text):

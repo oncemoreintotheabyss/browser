@@ -72,7 +72,9 @@ extension LayerPainter {
   /// The background of a column, row, or group of them in one of its cells:
   /// placed as the track's own, and painted in all of the cell.
   private mutating func paintBackground(ofTrack track: PlacedBox, in cell: PlacedBox) {
-    guard cell.isTableCell(in: styledTree), let node = track.box.node else { return }
+    guard cell.isTableCell(in: styledTree), cell.box.isHiddenEmptyCell != true,
+      let node = track.box.node
+    else { return }
     let style = styledTree.style(of: node)
     guard style.visibility == .visible else { return }
     let decorations = BoxDecorations(

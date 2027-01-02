@@ -1,0 +1,1 @@
+- Each table cell says which column group and column it starts in, and where they are.

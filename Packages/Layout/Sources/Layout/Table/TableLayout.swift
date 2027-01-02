@@ -25,13 +25,17 @@ struct TableLayout {
       table.hasFixedTableLayout
       ? FixedTableColumns(table: table).tracks(in: inside.width)
       : TableColumns(table: table, measurer: blockLayout.measurer).tracks(in: inside.width)
+    let columnAreas = TableColumnAreas(
+      boxes: grid.ownColumnGroups + grid.ownColumns, columns: columns,
+      direction: table.style.direction)
     var contents = BlockContents()
     var top = 0.0
     var rowEdges = [contentOrigin.y]
     let spacing = table.cellSpacing
     if grid.groups.contains(where: { !$0.rows.isEmpty }) { top += spacing.vertical }
     for group in grid.groups {
-      let rows = TableRows(layout: self, columns: columns).layout(group.rows)
+      let rows = TableRows(layout: self, columns: columns, columnAreas: columnAreas)
+        .layout(group.rows)
       let origin = Point(x: contentOrigin.x + spacing.horizontal, y: contentOrigin.y + top)
       if contents.tableBaseline == nil {
         contents.tableBaseline = rows.baseline.map { origin.y + $0 }
@@ -53,6 +57,11 @@ struct TableLayout {
     }
     contents.collapsedBorders = table.collapsedBorders?.pieces(
       columnEdges: columnEdges(columns).map { $0 + contentOrigin.x }, rowEdges: rowEdges)
+    if !columnAreas.boxes.isEmpty {
+      TableColumnAreas.stretch(
+        &contents.fragments, from: contentOrigin.y + spacing.vertical,
+        to: contentOrigin.y + top - spacing.vertical)
+    }
     contents.height = top
     contents.hasInFlowChildren = !contents.fragments.isEmpty
     contents.hasOnlyCollapsedThroughChildren = contents.fragments.isEmpty

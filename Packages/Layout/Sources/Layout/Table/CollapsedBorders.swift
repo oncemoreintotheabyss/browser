@@ -48,7 +48,7 @@ struct CollapsedBorders: Hashable, Sendable {
       if let box = group.box { consider(box.style, rows: start..<end, columns: allColumns) }
       start = end
     }
-    for column in grid.columnBorders + grid.columnGroupBorders {
+    for column in grid.ownColumns + grid.ownColumnGroups {
       consider(column.style, rows: allRows, columns: column.columns)
     }
     consider(table, rows: allRows, columns: allColumns)

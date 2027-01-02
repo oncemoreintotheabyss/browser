@@ -4,6 +4,8 @@ import StyleOutput
 /// it stands for
 /// ([HTML, "forming a table"](https://html.spec.whatwg.org/multipage/tables.html#forming-a-table)).
 struct TableColumnBox {
+  var node: StyledNodeID?
+
   /// The style whose widths the columns take: the column's own, or its
   /// group's when the column's `width` is `auto`.
   var style: ComputedStyle
@@ -33,6 +35,7 @@ extension [TableColumnBox] {
 
   private mutating func add(_ box: Box, style: ComputedStyle) {
     let start = last?.columns.upperBound ?? 0
-    append(TableColumnBox(style: style, columns: start..<(start + box.tableSpan.columns)))
+    let columns = start..<(start + box.tableSpan.columns)
+    append(TableColumnBox(node: box.node, style: style, columns: columns))
   }
 }

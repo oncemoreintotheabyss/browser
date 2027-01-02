@@ -13,6 +13,7 @@ struct TableRows {
   let layout: TableLayout
   /// The columns, each as wide as the border boxes of its cells.
   let columns: TableTracks
+  let columnAreas: TableColumnAreas
 
   /// A cell and its fragment, before it is stretched to its rows.
   private struct LaidOutCell {
@@ -117,6 +118,7 @@ struct TableRows {
     let left =
       isRightToLeft ? columns.extent - start - columns.extent(of: cell.columns) : start
     fragment.borderBox.origin = Point(x: left, y: 0)
+    fragment.tableColumns = columnAreas.areas(for: cell)
     return fragment
   }
 

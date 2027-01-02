@@ -21,9 +21,9 @@ struct TableGrid {
   var columnBoxes: [TableColumnBox] = []
 
   /// The `table-column` boxes and the `table-column-group` boxes, with their
-  /// own styles, for their borders.
-  var columnBorders: [TableColumnBox] = []
-  var columnGroupBorders: [TableColumnBox] = []
+  /// own styles, for their borders and backgrounds.
+  var ownColumns: [TableColumnBox] = []
+  var ownColumnGroups: [TableColumnBox] = []
 
   /// The number of columns: in the automatic algorithm, once those nothing
   /// tells apart are merged.
@@ -78,15 +78,16 @@ struct TableGrid {
     let added = columnBoxes[count...]
     let members = box.children.filter { $0.tablePart == .tableColumn }
     if box.tablePart == .tableColumnGroup {
-      columnBorders += zip(members, added).map {
-        TableColumnBox(style: $0.style, columns: $1.columns)
+      ownColumns += zip(members, added).map {
+        TableColumnBox(node: $0.node, style: $0.style, columns: $1.columns)
       }
       guard let first = added.first, let last = added.last else { return }
-      columnGroupBorders.append(
+      ownColumnGroups.append(
         TableColumnBox(
-          style: box.style, columns: first.columns.lowerBound..<last.columns.upperBound))
+          node: box.node, style: box.style,
+          columns: first.columns.lowerBound..<last.columns.upperBound))
     } else {
-      columnBorders += added
+      ownColumns += added
     }
   }
 

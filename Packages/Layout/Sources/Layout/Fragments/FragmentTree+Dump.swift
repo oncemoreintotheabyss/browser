@@ -14,7 +14,8 @@ extension FragmentTree {
   /// Numbers are rounded to a thousandth of a pixel. Edge sizes are top,
   /// right, bottom, left, and are left out when all four are zero. A table
   /// with captions also says where in it its bordered box is, and one with
-  /// collapsed borders has them before its children.
+  /// collapsed borders has them before its children. A cell has its column
+  /// group and column there, and where each is.
   public func dump() -> String {
     var lines = ["viewport \(Dump.number(viewport.width))x\(Dump.number(viewport.height))"]
     if let root {
@@ -37,6 +38,9 @@ enum Dump {
     line += details(of: fragment)
     lines.append(line)
     if case .box(let box) = fragment {
+      lines += (box.tableColumns ?? []).map {
+        "\(indentation)  column node=\($0.node.index) \(place(of: $0.rectangle, offset: origin))"
+      }
       lines += (box.collapsedBorders ?? []).map {
         "\(indentation)  \(label(of: $0, offset: origin))"
       }
@@ -71,10 +75,14 @@ enum Dump {
 
   /// One of a table's collapsed borders, whose table is at `offset`.
   static func label(of border: CollapsedBorderPiece, offset: Point) -> String {
-    let rectangle = border.rectangle
+    let place = place(of: border.rectangle, offset: offset)
+    return "\(border.axis.rawValue) border \(place) \(border.style.rawValue)"
+  }
+
+  /// Where a rectangle inside the box at `offset` is, and its size.
+  static func place(of rectangle: Rectangle, offset: Point) -> String {
     let origin = "\(number(offset.x + rectangle.origin.x)),\(number(offset.y + rectangle.origin.y))"
-    let size = "\(number(rectangle.size.width))x\(number(rectangle.size.height))"
-    return "\(border.axis.rawValue) border (\(origin)) \(size) \(border.style.rawValue)"
+    return "(\(origin)) \(number(rectangle.size.width))x\(number(rectangle.size.height))"
   }
 
   /// A table's bordered box, relative to the table's own.

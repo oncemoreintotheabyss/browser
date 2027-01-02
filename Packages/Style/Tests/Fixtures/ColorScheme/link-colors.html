@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<title>HTML Standard, section 15.3.2: the link colors of body</title>
+<style>
+  :root { color-scheme: light dark; }
+  .visited { color: VisitedText; }
+  .active { color: activetext; }
+  .mixed { color: color-mix(in srgb, LinkText, black); }
+  .own { color: green; }
+  .after::after { content: "x"; color: VisitedText; }
+</style>
+<body link="#F60" vlink=purple alink=transparent>
+<a href="#" title="#ff6600, in either color scheme">link</a>
+<a href="#" class=own title="green: the page's rule wins">link</a>
+<p class=visited title="purple">visited</p>
+<p class=active title="the browser's ActiveText: transparent is a failure">active</p>
+<p class=mixed title="half #ff6600, half black">mixed</p>
+<p class=after title="::after is purple">after</p>

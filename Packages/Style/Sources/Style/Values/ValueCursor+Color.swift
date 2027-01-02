@@ -32,6 +32,10 @@ enum ColorParser {
   /// computed-value time; nil while parsing a stylesheet.
   @TaskLocal static var colorScheme: ColorScheme?
 
+  /// The system colors the page sets for its links, known when
+  /// `colorScheme` is.
+  @TaskLocal static var linkColors = LinkColors()
+
   /// The color, `currentcolor` included.
   static func styleColor(_ value: CSSComponentValue) -> StyleColor? {
     if case .identifier(let name) = value.tokenKind, name.asciiLowercased() == "currentcolor" {
@@ -91,7 +95,7 @@ enum ColorParser {
     if name == "transparent" { return .transparent }
     if let value = NamedColors.table[name] { return AbsoluteColor(rgb: value) }
     guard let colorScheme else { return nil }
-    return SystemColors.color(named: name, in: colorScheme)
+    return linkColors[name] ?? SystemColors.color(named: name, in: colorScheme)
   }
 
   static func hexColor(_ digits: String) -> AbsoluteColor? {
